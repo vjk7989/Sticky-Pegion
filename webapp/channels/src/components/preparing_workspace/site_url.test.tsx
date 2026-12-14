@@ -240,8 +240,8 @@ describe('components/preparing_workspace/site_url', () => {
         expect(screen.queryByRole('button', {name: 'Use anyway'})).not.toBeInTheDocument();
         await userEvent.click(screen.getByRole('button', {name: 'Continue'}));
 
-        expect(await screen.findByText('Test unsuccessful. Mattermost couldn’t reach this URL.')).toBeInTheDocument();
-        expect(screen.getByRole('status')).toHaveTextContent('Test unsuccessful. Mattermost couldn’t reach this URL.');
+        expect(await screen.findByText('Test unsuccessful. Sticky Pigeon couldn’t reach this URL.')).toBeInTheDocument();
+        expect(screen.getByRole('status')).toHaveTextContent('Test unsuccessful. Sticky Pigeon couldn’t reach this URL.');
         expect(next).not.toHaveBeenCalled();
 
         await userEvent.click(screen.getByRole('button', {name: 'Use anyway'}));
@@ -258,7 +258,7 @@ describe('components/preparing_workspace/site_url', () => {
 
         await userEvent.type(screen.getByRole('textbox'), 'x');
         expect(screen.queryByRole('button', {name: 'Use anyway'})).not.toBeInTheDocument();
-        expect(screen.queryByText('Test unsuccessful. Mattermost couldn’t reach this URL.')).not.toBeInTheDocument();
+        expect(screen.queryByText('Test unsuccessful. Sticky Pigeon couldn’t reach this URL.')).not.toBeInTheDocument();
     });
 
     test('always shows the skip button', async () => {

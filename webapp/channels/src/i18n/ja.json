@@ -971,7 +971,7 @@
   "admin.customization.announcement.bannerTextTitle": "バナーテキスト:",
   "admin.customization.announcement.enableBannerDesc": "全てのチームでアナウンスバナーを有効にする。",
   "admin.customization.announcement.enableBannerTitle": "システム全体の通知を有効にする:",
-  "admin.customization.appDownloadLinkDesc": "Sticky Pigeonアプリのダウンロードページへのリンクを追加してください。リンクを追加すると \"Download Mattermost Apps\" のオプションがプロダクトメニューに追加されるため、ユーザがダウンロードページを見つけることができます。空欄にした場合、プロダクトメニューにオプションは追加されません。",
+  "admin.customization.appDownloadLinkDesc": "Sticky Pigeonアプリのダウンロードページへのリンクを追加してください。リンクを追加すると \"Download Sticky Pigeon Apps\" のオプションがプロダクトメニューに追加されるため、ユーザがダウンロードページを見つけることができます。空欄にした場合、プロダクトメニューにオプションは追加されません。",
   "admin.customization.appDownloadLinkTitle": "Sticky Pigeonアプリダウンロードページリンク:",
   "admin.customization.clientSideUserIds": "クライアントサイドユーザーID:",
   "admin.customization.clientSideUserIdsDesc": "クライアントサイドのメトリクスで追跡したいユーザーIDを設定してください。値はカンマ区切りです。",

@@ -325,7 +325,7 @@ export default class LinkingLandingPage extends PureComponent<Props, State> {
         let openingLink = (
             <FormattedMessage
                 id='get_app.openingLink'
-                defaultMessage='Opening link in Mattermost...'
+                defaultMessage='Opening link in Sticky Pigeon...'
             />
         );
         if (this.props.enableCustomBrand) {

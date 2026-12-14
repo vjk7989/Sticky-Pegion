@@ -417,7 +417,7 @@ class UserAccessTokenSection extends React.PureComponent<Props, State> {
                     title={
                         <FormattedMessage
                             id='user.settings.tokens.confirmDelete.description'
-                            defaultMessage={'Any integrations using this token will no longer be able to access the Mattermost API. You cannot undo this action.'}
+                            defaultMessage={'Any integrations using this token will no longer be able to access the Sticky Pigeon API. You cannot undo this action.'}
                         />
                     }
                     description={

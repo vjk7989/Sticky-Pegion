@@ -75,7 +75,7 @@ export default class ClusterTable extends PureComponent<Props> {
                             title={
                                 <FormattedMessage
                                     id='admin.cluster.version_mismatch_warning'
-                                    defaultMessage='WARNING: Multiple Mattermost versions have been detected in your HA cluster, or the running versions cannot be properly identified. Unless upgrading, ensure all nodes are on the same version and can communicate via Gossip to prevent platform issues.'
+                                    defaultMessage='WARNING: Multiple Sticky Pigeon versions have been detected in your HA cluster, or the running versions cannot be properly identified. Unless upgrading, ensure all nodes are on the same version and can communicate via Gossip to prevent platform issues.'
                                 />
                             }
                         />

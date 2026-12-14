@@ -507,7 +507,7 @@ describe('UserAccessTokenSection component', () => {
             fireEvent.click(screen.getByText('Delete'));
 
             expect(screen.getByText('Delete Token?')).toBeVisible();
-            expect(screen.getByText(/Any integrations using this token will no longer be able to access the Mattermost API/)).toBeVisible();
+            expect(screen.getByText(/Any integrations using this token will no longer be able to access the Sticky Pigeon API/)).toBeVisible();
             expect(screen.getByText(/Are you sure you want to delete the/)).toBeVisible();
             expect(screen.getByText('my token', {selector: 'b'})).toBeVisible();
 

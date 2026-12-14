@@ -972,7 +972,7 @@
   "admin.customization.announcement.enableBannerDesc": "Įgalinti skelbimų reklamjuostę visose komandose.",
   "admin.customization.announcement.enableBannerTitle": "Įgalinti skelbimų reklamjuostę:",
   "admin.customization.appDownloadLinkDesc": "Pridėkite nuorodą į Sticky Pigeon programų atsisiuntimo puslapį. Kai pateikiama nuoroda, produkto meniu bus pridėta parinktis „Atsisiųsti svarbiausias programas“, kad naudotojai galėtų rasti atsisiuntimo puslapį. Palikite šį lauką tuščią, kad paslėptumėte parinktį Produkto meniu.",
-  "admin.customization.appDownloadLinkTitle": "„Mattermost Apps“ atsisiuntimo puslapio nuoroda:",
+  "admin.customization.appDownloadLinkTitle": "„Sticky Pigeon Apps“ atsisiuntimo puslapio nuoroda:",
   "admin.customization.clientSideUserIds": "Kliento pusės naudotojų ID:",
   "admin.customization.clientSideUserIdsDesc": "Nurodykite naudotojų ID, kuriuos norite stebėti renkant kliento pusės metrikas. Reikšmes atskirkite kableliais.",
   "admin.customization.clientSideUserIdsPlaceholder": "Pvz.: „userid1,userid2“",

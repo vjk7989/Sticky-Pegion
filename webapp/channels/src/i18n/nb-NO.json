@@ -975,7 +975,7 @@
   "admin.customization.announcement.enableBannerDesc": "Aktiver en kunngjøringslinje på tvers av alle team.",
   "admin.customization.announcement.enableBannerTitle": "Aktiver varsler for hele systemet:",
   "admin.customization.appDownloadLinkDesc": "Legg til en lenke til en nedlastingsside for Sticky Pigeon-appene. Når en lenke er til stede, vil alternativet \"Last ned Sticky Pigeon-apper\" legges til i produktmenyen, slik at brukerne kan finne nedlastingssiden. La dette feltet stå tomt for å skjule alternativet fra produktmenyen.",
-  "admin.customization.appDownloadLinkTitle": "Lenke til nedlastingsside for Mattermost Apps:",
+  "admin.customization.appDownloadLinkTitle": "Lenke til nedlastingsside for Sticky Pigeon Apps:",
   "admin.customization.clientSideUserIds": "Bruker-ID-er på klientsiden:",
   "admin.customization.clientSideUserIdsDesc": "Angi bruker-IDene du vil spore for beregninger på klientsiden. Skill verdiene med et komma.",
   "admin.customization.clientSideUserIdsPlaceholder": "F.eks.: \"brukerid1,brukerid2\"",

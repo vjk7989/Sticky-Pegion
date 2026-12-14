@@ -4,8 +4,8 @@
 Usage: rebrand_text.py MODE [--dry-run] [paths...]
        rebrand_text.py --check MODE [paths...]
        rebrand_text.py --selftest
-MODE is one of: catalogs | source | literals | fonts. Only `catalogs` is
-implemented so far. Python 3 stdlib only.
+MODE is one of: catalogs | source | literals | fonts. `catalogs` and `source`
+are implemented. Python 3 stdlib only.
 
 catalogs: webapp/channels/src/i18n/*.json (not en.json), server/i18n/*.json,
 i18n/glossary/*.json. Flat {id: string} catalogs (also the mobile repo's) and
@@ -32,7 +32,7 @@ DENYLIST = [
     ("push-service", r"Mattermost (?:Hosted |Test )?Push Notification Service(?![A-Za-z0-9_])"),
     ("hpns-tpns", r"Mattermost (?:HPNS|TPNS)(?![A-Za-z0-9_])"),
     ("operated-service", r"Mattermost (?:Marketplace|Customer Portal|Support|Academy|Community|Forum|Security)(?![A-Za-z0-9_])"),
-    ("plugin-name", r"Mattermost (?:(?:Agents|Playbooks|Calls|Boards|Copilot)|(?:AI|Apps)(?![A-Za-z0-9_]))"),
+    ("plugin-name", r"Mattermost (?:(?:Agents|Playbooks|Calls|Boards|Copilot)|AI(?![A-Za-z0-9_]))"),
     ("x-header", r"X-Mattermost-[\w-]+"),
     ("session-header", r"Mattermost-(?:Session|Request)[\w-]*"),
     ("identifier", r"Mattermost[A-Z]\w*"),
@@ -142,6 +142,130 @@ def add_glossary_term(raw, name):
     return prefix + lead + block + suffix, 1
 
 
+# source mode: only the text of defaultMessage string literals (ts/tsx/js/jsx).
+SRC_DIRS = ["webapp/channels/src", "webapp/platform/shared/src", "webapp/platform/components/src"]
+SRC_EXT = {".ts", ".tsx", ".js", ".jsx"}
+SRC_SKIP_PARTS = {"__tests__", "tests", "i18n", "node_modules"}
+STR = r"""'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\$]|\\.|\$(?!\{))*`"""
+# group 1: key + separator, group 2: the string literal(s) joined by `+`
+DEFMSG_RE = re.compile(
+    r"""((?<![\w$.])(?:defaultMessage|'defaultMessage'|"defaultMessage")\s*[:=]\s*\{?\s*)"""
+    r"((?:" + STR + r")(?:\s*\+\s*(?:" + STR + r"))*)"
+)
+STR_RE = re.compile(STR)
+
+
+def comment_spans(raw):
+    """(start, end) of // and /* */ comments; string-aware ('', "", `` )."""
+    spans, i, n = [], 0, len(raw)
+    while i < n:
+        c = raw[i]
+        if c in "'\"`":
+            j = i + 1
+            while j < n and raw[j] != c and (c == "`" or raw[j] != "\n"):
+                j += 2 if raw[j] == "\\" else 1
+            i = j + 1
+        elif raw.startswith("//", i):
+            j = raw.find("\n", i)
+            j = n if j < 0 else j
+            spans.append((i, j))
+            i = j
+        elif raw.startswith("/*", i):
+            j = raw.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            spans.append((i, j))
+            i = j
+        else:
+            i += 1
+    return spans
+
+
+def defmsg_matches(raw):
+    spans = comment_spans(raw)
+    return [m for m in DEFMSG_RE.finditer(raw) if not any(s <= m.start() < e for s, e in spans)]
+
+
+def source_files(root):
+    out = []
+    for d in SRC_DIRS:
+        out += walk_source(root / d)
+    return out
+
+
+def walk_source(base):
+    out = []
+    for p in sorted(base.rglob("*")):
+        if p.suffix not in SRC_EXT or not p.is_file() or ".test." in p.name or p.name.endswith(".d.ts"):
+            continue
+        if SRC_SKIP_PARTS & set(p.relative_to(base).parts[:-1]):
+            continue
+        out.append(p)
+    return out
+
+
+def rebrand_source(raw):
+    """Return (new_raw, count) rewriting only defaultMessage literal text."""
+    n, out, last = 0, [], 0
+
+    def lit(m):
+        nonlocal n
+        new, c = sub_text(m.group())
+        n += c
+        return new
+
+    for m in defmsg_matches(raw):
+        out.append(raw[last:m.start(2)])
+        out.append(STR_RE.sub(lit, m.group(2)))
+        last = m.end(2)
+    out.append(raw[last:])
+    return "".join(out), n
+
+
+def source_paths(paths, root):
+    if not paths:
+        return source_files(root)
+    out = []
+    for p in map(Path, paths):
+        out += walk_source(p) if p.is_dir() else [p]
+    return out
+
+
+def run_source(paths, dry, root):
+    total, files = 0, 0
+    for p in source_paths(paths, root):
+        raw = read(p)
+        new, n = rebrand_source(raw)
+        if new == raw:
+            continue
+        total += n
+        files += 1
+        if dry:
+            sys.stdout.writelines(difflib.unified_diff(raw.splitlines(True), new.splitlines(True), str(p), str(p), n=0))
+        else:
+            with open(p, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
+    print(f"replacements: {total} in {files} files")
+
+
+def run_check_source(paths, root):
+    rules, bad = {}, 0
+    for p in source_paths(paths, root):
+        for m in defmsg_matches(read(p)):
+            text = m.group(2)
+            spans = protected_spans(text)
+            for mm in OLD_RE.finditer(text):
+                rule = "lowercase" if mm.group() == "mattermost" else (rule_for(text, mm.start(), spans) or "NOT DENYLISTED")
+                rules.setdefault(rule, []).append((p, text[max(0, mm.start() - 20): mm.end() + 30]))
+    for rule, items in sorted(rules.items()):
+        print(f"{rule}: {len(items)}")
+        if rule == "NOT DENYLISTED":
+            bad = 1
+            for p, ctx in items:
+                print(f"  {p}: {ctx}")
+    print("check:", "FAIL" if bad else "ok")
+    return bad
+
+
 def default_files(root):
     files = [p for p in sorted((root / "webapp/channels/src/i18n").glob("*.json")) if p.name != "en.json"]
     files += sorted((root / "server/i18n").glob("*.json"))
@@ -242,7 +366,8 @@ def selftest():
         ("Mattermost Marketplace and Mattermost Customer Portal", "Mattermost Marketplace and Mattermost Customer Portal"),
         ("Mattermost Support, Academy, Community, Forum, Security", "Mattermost Support, Academy, Community, Forum, Security"),
         ("Mattermost Playbooks and Mattermost Calls", "Mattermost Playbooks and Mattermost Calls"),
-        ("Mattermost Agents Boards Copilot AI Apps", "Mattermost Agents Boards Copilot AI Apps"),
+        ("Mattermost Agents Boards Copilot AI", "Mattermost Agents Boards Copilot AI"),
+        ("Download Mattermost Apps", "Download Sticky Pigeon Apps"),
         ("X-Mattermost-Token header", "X-Mattermost-Token header"),
         ("Mattermost-Session-Id", "Mattermost-Session-Id"),
         ("MattermostBot and Mattermost", "MattermostBot and Sticky Pigeon"),
@@ -269,6 +394,22 @@ def selftest():
     g, c = add_glossary_term('{\n  "Mattermost": {\n    "target": "Mattermost"\n  },\n  "X": {\n    "target": "X"\n  }\n}\n', "de")
     assert c == 1 and list(json.loads(g)) == ["Mattermost", NEW, "X"], g
     assert add_glossary_term(g, "de") == (g, 0)
+    src_cases = [
+        ("defaultMessage: 'Welcome to Mattermost',", "defaultMessage: 'Welcome to Sticky Pigeon',"),
+        ('defaultMessage="Mattermost, Inc. and Mattermost"', 'defaultMessage="Mattermost, Inc. and Sticky Pigeon"'),
+        ("defaultMessage={'Hi Mattermost'}", "defaultMessage={'Hi Sticky Pigeon'}"),
+        ("defaultMessage: `About Mattermost`", "defaultMessage: `About Sticky Pigeon`"),
+        ("defaultMessage:\n        'Multi Mattermost',", "defaultMessage:\n        'Multi Sticky Pigeon',"),
+        ("defaultMessage: 'It\\'s Mattermost'", "defaultMessage: 'It\\'s Sticky Pigeon'"),
+        ("defaultMessage: `Hi ${x} Mattermost`", "defaultMessage: `Hi ${x} Mattermost`"),
+        ("id: 'Mattermost.id', description: 'Mattermost d', x: 'Mattermost'", "id: 'Mattermost.id', description: 'Mattermost d', x: 'Mattermost'"),
+        ("// defaultMessage comment Mattermost\nconst a = 'Mattermost';", "// defaultMessage comment Mattermost\nconst a = 'Mattermost';"),
+        ("defaultMessage: 'Mattermost Playbooks'", "defaultMessage: 'Mattermost Playbooks'"),
+    ]
+    for src, exp in src_cases:
+        got, _ = rebrand_source(src)
+        assert got == exp, (src, got, exp)
+        assert rebrand_source(got)[0] == got
     print("selftest ok")
 
 
@@ -277,7 +418,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", nargs="?")
     ap.add_argument("paths", nargs="*")
-    ap.add_argument("--check", metavar="MODE", choices=["catalogs"])
+    ap.add_argument("--check", metavar="MODE", choices=["catalogs", "source"])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
@@ -286,9 +427,11 @@ def main(argv=None):
         return selftest()
     if a.check:
         paths = ([a.mode] if a.mode else []) + a.paths
-        return run_check(paths, root)
+        return run_check_source(paths, root) if a.check == "source" else run_check(paths, root)
     if a.mode == "catalogs":
         return run_catalogs(a.paths, a.dry_run, root)
+    if a.mode == "source":
+        return run_source(a.paths, a.dry_run, root)
     if a.mode:
         ap.error(f"mode {a.mode} is not implemented (known: catalogs; planned: source, literals, fonts)")
     ap.error("mode required")

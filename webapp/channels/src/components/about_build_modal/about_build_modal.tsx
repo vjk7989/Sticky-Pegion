@@ -102,7 +102,7 @@ export default function AboutBuildModal(props: Props) {
         <div>
             <FormattedMessage
                 id='about.teamEditionLearn'
-                defaultMessage='Join the Mattermost community at '
+                defaultMessage='Join the Sticky Pigeon community at '
             />
             <ExternalLink
                 location='about_build_modal'
@@ -137,7 +137,7 @@ export default function AboutBuildModal(props: Props) {
                 <div>
                     <FormattedMessage
                         id='about.planNameLearn'
-                        defaultMessage='Learn more about Mattermost {planName} at {link}'
+                        defaultMessage='Learn more about Sticky Pigeon {planName} at {link}'
                         values={{
                             planName: skuName,
                             link: (
@@ -391,7 +391,7 @@ export default function AboutBuildModal(props: Props) {
                     <p>
                         <FormattedMessage
                             id='about.notice'
-                            defaultMessage='Mattermost is made possible by the open source software used in our <linkServer>server</linkServer>, <linkDesktop>desktop</linkDesktop> and <linkMobile>mobile</linkMobile> apps.'
+                            defaultMessage='Sticky Pigeon is made possible by the open source software used in our <linkServer>server</linkServer>, <linkDesktop>desktop</linkDesktop> and <linkMobile>mobile</linkMobile> apps.'
                             values={{
                                 linkServer: (msg: React.ReactNode) => (
                                     <ExternalLink

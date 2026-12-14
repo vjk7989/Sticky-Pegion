@@ -134,7 +134,7 @@ const TrialBanner = ({
             title={
                 <FormattedMessage
                     id='licensingPage.infoBanner.startTrialTitle'
-                    defaultMessage='Start a free 30-day trial of Mattermost Enterprise Advanced'
+                    defaultMessage='Start a free 30-day trial of Sticky Pigeon Enterprise Advanced'
                 />
             }
             message={
@@ -142,11 +142,11 @@ const TrialBanner = ({
                     <p className='license-trial-legal-terms'>
                         <FormattedMessage
                             id='admin.license.trial-request.title'
-                            defaultMessage='Experience all that Mattermost Enterprise Advanced has to offer with a free trial for the next 30 days. No obligation to buy and no credit card required. '
+                            defaultMessage='Experience all that Sticky Pigeon Enterprise Advanced has to offer with a free trial for the next 30 days. No obligation to buy and no credit card required. '
                         />
                         <FormattedMessage
                             id='admin.license.trial-request.accept-terms'
-                            defaultMessage='By clicking <strong>Start trial</strong>, I agree to the <linkEvaluation>Mattermost Software and Services License Agreement</linkEvaluation>, <linkPrivacy>Privacy Policy</linkPrivacy>, and receiving product emails.'
+                            defaultMessage='By clicking <strong>Start trial</strong>, I agree to the <linkEvaluation>Sticky Pigeon Software and Services License Agreement</linkEvaluation>, <linkPrivacy>Privacy Policy</linkPrivacy>, and receiving product emails.'
                             values={{
                                 strong: (msg: React.ReactNode) => <strong>{msg}</strong>,
                                 linkEvaluation: (msg: React.ReactNode) => (
