@@ -7,15 +7,7 @@ before editing any of them**: it covers the traps the checkers do not explain.
 
 The short version:
 
-- A feature or bug fix touches only `en.json`. Never edit a non-English
-  catalog unless you are doing a translation run on a `translations/*` branch:
-  not to remove keys `en.json` dropped, not to fix a translation your English
-  change broke. The next run prunes, retranslates and repairs them, and an edit
-  anywhere else conflicts with it. CI fails any other branch that changes one.
-- A native speaker's correction goes through a `translations/*` branch too,
-  ideally with the corrected term added to
-  [`i18n/glossary/`](../../../../i18n/glossary/). Prefer the `translate-i18n`
-  skill to fill translations.
+- Locale catalogs may be edited by branding scripts (`branding/rebrand_text.py`, `branding/rebrand_links.py`).
 - On a `translations/*` branch, CI holds every translation a PR adds or
   changes to the rules in `i18n/AGENTS.md`, which are stricter than the
   checkers: a plural missing a form the locale uses fails, for example. Run

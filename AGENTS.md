@@ -6,13 +6,7 @@ Explicitly import subdirectory instruction files that must always be in context:
 
 ## Translations
 
-Never edit a non-English catalog (`server/i18n/*.json` or
-`webapp/channels/src/i18n/*.json` other than `en.json`) unless you are doing a
-translation run on a `translations/*` branch. No exceptions: not to remove keys
-`en.json` dropped, not to fix a translation your English change broke, not for
-a native speaker's correction. A feature or bug fix changes only `en.json`; the
-next translation run prunes, retranslates and repairs the rest. CI fails any
-other branch that changes a locale catalog. See `i18n/README.md`.
+Locale catalogs may be edited by branding scripts (`branding/rebrand_text.py`, `branding/rebrand_links.py`).
 
 ## Pull Requests
 
@@ -36,9 +30,6 @@ These rules apply only to issues filed on GitHub (github.com/mattermost/mattermo
   code changes or links to the lines you think are responsible.
 - Do not open a pull request for a GitHub issue until a maintainer has
   commented on the issue that a fix is welcome.
-- Outside a translation run (the `translate-i18n` skill), do not open a pull
-  request that rewrites translations in a non-English catalog or changes a
-  glossary term without saying, for each term, why the current one is wrong. See `i18n/README.md#contributing-translations`.
 
 ## Responding to review bots (CodeRabbit, Bugbot)
 
