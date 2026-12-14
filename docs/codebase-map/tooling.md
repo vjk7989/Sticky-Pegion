@@ -67,7 +67,7 @@ How to run Playwright locally:
 | `i18n/README.md` | How translation runs work; contributors edit only English. |
 | `i18n/AGENTS.md` | Brief for the translating agents. |
 | `i18n/glossary/` | `README.md` plus one `<locale>.json` per language (about 30, plus `en.json`). |
-| `i18n/scripts/` | `check_changes.mjs` (CI: blocks non-English catalog edits off `translations/*` branches), `check_glossary.mjs`, and their tests. |
+| `i18n/scripts/` | `check_changes.mjs` (CI: blocks `i18n/baseline.json` edits off `translations/*` branches; checks translation runs and en.json descriptions), `check_glossary.mjs`, and their tests. |
 | `i18n/style.json`, `baseline.json`, `eslint.config.mjs` | Style rules, baseline snapshot, lint config. |
 
 Catalogs live elsewhere: `server/i18n/*.json` and `webapp/channels/src/i18n/*.json`. Server: `make i18n-extract` regenerates `en.json`. Translation runs use `.claude/skills/translate-i18n`.

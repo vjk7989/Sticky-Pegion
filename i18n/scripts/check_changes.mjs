@@ -17,11 +17,10 @@
 // check_glossary.mjs --upstream checks: an error in a translation run, and a
 // warning anywhere else.
 //
-// Only a translations/* branch changes a non-English catalog or
-// i18n/baseline.json (lib/translation_run.mjs says how that is decided). Any
-// other branch that does fails, even to remove keys en.json dropped or to fix
-// a translation its English change broke: the next run does both, and an edit
-// here conflicts with it.
+// Non-English catalogs may be edited on any branch, such as by the branding
+// scripts. Only i18n/baseline.json is reserved for a translation run, from a
+// translations/* branch (lib/translation_run.mjs says how that is decided): any
+// other branch that changes it fails.
 //
 // A translations/* branch: each translation it adds or changes passes the
 // rules a translation run's answers do (lib/rules.mjs), as errors; what a run
@@ -122,15 +121,10 @@ if (baselineMoved) {
     }
 }
 
-// Outside a translation run: no change to a non-English catalog or the baseline.
-const isLocaleCatalog = (file) => Object.values(SURFACES).some(({dir}) => {
-    const name = file.slice(dir.length + 1);
-    return file.startsWith(`${dir}/`) && name.endsWith('.json') && !name.includes('/') && name !== SOURCE;
-});
-if (!translationRun) {
-    for (const file of changedFiles(root, base).filter((f) => isLocaleCatalog(f) || f === BASELINE)) {
-        errors.push(`${file}: changed outside a translation run. Only a ${TRANSLATION_BRANCH_PREFIX}* branch changes a non-English catalog or ${BASELINE}, even to remove keys en.json dropped or to fix a translation the English change broke; revert it, and the next translation run does both`);
-    }
+// Outside a translation run: no change to the baseline. Non-English catalogs may
+// be edited by scripts, such as the branding scripts, on any branch.
+if (!translationRun && changedFiles(root, base).includes(BASELINE)) {
+    errors.push(`${BASELINE}: changed outside a translation run. Only a ${TRANSLATION_BRANCH_PREFIX}* branch changes ${BASELINE}; revert it, and the next translation run does it`);
 }
 
 // A translation run: what it writes is held to the rules for new work. A run

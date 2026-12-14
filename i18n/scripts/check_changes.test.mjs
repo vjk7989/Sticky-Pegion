@@ -232,45 +232,40 @@ describe('check_changes.mjs', () => {
         before(() => repo.git('checkout', '-q', 'master'));
         after(() => repo.git('checkout', '-q', 'translations/test'));
 
-        test('fails any change to a non-English catalog', () => {
+        test('passes any change to a non-English catalog', () => {
             const r = editJSON('webapp/channels/src/i18n/ru.json', (b) => {
                 b['app.title'] = 'Параметры канала';
             });
-            assert.equal(r.status, 1, r.stdout + r.stderr);
-            assert.match(r.stderr, /webapp\/channels\/src\/i18n\/ru\.json: changed outside a translation run/);
+            assert.equal(r.status, 0, r.stdout + r.stderr);
             assert.match(r.stdout, /outside a translation run, so only en\.json is checked/);
         });
 
-        test('fails removing a key en.json dropped, in either surface', () => {
+        test('passes removing a key en.json dropped, in either surface', () => {
             const w = editJSON('webapp/channels/src/i18n/de.json', (b) => {
                 delete b['app.gone'];
             });
-            assert.equal(w.status, 1);
-            assert.match(w.stderr, /de\.json: changed outside a translation run.*even to remove keys en\.json dropped/);
+            assert.equal(w.status, 0, w.stdout + w.stderr);
 
             const s = editJSON('server/i18n/de.json', (b) => b.pop());
-            assert.equal(s.status, 1);
-            assert.match(s.stderr, /server\/i18n\/de\.json: changed outside a translation run/);
+            assert.equal(s.status, 0, s.stdout + s.stderr);
         });
 
-        test('fails renaming a catalog away', () => {
+        test('passes renaming a catalog away', () => {
             repo.git('mv', 'server/i18n/de.json', 'server/i18n/de.json.bak');
             try {
                 const r = check();
-                assert.equal(r.status, 1, r.stdout + r.stderr);
-                assert.match(r.stderr, /server\/i18n\/de\.json: changed outside a translation run/);
+                assert.equal(r.status, 0, r.stdout + r.stderr);
             } finally {
                 repo.git('mv', 'server/i18n/de.json.bak', 'server/i18n/de.json');
             }
         });
 
-        test('fails adding a catalog', () => {
+        test('passes adding a catalog', () => {
             repo.write('server/i18n/fr.json', '[]\n');
             repo.git('add', 'server/i18n/fr.json');
             try {
                 const r = check();
-                assert.equal(r.status, 1, r.stdout + r.stderr);
-                assert.match(r.stderr, /server\/i18n\/fr\.json: changed outside a translation run/);
+                assert.equal(r.status, 0, r.stdout + r.stderr);
             } finally {
                 repo.git('rm', '-q', '-f', 'server/i18n/fr.json');
             }
@@ -324,8 +319,8 @@ describe('check_changes.mjs', () => {
             repo.git('checkout', '-q', 'translations/fix');
             try {
                 const r = edit({I18N_TRANSLATION_RUN: 'false'});
-                assert.equal(r.status, 1);
-                assert.match(r.stderr, /changed outside a translation run/);
+                assert.equal(r.status, 0, r.stdout + r.stderr);
+                assert.match(r.stdout, /outside a translation run, so only en\.json is checked/);
             } finally {
                 repo.git('checkout', '-q', 'master');
             }

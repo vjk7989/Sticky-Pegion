@@ -14,13 +14,12 @@ on:
 permissions:
   contents: read
 
-# Only a translation run, from a translations/* branch of this repository,
-# changes the non-English catalogs: an edit anywhere else conflicts with the next
-# run, which rewrites them. I18N_TRANSLATION_RUN tells the checks which kind of
-# pull request this is, and they decide what to hold it to: a run gets every
-# check; anything else fails if it changes a non-English catalog, and is checked
-# only on en.json, since a change to the English may leave the translations
-# behind until the next run. A fork can name its branch translations/* too, so
+# Non-English catalogs may be edited on any branch, such as by the branding
+# scripts. Only i18n/baseline.json is reserved for a translation run, from a
+# translations/* branch of this repository. I18N_TRANSLATION_RUN tells the checks
+# which kind of pull request this is, and they decide what to hold it to: a run
+# gets every check; anything else fails if it changes the baseline, and is
+# checked only on en.json. A fork can name its branch translations/* too, so
 # only a same-repository branch counts.
 #
 # Missing keys are reported as warnings rather than errors: the catalogs are tens

@@ -38,6 +38,8 @@ export function makeRepo() {
     const runWith = (env, script, ...args) => spawnSync(process.execPath, [path.join(scripts, script), ...args], {cwd: root, encoding: 'utf8', env: {...process.env, I18N_TRANSLATION_RUN: '', ...env}});
     const run = (script, ...args) => runWith({}, script, ...args);
     git('init', '-q', '-b', 'master');
+    // A system-wide core.autocrlf rewrites files on checkout, so the fixture would see changes nobody made.
+    git('config', 'core.autocrlf', 'false');
     return {root, git, write, read, commit, run, runWith};
 }
 
