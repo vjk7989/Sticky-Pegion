@@ -117,15 +117,17 @@ func TestAllowedThemesErrorTranslationRebrand(t *testing.T) {
 	require.NoError(t, err)
 
 	var entries []struct {
-		ID          string `json:"id"`
-		Translation string `json:"translation"`
+		ID          string          `json:"id"`
+		Translation json.RawMessage `json:"translation"`
 	}
 	require.NoError(t, json.Unmarshal(data, &entries))
 
 	var found []string
 	for _, e := range entries {
 		if e.ID == "app.save_config.allowed_themes.app_error" {
-			found = append(found, e.Translation)
+			var translation string
+			require.NoError(t, json.Unmarshal(e.Translation, &translation))
+			found = append(found, translation)
 		}
 	}
 	require.Len(t, found, 1)
