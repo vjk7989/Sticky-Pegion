@@ -15,7 +15,8 @@
 .system-notice__logo {
     height: 20px;
 
-    svg {
+    svg,
+    img {
         width: 20px;
         height: 20px;
         fill: var(--button-bg);

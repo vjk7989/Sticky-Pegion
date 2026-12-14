@@ -112,13 +112,10 @@
             padding: 0 40px 0 20px;
             opacity: 0.9;
 
-            svg {
+            svg,
+            img {
                 width: 125px;
                 height: 125px;
-            }
-
-            path {
-                fill: inherit;
             }
         }
 

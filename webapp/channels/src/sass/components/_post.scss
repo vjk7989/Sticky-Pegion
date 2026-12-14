@@ -1270,7 +1270,8 @@
         .icon {
             fill: functions.v(center-channel-color);
 
-            svg {
+            svg,
+            img {
                 width: 32px;
                 height: 32px;
             }
