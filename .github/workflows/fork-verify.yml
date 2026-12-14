@@ -1,0 +1,97 @@
+name: Fork verify
+
+on:
+  push:
+    branches: ['ci/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERIFY_PKGS: "./channels/app/email/ ./platform/shared/mfa/"
+  VERIFY_PUBLIC_PKGS: "./model/..."
+
+jobs:
+  test:
+    name: test (${{ matrix.side }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [branch, baseline]
+    env:
+      COMPOSE_PROJECT_NAME: ghactions
+      DSN: postgres://mmuser:mostest_password@postgres:5432/mattermost_test?sslmode=disable&connect_timeout=10
+    steps:
+      - name: Checkout branch
+        if: matrix.side == 'branch'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Checkout baseline
+        if: matrix.side == 'baseline'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: master
+
+      - name: Start dependencies
+        env:
+          POSTGRES_PASSWORD: 'mostest_password'
+        run: |
+          cd server/build
+          docker compose --ansi never run --rm start_dependencies
+          cat ../tests/custom-schema-objectID.ldif | docker compose --ansi never exec -T openldap bash -c 'ldapadd -Y EXTERNAL -H ldapi:/// -w mostest_password || true';
+          cat ../tests/custom-schema-cpa.ldif | docker compose --ansi never exec -T openldap bash -c 'ldapadd -Y EXTERNAL -H ldapi:/// -w mostest_password || true';
+          cat ../tests/test-data.ldif | docker compose --ansi never exec -T openldap bash -c 'ldapadd -x -D "cn=admin,dc=mm,dc=test,dc=com" -w mostest_password';
+          docker compose --ansi never exec -T minio sh -c 'mkdir -p /data/mattermost-test';
+          docker compose --ansi never ps
+
+      - name: Run tests
+        run: |
+          GOVER=$(cat server/.go-version)
+          docker run --net ghactions_mm-test \
+            --ulimit nofile=8096:8096 \
+            --env-file=server/build/dotenv/test.env \
+            -e MM_SQLSETTINGS_DRIVERNAME=postgres \
+            -e MM_SQLSETTINGS_DATASOURCE="$DSN" \
+            -e GOBIN=/mattermost/server/bin \
+            -e VERIFY_PKGS -e VERIFY_PUBLIC_PKGS \
+            -v "$PWD:/mattermost" \
+            -w /mattermost/server \
+            golang:$GOVER \
+            bash -c 'git config --global --add safe.directory /mattermost; make setup-go-work >/dev/null
+              go test -count=1 -timeout 150m -json $VERIFY_PKGS > /mattermost/test-server.json; s1=$?
+              (cd public && go test -count=1 -timeout 30m -json $VERIFY_PUBLIC_PKGS > /mattermost/test-public.json); s2=$?
+              exit $(( s1 || s2 ))'
+
+      - name: Summarize
+        if: always()
+        run: |
+          sudo chown "$(id -u):$(id -g)" test-*.json 2>/dev/null || true
+          for f in test-server.json test-public.json; do [ -f "$f" ] || : > "$f"; done
+          jq -r 'select(.Action=="fail" and .Test!=null) | "\(.Package) \(.Test)"' test-server.json test-public.json 2>/dev/null | sort -u > failed-tests.txt || true
+          jq -r 'select(.Action=="fail" and .Test==null) | .Package' test-server.json test-public.json 2>/dev/null | sort -u > failed-packages.txt || true
+          {
+            echo "### Fork verify (${{ matrix.side }})"
+            echo "Failed tests: $(wc -l < failed-tests.txt)"
+            echo "Failed packages (incl. build failures): $(wc -l < failed-packages.txt)"
+            echo '```'
+            cat failed-packages.txt failed-tests.txt
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          cat failed-packages.txt >> failed-tests.txt
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: verify-${{ matrix.side }}
+          path: |
+            failed-tests.txt
+            test-server.json
+            test-public.json
+          retention-days: 7
