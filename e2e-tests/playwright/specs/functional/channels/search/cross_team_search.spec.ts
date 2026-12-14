@@ -7,9 +7,9 @@ import {expect, test} from '@mattermost/playwright-lib';
 
 /**
  * @objective Verify cross-team search still renders the team selector and returns results correctly
- * when the Onyx (dark) theme is active.
+ * when the Sticky Pigeon Dark (dark) theme is active.
  */
-test('MM-T5806 cross-team search works under the Onyx (dark) theme', {tag: '@search'}, async ({pw}) => {
+test('MM-T5806 cross-team search works under the Sticky Pigeon Dark (dark) theme', {tag: '@search'}, async ({pw}) => {
     // # Create a user with two teams and post a message to search for
     const {adminClient, team, user} = await pw.initSetup();
     const secondTeam = await adminClient.createTeam(await pw.random.team('team', 'Team', 'O', true));
@@ -19,14 +19,14 @@ test('MM-T5806 cross-team search works under the Onyx (dark) theme', {tag: '@sea
     const channel = await adminClient.getChannelByName(team.id, 'town-square');
     await adminClient.createPost({channel_id: channel.id, message});
 
-    // # Log in and switch to the Onyx (dark) theme
+    // # Log in and switch to the Sticky Pigeon Dark (dark) theme
     const {channelsPage} = await pw.testBrowser.login(user);
     await channelsPage.goto(team.name);
     await channelsPage.toBeVisible();
 
     const settingsModal = await channelsPage.openSettings();
     const displaySettings = await settingsModal.openDisplayTab();
-    await displaySettings.selectPremadeTheme('Onyx');
+    await displaySettings.selectPremadeTheme('Sticky Pigeon Dark');
     await settingsModal.close();
 
     // # Search for the message across teams

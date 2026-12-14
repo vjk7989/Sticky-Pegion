@@ -27,7 +27,7 @@ test('New accounts follow the OS until they opt out', {tag: '@display_settings'}
         return device;
     };
     const {page, channelsPage} = await openDarkDevice();
-    await expect(page.locator(':root')).toHaveCSS('--center-channel-bg', '#191b1f');
+    await expect(page.locator(':root')).toHaveCSS('--center-channel-bg', '#1a212b');
 
     // # Opt out on the dark device without changing either palette.
     const modal = await channelsPage.openSettings();
@@ -38,21 +38,21 @@ test('New accounts follow the OS until they opt out', {tag: '@display_settings'}
     await sync.uncheck();
 
     // * The account has no theme of its own, so opting out keeps the one already on screen.
-    await expect(page.locator(':root')).toHaveCSS('--center-channel-bg', '#191b1f');
+    await expect(page.locator(':root')).toHaveCSS('--center-channel-bg', '#1a212b');
     await display.container.getByRole('button', {name: 'Save', exact: true}).click();
     await expect(display.themeEditButton).toBeVisible();
     await modal.close();
-    await expect(page.locator(':root')).toHaveCSS('--center-channel-bg', '#191b1f');
+    await expect(page.locator(':root')).toHaveCSS('--center-channel-bg', '#1a212b');
     await expect.poll(readSync).toBe('false');
 
     // * A second dark device uses that theme instead of turning sync on again.
     const otherDevice = await openDarkDevice();
-    await expect(otherDevice.page.locator(':root')).toHaveCSS('--center-channel-bg', '#191b1f');
+    await expect(otherDevice.page.locator(':root')).toHaveCSS('--center-channel-bg', '#1a212b');
     expect(await readSync()).toBe('false');
 
     // * The theme no longer follows the OS, so a light device keeps it too.
     await otherDevice.page.emulateMedia({colorScheme: 'light'});
-    await expect(otherDevice.page.locator(':root')).toHaveCSS('--center-channel-bg', '#191b1f');
+    await expect(otherDevice.page.locator(':root')).toHaveCSS('--center-channel-bg', '#1a212b');
 });
 
 /**
@@ -66,7 +66,7 @@ test('Follows OS appearance and restores the manual team theme', {tag: '@display
         {user_id: user.id, category: 'display_settings', name: 'sync_theme_with_os', value: 'true'},
     ]);
     const light = '#fbf7f0';
-    const indigoBackground = '#111827';
+    const darkBackground = '#1a212b';
     const manual = '#d8eaff';
     await userClient.savePreferences(
         user.id,
@@ -95,8 +95,8 @@ test('Follows OS appearance and restores the manual team theme', {tag: '@display
         await display.container.getByLabel('Sync with OS appearance').setChecked(enabled);
         if (enabled) {
             const picker = display.container.getByRole('group', {name: 'Choose a dark theme'});
-            await expect(picker.getByRole('button', {name: 'Onyx'})).toHaveAttribute('aria-pressed', 'true');
-            await picker.getByRole('button', {name: 'Indigo'}).click();
+            const darkButton = picker.getByRole('button', {name: 'Sticky Pigeon Dark'});
+            await expect(darkButton).toHaveAttribute('aria-pressed', 'true');
         }
         await display.container.getByRole('button', {name: 'Save', exact: true}).click();
         await expect(display.themeEditButton).toBeVisible();
@@ -105,7 +105,7 @@ test('Follows OS appearance and restores the manual team theme', {tag: '@display
 
     // # Enable sync on a dark device, then open the same account on a light device.
     await setSync(true);
-    await expect(root).toHaveCSS('--center-channel-bg', indigoBackground);
+    await expect(root).toHaveCSS('--center-channel-bg', darkBackground);
     const otherDevice = await pw.testBrowser.login(user);
     await otherDevice.page.emulateMedia({colorScheme: 'light'});
     await otherDevice.channelsPage.goto(team.name, 'town-square');
@@ -117,11 +117,11 @@ test('Follows OS appearance and restores the manual team theme', {tag: '@display
     await page.emulateMedia({colorScheme: 'light'});
     await expect(root).toHaveCSS('--center-channel-bg', light, {timeout: 1000});
     await page.emulateMedia({colorScheme: 'dark'});
-    await expect(root).toHaveCSS('--center-channel-bg', indigoBackground, {timeout: 1000});
+    await expect(root).toHaveCSS('--center-channel-bg', darkBackground, {timeout: 1000});
     await expect(otherRoot).toHaveCSS('--center-channel-bg', light);
     await page.reload();
     await channelsPage.toBeVisible();
-    await expect(root).toHaveCSS('--center-channel-bg', indigoBackground);
+    await expect(root).toHaveCSS('--center-channel-bg', darkBackground);
 
     // * Disabling the account preference restores the saved team override on both devices.
     await setSync(false);
@@ -217,8 +217,15 @@ test('Applies a scope-only theme change when disabling sync', {tag: '@display_se
  */
 test('Keeps the discard prompt for a draft reactivated by a remote save', {tag: '@display_settings'}, async ({pw}) => {
     const {user, userClient, team} = await pw.initSetup();
+    // # Save a custom light theme, so picking the (only) light preset is a real change.
     await userClient.savePreferences(user.id, [
         {user_id: user.id, category: 'display_settings', name: 'sync_theme_with_os', value: 'false'},
+        {
+            user_id: user.id,
+            category: 'light_theme',
+            name: '',
+            value: JSON.stringify({type: 'custom', centerChannelBg: '#fbf7f0'}),
+        },
     ]);
     const {page, channelsPage} = await pw.testBrowser.login(user);
     await channelsPage.goto(team.name, 'town-square');
@@ -230,17 +237,17 @@ test('Keeps the discard prompt for a draft reactivated by a remote save', {tag: 
     // # Draft a synced light theme, return to manual mode, then enable sync from another client.
     const sync = display.container.getByLabel('Sync with OS appearance');
     await sync.check();
-    const quartz = display.container
-        .getByRole('group', {name: 'Choose a light theme'})
-        .getByRole('button', {name: 'Quartz'});
-    await quartz.click();
+    const lightGroup = display.container.getByRole('group', {name: 'Choose a light theme'});
+    await lightGroup.getByRole('radio', {name: 'Premade themes'}).click();
+    const lightButton = lightGroup.getByRole('button', {name: 'Sticky Pigeon Light'});
+    await lightButton.click();
     await sync.uncheck();
     await userClient.savePreferences(user.id, [
         {user_id: user.id, category: 'display_settings', name: 'sync_theme_with_os', value: 'true'},
     ]);
 
     // * The draft is active again, so closing the editor must ask before discarding it.
-    await expect(quartz).toHaveAttribute('aria-pressed', 'true');
+    await expect(lightButton).toHaveAttribute('aria-pressed', 'true');
     await modal.closeButton.click();
     const discard = page.getByRole('button', {name: 'Yes, Discard'});
     await expect(discard).toBeVisible();
@@ -257,27 +264,27 @@ test('Updates the team theme preview while disabling sync', {tag: '@display_sett
         userClient.savePreferences(user.id, [
             {user_id: user.id, category: 'theme', name: team.id, value: JSON.stringify({type})},
         ]);
-    await setTeamTheme('Sapphire');
+    await setTeamTheme('Sticky Pigeon Dark');
     const {page, channelsPage} = await pw.testBrowser.login(user);
     await page.emulateMedia({colorScheme: 'dark'});
     await channelsPage.goto(team.name, 'town-square');
     await channelsPage.toBeVisible();
     const root = page.locator(':root');
-    await expect(root).toHaveCSS('--center-channel-bg', '#191b1f');
+    await expect(root).toHaveCSS('--center-channel-bg', '#1a212b');
 
     // # Preview manual mode without saving, then change the team preference from another client.
     const modal = await channelsPage.openSettings();
     const display = await modal.openDisplayTab();
     await display.themeEditButton.click();
     await display.container.getByLabel('Sync with OS appearance').uncheck();
-    await expect(display.container.getByRole('button', {name: 'Sapphire', pressed: true})).toBeVisible();
-    await setTeamTheme('Indigo');
+    await expect(display.container.getByRole('button', {name: 'Sticky Pigeon Dark', pressed: true})).toBeVisible();
+    await setTeamTheme('Sticky Pigeon Light');
 
     // * The page and picker agree, and cancel still restores the committed synced appearance.
-    await expect(display.container.getByRole('button', {name: 'Indigo', pressed: true})).toBeVisible();
-    await expect(root).toHaveCSS('--center-channel-bg', '#111827');
+    await expect(display.container.getByRole('button', {name: 'Sticky Pigeon Light', pressed: true})).toBeVisible();
+    await expect(root).toHaveCSS('--center-channel-bg', '#ffffff');
     await modal.closeButton.click();
     await page.getByRole('button', {name: 'Yes, Discard'}).click();
     await expect(modal.container).not.toBeVisible();
-    await expect(root).toHaveCSS('--center-channel-bg', '#191b1f');
+    await expect(root).toHaveCSS('--center-channel-bg', '#1a212b');
 });

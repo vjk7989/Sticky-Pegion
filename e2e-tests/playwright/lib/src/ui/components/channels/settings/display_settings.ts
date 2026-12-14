@@ -108,7 +108,7 @@ export default class DisplaySettings {
         await expect(this.container.locator('section', {hasText: sectionTitles[section]})).toBeVisible();
     }
 
-    async selectPremadeTheme(theme: 'Denim' | 'Sapphire' | 'Quartz' | 'Indigo' | 'Onyx') {
+    async selectPremadeTheme(theme: 'Sticky Pigeon Light' | 'Sticky Pigeon Dark') {
         await this.themeEditButton.click();
         await this.verifySectionIsExpanded('theme');
         await this.container.getByRole('checkbox', {name: 'Sync with OS appearance'}).uncheck();

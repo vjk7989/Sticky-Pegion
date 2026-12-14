@@ -2213,43 +2213,43 @@ test('caps and scrolls a long option menu above the composer chip', {tag: '@post
     }
 });
 
-// The Onyx theme, which `savePreferences` stores as the user's theme. Its centre-channel
+// The Sticky Pigeon Dark theme, which `savePreferences` stores as the user's theme. Its centre-channel
 // colours are what the chips are expected to follow.
-const ONYX = {
-    type: 'Onyx',
-    sidebarBg: '#202228',
+const STICKY_PIGEON_DARK = {
+    type: 'Sticky Pigeon Dark',
+    sidebarBg: '#000000',
     sidebarText: '#ffffff',
     sidebarUnreadText: '#ffffff',
-    sidebarTextHoverBg: '#25262a',
-    sidebarTextActiveBorder: '#4a7ce8',
+    sidebarTextHoverBg: '#333333',
+    sidebarTextActiveBorder: '#818cf8',
     sidebarTextActiveColor: '#ffffff',
-    sidebarHeaderBg: '#24272d',
+    sidebarHeaderBg: '#000000',
     sidebarHeaderTextColor: '#ffffff',
-    sidebarTeamBarBg: '#292c33',
-    onlineIndicator: '#3db887',
-    awayIndicator: '#f5ab00',
-    dndIndicator: '#d24b4e',
-    mentionBg: '#4b7ce7',
-    mentionBj: '#4b7ce7',
-    mentionColor: '#ffffff',
-    centerChannelBg: '#191b1f',
-    centerChannelColor: '#e3e4e8',
-    newMessageSeparator: '#1adbdb',
-    linkColor: '#5d89ea',
-    buttonBg: '#4a7ce8',
-    buttonColor: '#ffffff',
-    errorTextColor: '#da6c6e',
-    mentionHighlightBg: '#0d6e6e',
-    mentionHighlightLink: '#a4f4f4',
+    sidebarTeamBarBg: '#1a212b',
+    onlineIndicator: '#4ade80',
+    awayIndicator: '#fcd34d',
+    dndIndicator: '#f87171',
+    mentionBg: '#818cf8',
+    mentionBj: '#818cf8',
+    mentionColor: '#000000',
+    centerChannelBg: '#1a212b',
+    centerChannelColor: '#ffffff',
+    newMessageSeparator: '#2dd4bf',
+    linkColor: '#818cf8',
+    buttonBg: '#818cf8',
+    buttonColor: '#000000',
+    errorTextColor: '#f87171',
+    mentionHighlightBg: '#333333',
+    mentionHighlightLink: '#fcd34d',
     codeTheme: 'monokai',
 };
-const ONYX_BG = 'rgb(25, 27, 31)';
-const ONYX_COLOUR = 'rgb(227, 228, 232)';
-const onyxColourAt = (alpha: number) => `rgba(227, 228, 232, ${alpha})`;
+const DARK_BG = 'rgb(26, 33, 43)';
+const DARK_COLOUR = 'rgb(255, 255, 255)';
+const darkColourAt = (alpha: number) => `rgba(255, 255, 255, ${alpha})`;
 
 /**
  * @objective Verify the composer chips, the menus above them and the chips under a post follow
- * the user's theme: with the dark Onyx theme the text is the theme's text colour, the chip
+ * the user's theme: with the Sticky Pigeon Dark theme the text is the theme's text colour, the chip
  * background is that colour at the chip's alpha, the empty chip's dashed outline is that colour,
  * the multiuser avatar ring is the theme's background and the menus use the theme's background.
  *
@@ -2262,7 +2262,7 @@ test(
         await skipIfNoPostAttributesLicense();
         await pw.ensureFeatureFlag('PostAttributes', true);
 
-        // # Provision fields of each kind, two people for the multiuser, and switch the user to Onyx,
+        // # Provision fields of each kind, two people for the multiuser, and switch the user to Sticky Pigeon Dark,
         // # turning off the OS appearance sync new users get so the saved theme is shown
         const {adminClient, user, userClient, team} = await pw.initSetup();
         const suffix = pw.random.id();
@@ -2289,7 +2289,7 @@ test(
             await adminClient.addToTeam(team.id, bob.id);
 
             await userClient.savePreferences(user.id, [
-                {user_id: user.id, category: 'theme', name: '', value: JSON.stringify(ONYX)},
+                {user_id: user.id, category: 'theme', name: '', value: JSON.stringify(STICKY_PIGEON_DARK)},
                 {user_id: user.id, category: 'display_settings', name: 'sync_theme_with_os', value: 'false'},
             ]);
 
@@ -2329,21 +2329,21 @@ test(
 
             // * Verify the chip text is the theme's text colour, and the chip background that colour at 8%
             const levelChip = composerChip(scope, level);
-            await expect(levelChip.locator('.PostAttributeChip')).toHaveCSS('color', ONYX_COLOUR);
-            await expect(levelChip).toHaveCSS('background-color', onyxColourAt(0.08));
+            await expect(levelChip.locator('.PostAttributeChip')).toHaveCSS('color', DARK_COLOUR);
+            await expect(levelChip).toHaveCSS('background-color', darkColourAt(0.08));
 
             // * Verify the empty chip's outline is dashed in the theme's text colour (at 32%), with no fill
             const emptyChip = composerChip(scope, empty);
             await expect(emptyChip).toHaveCSS('border-top-style', 'dashed');
-            await expect(emptyChip).toHaveCSS('border-top-color', onyxColourAt(0.32));
+            await expect(emptyChip).toHaveCSS('border-top-color', darkColourAt(0.32));
             await expect(emptyChip).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
             // * Verify the multiuser avatar ring is the theme's background
             const ring = composerChip(scope, reviewers).locator('.PostAttributeChip__avatars .Avatar').nth(1);
-            expect(await ring.evaluate((element) => getComputedStyle(element).boxShadow)).toContain(ONYX_BG);
+            expect(await ring.evaluate((element) => getComputedStyle(element).boxShadow)).toContain(DARK_BG);
 
             // * Verify the menu above the chip uses the theme's background
-            await expect(menu).toHaveCSS('background-color', ONYX_BG);
+            await expect(menu).toHaveCSS('background-color', DARK_BG);
 
             // # Look at it
             await page.screenshot({path: testInfo.outputPath('dark-composer-menu.png')});
@@ -2361,10 +2361,10 @@ test(
 
             // * Verify the chips under the post follow the theme too
             const postOption = chips.getByTestId(OPTION_CHIP);
-            await expect(postOption).toHaveCSS('color', ONYX_COLOUR);
-            await expect(postOption).toHaveCSS('background-color', onyxColourAt(0.08));
+            await expect(postOption).toHaveCSS('color', DARK_COLOUR);
+            await expect(postOption).toHaveCSS('background-color', darkColourAt(0.08));
             const postRing = chips.locator('.PostAttributeChip__avatars .Avatar').nth(1);
-            expect(await postRing.evaluate((element) => getComputedStyle(element).boxShadow)).toContain(ONYX_BG);
+            expect(await postRing.evaluate((element) => getComputedStyle(element).boxShadow)).toContain(DARK_BG);
 
             await sent.screenshot({path: testInfo.outputPath('dark-post.png')});
             await testInfo.attach('dark-composer-menu', {path: testInfo.outputPath('dark-composer-menu.png')});

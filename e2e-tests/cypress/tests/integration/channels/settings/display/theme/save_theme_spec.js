@@ -32,8 +32,8 @@ describe('Settings > Display > Theme > Save', () => {
 
         // # Change to dark theme
         cy.get('#syncWithOSAppearance').uncheck({force: true});
-        cy.get('#premadeThemeIndigo').should('not.have.class', 'active').click();
-        cy.get('#premadeThemeIndigo').should('have.class', 'active');
+        cy.get('#premadeThemeStickyPigeonDark').should('not.have.class', 'active').click();
+        cy.get('#premadeThemeStickyPigeonDark').should('have.class', 'active');
 
         // # Save and close the Settings modal
         cy.uiSaveAndClose();
@@ -46,6 +46,6 @@ describe('Settings > Display > Theme > Save', () => {
         cy.get('#themeTitle', {timeout: TIMEOUTS.TWO_SEC}).should('be.visible').click();
 
         // * Verify dark theme is selected
-        cy.get('#premadeThemeIndigo').should('have.class', 'active');
+        cy.get('#premadeThemeStickyPigeonDark').should('have.class', 'active');
     });
 });

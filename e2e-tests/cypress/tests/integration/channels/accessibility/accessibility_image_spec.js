@@ -76,7 +76,7 @@ describe('Verify Accessibility Support in Different Images', () => {
 
             // * Verify the theme image has an accessible name in each OS appearance picker. Each picker
             // only lists the presets for its own appearance, so check a light and a dark preset respectively.
-            [['light', 'Denim'], ['dark', 'Onyx']].forEach(([scheme, theme]) => {
+            [['light', 'Sticky Pigeon Light'], ['dark', 'Sticky Pigeon Dark']].forEach(([scheme, theme]) => {
                 cy.findByRole('group', {name: `Choose a ${scheme} theme`}).
                     findByRole('img', {name: `${theme} theme icon`}).
                     scrollIntoView().

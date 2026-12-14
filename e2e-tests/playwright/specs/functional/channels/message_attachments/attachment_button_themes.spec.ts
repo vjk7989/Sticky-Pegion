@@ -16,7 +16,7 @@ async function postToWebhook(webhookId: string, payload: Record<string, unknown>
 }
 
 /**
- * @objective Verify interactive attachment buttons remain visible across Indigo, Onyx, and Denim themes.
+ * @objective Verify interactive attachment buttons remain visible across the Sticky Pigeon Dark and Light themes.
  */
 test(
     'MM-T5672 displays attachment buttons correctly across premade themes',
@@ -46,7 +46,7 @@ test(
         await channelsPage.goto(team.name, channel.name);
         const post = await channelsPage.getLastPost();
 
-        for (const theme of ['Indigo', 'Onyx', 'Denim'] as const) {
+        for (const theme of ['Sticky Pigeon Dark', 'Sticky Pigeon Light'] as const) {
             // # Select and save the premade theme
             const settingsModal = await channelsPage.openSettings();
             const displaySettings = await settingsModal.openDisplayTab();

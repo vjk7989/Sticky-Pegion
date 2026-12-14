@@ -248,14 +248,11 @@ test(
             - group "Choose a light theme":
               - radio "Premade themes" [checked]
               - radio "Custom theme"
-              - button "Denim" [pressed]
-              - button "Sapphire"
-              - button "Quartz"
+              - button "Sticky Pigeon Light" [pressed]
             - group "Choose a dark theme":
               - radio "Premade themes" [checked]
               - radio "Custom theme"
-              - button "Indigo"
-              - button "Onyx" [pressed]
+              - button "Sticky Pigeon Dark" [pressed]
           - separator
           - alert
           - button "Save"
