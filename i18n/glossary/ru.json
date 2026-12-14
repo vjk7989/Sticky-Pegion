@@ -2,6 +2,9 @@
   "Mattermost": {
     "target": "Mattermost"
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Keep in English. Some legacy strings translate edition names (e.g. 'Командная редакция' for Team Edition); do not follow that pattern."

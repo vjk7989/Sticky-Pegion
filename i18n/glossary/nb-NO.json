@@ -3,6 +3,9 @@
     "target": "Mattermost",
     "note": "Brand name; never translate. Compounds take a hyphen: 'Mattermost-serveren', 'Mattermost-teamet'."
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Keep in English. The legacy 'Enterprise versjon' (about.teamEditiont1) is not to be followed."

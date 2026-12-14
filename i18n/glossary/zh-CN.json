@@ -2,6 +2,9 @@
   "Mattermost": {
     "target": "Mattermost"
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Product edition name; existing zh-CN UI sometimes says 企业版 in marketing copy, but keep the edition name in English."

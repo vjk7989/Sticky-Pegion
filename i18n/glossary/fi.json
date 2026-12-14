@@ -3,6 +3,9 @@
     "target": "Mattermost",
     "note": "Inflect with a hyphen/colon only when unavoidable: 'Mattermostin', 'Mattermostissa' are fine as the name ends in a consonant."
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition"
   },

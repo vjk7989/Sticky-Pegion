@@ -4,6 +4,11 @@
     "partOfSpeech": "noun",
     "doNotTranslate": true
   },
+  "Sticky Pigeon": {
+    "definition": "Product name of this application.",
+    "partOfSpeech": "noun",
+    "doNotTranslate": true
+  },
   "Enterprise Edition": {
     "definition": "Name of the commercial, licensed edition of the Mattermost server.",
     "partOfSpeech": "noun",

@@ -3,6 +3,9 @@
     "target": "Mattermost",
     "note": "Brand name; never translate. Declined with a hyphen in the existing catalog ('Mattermost-a', 'Mattermost-u'); prefer rephrasing to avoid declension."
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Keep in English. The existing catalog once renders it 'Izdanje za poduzeća' (about.teamEditiont1) — do not follow that."

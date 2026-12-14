@@ -3,6 +3,9 @@
     "target": "Mattermost",
     "note": "Brand name; keep uninflected in all cases (v Mattermost, do Mattermost). A few legacy strings decline it ('Mattermostu') — avoid."
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Keep in English. Existing catalog once renders it as 'Enterprise edice' (about dialog); do not translate the edition name."

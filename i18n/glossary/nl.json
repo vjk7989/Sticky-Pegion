@@ -2,6 +2,9 @@
   "Mattermost": {
     "target": "Mattermost"
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Product name; existing strings occasionally show 'Enterprise editie' but keep the English edition name."

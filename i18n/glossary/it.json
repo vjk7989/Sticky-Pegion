@@ -2,6 +2,9 @@
   "Mattermost": {
     "target": "Mattermost"
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Legacy webapp string 'Edizione squadra' exists for Team Edition, but edition names are product names; keep in English."

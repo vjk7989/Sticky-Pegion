@@ -2,6 +2,9 @@
   "Mattermost": {
     "target": "Mattermost"
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Keep in English. Existing translations sometimes render it as 'Enterprise версія'; prefer the untranslated product name."

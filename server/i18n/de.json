@@ -85,7 +85,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "Deine Mattermost E-Mail-Einrichtung scheint korrekt zu sein!"
+    "translation": "Deine Sticky Pigeon E-Mail-Einrichtung scheint korrekt zu sein!"
   },
   {
     "id": "api.admin.test_email.missing_server",
@@ -97,7 +97,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - E-Mail-Einstellungen überprüfen"
+    "translation": "Sticky Pigeon - E-Mail-Einstellungen überprüfen"
   },
   {
     "id": "api.admin.test_s3.missing_s3_bucket",
@@ -341,7 +341,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Eine E-Mail-Einladung zu deinem Mattermost-Team senden"
+    "translation": "Eine E-Mail-Einladung zu deinem Sticky Pigeon-Team senden"
   },
   {
     "id": "api.command.invite_people.email_invitations_off",
@@ -616,7 +616,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Zeige Mattermost-Hilfemeldung"
+    "translation": "Zeige Sticky Pigeon-Hilfemeldung"
   },
   {
     "id": "api.command_help.name",
@@ -723,7 +723,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "Von Mattermost abmelden"
+    "translation": "Von Sticky Pigeon abmelden"
   },
   {
     "id": "api.command_logout.name",
@@ -1716,7 +1716,7 @@
   },
   {
     "id": "api.templates.post_body.button",
-    "translation": "Antworte in Mattermost"
+    "translation": "Antworte in Sticky Pigeon"
   },
   {
     "id": "api.templates.reset_body.button",
@@ -1772,7 +1772,7 @@
   },
   {
     "id": "api.templates.verify_body.info",
-    "translation": "Diese E-Mail-Adresse wurde verwendet um ein Konto bei Mattermost anzulegen."
+    "translation": "Diese E-Mail-Adresse wurde verwendet um ein Konto bei Sticky Pigeon anzulegen."
   },
   {
     "id": "api.templates.verify_body.title",
@@ -1792,7 +1792,7 @@
   },
   {
     "id": "api.templates.welcome_body.info",
-    "translation": "Diese E-Mail-Adresse wurde verwendet, um ein Mattermost Konto zu erstellen."
+    "translation": "Diese E-Mail-Adresse wurde verwendet, um ein Sticky Pigeon Konto zu erstellen."
   },
   {
     "id": "api.templates.welcome_body.title",
@@ -2920,7 +2920,7 @@
   },
   {
     "id": "ent.elasticsearch.test_config.license.error",
-    "translation": "Deine Mattermost-Lizenz unterstützt keine indizierte Suche."
+    "translation": "Deine Sticky Pigeon-Lizenz unterstützt keine indizierte Suche."
   },
   {
     "id": "ent.elasticsearch.test_config.reenter_password",
@@ -2964,7 +2964,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "Dein AD/LDAP-Konto hat keine Berechtigung diesen Mattermost-Server zu benutzen. Bitte deinen Systemadministrator den AD/LDAP-Benutzerfilter zu überprüfen."
+    "translation": "Dein AD/LDAP-Konto hat keine Berechtigung diesen Sticky Pigeon-Server zu benutzen. Bitte deinen Systemadministrator den AD/LDAP-Benutzerfilter zu überprüfen."
   },
   {
     "id": "ent.ldap.do_login.user_not_registered.app_error",
@@ -2984,7 +2984,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Fehler beim Suchen von Benutzern im AD/LDAP. Prüfe, ob sich der Mattermost-Server mit deinem AD/LDAP-Server verbinden kann und versuche es erneut."
+    "translation": "Fehler beim Suchen von Benutzern im AD/LDAP. Prüfe, ob sich der Sticky Pigeon-Server mit deinem AD/LDAP-Server verbinden kann und versuche es erneut."
   },
   {
     "id": "ent.ldap.validate_filter.app_error",
@@ -3028,7 +3028,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Benutzername wird bereits von einem anderen Mattermost-Benutzer verwendet."
+    "translation": "Benutzername wird bereits von einem anderen Sticky Pigeon-Benutzer verwendet."
   },
   {
     "id": "ent.saml.attribute.app_error",
@@ -4240,7 +4240,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "Die Nutzungsbedingungen von GitLab haben sich geändert. Bitte gehe zu {{.URL}} um sie zu akzeptieren und versuche dann, dich erneut an Mattermost anzumelden."
+    "translation": "Die Nutzungsbedingungen von GitLab haben sich geändert. Bitte gehe zu {{.URL}} um sie zu akzeptieren und versuche dann, dich erneut an Sticky Pigeon anzumelden."
   },
   {
     "id": "plugin.api.update_user_status.bad_status",
@@ -4448,11 +4448,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Diese Version deines Browsers wird von Mattermost nicht mehr unterstützt"
+    "translation": "Diese Version deines Browsers wird von Sticky Pigeon nicht mehr unterstützt"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Dieser Browser wird von Mattermost nicht mehr unterstützt"
+    "translation": "Dieser Browser wird von Sticky Pigeon nicht mehr unterstützt"
   },
   {
     "id": "web.error.unsupported_browser.min_os_version.windows",
@@ -4496,7 +4496,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Lade die Mattermost-App herunter oder verwende einen unterstützten Browser für ein besseres Benutzererlebnis."
+    "translation": "Lade die Sticky Pigeon-App herunter oder verwende einen unterstützten Browser für ein besseres Benutzererlebnis."
   },
   {
     "id": "web.error.unsupported_browser.download",
@@ -5324,7 +5324,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Bitte füge mich den Teams und Kanälen hinzu, mit denen ich interagieren soll. Um dies zu tun, verwende den Browser oder die Mattermost-Desktop-App."
+    "translation": "Bitte füge mich den Teams und Kanälen hinzu, mit denen ich interagieren soll. Um dies zu tun, verwende den Browser oder die Sticky Pigeon-Desktop-App."
   },
   {
     "id": "app.reaction.save.save.app_error",
@@ -6324,7 +6324,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "Einladung von einer externen Mattermost-Instanz akzeptieren"
+    "translation": "Einladung von einer externen Sticky Pigeon-Instanz akzeptieren"
   },
   {
     "id": "api.command_custom_status.name",
@@ -6388,7 +6388,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "Lädt eine externe Mattermost Instanz zum aktuellen geteilten Kanal ein"
+    "translation": "Lädt eine externe Sticky Pigeon Instanz zum aktuellen geteilten Kanal ein"
   },
   {
     "id": "api.command_share.invitation_sent",
@@ -6408,7 +6408,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "Teilt den aktuellen Kanal mit einer externen Mattermost Instanz."
+    "translation": "Teilt den aktuellen Kanal mit einer externen Sticky Pigeon Instanz."
   },
   {
     "id": "api.command_share.could_not_uninvite.error",
@@ -6512,7 +6512,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "Sende die folgende AES 256-bit verschlüsselte Einladung zu einem externen Mattermost Systemadmin zusammen mit dem Passwort. Diese werden den `{{.Command}}` Slash-Befehl verwenden um die Einladung zu akzeptieren.\n\n```\n{{.Invitation}}\n```\n\n**Sicherstellen, dass die sichere Verbindung deine Mattermost Instanz über {{.SiteURL}} erreicht. **"
+    "translation": "Sende die folgende AES 256-bit verschlüsselte Einladung zu einem externen Sticky Pigeon Systemadmin zusammen mit dem Passwort. Diese werden den `{{.Command}}` Slash-Befehl verwenden um die Einladung zu akzeptieren.\n\n```\n{{.Invitation}}\n```\n\n**Sicherstellen, dass die sichere Verbindung deine Sticky Pigeon Instanz über {{.SiteURL}} erreicht. **"
   },
   {
     "id": "api.command_remote.invite_password.help",
@@ -6679,7 +6679,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Mattermost öffnen"
+    "translation": "Sticky Pigeon öffnen"
   },
   {
     "id": "api.custom_status.recent_custom_statuses.delete.app_error",
@@ -6811,7 +6811,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "Lade zu sicheren Verbindungen zur Kommunikation zwischen verschiedene Mattermost Instanzen ein."
+    "translation": "Lade zu sicheren Verbindungen zur Kommunikation zwischen verschiedene Sticky Pigeon Instanzen ein."
   },
   {
     "id": "api.admin.saml.failure_reset_authdata_to_email.app_error",
@@ -6899,7 +6899,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "Dein Mattermost Abonnement steht zur Erneuerung an"
+    "translation": "Dein Sticky Pigeon Abonnement steht zur Erneuerung an"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -6907,7 +6907,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Was ist Mattermost?"
+    "translation": "Was ist Sticky Pigeon?"
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -6915,11 +6915,11 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost ist eine flexible, Open Source basierte, Plattform zum Austausch von Nachrichten, die sichere Zusammenarbeit in Teams erlaubt."
+    "translation": "Sticky Pigeon ist eine flexible, Open Source basierte, Plattform zum Austausch von Nachrichten, die sichere Zusammenarbeit in Teams erlaubt."
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Starte die Zusammenarbeit mit deinem Team auf Mattermost"
+    "translation": "Starte die Zusammenarbeit mit deinem Team auf Sticky Pigeon"
   },
   {
     "id": "api.templates.email_us_anytime_at",
@@ -6979,11 +6979,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Die Mattermost App runterladen"
+    "translation": "Die Sticky Pigeon App runterladen"
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Mattermost öffnen"
+    "translation": "Sticky Pigeon öffnen"
   },
   {
     "id": "api.templates.cloud_welcome_email.app_market_place",
@@ -7307,7 +7307,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Anmelden bei Mattermost"
+    "translation": "Anmelden bei Sticky Pigeon"
   },
   {
     "id": "app.notification.footer.info",
@@ -8043,7 +8043,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost ist eine Open Source Plattform für sicher Kommunikation, Zusammenarbeit und Koordination von Aufgaben über Werkzeuge und Teams hinweg.\nMattermost besteht aus zwei Hauptwerkzeugen:\n\n**Channels** - Bleibe mit deinem Team in Verbindung mit 1:1- und Gruppen-Nachrichten.\n**[Playbooks](/playbooks)** - Erstelle und konfiguriere wiederholbare Prozesse um spezifische und vorhersagbare Ergebnisse zu bekommen.\n\n[Zeige Dokumentation und Anleitungen]({{.HelpLink}})"
+    "translation": "Sticky Pigeon ist eine Open Source Plattform für sicher Kommunikation, Zusammenarbeit und Koordination von Aufgaben über Werkzeuge und Teams hinweg.\nSticky Pigeon besteht aus zwei Hauptwerkzeugen:\n\n**Channels** - Bleibe mit deinem Team in Verbindung mit 1:1- und Gruppen-Nachrichten.\n**[Playbooks](/playbooks)** - Erstelle und konfiguriere wiederholbare Prozesse um spezifische und vorhersagbare Ergebnisse zu bekommen.\n\n[Zeige Dokumentation und Anleitungen]({{.HelpLink}})"
   },
   {
     "id": "app.notify_admin.send_notification_post.app_error",
@@ -8251,7 +8251,7 @@
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Dienst nur in der Mattermost Enterprise Edition verfügbar"
+    "translation": "Dienst nur in der Sticky Pigeon Enterprise Edition verfügbar"
   },
   {
     "id": "api.system.logs.invalidFilter",
@@ -8987,7 +8987,7 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Die Interaktionen mit dem Mattermost-Kundenportal wurden vom Systemadministrator deaktiviert."
+    "translation": "Die Interaktionen mit dem Sticky Pigeon-Kundenportal wurden vom Systemadministrator deaktiviert."
   },
   {
     "id": "api.channel.bookmark.channel_bookmark.license.error",
@@ -9135,7 +9135,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Die automatische Vervollständigung von Kanälen kann nicht aktiviert werden, da das Schema des Kanal-Index veraltet ist. Es wird empfohlen, den Kanal-Index neu zu erstellen. Weitere Informationen findest du im Mattermost Changelog"
+    "translation": "Die automatische Vervollständigung von Kanälen kann nicht aktiviert werden, da das Schema des Kanal-Index veraltet ist. Es wird empfohlen, den Kanal-Index neu zu erstellen. Weitere Informationen findest du im Sticky Pigeon Changelog"
   },
   {
     "id": "ent.elasticsearch.purge_index.delete_failed",
@@ -10609,7 +10609,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Diese E-Mail wurde an dich geschickt, weil jemand einen Link zum Anmelden bei Mattermost angefordert hat. Wenn du diesen nicht angefordert hast, kannst du diese E-Mail getrost ignorieren."
+    "translation": "Diese E-Mail wurde an dich geschickt, weil jemand einen Link zum Anmelden bei Sticky Pigeon angefordert hat. Wenn du diesen nicht angefordert hast, kannst du diese E-Mail getrost ignorieren."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -10621,7 +10621,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Melde dich bei Mattermost an"
+    "translation": "Melde dich bei Sticky Pigeon an"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -10837,7 +10837,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Dein Konto ist noch nicht vollständig eingerichtet. Bitte melde dich zuerst über das Web oder die Desktop App bei Mattermost an."
+    "translation": "Dein Konto ist noch nicht vollständig eingerichtet. Bitte melde dich zuerst über das Web oder die Desktop App bei Sticky Pigeon an."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -11973,7 +11973,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Sprich mit einem Mattermost-Experten</a>, um Hilfe zu Tarifen und Verlängerungsoptionen zu erhalten."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Sprich mit einem Sticky Pigeon-Experten</a>, um Hilfe zu Tarifen und Verlängerungsoptionen zu erhalten."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -11985,7 +11985,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "Deine {{.SkuName}}-Lizenz für <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> läuft in {{.Days}} Tagen ab. Wir hoffen, dass du die sichere, unternehmenskritische Zusammenarbeit genießt, die Mattermost ermöglicht."
+    "translation": "Deine {{.SkuName}}-Lizenz für <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> läuft in {{.Days}} Tagen ab. Wir hoffen, dass du die sichere, unternehmenskritische Zusammenarbeit genießt, die Sticky Pigeon ermöglicht."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -11993,7 +11993,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Ihre Mattermost-Lizenz ist abgelaufen"
+    "translation": "Ihre Sticky Pigeon-Lizenz ist abgelaufen"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -12001,7 +12001,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Bitte verlängere deine Lizenz jetzt, um weiterhin den vollen Funktionsumfang von Mattermost nutzen zu können."
+    "translation": "Bitte verlängere deine Lizenz jetzt, um weiterhin den vollen Funktionsumfang von Sticky Pigeon nutzen zu können."
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -12543,7 +12543,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Der direkte Download von Exporten ist nur in Mattermost Cloud verfügbar."
+    "translation": "Der direkte Download von Exporten ist nur in Sticky Pigeon Cloud verfügbar."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -13443,7 +13443,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "Der Bild-Proxy-Typ 'atmos/camo' wurde in Mattermost v12.0 entfernt. Setze ImageProxySettings.ImageProxyType auf 'local' oder setze ImageProxySettings.Enable auf false, um den Bild-Proxy zu deaktivieren."
+    "translation": "Der Bild-Proxy-Typ 'atmos/camo' wurde in Sticky Pigeon v12.0 entfernt. Setze ImageProxySettings.ImageProxyType auf 'local' oder setze ImageProxySettings.Enable auf false, um den Bild-Proxy zu deaktivieren."
   },
   {
     "id": "model.config.is_valid.azure_auth_mode.app_error",
@@ -14247,7 +14247,7 @@
   },
   {
     "id": "health.reason.rule_panicked",
-    "translation": "Die Prüfung ist unerwartet fehlgeschlagen und konnte nicht abgeschlossen werden. Dies ist ein Fehler: Melde ihn zusammen mit den Serverprotokollen aus diesem Zeitraum an Mattermost."
+    "translation": "Die Prüfung ist unerwartet fehlgeschlagen und konnte nicht abgeschlossen werden. Dies ist ein Fehler: Melde ihn zusammen mit den Serverprotokollen aus diesem Zeitraum an Sticky Pigeon."
   },
   {
     "id": "health.reason.stats_unavailable",
@@ -14283,11 +14283,11 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "`push-test.mattermost.com` ist der Test-Push-Proxy von Mattermost. Er hat kein SLA, einen begrenzten Durchsatz und ist nicht für den Produktivbetrieb vorgesehen. Die Zustellung mobiler Push-Benachrichtigungen ist über kleine Tests hinaus unzuverlässig."
+    "translation": "`push-test.mattermost.com` ist der Test-Push-Proxy von Sticky Pigeon. Er hat kein SLA, einen begrenzten Durchsatz und ist nicht für den Produktivbetrieb vorgesehen. Die Zustellung mobiler Push-Benachrichtigungen ist über kleine Tests hinaus unzuverlässig."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Richte `PushNotificationServer` auf einen produktiven Push-Proxy aus: einen selbst gehosteten Mattermost Push Proxy, der deine eigenen Builds der mobilen Apps bedient."
+    "translation": "Richte `PushNotificationServer` auf einen produktiven Push-Proxy aus: einen selbst gehosteten Sticky Pigeon Push Proxy, der deine eigenen Builds der mobilen Apps bedient."
   },
   {
     "id": "health.rule.push_test_proxy.title",
@@ -14311,7 +14311,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Stelle Mattermost auf HTTPS um und ändere die Seiten-URL auf die `https://`-Adresse."
+    "translation": "Stelle Sticky Pigeon auf HTTPS um und ändere die Seiten-URL auf die `https://`-Adresse."
   },
   {
     "id": "health.rule.site_url_http.title",
@@ -14526,7 +14526,7 @@
   },
   {
     "id": "app.admin.get_latest_version.disabled.app_error",
-    "translation": "Die Suche nach der neuesten Mattermost-Version ist deaktiviert. Aktiviere dazu „Auf Sicherheits- und Versionsupdates prüfen“."
+    "translation": "Die Suche nach der neuesten Sticky Pigeon-Version ist deaktiviert. Aktiviere dazu „Auf Sicherheits- und Versionsupdates prüfen“."
   },
   {
     "id": "app.channel.get_channel_admins.app_error",
@@ -15025,11 +15025,11 @@
   },
   {
     "id": "health.rule.bind_privileged_port.message",
-    "translation": "`ServiceSettings.ListenAddress` bindet Port `{{.port}}`, der unter 1024 liegt. Unter Linux kann ein Mattermost-Server, der nicht als root läuft, diesen Port nur über die Datei-Capability `CAP_NET_BIND_SERVICE` seiner Binärdatei binden. Ein Paket-Upgrade ersetzt die Binärdatei und entfernt diese Capability, sodass der Server nach dem nächsten Upgrade mit \"bind: permission denied\" nicht starten kann. Die Konfiguration kann nicht zeigen, wie die Capability gewährt wird, daher bleibt diese Warnung bestehen, auch wenn du sie über die systemd-Unit gewährst."
+    "translation": "`ServiceSettings.ListenAddress` bindet Port `{{.port}}`, der unter 1024 liegt. Unter Linux kann ein Sticky Pigeon-Server, der nicht als root läuft, diesen Port nur über die Datei-Capability `CAP_NET_BIND_SERVICE` seiner Binärdatei binden. Ein Paket-Upgrade ersetzt die Binärdatei und entfernt diese Capability, sodass der Server nach dem nächsten Upgrade mit \"bind: permission denied\" nicht starten kann. Die Konfiguration kann nicht zeigen, wie die Capability gewährt wird, daher bleibt diese Warnung bestehen, auch wenn du sie über die systemd-Unit gewährst."
   },
   {
     "id": "health.rule.bind_privileged_port.remediation",
-    "translation": "Füge `AmbientCapabilities=CAP_NET_BIND_SERVICE` zur systemd-Unit von Mattermost hinzu, damit die Capability Upgrades übersteht, oder führe nach jedem Upgrade `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` erneut aus. Alternativ kannst du einen Reverse-Proxy vor Mattermost schalten und Mattermost an einen hohen Port wie `8065` binden."
+    "translation": "Füge `AmbientCapabilities=CAP_NET_BIND_SERVICE` zur systemd-Unit von Sticky Pigeon hinzu, damit die Capability Upgrades übersteht, oder führe nach jedem Upgrade `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` erneut aus. Alternativ kannst du einen Reverse-Proxy vor Sticky Pigeon schalten und Sticky Pigeon an einen hohen Port wie `8065` binden."
   },
   {
     "id": "health.rule.bind_privileged_port.title",
@@ -15073,7 +15073,7 @@
   },
   {
     "id": "health.rule.cluster_lru_cache.message",
-    "translation": "Bei {{.users}} registrierten Benutzern im HA-Betrieb bedeutet der standardmäßige In-Memory-LRU-Cache, dass jeder Knoten eine eigene Kopie verwaltet und Gossip zur Invalidierung nutzt. Mattermost empfiehlt Redis ab 100.000 Benutzern, um den Datenverkehr für die Cache-Invalidierung in dieser Größenordnung zu reduzieren."
+    "translation": "Bei {{.users}} registrierten Benutzern im HA-Betrieb bedeutet der standardmäßige In-Memory-LRU-Cache, dass jeder Knoten eine eigene Kopie verwaltet und Gossip zur Invalidierung nutzt. Sticky Pigeon empfiehlt Redis ab 100.000 Benutzern, um den Datenverkehr für die Cache-Invalidierung in dieser Größenordnung zu reduzieren."
   },
   {
     "id": "health.rule.cluster_lru_cache.remediation",
@@ -15085,7 +15085,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled.message",
-    "translation": "Mit {{.users}} registrierten Benutzern läuft dieser Server auf einem einzelnen Knoten ohne Hochverfügbarkeit. Die Referenzarchitekturen von Mattermost empfehlen Hochverfügbarkeit ab mehr als 200 Benutzern. Plane sie daher ein, bevor ein Knotenausfall oder ein Upgrade den Arbeitsbereich offline nimmt."
+    "translation": "Mit {{.users}} registrierten Benutzern läuft dieser Server auf einem einzelnen Knoten ohne Hochverfügbarkeit. Die Referenzarchitekturen von Sticky Pigeon empfehlen Hochverfügbarkeit ab mehr als 200 Benutzern. Plane sie daher ein, bevor ein Knotenausfall oder ein Upgrade den Arbeitsbereich offline nimmt."
   },
   {
     "id": "health.rule.cluster_not_enabled.remediation",
@@ -15097,7 +15097,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.message",
-    "translation": "Mit {{.users}} registrierten Benutzern läuft dieser Server auf einem einzelnen Knoten ohne Hochverfügbarkeit. Jeder Knotenausfall, jeder Neustart und jedes Upgrade nimmt den gesamten Arbeitsbereich offline. Die Referenzarchitekturen von Mattermost setzen in dieser Größenordnung Hochverfügbarkeit voraus."
+    "translation": "Mit {{.users}} registrierten Benutzern läuft dieser Server auf einem einzelnen Knoten ohne Hochverfügbarkeit. Jeder Knotenausfall, jeder Neustart und jedes Upgrade nimmt den gesamten Arbeitsbereich offline. Die Referenzarchitekturen von Sticky Pigeon setzen in dieser Größenordnung Hochverfügbarkeit voraus."
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.remediation",
@@ -15137,7 +15137,7 @@
   },
   {
     "id": "health.rule.cluster_version_skew.title",
-    "translation": "Mehrere Mattermost-Versionen im Cluster erkannt"
+    "translation": "Mehrere Sticky Pigeon-Versionen im Cluster erkannt"
   },
   {
     "id": "health.rule.compliance_no_dir.message",
@@ -15229,7 +15229,7 @@
   },
   {
     "id": "health.rule.db_postgres_unsupported.message",
-    "translation": "PostgreSQL `{{.version}}` liegt unter der minimal unterstützten Version `{{.minimum}}`. Mattermost startet zwar weiterhin damit, aber nicht unterstützte Versionen können zu unerwartetem Verhalten führen. Aktualisiere auf PostgreSQL `{{.minimum}}` oder neuer."
+    "translation": "PostgreSQL `{{.version}}` liegt unter der minimal unterstützten Version `{{.minimum}}`. Sticky Pigeon startet zwar weiterhin damit, aber nicht unterstützte Versionen können zu unerwartetem Verhalten führen. Aktualisiere auf PostgreSQL `{{.minimum}}` oder neuer."
   },
   {
     "id": "health.rule.db_postgres_unsupported.remediation",
@@ -15313,7 +15313,7 @@
   },
   {
     "id": "health.rule.env_unsupported_os.message",
-    "translation": "Der Server läuft auf `{{.os}}`. Mattermost unterstützt für den Produktivbetrieb Linux; andere Betriebssysteme eignen sich nur für die Entwicklung."
+    "translation": "Der Server läuft auf `{{.os}}`. Sticky Pigeon unterstützt für den Produktivbetrieb Linux; andere Betriebssysteme eignen sich nur für die Entwicklung."
   },
   {
     "id": "health.rule.env_unsupported_os.remediation",
@@ -15409,7 +15409,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_new",
-    "translation": "{{.backend}} `{{.version}}` ist neuer als die unterstützten Hauptversionen ({{.min}} bis {{.max}}). Aktualisiere Mattermost auf eine Version, die sie unterstützt, oder setze den Such-Cluster auf eine unterstützte Version zurück."
+    "translation": "{{.backend}} `{{.version}}` ist neuer als die unterstützten Hauptversionen ({{.min}} bis {{.max}}). Aktualisiere Sticky Pigeon auf eine Version, die sie unterstützt, oder setze den Such-Cluster auf eine unterstützte Version zurück."
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_old",
@@ -15425,7 +15425,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.remediation",
-    "translation": "Betreibe eine Hauptversion des Such-Clusters, die diese Mattermost-Version unterstützt."
+    "translation": "Betreibe eine Hauptversion des Such-Clusters, die diese Sticky Pigeon-Version unterstützt."
   },
   {
     "id": "health.rule.es_version_unsupported.title",
@@ -15449,7 +15449,7 @@
   },
   {
     "id": "health.rule.filestore_disk_full.remediation",
-    "translation": "Vergrößere sofort das Volume oder entferne nicht zugehörige Daten aus seinem Dateisystem; lösche keine von Mattermost verwalteten Dateien manuell aus `FileSettings.Directory`. Halte mindestens 10 % oder 10 GiB frei, und nie weniger als 1 GiB."
+    "translation": "Vergrößere sofort das Volume oder entferne nicht zugehörige Daten aus seinem Dateisystem; lösche keine von Sticky Pigeon verwalteten Dateien manuell aus `FileSettings.Directory`. Halte mindestens 10 % oder 10 GiB frei, und nie weniger als 1 GiB."
   },
   {
     "id": "health.rule.filestore_disk_full.title",
@@ -15461,7 +15461,7 @@
   },
   {
     "id": "health.rule.filestore_disk_low.remediation",
-    "translation": "Vergrößere das Volume oder entferne nicht zugehörige Daten aus seinem Dateisystem; lösche keine von Mattermost verwalteten Dateien manuell aus `FileSettings.Directory`. Halte mindestens 10 % oder 10 GiB frei, und nie weniger als 1 GiB."
+    "translation": "Vergrößere das Volume oder entferne nicht zugehörige Daten aus seinem Dateisystem; lösche keine von Sticky Pigeon verwalteten Dateien manuell aus `FileSettings.Directory`. Halte mindestens 10 % oder 10 GiB frei, und nie weniger als 1 GiB."
   },
   {
     "id": "health.rule.filestore_disk_low.title",
@@ -15473,7 +15473,7 @@
   },
   {
     "id": "health.rule.filestore_local_in_cluster.remediation",
-    "translation": "Führe auf jedem App-Knoten `findmnt` mit dem Pfad aus `FileSettings.Directory` aus. Ein relativer Pfad wird relativ zum Arbeitsverzeichnis von Mattermost aufgelöst, meist `/opt/mattermost`. Jeder Knoten muss dieselbe entfernte Quelle anzeigen, und der Mattermost-Benutzer muss dort lesen und schreiben können. Wenn das Verzeichnis kein gemeinsam genutzter Mount ist, verschiebe es auf einen solchen oder stelle `FileSettings.DriverName` auf `amazons3` um."
+    "translation": "Führe auf jedem App-Knoten `findmnt` mit dem Pfad aus `FileSettings.Directory` aus. Ein relativer Pfad wird relativ zum Arbeitsverzeichnis von Sticky Pigeon aufgelöst, meist `/opt/mattermost`. Jeder Knoten muss dieselbe entfernte Quelle anzeigen, und der Sticky Pigeon-Benutzer muss dort lesen und schreiben können. Wenn das Verzeichnis kein gemeinsam genutzter Mount ist, verschiebe es auf einen solchen oder stelle `FileSettings.DriverName` auf `amazons3` um."
   },
   {
     "id": "health.rule.filestore_local_in_cluster.title",
@@ -15513,7 +15513,7 @@
   },
   {
     "id": "health.rule.filestore_unreachable.remediation",
-    "translation": "Prüfe die Dateispeicher-Einstellungen und verwende dann „Verbindung testen“ unter Systemkonsole > Umgebung > Dateispeicher. Prüfe bei lokalem Speicher, ob `FileSettings.Directory` existiert und der Mattermost-Benutzer darin schreiben kann. Prüfe bei Amazon S3 den Bucket, den Endpunkt und die Anmeldedaten."
+    "translation": "Prüfe die Dateispeicher-Einstellungen und verwende dann „Verbindung testen“ unter Systemkonsole > Umgebung > Dateispeicher. Prüfe bei lokalem Speicher, ob `FileSettings.Directory` existiert und der Sticky Pigeon-Benutzer darin schreiben kann. Prüfe bei Amazon S3 den Bucket, den Endpunkt und die Anmeldedaten."
   },
   {
     "id": "health.rule.filestore_unreachable.title",
@@ -15565,7 +15565,7 @@
   },
   {
     "id": "health.rule.ldap_id_is_email.message",
-    "translation": "`IdAttribute` ist `{{.attribute}}`. Mattermost verknüpft jedes Konto über dieses Attribut mit seinem Verzeichniseintrag. Ändert sich daher die E-Mail-Adresse eines Benutzers (Heirat, Umfirmierung, Abteilungswechsel), bricht die Verknüpfung, und der Benutzer kann sein bestehendes Konto nicht mehr erreichen."
+    "translation": "`IdAttribute` ist `{{.attribute}}`. Sticky Pigeon verknüpft jedes Konto über dieses Attribut mit seinem Verzeichniseintrag. Ändert sich daher die E-Mail-Adresse eines Benutzers (Heirat, Umfirmierung, Abteilungswechsel), bricht die Verknüpfung, und der Benutzer kann sein bestehendes Konto nicht mehr erreichen."
   },
   {
     "id": "health.rule.ldap_id_is_email.remediation",
@@ -15609,7 +15609,7 @@
   },
   {
     "id": "health.rule.ldap_probe_failed.remediation",
-    "translation": "Prüfe die Fehlerdetails und bestätige dann `LdapServer`, `LdapPort`, `ConnectionSecurity` und die Bind-Anmeldedaten sowie, dass die Mattermost-Server den LDAP-Server erreichen können. Verwende „Verbindung testen“ auf der AD/LDAP-Seite, um erneut zu prüfen."
+    "translation": "Prüfe die Fehlerdetails und bestätige dann `LdapServer`, `LdapPort`, `ConnectionSecurity` und die Bind-Anmeldedaten sowie, dass die Sticky Pigeon-Server den LDAP-Server erreichen können. Verwende „Verbindung testen“ auf der AD/LDAP-Seite, um erneut zu prüfen."
   },
   {
     "id": "health.rule.ldap_probe_failed.title",
@@ -15629,11 +15629,11 @@
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.message",
-    "translation": "{{.users}} aktive Benutzerkonten werden manuell verwaltet. Mattermost empfiehlt Single Sign-On, sobald ein Arbeitsbereich mehr als 100 Benutzer hat: Manuelle Kontoverwaltung führt in dieser Größenordnung zu veralteten Konten, verzögertem Onboarding und lückenhaftem Offboarding, die jeweils ein Sicherheits- und Lizenzierungsrisiko darstellen."
+    "translation": "{{.users}} aktive Benutzerkonten werden manuell verwaltet. Sticky Pigeon empfiehlt Single Sign-On, sobald ein Arbeitsbereich mehr als 100 Benutzer hat: Manuelle Kontoverwaltung führt in dieser Größenordnung zu veralteten Konten, verzögertem Onboarding und lückenhaftem Offboarding, die jeweils ein Sicherheits- und Lizenzierungsrisiko darstellen."
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.remediation",
-    "translation": "Verbinde Mattermost mit deinem Identitätsanbieter: AD/LDAP, wenn du einen Verzeichnisdienst betreibst, andernfalls SAML oder OpenID Connect."
+    "translation": "Verbinde Sticky Pigeon mit deinem Identitätsanbieter: AD/LDAP, wenn du einen Verzeichnisdienst betreibst, andernfalls SAML oder OpenID Connect."
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.title",
@@ -15641,11 +15641,11 @@
   },
   {
     "id": "health.rule.ldap_skip_cert.message",
-    "translation": "Mattermost überprüft das TLS-Zertifikat des LDAP-Servers nicht, daher sind Verbindungen zum Verzeichnis anfällig für Man-in-the-Middle-Angriffe. Das ist nur für Entwicklung und Tests akzeptabel."
+    "translation": "Sticky Pigeon überprüft das TLS-Zertifikat des LDAP-Servers nicht, daher sind Verbindungen zum Verzeichnis anfällig für Man-in-the-Middle-Angriffe. Das ist nur für Entwicklung und Tests akzeptabel."
   },
   {
     "id": "health.rule.ldap_skip_cert.remediation",
-    "translation": "Installiere die CA-Kette des LDAP-Servers auf den Mattermost-Servern und setze `SkipCertificateVerification` auf `false`."
+    "translation": "Installiere die CA-Kette des LDAP-Servers auf den Sticky Pigeon-Servern und setze `SkipCertificateVerification` auf `false`."
   },
   {
     "id": "health.rule.ldap_skip_cert.title",
@@ -15761,7 +15761,7 @@
   },
   {
     "id": "health.rule.metrics_off.message",
-    "translation": "Mattermost zeichnet keine Leistungsmetriken auf, etwa Datenbankverbindungen, Anfragelatenz und Serverlast. Ohne sie gibt es keinen Verlauf, auf den du zurückblicken kannst, wenn Benutzer Langsamkeit melden, und nichts, was du mit dem Mattermost Support teilen kannst."
+    "translation": "Sticky Pigeon zeichnet keine Leistungsmetriken auf, etwa Datenbankverbindungen, Anfragelatenz und Serverlast. Ohne sie gibt es keinen Verlauf, auf den du zurückblicken kannst, wenn Benutzer Langsamkeit melden, und nichts, was du mit dem Mattermost Support teilen kannst."
   },
   {
     "id": "health.rule.metrics_off.title",
@@ -15773,7 +15773,7 @@
   },
   {
     "id": "health.rule.node_container_memory_pressure.remediation",
-    "translation": "Verringere den Speicherverbrauch von Mattermost und seinen Plugins oder erhöhe das Speicherlimit des Containers. Halte genug Reserven für Plugin-Prozesse, die Go-Laufzeitumgebung und Lastspitzen frei."
+    "translation": "Verringere den Speicherverbrauch von Sticky Pigeon und seinen Plugins oder erhöhe das Speicherlimit des Containers. Halte genug Reserven für Plugin-Prozesse, die Go-Laufzeitumgebung und Lastspitzen frei."
   },
   {
     "id": "health.rule.node_container_memory_pressure.title",
@@ -15793,7 +15793,7 @@
   },
   {
     "id": "health.rule.node_cpu_throttled.message",
-    "translation": "Der Container wurde in {{.throttled}} von {{.periods}} CPU-Scheduling-Perioden gedrosselt. Anhaltende CPU-Drosselung kann Mattermost verlangsamen, selbst wenn die CPU-Auslastung des Hosts niedrig erscheint."
+    "translation": "Der Container wurde in {{.throttled}} von {{.periods}} CPU-Scheduling-Perioden gedrosselt. Anhaltende CPU-Drosselung kann Sticky Pigeon verlangsamen, selbst wenn die CPU-Auslastung des Hosts niedrig erscheint."
   },
   {
     "id": "health.rule.node_cpu_throttled.remediation",
@@ -15809,7 +15809,7 @@
   },
   {
     "id": "health.rule.node_fd_exhaustion.remediation",
-    "translation": "Erhöhe das Limit für offene Dateien: Setze `LimitNOFILE` in der systemd-Unit von Mattermost oder erhöhe das `nofile`-ulimit des Containers und starte dann den Server neu."
+    "translation": "Erhöhe das Limit für offene Dateien: Setze `LimitNOFILE` in der systemd-Unit von Sticky Pigeon oder erhöhe das `nofile`-ulimit des Containers und starte dann den Server neu."
   },
   {
     "id": "health.rule.node_fd_exhaustion.title",
@@ -15853,11 +15853,11 @@
   },
   {
     "id": "health.rule.node_host_memory_low.message",
-    "translation": "Der Host hat {{.available}} MB von {{.total}} MB verfügbar. Mattermost und andere Prozesse können beendet oder langsam werden, wenn der Speicher weiter abnimmt."
+    "translation": "Der Host hat {{.available}} MB von {{.total}} MB verfügbar. Sticky Pigeon und andere Prozesse können beendet oder langsam werden, wenn der Speicher weiter abnimmt."
   },
   {
     "id": "health.rule.node_host_memory_low.remediation",
-    "translation": "Finde die Prozesse mit dem höchsten Speicherverbrauch und verringere ihn, oder erweitere den Speicher des Hosts. Prüfe den Speicherverbrauch von Mattermost und den Plugins, bevor du Dienste neu startest."
+    "translation": "Finde die Prozesse mit dem höchsten Speicherverbrauch und verringere ihn, oder erweitere den Speicher des Hosts. Prüfe den Speicherverbrauch von Sticky Pigeon und den Plugins, bevor du Dienste neu startest."
   },
   {
     "id": "health.rule.node_host_memory_low.title",
@@ -15869,7 +15869,7 @@
   },
   {
     "id": "health.rule.node_not_responding.remediation",
-    "translation": "Prüfe, ob Mattermost auf diesem Knoten läuft, sieh dir seine Protokolle sowie seine CPU- und Speicherauslastung an und bestätige, dass er die anderen Knoten über den Gossip-Port (`ClusterSettings.GossipPort`) erreichen kann."
+    "translation": "Prüfe, ob Sticky Pigeon auf diesem Knoten läuft, sieh dir seine Protokolle sowie seine CPU- und Speicherauslastung an und bestätige, dass er die anderen Knoten über den Gossip-Port (`ClusterSettings.GossipPort`) erreichen kann."
   },
   {
     "id": "health.rule.node_not_responding.title",
@@ -15877,7 +15877,7 @@
   },
   {
     "id": "health.rule.oauth_probe_failed.message",
-    "translation": "Der Konnektivitätstest für den OAuth/OIDC-Anbieter ist auf allen meldenden Mattermost-Knoten fehlgeschlagen, daher ist die Anmeldung über diesen Anbieter wahrscheinlich nicht verfügbar."
+    "translation": "Der Konnektivitätstest für den OAuth/OIDC-Anbieter ist auf allen meldenden Sticky Pigeon-Knoten fehlgeschlagen, daher ist die Anmeldung über diesen Anbieter wahrscheinlich nicht verfügbar."
   },
   {
     "id": "health.rule.oauth_probe_failed.message.partial",
@@ -15897,7 +15897,7 @@
   },
   {
     "id": "health.rule.open_signup_unverified.message.restricted",
-    "translation": "Offener Server und Registrierung per E-Mail sind aktiviert, während die E-Mail-Verifizierung deaktiviert ist. `TeamSettings.RestrictCreationToDomains` beschränkt die Registrierung auf bestimmte Domains, aber Mattermost prüft nur, ob die Adresse auf eine erlaubte Domain endet, nicht, ob die Person sie besitzt. Jeder, der diesen Server erreicht, kann sich unter einer erlaubten Domain registrieren und als Kollege erscheinen. Wenn die offene Registrierung beabsichtigt ist, schalte diesen Befund stumm."
+    "translation": "Offener Server und Registrierung per E-Mail sind aktiviert, während die E-Mail-Verifizierung deaktiviert ist. `TeamSettings.RestrictCreationToDomains` beschränkt die Registrierung auf bestimmte Domains, aber Sticky Pigeon prüft nur, ob die Adresse auf eine erlaubte Domain endet, nicht, ob die Person sie besitzt. Jeder, der diesen Server erreicht, kann sich unter einer erlaubten Domain registrieren und als Kollege erscheinen. Wenn die offene Registrierung beabsichtigt ist, schalte diesen Befund stumm."
   },
   {
     "id": "health.rule.open_signup_unverified.remediation",
@@ -15965,7 +15965,7 @@
   },
   {
     "id": "health.rule.push_proxy_unreachable.remediation",
-    "translation": "Prüfe `PushNotificationServer`, die TLS-Zertifikate und den Zustand des Push-Proxys. Stelle sicher, dass jeder Mattermost-App-Knoten den konfigurierten Host über HTTPS erreichen kann, und überprüfe dann dessen `/version`-Endpunkt."
+    "translation": "Prüfe `PushNotificationServer`, die TLS-Zertifikate und den Zustand des Push-Proxys. Stelle sicher, dass jeder Sticky Pigeon-App-Knoten den konfigurierten Host über HTTPS erreichen kann, und überprüfe dann dessen `/version`-Endpunkt."
   },
   {
     "id": "health.rule.push_proxy_unreachable.title",
@@ -15973,15 +15973,15 @@
   },
   {
     "id": "health.rule.push_test_proxy.message.hosted",
-    "translation": "`push-test.mattermost.com` ist der Test-Push-Proxy von Mattermost. Er hat kein SLA, einen begrenzten Durchsatz und ist nicht für den Produktivbetrieb gedacht. Deine Lizenz enthält den Mattermost Hosted Push Notification Service: Setze `PushNotificationServer` auf `https://global.push.mattermost.com`."
+    "translation": "`push-test.mattermost.com` ist der Test-Push-Proxy von Sticky Pigeon. Er hat kein SLA, einen begrenzten Durchsatz und ist nicht für den Produktivbetrieb gedacht. Deine Lizenz enthält den Mattermost Hosted Push Notification Service: Setze `PushNotificationServer` auf `https://global.push.mattermost.com`."
   },
   {
     "id": "health.rule.ratelimit_off_large.message",
-    "translation": "`RateLimitSettings.Enable` ist `false` bei {{.users}} registrierten Benutzern. Die Geschwindigkeitsbegrenzung schützt den Server vor Anfragefluten und missbräuchlichen oder fehlerhaften Clients; bei so vielen Benutzern plus Webhooks und Bot-Integrationen kann ein einziger falsch konfigurierter Client die API auslasten. Laut Mattermost-Dokumentation ist die integrierte Geschwindigkeitsbegrenzung für kleinere Installationen (bis zu einigen hundert Benutzern) gedacht, daher wird die Drosselung von Anfragen bei größerem Umfang oft besser an einem Load Balancer oder API-Gateway umgesetzt."
+    "translation": "`RateLimitSettings.Enable` ist `false` bei {{.users}} registrierten Benutzern. Die Geschwindigkeitsbegrenzung schützt den Server vor Anfragefluten und missbräuchlichen oder fehlerhaften Clients; bei so vielen Benutzern plus Webhooks und Bot-Integrationen kann ein einziger falsch konfigurierter Client die API auslasten. Laut Sticky Pigeon-Dokumentation ist die integrierte Geschwindigkeitsbegrenzung für kleinere Installationen (bis zu einigen hundert Benutzern) gedacht, daher wird die Drosselung von Anfragen bei größerem Umfang oft besser an einem Load Balancer oder API-Gateway umgesetzt."
   },
   {
     "id": "health.rule.ratelimit_off_large.remediation",
-    "translation": "Stelle sicher, dass eine für diese Größenordnung geeignete Drosselung von Anfragen vorhanden ist, entweder über die integrierte Geschwindigkeitsbegrenzung von Mattermost (Systemkonsole > Umgebung > Geschwindigkeitsbegrenzung) oder an deinem Load Balancer oder Gateway."
+    "translation": "Stelle sicher, dass eine für diese Größenordnung geeignete Drosselung von Anfragen vorhanden ist, entweder über die integrierte Geschwindigkeitsbegrenzung von Sticky Pigeon (Systemkonsole > Umgebung > Geschwindigkeitsbegrenzung) oder an deinem Load Balancer oder Gateway."
   },
   {
     "id": "health.rule.ratelimit_off_large.title",
@@ -16025,11 +16025,11 @@
   },
   {
     "id": "health.rule.saml_id_is_email.message",
-    "translation": "Mattermost ordnet SAML-Konten über die E-Mail-Adresse zu, entweder weil `IdAttribute` leer ist oder weil es ein E-Mail-Attribut angibt. Wenn sich die E-Mail-Adresse eines Benutzers beim IdP ändert, bricht die Verknüpfung mit seinem bestehenden Konto."
+    "translation": "Sticky Pigeon ordnet SAML-Konten über die E-Mail-Adresse zu, entweder weil `IdAttribute` leer ist oder weil es ein E-Mail-Attribut angibt. Wenn sich die E-Mail-Adresse eines Benutzers beim IdP ändert, bricht die Verknüpfung mit seinem bestehenden Konto."
   },
   {
     "id": "health.rule.saml_id_is_email.remediation",
-    "translation": "Konfiguriere den IdP so, dass er eine stabile Kennung sendet (etwa `objectGUID` oder eine unveränderliche ID), und setze dann `SamlSettings.IdAttribute` auf den Namen dieses Attributs. Bestehende Konten wechseln von selbst zur neuen Kennung: Bei der nächsten Anmeldung jedes Benutzers findet Mattermost das Konto über die E-Mail-Adresse und speichert die neue ID."
+    "translation": "Konfiguriere den IdP so, dass er eine stabile Kennung sendet (etwa `objectGUID` oder eine unveränderliche ID), und setze dann `SamlSettings.IdAttribute` auf den Namen dieses Attributs. Bestehende Konten wechseln von selbst zur neuen Kennung: Bei der nächsten Anmeldung jedes Benutzers findet Sticky Pigeon das Konto über die E-Mail-Adresse und speichert die neue ID."
   },
   {
     "id": "health.rule.saml_id_is_email.title",
@@ -16037,7 +16037,7 @@
   },
   {
     "id": "health.rule.saml_id_mutable.message",
-    "translation": "`IdAttribute` ist `{{.attribute}}`. Benutzernamen, UIDs und User Principal Names werden oft an andere Mitarbeitende neu vergeben, und dann übernimmt die zweite Person das Mattermost-Konto der ersten."
+    "translation": "`IdAttribute` ist `{{.attribute}}`. Benutzernamen, UIDs und User Principal Names werden oft an andere Mitarbeitende neu vergeben, und dann übernimmt die zweite Person das Sticky Pigeon-Konto der ersten."
   },
   {
     "id": "health.rule.saml_id_mutable.remediation",
@@ -16077,7 +16077,7 @@
   },
   {
     "id": "health.rule.saml_verify_off.message",
-    "translation": "Mattermost akzeptiert SAML-Antworten, ohne die Signatur deines IdP zu überprüfen, und kann daher eine echte Authentifizierungsantwort nicht von einer gefälschten unterscheiden."
+    "translation": "Sticky Pigeon akzeptiert SAML-Antworten, ohne die Signatur deines IdP zu überprüfen, und kann daher eine echte Authentifizierungsantwort nicht von einer gefälschten unterscheiden."
   },
   {
     "id": "health.rule.saml_verify_off.remediation",
@@ -16201,7 +16201,7 @@
   },
   {
     "id": "health.rule.smtp_unreachable.remediation",
-    "translation": "E-Mail-Benachrichtigungen, Einladungen und E-Mails zum Zurücksetzen des Passworts werden möglicherweise nicht zugestellt. Prüfe SMTP-Server, Port, Verbindungssicherheit und Anmeldedaten in der Systemkonsole, stelle sicher, dass der Mattermost-Server den SMTP-Host erreichen kann, und überprüfe dies dann mit „Verbindung testen“."
+    "translation": "E-Mail-Benachrichtigungen, Einladungen und E-Mails zum Zurücksetzen des Passworts werden möglicherweise nicht zugestellt. Prüfe SMTP-Server, Port, Verbindungssicherheit und Anmeldedaten in der Systemkonsole, stelle sicher, dass der Sticky Pigeon-Server den SMTP-Host erreichen kann, und überprüfe dies dann mit „Verbindung testen“."
   },
   {
     "id": "health.rule.smtp_unreachable.title",
@@ -16225,7 +16225,7 @@
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.remediation",
-    "translation": "Füge das interne CA-Zertifikat auf jedem Mattermost-Server dem Vertrauensspeicher des Systems hinzu und setze dann `ServiceSettings.EnableInsecureOutgoingConnections` auf `false`."
+    "translation": "Füge das interne CA-Zertifikat auf jedem Sticky Pigeon-Server dem Vertrauensspeicher des Systems hinzu und setze dann `ServiceSettings.EnableInsecureOutgoingConnections` auf `false`."
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.title",
@@ -16273,23 +16273,23 @@
   },
   {
     "id": "health.rule.version_eol.message",
-    "translation": "Installiert ist Mattermost `{{.version}}`. Der Support für diese Versionsreihe endete am {{.eol_date}}. Für diese Versionsreihe werden keine Sicherheitspatches mehr veröffentlicht."
+    "translation": "Installiert ist Sticky Pigeon `{{.version}}`. Der Support für diese Versionsreihe endete am {{.eol_date}}. Für diese Versionsreihe werden keine Sicherheitspatches mehr veröffentlicht."
   },
   {
     "id": "health.rule.version_eol.message.below_floor",
-    "translation": "Installiert ist Mattermost `{{.version}}`, eine ältere Versionsreihe, die nicht mehr unterstützt wird. Für diese Versionsreihe werden keine Sicherheitspatches mehr veröffentlicht."
+    "translation": "Installiert ist Sticky Pigeon `{{.version}}`, eine ältere Versionsreihe, die nicht mehr unterstützt wird. Für diese Versionsreihe werden keine Sicherheitspatches mehr veröffentlicht."
   },
   {
     "id": "health.rule.version_eol.message.below_floor_target",
-    "translation": "Installiert ist Mattermost `{{.version}}`, eine ältere Versionsreihe, die nicht mehr unterstützt wird. Für diese Versionsreihe werden keine Sicherheitspatches mehr veröffentlicht. Das neueste unterstützte Extended Support Release ist `{{.target}}`."
+    "translation": "Installiert ist Sticky Pigeon `{{.version}}`, eine ältere Versionsreihe, die nicht mehr unterstützt wird. Für diese Versionsreihe werden keine Sicherheitspatches mehr veröffentlicht. Das neueste unterstützte Extended Support Release ist `{{.target}}`."
   },
   {
     "id": "health.rule.version_eol.message.latest",
-    "translation": "Installiert ist Mattermost `{{.version}}`. Der Support für diese Versionsreihe endete am {{.eol_date}}. Für diese Versionsreihe werden keine Sicherheitspatches mehr veröffentlicht. Aktualisiere auf die neueste Version."
+    "translation": "Installiert ist Sticky Pigeon `{{.version}}`. Der Support für diese Versionsreihe endete am {{.eol_date}}. Für diese Versionsreihe werden keine Sicherheitspatches mehr veröffentlicht. Aktualisiere auf die neueste Version."
   },
   {
     "id": "health.rule.version_eol.message.target",
-    "translation": "Installiert ist Mattermost `{{.version}}`. Der Support für diese Versionsreihe endete am {{.eol_date}}. Für diese Versionsreihe werden keine Sicherheitspatches mehr veröffentlicht. Das neueste unterstützte Extended Support Release ist `{{.target}}`."
+    "translation": "Installiert ist Sticky Pigeon `{{.version}}`. Der Support für diese Versionsreihe endete am {{.eol_date}}. Für diese Versionsreihe werden keine Sicherheitspatches mehr veröffentlicht. Das neueste unterstützte Extended Support Release ist `{{.target}}`."
   },
   {
     "id": "health.rule.version_eol.remediation",
@@ -16297,7 +16297,7 @@
   },
   {
     "id": "health.rule.version_eol.title",
-    "translation": "Support für die Mattermost-Version ist beendet (End-of-Life)"
+    "translation": "Support für die Sticky Pigeon-Version ist beendet (End-of-Life)"
   },
   {
     "id": "health.rule.version_esr_near_eol.message",
@@ -16608,7 +16608,7 @@
   },
   {
     "id": "health.rule.cluster_not_licensed.remediation",
-    "translation": "Setze `ClusterSettings.Enable` auf `false`, zum Beispiel mit `mmctl config set ClusterSettings.Enable false`, und betreibe Mattermost auf einem einzelnen App-Knoten. Mit dieser Lizenz zeigt die Systemkonsole die Seite „Hochverfügbarkeit“ nicht an. Wenn du stattdessen Hochverfügbarkeit nutzen möchtest, wechsle zu einer Lizenz, die sie umfasst."
+    "translation": "Setze `ClusterSettings.Enable` auf `false`, zum Beispiel mit `mmctl config set ClusterSettings.Enable false`, und betreibe Sticky Pigeon auf einem einzelnen App-Knoten. Mit dieser Lizenz zeigt die Systemkonsole die Seite „Hochverfügbarkeit“ nicht an. Wenn du stattdessen Hochverfügbarkeit nutzen möchtest, wechsle zu einer Lizenz, die sie umfasst."
   },
   {
     "id": "health.rule.cluster_not_licensed.title",
@@ -16624,7 +16624,7 @@
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.remediation",
-    "translation": "Installiere mindestens eines der Plugins `analysis-nori`, `analysis-kuromoji` oder `analysis-smartcn` auf jedem Suchknoten und starte diese Knoten neu. Wenn die Plugins bereits installiert sind, prüfe, ob der Mattermost-Suchbenutzer Plugins auflisten kann (`GET _cat/plugins`). Starte anschließend jeden Mattermost-Server neu, damit jeder die Plugin-Liste neu lädt und die Indexvorlage für Nachrichten mit den CJK-Analyzern schreibt, und baue den Nachrichtenindex neu auf, damit bestehende Indizes die CJK-Unterfelder erhalten. Alternativ kannst du `EnableCJKAnalyzers` deaktivieren."
+    "translation": "Installiere mindestens eines der Plugins `analysis-nori`, `analysis-kuromoji` oder `analysis-smartcn` auf jedem Suchknoten und starte diese Knoten neu. Wenn die Plugins bereits installiert sind, prüfe, ob der Sticky Pigeon-Suchbenutzer Plugins auflisten kann (`GET _cat/plugins`). Starte anschließend jeden Sticky Pigeon-Server neu, damit jeder die Plugin-Liste neu lädt und die Indexvorlage für Nachrichten mit den CJK-Analyzern schreibt, und baue den Nachrichtenindex neu auf, damit bestehende Indizes die CJK-Unterfelder erhalten. Alternativ kannst du `EnableCJKAnalyzers` deaktivieren."
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.title",
@@ -16632,11 +16632,11 @@
   },
   {
     "id": "health.rule.process_runs_as_root.message",
-    "translation": "Der Mattermost-Serverprozess läuft als root, ebenso die Plugins, die er startet. Eine Schwachstelle im Server oder in einem Plugin würde einem Angreifer die volle Kontrolle über den Host verschaffen."
+    "translation": "Der Sticky Pigeon-Serverprozess läuft als root, ebenso die Plugins, die er startet. Eine Schwachstelle im Server oder in einem Plugin würde einem Angreifer die volle Kontrolle über den Host verschaffen."
   },
   {
     "id": "health.rule.process_runs_as_root.remediation",
-    "translation": "Führe den Mattermost-Dienst als eigenen Benutzer ohne Root-Rechte aus, dem das Mattermost-Verzeichnis gehört, zum Beispiel mit `User=mattermost` in der systemd-Unit. Wenn root nur nötig war, um Port `80` oder `443` zu binden, füge der systemd-Unit `AmbientCapabilities=CAP_NET_BIND_SERVICE` hinzu oder führe `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` aus, oder schalte Mattermost einen Reverse-Proxy vor und binde Mattermost an einen hohen Port wie `8065`. Das offizielle Docker-Image läuft mit der Benutzer-ID 2000, root in einem Container bedeutet also, dass der Benutzer überschrieben wurde. Bei rootless Docker oder User-Namespaces ist root im Container ein unprivilegierter Benutzer auf dem Host, und du kannst diesen Befund stummschalten."
+    "translation": "Führe den Sticky Pigeon-Dienst als eigenen Benutzer ohne Root-Rechte aus, dem das Sticky Pigeon-Verzeichnis gehört, zum Beispiel mit `User=mattermost` in der systemd-Unit. Wenn root nur nötig war, um Port `80` oder `443` zu binden, füge der systemd-Unit `AmbientCapabilities=CAP_NET_BIND_SERVICE` hinzu oder führe `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` aus, oder schalte Sticky Pigeon einen Reverse-Proxy vor und binde Sticky Pigeon an einen hohen Port wie `8065`. Das offizielle Docker-Image läuft mit der Benutzer-ID 2000, root in einem Container bedeutet also, dass der Benutzer überschrieben wurde. Bei rootless Docker oder User-Namespaces ist root im Container ein unprivilegierter Benutzer auf dem Host, und du kannst diesen Befund stummschalten."
   },
   {
     "id": "health.rule.process_runs_as_root.title",

@@ -89,7 +89,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Pridėkite mane prie komandų ir kanalų, kuriuose norite, kad dalyvaučiau. Tam naudokite naršyklę arba \"Mattermost Desktop\" programėlę."
+    "translation": "Pridėkite mane prie komandų ir kanalų, kuriuose norite, kad dalyvaučiau. Tam naudokite naršyklę arba \"Sticky Pigeon Desktop\" programėlę."
   },
   {
     "id": "api.channel.add_members.user_denied",
@@ -193,7 +193,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "Atrodo, kad jūsų \"Mattermost\" el. paštas nustatytas teisingai!"
+    "translation": "Atrodo, kad jūsų \"Sticky Pigeon\" el. paštas nustatytas teisingai!"
   },
   {
     "id": "api.admin.test_email.missing_server",
@@ -201,7 +201,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "\"Mattermost\" - El. pašto nustatymų testavimas"
+    "translation": "\"Sticky Pigeon\" - El. pašto nustatymų testavimas"
   },
   {
     "id": "api.admin.test_s3.missing_s3_bucket",
@@ -545,7 +545,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Siųskite kvietimą el. paštu savo \"Mattermost\" komandai"
+    "translation": "Siųskite kvietimą el. paštu savo \"Sticky Pigeon\" komandai"
   },
   {
     "id": "api.command.invite_people.email_invitations_off",
@@ -1234,7 +1234,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Rodyti Mattermost pagalbos pranešimą"
+    "translation": "Rodyti Sticky Pigeon pagalbos pranešimą"
   },
   {
     "id": "api.command_help.name",
@@ -1242,7 +1242,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost – tai atvirojo kodo platforma saugiam bendravimui, bendradarbiavimui ir darbo organizavimui tarp įrankių ir komandų.\r\nMattermost sudaro du pagrindiniai įrankiai:\r\n\r\n**Channels** – palaikykite ryšį su savo komanda per asmeninius ir grupės pranešimus.\r\n**[Playbooks](/playbooks)** – kurkite ir konfigūruokite pakartojamus procesus, kad pasiektumėte konkrečių ir nuspėjamų rezultatų.\r\n\r\n[Peržiūrėti dokumentaciją ir vadovus]({{.HelpLink}})"
+    "translation": "Sticky Pigeon – tai atvirojo kodo platforma saugiam bendravimui, bendradarbiavimui ir darbo organizavimui tarp įrankių ir komandų.\r\nSticky Pigeon sudaro du pagrindiniai įrankiai:\r\n\r\n**Channels** – palaikykite ryšį su savo komanda per asmeninius ir grupės pranešimus.\r\n**[Playbooks](/playbooks)** – kurkite ir konfigūruokite pakartojamus procesus, kad pasiektumėte konkrečių ir nuspėjamų rezultatų.\r\n\r\n[Peržiūrėti dokumentaciją ir vadovus]({{.HelpLink}})"
   },
   {
     "id": "api.command_invite.channel.app_error",
@@ -1359,7 +1359,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "Atsijungti nuo Mattermost"
+    "translation": "Atsijungti nuo Sticky Pigeon"
   },
   {
     "id": "api.command_logout.name",
@@ -1531,7 +1531,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "Priimti kvietimą iš išorinio Mattermost egzemplioriaus"
+    "translation": "Priimti kvietimą iš išorinio Sticky Pigeon egzemplioriaus"
   },
   {
     "id": "api.command_remote.accept_invitation",
@@ -1559,7 +1559,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "Kviesti saugius ryšius bendravimui tarp Mattermost egzempliorių."
+    "translation": "Kviesti saugius ryšius bendravimui tarp Sticky Pigeon egzempliorių."
   },
   {
     "id": "api.command_remote.displayname.help",
@@ -1603,7 +1603,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "Išsiųskite toliau pateiktą AES 256 bitų šifruotą kvietimą kartu su slaptažodžiu išorinio Mattermost sistemos administratoriui. Kvietimui priimti jis naudos pasvirojo brūkšnio komandą `{{.Command}}`.\n\n```\n{{.Invitation}}\n```\n\n**Įsitikinkite, kad saugus ryšys gali pasiekti jūsų Mattermost egzempliorių adresu** {{.SiteURL}}"
+    "translation": "Išsiųskite toliau pateiktą AES 256 bitų šifruotą kvietimą kartu su slaptažodžiu išorinio Sticky Pigeon sistemos administratoriui. Kvietimui priimti jis naudos pasvirojo brūkšnio komandą `{{.Command}}`.\n\n```\n{{.Invitation}}\n```\n\n**Įsitikinkite, kad saugus ryšys gali pasiekti jūsų Sticky Pigeon egzempliorių adresu** {{.SiteURL}}"
   },
   {
     "id": "api.command_remote.missing_command",
@@ -1779,7 +1779,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "Bendrina dabartinį kanalą su išoriniu Mattermost egzemplioriumi."
+    "translation": "Bendrina dabartinį kanalą su išoriniu Sticky Pigeon egzemplioriumi."
   },
   {
     "id": "api.command_share.fetch_remote.error",
@@ -1803,7 +1803,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "Pakviečia išorinį Mattermost egzempliorių į dabartinį bendrinamą kanalą"
+    "translation": "Pakviečia išorinį Sticky Pigeon egzempliorių į dabartinį bendrinamą kanalą"
   },
   {
     "id": "api.command_share.invite_remote_to_channel.error",
@@ -1943,7 +1943,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Kanalų automatinio užbaigimo įjungti negalima, nes kanalų indekso schema pasenusi. Rekomenduojama iš naujo sugeneruoti kanalų indeksą. Daugiau informacijos rasite Mattermost pakeitimų žurnale"
+    "translation": "Kanalų automatinio užbaigimo įjungti negalima, nes kanalų indekso schema pasenusi. Rekomenduojama iš naujo sugeneruoti kanalų indeksą. Daugiau informacijos rasite Sticky Pigeon pakeitimų žurnale"
   },
   {
     "id": "api.config.update_config.clear_siteurl.app_error",
@@ -2243,7 +2243,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Atverti Mattermost"
+    "translation": "Atverti Sticky Pigeon"
   },
   {
     "id": "api.email_batching.send_batched_email_notification.messageButton",
@@ -2744,7 +2744,7 @@
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
-    "translation": "Norėdami užsisakyti licenciją, turite sutikti su Mattermost programinės įrangos įvertinimo sutartimi ir privatumo politika."
+    "translation": "Norėdami užsisakyti licenciją, turite sutikti su Sticky Pigeon programinės įrangos įvertinimo sutartimi ir privatumo politika."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -3646,11 +3646,11 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Sistemos administratorius išjungė sąveiką su Mattermost klientų portalu."
+    "translation": "Sistemos administratorius išjungė sąveiką su Sticky Pigeon klientų portalu."
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Paslauga pasiekiama tik Mattermost Enterprise laidoje"
+    "translation": "Paslauga pasiekiama tik Sticky Pigeon Enterprise laidoje"
   },
   {
     "id": "api.server.license_up_for_renewal.error_sending_email",
@@ -4042,11 +4042,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Atidaryti Mattermost"
+    "translation": "Atidaryti Sticky Pigeon"
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Atsisiųskite Mattermost programėlę"
+    "translation": "Atsisiųskite Sticky Pigeon programėlę"
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -4174,7 +4174,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Šis el. laiškas Jums išsiųstas, nes kažkas paprašė prisijungimo prie Mattermost nuorodos. Jei to neprašėte, galite drąsiai nepaisyti šio laiško."
+    "translation": "Šis el. laiškas Jums išsiųstas, nes kažkas paprašė prisijungimo prie Sticky Pigeon nuorodos. Jei to neprašėte, galite drąsiai nepaisyti šio laiško."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -4186,7 +4186,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Prisijunkite prie Mattermost"
+    "translation": "Prisijunkite prie Sticky Pigeon"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -4198,7 +4198,7 @@
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Pradėkite bendradarbiauti su savo komanda Mattermost platformoje"
+    "translation": "Pradėkite bendradarbiauti su savo komanda Sticky Pigeon platformoje"
   },
   {
     "id": "api.templates.invite_body.title",
@@ -4210,7 +4210,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost yra lanksti atvirojo kodo susirašinėjimo platforma, užtikrinanti saugų komandinį bendradarbiavimą."
+    "translation": "Sticky Pigeon yra lanksti atvirojo kodo susirašinėjimo platforma, užtikrinanti saugų komandinį bendradarbiavimą."
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -4218,7 +4218,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Kas yra Mattermost?"
+    "translation": "Kas yra Sticky Pigeon?"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -4282,7 +4282,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Pasitarkite su Mattermost ekspertu</a> dėl planų ir atnaujinimo galimybių."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Pasitarkite su Sticky Pigeon ekspertu</a> dėl planų ir atnaujinimo galimybių."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -4298,7 +4298,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "Jūsų {{.SkuName}} licencija, skirta <a href=\"{{.SiteURL}}\">{{.SiteName}}</a>, nustos galioti po {{.Days}} d. Tikimės, kad Jums patinka saugus, ypatingos svarbos bendradarbiavimas, kurį suteikia Mattermost."
+    "translation": "Jūsų {{.SkuName}} licencija, skirta <a href=\"{{.SiteURL}}\">{{.SiteName}}</a>, nustos galioti po {{.Days}} d. Tikimės, kad Jums patinka saugus, ypatingos svarbos bendradarbiavimas, kurį suteikia Sticky Pigeon."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -4306,7 +4306,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "Jūsų Mattermost licenciją laikas atnaujinti"
+    "translation": "Jūsų Sticky Pigeon licenciją laikas atnaujinti"
   },
   {
     "id": "api.templates.mfa_activated_body.info",
@@ -4342,7 +4342,7 @@
   },
   {
     "id": "api.templates.post_body.button",
-    "translation": "Atsakyti Mattermost platformoje"
+    "translation": "Atsakyti Sticky Pigeon platformoje"
   },
   {
     "id": "api.templates.questions_footer.info",
@@ -4354,7 +4354,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Jūsų Mattermost licencija nustojo galioti"
+    "translation": "Jūsų Sticky Pigeon licencija nustojo galioti"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -4362,7 +4362,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Atnaujinkite licenciją dabar, kad galėtumėte toliau naudotis visomis Mattermost galimybėmis."
+    "translation": "Atnaujinkite licenciją dabar, kad galėtumėte toliau naudotis visomis Sticky Pigeon galimybėmis."
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -4446,7 +4446,7 @@
   },
   {
     "id": "api.templates.verify_body.info",
-    "translation": "Šis el. pašto adresas buvo panaudotas Mattermost paskyrai sukurti."
+    "translation": "Šis el. pašto adresas buvo panaudotas Sticky Pigeon paskyrai sukurti."
   },
   {
     "id": "api.templates.verify_body.info1",
@@ -4490,7 +4490,7 @@
   },
   {
     "id": "api.templates.welcome_body.info",
-    "translation": "Šis el. pašto adresas buvo panaudotas Mattermost paskyrai sukurti."
+    "translation": "Šis el. pašto adresas buvo panaudotas Sticky Pigeon paskyrai sukurti."
   },
   {
     "id": "api.templates.welcome_body.info1",
@@ -6732,7 +6732,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Tiesioginis eksportų atsisiuntimas galimas tik Mattermost Cloud."
+    "translation": "Tiesioginis eksportų atsisiuntimas galimas tik Sticky Pigeon Cloud."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -7736,7 +7736,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Prisijungti prie Mattermost"
+    "translation": "Prisijungti prie Sticky Pigeon"
   },
   {
     "id": "app.notification.footer.title",
@@ -10642,7 +10642,7 @@
   },
   {
     "id": "ent.elasticsearch.test_config.license.error",
-    "translation": "Jūsų Mattermost licencija nepalaiko indeksuotos paieškos."
+    "translation": "Jūsų Sticky Pigeon licencija nepalaiko indeksuotos paieškos."
   },
   {
     "id": "ent.elasticsearch.test_config.reenter_password",
@@ -10658,7 +10658,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Jūsų paskyra dar ne iki galo sukonfigūruota. Pirmiausia prisijunkite prie Mattermost per naršyklę arba darbalaukio programą."
+    "translation": "Jūsų paskyra dar ne iki galo sukonfigūruota. Pirmiausia prisijunkite prie Sticky Pigeon per naršyklę arba darbalaukio programą."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -10746,7 +10746,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "Jūsų AD/LDAP paskyra neturi leidimo naudotis šiuo Mattermost serveriu. Paprašykite sistemos administratoriaus patikrinti AD/LDAP naudotojų filtrą."
+    "translation": "Jūsų AD/LDAP paskyra neturi leidimo naudotis šiuo Sticky Pigeon serveriu. Paprašykite sistemos administratoriaus patikrinti AD/LDAP naudotojų filtrą."
   },
   {
     "id": "ent.ldap.do_login.user_not_registered.app_error",
@@ -10786,7 +10786,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Nepavyko atlikti naudotojų paieškos AD/LDAP. Patikrinkite, ar Mattermost serveris gali prisijungti prie jūsų AD/LDAP serverio, ir bandykite dar kartą."
+    "translation": "Nepavyko atlikti naudotojų paieškos AD/LDAP. Patikrinkite, ar Sticky Pigeon serveris gali prisijungti prie jūsų AD/LDAP serverio, ir bandykite dar kartą."
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
@@ -10874,7 +10874,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Naudotojo vardą jau naudoja kitas Mattermost naudotojas."
+    "translation": "Naudotojo vardą jau naudoja kitas Sticky Pigeon naudotojas."
   },
   {
     "id": "ent.outgoing_oauth_connections.authenticate.app_error",
@@ -11150,7 +11150,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "Mattermost saugumo biuletenis"
+    "translation": "Sticky Pigeon saugumo biuletenis"
   },
   {
     "id": "mfa.activate.app_error",
@@ -11870,7 +11870,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "Paveikslėlių tarpinio serverio tipas 'atmos/camo' pašalintas Mattermost v12.0 versijoje. Nustatykite ImageProxySettings.ImageProxyType į 'local' arba nustatykite ImageProxySettings.Enable į false, kad išjungtumėte paveikslėlių tarpinį serverį."
+    "translation": "Paveikslėlių tarpinio serverio tipas 'atmos/camo' pašalintas Sticky Pigeon v12.0 versijoje. Nustatykite ImageProxySettings.ImageProxyType į 'local' arba nustatykite ImageProxySettings.Enable į false, kad išjungtumėte paveikslėlių tarpinį serverį."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -13842,7 +13842,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "GitLab paslaugų teikimo sąlygos atnaujintos. Apsilankykite {{.URL}}, sutikite su jomis ir tada dar kartą bandykite prisijungti prie Mattermost."
+    "translation": "GitLab paslaugų teikimo sąlygos atnaujintos. Apsilankykite {{.URL}}, sutikite su jomis ir tada dar kartą bandykite prisijungti prie Sticky Pigeon."
   },
   {
     "id": "plugin.api.get_users_in_channel",
@@ -14026,7 +14026,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Geresnei patirčiai atsisiųskite Mattermost programą arba naudokite palaikomą naršyklę."
+    "translation": "Geresnei patirčiai atsisiųskite Sticky Pigeon programą arba naudokite palaikomą naršyklę."
   },
   {
     "id": "web.error.unsupported_browser.download_the_app",
@@ -14070,11 +14070,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Mattermost šios naršyklės nebepalaiko"
+    "translation": "Sticky Pigeon šios naršyklės nebepalaiko"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Mattermost šios jūsų naršyklės versijos nebepalaiko"
+    "translation": "Sticky Pigeon šios jūsų naršyklės versijos nebepalaiko"
   },
   {
     "id": "web.error.unsupported_browser.open_system_browser.edge",
@@ -14270,7 +14270,7 @@
   },
   {
     "id": "health.reason.rule_panicked",
-    "translation": "Vykdant patikrą įvyko netikėta klaida, todėl jos nepavyko užbaigti. Tai programos klaida: praneškite apie ją Mattermost ir pridėkite to meto serverio žurnalus."
+    "translation": "Vykdant patikrą įvyko netikėta klaida, todėl jos nepavyko užbaigti. Tai programos klaida: praneškite apie ją Sticky Pigeon ir pridėkite to meto serverio žurnalus."
   },
   {
     "id": "health.reason.stats_unavailable",
@@ -14306,11 +14306,11 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "`push-test.mattermost.com` yra Mattermost bandomasis tiesioginių pranešimų tarpinis serveris. Jam netaikomas SLA, jo pralaidumas ribotas ir jis neskirtas gamybinei aplinkai. Tiesioginių pranešimų pristatymas į mobiliuosius įrenginius bus nepatikimas visais atvejais, išskyrus nedidelio masto bandymus."
+    "translation": "`push-test.mattermost.com` yra Sticky Pigeon bandomasis tiesioginių pranešimų tarpinis serveris. Jam netaikomas SLA, jo pralaidumas ribotas ir jis neskirtas gamybinei aplinkai. Tiesioginių pranešimų pristatymas į mobiliuosius įrenginius bus nepatikimas visais atvejais, išskyrus nedidelio masto bandymus."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Nukreipkite `PushNotificationServer` į gamybinį tiesioginių pranešimų tarpinį serverį: savarankiškai talpinamą Mattermost Push Proxy, aptarnaujantį jūsų pačių sukompiliuotas mobiliųjų programėlių versijas."
+    "translation": "Nukreipkite `PushNotificationServer` į gamybinį tiesioginių pranešimų tarpinį serverį: savarankiškai talpinamą Sticky Pigeon Push Proxy, aptarnaujantį jūsų pačių sukompiliuotas mobiliųjų programėlių versijas."
   },
   {
     "id": "health.rule.push_test_proxy.title",
@@ -14334,7 +14334,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Teikite Mattermost per HTTPS ir pakeiskite „Svetainės URL“ į `https://` adresą."
+    "translation": "Teikite Sticky Pigeon per HTTPS ir pakeiskite „Svetainės URL“ į `https://` adresą."
   },
   {
     "id": "health.rule.site_url_http.title",
@@ -14547,7 +14547,7 @@
   },
   {
     "id": "app.admin.get_latest_version.disabled.app_error",
-    "translation": "Naujausios Mattermost laidos tikrinimas išjungtas. Įjunkite nustatymą „Tikrinti saugos ir laidų atnaujinimus“, kad tai būtų leidžiama."
+    "translation": "Naujausios Sticky Pigeon laidos tikrinimas išjungtas. Įjunkite nustatymą „Tikrinti saugos ir laidų atnaujinimus“, kad tai būtų leidžiama."
   },
   {
     "id": "app.channel.get_channel_admins.app_error",
@@ -15056,11 +15056,11 @@
   },
   {
     "id": "health.rule.bind_privileged_port.message",
-    "translation": "`ServiceSettings.ListenAddress` susieja prievadą `{{.port}}`, kurio numeris mažesnis nei 1024. Linux sistemoje ne root teisėmis veikiantis Mattermost serveris šį prievadą gali susieti tik per savo vykdomajam failui suteiktą `CAP_NET_BIND_SERVICE` failo galimybę. Atnaujinant paketą vykdomasis failas pakeičiamas ir ši galimybė panaikinama, todėl po kito atnaujinimo serveris gali nepasileisti dėl klaidos \"bind: permission denied\". Iš konfigūracijos neįmanoma nustatyti, kaip galimybė suteikta, todėl šis įspėjimas lieka net ir suteikus ją per systemd įrenginį."
+    "translation": "`ServiceSettings.ListenAddress` susieja prievadą `{{.port}}`, kurio numeris mažesnis nei 1024. Linux sistemoje ne root teisėmis veikiantis Sticky Pigeon serveris šį prievadą gali susieti tik per savo vykdomajam failui suteiktą `CAP_NET_BIND_SERVICE` failo galimybę. Atnaujinant paketą vykdomasis failas pakeičiamas ir ši galimybė panaikinama, todėl po kito atnaujinimo serveris gali nepasileisti dėl klaidos \"bind: permission denied\". Iš konfigūracijos neįmanoma nustatyti, kaip galimybė suteikta, todėl šis įspėjimas lieka net ir suteikus ją per systemd įrenginį."
   },
   {
     "id": "health.rule.bind_privileged_port.remediation",
-    "translation": "Į Mattermost systemd įrenginį įtraukite `AmbientCapabilities=CAP_NET_BIND_SERVICE`, kad galimybė išliktų po atnaujinimų, arba po kiekvieno atnaujinimo iš naujo paleiskite `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`. Arba prieš Mattermost įdiekite atvirkštinį tarpinį serverį ir susiekite Mattermost su aukštu prievadu, pvz., `8065`."
+    "translation": "Į Sticky Pigeon systemd įrenginį įtraukite `AmbientCapabilities=CAP_NET_BIND_SERVICE`, kad galimybė išliktų po atnaujinimų, arba po kiekvieno atnaujinimo iš naujo paleiskite `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`. Arba prieš Sticky Pigeon įdiekite atvirkštinį tarpinį serverį ir susiekite Sticky Pigeon su aukštu prievadu, pvz., `8065`."
   },
   {
     "id": "health.rule.bind_privileged_port.title",
@@ -15104,7 +15104,7 @@
   },
   {
     "id": "health.rule.cluster_lru_cache.message",
-    "translation": "Kai HA klasteryje registruotų naudotojų yra {{.users}}, numatytoji atmintyje laikoma LRU talpykla reiškia, kad kiekvienas mazgas palaiko savo kopiją, o anuliavimui naudoja paskalų protokolą. Esant 100 000 ir daugiau naudotojų, Mattermost rekomenduoja Redis, kad tokiu mastu sumažėtų talpyklos anuliavimo srautas."
+    "translation": "Kai HA klasteryje registruotų naudotojų yra {{.users}}, numatytoji atmintyje laikoma LRU talpykla reiškia, kad kiekvienas mazgas palaiko savo kopiją, o anuliavimui naudoja paskalų protokolą. Esant 100 000 ir daugiau naudotojų, Sticky Pigeon rekomenduoja Redis, kad tokiu mastu sumažėtų talpyklos anuliavimo srautas."
   },
   {
     "id": "health.rule.cluster_lru_cache.remediation",
@@ -15116,7 +15116,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled.message",
-    "translation": "Kai registruotų naudotojų yra {{.users}}, šis serveris veikia viename mazge be aukšto prieinamumo. Mattermost etaloninės architektūros rekomenduoja aukštą prieinamumą, kai naudotojų yra daugiau nei 200, todėl pasirūpinkite juo iš anksto, kad mazgo gedimas ar atnaujinimas nepadarytų darbo srities nepasiekiamos."
+    "translation": "Kai registruotų naudotojų yra {{.users}}, šis serveris veikia viename mazge be aukšto prieinamumo. Sticky Pigeon etaloninės architektūros rekomenduoja aukštą prieinamumą, kai naudotojų yra daugiau nei 200, todėl pasirūpinkite juo iš anksto, kad mazgo gedimas ar atnaujinimas nepadarytų darbo srities nepasiekiamos."
   },
   {
     "id": "health.rule.cluster_not_enabled.remediation",
@@ -15128,7 +15128,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.message",
-    "translation": "Kai registruotų naudotojų yra {{.users}}, šis serveris veikia viename mazge be aukšto prieinamumo. Bet koks mazgo gedimas, paleidimas iš naujo ar atnaujinimas padaro visą darbo sritį nepasiekiamą. Tokiu mastu Mattermost etaloninės architektūros reikalauja aukšto prieinamumo."
+    "translation": "Kai registruotų naudotojų yra {{.users}}, šis serveris veikia viename mazge be aukšto prieinamumo. Bet koks mazgo gedimas, paleidimas iš naujo ar atnaujinimas padaro visą darbo sritį nepasiekiamą. Tokiu mastu Sticky Pigeon etaloninės architektūros reikalauja aukšto prieinamumo."
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.remediation",
@@ -15168,7 +15168,7 @@
   },
   {
     "id": "health.rule.cluster_version_skew.title",
-    "translation": "Klasteryje aptiktos kelios Mattermost versijos"
+    "translation": "Klasteryje aptiktos kelios Sticky Pigeon versijos"
   },
   {
     "id": "health.rule.compliance_no_dir.message",
@@ -15260,7 +15260,7 @@
   },
   {
     "id": "health.rule.db_postgres_unsupported.message",
-    "translation": "PostgreSQL `{{.version}}` yra senesnė už mažiausią palaikomą versiją `{{.minimum}}`. Mattermost su ja vis tiek pasileidžia, tačiau nepalaikomos versijos gali lemti netikėtą veikimą. Atnaujinkite į PostgreSQL `{{.minimum}}` ar naujesnę."
+    "translation": "PostgreSQL `{{.version}}` yra senesnė už mažiausią palaikomą versiją `{{.minimum}}`. Sticky Pigeon su ja vis tiek pasileidžia, tačiau nepalaikomos versijos gali lemti netikėtą veikimą. Atnaujinkite į PostgreSQL `{{.minimum}}` ar naujesnę."
   },
   {
     "id": "health.rule.db_postgres_unsupported.remediation",
@@ -15344,7 +15344,7 @@
   },
   {
     "id": "health.rule.env_unsupported_os.message",
-    "translation": "Serveris veikia sistemoje `{{.os}}`. Gamybinei aplinkai Mattermost palaiko Linux; kitos operacinės sistemos tinka tik kūrimui."
+    "translation": "Serveris veikia sistemoje `{{.os}}`. Gamybinei aplinkai Sticky Pigeon palaiko Linux; kitos operacinės sistemos tinka tik kūrimui."
   },
   {
     "id": "health.rule.env_unsupported_os.remediation",
@@ -15440,7 +15440,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_new",
-    "translation": "{{.backend}} `{{.version}}` yra naujesnė už palaikomas pagrindines versijas (nuo {{.min}} iki {{.max}}). Atnaujinkite Mattermost į ją palaikančią laidą arba grąžinkite paieškos klasterį į palaikomą versiją."
+    "translation": "{{.backend}} `{{.version}}` yra naujesnė už palaikomas pagrindines versijas (nuo {{.min}} iki {{.max}}). Atnaujinkite Sticky Pigeon į ją palaikančią laidą arba grąžinkite paieškos klasterį į palaikomą versiją."
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_old",
@@ -15456,7 +15456,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.remediation",
-    "translation": "Naudokite tokią paieškos klasterio pagrindinę versiją, kurią palaiko ši Mattermost versija."
+    "translation": "Naudokite tokią paieškos klasterio pagrindinę versiją, kurią palaiko ši Sticky Pigeon versija."
   },
   {
     "id": "health.rule.es_version_unsupported.title",
@@ -15480,7 +15480,7 @@
   },
   {
     "id": "health.rule.filestore_disk_full.remediation",
-    "translation": "Nedelsdami padidinkite tomą arba pašalinkite nesusijusius duomenis iš jo failų sistemos; rankiniu būdu netrinkite Mattermost valdomų failų iš `FileSettings.Directory`. Palikite laisvos bent 10 % arba 10 GiB vietos ir niekada ne mažiau nei 1 GiB."
+    "translation": "Nedelsdami padidinkite tomą arba pašalinkite nesusijusius duomenis iš jo failų sistemos; rankiniu būdu netrinkite Sticky Pigeon valdomų failų iš `FileSettings.Directory`. Palikite laisvos bent 10 % arba 10 GiB vietos ir niekada ne mažiau nei 1 GiB."
   },
   {
     "id": "health.rule.filestore_disk_full.title",
@@ -15492,7 +15492,7 @@
   },
   {
     "id": "health.rule.filestore_disk_low.remediation",
-    "translation": "Padidinkite tomą arba pašalinkite nesusijusius duomenis iš jo failų sistemos; rankiniu būdu netrinkite Mattermost valdomų failų iš `FileSettings.Directory`. Palikite laisvos bent 10 % arba 10 GiB vietos ir niekada ne mažiau nei 1 GiB."
+    "translation": "Padidinkite tomą arba pašalinkite nesusijusius duomenis iš jo failų sistemos; rankiniu būdu netrinkite Sticky Pigeon valdomų failų iš `FileSettings.Directory`. Palikite laisvos bent 10 % arba 10 GiB vietos ir niekada ne mažiau nei 1 GiB."
   },
   {
     "id": "health.rule.filestore_disk_low.title",
@@ -15504,7 +15504,7 @@
   },
   {
     "id": "health.rule.filestore_local_in_cluster.remediation",
-    "translation": "Kiekviename programos mazge paleiskite `findmnt` su `FileSettings.Directory` keliu. Santykinis kelias skaičiuojamas nuo Mattermost darbinio katalogo, paprastai `/opt/mattermost`. Visuose mazguose turi būti rodomas tas pats nuotolinis šaltinis, o Mattermost naudotojas turi galėti ten skaityti ir rašyti. Jei katalogas nėra bendrinama prijungta failų sistema, perkelkite jį į tokią arba pakeiskite `FileSettings.DriverName` į `amazons3`."
+    "translation": "Kiekviename programos mazge paleiskite `findmnt` su `FileSettings.Directory` keliu. Santykinis kelias skaičiuojamas nuo Sticky Pigeon darbinio katalogo, paprastai `/opt/mattermost`. Visuose mazguose turi būti rodomas tas pats nuotolinis šaltinis, o Sticky Pigeon naudotojas turi galėti ten skaityti ir rašyti. Jei katalogas nėra bendrinama prijungta failų sistema, perkelkite jį į tokią arba pakeiskite `FileSettings.DriverName` į `amazons3`."
   },
   {
     "id": "health.rule.filestore_local_in_cluster.title",
@@ -15544,7 +15544,7 @@
   },
   {
     "id": "health.rule.filestore_unreachable.remediation",
-    "translation": "Patikrinkite failų saugyklos nustatymus, tada skiltyje Sistemos konsolė > Aplinka > Failų saugykla naudokite „Testuoti ryšį“. Vietinės saugyklos atveju patikrinkite, ar `FileSettings.Directory` egzistuoja ir ar Mattermost naudotojas gali į jį rašyti. Amazon S3 atveju patikrinkite kibirą, galinį tašką ir prisijungimo duomenis."
+    "translation": "Patikrinkite failų saugyklos nustatymus, tada skiltyje Sistemos konsolė > Aplinka > Failų saugykla naudokite „Testuoti ryšį“. Vietinės saugyklos atveju patikrinkite, ar `FileSettings.Directory` egzistuoja ir ar Sticky Pigeon naudotojas gali į jį rašyti. Amazon S3 atveju patikrinkite kibirą, galinį tašką ir prisijungimo duomenis."
   },
   {
     "id": "health.rule.filestore_unreachable.title",
@@ -15596,7 +15596,7 @@
   },
   {
     "id": "health.rule.ldap_id_is_email.message",
-    "translation": "`IdAttribute` yra `{{.attribute}}`. Mattermost kiekvieną paskyrą susieja su jos katalogo įrašu pagal šį atributą, todėl pasikeitus naudotojo el. pašto adresui (dėl santuokos, prekės ženklo keitimo, perkėlimo į kitą skyrių) ryšys nutrūksta ir naudotojas nebegali pasiekti savo esamos paskyros."
+    "translation": "`IdAttribute` yra `{{.attribute}}`. Sticky Pigeon kiekvieną paskyrą susieja su jos katalogo įrašu pagal šį atributą, todėl pasikeitus naudotojo el. pašto adresui (dėl santuokos, prekės ženklo keitimo, perkėlimo į kitą skyrių) ryšys nutrūksta ir naudotojas nebegali pasiekti savo esamos paskyros."
   },
   {
     "id": "health.rule.ldap_id_is_email.remediation",
@@ -15640,7 +15640,7 @@
   },
   {
     "id": "health.rule.ldap_probe_failed.remediation",
-    "translation": "Peržiūrėkite išsamią klaidos informaciją, tada patikrinkite `LdapServer`, `LdapPort`, `ConnectionSecurity` ir susiejimo (bind) prisijungimo duomenis bei ar Mattermost serveriai gali pasiekti LDAP serverį. Norėdami patikrinti dar kartą, AD/LDAP puslapyje naudokite „Testuoti ryšį“."
+    "translation": "Peržiūrėkite išsamią klaidos informaciją, tada patikrinkite `LdapServer`, `LdapPort`, `ConnectionSecurity` ir susiejimo (bind) prisijungimo duomenis bei ar Sticky Pigeon serveriai gali pasiekti LDAP serverį. Norėdami patikrinti dar kartą, AD/LDAP puslapyje naudokite „Testuoti ryšį“."
   },
   {
     "id": "health.rule.ldap_probe_failed.title",
@@ -15660,11 +15660,11 @@
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.message",
-    "translation": "Rankiniu būdu valdomų aktyvių naudotojų paskyrų: {{.users}}. Kai darbo srityje yra daugiau nei 100 naudotojų, Mattermost rekomenduoja vienkartinį prisijungimą (SSO): tokiu mastu rankinis paskyrų valdymas lemia pasenusias paskyras, vėluojantį naujų naudotojų pradinį supažindinimą ir nenuoseklų išeinančių naudotojų prieigos panaikinimą, o visa tai kelia saugumo ir licencijavimo riziką."
+    "translation": "Rankiniu būdu valdomų aktyvių naudotojų paskyrų: {{.users}}. Kai darbo srityje yra daugiau nei 100 naudotojų, Sticky Pigeon rekomenduoja vienkartinį prisijungimą (SSO): tokiu mastu rankinis paskyrų valdymas lemia pasenusias paskyras, vėluojantį naujų naudotojų pradinį supažindinimą ir nenuoseklų išeinančių naudotojų prieigos panaikinimą, o visa tai kelia saugumo ir licencijavimo riziką."
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.remediation",
-    "translation": "Prijunkite Mattermost prie savo tapatybės teikėjo: AD/LDAP, jei naudojate katalogą, kitu atveju – SAML arba OpenID Connect."
+    "translation": "Prijunkite Sticky Pigeon prie savo tapatybės teikėjo: AD/LDAP, jei naudojate katalogą, kitu atveju – SAML arba OpenID Connect."
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.title",
@@ -15672,11 +15672,11 @@
   },
   {
     "id": "health.rule.ldap_skip_cert.message",
-    "translation": "Mattermost netikrina LDAP serverio TLS sertifikato, todėl ryšiai su katalogu pažeidžiami „žmogaus viduryje“ atakoms. Tai priimtina tik kūrimo ir testavimo aplinkose."
+    "translation": "Sticky Pigeon netikrina LDAP serverio TLS sertifikato, todėl ryšiai su katalogu pažeidžiami „žmogaus viduryje“ atakoms. Tai priimtina tik kūrimo ir testavimo aplinkose."
   },
   {
     "id": "health.rule.ldap_skip_cert.remediation",
-    "translation": "Įdiekite LDAP serverio CA grandinę Mattermost serveriuose ir nustatykite `SkipCertificateVerification` į `false`."
+    "translation": "Įdiekite LDAP serverio CA grandinę Sticky Pigeon serveriuose ir nustatykite `SkipCertificateVerification` į `false`."
   },
   {
     "id": "health.rule.ldap_skip_cert.title",
@@ -15792,7 +15792,7 @@
   },
   {
     "id": "health.rule.metrics_off.message",
-    "translation": "Mattermost neregistruoja našumo metrikų, pvz., duomenų bazės jungčių, užklausų delsos ir serverio apkrovos. Be jų nėra istorijos, į kurią būtų galima atsigręžti, kai naudotojai praneša apie lėtą veikimą, ir nėra ką pateikti Mattermost Support."
+    "translation": "Sticky Pigeon neregistruoja našumo metrikų, pvz., duomenų bazės jungčių, užklausų delsos ir serverio apkrovos. Be jų nėra istorijos, į kurią būtų galima atsigręžti, kai naudotojai praneša apie lėtą veikimą, ir nėra ką pateikti Mattermost Support."
   },
   {
     "id": "health.rule.metrics_off.title",
@@ -15804,7 +15804,7 @@
   },
   {
     "id": "health.rule.node_container_memory_pressure.remediation",
-    "translation": "Sumažinkite Mattermost ir jo papildinių naudojamą atmintį arba padidinkite konteinerio atminties ribą. Palikite pakankamą atsargą papildinių procesams, Go vykdymo aplinkai ir srauto šuoliams."
+    "translation": "Sumažinkite Sticky Pigeon ir jo papildinių naudojamą atmintį arba padidinkite konteinerio atminties ribą. Palikite pakankamą atsargą papildinių procesams, Go vykdymo aplinkai ir srauto šuoliams."
   },
   {
     "id": "health.rule.node_container_memory_pressure.title",
@@ -15824,7 +15824,7 @@
   },
   {
     "id": "health.rule.node_cpu_throttled.message",
-    "translation": "Konteineris buvo ribojamas per {{.throttled}} iš {{.periods}} CPU planavimo periodų. Ilgalaikis CPU ribojimas gali sulėtinti Mattermost net tada, kai pagrindinio kompiuterio CPU naudojimas atrodo mažas."
+    "translation": "Konteineris buvo ribojamas per {{.throttled}} iš {{.periods}} CPU planavimo periodų. Ilgalaikis CPU ribojimas gali sulėtinti Sticky Pigeon net tada, kai pagrindinio kompiuterio CPU naudojimas atrodo mažas."
   },
   {
     "id": "health.rule.node_cpu_throttled.remediation",
@@ -15840,7 +15840,7 @@
   },
   {
     "id": "health.rule.node_fd_exhaustion.remediation",
-    "translation": "Padidinkite atidarytų failų ribą: nustatykite `LimitNOFILE` Mattermost systemd įrenginyje arba padidinkite konteinerio `nofile` ulimit, tada paleiskite serverį iš naujo."
+    "translation": "Padidinkite atidarytų failų ribą: nustatykite `LimitNOFILE` Sticky Pigeon systemd įrenginyje arba padidinkite konteinerio `nofile` ulimit, tada paleiskite serverį iš naujo."
   },
   {
     "id": "health.rule.node_fd_exhaustion.title",
@@ -15884,11 +15884,11 @@
   },
   {
     "id": "health.rule.node_host_memory_low.message",
-    "translation": "Pagrindiniame kompiuteryje laisva {{.available}} MB iš {{.total}} MB. Jei laisvos atminties toliau mažės, Mattermost ir kiti procesai gali būti nutraukti arba sulėtėti."
+    "translation": "Pagrindiniame kompiuteryje laisva {{.available}} MB iš {{.total}} MB. Jei laisvos atminties toliau mažės, Sticky Pigeon ir kiti procesai gali būti nutraukti arba sulėtėti."
   },
   {
     "id": "health.rule.node_host_memory_low.remediation",
-    "translation": "Raskite daugiausia atminties naudojančius procesus ir sumažinkite jų naudojimą arba pridėkite pagrindiniam kompiuteriui atminties. Prieš paleisdami paslaugas iš naujo, peržiūrėkite Mattermost ir papildinių atminties naudojimą."
+    "translation": "Raskite daugiausia atminties naudojančius procesus ir sumažinkite jų naudojimą arba pridėkite pagrindiniam kompiuteriui atminties. Prieš paleisdami paslaugas iš naujo, peržiūrėkite Sticky Pigeon ir papildinių atminties naudojimą."
   },
   {
     "id": "health.rule.node_host_memory_low.title",
@@ -15900,7 +15900,7 @@
   },
   {
     "id": "health.rule.node_not_responding.remediation",
-    "translation": "Patikrinkite, ar šiame mazge veikia Mattermost, peržiūrėkite jo žurnalus, CPU ir atminties naudojimą ir įsitikinkite, kad jis pasiekia kitus mazgus per paskalų protokolo prievadą (`ClusterSettings.GossipPort`)."
+    "translation": "Patikrinkite, ar šiame mazge veikia Sticky Pigeon, peržiūrėkite jo žurnalus, CPU ir atminties naudojimą ir įsitikinkite, kad jis pasiekia kitus mazgus per paskalų protokolo prievadą (`ClusterSettings.GossipPort`)."
   },
   {
     "id": "health.rule.node_not_responding.title",
@@ -15908,7 +15908,7 @@
   },
   {
     "id": "health.rule.oauth_probe_failed.message",
-    "translation": "OAuth/OIDC teikėjo ryšio patikra nepavyko visuose duomenis pateikusiuose Mattermost mazguose, todėl prisijungimas per šį teikėją greičiausiai neveikia."
+    "translation": "OAuth/OIDC teikėjo ryšio patikra nepavyko visuose duomenis pateikusiuose Sticky Pigeon mazguose, todėl prisijungimas per šį teikėją greičiausiai neveikia."
   },
   {
     "id": "health.rule.oauth_probe_failed.message.partial",
@@ -15928,7 +15928,7 @@
   },
   {
     "id": "health.rule.open_signup_unverified.message.restricted",
-    "translation": "Atvirasis serveris ir registracija el. paštu įjungti, o el. pašto patvirtinimas išjungtas. `TeamSettings.RestrictCreationToDomains` leidžia registruotis tik tam tikriems domenams, tačiau Mattermost tikrina tik tai, ar adresas baigiasi leidžiamu domenu, o ne tai, ar asmuo jį valdo. Bet kas, galintis pasiekti šį serverį, gali užsiregistruoti su leidžiamo domeno adresu ir apsimesti kolega. Jei atviroji registracija numatyta sąmoningai, nutildykite šį pastebėjimą."
+    "translation": "Atvirasis serveris ir registracija el. paštu įjungti, o el. pašto patvirtinimas išjungtas. `TeamSettings.RestrictCreationToDomains` leidžia registruotis tik tam tikriems domenams, tačiau Sticky Pigeon tikrina tik tai, ar adresas baigiasi leidžiamu domenu, o ne tai, ar asmuo jį valdo. Bet kas, galintis pasiekti šį serverį, gali užsiregistruoti su leidžiamo domeno adresu ir apsimesti kolega. Jei atviroji registracija numatyta sąmoningai, nutildykite šį pastebėjimą."
   },
   {
     "id": "health.rule.open_signup_unverified.remediation",
@@ -15996,7 +15996,7 @@
   },
   {
     "id": "health.rule.push_proxy_unreachable.remediation",
-    "translation": "Patikrinkite `PushNotificationServer`, TLS sertifikatus ir tiesioginių pranešimų tarpinio serverio būklę. Įsitikinkite, kad kiekvienas Mattermost programos mazgas per HTTPS pasiekia sukonfigūruotą pagrindinį kompiuterį, tada patikrinkite jo `/version` galinį tašką."
+    "translation": "Patikrinkite `PushNotificationServer`, TLS sertifikatus ir tiesioginių pranešimų tarpinio serverio būklę. Įsitikinkite, kad kiekvienas Sticky Pigeon programos mazgas per HTTPS pasiekia sukonfigūruotą pagrindinį kompiuterį, tada patikrinkite jo `/version` galinį tašką."
   },
   {
     "id": "health.rule.push_proxy_unreachable.title",
@@ -16004,15 +16004,15 @@
   },
   {
     "id": "health.rule.push_test_proxy.message.hosted",
-    "translation": "`push-test.mattermost.com` yra Mattermost bandomasis tiesioginių pranešimų tarpinis serveris. Jam netaikomas SLA, jo pralaidumas ribotas ir jis neskirtas gamybinei aplinkai. Jūsų licencija apima Mattermost Hosted Push Notification Service: nustatykite `PushNotificationServer` į `https://global.push.mattermost.com`."
+    "translation": "`push-test.mattermost.com` yra Sticky Pigeon bandomasis tiesioginių pranešimų tarpinis serveris. Jam netaikomas SLA, jo pralaidumas ribotas ir jis neskirtas gamybinei aplinkai. Jūsų licencija apima Mattermost Hosted Push Notification Service: nustatykite `PushNotificationServer` į `https://global.push.mattermost.com`."
   },
   {
     "id": "health.rule.ratelimit_off_large.message",
-    "translation": "`RateLimitSettings.Enable` yra `false`, o registruotų naudotojų yra {{.users}}. Dažnumo ribojimas apsaugo serverį nuo užklausų antplūdžių ir piktnaudžiaujančių ar netinkamai veikiančių klientų; esant tiek naudotojų, taip pat žiniatinklio kabliams ir robotų integracijoms, vienas netinkamai sukonfigūruotas klientas gali perkrauti API. Mattermost dokumentacijoje nurodyta, kad integruotasis dažnumo ribotuvas skirtas mažesniems diegimams (iki kelių šimtų naudotojų), todėl didesniu mastu užklausų ribojimą dažnai geriau atlikti apkrovos balansavimo priemonėje arba API šliuze."
+    "translation": "`RateLimitSettings.Enable` yra `false`, o registruotų naudotojų yra {{.users}}. Dažnumo ribojimas apsaugo serverį nuo užklausų antplūdžių ir piktnaudžiaujančių ar netinkamai veikiančių klientų; esant tiek naudotojų, taip pat žiniatinklio kabliams ir robotų integracijoms, vienas netinkamai sukonfigūruotas klientas gali perkrauti API. Sticky Pigeon dokumentacijoje nurodyta, kad integruotasis dažnumo ribotuvas skirtas mažesniems diegimams (iki kelių šimtų naudotojų), todėl didesniu mastu užklausų ribojimą dažnai geriau atlikti apkrovos balansavimo priemonėje arba API šliuze."
   },
   {
     "id": "health.rule.ratelimit_off_large.remediation",
-    "translation": "Įsitikinkite, kad taikomas šiam mastui tinkamas užklausų ribojimas: arba integruotasis Mattermost dažnumo ribojimas (Sistemos konsolė > Aplinka > Dažnumo ribojimas), arba ribojimas jūsų apkrovos balansavimo priemonėje ar šliuze."
+    "translation": "Įsitikinkite, kad taikomas šiam mastui tinkamas užklausų ribojimas: arba integruotasis Sticky Pigeon dažnumo ribojimas (Sistemos konsolė > Aplinka > Dažnumo ribojimas), arba ribojimas jūsų apkrovos balansavimo priemonėje ar šliuze."
   },
   {
     "id": "health.rule.ratelimit_off_large.title",
@@ -16056,11 +16056,11 @@
   },
   {
     "id": "health.rule.saml_id_is_email.message",
-    "translation": "Mattermost SAML paskyras identifikuoja pagal el. pašto adresą, nes `IdAttribute` yra tuščias arba nurodo el. pašto atributą. Pasikeitus naudotojo el. pašto adresui IdP, ryšys su jo esama paskyra nutrūksta."
+    "translation": "Sticky Pigeon SAML paskyras identifikuoja pagal el. pašto adresą, nes `IdAttribute` yra tuščias arba nurodo el. pašto atributą. Pasikeitus naudotojo el. pašto adresui IdP, ryšys su jo esama paskyra nutrūksta."
   },
   {
     "id": "health.rule.saml_id_is_email.remediation",
-    "translation": "Sukonfigūruokite IdP siųsti stabilų identifikatorių (pvz., `objectGUID` arba nekintamą ID), tada nustatykite `SamlSettings.IdAttribute` į to atributo pavadinimą. Esamos paskyros pereina prie naujo identifikatoriaus savaime: kiekvienam naudotojui kitą kartą prisijungus, Mattermost randa paskyrą pagal el. pašto adresą ir išsaugo naują ID."
+    "translation": "Sukonfigūruokite IdP siųsti stabilų identifikatorių (pvz., `objectGUID` arba nekintamą ID), tada nustatykite `SamlSettings.IdAttribute` į to atributo pavadinimą. Esamos paskyros pereina prie naujo identifikatoriaus savaime: kiekvienam naudotojui kitą kartą prisijungus, Sticky Pigeon randa paskyrą pagal el. pašto adresą ir išsaugo naują ID."
   },
   {
     "id": "health.rule.saml_id_is_email.title",
@@ -16068,7 +16068,7 @@
   },
   {
     "id": "health.rule.saml_id_mutable.message",
-    "translation": "`IdAttribute` yra `{{.attribute}}`. Naudotojų vardai, uid ir naudotojų pagrindiniai vardai (UPN) dažnai pakartotinai priskiriami kitiems darbuotojams, o tada antrasis asmuo perima pirmojo asmens Mattermost paskyrą."
+    "translation": "`IdAttribute` yra `{{.attribute}}`. Naudotojų vardai, uid ir naudotojų pagrindiniai vardai (UPN) dažnai pakartotinai priskiriami kitiems darbuotojams, o tada antrasis asmuo perima pirmojo asmens Sticky Pigeon paskyrą."
   },
   {
     "id": "health.rule.saml_id_mutable.remediation",
@@ -16108,7 +16108,7 @@
   },
   {
     "id": "health.rule.saml_verify_off.message",
-    "translation": "Mattermost priima SAML atsakymus netikrindamas jūsų IdP parašo, todėl negali atskirti tikro autentifikavimo atsakymo nuo suklastoto."
+    "translation": "Sticky Pigeon priima SAML atsakymus netikrindamas jūsų IdP parašo, todėl negali atskirti tikro autentifikavimo atsakymo nuo suklastoto."
   },
   {
     "id": "health.rule.saml_verify_off.remediation",
@@ -16232,7 +16232,7 @@
   },
   {
     "id": "health.rule.smtp_unreachable.remediation",
-    "translation": "El. pašto pranešimai, kvietimai ir slaptažodžio nustatymo iš naujo laiškai gali būti nepristatyti. Sistemos konsolėje patikrinkite SMTP serverį, prievadą, ryšio saugumą ir prisijungimo duomenis, įsitikinkite, kad Mattermost serveris pasiekia SMTP pagrindinį kompiuterį, tada patikrinkite naudodami „Išbandyti ryšį“."
+    "translation": "El. pašto pranešimai, kvietimai ir slaptažodžio nustatymo iš naujo laiškai gali būti nepristatyti. Sistemos konsolėje patikrinkite SMTP serverį, prievadą, ryšio saugumą ir prisijungimo duomenis, įsitikinkite, kad Sticky Pigeon serveris pasiekia SMTP pagrindinį kompiuterį, tada patikrinkite naudodami „Išbandyti ryšį“."
   },
   {
     "id": "health.rule.smtp_unreachable.title",
@@ -16256,7 +16256,7 @@
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.remediation",
-    "translation": "Kiekviename Mattermost serveryje įtraukite vidinės CA sertifikatą į sistemos patikimų sertifikatų saugyklą, tada nustatykite `ServiceSettings.EnableInsecureOutgoingConnections` į `false`."
+    "translation": "Kiekviename Sticky Pigeon serveryje įtraukite vidinės CA sertifikatą į sistemos patikimų sertifikatų saugyklą, tada nustatykite `ServiceSettings.EnableInsecureOutgoingConnections` į `false`."
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.title",
@@ -16304,23 +16304,23 @@
   },
   {
     "id": "health.rule.version_eol.message",
-    "translation": "Naudojama Mattermost `{{.version}}`. Šios laidų serijos palaikymas baigėsi {{.eol_date}}. Šiai laidų serijai saugos pataisos neišleidžiamos."
+    "translation": "Naudojama Sticky Pigeon `{{.version}}`. Šios laidų serijos palaikymas baigėsi {{.eol_date}}. Šiai laidų serijai saugos pataisos neišleidžiamos."
   },
   {
     "id": "health.rule.version_eol.message.below_floor",
-    "translation": "Naudojama Mattermost `{{.version}}` – senesnė, nebepalaikoma laidų serija. Šiai laidų serijai saugos pataisos neišleidžiamos."
+    "translation": "Naudojama Sticky Pigeon `{{.version}}` – senesnė, nebepalaikoma laidų serija. Šiai laidų serijai saugos pataisos neišleidžiamos."
   },
   {
     "id": "health.rule.version_eol.message.below_floor_target",
-    "translation": "Naudojama Mattermost `{{.version}}` – senesnė, nebepalaikoma laidų serija. Šiai laidų serijai saugos pataisos neišleidžiamos. Naujausia palaikoma Išplėstinio palaikymo laida yra `{{.target}}`."
+    "translation": "Naudojama Sticky Pigeon `{{.version}}` – senesnė, nebepalaikoma laidų serija. Šiai laidų serijai saugos pataisos neišleidžiamos. Naujausia palaikoma Išplėstinio palaikymo laida yra `{{.target}}`."
   },
   {
     "id": "health.rule.version_eol.message.latest",
-    "translation": "Naudojama Mattermost `{{.version}}`. Šios laidų serijos palaikymas baigėsi {{.eol_date}}. Šiai laidų serijai saugos pataisos neišleidžiamos. Atnaujinkite į naujausią laidą."
+    "translation": "Naudojama Sticky Pigeon `{{.version}}`. Šios laidų serijos palaikymas baigėsi {{.eol_date}}. Šiai laidų serijai saugos pataisos neišleidžiamos. Atnaujinkite į naujausią laidą."
   },
   {
     "id": "health.rule.version_eol.message.target",
-    "translation": "Naudojama Mattermost `{{.version}}`. Šios laidų serijos palaikymas baigėsi {{.eol_date}}. Šiai laidų serijai saugos pataisos neišleidžiamos. Naujausia palaikoma Išplėstinio palaikymo laida yra `{{.target}}`."
+    "translation": "Naudojama Sticky Pigeon `{{.version}}`. Šios laidų serijos palaikymas baigėsi {{.eol_date}}. Šiai laidų serijai saugos pataisos neišleidžiamos. Naujausia palaikoma Išplėstinio palaikymo laida yra `{{.target}}`."
   },
   {
     "id": "health.rule.version_eol.remediation",
@@ -16328,7 +16328,7 @@
   },
   {
     "id": "health.rule.version_eol.title",
-    "translation": "Mattermost versijos palaikymas baigėsi"
+    "translation": "Sticky Pigeon versijos palaikymas baigėsi"
   },
   {
     "id": "health.rule.version_esr_near_eol.message",
@@ -16649,7 +16649,7 @@
   },
   {
     "id": "health.rule.cluster_not_licensed.remediation",
-    "translation": "Nustatykite `ClusterSettings.Enable` į `false`, pavyzdžiui, komanda `mmctl config set ClusterSettings.Enable false`, ir paleiskite Mattermost viename programos mazge. Su šia licencija Sistemos konsolė nerodo puslapio „Aukštas prieinamumas“. Jei norite naudoti aukštą prieinamumą, pereikite prie licencijos, kuri jį apima."
+    "translation": "Nustatykite `ClusterSettings.Enable` į `false`, pavyzdžiui, komanda `mmctl config set ClusterSettings.Enable false`, ir paleiskite Sticky Pigeon viename programos mazge. Su šia licencija Sistemos konsolė nerodo puslapio „Aukštas prieinamumas“. Jei norite naudoti aukštą prieinamumą, pereikite prie licencijos, kuri jį apima."
   },
   {
     "id": "health.rule.cluster_not_licensed.title",
@@ -16665,7 +16665,7 @@
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.remediation",
-    "translation": "Kiekviename paieškos mazge įdiekite bent vieną iš `analysis-nori`, `analysis-kuromoji` ar `analysis-smartcn` ir paleiskite tuos mazgus iš naujo. Jei papildiniai jau įdiegti, patikrinkite, ar Mattermost paieškos naudotojas gali gauti papildinių sąrašą (`GET _cat/plugins`). Tada paleiskite iš naujo kiekvieną Mattermost serverį, kad kiekvienas iš naujo įkeltų papildinių sąrašą ir įrašytų pranešimų indekso šabloną su CJK analizatoriais, ir perkurkite pranešimų indeksą, kad esami indeksai gautų CJK polaukius. Arba išjunkite `EnableCJKAnalyzers`."
+    "translation": "Kiekviename paieškos mazge įdiekite bent vieną iš `analysis-nori`, `analysis-kuromoji` ar `analysis-smartcn` ir paleiskite tuos mazgus iš naujo. Jei papildiniai jau įdiegti, patikrinkite, ar Sticky Pigeon paieškos naudotojas gali gauti papildinių sąrašą (`GET _cat/plugins`). Tada paleiskite iš naujo kiekvieną Sticky Pigeon serverį, kad kiekvienas iš naujo įkeltų papildinių sąrašą ir įrašytų pranešimų indekso šabloną su CJK analizatoriais, ir perkurkite pranešimų indeksą, kad esami indeksai gautų CJK polaukius. Arba išjunkite `EnableCJKAnalyzers`."
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.title",
@@ -16673,11 +16673,11 @@
   },
   {
     "id": "health.rule.process_runs_as_root.message",
-    "translation": "Mattermost serverio procesas veikia root teisėmis, kaip ir jo paleidžiami papildiniai. Bet kokia serverio ar bet kurio papildinio spraga leistų užpuolikui visiškai perimti pagrindinio kompiuterio valdymą."
+    "translation": "Sticky Pigeon serverio procesas veikia root teisėmis, kaip ir jo paleidžiami papildiniai. Bet kokia serverio ar bet kurio papildinio spraga leistų užpuolikui visiškai perimti pagrindinio kompiuterio valdymą."
   },
   {
     "id": "health.rule.process_runs_as_root.remediation",
-    "translation": "Paleiskite Mattermost paslaugą atskiro naudotojo (ne root), kuriam priklauso Mattermost katalogas, vardu, pavyzdžiui, systemd įrenginyje nurodę `User=mattermost`. Jei root teisių reikėjo tik prievadui `80` arba `443` susieti, į systemd įrenginį įtraukite `AmbientCapabilities=CAP_NET_BIND_SERVICE` arba paleiskite `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`, arba prieš Mattermost įdiekite atvirkštinį tarpinį serverį, o Mattermost susiekite su aukštu prievadu, pvz., `8065`. Oficialus Docker atvaizdas veikia su naudotojo ID 2000, todėl root konteineryje reiškia, kad naudotojas buvo pakeistas. Naudojant Docker be root teisių (rootless Docker) arba naudotojų vardų sritis (user namespaces), root konteineryje yra neprivilegijuotas pagrindinio kompiuterio naudotojas, todėl šį pastebėjimą galite nutildyti."
+    "translation": "Paleiskite Sticky Pigeon paslaugą atskiro naudotojo (ne root), kuriam priklauso Sticky Pigeon katalogas, vardu, pavyzdžiui, systemd įrenginyje nurodę `User=mattermost`. Jei root teisių reikėjo tik prievadui `80` arba `443` susieti, į systemd įrenginį įtraukite `AmbientCapabilities=CAP_NET_BIND_SERVICE` arba paleiskite `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`, arba prieš Sticky Pigeon įdiekite atvirkštinį tarpinį serverį, o Sticky Pigeon susiekite su aukštu prievadu, pvz., `8065`. Oficialus Docker atvaizdas veikia su naudotojo ID 2000, todėl root konteineryje reiškia, kad naudotojas buvo pakeistas. Naudojant Docker be root teisių (rootless Docker) arba naudotojų vardų sritis (user namespaces), root konteineryje yra neprivilegijuotas pagrindinio kompiuterio naudotojas, todėl šį pastebėjimą galite nutildyti."
   },
   {
     "id": "health.rule.process_runs_as_root.title",

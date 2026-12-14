@@ -3,6 +3,9 @@
     "target": "Mattermost",
     "note": "Brand name; never translate or decline. Keep uninflected in all cases (do Mattermost, w Mattermost)."
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Product edition name; keep in English. Existing pl.json once mistranslates it as 'Edytuj Zespół' (Team Edition) — do not follow that."

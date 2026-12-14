@@ -3,6 +3,9 @@
     "target": "Mattermost",
     "note": "Brand name; never translate. Compounds take a hyphen: 'Mattermost-serveren', 'Mattermost-fællesskabet'."
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Product edition name; keep in English. The existing catalog once renders it 'Virksomhedsudgave' (about.teamEditiont1) — do not follow that."

@@ -641,7 +641,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "Mattermost Turvallisuusilmoitus"
+    "translation": "Sticky Pigeon Turvallisuusilmoitus"
   },
   {
     "id": "manualtesting.test_autolink.unable.app_error",
@@ -729,7 +729,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Käyttäjätunnus on jo toisen Mattermost-käyttäjän käytössä."
+    "translation": "Käyttäjätunnus on jo toisen Sticky Pigeon-käyttäjän käytössä."
   },
   {
     "id": "ent.migration.migratetosaml.user_not_found_in_users_mapping_file",
@@ -781,7 +781,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Ei voitu etsiä käyttäjiä AD/LDAPista. Tarkista että Mattermost palvelu voi yhdistää AD/LDAP palveluun ja yritä uudestaan."
+    "translation": "Ei voitu etsiä käyttäjiä AD/LDAPista. Tarkista että Sticky Pigeon palvelu voi yhdistää AD/LDAP palveluun ja yritä uudestaan."
   },
   {
     "id": "ent.ldap.syncronize.populate_syncables",
@@ -801,7 +801,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "AD/LDAP tililläsi ei ole lupaa käyttää tätä Mattermost palvelua. Pyydä järjestelmänvalvojaa tarkistamaan AD/LDAP käyttäjäsuodatuksen."
+    "translation": "AD/LDAP tililläsi ei ole lupaa käyttää tätä Sticky Pigeon palvelua. Pyydä järjestelmänvalvojaa tarkistamaan AD/LDAP käyttäjäsuodatuksen."
   },
   {
     "id": "ent.ldap.do_login.unable_to_connect.app_error",
@@ -1197,7 +1197,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "GitLabin käyttöehdot ovat päivittyneet. Hyväksy ne osoitteessa {{.URL}} ja yritä sen jälkeen kirjautua Mattermostiin uudelleen."
+    "translation": "GitLabin käyttöehdot ovat päivittyneet. Hyväksy ne osoitteessa {{.URL}} ja yritä sen jälkeen kirjautua Sticky Pigeoniin uudelleen."
   },
   {
     "id": "model.websocket_client.connect_fail.app_error",
@@ -3906,7 +3906,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "Uloskirjaus Mattermostista"
+    "translation": "Uloskirjaus Sticky Pigeonista"
   },
   {
     "id": "api.command_leave.name",
@@ -4017,7 +4017,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Näytä Mattermostin ohjeviesti"
+    "translation": "Näytä Sticky Pigeonin ohjeviesti"
   },
   {
     "id": "api.command_groupmsg.permission.app_error",
@@ -4292,7 +4292,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Lähetä sähköpostikutsu Mattermost-joukkueellesi"
+    "translation": "Lähetä sähköpostikutsu Sticky Pigeon-joukkueellesi"
   },
   {
     "id": "api.command.execute_command.start.app_error",
@@ -4564,7 +4564,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - Sähköpostiasetusten testaaminen"
+    "translation": "Sticky Pigeon - Sähköpostiasetusten testaaminen"
   },
   {
     "id": "api.admin.test_email.reenter_password",
@@ -4576,7 +4576,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "Näyttää siltä, että Mattermost-sähköpostisi on määritetty oikein!"
+    "translation": "Näyttää siltä, että Sticky Pigeon-sähköpostisi on määritetty oikein!"
   },
   {
     "id": "api.admin.saml.not_available.app_error",
@@ -4752,7 +4752,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "Lisää minut joukkueeseen ja kanaviin, joiden kanssa haluat minun olevan vuorovaikutuksessa. Käytä selainta tai Mattermost Desktop -sovellusta."
+    "translation": "Lisää minut joukkueeseen ja kanaviin, joiden kanssa haluat minun olevan vuorovaikutuksessa. Käytä selainta tai Sticky Pigeon Desktop -sovellusta."
   },
   {
     "id": "api.back_to_app",
@@ -5344,7 +5344,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost on avoimen lähdekoodin alusta turvalliseen viestintään, yhteistyöhön ja työn koordinointiin eri työkalujen ja tiimien välillä.\r\nMattermost sisältää kaksi keskeistä työkalua:\r\n\r\n**Channels** - Pidä yhteyttä tiimiisi kahdenkeskisillä ja ryhmäviesteillä.\r\n**[Playbooks](/playbooks)** - Rakenna ja määritä toistettavia prosesseja, joilla saavutat tarkat ja ennakoitavat lopputulokset.\r\n\r\n[Tutustu dokumentaatioon ja oppaisiin]({{.HelpLink}})"
+    "translation": "Sticky Pigeon on avoimen lähdekoodin alusta turvalliseen viestintään, yhteistyöhön ja työn koordinointiin eri työkalujen ja tiimien välillä.\r\nSticky Pigeon sisältää kaksi keskeistä työkalua:\r\n\r\n**Channels** - Pidä yhteyttä tiimiisi kahdenkeskisillä ja ryhmäviesteillä.\r\n**[Playbooks](/playbooks)** - Rakenna ja määritä toistettavia prosesseja, joilla saavutat tarkat ja ennakoitavat lopputulokset.\r\n\r\n[Tutustu dokumentaatioon ja oppaisiin]({{.HelpLink}})"
   },
   {
     "id": "api.command_invite.channel_constrained_user_denied",
@@ -5424,7 +5424,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "Hyväksy kutsu ulkoisesta Mattermost-instanssista"
+    "translation": "Hyväksy kutsu ulkoisesta Sticky Pigeon-instanssista"
   },
   {
     "id": "api.command_remote.accept_invitation",
@@ -5452,7 +5452,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "Kutsu suojattuja yhteyksiä viestintään Mattermost-instanssien välillä."
+    "translation": "Kutsu suojattuja yhteyksiä viestintään Sticky Pigeon-instanssien välillä."
   },
   {
     "id": "api.command_remote.displayname.help",
@@ -5496,7 +5496,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "Lähetä seuraava AES 256 -bittisesti salattu kutsu ulkoisen Mattermostin järjestelmänvalvojalle yhdessä salasanan kanssa. Hän hyväksyy kutsun kauttaviivakomennolla `{{.Command}}`.\n\n```\n{{.Invitation}}\n```\n\n**Varmista, että suojattu yhteys pääsee Mattermost-instanssiisi osoitteessa** {{.SiteURL}}"
+    "translation": "Lähetä seuraava AES 256 -bittisesti salattu kutsu ulkoisen Sticky Pigeonin järjestelmänvalvojalle yhdessä salasanan kanssa. Hän hyväksyy kutsun kauttaviivakomennolla `{{.Command}}`.\n\n```\n{{.Invitation}}\n```\n\n**Varmista, että suojattu yhteys pääsee Sticky Pigeon-instanssiisi osoitteessa** {{.SiteURL}}"
   },
   {
     "id": "api.command_remote.missing_command",
@@ -5612,7 +5612,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "Jakaa nykyisen kanavan ulkoisen Mattermost-instanssin kanssa."
+    "translation": "Jakaa nykyisen kanavan ulkoisen Sticky Pigeon-instanssin kanssa."
   },
   {
     "id": "api.command_share.fetch_remote.error",
@@ -5632,7 +5632,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "Kutsuu ulkoisen Mattermost-instanssin nykyiseen jaettuun kanavaan"
+    "translation": "Kutsuu ulkoisen Sticky Pigeon-instanssin nykyiseen jaettuun kanavaan"
   },
   {
     "id": "api.command_share.invite_remote_to_channel.error",
@@ -5744,7 +5744,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Kanavien automaattista täydennystä ei voi ottaa käyttöön, koska kanavaindeksin rakenne on vanhentunut. Kanavaindeksi on suositeltavaa luoda uudelleen. Lisätietoja on Mattermostin muutoslokissa"
+    "translation": "Kanavien automaattista täydennystä ei voi ottaa käyttöön, koska kanavaindeksin rakenne on vanhentunut. Kanavaindeksi on suositeltavaa luoda uudelleen. Lisätietoja on Sticky Pigeonin muutoslokissa"
   },
   {
     "id": "api.config.update_config.clear_siteurl.app_error",
@@ -5984,7 +5984,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Avaa Mattermost"
+    "translation": "Avaa Sticky Pigeon"
   },
   {
     "id": "api.email_batching.send_batched_email_notification.messageButton",
@@ -6260,7 +6260,7 @@
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
-    "translation": "Sinun on hyväksyttävä Mattermostin ohjelmiston arviointisopimus (Software Evaluation Agreement) ja tietosuojakäytäntö pyytääksesi lisenssiä."
+    "translation": "Sinun on hyväksyttävä Sticky Pigeonin ohjelmiston arviointisopimus (Software Evaluation Agreement) ja tietosuojakäytäntö pyytääksesi lisenssiä."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -6848,11 +6848,11 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Järjestelmänvalvoja on poistanut yhteydet Mattermostin asiakasportaaliin käytöstä."
+    "translation": "Järjestelmänvalvoja on poistanut yhteydet Sticky Pigeonin asiakasportaaliin käytöstä."
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Palvelu on saatavilla vain Mattermost Enterprise -versiossa"
+    "translation": "Palvelu on saatavilla vain Sticky Pigeon Enterprise -versiossa"
   },
   {
     "id": "api.server.license_up_for_renewal.error_sending_email",
@@ -7056,11 +7056,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Avaa Mattermost"
+    "translation": "Avaa Sticky Pigeon"
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Lataa Mattermost-sovellus"
+    "translation": "Lataa Sticky Pigeon-sovellus"
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -7120,7 +7120,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Tämä sähköposti lähetettiin sinulle, koska joku pyysi Mattermostin kirjautumislinkkiä. Jos et pyytänyt sitä, voit jättää tämän viestin huomiotta."
+    "translation": "Tämä sähköposti lähetettiin sinulle, koska joku pyysi Sticky Pigeonin kirjautumislinkkiä. Jos et pyytänyt sitä, voit jättää tämän viestin huomiotta."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -7132,7 +7132,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Kirjaudu Mattermostiin"
+    "translation": "Kirjaudu Sticky Pigeoniin"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -7140,7 +7140,7 @@
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Aloita yhteistyö tiimisi kanssa Mattermostissa"
+    "translation": "Aloita yhteistyö tiimisi kanssa Sticky Pigeonissa"
   },
   {
     "id": "api.templates.invite_body.title.reminder",
@@ -7148,7 +7148,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost on joustava, avoimen lähdekoodin viestintäalusta, joka mahdollistaa turvallisen tiimityön."
+    "translation": "Sticky Pigeon on joustava, avoimen lähdekoodin viestintäalusta, joka mahdollistaa turvallisen tiimityön."
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -7156,7 +7156,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Mikä Mattermost on?"
+    "translation": "Mikä Sticky Pigeon on?"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -7212,7 +7212,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Keskustele Mattermost-asiantuntijan kanssa</a> saadaksesi apua tilaustasoihin ja uusimisvaihtoehtoihin."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Keskustele Sticky Pigeon-asiantuntijan kanssa</a> saadaksesi apua tilaustasoihin ja uusimisvaihtoehtoihin."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -7228,7 +7228,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "{{.SkuName}}-lisenssisi palvelulle <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> vanhenee {{.Days}} päivän kuluttua. Toivomme, että nautit Mattermostin mahdollistamasta turvallisesta, kriittisen tärkeästä yhteistyöstä."
+    "translation": "{{.SkuName}}-lisenssisi palvelulle <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> vanhenee {{.Days}} päivän kuluttua. Toivomme, että nautit Sticky Pigeonin mahdollistamasta turvallisesta, kriittisen tärkeästä yhteistyöstä."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -7236,7 +7236,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "Mattermost-lisenssisi on uusittavissa"
+    "translation": "Sticky Pigeon-lisenssisi on uusittavissa"
   },
   {
     "id": "api.templates.questions_footer.info",
@@ -7248,7 +7248,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Mattermost-lisenssisi on vanhentunut"
+    "translation": "Sticky Pigeon-lisenssisi on vanhentunut"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -7256,7 +7256,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Uusi lisenssisi nyt jatkaaksesi Mattermostin kaikkien ominaisuuksien käyttöä."
+    "translation": "Uusi lisenssisi nyt jatkaaksesi Sticky Pigeonin kaikkien ominaisuuksien käyttöä."
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -9050,7 +9050,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Vientien suora lataus on saatavilla vain Mattermost Cloudissa."
+    "translation": "Vientien suora lataus on saatavilla vain Sticky Pigeon Cloudissa."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -9562,7 +9562,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Kirjaudu Mattermostiin"
+    "translation": "Kirjaudu Sticky Pigeoniin"
   },
   {
     "id": "app.notification.footer.title",
@@ -12152,7 +12152,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Tiliäsi ei ole vielä määritetty kokonaan. Kirjaudu ensin Mattermostiin selaimella tai työpöytäsovelluksella."
+    "translation": "Tiliäsi ei ole vielä määritetty kokonaan. Kirjaudu ensin Sticky Pigeoniin selaimella tai työpöytäsovelluksella."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -12876,7 +12876,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "Kuvavälityspalvelimen tyyppi 'atmos/camo' poistettiin Mattermostin versiossa 12.0. Aseta ImageProxySettings.ImageProxyType arvoon 'local' tai aseta ImageProxySettings.Enable arvoon false poistaaksesi kuvavälityspalvelimen käytöstä."
+    "translation": "Kuvavälityspalvelimen tyyppi 'atmos/camo' poistettiin Sticky Pigeonin versiossa 12.0. Aseta ImageProxySettings.ImageProxyType arvoon 'local' tai aseta ImageProxySettings.Enable arvoon false poistaaksesi kuvavälityspalvelimen käytöstä."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -14056,7 +14056,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Lataa Mattermost-sovellus tai käytä tuettua selainta saadaksesi paremman käyttökokemuksen."
+    "translation": "Lataa Sticky Pigeon-sovellus tai käytä tuettua selainta saadaksesi paremman käyttökokemuksen."
   },
   {
     "id": "web.error.unsupported_browser.download_the_app",
@@ -14100,11 +14100,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Mattermost ei enää tue tätä selainta"
+    "translation": "Sticky Pigeon ei enää tue tätä selainta"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Mattermost ei enää tue tätä selaimesi versiota"
+    "translation": "Sticky Pigeon ei enää tue tätä selaimesi versiota"
   },
   {
     "id": "web.error.unsupported_browser.open_system_browser.edge",
@@ -14256,7 +14256,7 @@
   },
   {
     "id": "health.reason.rule_panicked",
-    "translation": "Tarkistus epäonnistui odottamatta, eikä sitä voitu viedä loppuun. Tämä on ohjelmistovirhe: ilmoita siitä Mattermostille ja liitä mukaan kyseisen ajankohdan palvelinlokit."
+    "translation": "Tarkistus epäonnistui odottamatta, eikä sitä voitu viedä loppuun. Tämä on ohjelmistovirhe: ilmoita siitä Sticky Pigeonille ja liitä mukaan kyseisen ajankohdan palvelinlokit."
   },
   {
     "id": "health.reason.stats_unavailable",
@@ -14292,11 +14292,11 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "`push-test.mattermost.com` on Mattermostin testikäyttöön tarkoitettu push-välityspalvelin. Sillä ei ole palvelutasosopimusta (SLA), sen kapasiteetti on rajallinen, eikä sitä ole tarkoitettu tuotantokäyttöön. Mobiilipush-ilmoitusten toimitus on epäluotettavaa kaikessa muussa kuin pienimuotoisessa testauksessa."
+    "translation": "`push-test.mattermost.com` on Sticky Pigeonin testikäyttöön tarkoitettu push-välityspalvelin. Sillä ei ole palvelutasosopimusta (SLA), sen kapasiteetti on rajallinen, eikä sitä ole tarkoitettu tuotantokäyttöön. Mobiilipush-ilmoitusten toimitus on epäluotettavaa kaikessa muussa kuin pienimuotoisessa testauksessa."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Osoita `PushNotificationServer` tuotantokäyttöön tarkoitettuun push-välityspalvelimeen: itse ylläpidettyyn Mattermost Push Proxy -palveluun, joka palvelee omia mobiilisovellusten koontiversioitasi."
+    "translation": "Osoita `PushNotificationServer` tuotantokäyttöön tarkoitettuun push-välityspalvelimeen: itse ylläpidettyyn Sticky Pigeon Push Proxy -palveluun, joka palvelee omia mobiilisovellusten koontiversioitasi."
   },
   {
     "id": "health.rule.push_test_proxy.title",
@@ -14320,7 +14320,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Tarjoa Mattermost HTTPS:n kautta ja päivitä Sivuston URL -asetukseksi `https://`-osoite."
+    "translation": "Tarjoa Sticky Pigeon HTTPS:n kautta ja päivitä Sivuston URL -asetukseksi `https://`-osoite."
   },
   {
     "id": "health.rule.site_url_http.title",
@@ -14531,7 +14531,7 @@
   },
   {
     "id": "app.admin.get_latest_version.disabled.app_error",
-    "translation": "Uusimman Mattermost-version tarkistaminen on poistettu käytöstä. Salli se ottamalla käyttöön asetus \"Tarkista tietoturva- ja versiopäivitykset\"."
+    "translation": "Uusimman Sticky Pigeon-version tarkistaminen on poistettu käytöstä. Salli se ottamalla käyttöön asetus \"Tarkista tietoturva- ja versiopäivitykset\"."
   },
   {
     "id": "app.channel.get_channel_admins.app_error",
@@ -15030,11 +15030,11 @@
   },
   {
     "id": "health.rule.bind_privileged_port.message",
-    "translation": "`ServiceSettings.ListenAddress` sitoo portin `{{.port}}`, joka on alle 1024. Linuxissa Mattermost-palvelin, jota ei ajeta root-käyttäjänä, voi sitoa tämän portin vain binääritiedostoonsa asetetun `CAP_NET_BIND_SERVICE`-tiedostokyvykkyyden (file capability) avulla. Paketin päivitys korvaa binääritiedoston ja poistaa kyvykkyyden, joten palvelin ei välttämättä käynnisty seuraavan päivityksen jälkeen vaan antaa virheen \"bind: permission denied\". Asetuksista ei näe, miten kyvykkyys on myönnetty, joten tämä varoitus näkyy edelleen, vaikka myöntäisit sen systemd-yksikön kautta."
+    "translation": "`ServiceSettings.ListenAddress` sitoo portin `{{.port}}`, joka on alle 1024. Linuxissa Sticky Pigeon-palvelin, jota ei ajeta root-käyttäjänä, voi sitoa tämän portin vain binääritiedostoonsa asetetun `CAP_NET_BIND_SERVICE`-tiedostokyvykkyyden (file capability) avulla. Paketin päivitys korvaa binääritiedoston ja poistaa kyvykkyyden, joten palvelin ei välttämättä käynnisty seuraavan päivityksen jälkeen vaan antaa virheen \"bind: permission denied\". Asetuksista ei näe, miten kyvykkyys on myönnetty, joten tämä varoitus näkyy edelleen, vaikka myöntäisit sen systemd-yksikön kautta."
   },
   {
     "id": "health.rule.bind_privileged_port.remediation",
-    "translation": "Lisää `AmbientCapabilities=CAP_NET_BIND_SERVICE` Mattermostin systemd-yksikköön, jotta kyvykkyys säilyy päivitysten yli, tai suorita `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` uudelleen jokaisen päivityksen jälkeen. Vaihtoehtoisesti voit sijoittaa Mattermostin eteen käänteisen välityspalvelimen ja sitoa Mattermostin korkeaan porttiin, kuten `8065`."
+    "translation": "Lisää `AmbientCapabilities=CAP_NET_BIND_SERVICE` Sticky Pigeonin systemd-yksikköön, jotta kyvykkyys säilyy päivitysten yli, tai suorita `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` uudelleen jokaisen päivityksen jälkeen. Vaihtoehtoisesti voit sijoittaa Sticky Pigeonin eteen käänteisen välityspalvelimen ja sitoa Sticky Pigeonin korkeaan porttiin, kuten `8065`."
   },
   {
     "id": "health.rule.bind_privileged_port.title",
@@ -15078,7 +15078,7 @@
   },
   {
     "id": "health.rule.cluster_lru_cache.message",
-    "translation": "Kun HA-ympäristössä on {{.users}} rekisteröitynyttä käyttäjää, oletusarvoinen muistinsisäinen LRU-välimuisti tarkoittaa, että jokainen solmu ylläpitää omaa kopiotaan ja käyttää gossip-protokollaa mitätöinteihin. Mattermost suosittelee Redisiä 100 000 käyttäjästä alkaen, jotta välimuistin mitätöintiliikenne vähenee tässä mittakaavassa."
+    "translation": "Kun HA-ympäristössä on {{.users}} rekisteröitynyttä käyttäjää, oletusarvoinen muistinsisäinen LRU-välimuisti tarkoittaa, että jokainen solmu ylläpitää omaa kopiotaan ja käyttää gossip-protokollaa mitätöinteihin. Sticky Pigeon suosittelee Redisiä 100 000 käyttäjästä alkaen, jotta välimuistin mitätöintiliikenne vähenee tässä mittakaavassa."
   },
   {
     "id": "health.rule.cluster_lru_cache.remediation",
@@ -15090,7 +15090,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled.message",
-    "translation": "Rekisteröityneitä käyttäjiä on {{.users}}, mutta tämä palvelin toimii yhdellä solmulla ilman korkeaa käytettävyyttä. Mattermostin viitearkkitehtuurit suosittelevat korkeaa käytettävyyttä yli 200 käyttäjän ympäristöissä, joten suunnittele se ennen kuin solmun vikaantuminen tai päivitys katkaisee työtilan käytön."
+    "translation": "Rekisteröityneitä käyttäjiä on {{.users}}, mutta tämä palvelin toimii yhdellä solmulla ilman korkeaa käytettävyyttä. Sticky Pigeonin viitearkkitehtuurit suosittelevat korkeaa käytettävyyttä yli 200 käyttäjän ympäristöissä, joten suunnittele se ennen kuin solmun vikaantuminen tai päivitys katkaisee työtilan käytön."
   },
   {
     "id": "health.rule.cluster_not_enabled.remediation",
@@ -15102,7 +15102,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.message",
-    "translation": "Rekisteröityneitä käyttäjiä on {{.users}}, mutta tämä palvelin toimii yhdellä solmulla ilman korkeaa käytettävyyttä. Mikä tahansa solmun vikaantuminen, uudelleenkäynnistys tai päivitys katkaisee koko työtilan käytön. Mattermostin viitearkkitehtuurit edellyttävät korkeaa käytettävyyttä tässä mittakaavassa."
+    "translation": "Rekisteröityneitä käyttäjiä on {{.users}}, mutta tämä palvelin toimii yhdellä solmulla ilman korkeaa käytettävyyttä. Mikä tahansa solmun vikaantuminen, uudelleenkäynnistys tai päivitys katkaisee koko työtilan käytön. Sticky Pigeonin viitearkkitehtuurit edellyttävät korkeaa käytettävyyttä tässä mittakaavassa."
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.remediation",
@@ -15142,7 +15142,7 @@
   },
   {
     "id": "health.rule.cluster_version_skew.title",
-    "translation": "Klusterissa havaittiin useita Mattermost-versioita"
+    "translation": "Klusterissa havaittiin useita Sticky Pigeon-versioita"
   },
   {
     "id": "health.rule.compliance_no_dir.message",
@@ -15234,7 +15234,7 @@
   },
   {
     "id": "health.rule.db_postgres_unsupported.message",
-    "translation": "PostgreSQL `{{.version}}` on vanhempi kuin vanhin tuettu versio `{{.minimum}}`. Mattermost käynnistyy sillä edelleen, mutta tukemattomat versiot voivat aiheuttaa odottamatonta toimintaa. Päivitä versioon PostgreSQL `{{.minimum}}` tai uudempaan."
+    "translation": "PostgreSQL `{{.version}}` on vanhempi kuin vanhin tuettu versio `{{.minimum}}`. Sticky Pigeon käynnistyy sillä edelleen, mutta tukemattomat versiot voivat aiheuttaa odottamatonta toimintaa. Päivitä versioon PostgreSQL `{{.minimum}}` tai uudempaan."
   },
   {
     "id": "health.rule.db_postgres_unsupported.remediation",
@@ -15318,7 +15318,7 @@
   },
   {
     "id": "health.rule.env_unsupported_os.message",
-    "translation": "Palvelin toimii käyttöjärjestelmässä `{{.os}}`. Mattermost tukee tuotantokäytössä Linuxia; muut käyttöjärjestelmät soveltuvat vain kehityskäyttöön."
+    "translation": "Palvelin toimii käyttöjärjestelmässä `{{.os}}`. Sticky Pigeon tukee tuotantokäytössä Linuxia; muut käyttöjärjestelmät soveltuvat vain kehityskäyttöön."
   },
   {
     "id": "health.rule.env_unsupported_os.remediation",
@@ -15414,7 +15414,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_new",
-    "translation": "{{.backend}} `{{.version}}` on uudempi kuin tuetut pääversiot ({{.min}}–{{.max}}). Päivitä Mattermost julkaisuun, joka tukee sitä, tai palauta hakuklusteri tuettuun versioon."
+    "translation": "{{.backend}} `{{.version}}` on uudempi kuin tuetut pääversiot ({{.min}}–{{.max}}). Päivitä Sticky Pigeon julkaisuun, joka tukee sitä, tai palauta hakuklusteri tuettuun versioon."
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_old",
@@ -15430,7 +15430,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.remediation",
-    "translation": "Käytä hakuklusterin pääversiota, jota tämä Mattermost-versio tukee."
+    "translation": "Käytä hakuklusterin pääversiota, jota tämä Sticky Pigeon-versio tukee."
   },
   {
     "id": "health.rule.es_version_unsupported.title",
@@ -15454,7 +15454,7 @@
   },
   {
     "id": "health.rule.filestore_disk_full.remediation",
-    "translation": "Laajenna taltiota välittömästi tai poista sen tiedostojärjestelmästä tietoja, jotka eivät liity Mattermostiin; älä poista Mattermostin hallinnoimia tiedostoja `FileSettings.Directory`-hakemistosta käsin. Pidä vapaana vähintään 10 % tai 10 GiB, eikä koskaan alle 1 GiB."
+    "translation": "Laajenna taltiota välittömästi tai poista sen tiedostojärjestelmästä tietoja, jotka eivät liity Sticky Pigeoniin; älä poista Sticky Pigeonin hallinnoimia tiedostoja `FileSettings.Directory`-hakemistosta käsin. Pidä vapaana vähintään 10 % tai 10 GiB, eikä koskaan alle 1 GiB."
   },
   {
     "id": "health.rule.filestore_disk_full.title",
@@ -15466,7 +15466,7 @@
   },
   {
     "id": "health.rule.filestore_disk_low.remediation",
-    "translation": "Laajenna taltiota tai poista sen tiedostojärjestelmästä tietoja, jotka eivät liity Mattermostiin; älä poista Mattermostin hallinnoimia tiedostoja `FileSettings.Directory`-hakemistosta käsin. Pidä vapaana vähintään 10 % tai 10 GiB, eikä koskaan alle 1 GiB."
+    "translation": "Laajenna taltiota tai poista sen tiedostojärjestelmästä tietoja, jotka eivät liity Sticky Pigeoniin; älä poista Sticky Pigeonin hallinnoimia tiedostoja `FileSettings.Directory`-hakemistosta käsin. Pidä vapaana vähintään 10 % tai 10 GiB, eikä koskaan alle 1 GiB."
   },
   {
     "id": "health.rule.filestore_disk_low.title",
@@ -15478,7 +15478,7 @@
   },
   {
     "id": "health.rule.filestore_local_in_cluster.remediation",
-    "translation": "Suorita jokaisessa sovellussolmussa komento `findmnt` ja anna sille `FileSettings.Directory`-polku. Suhteellinen polku tulkitaan suhteessa Mattermostin työhakemistoon, joka on yleensä `/opt/mattermost`. Jokaisen solmun on näytettävä sama etälähde, ja Mattermost-käyttäjän on voitava lukea ja kirjoittaa siellä. Jos hakemisto ei ole jaettu liitos, siirrä se sellaiseen tai vaihda `FileSettings.DriverName`-arvoksi `amazons3`."
+    "translation": "Suorita jokaisessa sovellussolmussa komento `findmnt` ja anna sille `FileSettings.Directory`-polku. Suhteellinen polku tulkitaan suhteessa Sticky Pigeonin työhakemistoon, joka on yleensä `/opt/mattermost`. Jokaisen solmun on näytettävä sama etälähde, ja Sticky Pigeon-käyttäjän on voitava lukea ja kirjoittaa siellä. Jos hakemisto ei ole jaettu liitos, siirrä se sellaiseen tai vaihda `FileSettings.DriverName`-arvoksi `amazons3`."
   },
   {
     "id": "health.rule.filestore_local_in_cluster.title",
@@ -15518,7 +15518,7 @@
   },
   {
     "id": "health.rule.filestore_unreachable.remediation",
-    "translation": "Tarkista tiedostojen tallennuksen asetukset ja käytä sitten Testaa yhteys -painiketta kohdassa Järjestelmäkonsoli > Ympäristö > Tiedostojen tallennus. Paikallisen tallennuksen kohdalla tarkista, että `FileSettings.Directory` on olemassa ja että Mattermost-käyttäjä voi kirjoittaa siihen. Amazon S3:n kohdalla tarkista säilö, päätepiste ja tunnistetiedot."
+    "translation": "Tarkista tiedostojen tallennuksen asetukset ja käytä sitten Testaa yhteys -painiketta kohdassa Järjestelmäkonsoli > Ympäristö > Tiedostojen tallennus. Paikallisen tallennuksen kohdalla tarkista, että `FileSettings.Directory` on olemassa ja että Sticky Pigeon-käyttäjä voi kirjoittaa siihen. Amazon S3:n kohdalla tarkista säilö, päätepiste ja tunnistetiedot."
   },
   {
     "id": "health.rule.filestore_unreachable.title",
@@ -15570,7 +15570,7 @@
   },
   {
     "id": "health.rule.ldap_id_is_email.message",
-    "translation": "`IdAttribute` on `{{.attribute}}`. Mattermost yhdistää jokaisen tilin sen hakemistomerkintään tämän attribuutin avulla, joten kun käyttäjän sähköpostiosoite muuttuu (avioliitto, brändinvaihdos, osastosiirto), yhteys katkeaa eikä käyttäjä enää pääse olemassa olevaan tiliinsä."
+    "translation": "`IdAttribute` on `{{.attribute}}`. Sticky Pigeon yhdistää jokaisen tilin sen hakemistomerkintään tämän attribuutin avulla, joten kun käyttäjän sähköpostiosoite muuttuu (avioliitto, brändinvaihdos, osastosiirto), yhteys katkeaa eikä käyttäjä enää pääse olemassa olevaan tiliinsä."
   },
   {
     "id": "health.rule.ldap_id_is_email.remediation",
@@ -15614,7 +15614,7 @@
   },
   {
     "id": "health.rule.ldap_probe_failed.remediation",
-    "translation": "Tarkista virheen tiedot ja varmista sitten `LdapServer`, `LdapPort`, `ConnectionSecurity` ja bind-tunnistetiedot sekä se, että Mattermost-palvelimet tavoittavat LDAP-palvelimen. Tarkista uudelleen AD/LDAP-sivun Testaa yhteys -painikkeella."
+    "translation": "Tarkista virheen tiedot ja varmista sitten `LdapServer`, `LdapPort`, `ConnectionSecurity` ja bind-tunnistetiedot sekä se, että Sticky Pigeon-palvelimet tavoittavat LDAP-palvelimen. Tarkista uudelleen AD/LDAP-sivun Testaa yhteys -painikkeella."
   },
   {
     "id": "health.rule.ldap_probe_failed.title",
@@ -15634,11 +15634,11 @@
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.message",
-    "translation": "Aktiivisia käyttäjätilejä on {{.users}}, ja niitä hallitaan käsin. Mattermost suosittelee kertakirjautumista, kun työtilassa on yli 100 käyttäjää: tilien käsin hallinta tässä mittakaavassa johtaa vanhentuneisiin tileihin, viiveisiin perehdytyksessä ja puutteisiin käyttöoikeuksien poistamisessa, ja jokainen näistä on tietoturva- ja lisensointiriski."
+    "translation": "Aktiivisia käyttäjätilejä on {{.users}}, ja niitä hallitaan käsin. Sticky Pigeon suosittelee kertakirjautumista, kun työtilassa on yli 100 käyttäjää: tilien käsin hallinta tässä mittakaavassa johtaa vanhentuneisiin tileihin, viiveisiin perehdytyksessä ja puutteisiin käyttöoikeuksien poistamisessa, ja jokainen näistä on tietoturva- ja lisensointiriski."
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.remediation",
-    "translation": "Yhdistä Mattermost identiteetintarjoajaasi: AD/LDAP, jos käytössäsi on hakemistopalvelu, muuten SAML tai OpenID Connect."
+    "translation": "Yhdistä Sticky Pigeon identiteetintarjoajaasi: AD/LDAP, jos käytössäsi on hakemistopalvelu, muuten SAML tai OpenID Connect."
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.title",
@@ -15646,11 +15646,11 @@
   },
   {
     "id": "health.rule.ldap_skip_cert.message",
-    "translation": "Mattermost ei vahvista LDAP-palvelimen TLS-varmennetta, joten hakemistoon muodostetut yhteydet ovat alttiita väliintulohyökkäyksille (man-in-the-middle). Tämä on hyväksyttävää vain kehitys- ja testikäytössä."
+    "translation": "Sticky Pigeon ei vahvista LDAP-palvelimen TLS-varmennetta, joten hakemistoon muodostetut yhteydet ovat alttiita väliintulohyökkäyksille (man-in-the-middle). Tämä on hyväksyttävää vain kehitys- ja testikäytössä."
   },
   {
     "id": "health.rule.ldap_skip_cert.remediation",
-    "translation": "Asenna LDAP-palvelimen CA-ketju Mattermost-palvelimille ja aseta `SkipCertificateVerification`-arvoksi `false`."
+    "translation": "Asenna LDAP-palvelimen CA-ketju Sticky Pigeon-palvelimille ja aseta `SkipCertificateVerification`-arvoksi `false`."
   },
   {
     "id": "health.rule.ldap_skip_cert.title",
@@ -15730,7 +15730,7 @@
   },
   {
     "id": "health.rule.log_file_off.message",
-    "translation": "`LogSettings.EnableFile` on `false`, joten palvelin ei kirjoita lokitiedostoa. Tukipaketit eivät tällöin sisällä palvelimen lokeja, vaikka ulkoinen kerääjä tallentaisi `stdout`- tai `journald`-tulosteen, ja vianmääritys Mattermostin tuen kanssa kestää kauemmin."
+    "translation": "`LogSettings.EnableFile` on `false`, joten palvelin ei kirjoita lokitiedostoa. Tukipaketit eivät tällöin sisällä palvelimen lokeja, vaikka ulkoinen kerääjä tallentaisi `stdout`- tai `journald`-tulosteen, ja vianmääritys Sticky Pigeonin tuen kanssa kestää kauemmin."
   },
   {
     "id": "health.rule.log_file_off.remediation",
@@ -15766,7 +15766,7 @@
   },
   {
     "id": "health.rule.metrics_off.message",
-    "translation": "Mattermost ei tallenna suorituskykymittareita, kuten tietokantayhteyksiä, pyyntöjen viivettä ja palvelimen kuormitusta. Ilman niitä ei ole historiaa, josta katsoa taaksepäin, kun käyttäjät raportoivat hitaudesta, eikä mitään, mitä jakaa Mattermostin tuelle."
+    "translation": "Sticky Pigeon ei tallenna suorituskykymittareita, kuten tietokantayhteyksiä, pyyntöjen viivettä ja palvelimen kuormitusta. Ilman niitä ei ole historiaa, josta katsoa taaksepäin, kun käyttäjät raportoivat hitaudesta, eikä mitään, mitä jakaa Sticky Pigeonin tuelle."
   },
   {
     "id": "health.rule.metrics_off.title",
@@ -15778,7 +15778,7 @@
   },
   {
     "id": "health.rule.node_container_memory_pressure.remediation",
-    "translation": "Vähennä Mattermostin ja sen lisäosien muistinkäyttöä tai nosta kontin muistirajaa. Jätä riittävästi varaa lisäosaprosesseille, Go-ajonaikaiselle ympäristölle ja liikennepiikeille."
+    "translation": "Vähennä Sticky Pigeonin ja sen lisäosien muistinkäyttöä tai nosta kontin muistirajaa. Jätä riittävästi varaa lisäosaprosesseille, Go-ajonaikaiselle ympäristölle ja liikennepiikeille."
   },
   {
     "id": "health.rule.node_container_memory_pressure.title",
@@ -15798,7 +15798,7 @@
   },
   {
     "id": "health.rule.node_cpu_throttled.message",
-    "translation": "Konttia rajoitettiin {{.throttled}} CPU-ajoitusjakson aikana {{.periods}} jaksosta. Jatkuva CPU-rajoitus voi hidastaa Mattermostia, vaikka isäntäkoneen suoritinkäyttö näyttäisi alhaiselta."
+    "translation": "Konttia rajoitettiin {{.throttled}} CPU-ajoitusjakson aikana {{.periods}} jaksosta. Jatkuva CPU-rajoitus voi hidastaa Sticky Pigeonia, vaikka isäntäkoneen suoritinkäyttö näyttäisi alhaiselta."
   },
   {
     "id": "health.rule.node_cpu_throttled.remediation",
@@ -15814,7 +15814,7 @@
   },
   {
     "id": "health.rule.node_fd_exhaustion.remediation",
-    "translation": "Nosta avoimien tiedostojen rajaa: aseta `LimitNOFILE` Mattermostin systemd-yksikköön tai nosta kontin `nofile`-ulimit-arvoa ja käynnistä sitten palvelin uudelleen."
+    "translation": "Nosta avoimien tiedostojen rajaa: aseta `LimitNOFILE` Sticky Pigeonin systemd-yksikköön tai nosta kontin `nofile`-ulimit-arvoa ja käynnistä sitten palvelin uudelleen."
   },
   {
     "id": "health.rule.node_fd_exhaustion.title",
@@ -15858,11 +15858,11 @@
   },
   {
     "id": "health.rule.node_host_memory_low.message",
-    "translation": "Isäntäkoneella on käytettävissä {{.available}} Mt muistia {{.total}} Mt:sta. Mattermost ja muut prosessit voidaan lopettaa tai ne voivat hidastua, jos vapaa muisti vähenee edelleen."
+    "translation": "Isäntäkoneella on käytettävissä {{.available}} Mt muistia {{.total}} Mt:sta. Sticky Pigeon ja muut prosessit voidaan lopettaa tai ne voivat hidastua, jos vapaa muisti vähenee edelleen."
   },
   {
     "id": "health.rule.node_host_memory_low.remediation",
-    "translation": "Etsi eniten muistia käyttävät prosessit ja vähennä niiden käyttöä tai lisää isäntäkoneeseen muistia. Tarkista Mattermostin ja lisäosien muistinkäyttö ennen palvelujen uudelleenkäynnistystä."
+    "translation": "Etsi eniten muistia käyttävät prosessit ja vähennä niiden käyttöä tai lisää isäntäkoneeseen muistia. Tarkista Sticky Pigeonin ja lisäosien muistinkäyttö ennen palvelujen uudelleenkäynnistystä."
   },
   {
     "id": "health.rule.node_host_memory_low.title",
@@ -15874,7 +15874,7 @@
   },
   {
     "id": "health.rule.node_not_responding.remediation",
-    "translation": "Tarkista, että Mattermost on käynnissä tässä solmussa, käy läpi sen lokit sekä suoritin- ja muistinkäyttö ja varmista, että se tavoittaa muut solmut gossip-portissa (`ClusterSettings.GossipPort`)."
+    "translation": "Tarkista, että Sticky Pigeon on käynnissä tässä solmussa, käy läpi sen lokit sekä suoritin- ja muistinkäyttö ja varmista, että se tavoittaa muut solmut gossip-portissa (`ClusterSettings.GossipPort`)."
   },
   {
     "id": "health.rule.node_not_responding.title",
@@ -15882,7 +15882,7 @@
   },
   {
     "id": "health.rule.oauth_probe_failed.message",
-    "translation": "OAuth/OIDC-palveluntarjoajan yhteystarkistus epäonnistui kaikissa raportoivissa Mattermost-solmuissa, joten kirjautuminen tämän palveluntarjoajan kautta ei todennäköisesti ole käytettävissä."
+    "translation": "OAuth/OIDC-palveluntarjoajan yhteystarkistus epäonnistui kaikissa raportoivissa Sticky Pigeon-solmuissa, joten kirjautuminen tämän palveluntarjoajan kautta ei todennäköisesti ole käytettävissä."
   },
   {
     "id": "health.rule.oauth_probe_failed.message.partial",
@@ -15902,7 +15902,7 @@
   },
   {
     "id": "health.rule.open_signup_unverified.message.restricted",
-    "translation": "Avoin palvelin ja sähköpostirekisteröityminen ovat käytössä, mutta sähköpostin vahvistus ei ole. `TeamSettings.RestrictCreationToDomains` rajoittaa rekisteröitymisen tiettyihin verkkotunnuksiin, mutta Mattermost tarkistaa vain, että osoite päättyy sallittuun verkkotunnukseen, ei sitä, että henkilö omistaa osoitteen. Kuka tahansa, joka tavoittaa tämän palvelimen, voi rekisteröityä sallitulla verkkotunnuksella ja esiintyä kollegana. Jos avoin rekisteröityminen on tarkoituksellista, mykistä tämä havainto."
+    "translation": "Avoin palvelin ja sähköpostirekisteröityminen ovat käytössä, mutta sähköpostin vahvistus ei ole. `TeamSettings.RestrictCreationToDomains` rajoittaa rekisteröitymisen tiettyihin verkkotunnuksiin, mutta Sticky Pigeon tarkistaa vain, että osoite päättyy sallittuun verkkotunnukseen, ei sitä, että henkilö omistaa osoitteen. Kuka tahansa, joka tavoittaa tämän palvelimen, voi rekisteröityä sallitulla verkkotunnuksella ja esiintyä kollegana. Jos avoin rekisteröityminen on tarkoituksellista, mykistä tämä havainto."
   },
   {
     "id": "health.rule.open_signup_unverified.remediation",
@@ -15970,7 +15970,7 @@
   },
   {
     "id": "health.rule.push_proxy_unreachable.remediation",
-    "translation": "Tarkista `PushNotificationServer`, TLS-varmenteet ja push-välityspalvelimen kunto. Varmista, että jokainen Mattermost-sovellussolmu tavoittaa määritetyn isännän HTTPS:n kautta, ja tarkista sitten sen `/version`-päätepiste."
+    "translation": "Tarkista `PushNotificationServer`, TLS-varmenteet ja push-välityspalvelimen kunto. Varmista, että jokainen Sticky Pigeon-sovellussolmu tavoittaa määritetyn isännän HTTPS:n kautta, ja tarkista sitten sen `/version`-päätepiste."
   },
   {
     "id": "health.rule.push_proxy_unreachable.title",
@@ -15978,15 +15978,15 @@
   },
   {
     "id": "health.rule.push_test_proxy.message.hosted",
-    "translation": "`push-test.mattermost.com` on Mattermostin testikäyttöön tarkoitettu push-välityspalvelin. Sillä ei ole palvelutasosopimusta (SLA), sen kapasiteetti on rajallinen, eikä sitä ole tarkoitettu tuotantokäyttöön. Lisenssisi sisältää Mattermost Hosted Push Notification Service -palvelun: aseta `PushNotificationServer`-arvoksi `https://global.push.mattermost.com`."
+    "translation": "`push-test.mattermost.com` on Sticky Pigeonin testikäyttöön tarkoitettu push-välityspalvelin. Sillä ei ole palvelutasosopimusta (SLA), sen kapasiteetti on rajallinen, eikä sitä ole tarkoitettu tuotantokäyttöön. Lisenssisi sisältää Mattermost Hosted Push Notification Service -palvelun: aseta `PushNotificationServer`-arvoksi `https://global.push.mattermost.com`."
   },
   {
     "id": "health.rule.ratelimit_off_large.message",
-    "translation": "`RateLimitSettings.Enable` on `false`, ja rekisteröityneitä käyttäjiä on {{.users}}. Pyyntöjen rajoitus suojaa palvelinta pyyntötulvilta sekä väärinkäyttäviltä tai virheellisesti toimivilta asiakkailta; kun käyttäjiä on näin paljon ja lisäksi webhookeja ja bottien integraatioita, yksikin väärin määritetty asiakas voi kuormittaa API:n täyteen. Mattermostin dokumentaation mukaan sisäänrakennettu pyyntöjen rajoitin on tarkoitettu pienemmille käyttöönotoille (enintään muutamalle sadalle käyttäjälle), joten suuremmassa mittakaavassa pyyntöjen rajoitus hoidetaan usein paremmin kuormantasaajassa tai API-yhdyskäytävässä."
+    "translation": "`RateLimitSettings.Enable` on `false`, ja rekisteröityneitä käyttäjiä on {{.users}}. Pyyntöjen rajoitus suojaa palvelinta pyyntötulvilta sekä väärinkäyttäviltä tai virheellisesti toimivilta asiakkailta; kun käyttäjiä on näin paljon ja lisäksi webhookeja ja bottien integraatioita, yksikin väärin määritetty asiakas voi kuormittaa API:n täyteen. Sticky Pigeonin dokumentaation mukaan sisäänrakennettu pyyntöjen rajoitin on tarkoitettu pienemmille käyttöönotoille (enintään muutamalle sadalle käyttäjälle), joten suuremmassa mittakaavassa pyyntöjen rajoitus hoidetaan usein paremmin kuormantasaajassa tai API-yhdyskäytävässä."
   },
   {
     "id": "health.rule.ratelimit_off_large.remediation",
-    "translation": "Varmista, että käytössä on tähän mittakaavaan sopiva pyyntöjen rajoitus, joko Mattermostin sisäänrakennettu pyyntöjen rajoitus (Järjestelmäkonsoli > Ympäristö > Pyyntöjen rajoitus) tai rajoitus kuormantasaajassa tai yhdyskäytävässä."
+    "translation": "Varmista, että käytössä on tähän mittakaavaan sopiva pyyntöjen rajoitus, joko Sticky Pigeonin sisäänrakennettu pyyntöjen rajoitus (Järjestelmäkonsoli > Ympäristö > Pyyntöjen rajoitus) tai rajoitus kuormantasaajassa tai yhdyskäytävässä."
   },
   {
     "id": "health.rule.ratelimit_off_large.title",
@@ -16030,11 +16030,11 @@
   },
   {
     "id": "health.rule.saml_id_is_email.message",
-    "translation": "Mattermost yksilöi SAML-tilit sähköpostiosoitteen perusteella, joko koska `IdAttribute` on tyhjä tai koska se viittaa sähköpostiattribuuttiin. Kun käyttäjän sähköpostiosoite muuttuu identiteetintarjoajassa (IdP), yhteys hänen olemassa olevaan tiliinsä katkeaa."
+    "translation": "Sticky Pigeon yksilöi SAML-tilit sähköpostiosoitteen perusteella, joko koska `IdAttribute` on tyhjä tai koska se viittaa sähköpostiattribuuttiin. Kun käyttäjän sähköpostiosoite muuttuu identiteetintarjoajassa (IdP), yhteys hänen olemassa olevaan tiliinsä katkeaa."
   },
   {
     "id": "health.rule.saml_id_is_email.remediation",
-    "translation": "Määritä identiteetintarjoaja (IdP) lähettämään pysyvä tunniste (kuten `objectGUID` tai muuttumaton tunniste) ja aseta sitten `SamlSettings.IdAttribute`-arvoksi kyseisen attribuutin nimi. Olemassa olevat tilit siirtyvät uuteen tunnisteeseen itsestään: kunkin käyttäjän seuraavalla kirjautumiskerralla Mattermost löytää tilin sähköpostiosoitteen perusteella ja tallentaa uuden tunnisteen."
+    "translation": "Määritä identiteetintarjoaja (IdP) lähettämään pysyvä tunniste (kuten `objectGUID` tai muuttumaton tunniste) ja aseta sitten `SamlSettings.IdAttribute`-arvoksi kyseisen attribuutin nimi. Olemassa olevat tilit siirtyvät uuteen tunnisteeseen itsestään: kunkin käyttäjän seuraavalla kirjautumiskerralla Sticky Pigeon löytää tilin sähköpostiosoitteen perusteella ja tallentaa uuden tunnisteen."
   },
   {
     "id": "health.rule.saml_id_is_email.title",
@@ -16042,7 +16042,7 @@
   },
   {
     "id": "health.rule.saml_id_mutable.message",
-    "translation": "`IdAttribute` on `{{.attribute}}`. Käyttäjänimiä, uid-tunnisteita ja user principal name -nimiä kierrätetään usein työntekijöiden kesken, ja kun näin käy, toinen henkilö perii ensimmäisen henkilön Mattermost-tilin."
+    "translation": "`IdAttribute` on `{{.attribute}}`. Käyttäjänimiä, uid-tunnisteita ja user principal name -nimiä kierrätetään usein työntekijöiden kesken, ja kun näin käy, toinen henkilö perii ensimmäisen henkilön Sticky Pigeon-tilin."
   },
   {
     "id": "health.rule.saml_id_mutable.remediation",
@@ -16082,7 +16082,7 @@
   },
   {
     "id": "health.rule.saml_verify_off.message",
-    "translation": "Mattermost hyväksyy SAML-vastaukset vahvistamatta identiteetintarjoajasi (IdP) allekirjoitusta, joten se ei pysty erottamaan aitoa todennusvastausta väärennetystä."
+    "translation": "Sticky Pigeon hyväksyy SAML-vastaukset vahvistamatta identiteetintarjoajasi (IdP) allekirjoitusta, joten se ei pysty erottamaan aitoa todennusvastausta väärennetystä."
   },
   {
     "id": "health.rule.saml_verify_off.remediation",
@@ -16206,7 +16206,7 @@
   },
   {
     "id": "health.rule.smtp_unreachable.remediation",
-    "translation": "Sähköposti-ilmoituksia, kutsuja ja salasanan palautusviestejä ei ehkä toimiteta perille. Tarkista SMTP-palvelin, portti, yhteyden suojaus ja tunnistetiedot järjestelmäkonsolissa, varmista, että Mattermost-palvelin tavoittaa SMTP-isännän, ja tarkista sitten yhteys Testaa yhteys -painikkeella."
+    "translation": "Sähköposti-ilmoituksia, kutsuja ja salasanan palautusviestejä ei ehkä toimiteta perille. Tarkista SMTP-palvelin, portti, yhteyden suojaus ja tunnistetiedot järjestelmäkonsolissa, varmista, että Sticky Pigeon-palvelin tavoittaa SMTP-isännän, ja tarkista sitten yhteys Testaa yhteys -painikkeella."
   },
   {
     "id": "health.rule.smtp_unreachable.title",
@@ -16230,7 +16230,7 @@
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.remediation",
-    "translation": "Lisää sisäisen varmentajan (CA) varmenne järjestelmän luottamussäilöön jokaisella Mattermost-palvelimella ja aseta sitten `ServiceSettings.EnableInsecureOutgoingConnections`-arvoksi `false`."
+    "translation": "Lisää sisäisen varmentajan (CA) varmenne järjestelmän luottamussäilöön jokaisella Sticky Pigeon-palvelimella ja aseta sitten `ServiceSettings.EnableInsecureOutgoingConnections`-arvoksi `false`."
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.title",
@@ -16278,23 +16278,23 @@
   },
   {
     "id": "health.rule.version_eol.message",
-    "translation": "Käytössä on Mattermost `{{.version}}`. Tämän julkaisusarjan tuki päättyi {{.eol_date}}. Tähän julkaisusarjaan ei julkaista tietoturvapäivityksiä."
+    "translation": "Käytössä on Sticky Pigeon `{{.version}}`. Tämän julkaisusarjan tuki päättyi {{.eol_date}}. Tähän julkaisusarjaan ei julkaista tietoturvapäivityksiä."
   },
   {
     "id": "health.rule.version_eol.message.below_floor",
-    "translation": "Käytössä on Mattermost `{{.version}}`, joka kuuluu vanhempaan julkaisusarjaan, jota ei enää tueta. Tähän julkaisusarjaan ei julkaista tietoturvapäivityksiä."
+    "translation": "Käytössä on Sticky Pigeon `{{.version}}`, joka kuuluu vanhempaan julkaisusarjaan, jota ei enää tueta. Tähän julkaisusarjaan ei julkaista tietoturvapäivityksiä."
   },
   {
     "id": "health.rule.version_eol.message.below_floor_target",
-    "translation": "Käytössä on Mattermost `{{.version}}`, joka kuuluu vanhempaan julkaisusarjaan, jota ei enää tueta. Tähän julkaisusarjaan ei julkaista tietoturvapäivityksiä. Uusin tuettu pidennetyn tuen julkaisu on `{{.target}}`."
+    "translation": "Käytössä on Sticky Pigeon `{{.version}}`, joka kuuluu vanhempaan julkaisusarjaan, jota ei enää tueta. Tähän julkaisusarjaan ei julkaista tietoturvapäivityksiä. Uusin tuettu pidennetyn tuen julkaisu on `{{.target}}`."
   },
   {
     "id": "health.rule.version_eol.message.latest",
-    "translation": "Käytössä on Mattermost `{{.version}}`. Tämän julkaisusarjan tuki päättyi {{.eol_date}}. Tähän julkaisusarjaan ei julkaista tietoturvapäivityksiä. Päivitä uusimpaan julkaisuun."
+    "translation": "Käytössä on Sticky Pigeon `{{.version}}`. Tämän julkaisusarjan tuki päättyi {{.eol_date}}. Tähän julkaisusarjaan ei julkaista tietoturvapäivityksiä. Päivitä uusimpaan julkaisuun."
   },
   {
     "id": "health.rule.version_eol.message.target",
-    "translation": "Käytössä on Mattermost `{{.version}}`. Tämän julkaisusarjan tuki päättyi {{.eol_date}}. Tähän julkaisusarjaan ei julkaista tietoturvapäivityksiä. Uusin tuettu pidennetyn tuen julkaisu on `{{.target}}`."
+    "translation": "Käytössä on Sticky Pigeon `{{.version}}`. Tämän julkaisusarjan tuki päättyi {{.eol_date}}. Tähän julkaisusarjaan ei julkaista tietoturvapäivityksiä. Uusin tuettu pidennetyn tuen julkaisu on `{{.target}}`."
   },
   {
     "id": "health.rule.version_eol.remediation",
@@ -16302,7 +16302,7 @@
   },
   {
     "id": "health.rule.version_eol.title",
-    "translation": "Mattermost-version tuki on päättynyt"
+    "translation": "Sticky Pigeon-version tuki on päättynyt"
   },
   {
     "id": "health.rule.version_esr_near_eol.message",
@@ -16613,7 +16613,7 @@
   },
   {
     "id": "health.rule.cluster_not_licensed.remediation",
-    "translation": "Aseta `ClusterSettings.Enable`-arvoksi `false`, esimerkiksi komennolla `mmctl config set ClusterSettings.Enable false`, ja aja Mattermostia yhdellä sovellussolmulla. Järjestelmäkonsoli ei näytä Korkea käytettävyys -sivua tällä lisenssillä. Jos haluat käyttää korkeaa käytettävyyttä, päivitä lisenssiin, joka sisältää sen."
+    "translation": "Aseta `ClusterSettings.Enable`-arvoksi `false`, esimerkiksi komennolla `mmctl config set ClusterSettings.Enable false`, ja aja Sticky Pigeonia yhdellä sovellussolmulla. Järjestelmäkonsoli ei näytä Korkea käytettävyys -sivua tällä lisenssillä. Jos haluat käyttää korkeaa käytettävyyttä, päivitä lisenssiin, joka sisältää sen."
   },
   {
     "id": "health.rule.cluster_not_licensed.title",
@@ -16629,7 +16629,7 @@
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.remediation",
-    "translation": "Asenna vähintään yksi lisäosista `analysis-nori`, `analysis-kuromoji` tai `analysis-smartcn` jokaiseen hakusolmuun ja käynnistä nämä solmut uudelleen. Jos lisäosat on jo asennettu, tarkista, että Mattermostin hakukäyttäjä voi listata lisäosat (`GET _cat/plugins`). Käynnistä sitten jokainen Mattermost-palvelin uudelleen, jotta kukin lataa lisäosaluettelon uudelleen ja kirjoittaa viestien indeksipohjan CJK-analysaattoreineen, ja rakenna viestien indeksi uudelleen, jotta olemassa olevat indeksit saavat CJK-alikentät. Vaihtoehtoisesti voit poistaa `EnableCJKAnalyzers`-asetuksen käytöstä."
+    "translation": "Asenna vähintään yksi lisäosista `analysis-nori`, `analysis-kuromoji` tai `analysis-smartcn` jokaiseen hakusolmuun ja käynnistä nämä solmut uudelleen. Jos lisäosat on jo asennettu, tarkista, että Sticky Pigeonin hakukäyttäjä voi listata lisäosat (`GET _cat/plugins`). Käynnistä sitten jokainen Sticky Pigeon-palvelin uudelleen, jotta kukin lataa lisäosaluettelon uudelleen ja kirjoittaa viestien indeksipohjan CJK-analysaattoreineen, ja rakenna viestien indeksi uudelleen, jotta olemassa olevat indeksit saavat CJK-alikentät. Vaihtoehtoisesti voit poistaa `EnableCJKAnalyzers`-asetuksen käytöstä."
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.title",
@@ -16637,11 +16637,11 @@
   },
   {
     "id": "health.rule.process_runs_as_root.message",
-    "translation": "Mattermost-palvelimen prosessi toimii root-käyttäjänä, kuten myös sen käynnistämät lisäosat. Haavoittuvuus palvelimessa tai missä tahansa lisäosassa antaisi hyökkääjälle täyden hallinnan isäntäkoneeseen."
+    "translation": "Sticky Pigeon-palvelimen prosessi toimii root-käyttäjänä, kuten myös sen käynnistämät lisäosat. Haavoittuvuus palvelimessa tai missä tahansa lisäosassa antaisi hyökkääjälle täyden hallinnan isäntäkoneeseen."
   },
   {
     "id": "health.rule.process_runs_as_root.remediation",
-    "translation": "Suorita Mattermost-palvelua erillisenä käyttäjänä, joka ei ole root ja joka omistaa Mattermost-hakemiston, esimerkiksi lisäämällä systemd-yksikköön `User=mattermost`. Jos root-oikeuksia tarvittiin vain porttiin `80` tai `443` sitomiseen, lisää systemd-yksikköön `AmbientCapabilities=CAP_NET_BIND_SERVICE` tai suorita `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`, tai sijoita Mattermostin eteen käänteinen välityspalvelin ja sido Mattermost korkeaan porttiin, kuten `8065`. Virallinen Docker-kuva toimii käyttäjätunnisteella (UID) 2000, joten root kontissa tarkoittaa, että käyttäjä on vaihdettu. Rootless Dockeria tai käyttäjänimiavaruuksia (user namespaces) käytettäessä kontin root on isäntäkoneella käyttäjä ilman erityisoikeuksia, ja voit mykistää tämän havainnon."
+    "translation": "Suorita Sticky Pigeon-palvelua erillisenä käyttäjänä, joka ei ole root ja joka omistaa Sticky Pigeon-hakemiston, esimerkiksi lisäämällä systemd-yksikköön `User=mattermost`. Jos root-oikeuksia tarvittiin vain porttiin `80` tai `443` sitomiseen, lisää systemd-yksikköön `AmbientCapabilities=CAP_NET_BIND_SERVICE` tai suorita `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`, tai sijoita Sticky Pigeonin eteen käänteinen välityspalvelin ja sido Sticky Pigeon korkeaan porttiin, kuten `8065`. Virallinen Docker-kuva toimii käyttäjätunnisteella (UID) 2000, joten root kontissa tarkoittaa, että käyttäjä on vaihdettu. Rootless Dockeria tai käyttäjänimiavaruuksia (user namespaces) käytettäessä kontin root on isäntäkoneella käyttäjä ilman erityisoikeuksia, ja voit mykistää tämän havainnon."
   },
   {
     "id": "health.rule.process_runs_as_root.title",

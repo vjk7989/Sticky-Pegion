@@ -3,6 +3,9 @@
     "target": "Mattermost",
     "note": "Brand name; never translate, transliterate or decline. The existing catalog once renders it as „Svarbiausia“ (literal MT) and once as „Matermost“ — never follow those."
   },
+  "Sticky Pigeon": {
+    "target": "Sticky Pigeon"
+  },
   "Enterprise Edition": {
     "target": "Enterprise Edition",
     "note": "Keep in English. The existing catalog has „Enterprise laida“ in the About dialog; do not spread that."

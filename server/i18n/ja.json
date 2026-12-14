@@ -97,7 +97,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - 電子メール設定のテスト"
+    "translation": "Sticky Pigeon - 電子メール設定のテスト"
   },
   {
     "id": "api.admin.test_s3.missing_s3_bucket",
@@ -341,7 +341,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "あなたのMattermostチームへ招待する電子メールを送る"
+    "translation": "あなたのSticky Pigeonチームへ招待する電子メールを送る"
   },
   {
     "id": "api.command.invite_people.email_invitations_off",
@@ -615,7 +615,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Mattermostヘルプメッセージを表示"
+    "translation": "Sticky Pigeonヘルプメッセージを表示"
   },
   {
     "id": "api.command_help.name",
@@ -721,7 +721,7 @@
   },
   {
     "id": "api.command_logout.desc",
-    "translation": "Mattermostからログアウトする"
+    "translation": "Sticky Pigeonからログアウトする"
   },
   {
     "id": "api.command_logout.name",
@@ -1707,7 +1707,7 @@
   },
   {
     "id": "api.templates.post_body.button",
-    "translation": "Mattermostで返信する"
+    "translation": "Sticky Pigeonで返信する"
   },
   {
     "id": "api.templates.reset_body.button",
@@ -1767,7 +1767,7 @@
   },
   {
     "id": "api.templates.verify_body.info",
-    "translation": "この電子メールアドレスがMattermostアカウントの作成に使用されました。"
+    "translation": "この電子メールアドレスがSticky Pigeonアカウントの作成に使用されました。"
   },
   {
     "id": "api.templates.verify_body.title",
@@ -1787,7 +1787,7 @@
   },
   {
     "id": "api.templates.welcome_body.info",
-    "translation": "この電子メールアドレスがMattermostアカウントの作成に使用されました。"
+    "translation": "この電子メールアドレスがSticky Pigeonアカウントの作成に使用されました。"
   },
   {
     "id": "api.templates.welcome_body.title",
@@ -2915,7 +2915,7 @@
   },
   {
     "id": "ent.elasticsearch.test_config.license.error",
-    "translation": "あなたのMattermostライセンスはインデックス検索をサポートしていません。"
+    "translation": "あなたのSticky Pigeonライセンスはインデックス検索をサポートしていません。"
   },
   {
     "id": "ent.elasticsearch.test_config.reenter_password",
@@ -2959,7 +2959,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "あなたのAD/LDAPアカウントにはMattermostサーバを利用する権限がありません。システム管理者にAD/LDAPのユーザーフィルターをチェックするよう依頼してください。"
+    "translation": "あなたのAD/LDAPアカウントにはSticky Pigeonサーバを利用する権限がありません。システム管理者にAD/LDAPのユーザーフィルターをチェックするよう依頼してください。"
   },
   {
     "id": "ent.ldap.do_login.user_not_registered.app_error",
@@ -2979,7 +2979,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "AD/LDAPでのユーザー検索に失敗しました。MattermostサーバーがAD/LDAPサーバーに接続できることを確認し、再度実行してください。"
+    "translation": "AD/LDAPでのユーザー検索に失敗しました。Sticky PigeonサーバーがAD/LDAPサーバーに接続できることを確認し、再度実行してください。"
   },
   {
     "id": "ent.ldap.validate_filter.app_error",
@@ -3023,7 +3023,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "ユーザー名は既に別のMattermostユーザーによって使用されています。"
+    "translation": "ユーザー名は既に別のSticky Pigeonユーザーによって使用されています。"
   },
   {
     "id": "ent.saml.attribute.app_error",
@@ -3107,7 +3107,7 @@
   },
   {
     "id": "mattermost.bulletin.subject",
-    "translation": "Mattermostセキュリティー通知"
+    "translation": "Sticky Pigeonセキュリティー通知"
   },
   {
     "id": "mfa.activate.bad_token.app_error",
@@ -4235,7 +4235,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "GitLabの利用規約が更新されました。{{.URL}}で新しい利用規約に同意してから、もう一度Mattermostへログインしてみてください。"
+    "translation": "GitLabの利用規約が更新されました。{{.URL}}で新しい利用規約に同意してから、もう一度Sticky Pigeonへログインしてみてください。"
   },
   {
     "id": "plugin.api.update_user_status.bad_status",
@@ -4399,11 +4399,11 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "あなたのブラウザのバージョンはMattermostではサポートされていません"
+    "translation": "あなたのブラウザのバージョンはSticky Pigeonではサポートされていません"
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "このブラウザはMattermostではサポートされていません"
+    "translation": "このブラウザはSticky Pigeonではサポートされていません"
   },
   {
     "id": "web.error.unsupported_browser.min_os_version.windows",
@@ -4447,7 +4447,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "より良い体験のために、Mattermostアプリかサポートされたブラウザをダウンロードしてください。"
+    "translation": "より良い体験のために、Sticky Pigeonアプリかサポートされたブラウザをダウンロードしてください。"
   },
   {
     "id": "web.error.unsupported_browser.download",
@@ -5279,7 +5279,7 @@
   },
   {
     "id": "api.bot.teams_channels.add_message_mobile",
-    "translation": "ブラウザ、もしくはMattermostデスクトップアプリから、Botをチーム・チャンネルに追加してください。"
+    "translation": "ブラウザ、もしくはSticky Pigeonデスクトップアプリから、Botをチーム・チャンネルに追加してください。"
   },
   {
     "id": "api.bot.create_disabled",
@@ -7091,7 +7091,7 @@
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Mattermostとは?"
+    "translation": "Sticky Pigeonとは?"
   },
   {
     "id": "api.templates.invite_body_footer.learn_more",
@@ -7099,11 +7099,11 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermostは、セキュアなチームコラボレーションを可能にする、柔軟なオープンソースのメッセージングプラットフォームです。"
+    "translation": "Sticky Pigeonは、セキュアなチームコラボレーションを可能にする、柔軟なオープンソースのメッセージングプラットフォームです。"
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Mattermostでチームとの共同作業を始める"
+    "translation": "Sticky Pigeonでチームとの共同作業を始める"
   },
   {
     "id": "api.templates.cloud_welcome_email.title",
@@ -7155,7 +7155,7 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Mattermostアプリをダウンロードする"
+    "translation": "Sticky Pigeonアプリをダウンロードする"
   },
   {
     "id": "api.templates.cloud_welcome_email.app_market_place",
@@ -7167,7 +7167,7 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Mattermostを開く"
+    "translation": "Sticky Pigeonを開く"
   },
   {
     "id": "api.templates.cloud_welcome_email.add_apps_info",
@@ -7339,7 +7339,7 @@
   },
   {
     "id": "api.command_share.invite_remote.help",
-    "translation": "現在の共有チャンネルに外部Mattermostインスタンスを招待する"
+    "translation": "現在の共有チャンネルに外部Sticky Pigeonインスタンスを招待する"
   },
   {
     "id": "api.command_share.invitation_sent",
@@ -7363,7 +7363,7 @@
   },
   {
     "id": "api.command_share.desc",
-    "translation": "現在のチャンネルを外部Mattermostインスタンスへ共有します。"
+    "translation": "現在のチャンネルを外部Sticky Pigeonインスタンスへ共有します。"
   },
   {
     "id": "api.command_share.check_channel_exist.error",
@@ -7463,7 +7463,7 @@
   },
   {
     "id": "api.command_remote.invite_summary",
-    "translation": "以下の AES-256bit で暗号化されたデータを、パスワードと共に外部Mattermostのシステム管理者に送信します。彼らは `{{.Command}}` のスラッシュコマンドを使って招待を受け付けます。\n\n```\n{{.Invitation}}\n```\n\n**安全な接続により、あなたのMattermostインスタンスに次のURLでアクセスできるようにします** {{.SiteURL}}"
+    "translation": "以下の AES-256bit で暗号化されたデータを、パスワードと共に外部Sticky Pigeonのシステム管理者に送信します。彼らは `{{.Command}}` のスラッシュコマンドを使って招待を受け付けます。\n\n```\n{{.Invitation}}\n```\n\n**安全な接続により、あなたのSticky Pigeonインスタンスに次のURLでアクセスできるようにします** {{.SiteURL}}"
   },
   {
     "id": "api.command_remote.invite_password.hint",
@@ -7499,7 +7499,7 @@
   },
   {
     "id": "api.command_remote.desc",
-    "translation": "Mattermostインスタンス間のコミュニケーションのために、安全な接続を構築します。"
+    "translation": "Sticky Pigeonインスタンス間のコミュニケーションのために、安全な接続を構築します。"
   },
   {
     "id": "api.command_remote.decode_invitation.error",
@@ -7523,7 +7523,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "外部のMattermostインスタンスからの招待を受け付ける"
+    "translation": "外部のSticky Pigeonインスタンスからの招待を受け付ける"
   },
   {
     "id": "api.cloud.cws_webhook_event_missing_error",
@@ -7571,7 +7571,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Mattermostへログインし"
+    "translation": "Sticky Pigeonへログインし"
   },
   {
     "id": "app.notification.footer.info",
@@ -7627,7 +7627,7 @@
   },
   {
     "id": "api.email_batching.send_batched_email_notification.button",
-    "translation": "Mattermostを開く"
+    "translation": "Sticky Pigeonを開く"
   },
   {
     "id": "api.channel.create_channel.direct_channel.team_restricted_error",
@@ -7687,7 +7687,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "<a href=\"{{.SiteURL}}\">{{.SiteName}}</a>の{{.SkuName}}ライセンスの有効期限があと{{.Days}}日で切れます。Mattermostが可能にする安全かつミッションクリティカルなコラボレーションを引き続き活用していただければ幸いです。"
+    "translation": "<a href=\"{{.SiteURL}}\">{{.SiteName}}</a>の{{.SkuName}}ライセンスの有効期限があと{{.Days}}日で切れます。Sticky Pigeonが可能にする安全かつミッションクリティカルなコラボレーションを引き続き活用していただければ幸いです。"
   },
   {
     "id": "api.templates.license_up_for_renewal_subject",
@@ -7707,7 +7707,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "あなたのMattermostのライセンスは更新が必要です"
+    "translation": "あなたのSticky Pigeonのライセンスは更新が必要です"
   },
   {
     "id": "api.user.invalidate_verify_email_tokens.error",
@@ -8035,7 +8035,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Mattermost は、ツールやチームをまたがるセキュアなコミュニケーション、コラボレーション、オーケストレーションのためのオープンソースプラットフォームです。\nMattermostには、2つの主要なツールが含まれています:\n\n**Channels** - 1対1もしくはグループとのメッセージングによりチームを常に繋がった状態にします\n**[Playbooks](/playbooks)** - 繰り返し行われる作業をプロセス化し、予測可能な結果を残せるようにします\n\n[ドキュメントとガイドを見る]({{.HelpLink}})"
+    "translation": "Sticky Pigeon は、ツールやチームをまたがるセキュアなコミュニケーション、コラボレーション、オーケストレーションのためのオープンソースプラットフォームです。\nSticky Pigeonには、2つの主要なツールが含まれています:\n\n**Channels** - 1対1もしくはグループとのメッセージングによりチームを常に繋がった状態にします\n**[Playbooks](/playbooks)** - 繰り返し行われる作業をプロセス化し、予測可能な結果を残せるようにします\n\n[ドキュメントとガイドを見る]({{.HelpLink}})"
   },
   {
     "id": "ent.saml.configure.certificate_parse_error.app_error",
@@ -8247,7 +8247,7 @@
   },
   {
     "id": "api.server.cws.needs_enterprise_edition",
-    "translation": "Mattermost Enterprise Editionでのみ利用可能なサービスです"
+    "translation": "Sticky Pigeon Enterprise Editionでのみ利用可能なサービスです"
   },
   {
     "id": "app.oauth.remove_auth_data_by_client_id.app_error",
@@ -9139,7 +9139,7 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Mattermostカスタマーポータルとのやり取りはシステム管理者によって無効化されています。"
+    "translation": "Sticky Pigeonカスタマーポータルとのやり取りはシステム管理者によって無効化されています。"
   },
   {
     "id": "basic_security_check.url.too_long_error",
@@ -9147,7 +9147,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "チャンネルインデックススキーマが古いため、チャンネル自動補完を有効にできません。チャンネルインデックスを再生成してください。詳しくはMattermost changelogを参照してください"
+    "translation": "チャンネルインデックススキーマが古いため、チャンネル自動補完を有効にできません。チャンネルインデックスを再生成してください。詳しくはSticky Pigeon changelogを参照してください"
   },
   {
     "id": "api.channel.update_channel_member_roles.guest.app_error",
@@ -11007,7 +11007,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "このメールは、どなたかがMattermostのログインリンクをリクエストしたため送信されました。心当たりがない場合は、このメールを無視してください。"
+    "translation": "このメールは、どなたかがSticky Pigeonのログインリンクをリクエストしたため送信されました。心当たりがない場合は、このメールを無視してください。"
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -11019,7 +11019,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Mattermostにログイン"
+    "translation": "Sticky Pigeonにログイン"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -11027,7 +11027,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Mattermostのエキスパートに相談</a>して、プランや更新オプションについてサポートを受けられます。"
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Sticky Pigeonのエキスパートに相談</a>して、プランや更新オプションについてサポートを受けられます。"
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -11039,7 +11039,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Mattermostライセンスの期限が切れました"
+    "translation": "Sticky Pigeonライセンスの期限が切れました"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -11047,7 +11047,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Mattermostの全機能を引き続きご利用いただくために、今すぐライセンスを更新してください。"
+    "translation": "Sticky Pigeonの全機能を引き続きご利用いただくために、今すぐライセンスを更新してください。"
   },
   {
     "id": "api.templates.user_access_token_rotated_body.info",
@@ -11867,7 +11867,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "エクスポートの直接ダウンロードはMattermost Cloudでのみ利用できます。"
+    "translation": "エクスポートの直接ダウンロードはSticky Pigeon Cloudでのみ利用できます。"
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -12883,7 +12883,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "アカウントの設定がまだ完了していません。先にウェブまたはデスクトップアプリからMattermostにログインしてください。"
+    "translation": "アカウントの設定がまだ完了していません。先にウェブまたはデスクトップアプリからSticky Pigeonにログインしてください。"
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -13183,7 +13183,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "'atmos/camo' 画像プロキシの形式はMattermost v12.0で削除されました。ImageProxySettings.ImageProxyTypeに 'local' を設定するか、画像プロキシを無効にする場合はImageProxySettings.Enableをfalseに設定してください。"
+    "translation": "'atmos/camo' 画像プロキシの形式はSticky Pigeon v12.0で削除されました。ImageProxySettings.ImageProxyTypeに 'local' を設定するか、画像プロキシを無効にする場合はImageProxySettings.Enableをfalseに設定してください。"
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -14227,7 +14227,7 @@
   },
   {
     "id": "health.reason.rule_panicked",
-    "translation": "チェックが予期せず失敗したため、完了できませんでした。これはバグです。その時点のサーバーログを添えてMattermostに報告してください。"
+    "translation": "チェックが予期せず失敗したため、完了できませんでした。これはバグです。その時点のサーバーログを添えてSticky Pigeonに報告してください。"
   },
   {
     "id": "health.reason.stats_unavailable",
@@ -14263,11 +14263,11 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "`push-test.mattermost.com` はMattermostのテスト用プッシュプロキシです。SLAはなく、スループットも限られており、本番環境での使用は想定されていません。小規模なテスト以外では、モバイルへのプッシュ配信は不安定になります。"
+    "translation": "`push-test.mattermost.com` はSticky Pigeonのテスト用プッシュプロキシです。SLAはなく、スループットも限られており、本番環境での使用は想定されていません。小規模なテスト以外では、モバイルへのプッシュ配信は不安定になります。"
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
-    "translation": "`PushNotificationServer` に本番用のプッシュプロキシ (独自にビルドしたモバイルアプリ向けの、セルフホストのMattermost Push Proxy) を指定してください。"
+    "translation": "`PushNotificationServer` に本番用のプッシュプロキシ (独自にビルドしたモバイルアプリ向けの、セルフホストのSticky Pigeon Push Proxy) を指定してください。"
   },
   {
     "id": "health.rule.push_test_proxy.title",
@@ -14291,7 +14291,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "MattermostをHTTPSで配信し、サイトURLを `https://` のアドレスに更新してください。"
+    "translation": "Sticky PigeonをHTTPSで配信し、サイトURLを `https://` のアドレスに更新してください。"
   },
   {
     "id": "health.rule.site_url_http.title",
@@ -14505,7 +14505,7 @@
   },
   {
     "id": "app.admin.get_latest_version.disabled.app_error",
-    "translation": "最新のMattermostリリースの確認は無効になっています。確認を許可するには、「セキュリティーとリリースの更新を確認する」を有効にしてください。"
+    "translation": "最新のSticky Pigeonリリースの確認は無効になっています。確認を許可するには、「セキュリティーとリリースの更新を確認する」を有効にしてください。"
   },
   {
     "id": "app.channel.get_channel_admins.app_error",
@@ -14999,11 +14999,11 @@
   },
   {
     "id": "health.rule.bind_privileged_port.message",
-    "translation": "`ServiceSettings.ListenAddress` は1024未満のポート `{{.port}}` にバインドしています。Linuxでは、rootとして実行されていないMattermostサーバーがこのポートにバインドできるのは、バイナリに `CAP_NET_BIND_SERVICE` ファイルケーパビリティが付与されている場合のみです。パッケージのアップグレードでバイナリが置き換えられるとこのケーパビリティが消去されるため、次回のアップグレード後に「bind: permission denied」でサーバーの起動に失敗する可能性があります。ケーパビリティの付与方法は設定からは判断できないため、systemdユニットで付与した後もこの警告は表示されたままになります。"
+    "translation": "`ServiceSettings.ListenAddress` は1024未満のポート `{{.port}}` にバインドしています。Linuxでは、rootとして実行されていないSticky Pigeonサーバーがこのポートにバインドできるのは、バイナリに `CAP_NET_BIND_SERVICE` ファイルケーパビリティが付与されている場合のみです。パッケージのアップグレードでバイナリが置き換えられるとこのケーパビリティが消去されるため、次回のアップグレード後に「bind: permission denied」でサーバーの起動に失敗する可能性があります。ケーパビリティの付与方法は設定からは判断できないため、systemdユニットで付与した後もこの警告は表示されたままになります。"
   },
   {
     "id": "health.rule.bind_privileged_port.remediation",
-    "translation": "アップグレード後もケーパビリティが維持されるよう、Mattermostのsystemdユニットに `AmbientCapabilities=CAP_NET_BIND_SERVICE` を追加するか、アップグレードのたびに `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` を再実行してください。または、Mattermostの前段にリバースプロキシを配置し、Mattermostを `8065` などの大きい番号のポートにバインドしてください。"
+    "translation": "アップグレード後もケーパビリティが維持されるよう、Sticky Pigeonのsystemdユニットに `AmbientCapabilities=CAP_NET_BIND_SERVICE` を追加するか、アップグレードのたびに `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` を再実行してください。または、Sticky Pigeonの前段にリバースプロキシを配置し、Sticky Pigeonを `8065` などの大きい番号のポートにバインドしてください。"
   },
   {
     "id": "health.rule.bind_privileged_port.title",
@@ -15047,7 +15047,7 @@
   },
   {
     "id": "health.rule.cluster_lru_cache.message",
-    "translation": "高可用構成で {{.users}} 人の登録ユーザーがいる場合、デフォルトのインメモリLRUキャッシュでは各ノードが独自のコピーを保持し、無効化にゴシップを使用します。この規模でのキャッシュ無効化の通信量を減らすため、Mattermostはユーザー数が100,000人以上の場合にRedisを推奨しています。"
+    "translation": "高可用構成で {{.users}} 人の登録ユーザーがいる場合、デフォルトのインメモリLRUキャッシュでは各ノードが独自のコピーを保持し、無効化にゴシップを使用します。この規模でのキャッシュ無効化の通信量を減らすため、Sticky Pigeonはユーザー数が100,000人以上の場合にRedisを推奨しています。"
   },
   {
     "id": "health.rule.cluster_lru_cache.remediation",
@@ -15059,7 +15059,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled.message",
-    "translation": "このサーバーには {{.users}} 人の登録ユーザーがいますが、高可用構成ではなく単一ノードで動作しています。Mattermostのリファレンスアーキテクチャでは、200ユーザーを超える場合に高可用構成を推奨しています。ノードの障害やアップグレードでワークスペースがオフラインになる前に、導入を計画してください。"
+    "translation": "このサーバーには {{.users}} 人の登録ユーザーがいますが、高可用構成ではなく単一ノードで動作しています。Sticky Pigeonのリファレンスアーキテクチャでは、200ユーザーを超える場合に高可用構成を推奨しています。ノードの障害やアップグレードでワークスペースがオフラインになる前に、導入を計画してください。"
   },
   {
     "id": "health.rule.cluster_not_enabled.remediation",
@@ -15071,7 +15071,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.message",
-    "translation": "このサーバーには {{.users}} 人の登録ユーザーがいますが、高可用構成ではなく単一ノードで動作しています。ノードの障害、再起動、アップグレードのいずれでも、ワークスペース全体がオフラインになります。Mattermostのリファレンスアーキテクチャでは、この規模では高可用構成が必須です。"
+    "translation": "このサーバーには {{.users}} 人の登録ユーザーがいますが、高可用構成ではなく単一ノードで動作しています。ノードの障害、再起動、アップグレードのいずれでも、ワークスペース全体がオフラインになります。Sticky Pigeonのリファレンスアーキテクチャでは、この規模では高可用構成が必須です。"
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.remediation",
@@ -15111,7 +15111,7 @@
   },
   {
     "id": "health.rule.cluster_version_skew.title",
-    "translation": "クラスター内で複数のMattermostバージョンが検出されました"
+    "translation": "クラスター内で複数のSticky Pigeonバージョンが検出されました"
   },
   {
     "id": "health.rule.compliance_no_dir.message",
@@ -15199,7 +15199,7 @@
   },
   {
     "id": "health.rule.db_postgres_unsupported.message",
-    "translation": "PostgreSQL `{{.version}}` は、サポートされている最小バージョン `{{.minimum}}` を下回っています。Mattermostはこのバージョンでも起動しますが、サポート対象外のバージョンでは予期しない動作が発生する可能性があります。PostgreSQL `{{.minimum}}` 以降にアップグレードしてください。"
+    "translation": "PostgreSQL `{{.version}}` は、サポートされている最小バージョン `{{.minimum}}` を下回っています。Sticky Pigeonはこのバージョンでも起動しますが、サポート対象外のバージョンでは予期しない動作が発生する可能性があります。PostgreSQL `{{.minimum}}` 以降にアップグレードしてください。"
   },
   {
     "id": "health.rule.db_postgres_unsupported.remediation",
@@ -15283,7 +15283,7 @@
   },
   {
     "id": "health.rule.env_unsupported_os.message",
-    "translation": "サーバーは `{{.os}}` 上で動作しています。Mattermostが本番環境でサポートしているのはLinuxであり、その他のオペレーティングシステムは開発用途にのみ適しています。"
+    "translation": "サーバーは `{{.os}}` 上で動作しています。Sticky Pigeonが本番環境でサポートしているのはLinuxであり、その他のオペレーティングシステムは開発用途にのみ適しています。"
   },
   {
     "id": "health.rule.env_unsupported_os.remediation",
@@ -15379,7 +15379,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_new",
-    "translation": "{{.backend}} `{{.version}}` は、サポートされているメジャーバージョン ({{.min}}～{{.max}}) より新しいバージョンです。このバージョンをサポートするリリースにMattermostをアップグレードするか、検索クラスターをサポートされているバージョンに戻してください。"
+    "translation": "{{.backend}} `{{.version}}` は、サポートされているメジャーバージョン ({{.min}}～{{.max}}) より新しいバージョンです。このバージョンをサポートするリリースにSticky Pigeonをアップグレードするか、検索クラスターをサポートされているバージョンに戻してください。"
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_old",
@@ -15395,7 +15395,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.remediation",
-    "translation": "このバージョンのMattermostがサポートしているメジャーバージョンの検索クラスターを実行してください。"
+    "translation": "このバージョンのSticky Pigeonがサポートしているメジャーバージョンの検索クラスターを実行してください。"
   },
   {
     "id": "health.rule.es_version_unsupported.title",
@@ -15419,7 +15419,7 @@
   },
   {
     "id": "health.rule.filestore_disk_full.remediation",
-    "translation": "直ちにボリュームを拡張するか、ファイルシステムから無関係なデータを削除してください。`FileSettings.Directory` からMattermostが管理するファイルを手動で削除しないでください。少なくとも10%または10 GiBの空き容量を確保し、1 GiBを下回らないようにしてください。"
+    "translation": "直ちにボリュームを拡張するか、ファイルシステムから無関係なデータを削除してください。`FileSettings.Directory` からSticky Pigeonが管理するファイルを手動で削除しないでください。少なくとも10%または10 GiBの空き容量を確保し、1 GiBを下回らないようにしてください。"
   },
   {
     "id": "health.rule.filestore_disk_full.title",
@@ -15431,7 +15431,7 @@
   },
   {
     "id": "health.rule.filestore_disk_low.remediation",
-    "translation": "ボリュームを拡張するか、ファイルシステムから無関係なデータを削除してください。`FileSettings.Directory` からMattermostが管理するファイルを手動で削除しないでください。少なくとも10%または10 GiBの空き容量を確保し、1 GiBを下回らないようにしてください。"
+    "translation": "ボリュームを拡張するか、ファイルシステムから無関係なデータを削除してください。`FileSettings.Directory` からSticky Pigeonが管理するファイルを手動で削除しないでください。少なくとも10%または10 GiBの空き容量を確保し、1 GiBを下回らないようにしてください。"
   },
   {
     "id": "health.rule.filestore_disk_low.title",
@@ -15443,7 +15443,7 @@
   },
   {
     "id": "health.rule.filestore_local_in_cluster.remediation",
-    "translation": "すべてのアプリケーションノードで、`FileSettings.Directory` のパスを指定して `findmnt` を実行してください。相対パスはMattermostの作業ディレクトリ (通常は `/opt/mattermost`) を基準に解決されます。すべてのノードで同じリモートソースが表示され、かつMattermostのユーザーがそこで読み書きできる必要があります。ディレクトリが共有マウントでない場合は、共有マウントに移動するか、`FileSettings.DriverName` を `amazons3` に切り替えてください。"
+    "translation": "すべてのアプリケーションノードで、`FileSettings.Directory` のパスを指定して `findmnt` を実行してください。相対パスはSticky Pigeonの作業ディレクトリ (通常は `/opt/mattermost`) を基準に解決されます。すべてのノードで同じリモートソースが表示され、かつSticky Pigeonのユーザーがそこで読み書きできる必要があります。ディレクトリが共有マウントでない場合は、共有マウントに移動するか、`FileSettings.DriverName` を `amazons3` に切り替えてください。"
   },
   {
     "id": "health.rule.filestore_local_in_cluster.title",
@@ -15483,7 +15483,7 @@
   },
   {
     "id": "health.rule.filestore_unreachable.remediation",
-    "translation": "ファイルストレージの設定を確認してから、システムコンソール > 環境 > ファイルストレージ で「接続をテストする」を実行してください。ローカルストレージの場合は、`FileSettings.Directory` が存在し、Mattermostのユーザーが書き込めることを確認してください。Amazon S3の場合は、バケット、エンドポイント、認証情報を確認してください。"
+    "translation": "ファイルストレージの設定を確認してから、システムコンソール > 環境 > ファイルストレージ で「接続をテストする」を実行してください。ローカルストレージの場合は、`FileSettings.Directory` が存在し、Sticky Pigeonのユーザーが書き込めることを確認してください。Amazon S3の場合は、バケット、エンドポイント、認証情報を確認してください。"
   },
   {
     "id": "health.rule.filestore_unreachable.title",
@@ -15535,7 +15535,7 @@
   },
   {
     "id": "health.rule.ldap_id_is_email.message",
-    "translation": "`IdAttribute` は `{{.attribute}}` です。Mattermostはこの属性で各アカウントをディレクトリのエントリーに関連付けるため、ユーザーの電子メールアドレスが変わると (結婚、ブランド変更、部署異動など) 関連付けが切れ、ユーザーは既存のアカウントにアクセスできなくなります。"
+    "translation": "`IdAttribute` は `{{.attribute}}` です。Sticky Pigeonはこの属性で各アカウントをディレクトリのエントリーに関連付けるため、ユーザーの電子メールアドレスが変わると (結婚、ブランド変更、部署異動など) 関連付けが切れ、ユーザーは既存のアカウントにアクセスできなくなります。"
   },
   {
     "id": "health.rule.ldap_id_is_email.remediation",
@@ -15579,7 +15579,7 @@
   },
   {
     "id": "health.rule.ldap_probe_failed.remediation",
-    "translation": "エラーの詳細を確認してから、`LdapServer`、`LdapPort`、`ConnectionSecurity`、バインド用の認証情報、およびMattermostサーバーからLDAPサーバーに到達できることを確認してください。AD/LDAPのページの「テスト接続」で再度確認してください。"
+    "translation": "エラーの詳細を確認してから、`LdapServer`、`LdapPort`、`ConnectionSecurity`、バインド用の認証情報、およびSticky PigeonサーバーからLDAPサーバーに到達できることを確認してください。AD/LDAPのページの「テスト接続」で再度確認してください。"
   },
   {
     "id": "health.rule.ldap_probe_failed.title",
@@ -15599,11 +15599,11 @@
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.message",
-    "translation": "{{.users}} 件のアクティブなユーザーアカウントが手動で管理されています。Mattermostは、ワークスペースのユーザーが100人を超えた場合にシングルサインオンを推奨しています。この規模での手動のアカウント管理は、放置されたアカウント、オンボーディングの遅れ、オフボーディングの漏れにつながり、いずれもセキュリティとライセンスのリスクになります。"
+    "translation": "{{.users}} 件のアクティブなユーザーアカウントが手動で管理されています。Sticky Pigeonは、ワークスペースのユーザーが100人を超えた場合にシングルサインオンを推奨しています。この規模での手動のアカウント管理は、放置されたアカウント、オンボーディングの遅れ、オフボーディングの漏れにつながり、いずれもセキュリティとライセンスのリスクになります。"
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.remediation",
-    "translation": "Mattermostを認証プロバイダーに接続してください。ディレクトリを運用している場合はAD/LDAP、それ以外の場合はSAMLまたはOpenID Connectを使用してください。"
+    "translation": "Sticky Pigeonを認証プロバイダーに接続してください。ディレクトリを運用している場合はAD/LDAP、それ以外の場合はSAMLまたはOpenID Connectを使用してください。"
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.title",
@@ -15611,11 +15611,11 @@
   },
   {
     "id": "health.rule.ldap_skip_cert.message",
-    "translation": "MattermostはLDAPサーバーのTLS証明書を検証しないため、ディレクトリへの接続は中間者攻撃を受けるおそれがあります。これが許容されるのは開発およびテストの場合のみです。"
+    "translation": "Sticky PigeonはLDAPサーバーのTLS証明書を検証しないため、ディレクトリへの接続は中間者攻撃を受けるおそれがあります。これが許容されるのは開発およびテストの場合のみです。"
   },
   {
     "id": "health.rule.ldap_skip_cert.remediation",
-    "translation": "MattermostサーバーにLDAPサーバーのCAチェーンをインストールし、`SkipCertificateVerification` を `false` に設定してください。"
+    "translation": "Sticky PigeonサーバーにLDAPサーバーのCAチェーンをインストールし、`SkipCertificateVerification` を `false` に設定してください。"
   },
   {
     "id": "health.rule.ldap_skip_cert.title",
@@ -15695,7 +15695,7 @@
   },
   {
     "id": "health.rule.log_file_off.message",
-    "translation": "`LogSettings.EnableFile` が `false` のため、サーバーはログファイルを書き込みません。その場合、外部のコレクターが `stdout` や `journald` を収集していても、サポートパケットにはサーバーログが含まれず、Mattermostサポートとのトラブルシューティングに時間がかかります。"
+    "translation": "`LogSettings.EnableFile` が `false` のため、サーバーはログファイルを書き込みません。その場合、外部のコレクターが `stdout` や `journald` を収集していても、サポートパケットにはサーバーログが含まれず、Sticky Pigeonサポートとのトラブルシューティングに時間がかかります。"
   },
   {
     "id": "health.rule.log_file_off.remediation",
@@ -15731,7 +15731,7 @@
   },
   {
     "id": "health.rule.metrics_off.message",
-    "translation": "Mattermostは、データベース接続、リクエストの遅延、サーバー負荷などのパフォーマンスメトリクスを記録していません。メトリクスがないと、ユーザーから動作が遅いと報告されたときに振り返る履歴がなく、Mattermostサポートに共有できるものもありません。"
+    "translation": "Sticky Pigeonは、データベース接続、リクエストの遅延、サーバー負荷などのパフォーマンスメトリクスを記録していません。メトリクスがないと、ユーザーから動作が遅いと報告されたときに振り返る履歴がなく、Sticky Pigeonサポートに共有できるものもありません。"
   },
   {
     "id": "health.rule.metrics_off.remediation",
@@ -15747,7 +15747,7 @@
   },
   {
     "id": "health.rule.node_container_memory_pressure.remediation",
-    "translation": "Mattermostとそのプラグインのメモリ使用量を減らすか、コンテナのメモリ上限を引き上げてください。プラグインのプロセス、Goランタイム、トラフィックの急増に備えて十分な余裕を確保してください。"
+    "translation": "Sticky Pigeonとそのプラグインのメモリ使用量を減らすか、コンテナのメモリ上限を引き上げてください。プラグインのプロセス、Goランタイム、トラフィックの急増に備えて十分な余裕を確保してください。"
   },
   {
     "id": "health.rule.node_container_memory_pressure.title",
@@ -15767,7 +15767,7 @@
   },
   {
     "id": "health.rule.node_cpu_throttled.message",
-    "translation": "コンテナは、{{.periods}} 回のCPUスケジューリング期間のうち {{.throttled}} 回でスロットリングされました。CPUのスロットリングが続くと、ホストのCPU使用率が低く見える場合でもMattermostの動作が遅くなる可能性があります。"
+    "translation": "コンテナは、{{.periods}} 回のCPUスケジューリング期間のうち {{.throttled}} 回でスロットリングされました。CPUのスロットリングが続くと、ホストのCPU使用率が低く見える場合でもSticky Pigeonの動作が遅くなる可能性があります。"
   },
   {
     "id": "health.rule.node_cpu_throttled.remediation",
@@ -15783,7 +15783,7 @@
   },
   {
     "id": "health.rule.node_fd_exhaustion.remediation",
-    "translation": "オープンファイル数の上限を引き上げてください。Mattermostのsystemdユニットで `LimitNOFILE` を設定するか、コンテナの `nofile` ulimit を引き上げてから、サーバーを再起動してください。"
+    "translation": "オープンファイル数の上限を引き上げてください。Sticky Pigeonのsystemdユニットで `LimitNOFILE` を設定するか、コンテナの `nofile` ulimit を引き上げてから、サーバーを再起動してください。"
   },
   {
     "id": "health.rule.node_fd_exhaustion.title",
@@ -15827,11 +15827,11 @@
   },
   {
     "id": "health.rule.node_host_memory_low.message",
-    "translation": "ホストの空きメモリは {{.total}} MB のうち {{.available}} MB です。メモリがさらに減少すると、Mattermostやその他のプロセスが強制終了されたり、動作が遅くなったりする可能性があります。"
+    "translation": "ホストの空きメモリは {{.total}} MB のうち {{.available}} MB です。メモリがさらに減少すると、Sticky Pigeonやその他のプロセスが強制終了されたり、動作が遅くなったりする可能性があります。"
   },
   {
     "id": "health.rule.node_host_memory_low.remediation",
-    "translation": "メモリを最も多く使用しているプロセスを特定してメモリ使用量を減らすか、ホストにメモリを追加してください。サービスを再起動する前に、Mattermostとプラグインのメモリ使用量を確認してください。"
+    "translation": "メモリを最も多く使用しているプロセスを特定してメモリ使用量を減らすか、ホストにメモリを追加してください。サービスを再起動する前に、Sticky Pigeonとプラグインのメモリ使用量を確認してください。"
   },
   {
     "id": "health.rule.node_host_memory_low.title",
@@ -15843,7 +15843,7 @@
   },
   {
     "id": "health.rule.node_not_responding.remediation",
-    "translation": "このノードでMattermostが動作していることを確認し、ログとCPUおよびメモリの使用量を確認したうえで、ゴシップのポート (`ClusterSettings.GossipPort`) で他のノードに到達できることを確認してください。"
+    "translation": "このノードでSticky Pigeonが動作していることを確認し、ログとCPUおよびメモリの使用量を確認したうえで、ゴシップのポート (`ClusterSettings.GossipPort`) で他のノードに到達できることを確認してください。"
   },
   {
     "id": "health.rule.node_not_responding.title",
@@ -15851,7 +15851,7 @@
   },
   {
     "id": "health.rule.oauth_probe_failed.message",
-    "translation": "OAuth/OIDCプロバイダーへの接続確認が、報告しているすべてのMattermostノードで失敗したため、このプロバイダーを使ったログインは利用できない可能性があります。"
+    "translation": "OAuth/OIDCプロバイダーへの接続確認が、報告しているすべてのSticky Pigeonノードで失敗したため、このプロバイダーを使ったログインは利用できない可能性があります。"
   },
   {
     "id": "health.rule.oauth_probe_failed.message.partial",
@@ -15871,7 +15871,7 @@
   },
   {
     "id": "health.rule.open_signup_unverified.message.restricted",
-    "translation": "電子メールアドレスの確認がオフのまま、オープンサーバーと電子メールアドレスでのアカウント作成が有効になっています。`TeamSettings.RestrictCreationToDomains` によってアカウント作成は一部のドメインに制限されていますが、Mattermostはアドレスが許可されたドメインで終わっているかどうかだけを確認し、本人がそのアドレスを所有しているかどうかは確認しません。このサーバーにアクセスできる人は誰でも許可されたドメインでアカウントを作成し、同僚になりすますことができます。オープンなアカウント作成を意図している場合は、この検出事項をミュートしてください。"
+    "translation": "電子メールアドレスの確認がオフのまま、オープンサーバーと電子メールアドレスでのアカウント作成が有効になっています。`TeamSettings.RestrictCreationToDomains` によってアカウント作成は一部のドメインに制限されていますが、Sticky Pigeonはアドレスが許可されたドメインで終わっているかどうかだけを確認し、本人がそのアドレスを所有しているかどうかは確認しません。このサーバーにアクセスできる人は誰でも許可されたドメインでアカウントを作成し、同僚になりすますことができます。オープンなアカウント作成を意図している場合は、この検出事項をミュートしてください。"
   },
   {
     "id": "health.rule.open_signup_unverified.remediation",
@@ -15939,7 +15939,7 @@
   },
   {
     "id": "health.rule.push_proxy_unreachable.remediation",
-    "translation": "`PushNotificationServer`、TLS証明書、プッシュプロキシの状態を確認してください。すべてのMattermostアプリケーションノードが設定されたホストにHTTPSで到達できることを確認してから、その `/version` エンドポイントを確認してください。"
+    "translation": "`PushNotificationServer`、TLS証明書、プッシュプロキシの状態を確認してください。すべてのSticky Pigeonアプリケーションノードが設定されたホストにHTTPSで到達できることを確認してから、その `/version` エンドポイントを確認してください。"
   },
   {
     "id": "health.rule.push_proxy_unreachable.title",
@@ -15947,15 +15947,15 @@
   },
   {
     "id": "health.rule.push_test_proxy.message.hosted",
-    "translation": "`push-test.mattermost.com` はMattermostのテスト用プッシュプロキシです。SLAはなく、スループットも限られており、本番環境での使用は想定されていません。ご利用のライセンスにはMattermost Hosted Push Notification Serviceが含まれているため、`PushNotificationServer` を `https://global.push.mattermost.com` に設定してください。"
+    "translation": "`push-test.mattermost.com` はSticky Pigeonのテスト用プッシュプロキシです。SLAはなく、スループットも限られており、本番環境での使用は想定されていません。ご利用のライセンスにはMattermost Hosted Push Notification Serviceが含まれているため、`PushNotificationServer` を `https://global.push.mattermost.com` に設定してください。"
   },
   {
     "id": "health.rule.ratelimit_off_large.message",
-    "translation": "登録ユーザーが {{.users}} 人いますが、`RateLimitSettings.Enable` が `false` です。レート制限は、大量のリクエストや、悪意のあるクライアントまたは誤動作しているクライアントからサーバーを保護します。これだけのユーザーに加えてウェブフックやBotの統合機能がある場合、設定を誤ったクライアントが1つあるだけでAPIが飽和する可能性があります。Mattermostは組み込みのレート制限機能を小規模な環境 (数百ユーザーまで) 向けとしているため、大規模な環境では、リクエストのスロットリングはロードバランサーやAPIゲートウェイで行う方が適している場合が多くあります。"
+    "translation": "登録ユーザーが {{.users}} 人いますが、`RateLimitSettings.Enable` が `false` です。レート制限は、大量のリクエストや、悪意のあるクライアントまたは誤動作しているクライアントからサーバーを保護します。これだけのユーザーに加えてウェブフックやBotの統合機能がある場合、設定を誤ったクライアントが1つあるだけでAPIが飽和する可能性があります。Sticky Pigeonは組み込みのレート制限機能を小規模な環境 (数百ユーザーまで) 向けとしているため、大規模な環境では、リクエストのスロットリングはロードバランサーやAPIゲートウェイで行う方が適している場合が多くあります。"
   },
   {
     "id": "health.rule.ratelimit_off_large.remediation",
-    "translation": "この規模に適したリクエストのスロットリングが行われていることを確認してください。Mattermostの組み込みのレート制限 (システムコンソール > 環境 > 投稿頻度制限)、またはロードバランサーやゲートウェイで設定できます。"
+    "translation": "この規模に適したリクエストのスロットリングが行われていることを確認してください。Sticky Pigeonの組み込みのレート制限 (システムコンソール > 環境 > 投稿頻度制限)、またはロードバランサーやゲートウェイで設定できます。"
   },
   {
     "id": "health.rule.ratelimit_off_large.title",
@@ -15999,11 +15999,11 @@
   },
   {
     "id": "health.rule.saml_id_is_email.message",
-    "translation": "`IdAttribute` が空であるか、電子メールアドレスの属性を指定しているため、MattermostはSAMLアカウントを電子メールアドレスで識別しています。IdPでユーザーの電子メールアドレスが変わると、既存のアカウントとの関連付けが切れます。"
+    "translation": "`IdAttribute` が空であるか、電子メールアドレスの属性を指定しているため、Sticky PigeonはSAMLアカウントを電子メールアドレスで識別しています。IdPでユーザーの電子メールアドレスが変わると、既存のアカウントとの関連付けが切れます。"
   },
   {
     "id": "health.rule.saml_id_is_email.remediation",
-    "translation": "安定した識別子 (`objectGUID` や変更不可能なIDなど) を送信するようIdPを設定してから、`SamlSettings.IdAttribute` にその属性の名前を設定してください。既存のアカウントは自動的に新しい識別子に移行します。各ユーザーの次回のログイン時に、Mattermostが電子メールアドレスでアカウントを見つけ、新しいIDを保存します。"
+    "translation": "安定した識別子 (`objectGUID` や変更不可能なIDなど) を送信するようIdPを設定してから、`SamlSettings.IdAttribute` にその属性の名前を設定してください。既存のアカウントは自動的に新しい識別子に移行します。各ユーザーの次回のログイン時に、Sticky Pigeonが電子メールアドレスでアカウントを見つけ、新しいIDを保存します。"
   },
   {
     "id": "health.rule.saml_id_is_email.title",
@@ -16011,7 +16011,7 @@
   },
   {
     "id": "health.rule.saml_id_mutable.message",
-    "translation": "`IdAttribute` は `{{.attribute}}` です。ユーザー名、uid、ユーザープリンシパル名は従業員の間で再利用されることが多く、その場合、後の人が前の人のMattermostアカウントを引き継いでしまいます。"
+    "translation": "`IdAttribute` は `{{.attribute}}` です。ユーザー名、uid、ユーザープリンシパル名は従業員の間で再利用されることが多く、その場合、後の人が前の人のSticky Pigeonアカウントを引き継いでしまいます。"
   },
   {
     "id": "health.rule.saml_id_mutable.remediation",
@@ -16051,7 +16051,7 @@
   },
   {
     "id": "health.rule.saml_verify_off.message",
-    "translation": "MattermostはIdPの署名を検証せずにSAMLレスポンスを受け入れるため、本物の認証レスポンスと偽造されたレスポンスを区別できません。"
+    "translation": "Sticky PigeonはIdPの署名を検証せずにSAMLレスポンスを受け入れるため、本物の認証レスポンスと偽造されたレスポンスを区別できません。"
   },
   {
     "id": "health.rule.saml_verify_off.remediation",
@@ -16175,7 +16175,7 @@
   },
   {
     "id": "health.rule.smtp_unreachable.remediation",
-    "translation": "電子メール通知、招待、パスワードリセットの電子メールが配信されない可能性があります。システムコンソールでSMTPサーバー、ポート、接続のセキュリティー、認証情報を確認し、MattermostサーバーがSMTPホストに到達できることを確認してから、「接続をテストする」で確認してください。"
+    "translation": "電子メール通知、招待、パスワードリセットの電子メールが配信されない可能性があります。システムコンソールでSMTPサーバー、ポート、接続のセキュリティー、認証情報を確認し、Sticky PigeonサーバーがSMTPホストに到達できることを確認してから、「接続をテストする」で確認してください。"
   },
   {
     "id": "health.rule.smtp_unreachable.title",
@@ -16199,7 +16199,7 @@
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.remediation",
-    "translation": "すべてのMattermostサーバーのシステムトラストストアに内部CA証明書を追加してから、`ServiceSettings.EnableInsecureOutgoingConnections` を `false` に設定してください。"
+    "translation": "すべてのSticky Pigeonサーバーのシステムトラストストアに内部CA証明書を追加してから、`ServiceSettings.EnableInsecureOutgoingConnections` を `false` に設定してください。"
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.title",
@@ -16247,23 +16247,23 @@
   },
   {
     "id": "health.rule.version_eol.message",
-    "translation": "Mattermost `{{.version}}` を実行中です。このリリース系列のサポートは {{.eol_date}} に終了しました。このリリース系列にはセキュリティパッチが提供されません。"
+    "translation": "Sticky Pigeon `{{.version}}` を実行中です。このリリース系列のサポートは {{.eol_date}} に終了しました。このリリース系列にはセキュリティパッチが提供されません。"
   },
   {
     "id": "health.rule.version_eol.message.below_floor",
-    "translation": "Mattermost `{{.version}}` を実行中です。これはサポートが終了した古いリリース系列です。このリリース系列にはセキュリティパッチが提供されません。"
+    "translation": "Sticky Pigeon `{{.version}}` を実行中です。これはサポートが終了した古いリリース系列です。このリリース系列にはセキュリティパッチが提供されません。"
   },
   {
     "id": "health.rule.version_eol.message.below_floor_target",
-    "translation": "Mattermost `{{.version}}` を実行中です。これはサポートが終了した古いリリース系列です。このリリース系列にはセキュリティパッチが提供されません。サポートされている最新の延長サポートリリースは `{{.target}}` です。"
+    "translation": "Sticky Pigeon `{{.version}}` を実行中です。これはサポートが終了した古いリリース系列です。このリリース系列にはセキュリティパッチが提供されません。サポートされている最新の延長サポートリリースは `{{.target}}` です。"
   },
   {
     "id": "health.rule.version_eol.message.latest",
-    "translation": "Mattermost `{{.version}}` を実行中です。このリリース系列のサポートは {{.eol_date}} に終了しました。このリリース系列にはセキュリティパッチが提供されません。最新リリースにアップグレードしてください。"
+    "translation": "Sticky Pigeon `{{.version}}` を実行中です。このリリース系列のサポートは {{.eol_date}} に終了しました。このリリース系列にはセキュリティパッチが提供されません。最新リリースにアップグレードしてください。"
   },
   {
     "id": "health.rule.version_eol.message.target",
-    "translation": "Mattermost `{{.version}}` を実行中です。このリリース系列のサポートは {{.eol_date}} に終了しました。このリリース系列にはセキュリティパッチが提供されません。サポートされている最新の延長サポートリリースは `{{.target}}` です。"
+    "translation": "Sticky Pigeon `{{.version}}` を実行中です。このリリース系列のサポートは {{.eol_date}} に終了しました。このリリース系列にはセキュリティパッチが提供されません。サポートされている最新の延長サポートリリースは `{{.target}}` です。"
   },
   {
     "id": "health.rule.version_eol.remediation",
@@ -16271,7 +16271,7 @@
   },
   {
     "id": "health.rule.version_eol.title",
-    "translation": "Mattermostのバージョンのサポートが終了しています"
+    "translation": "Sticky Pigeonのバージョンのサポートが終了しています"
   },
   {
     "id": "health.rule.version_esr_near_eol.message",
@@ -16577,7 +16577,7 @@
   },
   {
     "id": "health.rule.cluster_not_licensed.remediation",
-    "translation": "`mmctl config set ClusterSettings.Enable false` などを使って `ClusterSettings.Enable` を `false` に設定し、Mattermostを単一のアプリケーションノードで実行してください。このライセンスでは、システムコンソールに高可用のページは表示されません。高可用モードで運用する場合は、高可用モードを含むライセンスにアップグレードしてください。"
+    "translation": "`mmctl config set ClusterSettings.Enable false` などを使って `ClusterSettings.Enable` を `false` に設定し、Sticky Pigeonを単一のアプリケーションノードで実行してください。このライセンスでは、システムコンソールに高可用のページは表示されません。高可用モードで運用する場合は、高可用モードを含むライセンスにアップグレードしてください。"
   },
   {
     "id": "health.rule.cluster_not_licensed.title",
@@ -16593,7 +16593,7 @@
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.remediation",
-    "translation": "すべての検索ノードに `analysis-nori`、`analysis-kuromoji`、`analysis-smartcn` のうち1つ以上をインストールし、それらのノードを再起動してください。プラグインが既にインストールされている場合は、Mattermostの検索ユーザーがプラグインを一覧表示できること (`GET _cat/plugins`) を確認してください。その後、すべてのMattermostサーバーを再起動して、各サーバーがプラグイン一覧を再読み込みし、CJKアナライザーを含む投稿のインデックステンプレートを書き込むようにしてから、投稿のインデックスを再構築して既存のインデックスにCJKサブフィールドを追加してください。または、`EnableCJKAnalyzers` をオフにしてください。"
+    "translation": "すべての検索ノードに `analysis-nori`、`analysis-kuromoji`、`analysis-smartcn` のうち1つ以上をインストールし、それらのノードを再起動してください。プラグインが既にインストールされている場合は、Sticky Pigeonの検索ユーザーがプラグインを一覧表示できること (`GET _cat/plugins`) を確認してください。その後、すべてのSticky Pigeonサーバーを再起動して、各サーバーがプラグイン一覧を再読み込みし、CJKアナライザーを含む投稿のインデックステンプレートを書き込むようにしてから、投稿のインデックスを再構築して既存のインデックスにCJKサブフィールドを追加してください。または、`EnableCJKAnalyzers` をオフにしてください。"
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.title",
@@ -16601,11 +16601,11 @@
   },
   {
     "id": "health.rule.process_runs_as_root.message",
-    "translation": "Mattermostのサーバープロセスが root として実行されており、そのプロセスが起動するプラグインも root として実行されています。サーバーまたはいずれかのプラグインに欠陥があると、攻撃者がホストを完全に制御できてしまいます。"
+    "translation": "Sticky Pigeonのサーバープロセスが root として実行されており、そのプロセスが起動するプラグインも root として実行されています。サーバーまたはいずれかのプラグインに欠陥があると、攻撃者がホストを完全に制御できてしまいます。"
   },
   {
     "id": "health.rule.process_runs_as_root.remediation",
-    "translation": "Mattermostのサービスは、Mattermostのディレクトリを所有する root 以外の専用ユーザーとして実行してください (例: systemdユニットで `User=mattermost` を指定)。ポート `80` または `443` にバインドするためだけに root が必要だった場合は、systemdユニットに `AmbientCapabilities=CAP_NET_BIND_SERVICE` を追加するか `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` を実行してください。または、Mattermostの前段にリバースプロキシを配置し、Mattermostを `8065` などの大きい番号のポートにバインドしてください。公式のDockerイメージはユーザーID 2000で実行されるため、コンテナ内で root として実行されている場合は、ユーザーが上書きされています。RootlessモードのDockerやユーザー名前空間を使用している場合、コンテナ内の root はホスト上では特権のないユーザーであるため、この検出事項をミュートできます。"
+    "translation": "Sticky Pigeonのサービスは、Sticky Pigeonのディレクトリを所有する root 以外の専用ユーザーとして実行してください (例: systemdユニットで `User=mattermost` を指定)。ポート `80` または `443` にバインドするためだけに root が必要だった場合は、systemdユニットに `AmbientCapabilities=CAP_NET_BIND_SERVICE` を追加するか `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` を実行してください。または、Sticky Pigeonの前段にリバースプロキシを配置し、Sticky Pigeonを `8065` などの大きい番号のポートにバインドしてください。公式のDockerイメージはユーザーID 2000で実行されるため、コンテナ内で root として実行されている場合は、ユーザーが上書きされています。RootlessモードのDockerやユーザー名前空間を使用している場合、コンテナ内の root はホスト上では特権のないユーザーであるため、この検出事項をミュートできます。"
   },
   {
     "id": "health.rule.process_runs_as_root.title",

@@ -691,7 +691,7 @@
   },
   {
     "id": "api.admin.test_email.body",
-    "translation": "Thông tin email tài khoản Mattermost của bạn đã được cấu hình chính xác!"
+    "translation": "Thông tin email tài khoản Sticky Pigeon của bạn đã được cấu hình chính xác!"
   },
   {
     "id": "api.channel.post_update_channel_displayname_message_and_forget.create_post.error",
@@ -793,7 +793,7 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support",
-    "translation": "Trình duyệt này không còn được Mattermost hỗ trợ"
+    "translation": "Trình duyệt này không còn được Sticky Pigeon hỗ trợ"
   },
   {
     "id": "api.user.update_active.not_enable.app_error",
@@ -1017,7 +1017,7 @@
   },
   {
     "id": "ent.ldap.do_login.user_filtered.app_error",
-    "translation": "Tài khoản AD / LDAP của bạn không có quyền sử dụng máy chủ Mattermost sever này. Vui lòng yêu cầu Quản trị viên hệ thống của bạn kiểm tra bộ lọc người dùng AD / LDAP."
+    "translation": "Tài khoản AD / LDAP của bạn không có quyền sử dụng máy chủ Sticky Pigeon sever này. Vui lòng yêu cầu Quản trị viên hệ thống của bạn kiểm tra bộ lọc người dùng AD / LDAP."
   },
   {
     "id": "api.status.user_not_found.app_error",
@@ -2567,7 +2567,7 @@
   },
   {
     "id": "api.admin.test_email.subject",
-    "translation": "Mattermost - Kiểm tra Cài đặt Email"
+    "translation": "Sticky Pigeon - Kiểm tra Cài đặt Email"
   },
   {
     "id": "api.channel.join_channel.post_and_forget",
@@ -3019,7 +3019,7 @@
   },
   {
     "id": "api.command_help.desc",
-    "translation": "Mở trang trợ giúp Mattermost"
+    "translation": "Mở trang trợ giúp Sticky Pigeon"
   },
   {
     "id": "api.team.set_team_icon.write_file.app_error",
@@ -3711,7 +3711,7 @@
   },
   {
     "id": "web.error.unsupported_browser.download_app_or_upgrade_browser",
-    "translation": "Tải xuống Mattermost app hoặc dùng trình duyệt được hỗ trợ để có trải nghiệm tốt nhất."
+    "translation": "Tải xuống Sticky Pigeon app hoặc dùng trình duyệt được hỗ trợ để có trải nghiệm tốt nhất."
   },
   {
     "id": "model.cluster.is_valid.last_ping_at.app_error",
@@ -4135,7 +4135,7 @@
   },
   {
     "id": "web.error.unsupported_browser.no_longer_support_version",
-    "translation": "Phiên bản hiện tại của trình duyệt không còn được Mattermost hỗ trợ"
+    "translation": "Phiên bản hiện tại của trình duyệt không còn được Sticky Pigeon hỗ trợ"
   },
   {
     "id": "api.command_join.desc",
@@ -4253,7 +4253,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
-    "translation": "Không thể tìm kiếm người dùng trong AD / LDAP. Kiểm tra xem máy chủ Mattermost có thể kết nối với máy chủ AD / LDAP của bạn không và thử lại."
+    "translation": "Không thể tìm kiếm người dùng trong AD / LDAP. Kiểm tra xem máy chủ Sticky Pigeon có thể kết nối với máy chủ AD / LDAP của bạn không và thử lại."
   },
   {
     "id": "model.authorize.is_valid.expires.app_error",
@@ -4739,7 +4739,7 @@
   },
   {
     "id": "api.command.invite_people.desc",
-    "translation": "Gửi một email mời nhóm Mattermost của bạn"
+    "translation": "Gửi một email mời nhóm Sticky Pigeon của bạn"
   },
   {
     "id": "api.admin.ldap.not_available.app_error",
@@ -4911,7 +4911,7 @@
   },
   {
     "id": "ent.migration.migratetosaml.username_already_used_by_other_user",
-    "translation": "Tên người dùng đã được sử dụng bởi một người dùng Mattermost khác."
+    "translation": "Tên người dùng đã được sử dụng bởi một người dùng Sticky Pigeon khác."
   },
   {
     "id": "app.channel.create_direct_channel.internal_error",
@@ -5243,7 +5243,7 @@
   },
   {
     "id": "api.command_help.success",
-    "translation": "Matter Extreme là một nền tảng nguồn mở để liên lạc, cộng tác và điều phối công việc một cách an toàn giữa các công cụ và nhóm.\nMattermost chứa ba công cụ chính:\n\n**Kênh** - Luôn kết nối với nhóm của bạn thông qua nhắn tin 1:1 và nhóm.\n**[Playbooks](/playbooks)** - Xây dựng và định cấu hình các quy trình có thể lặp lại để đạt được kết quả cụ thể và có thể dự đoán được.\n**[Boards](/boards)** - Quản lý các dự án và nhiệm vụ theo cấu trúc bảng Kanban để giúp nhóm của bạn đạt được các cột mốc quan trọng.\n\n[Xem tài liệu và hướng dẫn]({{.HelpLink}})"
+    "translation": "Matter Extreme là một nền tảng nguồn mở để liên lạc, cộng tác và điều phối công việc một cách an toàn giữa các công cụ và nhóm.\nSticky Pigeon chứa ba công cụ chính:\n\n**Kênh** - Luôn kết nối với nhóm của bạn thông qua nhắn tin 1:1 và nhóm.\n**[Playbooks](/playbooks)** - Xây dựng và định cấu hình các quy trình có thể lặp lại để đạt được kết quả cụ thể và có thể dự đoán được.\n**[Boards](/boards)** - Quản lý các dự án và nhiệm vụ theo cấu trúc bảng Kanban để giúp nhóm của bạn đạt được các cột mốc quan trọng.\n\n[Xem tài liệu và hướng dẫn]({{.HelpLink}})"
   },
   {
     "id": "api.command_exportlink.driver.app_error",
@@ -5319,7 +5319,7 @@
   },
   {
     "id": "api.command_remote.accept.help",
-    "translation": "Đông ý lời mời từ máy của Mattermost bên ngoài"
+    "translation": "Đông ý lời mời từ máy của Sticky Pigeon bên ngoài"
   },
   {
     "id": "api.command_remote.invitation.help",
@@ -5551,11 +5551,11 @@
   },
   {
     "id": "api.templates.cloud_welcome_email.button",
-    "translation": "Mở Mattermost"
+    "translation": "Mở Sticky Pigeon"
   },
   {
     "id": "api.templates.cloud_welcome_email.download_mm_info",
-    "translation": "Tải ứng dụng Mattermost"
+    "translation": "Tải ứng dụng Sticky Pigeon"
   },
   {
     "id": "api.templates.cloud_welcome_email.info",
@@ -5611,7 +5611,7 @@
   },
   {
     "id": "api.templates.invite_body.subTitle",
-    "translation": "Bắt đầu cộng tác với nhóm của bạn trên Mattermost"
+    "translation": "Bắt đầu cộng tác với nhóm của bạn trên Sticky Pigeon"
   },
   {
     "id": "api.templates.invite_body_guest.subTitle",
@@ -5623,11 +5623,11 @@
   },
   {
     "id": "api.templates.invite_body_footer.info",
-    "translation": "Mattermost là một nền tảng nhắn tin mã nguồn mở, linh hoạt cho phép cộng tác nhóm một cách an toàn."
+    "translation": "Sticky Pigeon là một nền tảng nhắn tin mã nguồn mở, linh hoạt cho phép cộng tác nhóm một cách an toàn."
   },
   {
     "id": "api.templates.invite_body_footer.title",
-    "translation": "Mattermost là gì?"
+    "translation": "Sticky Pigeon là gì?"
   },
   {
     "id": "api.templates.invite_team_and_channel_body.title",
@@ -5643,7 +5643,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_title",
-    "translation": "Đăng ký Mattermost của bạn sắp được gia hạn"
+    "translation": "Đăng ký Sticky Pigeon của bạn sắp được gia hạn"
   },
   {
     "id": "api.templates.questions_footer.info",
@@ -5743,7 +5743,7 @@
   },
   {
     "id": "app.notification.footer.infoLogin",
-    "translation": "Đăng nhập vào Mattermost"
+    "translation": "Đăng nhập vào Sticky Pigeon"
   },
   {
     "id": "app.notification.footer.title",
@@ -8711,7 +8711,7 @@
   },
   {
     "id": "api.config.update.elasticsearch.autocomplete_cannot_be_enabled_error",
-    "translation": "Không thể bật tự động hoàn thành kênh vì lược đồ chỉ mục kênh đã lỗi thời. Bạn nên tạo lại chỉ mục kênh của mình. Xem changelog của Mattermost để biết thêm thông tin"
+    "translation": "Không thể bật tự động hoàn thành kênh vì lược đồ chỉ mục kênh đã lỗi thời. Bạn nên tạo lại chỉ mục kênh của mình. Xem changelog của Sticky Pigeon để biết thêm thông tin"
   },
   {
     "id": "api.context.get_session.app_error",
@@ -9347,7 +9347,7 @@
   },
   {
     "id": "api.server.cws.disabled",
-    "translation": "Tương tác với Cổng thông tin khách hàng Mattermost đã bị vô hiệu hóa bởi quản trị viên hệ thống."
+    "translation": "Tương tác với Cổng thông tin khách hàng Sticky Pigeon đã bị vô hiệu hóa bởi quản trị viên hệ thống."
   },
   {
     "id": "api.shared_channel.attachment.creator_id_required.app_error",
@@ -9463,7 +9463,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.info",
-    "translation": "Email này được gửi cho bạn vì có người đã yêu cầu liên kết đăng nhập cho Mattermost. Nếu bạn không yêu cầu điều này, bạn có thể yên tâm bỏ qua email này."
+    "translation": "Email này được gửi cho bạn vì có người đã yêu cầu liên kết đăng nhập cho Sticky Pigeon. Nếu bạn không yêu cầu điều này, bạn có thể yên tâm bỏ qua email này."
   },
   {
     "id": "api.templates.guest_magic_link_body.footer.title",
@@ -9475,7 +9475,7 @@
   },
   {
     "id": "api.templates.guest_magic_link_body.title",
-    "translation": "Đăng nhập vào Mattermost"
+    "translation": "Đăng nhập vào Sticky Pigeon"
   },
   {
     "id": "api.templates.guest_magic_link_subject",
@@ -9519,7 +9519,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Trao đổi với chuyên gia Mattermost</a> để được hỗ trợ về các gói và tùy chọn gia hạn."
+    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Trao đổi với chuyên gia Sticky Pigeon</a> để được hỗ trợ về các gói và tùy chọn gia hạn."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -9531,7 +9531,7 @@
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle",
-    "translation": "Giấy phép {{.SkuName}} của bạn cho <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> sẽ hết hạn sau {{.Days}} ngày. Chúng tôi hy vọng bạn đang tận hưởng khả năng cộng tác an toàn, thiết yếu mà Mattermost mang lại."
+    "translation": "Giấy phép {{.SkuName}} của bạn cho <a href=\"{{.SiteURL}}\">{{.SiteName}}</a> sẽ hết hạn sau {{.Days}} ngày. Chúng tôi hy vọng bạn đang tận hưởng khả năng cộng tác an toàn, thiết yếu mà Sticky Pigeon mang lại."
   },
   {
     "id": "api.templates.license_up_for_renewal_subtitle_two",
@@ -9539,7 +9539,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.heading",
-    "translation": "Giấy phép Mattermost của bạn đã hết hạn"
+    "translation": "Giấy phép Sticky Pigeon của bạn đã hết hạn"
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle",
@@ -9547,7 +9547,7 @@
   },
   {
     "id": "api.templates.remove_expired_license.body.subtitle_two",
-    "translation": "Vui lòng gia hạn giấy phép ngay để tiếp tục sử dụng đầy đủ các tính năng của Mattermost."
+    "translation": "Vui lòng gia hạn giấy phép ngay để tiếp tục sử dụng đầy đủ các tính năng của Sticky Pigeon."
   },
   {
     "id": "api.templates.remove_expired_license.subject",
@@ -10575,7 +10575,7 @@
   },
   {
     "id": "app.export.generate_presigned_url.direct_download.app_error",
-    "translation": "Việc tải xuống trực tiếp các bản xuất chỉ khả dụng trong Mattermost Cloud."
+    "translation": "Việc tải xuống trực tiếp các bản xuất chỉ khả dụng trong Sticky Pigeon Cloud."
   },
   {
     "id": "app.export.generate_presigned_url.driver.app_error",
@@ -12299,7 +12299,7 @@
   },
   {
     "id": "ent.intune.login.account_not_found.app_error",
-    "translation": "Tài khoản của bạn chưa được thiết lập đầy đủ. Vui lòng đăng nhập vào Mattermost qua trình duyệt web hoặc ứng dụng máy tính trước."
+    "translation": "Tài khoản của bạn chưa được thiết lập đầy đủ. Vui lòng đăng nhập vào Sticky Pigeon qua trình duyệt web hoặc ứng dụng máy tính trước."
   },
   {
     "id": "ent.intune.login.extract_auth_data.app_error",
@@ -12835,7 +12835,7 @@
   },
   {
     "id": "model.config.is_valid.atmos_camo_image_proxy_removed.app_error",
-    "translation": "Loại proxy hình ảnh 'atmos/camo' đã bị loại bỏ trong Mattermost v12.0. Hãy đặt ImageProxySettings.ImageProxyType thành 'local', hoặc đặt ImageProxySettings.Enable thành false để tắt proxy hình ảnh."
+    "translation": "Loại proxy hình ảnh 'atmos/camo' đã bị loại bỏ trong Sticky Pigeon v12.0. Hãy đặt ImageProxySettings.ImageProxyType thành 'local', hoặc đặt ImageProxySettings.Enable thành false để tắt proxy hình ảnh."
   },
   {
     "id": "model.config.is_valid.autotranslation.agents.llm_service_id.app_error",
@@ -13551,7 +13551,7 @@
   },
   {
     "id": "oauth.gitlab.tos.error",
-    "translation": "Điều khoản dịch vụ của GitLab đã được cập nhật. Vui lòng truy cập {{.URL}} để chấp nhận, sau đó thử đăng nhập lại vào Mattermost."
+    "translation": "Điều khoản dịch vụ của GitLab đã được cập nhật. Vui lòng truy cập {{.URL}} để chấp nhận, sau đó thử đăng nhập lại vào Sticky Pigeon."
   },
   {
     "id": "plugin.api.update_post.mm_blocks_actions.app_error",
@@ -14223,7 +14223,7 @@
   },
   {
     "id": "health.reason.rule_panicked",
-    "translation": "Lần kiểm tra gặp lỗi bất ngờ và không thể hoàn tất. Đây là lỗi phần mềm: hãy báo cáo cho Mattermost kèm theo nhật ký máy chủ từ thời điểm đó."
+    "translation": "Lần kiểm tra gặp lỗi bất ngờ và không thể hoàn tất. Đây là lỗi phần mềm: hãy báo cáo cho Sticky Pigeon kèm theo nhật ký máy chủ từ thời điểm đó."
   },
   {
     "id": "health.reason.stats_unavailable",
@@ -14259,11 +14259,11 @@
   },
   {
     "id": "health.rule.push_test_proxy.message",
-    "translation": "`push-test.mattermost.com` là proxy đẩy dùng để thử nghiệm của Mattermost. Proxy này không có SLA, thông lượng hạn chế và không dành cho môi trường sản xuất. Việc gửi thông báo đẩy đến thiết bị di động sẽ không ổn định khi vượt quá quy mô thử nghiệm nhỏ."
+    "translation": "`push-test.mattermost.com` là proxy đẩy dùng để thử nghiệm của Sticky Pigeon. Proxy này không có SLA, thông lượng hạn chế và không dành cho môi trường sản xuất. Việc gửi thông báo đẩy đến thiết bị di động sẽ không ổn định khi vượt quá quy mô thử nghiệm nhỏ."
   },
   {
     "id": "health.rule.push_test_proxy.remediation",
-    "translation": "Trỏ `PushNotificationServer` tới một proxy đẩy dành cho môi trường sản xuất: một Mattermost Push Proxy tự lưu trữ, phục vụ các bản dựng ứng dụng di động của riêng bạn."
+    "translation": "Trỏ `PushNotificationServer` tới một proxy đẩy dành cho môi trường sản xuất: một Sticky Pigeon Push Proxy tự lưu trữ, phục vụ các bản dựng ứng dụng di động của riêng bạn."
   },
   {
     "id": "health.rule.push_test_proxy.title",
@@ -14287,7 +14287,7 @@
   },
   {
     "id": "health.rule.site_url_http.remediation",
-    "translation": "Phục vụ Mattermost qua HTTPS và cập nhật URL trang web thành địa chỉ `https://`."
+    "translation": "Phục vụ Sticky Pigeon qua HTTPS và cập nhật URL trang web thành địa chỉ `https://`."
   },
   {
     "id": "health.rule.site_url_http.title",
@@ -14501,7 +14501,7 @@
   },
   {
     "id": "app.admin.get_latest_version.disabled.app_error",
-    "translation": "Tính năng kiểm tra phiên bản Mattermost mới nhất đang bị tắt. Hãy bật Kiểm tra cập nhật bảo mật và bản phát hành để cho phép."
+    "translation": "Tính năng kiểm tra phiên bản Sticky Pigeon mới nhất đang bị tắt. Hãy bật Kiểm tra cập nhật bảo mật và bản phát hành để cho phép."
   },
   {
     "id": "app.channel.get_channel_admins.app_error",
@@ -14995,11 +14995,11 @@
   },
   {
     "id": "health.rule.bind_privileged_port.message",
-    "translation": "`ServiceSettings.ListenAddress` gắn với cổng `{{.port}}`, thấp hơn 1024. Trên Linux, máy chủ Mattermost không chạy dưới quyền root chỉ có thể gắn với cổng này thông qua file capability `CAP_NET_BIND_SERVICE` trên tệp thực thi của nó. Việc nâng cấp gói sẽ thay thế tệp thực thi và xóa capability đó, nên máy chủ có thể không khởi động được sau lần nâng cấp tiếp theo với lỗi \"bind: permission denied\". Cấu hình không thể cho biết capability được cấp như thế nào, nên cảnh báo này vẫn hiển thị ngay cả sau khi bạn cấp nó thông qua systemd unit."
+    "translation": "`ServiceSettings.ListenAddress` gắn với cổng `{{.port}}`, thấp hơn 1024. Trên Linux, máy chủ Sticky Pigeon không chạy dưới quyền root chỉ có thể gắn với cổng này thông qua file capability `CAP_NET_BIND_SERVICE` trên tệp thực thi của nó. Việc nâng cấp gói sẽ thay thế tệp thực thi và xóa capability đó, nên máy chủ có thể không khởi động được sau lần nâng cấp tiếp theo với lỗi \"bind: permission denied\". Cấu hình không thể cho biết capability được cấp như thế nào, nên cảnh báo này vẫn hiển thị ngay cả sau khi bạn cấp nó thông qua systemd unit."
   },
   {
     "id": "health.rule.bind_privileged_port.remediation",
-    "translation": "Thêm `AmbientCapabilities=CAP_NET_BIND_SERVICE` vào systemd unit của Mattermost để capability được giữ lại qua các lần nâng cấp, hoặc chạy lại `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` sau mỗi lần nâng cấp. Ngoài ra, có thể đặt một reverse proxy phía trước Mattermost và gắn Mattermost với một cổng cao như `8065`."
+    "translation": "Thêm `AmbientCapabilities=CAP_NET_BIND_SERVICE` vào systemd unit của Sticky Pigeon để capability được giữ lại qua các lần nâng cấp, hoặc chạy lại `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost` sau mỗi lần nâng cấp. Ngoài ra, có thể đặt một reverse proxy phía trước Sticky Pigeon và gắn Sticky Pigeon với một cổng cao như `8065`."
   },
   {
     "id": "health.rule.bind_privileged_port.title",
@@ -15043,7 +15043,7 @@
   },
   {
     "id": "health.rule.cluster_lru_cache.message",
-    "translation": "Với {{.users}} người dùng đã đăng ký trên HA, bộ nhớ đệm LRU trong bộ nhớ mặc định khiến mỗi nút duy trì bản sao riêng và dùng gossip để vô hiệu hóa bộ nhớ đệm. Mattermost khuyến nghị dùng Redis từ 100.000 người dùng trở lên để giảm lưu lượng vô hiệu hóa bộ nhớ đệm ở quy mô này."
+    "translation": "Với {{.users}} người dùng đã đăng ký trên HA, bộ nhớ đệm LRU trong bộ nhớ mặc định khiến mỗi nút duy trì bản sao riêng và dùng gossip để vô hiệu hóa bộ nhớ đệm. Sticky Pigeon khuyến nghị dùng Redis từ 100.000 người dùng trở lên để giảm lưu lượng vô hiệu hóa bộ nhớ đệm ở quy mô này."
   },
   {
     "id": "health.rule.cluster_lru_cache.remediation",
@@ -15055,7 +15055,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled.message",
-    "translation": "Với {{.users}} người dùng đã đăng ký, máy chủ này đang chạy trên một nút duy nhất mà không có tính sẵn sàng cao. Các kiến trúc tham chiếu của Mattermost khuyến nghị tính sẵn sàng cao khi có trên 200 người dùng, vì vậy hãy lên kế hoạch triển khai trước khi sự cố của một nút hoặc một lần nâng cấp khiến không gian làm việc bị ngoại tuyến."
+    "translation": "Với {{.users}} người dùng đã đăng ký, máy chủ này đang chạy trên một nút duy nhất mà không có tính sẵn sàng cao. Các kiến trúc tham chiếu của Sticky Pigeon khuyến nghị tính sẵn sàng cao khi có trên 200 người dùng, vì vậy hãy lên kế hoạch triển khai trước khi sự cố của một nút hoặc một lần nâng cấp khiến không gian làm việc bị ngoại tuyến."
   },
   {
     "id": "health.rule.cluster_not_enabled.remediation",
@@ -15067,7 +15067,7 @@
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.message",
-    "translation": "Với {{.users}} người dùng đã đăng ký, máy chủ này đang chạy trên một nút duy nhất mà không có tính sẵn sàng cao. Bất kỳ sự cố, lần khởi động lại hoặc nâng cấp nào của nút cũng sẽ khiến toàn bộ không gian làm việc bị ngoại tuyến. Các kiến trúc tham chiếu của Mattermost yêu cầu tính sẵn sàng cao ở quy mô này."
+    "translation": "Với {{.users}} người dùng đã đăng ký, máy chủ này đang chạy trên một nút duy nhất mà không có tính sẵn sàng cao. Bất kỳ sự cố, lần khởi động lại hoặc nâng cấp nào của nút cũng sẽ khiến toàn bộ không gian làm việc bị ngoại tuyến. Các kiến trúc tham chiếu của Sticky Pigeon yêu cầu tính sẵn sàng cao ở quy mô này."
   },
   {
     "id": "health.rule.cluster_not_enabled_at_scale.remediation",
@@ -15107,7 +15107,7 @@
   },
   {
     "id": "health.rule.cluster_version_skew.title",
-    "translation": "Phát hiện nhiều phiên bản Mattermost trong cụm"
+    "translation": "Phát hiện nhiều phiên bản Sticky Pigeon trong cụm"
   },
   {
     "id": "health.rule.compliance_no_dir.message",
@@ -15199,7 +15199,7 @@
   },
   {
     "id": "health.rule.db_postgres_unsupported.message",
-    "translation": "PostgreSQL `{{.version}}` thấp hơn phiên bản tối thiểu được hỗ trợ, `{{.minimum}}`. Mattermost vẫn khởi động được trên phiên bản này, nhưng các phiên bản không được hỗ trợ có thể dẫn đến hành vi không mong muốn. Hãy nâng cấp lên PostgreSQL `{{.minimum}}` trở lên."
+    "translation": "PostgreSQL `{{.version}}` thấp hơn phiên bản tối thiểu được hỗ trợ, `{{.minimum}}`. Sticky Pigeon vẫn khởi động được trên phiên bản này, nhưng các phiên bản không được hỗ trợ có thể dẫn đến hành vi không mong muốn. Hãy nâng cấp lên PostgreSQL `{{.minimum}}` trở lên."
   },
   {
     "id": "health.rule.db_postgres_unsupported.remediation",
@@ -15283,7 +15283,7 @@
   },
   {
     "id": "health.rule.env_unsupported_os.message",
-    "translation": "Máy chủ đang chạy trên `{{.os}}`. Mattermost hỗ trợ Linux cho môi trường sản xuất; các hệ điều hành khác chỉ phù hợp cho phát triển."
+    "translation": "Máy chủ đang chạy trên `{{.os}}`. Sticky Pigeon hỗ trợ Linux cho môi trường sản xuất; các hệ điều hành khác chỉ phù hợp cho phát triển."
   },
   {
     "id": "health.rule.env_unsupported_os.remediation",
@@ -15379,7 +15379,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_new",
-    "translation": "{{.backend}} `{{.version}}` mới hơn các phiên bản chính được hỗ trợ ({{.min}} đến {{.max}}). Hãy nâng cấp Mattermost lên bản phát hành có hỗ trợ phiên bản này, hoặc chuyển cụm tìm kiếm về một phiên bản được hỗ trợ."
+    "translation": "{{.backend}} `{{.version}}` mới hơn các phiên bản chính được hỗ trợ ({{.min}} đến {{.max}}). Hãy nâng cấp Sticky Pigeon lên bản phát hành có hỗ trợ phiên bản này, hoặc chuyển cụm tìm kiếm về một phiên bản được hỗ trợ."
   },
   {
     "id": "health.rule.es_version_unsupported.message.too_old",
@@ -15395,7 +15395,7 @@
   },
   {
     "id": "health.rule.es_version_unsupported.remediation",
-    "translation": "Chạy một phiên bản chính của cụm tìm kiếm được phiên bản Mattermost này hỗ trợ."
+    "translation": "Chạy một phiên bản chính của cụm tìm kiếm được phiên bản Sticky Pigeon này hỗ trợ."
   },
   {
     "id": "health.rule.es_version_unsupported.title",
@@ -15419,7 +15419,7 @@
   },
   {
     "id": "health.rule.filestore_disk_full.remediation",
-    "translation": "Hãy mở rộng ổ đĩa ngay lập tức hoặc xóa dữ liệu không liên quan khỏi hệ thống tệp của ổ đĩa đó; không xóa thủ công các tệp do Mattermost quản lý khỏi `FileSettings.Directory`. Giữ dung lượng trống ít nhất 10% hoặc 10 GiB, và không bao giờ dưới 1 GiB."
+    "translation": "Hãy mở rộng ổ đĩa ngay lập tức hoặc xóa dữ liệu không liên quan khỏi hệ thống tệp của ổ đĩa đó; không xóa thủ công các tệp do Sticky Pigeon quản lý khỏi `FileSettings.Directory`. Giữ dung lượng trống ít nhất 10% hoặc 10 GiB, và không bao giờ dưới 1 GiB."
   },
   {
     "id": "health.rule.filestore_disk_full.title",
@@ -15431,7 +15431,7 @@
   },
   {
     "id": "health.rule.filestore_disk_low.remediation",
-    "translation": "Mở rộng ổ đĩa hoặc xóa dữ liệu không liên quan khỏi hệ thống tệp của ổ đĩa đó; không xóa thủ công các tệp do Mattermost quản lý khỏi `FileSettings.Directory`. Giữ dung lượng trống ít nhất 10% hoặc 10 GiB, và không bao giờ dưới 1 GiB."
+    "translation": "Mở rộng ổ đĩa hoặc xóa dữ liệu không liên quan khỏi hệ thống tệp của ổ đĩa đó; không xóa thủ công các tệp do Sticky Pigeon quản lý khỏi `FileSettings.Directory`. Giữ dung lượng trống ít nhất 10% hoặc 10 GiB, và không bao giờ dưới 1 GiB."
   },
   {
     "id": "health.rule.filestore_disk_low.title",
@@ -15443,7 +15443,7 @@
   },
   {
     "id": "health.rule.filestore_local_in_cluster.remediation",
-    "translation": "Trên mọi nút ứng dụng, hãy chạy `findmnt` với đường dẫn `FileSettings.Directory`. Đường dẫn tương đối được phân giải theo thư mục làm việc của Mattermost, thường là `/opt/mattermost`. Mọi nút phải hiển thị cùng một nguồn từ xa, và người dùng hệ điều hành chạy Mattermost phải có quyền đọc và ghi tại đó. Nếu thư mục không phải là điểm gắn kết dùng chung, hãy chuyển nó sang một điểm gắn kết dùng chung hoặc chuyển `FileSettings.DriverName` sang `amazons3`."
+    "translation": "Trên mọi nút ứng dụng, hãy chạy `findmnt` với đường dẫn `FileSettings.Directory`. Đường dẫn tương đối được phân giải theo thư mục làm việc của Sticky Pigeon, thường là `/opt/mattermost`. Mọi nút phải hiển thị cùng một nguồn từ xa, và người dùng hệ điều hành chạy Sticky Pigeon phải có quyền đọc và ghi tại đó. Nếu thư mục không phải là điểm gắn kết dùng chung, hãy chuyển nó sang một điểm gắn kết dùng chung hoặc chuyển `FileSettings.DriverName` sang `amazons3`."
   },
   {
     "id": "health.rule.filestore_local_in_cluster.title",
@@ -15483,7 +15483,7 @@
   },
   {
     "id": "health.rule.filestore_unreachable.remediation",
-    "translation": "Kiểm tra cài đặt lưu trữ tệp, sau đó dùng Kiểm tra kết nối trong Bảng điều khiển Hệ thống > Môi trường > Lưu trữ Tệp. Với lưu trữ cục bộ, hãy kiểm tra rằng `FileSettings.Directory` tồn tại và người dùng hệ điều hành chạy Mattermost có thể ghi vào đó. Với Amazon S3, hãy kiểm tra bucket, endpoint và thông tin xác thực."
+    "translation": "Kiểm tra cài đặt lưu trữ tệp, sau đó dùng Kiểm tra kết nối trong Bảng điều khiển Hệ thống > Môi trường > Lưu trữ Tệp. Với lưu trữ cục bộ, hãy kiểm tra rằng `FileSettings.Directory` tồn tại và người dùng hệ điều hành chạy Sticky Pigeon có thể ghi vào đó. Với Amazon S3, hãy kiểm tra bucket, endpoint và thông tin xác thực."
   },
   {
     "id": "health.rule.filestore_unreachable.title",
@@ -15535,7 +15535,7 @@
   },
   {
     "id": "health.rule.ldap_id_is_email.message",
-    "translation": "`IdAttribute` là `{{.attribute}}`. Mattermost liên kết mỗi tài khoản với mục thư mục tương ứng bằng thuộc tính này, nên khi email của người dùng thay đổi (kết hôn, đổi thương hiệu, chuyển phòng ban), liên kết sẽ bị đứt và người dùng không thể truy cập tài khoản hiện có của mình nữa."
+    "translation": "`IdAttribute` là `{{.attribute}}`. Sticky Pigeon liên kết mỗi tài khoản với mục thư mục tương ứng bằng thuộc tính này, nên khi email của người dùng thay đổi (kết hôn, đổi thương hiệu, chuyển phòng ban), liên kết sẽ bị đứt và người dùng không thể truy cập tài khoản hiện có của mình nữa."
   },
   {
     "id": "health.rule.ldap_id_is_email.remediation",
@@ -15579,7 +15579,7 @@
   },
   {
     "id": "health.rule.ldap_probe_failed.remediation",
-    "translation": "Kiểm tra chi tiết lỗi, sau đó xác nhận `LdapServer`, `LdapPort`, `ConnectionSecurity` và thông tin xác thực bind, đồng thời đảm bảo các máy chủ Mattermost có thể kết nối tới máy chủ LDAP. Dùng Kiểm tra kết nối trên trang AD/LDAP để kiểm tra lại."
+    "translation": "Kiểm tra chi tiết lỗi, sau đó xác nhận `LdapServer`, `LdapPort`, `ConnectionSecurity` và thông tin xác thực bind, đồng thời đảm bảo các máy chủ Sticky Pigeon có thể kết nối tới máy chủ LDAP. Dùng Kiểm tra kết nối trên trang AD/LDAP để kiểm tra lại."
   },
   {
     "id": "health.rule.ldap_probe_failed.title",
@@ -15599,11 +15599,11 @@
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.message",
-    "translation": "{{.users}} tài khoản người dùng đang hoạt động được quản lý thủ công. Mattermost khuyến nghị dùng đăng nhập một lần (SSO) khi không gian làm việc có hơn 100 người dùng: quản lý tài khoản thủ công ở quy mô này dẫn đến tài khoản lỗi thời, chậm trễ khi tiếp nhận người dùng mới và sót tài khoản khi người dùng rời đi, mỗi vấn đề đều là một rủi ro về bảo mật và giấy phép."
+    "translation": "{{.users}} tài khoản người dùng đang hoạt động được quản lý thủ công. Sticky Pigeon khuyến nghị dùng đăng nhập một lần (SSO) khi không gian làm việc có hơn 100 người dùng: quản lý tài khoản thủ công ở quy mô này dẫn đến tài khoản lỗi thời, chậm trễ khi tiếp nhận người dùng mới và sót tài khoản khi người dùng rời đi, mỗi vấn đề đều là một rủi ro về bảo mật và giấy phép."
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.remediation",
-    "translation": "Kết nối Mattermost với nhà cung cấp danh tính của bạn: AD/LDAP nếu bạn vận hành một dịch vụ thư mục, nếu không thì SAML hoặc OpenID Connect."
+    "translation": "Kết nối Sticky Pigeon với nhà cung cấp danh tính của bạn: AD/LDAP nếu bạn vận hành một dịch vụ thư mục, nếu không thì SAML hoặc OpenID Connect."
   },
   {
     "id": "health.rule.ldap_recommended_at_scale.title",
@@ -15611,11 +15611,11 @@
   },
   {
     "id": "health.rule.ldap_skip_cert.message",
-    "translation": "Mattermost không xác minh chứng chỉ TLS của máy chủ LDAP, nên các kết nối tới thư mục có nguy cơ bị tấn công xen giữa (man-in-the-middle). Điều này chỉ chấp nhận được cho mục đích phát triển và thử nghiệm."
+    "translation": "Sticky Pigeon không xác minh chứng chỉ TLS của máy chủ LDAP, nên các kết nối tới thư mục có nguy cơ bị tấn công xen giữa (man-in-the-middle). Điều này chỉ chấp nhận được cho mục đích phát triển và thử nghiệm."
   },
   {
     "id": "health.rule.ldap_skip_cert.remediation",
-    "translation": "Cài đặt chuỗi CA của máy chủ LDAP trên các máy chủ Mattermost và đặt `SkipCertificateVerification` thành `false`."
+    "translation": "Cài đặt chuỗi CA của máy chủ LDAP trên các máy chủ Sticky Pigeon và đặt `SkipCertificateVerification` thành `false`."
   },
   {
     "id": "health.rule.ldap_skip_cert.title",
@@ -15727,7 +15727,7 @@
   },
   {
     "id": "health.rule.metrics_off.message",
-    "translation": "Mattermost không ghi lại các số liệu hiệu suất, chẳng hạn như kết nối cơ sở dữ liệu, độ trễ yêu cầu và tải máy chủ. Thiếu chúng, sẽ không có lịch sử để xem lại khi người dùng báo cáo tình trạng chậm, và không có gì để chia sẻ với Bộ phận Hỗ trợ của Mattermost."
+    "translation": "Sticky Pigeon không ghi lại các số liệu hiệu suất, chẳng hạn như kết nối cơ sở dữ liệu, độ trễ yêu cầu và tải máy chủ. Thiếu chúng, sẽ không có lịch sử để xem lại khi người dùng báo cáo tình trạng chậm, và không có gì để chia sẻ với Bộ phận Hỗ trợ của Sticky Pigeon."
   },
   {
     "id": "health.rule.metrics_off.title",
@@ -15739,7 +15739,7 @@
   },
   {
     "id": "health.rule.node_container_memory_pressure.remediation",
-    "translation": "Giảm mức sử dụng bộ nhớ của Mattermost và các plugin, hoặc tăng giới hạn bộ nhớ của container. Hãy chừa đủ khoảng dư cho các tiến trình plugin, Go runtime và các đợt tăng đột biến lưu lượng."
+    "translation": "Giảm mức sử dụng bộ nhớ của Sticky Pigeon và các plugin, hoặc tăng giới hạn bộ nhớ của container. Hãy chừa đủ khoảng dư cho các tiến trình plugin, Go runtime và các đợt tăng đột biến lưu lượng."
   },
   {
     "id": "health.rule.node_container_memory_pressure.title",
@@ -15759,7 +15759,7 @@
   },
   {
     "id": "health.rule.node_cpu_throttled.message",
-    "translation": "Container đã bị điều tiết (throttle) trong {{.throttled}} trên {{.periods}} chu kỳ lập lịch CPU. Việc điều tiết CPU kéo dài có thể khiến Mattermost chạy chậm ngay cả khi mức sử dụng CPU của máy host có vẻ thấp."
+    "translation": "Container đã bị điều tiết (throttle) trong {{.throttled}} trên {{.periods}} chu kỳ lập lịch CPU. Việc điều tiết CPU kéo dài có thể khiến Sticky Pigeon chạy chậm ngay cả khi mức sử dụng CPU của máy host có vẻ thấp."
   },
   {
     "id": "health.rule.node_cpu_throttled.remediation",
@@ -15775,7 +15775,7 @@
   },
   {
     "id": "health.rule.node_fd_exhaustion.remediation",
-    "translation": "Tăng giới hạn số tệp được mở: đặt `LimitNOFILE` trong systemd unit của Mattermost, hoặc tăng ulimit `nofile` của container, sau đó khởi động lại máy chủ."
+    "translation": "Tăng giới hạn số tệp được mở: đặt `LimitNOFILE` trong systemd unit của Sticky Pigeon, hoặc tăng ulimit `nofile` của container, sau đó khởi động lại máy chủ."
   },
   {
     "id": "health.rule.node_fd_exhaustion.title",
@@ -15819,11 +15819,11 @@
   },
   {
     "id": "health.rule.node_host_memory_low.message",
-    "translation": "Máy host còn trống {{.available}} MB trên tổng {{.total}} MB bộ nhớ. Mattermost và các tiến trình khác có thể bị kết thúc hoặc chạy chậm nếu bộ nhớ tiếp tục giảm."
+    "translation": "Máy host còn trống {{.available}} MB trên tổng {{.total}} MB bộ nhớ. Sticky Pigeon và các tiến trình khác có thể bị kết thúc hoặc chạy chậm nếu bộ nhớ tiếp tục giảm."
   },
   {
     "id": "health.rule.node_host_memory_low.remediation",
-    "translation": "Tìm và giảm các tiến trình đang dùng nhiều bộ nhớ nhất, hoặc bổ sung bộ nhớ cho máy host. Xem lại mức sử dụng bộ nhớ của Mattermost và các plugin trước khi khởi động lại dịch vụ."
+    "translation": "Tìm và giảm các tiến trình đang dùng nhiều bộ nhớ nhất, hoặc bổ sung bộ nhớ cho máy host. Xem lại mức sử dụng bộ nhớ của Sticky Pigeon và các plugin trước khi khởi động lại dịch vụ."
   },
   {
     "id": "health.rule.node_host_memory_low.title",
@@ -15835,7 +15835,7 @@
   },
   {
     "id": "health.rule.node_not_responding.remediation",
-    "translation": "Kiểm tra rằng Mattermost đang chạy trên nút này, xem lại nhật ký cũng như mức sử dụng CPU và bộ nhớ của nút, và xác nhận nút có thể kết nối tới các nút khác qua cổng gossip (`ClusterSettings.GossipPort`)."
+    "translation": "Kiểm tra rằng Sticky Pigeon đang chạy trên nút này, xem lại nhật ký cũng như mức sử dụng CPU và bộ nhớ của nút, và xác nhận nút có thể kết nối tới các nút khác qua cổng gossip (`ClusterSettings.GossipPort`)."
   },
   {
     "id": "health.rule.node_not_responding.title",
@@ -15843,7 +15843,7 @@
   },
   {
     "id": "health.rule.oauth_probe_failed.message",
-    "translation": "Kiểm tra kết nối tới nhà cung cấp OAuth/OIDC không thành công trên mọi nút Mattermost đã báo cáo, nên nhiều khả năng không thể đăng nhập qua nhà cung cấp này."
+    "translation": "Kiểm tra kết nối tới nhà cung cấp OAuth/OIDC không thành công trên mọi nút Sticky Pigeon đã báo cáo, nên nhiều khả năng không thể đăng nhập qua nhà cung cấp này."
   },
   {
     "id": "health.rule.oauth_probe_failed.message.partial",
@@ -15863,7 +15863,7 @@
   },
   {
     "id": "health.rule.open_signup_unverified.message.restricted",
-    "translation": "Máy chủ mở và đăng ký bằng email đang được bật trong khi xác minh email đang tắt. `TeamSettings.RestrictCreationToDomains` giới hạn việc đăng ký ở một số tên miền, nhưng Mattermost chỉ kiểm tra rằng địa chỉ kết thúc bằng một tên miền được cho phép, chứ không kiểm tra người đó có sở hữu địa chỉ hay không. Bất kỳ ai truy cập được máy chủ này đều có thể đăng ký dưới một tên miền được cho phép và trông như một đồng nghiệp. Nếu bạn chủ ý cho phép đăng ký mở, hãy ẩn phát hiện này."
+    "translation": "Máy chủ mở và đăng ký bằng email đang được bật trong khi xác minh email đang tắt. `TeamSettings.RestrictCreationToDomains` giới hạn việc đăng ký ở một số tên miền, nhưng Sticky Pigeon chỉ kiểm tra rằng địa chỉ kết thúc bằng một tên miền được cho phép, chứ không kiểm tra người đó có sở hữu địa chỉ hay không. Bất kỳ ai truy cập được máy chủ này đều có thể đăng ký dưới một tên miền được cho phép và trông như một đồng nghiệp. Nếu bạn chủ ý cho phép đăng ký mở, hãy ẩn phát hiện này."
   },
   {
     "id": "health.rule.open_signup_unverified.remediation",
@@ -15927,7 +15927,7 @@
   },
   {
     "id": "health.rule.push_proxy_unreachable.remediation",
-    "translation": "Kiểm tra `PushNotificationServer`, chứng chỉ TLS và tình trạng của proxy đẩy. Xác nhận mọi nút ứng dụng Mattermost đều có thể kết nối tới máy chủ đã cấu hình qua HTTPS, sau đó kiểm tra endpoint `/version` của máy chủ đó."
+    "translation": "Kiểm tra `PushNotificationServer`, chứng chỉ TLS và tình trạng của proxy đẩy. Xác nhận mọi nút ứng dụng Sticky Pigeon đều có thể kết nối tới máy chủ đã cấu hình qua HTTPS, sau đó kiểm tra endpoint `/version` của máy chủ đó."
   },
   {
     "id": "health.rule.push_proxy_unreachable.title",
@@ -15935,15 +15935,15 @@
   },
   {
     "id": "health.rule.push_test_proxy.message.hosted",
-    "translation": "`push-test.mattermost.com` là proxy đẩy dùng để thử nghiệm của Mattermost. Proxy này không có SLA, thông lượng hạn chế và không dành cho môi trường sản xuất. Giấy phép của bạn bao gồm Mattermost Hosted Push Notification Service: hãy đặt `PushNotificationServer` thành `https://global.push.mattermost.com`."
+    "translation": "`push-test.mattermost.com` là proxy đẩy dùng để thử nghiệm của Sticky Pigeon. Proxy này không có SLA, thông lượng hạn chế và không dành cho môi trường sản xuất. Giấy phép của bạn bao gồm Mattermost Hosted Push Notification Service: hãy đặt `PushNotificationServer` thành `https://global.push.mattermost.com`."
   },
   {
     "id": "health.rule.ratelimit_off_large.message",
-    "translation": "`RateLimitSettings.Enable` là `false` trong khi có {{.users}} người dùng đã đăng ký. Giới hạn tốc độ bảo vệ máy chủ khỏi các đợt yêu cầu ồ ạt và các ứng dụng khách lạm dụng hoặc hoạt động sai; với số lượng người dùng lớn như vậy cùng với webhook và các tích hợp bot, chỉ một ứng dụng khách bị cấu hình sai cũng có thể làm bão hòa API. Mattermost ghi trong tài liệu rằng bộ giới hạn tốc độ tích hợp sẵn dành cho các triển khai nhỏ hơn (tối đa vài trăm người dùng), nên ở quy mô lớn hơn, việc điều tiết yêu cầu thường được xử lý tốt hơn tại bộ cân bằng tải hoặc API gateway."
+    "translation": "`RateLimitSettings.Enable` là `false` trong khi có {{.users}} người dùng đã đăng ký. Giới hạn tốc độ bảo vệ máy chủ khỏi các đợt yêu cầu ồ ạt và các ứng dụng khách lạm dụng hoặc hoạt động sai; với số lượng người dùng lớn như vậy cùng với webhook và các tích hợp bot, chỉ một ứng dụng khách bị cấu hình sai cũng có thể làm bão hòa API. Sticky Pigeon ghi trong tài liệu rằng bộ giới hạn tốc độ tích hợp sẵn dành cho các triển khai nhỏ hơn (tối đa vài trăm người dùng), nên ở quy mô lớn hơn, việc điều tiết yêu cầu thường được xử lý tốt hơn tại bộ cân bằng tải hoặc API gateway."
   },
   {
     "id": "health.rule.ratelimit_off_large.remediation",
-    "translation": "Đảm bảo đã có cơ chế điều tiết yêu cầu phù hợp với quy mô này, hoặc là giới hạn tốc độ tích hợp sẵn của Mattermost (Bảng điều khiển Hệ thống > Môi trường > Giới hạn Tỷ lệ), hoặc tại bộ cân bằng tải hay gateway của bạn."
+    "translation": "Đảm bảo đã có cơ chế điều tiết yêu cầu phù hợp với quy mô này, hoặc là giới hạn tốc độ tích hợp sẵn của Sticky Pigeon (Bảng điều khiển Hệ thống > Môi trường > Giới hạn Tỷ lệ), hoặc tại bộ cân bằng tải hay gateway của bạn."
   },
   {
     "id": "health.rule.ratelimit_off_large.title",
@@ -15987,11 +15987,11 @@
   },
   {
     "id": "health.rule.saml_id_is_email.message",
-    "translation": "Mattermost định danh tài khoản SAML theo địa chỉ email, vì `IdAttribute` đang để trống hoặc đang chỉ định một thuộc tính email. Khi email của người dùng thay đổi tại IdP, liên kết tới tài khoản hiện có của họ sẽ bị đứt."
+    "translation": "Sticky Pigeon định danh tài khoản SAML theo địa chỉ email, vì `IdAttribute` đang để trống hoặc đang chỉ định một thuộc tính email. Khi email của người dùng thay đổi tại IdP, liên kết tới tài khoản hiện có của họ sẽ bị đứt."
   },
   {
     "id": "health.rule.saml_id_is_email.remediation",
-    "translation": "Cấu hình IdP để gửi một mã định danh ổn định (chẳng hạn như `objectGUID` hoặc một ID bất biến), sau đó đặt `SamlSettings.IdAttribute` thành tên của thuộc tính đó. Các tài khoản hiện có sẽ tự chuyển sang mã định danh mới: ở lần đăng nhập tiếp theo của mỗi người dùng, Mattermost tìm tài khoản theo email và lưu ID mới."
+    "translation": "Cấu hình IdP để gửi một mã định danh ổn định (chẳng hạn như `objectGUID` hoặc một ID bất biến), sau đó đặt `SamlSettings.IdAttribute` thành tên của thuộc tính đó. Các tài khoản hiện có sẽ tự chuyển sang mã định danh mới: ở lần đăng nhập tiếp theo của mỗi người dùng, Sticky Pigeon tìm tài khoản theo email và lưu ID mới."
   },
   {
     "id": "health.rule.saml_id_is_email.title",
@@ -15999,7 +15999,7 @@
   },
   {
     "id": "health.rule.saml_id_mutable.message",
-    "translation": "`IdAttribute` là `{{.attribute}}`. Tên người dùng, uid và user principal name thường được tái sử dụng giữa các nhân viên, và khi điều đó xảy ra, người thứ hai sẽ thừa hưởng tài khoản Mattermost của người thứ nhất."
+    "translation": "`IdAttribute` là `{{.attribute}}`. Tên người dùng, uid và user principal name thường được tái sử dụng giữa các nhân viên, và khi điều đó xảy ra, người thứ hai sẽ thừa hưởng tài khoản Sticky Pigeon của người thứ nhất."
   },
   {
     "id": "health.rule.saml_id_mutable.remediation",
@@ -16039,7 +16039,7 @@
   },
   {
     "id": "health.rule.saml_verify_off.message",
-    "translation": "Mattermost chấp nhận các phản hồi SAML mà không xác minh chữ ký của IdP, nên không thể phân biệt phản hồi xác thực thật với phản hồi giả mạo."
+    "translation": "Sticky Pigeon chấp nhận các phản hồi SAML mà không xác minh chữ ký của IdP, nên không thể phân biệt phản hồi xác thực thật với phản hồi giả mạo."
   },
   {
     "id": "health.rule.saml_verify_off.remediation",
@@ -16163,7 +16163,7 @@
   },
   {
     "id": "health.rule.smtp_unreachable.remediation",
-    "translation": "Thông báo qua email, lời mời và email đặt lại mật khẩu có thể không được gửi đến. Kiểm tra máy chủ SMTP, cổng, bảo mật kết nối và thông tin xác thực trong Bảng điều khiển Hệ thống, xác nhận máy chủ Mattermost có thể kết nối tới máy chủ SMTP, sau đó dùng Kiểm Tra Kết Nối để xác minh."
+    "translation": "Thông báo qua email, lời mời và email đặt lại mật khẩu có thể không được gửi đến. Kiểm tra máy chủ SMTP, cổng, bảo mật kết nối và thông tin xác thực trong Bảng điều khiển Hệ thống, xác nhận máy chủ Sticky Pigeon có thể kết nối tới máy chủ SMTP, sau đó dùng Kiểm Tra Kết Nối để xác minh."
   },
   {
     "id": "health.rule.smtp_unreachable.title",
@@ -16187,7 +16187,7 @@
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.remediation",
-    "translation": "Thêm chứng chỉ CA nội bộ vào kho tin cậy của hệ thống trên mọi máy chủ Mattermost, sau đó đặt `ServiceSettings.EnableInsecureOutgoingConnections` thành `false`."
+    "translation": "Thêm chứng chỉ CA nội bộ vào kho tin cậy của hệ thống trên mọi máy chủ Sticky Pigeon, sau đó đặt `ServiceSettings.EnableInsecureOutgoingConnections` thành `false`."
   },
   {
     "id": "health.rule.tls_verify_outgoing_off.title",
@@ -16231,23 +16231,23 @@
   },
   {
     "id": "health.rule.version_eol.message",
-    "translation": "Đang chạy Mattermost `{{.version}}`. Dòng phát hành này đã hết thời gian hỗ trợ vào {{.eol_date}}. Dòng phát hành này không còn nhận được bản vá bảo mật."
+    "translation": "Đang chạy Sticky Pigeon `{{.version}}`. Dòng phát hành này đã hết thời gian hỗ trợ vào {{.eol_date}}. Dòng phát hành này không còn nhận được bản vá bảo mật."
   },
   {
     "id": "health.rule.version_eol.message.below_floor",
-    "translation": "Đang chạy Mattermost `{{.version}}`, một dòng phát hành cũ không còn được hỗ trợ. Dòng phát hành này không còn nhận được bản vá bảo mật."
+    "translation": "Đang chạy Sticky Pigeon `{{.version}}`, một dòng phát hành cũ không còn được hỗ trợ. Dòng phát hành này không còn nhận được bản vá bảo mật."
   },
   {
     "id": "health.rule.version_eol.message.below_floor_target",
-    "translation": "Đang chạy Mattermost `{{.version}}`, một dòng phát hành cũ không còn được hỗ trợ. Dòng phát hành này không còn nhận được bản vá bảo mật. Bản phát hành hỗ trợ mở rộng mới nhất còn được hỗ trợ là `{{.target}}`."
+    "translation": "Đang chạy Sticky Pigeon `{{.version}}`, một dòng phát hành cũ không còn được hỗ trợ. Dòng phát hành này không còn nhận được bản vá bảo mật. Bản phát hành hỗ trợ mở rộng mới nhất còn được hỗ trợ là `{{.target}}`."
   },
   {
     "id": "health.rule.version_eol.message.latest",
-    "translation": "Đang chạy Mattermost `{{.version}}`. Dòng phát hành này đã hết thời gian hỗ trợ vào {{.eol_date}}. Dòng phát hành này không còn nhận được bản vá bảo mật. Hãy nâng cấp lên bản phát hành mới nhất."
+    "translation": "Đang chạy Sticky Pigeon `{{.version}}`. Dòng phát hành này đã hết thời gian hỗ trợ vào {{.eol_date}}. Dòng phát hành này không còn nhận được bản vá bảo mật. Hãy nâng cấp lên bản phát hành mới nhất."
   },
   {
     "id": "health.rule.version_eol.message.target",
-    "translation": "Đang chạy Mattermost `{{.version}}`. Dòng phát hành này đã hết thời gian hỗ trợ vào {{.eol_date}}. Dòng phát hành này không còn nhận được bản vá bảo mật. Bản phát hành hỗ trợ mở rộng mới nhất còn được hỗ trợ là `{{.target}}`."
+    "translation": "Đang chạy Sticky Pigeon `{{.version}}`. Dòng phát hành này đã hết thời gian hỗ trợ vào {{.eol_date}}. Dòng phát hành này không còn nhận được bản vá bảo mật. Bản phát hành hỗ trợ mở rộng mới nhất còn được hỗ trợ là `{{.target}}`."
   },
   {
     "id": "health.rule.version_eol.remediation",
@@ -16255,7 +16255,7 @@
   },
   {
     "id": "health.rule.version_eol.title",
-    "translation": "Phiên bản Mattermost đã hết vòng đời hỗ trợ"
+    "translation": "Phiên bản Sticky Pigeon đã hết vòng đời hỗ trợ"
   },
   {
     "id": "health.rule.version_esr_near_eol.message",
@@ -16561,7 +16561,7 @@
   },
   {
     "id": "health.rule.cluster_not_licensed.remediation",
-    "translation": "Đặt `ClusterSettings.Enable` thành `false`, ví dụ bằng `mmctl config set ClusterSettings.Enable false`, và chạy Mattermost trên một nút ứng dụng duy nhất. Bảng điều khiển Hệ thống không hiển thị trang Tính sẵn sàng cao với giấy phép này. Để chạy tính sẵn sàng cao, hãy nâng cấp lên giấy phép có bao gồm tính năng này."
+    "translation": "Đặt `ClusterSettings.Enable` thành `false`, ví dụ bằng `mmctl config set ClusterSettings.Enable false`, và chạy Sticky Pigeon trên một nút ứng dụng duy nhất. Bảng điều khiển Hệ thống không hiển thị trang Tính sẵn sàng cao với giấy phép này. Để chạy tính sẵn sàng cao, hãy nâng cấp lên giấy phép có bao gồm tính năng này."
   },
   {
     "id": "health.rule.cluster_not_licensed.title",
@@ -16577,7 +16577,7 @@
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.remediation",
-    "translation": "Cài đặt ít nhất một trong các plugin `analysis-nori`, `analysis-kuromoji` hoặc `analysis-smartcn` trên mọi nút tìm kiếm và khởi động lại các nút đó. Nếu các plugin đã được cài đặt, hãy kiểm tra xem người dùng tìm kiếm của Mattermost có thể liệt kê plugin hay không (`GET _cat/plugins`). Sau đó khởi động lại mọi máy chủ Mattermost để mỗi máy chủ tải lại danh sách plugin và ghi mẫu chỉ mục bài đăng với các bộ phân tích CJK, rồi xây dựng lại chỉ mục bài đăng để các chỉ mục hiện có nhận được các trường con CJK. Ngoài ra, bạn có thể tắt `EnableCJKAnalyzers`."
+    "translation": "Cài đặt ít nhất một trong các plugin `analysis-nori`, `analysis-kuromoji` hoặc `analysis-smartcn` trên mọi nút tìm kiếm và khởi động lại các nút đó. Nếu các plugin đã được cài đặt, hãy kiểm tra xem người dùng tìm kiếm của Sticky Pigeon có thể liệt kê plugin hay không (`GET _cat/plugins`). Sau đó khởi động lại mọi máy chủ Sticky Pigeon để mỗi máy chủ tải lại danh sách plugin và ghi mẫu chỉ mục bài đăng với các bộ phân tích CJK, rồi xây dựng lại chỉ mục bài đăng để các chỉ mục hiện có nhận được các trường con CJK. Ngoài ra, bạn có thể tắt `EnableCJKAnalyzers`."
   },
   {
     "id": "health.rule.es_cjk_plugins_missing.title",
@@ -16585,11 +16585,11 @@
   },
   {
     "id": "health.rule.process_runs_as_root.message",
-    "translation": "Tiến trình máy chủ Mattermost đang chạy dưới quyền root, và các plugin do nó khởi chạy cũng vậy. Một lỗ hổng trong máy chủ hoặc trong bất kỳ plugin nào sẽ cho phép kẻ tấn công toàn quyền kiểm soát máy host."
+    "translation": "Tiến trình máy chủ Sticky Pigeon đang chạy dưới quyền root, và các plugin do nó khởi chạy cũng vậy. Một lỗ hổng trong máy chủ hoặc trong bất kỳ plugin nào sẽ cho phép kẻ tấn công toàn quyền kiểm soát máy host."
   },
   {
     "id": "health.rule.process_runs_as_root.remediation",
-    "translation": "Chạy dịch vụ Mattermost dưới một người dùng riêng không phải root và sở hữu thư mục Mattermost, ví dụ bằng `User=mattermost` trong systemd unit. Nếu chỉ cần root để gắn với cổng `80` hoặc `443`, hãy thêm `AmbientCapabilities=CAP_NET_BIND_SERVICE` vào systemd unit hoặc chạy `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`, hoặc đặt một reverse proxy phía trước Mattermost và gắn Mattermost với một cổng cao như `8065`. Image Docker chính thức chạy với ID người dùng 2000, nên nếu tiến trình chạy dưới quyền root trong container thì người dùng đã bị ghi đè. Với rootless Docker hoặc user namespace, root trong container là một người dùng không có đặc quyền trên máy host, và bạn có thể ẩn phát hiện này."
+    "translation": "Chạy dịch vụ Sticky Pigeon dưới một người dùng riêng không phải root và sở hữu thư mục Sticky Pigeon, ví dụ bằng `User=mattermost` trong systemd unit. Nếu chỉ cần root để gắn với cổng `80` hoặc `443`, hãy thêm `AmbientCapabilities=CAP_NET_BIND_SERVICE` vào systemd unit hoặc chạy `setcap CAP_NET_BIND_SERVICE=+eip /opt/mattermost/bin/mattermost`, hoặc đặt một reverse proxy phía trước Sticky Pigeon và gắn Sticky Pigeon với một cổng cao như `8065`. Image Docker chính thức chạy với ID người dùng 2000, nên nếu tiến trình chạy dưới quyền root trong container thì người dùng đã bị ghi đè. Với rootless Docker hoặc user namespace, root trong container là một người dùng không có đặc quyền trên máy host, và bạn có thể ẩn phát hiện này."
   },
   {
     "id": "health.rule.process_runs_as_root.title",
