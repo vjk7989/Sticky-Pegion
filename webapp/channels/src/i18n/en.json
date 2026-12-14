@@ -3792,11 +3792,11 @@
     "description": "Label of a true/false toggle in System Console > Site Configuration > Customization. Keep the trailing colon, matching the other labels on the page."
   },
   "admin.customization.allowedThemesDesc": {
-    "defaultMessage": "Restrict the themes users can select in **Display > Theme** to a comma-separated list of theme names. Valid names are `denim`, `sapphire`, `quartz`, `indigo`, and `onyx`. Include at least one light theme (`denim`, `sapphire`, `quartz`) and one dark theme (`indigo`, `onyx`) so users who sync their theme with their operating system can choose both. Leave this field blank to allow all themes.",
-    "description": "Help text under the 'Allowed Themes' field in System Console > Site Configuration > Customization. Markdown; **Display > Theme** is a navigation path in the end user's Settings dialog, and the backticked theme names (denim, sapphire, quartz, indigo, onyx) are literal config values that must not be translated."
+    "defaultMessage": "Restrict the themes users can select in **Display > Theme** to a comma-separated list of theme names. Valid names are `sticky_pigeon_light` and `sticky_pigeon_dark`. Include at least one light theme (`sticky_pigeon_light`) and one dark theme (`sticky_pigeon_dark`) so users who sync their theme with their operating system can choose both. Leave this field blank to allow all themes.",
+    "description": "Help text under the 'Allowed Themes' field in System Console > Site Configuration > Customization. Markdown; **Display > Theme** is a navigation path in the end user's Settings dialog, and the backticked theme names (sticky_pigeon_light, sticky_pigeon_dark) are literal config values that must not be translated."
   },
   "admin.customization.allowedThemesPlaceholder": {
-    "defaultMessage": "E.g.: \"denim,onyx\"",
+    "defaultMessage": "E.g.: \"sticky_pigeon_light,sticky_pigeon_dark\"",
     "description": "Placeholder text in the 'Allowed Themes' input in System Console > Site Configuration > Customization. 'E.g.:' introduces a sample value; the theme names inside the quotes are literal and stay in English."
   },
   "admin.customization.allowedThemesTitle": {
@@ -3883,25 +3883,13 @@
     "defaultMessage": "E.g.: \"git,smtp\"",
     "description": "Placeholder example for the Custom URL Schemes input, showing the comma-separated format."
   },
-  "admin.customization.defaultTheme.options.denim": {
-    "defaultMessage": "Denim",
-    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Mattermost theme brand name — keep it in English."
+  "admin.customization.defaultTheme.options.sticky_pigeon_dark": {
+    "defaultMessage": "Sticky Pigeon Dark",
+    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Sticky Pigeon theme brand name — keep it in English."
   },
-  "admin.customization.defaultTheme.options.indigo": {
-    "defaultMessage": "Indigo",
-    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Mattermost theme brand name — keep it in English."
-  },
-  "admin.customization.defaultTheme.options.onyx": {
-    "defaultMessage": "Onyx",
-    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Mattermost theme brand name — keep it in English."
-  },
-  "admin.customization.defaultTheme.options.quartz": {
-    "defaultMessage": "Quartz",
-    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Mattermost theme brand name — keep it in English."
-  },
-  "admin.customization.defaultTheme.options.sapphire": {
-    "defaultMessage": "Sapphire",
-    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Mattermost theme brand name — keep it in English."
+  "admin.customization.defaultTheme.options.sticky_pigeon_light": {
+    "defaultMessage": "Sticky Pigeon Light",
+    "description": "Option in the 'Default Theme' dropdown in System Console > Site Configuration > Customization. A Sticky Pigeon theme brand name — keep it in English."
   },
   "admin.customization.defaultThemeDesc": {
     "defaultMessage": "Set a default theme that applies to all new users on the system.",

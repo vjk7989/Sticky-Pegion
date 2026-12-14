@@ -85,10 +85,10 @@ describe('AdminDefinition - graduated theme and onboarding settings', () => {
         const schema = {...customizationSchema, settings: [setting]} as AdminDefinitionSubSectionSchema;
 
         const state = getStateFromConfig(
-            {ThemeSettings: {AllowedThemes: ['denim', 'onyx']}} as unknown as Partial<AdminConfig>,
+            {ThemeSettings: {AllowedThemes: ['sticky_pigeon_light', 'sticky_pigeon_dark']}} as unknown as Partial<AdminConfig>,
             schema,
         );
-        expect(state['ThemeSettings.AllowedThemes']).toEqual(['denim', 'onyx']);
+        expect(state['ThemeSettings.AllowedThemes']).toEqual(['sticky_pigeon_light', 'sticky_pigeon_dark']);
 
         const config = getConfigFromState(
             {ThemeSettings: {AllowedThemes: []}} as unknown as Partial<AdminConfig>,
@@ -96,6 +96,6 @@ describe('AdminDefinition - graduated theme and onboarding settings', () => {
             schema,
             () => false,
         );
-        expect(config.ThemeSettings?.AllowedThemes).toEqual(['denim', 'onyx']);
+        expect(config.ThemeSettings?.AllowedThemes).toEqual(['sticky_pigeon_light', 'sticky_pigeon_dark']);
     });
 });

@@ -2784,9 +2784,9 @@ const AdminDefinition: AdminDefinitionType = {
                             key: 'ThemeSettings.AllowedThemes',
                             multiple: true,
                             label: defineMessage({id: 'admin.customization.allowedThemesTitle', defaultMessage: 'Allowed Themes:'}),
-                            help_text: defineMessage({id: 'admin.customization.allowedThemesDesc', defaultMessage: 'Restrict the themes users can select in **Display > Theme** to a comma-separated list of theme names. Valid names are `denim`, `sapphire`, `quartz`, `indigo`, and `onyx`. Include at least one light theme (`denim`, `sapphire`, `quartz`) and one dark theme (`indigo`, `onyx`) so users who sync their theme with their operating system can choose both. Leave this field blank to allow all themes.'}),
+                            help_text: defineMessage({id: 'admin.customization.allowedThemesDesc', defaultMessage: 'Restrict the themes users can select in **Display > Theme** to a comma-separated list of theme names. Valid names are `sticky_pigeon_light` and `sticky_pigeon_dark`. Include at least one light theme (`sticky_pigeon_light`) and one dark theme (`sticky_pigeon_dark`) so users who sync their theme with their operating system can choose both. Leave this field blank to allow all themes.'}),
                             help_text_markdown: true,
-                            placeholder: defineMessage({id: 'admin.customization.allowedThemesPlaceholder', defaultMessage: 'E.g.: "denim,onyx"'}),
+                            placeholder: defineMessage({id: 'admin.customization.allowedThemesPlaceholder', defaultMessage: 'E.g.: "sticky_pigeon_light,sticky_pigeon_dark"'}),
                             isHidden: it.any(
                                 it.not(it.licensed),
                                 it.licensedForSku('starter'),
@@ -2804,24 +2804,12 @@ const AdminDefinition: AdminDefinitionType = {
                             help_text_markdown: true,
                             options: [
                                 {
-                                    value: 'denim',
-                                    display_name: defineMessage({id: 'admin.customization.defaultTheme.options.denim', defaultMessage: 'Denim'}),
+                                    value: 'sticky_pigeon_light',
+                                    display_name: defineMessage({id: 'admin.customization.defaultTheme.options.sticky_pigeon_light', defaultMessage: 'Sticky Pigeon Light'}),
                                 },
                                 {
-                                    value: 'sapphire',
-                                    display_name: defineMessage({id: 'admin.customization.defaultTheme.options.sapphire', defaultMessage: 'Sapphire'}),
-                                },
-                                {
-                                    value: 'quartz',
-                                    display_name: defineMessage({id: 'admin.customization.defaultTheme.options.quartz', defaultMessage: 'Quartz'}),
-                                },
-                                {
-                                    value: 'indigo',
-                                    display_name: defineMessage({id: 'admin.customization.defaultTheme.options.indigo', defaultMessage: 'Indigo'}),
-                                },
-                                {
-                                    value: 'onyx',
-                                    display_name: defineMessage({id: 'admin.customization.defaultTheme.options.onyx', defaultMessage: 'Onyx'}),
+                                    value: 'sticky_pigeon_dark',
+                                    display_name: defineMessage({id: 'admin.customization.defaultTheme.options.sticky_pigeon_dark', defaultMessage: 'Sticky Pigeon Dark'}),
                                 },
                             ],
                             isHidden: it.any(
