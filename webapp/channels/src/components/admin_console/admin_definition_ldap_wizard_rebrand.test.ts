@@ -5,7 +5,13 @@ import {ldapWizardAdminDefinition} from './admin_definition_ldap_wizard';
 
 // WLIT-3 AC (3): LDAP wizard User Filters section subtitle is rebranded.
 describe('ldapWizardAdminDefinition - rebrand', () => {
-    const findSection = (key: string) => ldapWizardAdminDefinition.sections.find((s) => s.key === key);
+    const sections = ldapWizardAdminDefinition.sections!;
+
+    test('sections are defined', () => {
+        expect(ldapWizardAdminDefinition.sections).toBeDefined();
+    });
+
+    const findSection = (key: string) => sections.find((s) => s.key === key);
 
     test('User Filters section subtitle reads Sticky Pigeon', () => {
         const section = findSection('admin.authentication.ldap.dn_and_filters');
@@ -15,7 +21,7 @@ describe('ldapWizardAdminDefinition - rebrand', () => {
     });
 
     test('no section title or subtitle mentions Mattermost', () => {
-        for (const section of ldapWizardAdminDefinition.sections) {
+        for (const section of sections) {
             expect(String(section.title ?? '')).not.toMatch(/Mattermost/i);
             expect(String(section.subtitle ?? '')).not.toMatch(/Mattermost/i);
         }
