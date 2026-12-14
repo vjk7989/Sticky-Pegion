@@ -7,6 +7,8 @@ import {FormattedMessage} from 'react-intl';
 
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 type Props = {
     showPreview?: boolean;
     previewMessageLink?: ReactNode;
@@ -117,7 +119,7 @@ function TextboxLinks({
             {previewLink}
             <ExternalLink
                 location='textbox_links'
-                href={'https://docs.mattermost.com/collaborate/format-messages.html'}
+                href={`${PRODUCT_LINK_BASE}/docs/collaborate/format-messages.html`}
                 className='textbox-help-link'
             >
                 <FormattedMessage

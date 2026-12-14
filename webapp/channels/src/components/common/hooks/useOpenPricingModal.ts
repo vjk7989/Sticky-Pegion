@@ -3,6 +3,8 @@
 
 import {useCallback} from 'react';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import {useExternalLink} from './use_external_link';
 import useCWSAvailabilityCheck, {CSWAvailabilityCheckTypes} from './useCWSAvailabilityCheck';
 
@@ -13,7 +15,7 @@ export type UseOpenPricingModalReturn = {
 
 export default function useOpenPricingModal(): UseOpenPricingModalReturn {
     const cwsAvailability = useCWSAvailabilityCheck();
-    const [externalLink] = useExternalLink('https://mattermost.com/pricing');
+    const [externalLink] = useExternalLink(`${PRODUCT_LINK_BASE}/pricing`);
 
     const isAirGapped = cwsAvailability === CSWAvailabilityCheckTypes.Unavailable;
 

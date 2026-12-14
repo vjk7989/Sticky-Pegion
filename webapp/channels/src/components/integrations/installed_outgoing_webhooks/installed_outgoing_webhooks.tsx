@@ -17,7 +17,7 @@ import BackstageList from 'components/backstage/components/backstage_list';
 import ExternalLink from 'components/external_link';
 import InstalledOutgoingWebhook, {matchesFilter} from 'components/integrations/installed_outgoing_webhook';
 
-import {Constants, DeveloperLinks} from 'utils/constants';
+import {Constants, DeveloperLinks, PRODUCT_LINK_BASE} from 'utils/constants';
 import {localizeMessage} from 'utils/utils';
 
 export type Props = {
@@ -215,7 +215,7 @@ export default class InstalledOutgoingWebhooks extends React.PureComponent<Props
                             ),
                             appDirectory: (
                                 <ExternalLink
-                                    href='https://mattermost.com/marketplace'
+                                    href={`${PRODUCT_LINK_BASE}/marketplace`}
                                     location='installed_outgoing_webhooks'
                                 >
                                     <FormattedMessage

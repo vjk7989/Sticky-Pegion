@@ -26,7 +26,7 @@ import CountrySelector from 'components/payment_form/country_selector';
 import Input, {SIZE} from 'components/widgets/inputs/input/input';
 import type {CustomMessageInputType} from 'components/widgets/inputs/input/input';
 
-import {AboutLinks, ModalIdentifiers} from 'utils/constants';
+import {AboutLinks, ModalIdentifiers, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
 
@@ -321,7 +321,7 @@ function StartTrialFormModal(props: Props): JSX.Element | null {
                         values={{
                             agreement: (msg: React.ReactNode) => (
                                 <ExternalLink
-                                    href='https://mattermost.com/software-evaluation-agreement/'
+                                    href={`${PRODUCT_LINK_BASE}/software-evaluation-agreement/`}
                                     location='start_trial_form_modal'
                                 >
                                     {msg}

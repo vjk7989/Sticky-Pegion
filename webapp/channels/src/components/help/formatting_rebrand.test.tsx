@@ -17,15 +17,15 @@ describe('components/help/formatting - rebrand', () => {
         {entities: {general: {config: {}}}},
     );
 
-    test('raw link example uses Sticky Pigeon and keeps the original URL', () => {
+    test('raw link example uses Sticky Pigeon and keeps the example link on the product link base', () => {
         renderPage();
-        expect(screen.getByText('[Check out Sticky Pigeon!](https://mattermost.com/)')).toBeInTheDocument();
+        expect(screen.getByText('[Check out Sticky Pigeon!](https://stickypigeon.example/)')).toBeInTheDocument();
     });
 
-    test('rendered link preview uses Sticky Pigeon label and the unchanged URL', () => {
+    test('rendered link preview uses Sticky Pigeon label and the example link on the product link base', () => {
         renderPage();
         const link = screen.getByRole('link', {name: 'Check out Sticky Pigeon!'});
-        expect(link).toHaveAttribute('href', 'https://mattermost.com/');
+        expect(link).toHaveAttribute('href', 'https://stickypigeon.example/');
     });
 
     test('raw image example uses Sticky Pigeon label and keeps the original image path', () => {

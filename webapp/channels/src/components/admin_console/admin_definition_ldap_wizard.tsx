@@ -23,7 +23,7 @@ import {
 
 import ExternalLink from 'components/external_link';
 
-import Constants, {DocLinks, LicenseSkus} from 'utils/constants';
+import Constants, {DocLinks, LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 import {getSiteURL} from 'utils/url';
 
 import * as DefinitionConstants from './admin_definition_constants';
@@ -397,7 +397,7 @@ export const ldapWizardAdminDefinition: LDAPAdminDefinitionConfigSchemaSettings 
                     link: (msg: string) => (
                         <ExternalLink
                             location='admin_console'
-                            href='https://docs.mattermost.com/manage/command-line-tools.html#mattermost-ldap-idmigrate'
+                            href={`${PRODUCT_LINK_BASE}/docs/manage/command-line-tools.html#mattermost-ldap-idmigrate`}
                         >
                             {msg}
                         </ExternalLink>

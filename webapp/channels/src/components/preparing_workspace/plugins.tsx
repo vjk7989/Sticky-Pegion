@@ -12,6 +12,8 @@ import JiraSVG from 'components/common/svg_images_components/jira_svg';
 import ZoomSVG from 'components/common/svg_images_components/zoom_svg';
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import Description from './description';
 import PageBody from './page_body';
 import PageLine from './page_line';
@@ -151,7 +153,7 @@ const Plugins = (props: Props) => {
                                         a: (chunks: React.ReactNode | readonly React.ReactNode[]) => (
                                             <strong>
                                                 <ExternalLink
-                                                    href='https://mattermost.com/marketplace/'
+                                                    href={`${PRODUCT_LINK_BASE}/marketplace/`}
                                                     location='preparing_workspace_plugins'
                                                     onClick={props.handleVisitMarketPlaceClick}
                                                 >

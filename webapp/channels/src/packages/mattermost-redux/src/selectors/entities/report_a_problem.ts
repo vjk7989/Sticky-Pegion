@@ -10,7 +10,9 @@ import {getConfig, isFreeEdition} from './general';
 import {getCurrentTeamId} from './teams';
 import {getCurrentUserId} from './users';
 
-const MATTERMOST_REPORT_PROBLEM_EMAIL = 'reportaproblem@mattermost.com';
+const PRODUCT_LINK_BASE = 'https://stickypigeon.example';
+
+const MATTERMOST_REPORT_PROBLEM_EMAIL = 'reportaproblem@stickypigeon.example';
 
 export function getReportAProblemLink(state: GlobalState): string {
     const config = getConfig(state);
@@ -28,7 +30,7 @@ export function getReportAProblemLink(state: GlobalState): string {
         if (!isFreeEdition(state)) {
             return getDefaultReportAProblemMailtoLink(state);
         }
-        return 'https://mattermost.com/pl/report_a_problem_unlicensed';
+        return `${PRODUCT_LINK_BASE}/pl/report_a_problem_unlicensed`;
     }
     }
     return '';
@@ -48,10 +50,10 @@ export const getDefaultReportAProblemMailtoLink = createSelector(
         let logsInstructions = '';
         if (isDesktopApp()) {
             appLine = `Desktop Version: ${getDesktopVersion()}`;
-            logsInstructions = 'desktop app logs (https://support.mattermost.com/hc/en-us/articles/37269786544916)';
+            logsInstructions = `desktop app logs (${PRODUCT_LINK_BASE}/support/hc/en-us/articles/37269786544916)`;
         } else {
             appLine = `Browser: ${browser} ${browserVersion}`;
-            logsInstructions = 'browser console logs (https://support.mattermost.com/hc/en-us/articles/35971622382484)';
+            logsInstructions = `browser console logs (${PRODUCT_LINK_BASE}/support/hc/en-us/articles/35971622382484)`;
         }
 
         const subject = 'Problem with Sticky Pigeon app';

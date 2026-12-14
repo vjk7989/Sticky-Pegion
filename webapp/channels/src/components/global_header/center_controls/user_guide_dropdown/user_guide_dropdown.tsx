@@ -12,7 +12,7 @@ import KeyboardShortcutsModal from 'components/keyboard_shortcuts/keyboard_short
 import Menu from 'components/widgets/menu/menu';
 import MenuWrapper from 'components/widgets/menu/menu_wrapper';
 
-import {ModalIdentifiers} from 'utils/constants';
+import {ModalIdentifiers, PRODUCT_LINK_BASE} from 'utils/constants';
 import {injectIntl} from 'utils/inject_intl';
 import type {WrappedComponentProps} from 'utils/inject_intl';
 
@@ -20,7 +20,7 @@ import type {PropsFromRedux} from './index';
 
 // Bundled docs live at /_documentation/ and only resolve when Mattermost is
 // installed at the root of the host. A SiteURL subpath falls back to the public site.
-export const MATTERMOST_DOCS_URL = 'https://docs.mattermost.com';
+export const MATTERMOST_DOCS_URL = `${PRODUCT_LINK_BASE}/docs`;
 
 export function getMattermostDocumentationURL(siteURL: string): string {
     try {
@@ -35,8 +35,8 @@ export function getMattermostDocumentationURL(siteURL: string): string {
     return MATTERMOST_DOCS_URL;
 }
 
-const trainingResourcesLink = 'https://academy.mattermost.com/';
-const askTheCommunityUrl = 'https://mattermost.com/pl/default-ask-mattermost-community/';
+const trainingResourcesLink = `${PRODUCT_LINK_BASE}/academy/`;
+const askTheCommunityUrl = `${PRODUCT_LINK_BASE}/pl/default-ask-mattermost-community/`;
 
 type Props = WrappedComponentProps & PropsFromRedux;
 

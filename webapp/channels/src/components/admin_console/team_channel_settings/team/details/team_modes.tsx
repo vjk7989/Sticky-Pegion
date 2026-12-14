@@ -7,6 +7,8 @@ import {FormattedMessage, defineMessage} from 'react-intl';
 import ExternalLink from 'components/external_link';
 import AdminPanel from 'components/widgets/admin_console/admin_panel';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import AdminSettingsSwitch from '../../admin_settings_switch';
 
 type Props = {
@@ -32,7 +34,7 @@ const SyncGroupsToggle = ({syncChecked, allAllowedChecked, allowedDomainsChecked
                 values={{
                     link: (msg) => (
                         <ExternalLink
-                            href='https://mattermost.com/pl/default-ldap-group-constrained-team-channel.html'
+                            href={`${PRODUCT_LINK_BASE}/pl/default-ldap-group-constrained-team-channel.html`}
                             location='team_modes'
                         >
                             {msg}

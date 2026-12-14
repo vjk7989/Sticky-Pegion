@@ -21,6 +21,8 @@ import PluginLinkTooltip from 'components/plugin_link_tooltip';
 import PostEmoji from 'components/post_emoji';
 import PostEditedIndicator from 'components/post_view/post_edited_indicator';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 export type Options = Partial<{
     postId: string;
     editedAt: number;
@@ -140,7 +142,7 @@ export default function messageHtmlToComponent(html: string, options: Options = 
 
             try {
                 // Use dummy base for relative URLs
-                const urlObj = new URL(url, 'http://mattermost.com');
+                const urlObj = new URL(url, `${PRODUCT_LINK_BASE}`);
                 return urlObj.searchParams.get('view') === 'citation';
             } catch {
                 return false;

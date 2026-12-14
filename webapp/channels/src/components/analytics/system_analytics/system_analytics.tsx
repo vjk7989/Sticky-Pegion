@@ -19,7 +19,7 @@ import SingleChannelGuestsCard from 'components/analytics/single_channel_guests_
 import ExternalLink from 'components/external_link';
 import AdminHeader from 'components/widgets/admin_console/admin_header';
 
-import Constants, {LicenseSkus} from 'utils/constants';
+import Constants, {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import './analytics.scss';
 
@@ -186,7 +186,7 @@ export default class SystemAnalytics extends React.PureComponent<Props, State> {
                             values={{
                                 link: (msg: React.ReactNode) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/administration/statistics.html'
+                                        href={`${PRODUCT_LINK_BASE}/docs/administration/statistics.html`}
                                         location='system_analytics'
                                     >
                                         {msg}

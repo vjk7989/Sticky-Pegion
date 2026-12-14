@@ -1809,7 +1809,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "Nije moguće pronaći kanal {{.Channel}}. Za prepoznavanje kanala koristi [oznaku kanala](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
+    "translation": "Nije moguće pronaći kanal {{.Channel}}. Za prepoznavanje kanala koristi [oznaku kanala](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_invite.channel_constrained_user_denied",
@@ -1837,7 +1837,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "Nije moguće pronaći kanal {{.Channel}}. Za prepoznavanje kanala koristi [oznaku kanala](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
+    "translation": "Nije moguće pronaći kanal {{.Channel}}. Za prepoznavanje kanala koristi [oznaku kanala](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_invite.success",
@@ -1957,11 +1957,11 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "Nije moguće pronaći kanal {{.Channel}}. Za prepoznavanje kanala koristi [oznaku kanala](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
+    "translation": "Nije moguće pronaći kanal {{.Channel}}. Za prepoznavanje kanala koristi [oznaku kanala](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Nije moguće pronaći navedeni kanal. Za prepoznavanje kanala koristi [oznaku kanala](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
+    "translation": "Nije moguće pronaći navedeni kanal. Za prepoznavanje kanala koristi [oznaku kanala](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -2813,7 +2813,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Prijenos putem mmctl-a na Sticky Pigeon Cloud instancu nije podržan. Pogledaj dokumentaciju ovdje: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Prijenos putem mmctl-a na Sticky Pigeon Cloud instancu nije podržan. Pogledaj dokumentaciju ovdje: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -3157,15 +3157,15 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Primjena nove probne licence nije uspjela jer je tvoj radni prostor već iskoristio probnu licencu. Ako želiš produljiti probno razdoblje, [obrati se našem prodajnom timu](https://mattermost.com/contact-us/)."
+    "translation": "Primjena nove probne licence nije uspjela jer je tvoj radni prostor već iskoristio probnu licencu. Ako želiš produljiti probno razdoblje, [obrati se našem prodajnom timu](https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Nije moguće dobiti probnu licencu, pokušaj ponovno ili se obrati na support@mattermost.com."
+    "translation": "Nije moguće dobiti probnu licencu, pokušaj ponovno ili se obrati na support@stickypigeon.example."
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "Nismo mogli obraditi zahtjev zbog ograničenja za zemlje pod embargom. [Saznaj više u našoj dokumentaciji](https://mattermost.com/pl/limitations-for-embargoed-countries) ili se za pitanja o izvoznim ograničenjima obrati na legal@mattermost.com."
+    "translation": "Nismo mogli obraditi zahtjev zbog ograničenja za zemlje pod embargom. [Saznaj više u našoj dokumentaciji](https://stickypigeon.example/pl/limitations-for-embargoed-countries) ili se za pitanja o izvoznim ograničenjima obrati na legal@stickypigeon.example."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -4593,7 +4593,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Razgovaraj s Sticky Pigeon stručnjakom</a> za pomoć oko planova i mogućnosti obnove."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Razgovaraj s Sticky Pigeon stručnjakom</a> za pomoć oko planova i mogućnosti obnove."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -4969,7 +4969,7 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Značajka trajnog brisanja kanala nije uključena. Za korištenje ove naredbe postavka ServiceSettings.EnableAPIChannelDeletion mora biti postavljena na true. Za više informacija pogledaj https://mattermost.com/pl/environment-configuration-settings"
+    "translation": "Značajka trajnog brisanja kanala nije uključena. Za korištenje ove naredbe postavka ServiceSettings.EnableAPIChannelDeletion mora biti postavljena na true. Za više informacija pogledaj https://stickypigeon.example/pl/environment-configuration-settings"
   },
   {
     "id": "api.user.delete_team.not_enabled.app_error",
@@ -4977,7 +4977,7 @@
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Značajka trajnog brisanja timova nije uključena. Za korištenje ove naredbe postavka ServiceSettings.EnableAPITeamDeletion mora biti postavljena na true. Za više informacija pogledaj https://mattermost.com/pl/environment-configuration-settings."
+    "translation": "Značajka trajnog brisanja timova nije uključena. Za korištenje ove naredbe postavka ServiceSettings.EnableAPITeamDeletion mora biti postavljena na true. Za više informacija pogledaj https://stickypigeon.example/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.delete_user.not_enabled.app_error",
@@ -4985,7 +4985,7 @@
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Značajka trajnog brisanja korisnika nije uključena. Za korištenje ove naredbe postavka ServiceSettings.EnableAPIUserDeletion mora biti postavljena na true. Za više informacija pogledaj https://mattermost.com/pl/environment-configuration-settings."
+    "translation": "Značajka trajnog brisanja korisnika nije uključena. Za korištenje ove naredbe postavka ServiceSettings.EnableAPIUserDeletion mora biti postavljena na true. Za više informacija pogledaj https://stickypigeon.example/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.demote_user_to_guest.already_guest.app_error",
@@ -5601,7 +5601,7 @@
   },
   {
     "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} je deaktiviran/a. Upravljao/la je sljedećim računima botova koji su sada isključeni.\n\n{{.BotNames}}{{else}}{{.UserName}} je deaktiviran/a. Upravljao/la je s {{.NumBots}} računa botova koji su sada isključeni, uključujući sljedeće:\n\n{{.BotNames}}{{end}}Vlasništvo nad svakim botom možeš preuzeti tako da ga uključiš pod **Integracije > Računi botova** i stvoriš nove tokene za bota.\n\nZa više informacija pogledaj našu [dokumentaciju](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} je deaktiviran/a. Upravljao/la je sljedećim računima botova koji su i dalje uključeni.\n\n{{.BotNames}}\n{{else}}{{.UserName}} je deaktiviran/a. Upravljao/la je s {{.NumBots}} računa botova koji su i dalje uključeni, uključujući sljedeće:\n\n{{.BotNames}}{{end}}Toplo preporučujemo da preuzmeš vlasništvo nad svakim botom tako da ga ponovno uključiš pod **Integracije > Računi botova** i stvoriš nove tokene za bota.\n\nZa više informacija pogledaj našu [dokumentaciju](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nAko želiš da se računi botova automatski isključe nakon deaktivacije vlasnika, postavi „Isključi račune botova kad je vlasnik deaktiviran” u **Konzola sustava > Integracije > Računi botova** na true.{{end}}"
+    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} je deaktiviran/a. Upravljao/la je sljedećim računima botova koji su sada isključeni.\n\n{{.BotNames}}{{else}}{{.UserName}} je deaktiviran/a. Upravljao/la je s {{.NumBots}} računa botova koji su sada isključeni, uključujući sljedeće:\n\n{{.BotNames}}{{end}}Vlasništvo nad svakim botom možeš preuzeti tako da ga uključiš pod **Integracije > Računi botova** i stvoriš nove tokene za bota.\n\nZa više informacija pogledaj našu [dokumentaciju](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} je deaktiviran/a. Upravljao/la je sljedećim računima botova koji su i dalje uključeni.\n\n{{.BotNames}}\n{{else}}{{.UserName}} je deaktiviran/a. Upravljao/la je s {{.NumBots}} računa botova koji su i dalje uključeni, uključujući sljedeće:\n\n{{.BotNames}}{{end}}Toplo preporučujemo da preuzmeš vlasništvo nad svakim botom tako da ga ponovno uključiš pod **Integracije > Računi botova** i stvoriš nove tokene za bota.\n\nZa više informacija pogledaj našu [dokumentaciju](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nAko želiš da se računi botova automatski isključe nakon deaktivacije vlasnika, postavi „Isključi račune botova kad je vlasnik deaktiviran” u **Konzola sustava > Integracije > Računi botova** na true.{{end}}"
   },
   {
     "id": "app.bot.get_system_bot.empty_admin_list.app_error",
@@ -10861,7 +10861,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Premašeno je ograničenje veličine. Pokušaj povećati postavku „Maksimalna veličina stranice”. Za više pojedinosti pogledaj https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded"
+    "translation": "Premašeno je ograničenje veličine. Pokušaj povećati postavku „Maksimalna veličina stranice”. Za više pojedinosti pogledaj https://stickypigeon.example/docs/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded"
   },
   {
     "id": "ent.ldap.validate_admin_filter.app_error",
@@ -16317,7 +16317,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Planiraj postupnu nadogradnju na podržano izdanje s produljenom podrškom ili na najnovije izdanje. Podržane verzije navedene su na https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Planiraj postupnu nadogradnju na podržano izdanje s produljenom podrškom ili na najnovije izdanje. Podržane verzije navedene su na https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

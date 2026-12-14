@@ -17,7 +17,7 @@ import ExternalLink from 'components/external_link';
 import StartTrialBtn from 'components/learn_more_trial_modal/start_trial_btn';
 
 import completedImg from 'images/completed.svg';
-import {AboutLinks, LicenseLinks} from 'utils/constants';
+import {AboutLinks, LicenseLinks, PRODUCT_LINK_BASE} from 'utils/constants';
 
 const CompletedWrapper = styled.div`
     display: flex;
@@ -225,7 +225,7 @@ const Completed = (props: Props): JSX.Element => {
                                         link: (msg: React.ReactNode) => (
                                             <ExternalLink
                                                 location='onboarding_tasklist_completed'
-                                                href='https://mattermost.com/download#desktop'
+                                                href={`${PRODUCT_LINK_BASE}/download#desktop`}
                                             >
                                                 {msg}
                                             </ExternalLink>

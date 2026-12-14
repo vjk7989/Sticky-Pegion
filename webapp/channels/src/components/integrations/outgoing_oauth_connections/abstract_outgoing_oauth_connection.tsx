@@ -21,6 +21,8 @@ import FormError from 'components/form_error';
 import SpinnerButton from 'components/spinner_button';
 import LoadingSpinner from 'components/widgets/loading/loading_spinner';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 type Props = {
     team: Team;
     header: MessageDescriptor;
@@ -504,7 +506,7 @@ export default function AbstractOutgoingOAuthConnection(props: Props) {
                     defaultMessage={'Get help with <link>configuring outgoing OAuth connections</link>.'}
                     values={{
                         link: (text) => (
-                            <a href='https://mattermost.com/pl/outgoing-oauth-connections'>{text}</a>
+                            <a href={`${PRODUCT_LINK_BASE}/pl/outgoing-oauth-connections`}>{text}</a>
                         ),
                     }}
                 />

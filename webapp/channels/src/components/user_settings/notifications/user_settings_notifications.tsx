@@ -22,7 +22,7 @@ import SettingItem from 'components/setting_item';
 import SettingItemMax from 'components/setting_item_max';
 import RestrictedIndicator from 'components/widgets/menu/menu_items/restricted_indicator';
 
-import Constants, {NotificationLevels, MattermostFeatures, LicenseSkus, UserSettingsNotificationSections} from 'utils/constants';
+import Constants, {NotificationLevels, MattermostFeatures, LicenseSkus, UserSettingsNotificationSections, PRODUCT_LINK_BASE} from 'utils/constants';
 import {injectIntl} from 'utils/inject_intl';
 import type {WrappedComponentProps} from 'utils/inject_intl';
 import {notificationSoundKeys, stopTryNotificationRing} from 'utils/notification_sounds';
@@ -1103,7 +1103,7 @@ class NotificationsTab extends React.PureComponent<Props, State> {
                                         >
                                             <ExternalLink
                                                 location='user_settings_notifications'
-                                                href='https://mattermost.com/pl/about-notifications'
+                                                href={`${PRODUCT_LINK_BASE}/pl/about-notifications`}
                                             >
                                                 <span>{chunks}</span>
                                             </ExternalLink>

@@ -11,10 +11,11 @@ import pluginIconConfluence from 'images/icons/confluence.svg';
 import pluginIconGiphy from 'images/icons/giphy.svg';
 import pluginIconPagerDuty from 'images/icons/pager-duty.svg';
 import webMarketplaceBannerBackground from 'images/marketplace-notice-background.jpg';
+import {PRODUCT_LINK_BASE} from 'utils/constants';
 
 import ExternalLink from '../external_link';
 
-const WEB_MARKETPLACE_LINK = 'https://mattermost.com/marketplace';
+const WEB_MARKETPLACE_LINK = `${PRODUCT_LINK_BASE}/marketplace`;
 
 const WebMarketplaceBanner = () => {
     const {formatMessage} = useIntl();

@@ -18,7 +18,7 @@ import AdminHeader from 'components/widgets/admin_console/admin_header';
 import AdminPanelWithLink from 'components/widgets/admin_console/admin_panel_with_link';
 import LoadingWrapper from 'components/widgets/loading/loading_wrapper';
 
-import {DocLinks, LicenseSkus} from 'utils/constants';
+import {DocLinks, LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import PermissionsSchemeSummary from './permissions_scheme_summary';
 
@@ -150,7 +150,7 @@ export default class PermissionSchemesSettings extends React.PureComponent<Props
                         values={{
                             link: (chunks) => (
                                 <ExternalLink
-                                    href='https://docs.mattermost.com/administration/config-settings.html#jobs'
+                                    href={`${PRODUCT_LINK_BASE}/docs/administration/config-settings.html#jobs`}
                                     location='permission_scheme_settings'
                                 >
                                     {chunks}

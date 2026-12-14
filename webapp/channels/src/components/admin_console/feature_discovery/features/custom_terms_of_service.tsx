@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import CustomTermsOfServiceSVG from './images/custom_terms_of_service_svg';
 
@@ -23,7 +23,7 @@ const CustomTermsOfServiceFeatureDiscovery: React.FC = () => {
                 id: 'admin.custom_terms_of_service_feature_discovery.copy',
                 defaultMessage: 'Create your own terms of service that new users must accept before accessing your Sticky Pigeon instance on desktop, web, or mobile.',
             })}
-            learnMoreURL='https://docs.mattermost.com/cloud/cloud-administration/custom-terms-of-service.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/cloud/cloud-administration/custom-terms-of-service.html`}
             featureDiscoveryImage={
                 <CustomTermsOfServiceSVG
                     width={289}

@@ -10,6 +10,8 @@ import type {Theme, ThemeScheme} from 'mattermost-redux/selectors/entities/prefe
 
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import CustomThemeChooser from './custom_theme_chooser/custom_theme_chooser';
 import PremadeThemeChooser from './premade_theme_chooser';
 
@@ -102,7 +104,7 @@ export default function ThemePicker({theme, updateTheme, allowCustomThemes, sche
                     <div className='ThemePicker__otherThemes'>
                         <ExternalLink
                             id={`${idPrefix}otherThemes`}
-                            href='http://docs.mattermost.com/help/settings/theme-colors.html#custom-theme-examples'
+                            href={`${PRODUCT_LINK_BASE}/docs/help/settings/theme-colors.html#custom-theme-examples`}
                             location='user_settings_theme'
                         >
                             <FormattedMessage

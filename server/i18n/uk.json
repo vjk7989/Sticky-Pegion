@@ -621,7 +621,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "Не вдалося знайти канал {{.Channel}}. Будь ласка, використовуйте [назву каналу](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) для ідентифікації каналів."
+    "translation": "Не вдалося знайти канал {{.Channel}}. Будь ласка, використовуйте [назву каналу](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) для ідентифікації каналів."
   },
   {
     "id": "api.command_invite.desc",
@@ -657,7 +657,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "Не вдалося знайти канал {{.Channel}}. Будь ласка, використовуйте [управління каналом](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) для ідентифікації каналів."
+    "translation": "Не вдалося знайти канал {{.Channel}}. Будь ласка, використовуйте [управління каналом](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) для ідентифікації каналів."
   },
   {
     "id": "api.command_invite.success",
@@ -761,7 +761,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "Канал {{.Channel}} не знайдено. Зверніть, будь ласка, увагу, що для ідентифікації каналів слід використовувати [ідентифікатор каналу](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
+    "translation": "Канал {{.Channel}} не знайдено. Зверніть, будь ласка, увагу, що для ідентифікації каналів слід використовувати [ідентифікатор каналу](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_mute.hint",
@@ -773,7 +773,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Не вдалося знайти вказаний канал. Будь ласка, використовуйте [гештег каналу](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) для ідентифікаціі каналів."
+    "translation": "Не вдалося знайти вказаний канал. Будь ласка, використовуйте [гештег каналу](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) для ідентифікаціі каналів."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -4593,7 +4593,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Розмір перевищено. Спробуйте збільшити налаштування максимальної кількості елементів на сторінці. Для отримання додаткової інформації відвідайте https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
+    "translation": "Розмір перевищено. Спробуйте збільшити налаштування максимальної кількості елементів на сторінці. Для отримання додаткової інформації відвідайте https://stickypigeon.example/docs/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
   },
   {
     "id": "ent.id_loaded.license_disable.app_error",
@@ -7005,7 +7005,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Завантаження через mmctl до хмарного екземпляра не підтримується. Будь ласка, ознайомтеся з документацією тут: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Завантаження через mmctl до хмарного екземпляра не підтримується. Будь ласка, ознайомтеся з документацією тут: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -7077,7 +7077,7 @@
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Не вдалося отримати пробну ліцензію, спробуйте ще раз або зверніться до support@mattermost.com."
+    "translation": "Не вдалося отримати пробну ліцензію, спробуйте ще раз або зверніться до support@stickypigeon.example."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -7177,11 +7177,11 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Не вдалося застосувати нову пробну ліцензію, оскільки у вашому робочому просторі вже було застосовано пробну ліцензію. Якщо ви хочете продовжити пробний період, будь ласка, [зв'яжіться з нашим відділом продажів] (https://mattermost.com/contact-us/)."
+    "translation": "Не вдалося застосувати нову пробну ліцензію, оскільки у вашому робочому просторі вже було застосовано пробну ліцензію. Якщо ви хочете продовжити пробний період, будь ласка, [зв'яжіться з нашим відділом продажів] (https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "Ми не змогли обробити запит через обмеження для країн, на які накладено ембарго. [Дізнайтеся більше в нашій документації] (https://mattermost.com/pl/limitations-for-embargoed-countries) або зверніться за адресою legal@mattermost.com з питаннями щодо експортних обмежень."
+    "translation": "Ми не змогли обробити запит через обмеження для країн, на які накладено ембарго. [Дізнайтеся більше в нашій документації] (https://stickypigeon.example/pl/limitations-for-embargoed-countries) або зверніться за адресою legal@stickypigeon.example з питаннями щодо експортних обмежень."
   },
   {
     "id": "api.oauth.auth_complete",
@@ -10742,7 +10742,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Зверніться до експерта Sticky Pigeon</a>, щоб отримати допомогу з тарифними планами та варіантами поновлення."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Зверніться до експерта Sticky Pigeon</a>, щоб отримати допомогу з тарифними планами та варіантами поновлення."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -10798,15 +10798,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Функцію остаточного видалення каналів не ввімкнено. Щоб використовувати цю команду, параметр ServiceSettings.EnableAPIChannelDeletion має бути встановлений у true. Докладніше див. https://mattermost.com/pl/environment-configuration-settings"
+    "translation": "Функцію остаточного видалення каналів не ввімкнено. Щоб використовувати цю команду, параметр ServiceSettings.EnableAPIChannelDeletion має бути встановлений у true. Докладніше див. https://stickypigeon.example/pl/environment-configuration-settings"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Функцію остаточного видалення команди не ввімкнено. Щоб використовувати цю команду, параметр ServiceSettings.EnableAPITeamDeletion має бути встановлений у true. Докладніше див. https://mattermost.com/pl/environment-configuration-settings."
+    "translation": "Функцію остаточного видалення команди не ввімкнено. Щоб використовувати цю команду, параметр ServiceSettings.EnableAPITeamDeletion має бути встановлений у true. Докладніше див. https://stickypigeon.example/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Функцію остаточного видалення користувача не ввімкнено. Щоб використовувати цю команду, параметр ServiceSettings.EnableAPIUserDeletion має бути встановлений у true. Докладніше див. https://mattermost.com/pl/environment-configuration-settings."
+    "translation": "Функцію остаточного видалення користувача не ввімкнено. Щоб використовувати цю команду, параметр ServiceSettings.EnableAPIUserDeletion має бути встановлений у true. Докладніше див. https://stickypigeon.example/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -16324,7 +16324,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Заплануйте поетапне оновлення до підтримуваного випуску із розширеною підтримкою або до останнього випуску. Підтримувані версії перелічено на сторінці https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Заплануйте поетапне оновлення до підтримуваного випуску із розширеною підтримкою або до останнього випуску. Підтримувані версії перелічено на сторінці https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

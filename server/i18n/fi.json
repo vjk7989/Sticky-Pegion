@@ -3590,7 +3590,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Määritettyä kanavaa ei löytynyt. Käytäthän [kanavan kahvaa](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
+    "translation": "Määritettyä kanavaa ei löytynyt. Käytäthän [kanavan kahvaa](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
   },
   {
     "id": "api.command_mute.name",
@@ -3602,7 +3602,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "Kanavaa {{.Channel}} ei löytynyt. Käytä [kanavankahvaa](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
+    "translation": "Kanavaa {{.Channel}} ei löytynyt. Käytä [kanavankahvaa](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
   },
   {
     "id": "api.user.login_by_oauth.not_available.app_error",
@@ -3969,7 +3969,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "Kanavaa {{.Channel}} ei löytynyt. Käytä [kanavankahvaa](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
+    "translation": "Kanavaa {{.Channel}} ei löytynyt. Käytä [kanavankahvaa](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
   },
   {
     "id": "api.command_invite.permission.app_error",
@@ -4005,7 +4005,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "Kanavaa {{.Channel}} ei löytynyt. Käytä [kanavankahvaa](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
+    "translation": "Kanavaa {{.Channel}} ei löytynyt. Käytä [kanavankahvaa](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) kanavien tunnistamiseen."
   },
   {
     "id": "api.command_invite.channel.app_error",
@@ -6056,7 +6056,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Lähettämistä mmctl:llä Cloud-instanssiin ei tueta. Katso dokumentaatio täältä: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Lähettämistä mmctl:llä Cloud-instanssiin ei tueta. Katso dokumentaatio täältä: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -6268,15 +6268,15 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Uutta kokeilulisenssiä ei voitu ottaa käyttöön, koska työtilassasi on jo käytetty kokeilulisenssi. Jos haluat pidentää kokeilujaksoasi, [ota yhteyttä myyntitiimiimme](https://mattermost.com/contact-us/)."
+    "translation": "Uutta kokeilulisenssiä ei voitu ottaa käyttöön, koska työtilassasi on jo käytetty kokeilulisenssi. Jos haluat pidentää kokeilujaksoasi, [ota yhteyttä myyntitiimiimme](https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Kokeilulisenssiä ei voitu hakea. Yritä uudelleen tai ota yhteyttä osoitteeseen support@mattermost.com."
+    "translation": "Kokeilulisenssiä ei voitu hakea. Yritä uudelleen tai ota yhteyttä osoitteeseen support@stickypigeon.example."
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "Pyyntöä ei voitu käsitellä kauppasaarron alaisia maita koskevien rajoitusten vuoksi. [Lue lisää dokumentaatiostamme](https://mattermost.com/pl/limitations-for-embargoed-countries) tai ota yhteyttä osoitteeseen legal@mattermost.com, jos sinulla on kysyttävää vientirajoituksista."
+    "translation": "Pyyntöä ei voitu käsitellä kauppasaarron alaisia maita koskevien rajoitusten vuoksi. [Lue lisää dokumentaatiostamme](https://stickypigeon.example/pl/limitations-for-embargoed-countries) tai ota yhteyttä osoitteeseen legal@stickypigeon.example, jos sinulla on kysyttävää vientirajoituksista."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -7212,7 +7212,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Keskustele Sticky Pigeon-asiantuntijan kanssa</a> saadaksesi apua tilaustasoihin ja uusimisvaihtoehtoihin."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Keskustele Sticky Pigeon-asiantuntijan kanssa</a> saadaksesi apua tilaustasoihin ja uusimisvaihtoehtoihin."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -7436,7 +7436,7 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Kanavan pysyvä poistaminen -ominaisuus ei ole käytössä. ServiceSettings.EnableAPIChannelDeletion on asetettava arvoon true tämän komennon käyttämiseksi. Lisätietoja: https://mattermost.com/pl/environment-configuration-settings"
+    "translation": "Kanavan pysyvä poistaminen -ominaisuus ei ole käytössä. ServiceSettings.EnableAPIChannelDeletion on asetettava arvoon true tämän komennon käyttämiseksi. Lisätietoja: https://stickypigeon.example/pl/environment-configuration-settings"
   },
   {
     "id": "api.user.delete_team.not_enabled.app_error",
@@ -7444,7 +7444,7 @@
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Tiimin pysyvä poistaminen -ominaisuus ei ole käytössä. ServiceSettings.EnableAPITeamDeletion on asetettava arvoon true tämän komennon käyttämiseksi. Lisätietoja: https://mattermost.com/pl/environment-configuration-settings."
+    "translation": "Tiimin pysyvä poistaminen -ominaisuus ei ole käytössä. ServiceSettings.EnableAPITeamDeletion on asetettava arvoon true tämän komennon käyttämiseksi. Lisätietoja: https://stickypigeon.example/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.delete_user.not_enabled.app_error",
@@ -7452,7 +7452,7 @@
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Käyttäjän pysyvä poistaminen -ominaisuus ei ole käytössä. ServiceSettings.EnableAPIUserDeletion on asetettava arvoon true tämän komennon käyttämiseksi. Lisätietoja: https://mattermost.com/pl/environment-configuration-settings."
+    "translation": "Käyttäjän pysyvä poistaminen -ominaisuus ei ole käytössä. ServiceSettings.EnableAPIUserDeletion on asetettava arvoon true tämän komennon käyttämiseksi. Lisätietoja: https://stickypigeon.example/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.demote_user_to_guest.already_guest.app_error",
@@ -7852,7 +7852,7 @@
   },
   {
     "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} deaktivoitiin. Hän hallinnoi seuraavia bottitilejä, jotka on nyt poistettu käytöstä.\n\n{{.BotNames}}{{else}}{{.UserName}} deaktivoitiin. Hän hallinnoi {{.NumBots}} bottitiliä, jotka on nyt poistettu käytöstä, mukaan lukien seuraavat:\n\n{{.BotNames}}{{end}}Voit ottaa kunkin botin omistukseesi ottamalla sen käyttöön kohdassa **Integraatiot > Bottitilit** ja luomalla botille uudet tunnukset.\n\nLisätietoja on [dokumentaatiossamme](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} deaktivoitiin. Hän hallinnoi seuraavia bottitilejä, jotka ovat edelleen käytössä.\n\n{{.BotNames}}\n{{else}}{{.UserName}} deaktivoitiin. Hän hallinnoi {{.NumBots}} bottitiliä, jotka ovat edelleen käytössä, mukaan lukien seuraavat:\n\n{{.BotNames}}{{end}}Suosittelemme vahvasti, että otat kunkin botin omistukseesi ottamalla sen uudelleen käyttöön kohdassa **Integraatiot > Bottitilit** ja luomalla botille uudet tunnukset.\n\nLisätietoja on [dokumentaatiossamme](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nJos haluat, että bottitilit poistetaan käytöstä automaattisesti omistajan deaktivoinnin jälkeen, aseta asetus ”Poista bottitilit käytöstä, kun omistaja deaktivoidaan” kohdassa **Järjestelmäkonsoli > Integraatiot > Bottitilit** arvoon tosi.{{end}}"
+    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} deaktivoitiin. Hän hallinnoi seuraavia bottitilejä, jotka on nyt poistettu käytöstä.\n\n{{.BotNames}}{{else}}{{.UserName}} deaktivoitiin. Hän hallinnoi {{.NumBots}} bottitiliä, jotka on nyt poistettu käytöstä, mukaan lukien seuraavat:\n\n{{.BotNames}}{{end}}Voit ottaa kunkin botin omistukseesi ottamalla sen käyttöön kohdassa **Integraatiot > Bottitilit** ja luomalla botille uudet tunnukset.\n\nLisätietoja on [dokumentaatiossamme](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} deaktivoitiin. Hän hallinnoi seuraavia bottitilejä, jotka ovat edelleen käytössä.\n\n{{.BotNames}}\n{{else}}{{.UserName}} deaktivoitiin. Hän hallinnoi {{.NumBots}} bottitiliä, jotka ovat edelleen käytössä, mukaan lukien seuraavat:\n\n{{.BotNames}}{{end}}Suosittelemme vahvasti, että otat kunkin botin omistukseesi ottamalla sen uudelleen käyttöön kohdassa **Integraatiot > Bottitilit** ja luomalla botille uudet tunnukset.\n\nLisätietoja on [dokumentaatiossamme](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nJos haluat, että bottitilit poistetaan käytöstä automaattisesti omistajan deaktivoinnin jälkeen, aseta asetus ”Poista bottitilit käytöstä, kun omistaja deaktivoidaan” kohdassa **Järjestelmäkonsoli > Integraatiot > Bottitilit** arvoon tosi.{{end}}"
   },
   {
     "id": "app.bot.get_system_bot.empty_admin_list.app_error",
@@ -12224,7 +12224,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Kokoraja ylitetty. Kokeile suurentaa Maximum page size -asetusta. Lisätietoja: https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded"
+    "translation": "Kokoraja ylitetty. Kokeile suurentaa Maximum page size -asetusta. Lisätietoja: https://stickypigeon.example/docs/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded"
   },
   {
     "id": "ent.ldap.validate_group_filter.app_error",
@@ -16298,7 +16298,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Suunnittele vaiheittainen päivitys tuettuun pidennetyn tuen julkaisuun tai uusimpaan julkaisuun. Tuetut versiot on lueteltu osoitteessa https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Suunnittele vaiheittainen päivitys tuettuun pidennetyn tuen julkaisuun tai uusimpaan julkaisuun. Tuetut versiot on lueteltu osoitteessa https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

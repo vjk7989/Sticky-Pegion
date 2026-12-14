@@ -25,7 +25,7 @@ import TagGroup from 'components/widgets/tag/tag_group';
 import {useChannelKind} from 'hooks/useChannelKind';
 import type {KindMessages} from 'utils/channel_kind';
 import {isMembershipPolicyEnforced} from 'utils/channel_utils';
-import Constants, {ModalIdentifiers} from 'utils/constants';
+import Constants, {ModalIdentifiers, PRODUCT_LINK_BASE} from 'utils/constants';
 import {formatAttributeName} from 'utils/format_attribute_name';
 
 import type {ModalData} from 'types/actions';
@@ -357,7 +357,7 @@ export default function ChannelMembersRHS({
                         }, {
                             link: (msg: React.ReactNode) => (
                                 <ExternalLink
-                                    href='https://docs.mattermost.com/welcome/about-user-roles.html#channel-admin'
+                                    href={`${PRODUCT_LINK_BASE}/docs/welcome/about-user-roles.html#channel-admin`}
                                     location='channel_members_rhs'
                                 >
                                     {msg}

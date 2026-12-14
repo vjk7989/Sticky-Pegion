@@ -1376,7 +1376,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "Kunne ikke finde kanalen {{.Channel}}. Brug [kanalhåndtaget](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) til at identificere kanaler."
+    "translation": "Kunne ikke finde kanalen {{.Channel}}. Brug [kanalhåndtaget](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) til at identificere kanaler."
   },
   {
     "id": "api.command_invite.channel_constrained_user_denied",
@@ -1412,7 +1412,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "Kunne ikke finde kanalen {{.Channel}}. Brug venligst [kanalidentifikatoren](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) til at identificere kanaler."
+    "translation": "Kunne ikke finde kanalen {{.Channel}}. Brug venligst [kanalidentifikatoren](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) til at identificere kanaler."
   },
   {
     "id": "api.command_invite.success",
@@ -1583,7 +1583,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "Kunne ikke finde kanalen {{.Channel}}. Brug venligst [kanalens adresse](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) til at identificere kanaler."
+    "translation": "Kunne ikke finde kanalen {{.Channel}}. Brug venligst [kanalens adresse](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) til at identificere kanaler."
   },
   {
     "id": "api.command_mute.hint",
@@ -1595,7 +1595,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Kunne ikke finde den angivne kanal. Brug venligst [kanalens adresse](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) til at identificere kanaler."
+    "translation": "Kunne ikke finde den angivne kanal. Brug venligst [kanalens adresse](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) til at identificere kanaler."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -2438,7 +2438,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Upload via mmctl til en Cloud-instans understøttes ikke. Tjek venligst dokumentationen her: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Upload via mmctl til en Cloud-instans understøttes ikke. Tjek venligst dokumentationen her: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -2762,15 +2762,15 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Kunne ikke anvende ny prøvelicens, da dit arbejdsområde allerede har anvendt en prøvelicens. Hvis du ønsker at forlænge din prøveperiode, bedes du [kontakte vores salgsteam](https://mattermost.com/contact-us/)."
+    "translation": "Kunne ikke anvende ny prøvelicens, da dit arbejdsområde allerede har anvendt en prøvelicens. Hvis du ønsker at forlænge din prøveperiode, bedes du [kontakte vores salgsteam](https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Kan ikke hente en prøvelicens, prøv venligst igen eller kontakt support@mattermost.com."
+    "translation": "Kan ikke hente en prøvelicens, prøv venligst igen eller kontakt support@stickypigeon.example."
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "Vi kunne ikke behandle anmodningen på grund af begrænsninger for embargerede lande. [Læs mere i vores dokumentation](https://mattermost.com/pl/limitations-for-embargoed-countries), eller kontakt legal@mattermost.com for spørgsmål om eksportbegrænsninger."
+    "translation": "Vi kunne ikke behandle anmodningen på grund af begrænsninger for embargerede lande. [Læs mere i vores dokumentation](https://stickypigeon.example/pl/limitations-for-embargoed-countries), eller kontakt legal@stickypigeon.example for spørgsmål om eksportbegrænsninger."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -4104,7 +4104,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Tal med en Sticky Pigeon-ekspert</a> for hjælp med planer og fornyelsesmuligheder."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Tal med en Sticky Pigeon-ekspert</a> for hjælp med planer og fornyelsesmuligheder."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -4544,7 +4544,7 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Funktionen til permanent sletning af kanaler er ikke aktiveret. ServiceSettings.EnableAPIChannelDeletion skal sættes til true for at bruge denne kommando. Se https://mattermost.com/pl/environment-configuration-settings for mere information"
+    "translation": "Funktionen til permanent sletning af kanaler er ikke aktiveret. ServiceSettings.EnableAPIChannelDeletion skal sættes til true for at bruge denne kommando. Se https://stickypigeon.example/pl/environment-configuration-settings for mere information"
   },
   {
     "id": "api.user.delete_team.not_enabled.app_error",
@@ -4552,7 +4552,7 @@
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Funktionen til permanent sletning af teams er ikke aktiveret. ServiceSettings.EnableAPITeamDeletion skal sættes til true for at bruge denne kommando. Se https://mattermost.com/pl/environment-configuration-settings for mere information."
+    "translation": "Funktionen til permanent sletning af teams er ikke aktiveret. ServiceSettings.EnableAPITeamDeletion skal sættes til true for at bruge denne kommando. Se https://stickypigeon.example/pl/environment-configuration-settings for mere information."
   },
   {
     "id": "api.user.delete_user.not_enabled.app_error",
@@ -4560,7 +4560,7 @@
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Funktionen til permanent sletning af brugere er ikke aktiveret. ServiceSettings.EnableAPIUserDeletion skal sættes til true for at bruge denne kommando. Se https://mattermost.com/pl/environment-configuration-settings for mere information."
+    "translation": "Funktionen til permanent sletning af brugere er ikke aktiveret. ServiceSettings.EnableAPIUserDeletion skal sættes til true for at bruge denne kommando. Se https://stickypigeon.example/pl/environment-configuration-settings for mere information."
   },
   {
     "id": "api.user.demote_user_to_guest.already_guest.app_error",
@@ -5120,7 +5120,7 @@
   },
   {
     "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} blev deaktiveret. De administrerede følgende botkonti, som nu er blevet deaktiveret.\n\n{{.BotNames}}{{else}}{{.UserName}} blev deaktiveret. De administrerede {{.NumBots}} botkonti, som nu er blevet deaktiveret, herunder følgende:\n\n{{.BotNames}}{{end}}Du kan overtage ejerskabet af hver bot ved at aktivere den under **Integrationer > Botkonti** og oprette nye tokens til botten.\n\nFor mere information, se vores [dokumentation](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} blev deaktiveret. De administrerede følgende botkonti, som stadig er aktiverede.\n\n{{.BotNames}}\n{{else}}{{.UserName}} blev deaktiveret. De administrerede {{.NumBots}} botkonti, som stadig er aktiverede, herunder følgende:\n\n{{.BotNames}}{{end}}Vi anbefaler kraftigt, at du overtager ejerskabet af hver bot ved at genaktivere den under **Integrationer > Botkonti** og oprette nye tokens til botten.\n\nFor mere information, se vores [dokumentation](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nHvis du ønsker, at botkonti automatisk deaktiveres efter ejerens deaktivering, skal du sætte \"Deaktiver botkonti når ejeren deaktiveres\" under **Systemkonsol > Integrationer > Botkonti** til sand.{{end}}"
+    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} blev deaktiveret. De administrerede følgende botkonti, som nu er blevet deaktiveret.\n\n{{.BotNames}}{{else}}{{.UserName}} blev deaktiveret. De administrerede {{.NumBots}} botkonti, som nu er blevet deaktiveret, herunder følgende:\n\n{{.BotNames}}{{end}}Du kan overtage ejerskabet af hver bot ved at aktivere den under **Integrationer > Botkonti** og oprette nye tokens til botten.\n\nFor mere information, se vores [dokumentation](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} blev deaktiveret. De administrerede følgende botkonti, som stadig er aktiverede.\n\n{{.BotNames}}\n{{else}}{{.UserName}} blev deaktiveret. De administrerede {{.NumBots}} botkonti, som stadig er aktiverede, herunder følgende:\n\n{{.BotNames}}{{end}}Vi anbefaler kraftigt, at du overtager ejerskabet af hver bot ved at genaktivere den under **Integrationer > Botkonti** og oprette nye tokens til botten.\n\nFor mere information, se vores [dokumentation](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nHvis du ønsker, at botkonti automatisk deaktiveres efter ejerens deaktivering, skal du sætte \"Deaktiver botkonti når ejeren deaktiveres\" under **Systemkonsol > Integrationer > Botkonti** til sand.{{end}}"
   },
   {
     "id": "app.bot.get_system_bot.empty_admin_list.app_error",
@@ -9828,7 +9828,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Størrelsesgrænse overskredet. Prøv at øge indstillingen for maksimal sidestørrelse. Se https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded for flere detaljer."
+    "translation": "Størrelsesgrænse overskredet. Prøv at øge indstillingen for maksimal sidestørrelse. Se https://stickypigeon.example/docs/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded for flere detaljer."
   },
   {
     "id": "ent.ldap.validate_admin_filter.app_error",
@@ -16258,7 +16258,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Planlæg en trinvis opgradering til en understøttet Udgivelse med udvidet support eller til den seneste udgivelse. Understøttede versioner er angivet på https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Planlæg en trinvis opgradering til en understøttet Udgivelse med udvidet support eller til den seneste udgivelse. Understøttede versioner er angivet på https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

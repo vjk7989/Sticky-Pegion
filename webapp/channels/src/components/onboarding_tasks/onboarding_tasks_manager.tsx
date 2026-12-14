@@ -41,7 +41,7 @@ import {
 } from 'components/tours';
 import {ELEMENT_ID_FOR_USER_ACCOUNT_MENU_BUTTON} from 'components/user_account_menu/user_account_menu';
 
-import {ModalIdentifiers} from 'utils/constants';
+import {ModalIdentifiers, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
 
@@ -270,7 +270,7 @@ export const useHandleOnBoardingTaskTrigger = () => {
                 value: 'true',
             }];
             dispatch(savePreferences(currentUserId, preferences));
-            window.open('https://mattermost.com/download#desktop', '_blank', 'noopener,noreferrer');
+            window.open(`${PRODUCT_LINK_BASE}/download#desktop`, '_blank', 'noopener,noreferrer');
             break;
         }
         case OnboardingTasksName.START_TRIAL: {

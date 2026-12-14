@@ -9,7 +9,7 @@ import type {AdminConfig, ClientLicense, EmailSettings} from '@mattermost/types/
 
 import ExternalLink from 'components/external_link';
 
-import {Constants, DocLinks} from 'utils/constants';
+import {Constants, DocLinks, PRODUCT_LINK_BASE} from 'utils/constants';
 import {injectIntl} from 'utils/inject_intl';
 import type {WrappedComponentProps} from 'utils/inject_intl';
 
@@ -212,7 +212,7 @@ export class PushSettings extends OLDAdminSettings<Props, State> {
                     values={{
                         linkIOS: (msg) => (
                             <ExternalLink
-                                href='https://mattermost.com/pl/ios-app/'
+                                href={`${PRODUCT_LINK_BASE}/pl/ios-app/`}
                                 location='push_settings'
                             >
                                 {msg}
@@ -220,7 +220,7 @@ export class PushSettings extends OLDAdminSettings<Props, State> {
                         ),
                         linkAndroid: (msg) => (
                             <ExternalLink
-                                href='https://mattermost.com/pl/android-app/'
+                                href={`${PRODUCT_LINK_BASE}/pl/android-app/`}
                                 location='push_settings'
                             >
                                 {msg}
@@ -245,7 +245,7 @@ export class PushSettings extends OLDAdminSettings<Props, State> {
                     values={{
                         linkIOS: (msg) => (
                             <ExternalLink
-                                href='https://mattermost.com/pl/ios-app/'
+                                href={`${PRODUCT_LINK_BASE}/pl/ios-app/`}
                                 location='push_settings'
                             >
                                 {msg}
@@ -253,7 +253,7 @@ export class PushSettings extends OLDAdminSettings<Props, State> {
                         ),
                         linkAndroid: (msg) => (
                             <ExternalLink
-                                href='https://mattermost.com/pl/android-app/'
+                                href={`${PRODUCT_LINK_BASE}/pl/android-app/`}
                                 location='push_settings'
                             >
                                 {msg}
@@ -278,7 +278,7 @@ export class PushSettings extends OLDAdminSettings<Props, State> {
                     values={{
                         link: (msg) => (
                             <ExternalLink
-                                href='https://docs.mattermost.com/'
+                                href={`${PRODUCT_LINK_BASE}/docs/`}
                                 location='push_settings'
                             >
                                 {msg}
@@ -306,7 +306,7 @@ export class PushSettings extends OLDAdminSettings<Props, State> {
                                 values={{
                                     linkTerms: (msg) => (
                                         <ExternalLink
-                                            href='https://mattermost.com/hpns-terms/'
+                                            href={`${PRODUCT_LINK_BASE}/hpns-terms/`}
                                             location='push_settings'
                                         >
                                             {msg}
@@ -314,7 +314,7 @@ export class PushSettings extends OLDAdminSettings<Props, State> {
                                     ),
                                     linkPrivacy: (msg) => (
                                         <ExternalLink
-                                            href='https://mattermost.com/data-processing-addendum/'
+                                            href={`${PRODUCT_LINK_BASE}/data-processing-addendum/`}
                                             location='push_settings'
                                         >
                                             {msg}

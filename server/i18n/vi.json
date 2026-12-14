@@ -2955,7 +2955,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Vượt quá giới hạn kích thước. Hãy thử kiểm tra [kích thước trang tối đa] của bạn (https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
+    "translation": "Vượt quá giới hạn kích thước. Hãy thử kiểm tra [kích thước trang tối đa] của bạn (https://stickypigeon.example/docs/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
   },
   {
     "id": "app.import.validate_channel_import_data.display_name_length.error",
@@ -6579,7 +6579,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Tải lên qua mmctl lên phiên bản Đám mây không được hỗ trợ. Vui lòng kiểm tra tài liệu tại đây: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Tải lên qua mmctl lên phiên bản Đám mây không được hỗ trợ. Vui lòng kiểm tra tài liệu tại đây: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -6699,15 +6699,15 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Không thể áp dụng giấy phép dùng thử mới. Trước đây, bạn đã đăng ký giấy phép dùng thử cho phiên bản Matter Extreme này. Nếu bạn muốn kéo dài thời gian dùng thử, vui lòng [liên hệ với nhóm bán hàng của chúng tôi](https://mattermost.com/contact-us/)."
+    "translation": "Không thể áp dụng giấy phép dùng thử mới. Trước đây, bạn đã đăng ký giấy phép dùng thử cho phiên bản Matter Extreme này. Nếu bạn muốn kéo dài thời gian dùng thử, vui lòng [liên hệ với nhóm bán hàng của chúng tôi](https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Không thể nhận được giấy phép dùng thử, vui lòng thử lại hoặc liên hệ với support@mattermost.com."
+    "translation": "Không thể nhận được giấy phép dùng thử, vui lòng thử lại hoặc liên hệ với support@stickypigeon.example."
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "Chúng tôi không thể xử lý yêu cầu do những hạn chế đối với các quốc gia bị cấm vận. [Tìm hiểu thêm trong tài liệu của chúng tôi](https://mattermost.com/pl/limitations-for-embargoed-countries) hoặc liên hệ với legal@mattermost.com nếu có câu hỏi xung quanh các hạn chế xuất khẩu."
+    "translation": "Chúng tôi không thể xử lý yêu cầu do những hạn chế đối với các quốc gia bị cấm vận. [Tìm hiểu thêm trong tài liệu của chúng tôi](https://stickypigeon.example/pl/limitations-for-embargoed-countries) hoặc liên hệ với legal@stickypigeon.example nếu có câu hỏi xung quanh các hạn chế xuất khẩu."
   },
   {
     "id": "api.migrate_to_saml.error",
@@ -7787,7 +7787,7 @@
   },
   {
     "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} đã bị vô hiệu hóa. Họ quản lý các tài khoản bot sau đây hiện đã bị vô hiệu hóa.\n\n{{.BotNames}}{{else}}{{.UserName}} đã bị vô hiệu hóa. Họ quản lý các tài khoản bot {{.NumBots}} hiện đã bị vô hiệu hóa, bao gồm:\n\n{{.BotNames}}{{end}}Bạn có thể sở hữu từng bot bằng cách bật nó tại **Tích hợp > Tài khoản Bot** và tạo mã thông báo mới cho bot.\n\nĐể biết thêm thông tin, hãy xem [tài liệu](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled) của chúng tôi .{{else}}{{if .printAllBots}}{{.UserName}} đã bị vô hiệu hóa. Họ đã quản lý các tài khoản bot sau vẫn được kích hoạt.\n\n{{.BotNames}}\n{{else}}{{.UserName}} đã bị vô hiệu hóa. Họ đã quản lý các tài khoản bot {{.NumBots}} vẫn được kích hoạt, bao gồm những tài khoản sau:\n\n{{.BotNames}}{{end}}Chúng tôi đặc biệt khuyên bạn nên sở hữu từng bot bằng cách bật lại bot đó tại **Tích hợp > Tài khoản Bot** và tạo mã thông báo mới cho bot.\n\nĐể biết thêm thông tin, hãy xem [tài liệu](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled) của chúng tôi .\n\nNếu bạn muốn tài khoản bot tự động vô hiệu hóa sau khi chủ sở hữu vô hiệu hóa, hãy đặt “Vô hiệu hóa tài khoản bot khi chủ sở hữu bị vô hiệu hóa” trong **Bảng điều khiển hệ thống > Tích hợp > Tài khoản Bot** thành đúng.{{end}}"
+    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} đã bị vô hiệu hóa. Họ quản lý các tài khoản bot sau đây hiện đã bị vô hiệu hóa.\n\n{{.BotNames}}{{else}}{{.UserName}} đã bị vô hiệu hóa. Họ quản lý các tài khoản bot {{.NumBots}} hiện đã bị vô hiệu hóa, bao gồm:\n\n{{.BotNames}}{{end}}Bạn có thể sở hữu từng bot bằng cách bật nó tại **Tích hợp > Tài khoản Bot** và tạo mã thông báo mới cho bot.\n\nĐể biết thêm thông tin, hãy xem [tài liệu](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled) của chúng tôi .{{else}}{{if .printAllBots}}{{.UserName}} đã bị vô hiệu hóa. Họ đã quản lý các tài khoản bot sau vẫn được kích hoạt.\n\n{{.BotNames}}\n{{else}}{{.UserName}} đã bị vô hiệu hóa. Họ đã quản lý các tài khoản bot {{.NumBots}} vẫn được kích hoạt, bao gồm những tài khoản sau:\n\n{{.BotNames}}{{end}}Chúng tôi đặc biệt khuyên bạn nên sở hữu từng bot bằng cách bật lại bot đó tại **Tích hợp > Tài khoản Bot** và tạo mã thông báo mới cho bot.\n\nĐể biết thêm thông tin, hãy xem [tài liệu](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled) của chúng tôi .\n\nNếu bạn muốn tài khoản bot tự động vô hiệu hóa sau khi chủ sở hữu vô hiệu hóa, hãy đặt “Vô hiệu hóa tài khoản bot khi chủ sở hữu bị vô hiệu hóa” trong **Bảng điều khiển hệ thống > Tích hợp > Tài khoản Bot** thành đúng.{{end}}"
   },
   {
     "id": "app.user.get_by_auth.missing_account.app_error",
@@ -9519,7 +9519,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Trao đổi với chuyên gia Sticky Pigeon</a> để được hỗ trợ về các gói và tùy chọn gia hạn."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Trao đổi với chuyên gia Sticky Pigeon</a> để được hỗ trợ về các gói và tùy chọn gia hạn."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -9631,15 +9631,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Tính năng xóa kênh vĩnh viễn không được bật. ServiceSettings.EnableAPIChannelDeletion phải được đặt thành true để sử dụng lệnh này. Xem https://mattermost.com/pl/environment-configuration-settings để biết thêm thông tin"
+    "translation": "Tính năng xóa kênh vĩnh viễn không được bật. ServiceSettings.EnableAPIChannelDeletion phải được đặt thành true để sử dụng lệnh này. Xem https://stickypigeon.example/pl/environment-configuration-settings để biết thêm thông tin"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Tính năng xóa nhóm vĩnh viễn không được bật. ServiceSettings.EnableAPITeamDeletion phải được đặt thành true để sử dụng lệnh này. Xem https://mattermost.com/pl/environment-configuration-settings để biết thêm thông tin."
+    "translation": "Tính năng xóa nhóm vĩnh viễn không được bật. ServiceSettings.EnableAPITeamDeletion phải được đặt thành true để sử dụng lệnh này. Xem https://stickypigeon.example/pl/environment-configuration-settings để biết thêm thông tin."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Tính năng xóa người dùng vĩnh viễn không được bật. ServiceSettings.EnableAPIUserDeletion phải được đặt thành true để sử dụng lệnh này. Xem https://mattermost.com/pl/environment-configuration-settings để biết thêm thông tin."
+    "translation": "Tính năng xóa người dùng vĩnh viễn không được bật. ServiceSettings.EnableAPIUserDeletion phải được đặt thành true để sử dụng lệnh này. Xem https://stickypigeon.example/pl/environment-configuration-settings để biết thêm thông tin."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -16251,7 +16251,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Lên kế hoạch nâng cấp theo từng giai đoạn lên một Bản phát hành hỗ trợ mở rộng còn được hỗ trợ hoặc lên bản phát hành mới nhất. Các phiên bản được hỗ trợ được liệt kê tại https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Lên kế hoạch nâng cấp theo từng giai đoạn lên một Bản phát hành hỗ trợ mở rộng còn được hỗ trợ hoặc lên bản phát hành mới nhất. Các phiên bản được hỗ trợ được liệt kê tại https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

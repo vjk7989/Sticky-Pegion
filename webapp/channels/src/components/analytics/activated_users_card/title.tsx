@@ -9,6 +9,8 @@ import {WithTooltip} from '@mattermost/shared/components/tooltip';
 
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 export const messages = defineMessages({
     totalUsers: {id: 'analytics.team.totalUsers', defaultMessage: 'Total Activated Users'},
 });
@@ -30,7 +32,7 @@ const Title = ({guestAccountsEnabled}: TitleProps) => {
             <span>
                 <ExternalLink
                     location='activated_users_card.title'
-                    href='https://mattermost.com/pl/site-statistics-definitions'
+                    href={`${PRODUCT_LINK_BASE}/pl/site-statistics-definitions`}
                 >
                     {intl.formatMessage(messages.totalUsers)}
                     <InformationOutlineIcon size='16'/>

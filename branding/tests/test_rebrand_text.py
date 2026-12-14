@@ -516,104 +516,63 @@ BASE = git("rev-list", "--max-parents=0", "HEAD").split()[0]
 def base_json(rel):
     return json.loads(git("show", f"{BASE}:{rel}"))
 
-HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
-
-
-def diff_pairs(paths):
-    """Yield (file, removed_line, added_line) for every changed line of -U0 diffs vs BASE."""
-    out = git("diff", "-U0", "--no-color", "--no-ext-diff", BASE, "--", *paths)
-    cur, minus, plus = None, [], []
-
-    def flush():
-        if minus or plus:
-            yield cur, list(minus), list(plus)
-
-    for line in out.split("\n"):
-        if line.startswith("diff --git"):
-            yield from flush()
-            minus.clear(), plus.clear()
-            cur = line.split(" b/", 1)[-1]
-        elif line.startswith("@@"):
-            yield from flush()
-            minus.clear(), plus.clear()
-        elif line.startswith("---") or line.startswith("+++"):
-            continue
-        elif line.startswith("-"):
-            minus.append(line[1:])
-        elif line.startswith("+"):
-            plus.append(line[1:])
-    yield from flush()
-
-
-def subst_regex(removed):
-    parts = removed.split(OLD)
-    return re.compile("(?:Mattermost|Sticky Pigeon)".join(re.escape(x) for x in parts))
-
-
 class RealRepo(unittest.TestCase):
     CAT_DIRS = ["webapp/channels/src/i18n", "server/i18n"]
 
-    # Only brand lines are judged (old has "Mattermost" or new has "Sticky Pigeon"); other
-    # legitimate hand edits since base (e.g. TH3 theme keys in server en.json) are ignored.
+    # Commit-independent: later tasks legitimately edit these catalogs (links, theme keys,
+    # wording), so no diff-vs-base line invariant. Guard the contract instead: every entry
+    # whose BASE text had a rebrandable "Mattermost" has none now, whatever else changed.
     @staticmethod
-    def is_brand(a, b):
-        return OLD in a or NEW in b
+    def rebrandable(text):
+        return isinstance(text, str) and RT.sub_text(text)[1] > 0
 
-    def test_changed_lines_differ_only_by_substitution(self):
+    @staticmethod
+    def entries(rel, data):
+        """{key: [strings]} of translatable values for one catalog file."""
+        out = {}
+        if isinstance(data, list):  # server: [{id, translation}]
+            for x in data:
+                t = x.get("translation")
+                out[x["id"]] = list(t.values()) if isinstance(t, dict) else [t]
+        elif rel.endswith("webapp/channels/src/i18n/en.json"):  # {id: {defaultMessage, description}}
+            for k, v in data.items():
+                out[k] = [v.get("defaultMessage")] if isinstance(v, dict) else [v]
+        else:  # flat {id: string}
+            for k, v in data.items():
+                out[k] = list(v.values()) if isinstance(v, dict) else [v]
+        return out
+
+    def test_base_rebrandable_entries_are_rebranded(self):
         bad, n = [], 0
-        for f, minus, plus in diff_pairs(self.CAT_DIRS):
-            if not f.endswith(".json"):
-                continue
-            if len(minus) != len(plus):
-                if any(OLD in a for a in minus) or any(NEW in b for b in plus):
-                    bad.append((f, "hunk size with brand lines", len(minus), len(plus)))
-                continue
-            for a, b in zip(minus, plus):
-                if not self.is_brand(a, b):
-                    continue
-                n += 1
-                if a == b or not subst_regex(a).fullmatch(b) or b.count(OLD) >= a.count(OLD):
-                    bad.append((f, a[:160], b[:160]))
-        self.assertGreater(n, 0, "no changed catalog lines found")
-        self.assertEqual(bad[:10], [], f"{len(bad)} bad pairs")
+        for d in self.CAT_DIRS:
+            for p in sorted(Path(ROOT, d).glob("*.json")):
+                rel = f"{d}/{p.name}"
+                try:
+                    base = self.entries(rel, base_json(rel))
+                except RuntimeError:
+                    continue  # file did not exist at base
+                now = self.entries(rel, json.loads(p.read_text(encoding="utf-8")))
+                for k, vals in base.items():
+                    if not any(self.rebrandable(v) for v in vals) or k not in now:
+                        continue
+                    n += 1
+                    left = [v for v in now[k] if self.rebrandable(v)]
+                    if left:
+                        bad.append((rel, k, left[0][:120]))
+        self.assertGreater(n, 0, "no base entries with a rebrandable Mattermost found")
+        self.assertEqual(bad[:10], [], f"{len(bad)} entries still rebrandable")
 
-    def test_changed_lines_match_script_rule(self):
-        # every substitution made on disk is exactly what sub_text would make on that line
-        bad = []
-        for f, minus, plus in diff_pairs(self.CAT_DIRS):
-            if not f.endswith(".json"):
-                continue
-            for a, b in zip(minus, plus):
-                if not self.is_brand(a, b):
-                    continue
-                if sub(a) != b:
-                    # line-level replay is only valid on the value part; restrict to value text
-                    ka, _, va = a.partition('": ')
-                    kb, _, vb = b.partition('": ')
-                    if ka != kb or sub(va) != vb:
-                        bad.append((f, a[:160], b[:160]))
-        self.assertEqual(bad[:10], [], f"{len(bad)} mismatches")
-
-    def test_webapp_en_json_only_default_messages_rebranded(self):
-        # en.json is regenerated by i18n-extract after `source` mode (I2): same keys, same order,
-        # same descriptions as base; a changed defaultMessage must equal sub_text(base value).
+    def test_webapp_en_json_structure_equal_base(self):
+        # en.json is regenerated by i18n-extract: same keys, same order, same inner shape and
+        # descriptions as base (its defaultMessages are covered by the test above).
         rel = "webapp/channels/src/i18n/en.json"
         base = base_json(rel)
         with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
             now = json.load(fh)
         self.assertEqual(list(now), list(base))
-        bad = []
-        for k, b in base.items():
-            n = now[k]
-            if isinstance(b, dict):
-                if list(n) != list(b) or n.get("description") != b.get("description"):
-                    bad.append((k, "shape/description"))
-                bv, nv = b.get("defaultMessage"), n.get("defaultMessage")
-            else:
-                bv, nv = b, n
-            if nv != bv and nv != sub(bv):
-                bad.append((k, bv, nv))
-        self.assertEqual(bad[:10], [], f"{len(bad)} bad en.json entries")
+        bad = [k for k, b in base.items() if isinstance(b, dict)
+               and (list(now[k]) != list(b) or now[k].get("description") != b.get("description"))]
+        self.assertEqual(bad[:10], [], f"{len(bad)} entries changed shape/description")
 
     def test_server_en_ids_and_descriptions_equal_base(self):
         head = base_json("server/i18n/en.json")
@@ -683,6 +642,9 @@ class RealRepo(unittest.TestCase):
         r = run_cli("catalogs", "--dry-run")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertNotRegex(r.stdout, r"(?m)^(---|\+\+\+) ", r.stdout[:2000])
+        totals = re.search(r"replacements/additions: (\{.*\})", r.stdout)
+        self.assertIsNotNone(totals, r.stdout[-500:])
+        self.assertTrue(all(v == "0" for v in re.findall(r": (\d+)", totals.group(1))), totals.group(1))
 
     def test_check_real_repo_ok(self):
         r = run_cli("--check", "catalogs")

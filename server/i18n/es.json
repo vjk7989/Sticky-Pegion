@@ -621,7 +621,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "No se encontró el canal {{.Channel}}. Por favor utiliza el [identificador del canal](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) para identificar canales."
+    "translation": "No se encontró el canal {{.Channel}}. Por favor utiliza el [identificador del canal](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) para identificar canales."
   },
   {
     "id": "api.command_invite.desc",
@@ -761,7 +761,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "No se encontró el canal {{.Channel}}. Por favor utiliza el [identificador del canal](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) para identificar los canales."
+    "translation": "No se encontró el canal {{.Channel}}. Por favor utiliza el [identificador del canal](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) para identificar los canales."
   },
   {
     "id": "api.command_mute.hint",
@@ -773,7 +773,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "No se encontró el canal especificado. Por favor utiliza el [identificador del canal](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) para identificar canales."
+    "translation": "No se encontró el canal especificado. Por favor utiliza el [identificador del canal](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) para identificar canales."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -4321,7 +4321,7 @@
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "No se puede obtener una licencia de prueba, intente nuevamente o póngase en contacto con support@mattermost.com."
+    "translation": "No se puede obtener una licencia de prueba, intente nuevamente o póngase en contacto con support@stickypigeon.example."
   },
   {
     "id": "model.group.name.invalid_length.app_error",
@@ -5225,7 +5225,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Superado el Límite del Tamaño. Intente comprobar el [tamaño máximo de página](https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
+    "translation": "Superado el Límite del Tamaño. Intente comprobar el [tamaño máximo de página](https://stickypigeon.example/docs/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
   },
   {
     "id": "ent.id_loaded.license_disable.app_error",
@@ -7081,7 +7081,7 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Esta licencia de prueba para Sticky Pigeon Enterprise Edition ha caducado y ya no es válida. Si desea ampliar el periodo de prueba, póngase en contacto con [nuestro equipo de ventas](https://mattermost.com/contact-us/)."
+    "translation": "Esta licencia de prueba para Sticky Pigeon Enterprise Edition ha caducado y ya no es válida. Si desea ampliar el periodo de prueba, póngase en contacto con [nuestro equipo de ventas](https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -7857,7 +7857,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Cargar vía mmctl a una instancia en la Nube no está soportado. Por favor revisa la documentación aquí: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Cargar vía mmctl a una instancia en la Nube no está soportado. Por favor revisa la documentación aquí: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.test_connection_email_settings_nil.app_error",
@@ -7873,7 +7873,7 @@
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "No fuimos capaces de procesar la solicitud debido a limitaciones para países embargados. [Aprende más en nuestra documentación](https://mattermost.com/pl/limitations-for-embargoed-countries), o contacta a legal@mattermost.com para preguntas sobre limitaciones de exportación."
+    "translation": "No fuimos capaces de procesar la solicitud debido a limitaciones para países embargados. [Aprende más en nuestra documentación](https://stickypigeon.example/pl/limitations-for-embargoed-countries), o contacta a legal@stickypigeon.example para preguntas sobre limitaciones de exportación."
   },
   {
     "id": "api.team.invite_guests_to_channels.license.error",
@@ -9328,7 +9328,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Habla con un experto de Sticky Pigeon</a> para obtener ayuda con los planes y las opciones de renovación."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Habla con un experto de Sticky Pigeon</a> para obtener ayuda con los planes y las opciones de renovación."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -9428,15 +9428,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "La función de eliminación permanente de canales no está habilitada. ServiceSettings.EnableAPIChannelDeletion debe establecerse en true para usar este comando. Consulta https://mattermost.com/pl/environment-configuration-settings para más información"
+    "translation": "La función de eliminación permanente de canales no está habilitada. ServiceSettings.EnableAPIChannelDeletion debe establecerse en true para usar este comando. Consulta https://stickypigeon.example/pl/environment-configuration-settings para más información"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "La función de eliminación permanente de equipos no está habilitada. ServiceSettings.EnableAPITeamDeletion debe establecerse en true para usar este comando. Consulta https://mattermost.com/pl/environment-configuration-settings para más información."
+    "translation": "La función de eliminación permanente de equipos no está habilitada. ServiceSettings.EnableAPITeamDeletion debe establecerse en true para usar este comando. Consulta https://stickypigeon.example/pl/environment-configuration-settings para más información."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "La función de eliminación permanente de usuarios no está habilitada. ServiceSettings.EnableAPIUserDeletion debe establecerse en true para usar este comando. Consulta https://mattermost.com/pl/environment-configuration-settings para más información."
+    "translation": "La función de eliminación permanente de usuarios no está habilitada. ServiceSettings.EnableAPIUserDeletion debe establecerse en true para usar este comando. Consulta https://stickypigeon.example/pl/environment-configuration-settings para más información."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -16286,7 +16286,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Planifica una actualización por etapas a una versión de soporte extendido con soporte o a la versión más reciente. Las versiones con soporte se indican en https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Planifica una actualización por etapas a una versión de soporte extendido con soporte o a la versión más reciente. Las versiones con soporte se indican en https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

@@ -4,7 +4,7 @@
 import React from 'react';
 import {FormattedMessage, defineMessage} from 'react-intl';
 
-import {ErrorPageTypes} from 'utils/constants';
+import {ErrorPageTypes, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import ErrorLink from './error_link';
 import CloudArchived from './messages/cloud_archived';
@@ -124,7 +124,7 @@ const ErrorMessage: React.FC<Props> = ({type, message, service, isGuest}: Props)
                             values={{
                                 link: (
                                     <ErrorLink
-                                        url={'https://docs.mattermost.com/deployment/sso-google.html'}
+                                        url={`${PRODUCT_LINK_BASE}/docs/deployment/sso-google.html`}
                                         message={defineMessage({
                                             id: 'error.oauth_missing_code.google.link',
                                             defaultMessage: 'Google Apps',
@@ -141,7 +141,7 @@ const ErrorMessage: React.FC<Props> = ({type, message, service, isGuest}: Props)
                             values={{
                                 link: (
                                     <ErrorLink
-                                        url={'https://docs.mattermost.com/deployment/sso-office.html'}
+                                        url={`${PRODUCT_LINK_BASE}/docs/deployment/sso-office.html`}
                                         message={defineMessage({
                                             id: 'error.oauth_missing_code.office365.link',
                                             defaultMessage: 'Entra ID',
@@ -158,7 +158,7 @@ const ErrorMessage: React.FC<Props> = ({type, message, service, isGuest}: Props)
                             values={{
                                 link: (
                                     <ErrorLink
-                                        url={'https://docs.mattermost.com/deployment/sso-gitlab.html'}
+                                        url={`${PRODUCT_LINK_BASE}/docs/deployment/sso-gitlab.html`}
                                         message={defineMessage({
                                             id: 'error.oauth_missing_code.gitlab.link',
                                             defaultMessage: 'GitLab',
@@ -175,7 +175,7 @@ const ErrorMessage: React.FC<Props> = ({type, message, service, isGuest}: Props)
                             values={{
                                 link: (
                                     <ErrorLink
-                                        url={'https://forum.mattermost.com/c/trouble-shoot'}
+                                        url={`${PRODUCT_LINK_BASE}/forum/c/trouble-shoot`}
                                         message={defineMessage({
                                             id: 'error.oauth_missing_code.forum.link',
                                             defaultMessage: 'Troubleshooting forum',

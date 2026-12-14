@@ -10,6 +10,8 @@ import {Button} from '@mattermost/compass-ui/components/button';
 
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import './save_confirmation_modal.scss';
 
 type Props = {
@@ -54,7 +56,7 @@ export default function SaveConfirmationModal({onExited, onConfirm, title, subti
                                         customerportal: (msg) => (
                                             <ExternalLink
                                                 location='save_confirmation_modal'
-                                                href='https://customers.mattermost.com/console/ip_filtering'
+                                                href={`${PRODUCT_LINK_BASE}/customers/console/ip_filtering`}
                                             >
                                                 {msg}
                                             </ExternalLink>),

@@ -10,6 +10,8 @@ import {Button} from '@mattermost/compass-ui/components/button';
 import AirgappedTrialActivationConfirmSvg from 'components/common/svg_images_components/airgapped_trial_activation_confirm_svg';
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import './air_gapped_modal.scss';
 
 type Props = {
@@ -21,9 +23,9 @@ function AirGappedModal({onClose}: Props) {
     const airGappedLink = (
         <ExternalLink
             location='start_trial_air_gapped_modal'
-            href='https://mattermost.com/trial/'
+            href={`${PRODUCT_LINK_BASE}/trial/`}
         >
-            {'https://mattermost.com/trial/'}
+            {`${PRODUCT_LINK_BASE}/trial/`}
         </ExternalLink>
     );
     return (

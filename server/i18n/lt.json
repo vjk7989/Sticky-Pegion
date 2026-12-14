@@ -1250,7 +1250,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "Nepavyko rasti kanalo {{.Channel}}. Kanalams nurodyti naudokite [kanalo identifikatorių](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
+    "translation": "Nepavyko rasti kanalo {{.Channel}}. Kanalams nurodyti naudokite [kanalo identifikatorių](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_invite.channel_constrained_user_denied",
@@ -1286,7 +1286,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "Nepavyko rasti kanalo {{.Channel}}. Kanalams nurodyti naudokite [kanalo identifikatorių](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
+    "translation": "Nepavyko rasti kanalo {{.Channel}}. Kanalams nurodyti naudokite [kanalo identifikatorių](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_invite.success",
@@ -1471,7 +1471,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "Nepavyko rasti kanalo {{.Channel}}. Kanalams nurodyti naudokite [kanalo identifikatorių](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
+    "translation": "Nepavyko rasti kanalo {{.Channel}}. Kanalams nurodyti naudokite [kanalo identifikatorių](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_mute.hint",
@@ -1483,7 +1483,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Nepavyko rasti nurodyto kanalo. Kanalams nurodyti naudokite [kanalo identifikatorių](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
+    "translation": "Nepavyko rasti nurodyto kanalo. Kanalams nurodyti naudokite [kanalo identifikatorių](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -2388,7 +2388,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Įkėlimas per mmctl į Cloud egzempliorių nepalaikomas. Žr. dokumentaciją: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Įkėlimas per mmctl į Cloud egzempliorių nepalaikomas. Žr. dokumentaciją: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -2752,15 +2752,15 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Nepavyko pritaikyti naujos bandomosios licencijos, nes jūsų darbo sritis bandomąją licenciją jau naudojo. Jei norite pratęsti bandomąjį laikotarpį, [susisiekite su mūsų pardavimo komanda](https://mattermost.com/contact-us/)."
+    "translation": "Nepavyko pritaikyti naujos bandomosios licencijos, nes jūsų darbo sritis bandomąją licenciją jau naudojo. Jei norite pratęsti bandomąjį laikotarpį, [susisiekite su mūsų pardavimo komanda](https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Nepavyko gauti bandomosios licencijos, bandykite dar kartą arba susisiekite adresu support@mattermost.com."
+    "translation": "Nepavyko gauti bandomosios licencijos, bandykite dar kartą arba susisiekite adresu support@stickypigeon.example."
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "Nepavyko apdoroti užklausos dėl apribojimų šalims, kurioms taikomas embargas. [Sužinokite daugiau mūsų dokumentacijoje](https://mattermost.com/pl/limitations-for-embargoed-countries) arba, jei turite klausimų apie eksporto apribojimus, kreipkitės adresu legal@mattermost.com."
+    "translation": "Nepavyko apdoroti užklausos dėl apribojimų šalims, kurioms taikomas embargas. [Sužinokite daugiau mūsų dokumentacijoje](https://stickypigeon.example/pl/limitations-for-embargoed-countries) arba, jei turite klausimų apie eksporto apribojimus, kreipkitės adresu legal@stickypigeon.example."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -4282,7 +4282,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Pasitarkite su Sticky Pigeon ekspertu</a> dėl planų ir atnaujinimo galimybių."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Pasitarkite su Sticky Pigeon ekspertu</a> dėl planų ir atnaujinimo galimybių."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -4742,7 +4742,7 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Negrįžtamo kanalų ištrynimo funkcija neįjungta. Norint naudoti šią komandą, ServiceSettings.EnableAPIChannelDeletion turi būti nustatyta į true. Daugiau informacijos rasite https://mattermost.com/pl/environment-configuration-settings"
+    "translation": "Negrįžtamo kanalų ištrynimo funkcija neįjungta. Norint naudoti šią komandą, ServiceSettings.EnableAPIChannelDeletion turi būti nustatyta į true. Daugiau informacijos rasite https://stickypigeon.example/pl/environment-configuration-settings"
   },
   {
     "id": "api.user.delete_team.not_enabled.app_error",
@@ -4750,7 +4750,7 @@
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Negrįžtamo komandų ištrynimo funkcija neįjungta. Norint naudoti šią komandą, ServiceSettings.EnableAPITeamDeletion turi būti nustatyta į true. Daugiau informacijos rasite https://mattermost.com/pl/environment-configuration-settings."
+    "translation": "Negrįžtamo komandų ištrynimo funkcija neįjungta. Norint naudoti šią komandą, ServiceSettings.EnableAPITeamDeletion turi būti nustatyta į true. Daugiau informacijos rasite https://stickypigeon.example/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.delete_user.not_enabled.app_error",
@@ -4758,7 +4758,7 @@
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Negrįžtamo naudotojų ištrynimo funkcija neįjungta. Norint naudoti šią komandą, ServiceSettings.EnableAPIUserDeletion turi būti nustatyta į true. Daugiau informacijos rasite https://mattermost.com/pl/environment-configuration-settings."
+    "translation": "Negrįžtamo naudotojų ištrynimo funkcija neįjungta. Norint naudoti šią komandą, ServiceSettings.EnableAPIUserDeletion turi būti nustatyta į true. Daugiau informacijos rasite https://stickypigeon.example/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.demote_user_to_guest.already_guest.app_error",
@@ -5434,7 +5434,7 @@
   },
   {
     "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė toliau nurodytas robotų paskyras, kurios dabar išjungtos.\n\n{{.BotNames}}{{else}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė {{.NumBots}} robotų paskyras, kurios dabar išjungtos, įskaitant šias:\n\n{{.BotNames}}{{end}}Galite perimti kiekvieno roboto valdymą įjungdami jį skiltyje **Integracijos > Robotų paskyros** ir sukurdami robotui naujus prieigos raktus.\n\nDaugiau informacijos rasite mūsų [dokumentacijoje](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė toliau nurodytas robotų paskyras, kurios vis dar įjungtos.\n\n{{.BotNames}}\n{{else}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė {{.NumBots}} robotų paskyras, kurios vis dar įjungtos, įskaitant šias:\n\n{{.BotNames}}{{end}}Primygtinai rekomenduojame perimti kiekvieno roboto valdymą iš naujo įjungiant jį skiltyje **Integracijos > Robotų paskyros** ir sukuriant robotui naujus prieigos raktus.\n\nDaugiau informacijos rasite mūsų [dokumentacijoje](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nJei norite, kad robotų paskyros būtų automatiškai išjungiamos išaktyvinus jų savininką, skiltyje **Sistemos konsolė > Integracijos > Robotų paskyros** nustatykite parinktį „Išjungti robotų paskyras, kai savininkas išaktyvinamas“ į „true“.{{end}}"
+    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė toliau nurodytas robotų paskyras, kurios dabar išjungtos.\n\n{{.BotNames}}{{else}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė {{.NumBots}} robotų paskyras, kurios dabar išjungtos, įskaitant šias:\n\n{{.BotNames}}{{end}}Galite perimti kiekvieno roboto valdymą įjungdami jį skiltyje **Integracijos > Robotų paskyros** ir sukurdami robotui naujus prieigos raktus.\n\nDaugiau informacijos rasite mūsų [dokumentacijoje](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė toliau nurodytas robotų paskyras, kurios vis dar įjungtos.\n\n{{.BotNames}}\n{{else}}{{.UserName}} buvo išaktyvintas. Šis naudotojas valdė {{.NumBots}} robotų paskyras, kurios vis dar įjungtos, įskaitant šias:\n\n{{.BotNames}}{{end}}Primygtinai rekomenduojame perimti kiekvieno roboto valdymą iš naujo įjungiant jį skiltyje **Integracijos > Robotų paskyros** ir sukuriant robotui naujus prieigos raktus.\n\nDaugiau informacijos rasite mūsų [dokumentacijoje](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nJei norite, kad robotų paskyros būtų automatiškai išjungiamos išaktyvinus jų savininką, skiltyje **Sistemos konsolė > Integracijos > Robotų paskyros** nustatykite parinktį „Išjungti robotų paskyras, kai savininkas išaktyvinamas“ į „true“.{{end}}"
   },
   {
     "id": "app.bot.get_system_bot.empty_admin_list.app_error",
@@ -10790,7 +10790,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Viršytas dydžio limitas. Pabandykite padidinti nustatymą „Didžiausias puslapio dydis“. Daugiau informacijos rasite adresu https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
+    "translation": "Viršytas dydžio limitas. Pabandykite padidinti nustatymą „Didžiausias puslapio dydis“. Daugiau informacijos rasite adresu https://stickypigeon.example/docs/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
   },
   {
     "id": "ent.ldap.validate_admin_filter.app_error",
@@ -16324,7 +16324,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Suplanuokite laipsnišką atnaujinimą į palaikomą Išplėstinio palaikymo laidą arba naujausią laidą. Palaikomos versijos nurodytos adresu https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Suplanuokite laipsnišką atnaujinimą į palaikomą Išplėstinio palaikymo laidą arba naujausią laidą. Palaikomos versijos nurodytos adresu https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

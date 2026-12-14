@@ -11,6 +11,7 @@ import {getConfig} from 'mattermost-redux/selectors/entities/general';
 
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
 import {canSearchFiles} from 'utils/file_utils';
 
 interface SearchTerm {
@@ -61,7 +62,7 @@ const SearchHint = (props: Props): JSX.Element => {
                                     <ExternalLink
                                         location='search_hint'
                                         className='search-hint_learn-search'
-                                        href='https://mattermost.com/pl/mattermost-academy-search-training'
+                                        href={`${PRODUCT_LINK_BASE}/pl/mattermost-academy-search-training`}
                                     >
                                         <span>{chunks}</span>
                                         <i className='icon icon-lightbulb-outline'/>

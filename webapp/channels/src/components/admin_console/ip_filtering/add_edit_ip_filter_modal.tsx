@@ -13,6 +13,8 @@ import ExternalLink from 'components/external_link';
 import type {CustomMessageInputType} from 'components/widgets/inputs/input/input';
 import Input from 'components/widgets/inputs/input/input';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import './add_edit_ip_filter_modal.scss';
 import {validateCIDR} from './ip_filtering_utils';
 
@@ -112,7 +114,7 @@ export default function IPFilteringAddOrEditModal({onExited, onSave, existingRan
                                 values={{
                                     link: (msg) => (
                                         <ExternalLink
-                                            href='https://mattermost.com/pl/cloud-ip-filtering'
+                                            href={`${PRODUCT_LINK_BASE}/pl/cloud-ip-filtering`}
                                             location={'ip_filtering_add_edit_rule_modal'}
                                         >
                                             {msg}

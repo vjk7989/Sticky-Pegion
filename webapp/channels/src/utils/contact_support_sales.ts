@@ -3,9 +3,9 @@
 
 import {Buffer} from 'buffer';
 
-import {LicenseLinks} from './constants';
+import {LicenseLinks, PRODUCT_LINK_BASE} from './constants';
 
-const baseZendeskFormURL = 'https://support.mattermost.com/hc/en-us/requests/new';
+const baseZendeskFormURL = `${PRODUCT_LINK_BASE}/support/hc/en-us/requests/new`;
 
 export enum ZendeskSupportForm {
     SELF_HOSTED_SUPPORT_FORM = '11184911962004',
@@ -67,7 +67,13 @@ const encodeString = (s: string) => {
 };
 
 export const buildMMURL = (baseURL: string, firstName: string, lastName: string, companyName: string, businessEmail: string, source: string, medium: string) => {
-    const mmURL = `${baseURL}?qk=${encodeString(firstName)}&qp=${encodeString(lastName)}&qw=${encodeString(companyName)}&qx=${encodeString(businessEmail)}&utm_source=${source}&utm_medium=${medium}`;
+    let mmURL = `${baseURL}?qk=${encodeString(firstName)}&qp=${encodeString(lastName)}&qw=${encodeString(companyName)}&qx=${encodeString(businessEmail)}`;
+    if (source != null) {
+        mmURL += `&utm_source=${source}`;
+    }
+    if (medium != null) {
+        mmURL += `&utm_medium=${medium}`;
+    }
     return mmURL;
 };
 

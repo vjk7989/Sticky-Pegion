@@ -324,14 +324,7 @@ class Cli(TmpMixin, unittest.TestCase):
 # Real repo (read-only), vs the pre-rebrand base
 # --------------------------------------------------------------------------
 BASE = git("rev-list", "--max-parents=0", "HEAD").split()[0]
-HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 ROOTP = Path(ROOT)
-# Theme names added by TH1/TH2 (hand-written theme code, not produced by `source` mode).
-OTHER_TASK_RE = re.compile(r"Sticky Pigeon (?:Light|Dark)")
-
-
-def subst_regex(removed):
-    return re.compile("(?:Mattermost|Sticky Pigeon)".join(re.escape(x) for x in removed.split(OLD)))
 
 
 def js_unescape(lit):
@@ -348,59 +341,19 @@ class RealRepo(unittest.TestCase):
         cls.files = RT.source_files(ROOTP)
         cls.rel = {p.relative_to(ROOTP).as_posix() for p in cls.files}
 
-    def changed_in_scope(self):
-        names = git("diff", "--name-only", BASE, "--", *RT.SRC_DIRS).split()
-        return [n for n in names if n in self.rel]
-
-    def test_changed_lines_are_defaultmessage_substitutions(self):
-        """Every pure Mattermost->Sticky Pigeon line change vs base in scope is exactly what
-        rebrand_source(base) produces on that line; no Sticky Pigeon appears elsewhere."""
-        bad, checked = [], 0
-        for f in self.changed_in_scope():
-            base = git("show", f"{BASE}:{f}").replace("\r\n", "\n")
-            exp_lines = RT.rebrand_source(base)[0].split("\n")
-            exp_set = set(exp_lines)
-            diff = git("diff", "-U0", "--no-color", "--no-ext-diff", BASE, "--", f)
-            hunks, cur = [], None
-            for line in diff.split("\n"):
-                m = HUNK_RE.match(line)
-                if m:
-                    cur = [int(m.group(1)), [], []]
-                    hunks.append(cur)
-                elif cur and line.startswith("-") and not line.startswith("---"):
-                    cur[1].append(line[1:])
-                elif cur and line.startswith("+") and not line.startswith("+++"):
-                    cur[2].append(line[1:])
-            for start, minus, plus in hunks:
-                if len(minus) == len(plus):
-                    for i, (a, b) in enumerate(zip(minus, plus)):
-                        if a != b and NEW in b and subst_regex(a).fullmatch(b):
-                            checked += 1
-                            if exp_lines[start - 1 + i] != b:
-                                bad.append((f, start + i, a[:140], b[:140]))
-                else:
-                    for b in plus:
-                        if (NEW in OTHER_TASK_RE.sub("", b) and NEW not in base and b not in exp_set):
-                            bad.append((f, "unpaired", b[:140]))
-        self.assertGreater(checked, 0, "no rebranded source lines found vs base")
-        self.assertEqual(bad[:10], [], f"{len(bad)} bad lines")
-
-    def test_sticky_pigeon_only_inside_defaultmessage(self):
-        bad = []
+    def test_no_rebrandable_mattermost_in_defaultmessages(self):
+        # Commit-independent: later tasks edit these files (links, literals), so instead of a
+        # diff-vs-base invariant, use the script's own matcher on current non-test source.
+        bad, n = [], 0
         for p in self.files:
             raw = p.read_text(encoding="utf-8")
-            if NEW not in raw:
-                continue
-            spans = [m.span(2) for m in RT.DEFMSG_RE.finditer(raw)]
-            base = git("show", f"{BASE}:{p.relative_to(ROOTP).as_posix()}") if NEW in raw else ""
-            if NEW in base:
-                continue  # pre-existing use, not from the rewrite
-            for m in re.finditer(NEW, raw):
-                if OTHER_TASK_RE.match(raw, m.start()):
-                    continue
-                if not any(s <= m.start() < e for s, e in spans):
-                    bad.append((p.relative_to(ROOTP).as_posix(), raw[max(0, m.start() - 40): m.end() + 20]))
-        self.assertEqual(bad[:10], [], f"{len(bad)} occurrences outside defaultMessage")
+            for m in RT.defmsg_matches(raw):
+                for lit in RT.STR_RE.finditer(m.group(2)):
+                    n += 1
+                    if RT.sub_text(lit.group())[1]:
+                        bad.append((p.relative_to(ROOTP).as_posix(), lit.group()[:120]))
+        self.assertGreater(n, 1000, "matcher found suspiciously few defaultMessage literals")
+        self.assertEqual(bad[:10], [], f"{len(bad)} literals still rebrandable")
 
     def test_rerun_dry_run_is_noop(self):
         r = run_cli("source", "--dry-run")

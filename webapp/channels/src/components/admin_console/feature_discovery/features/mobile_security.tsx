@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import MobileSecuritySVG from './images/mobile_security_svg';
 
@@ -23,7 +23,7 @@ const MobileSecurityFeatureDiscovery = () => {
                 id: 'admin.mobile_security_feature_discovery.copy',
                 defaultMessage: 'Enable advanced security features like biometric authentication, screen capture prevention, and jailbreak/root detection for your mobile users.',
             })}
-            learnMoreURL='https://docs.mattermost.com/configure/environment-configuration-settings.html#mobile-security'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/configure/environment-configuration-settings.html#mobile-security`}
             featureDiscoveryImage={
                 <MobileSecuritySVG
                     width={294}

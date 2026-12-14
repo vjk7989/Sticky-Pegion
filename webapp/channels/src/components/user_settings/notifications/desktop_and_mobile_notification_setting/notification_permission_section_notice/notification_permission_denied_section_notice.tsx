@@ -6,11 +6,13 @@ import {useIntl} from 'react-intl';
 
 import {SectionNotice} from '@mattermost/compass-ui/components/section-notice';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 export default function NotificationPermissionDeniedSectionNotice() {
     const intl = useIntl();
 
     const handleClick = useCallback(() => {
-        window.open('https://mattermost.com/pl/manage-notifications', '_blank', 'noopener,noreferrer');
+        window.open(`${PRODUCT_LINK_BASE}/pl/manage-notifications`, '_blank', 'noopener,noreferrer');
     }, []);
 
     return (

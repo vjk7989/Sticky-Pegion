@@ -6,6 +6,8 @@ import {defineMessage, FormattedMessage} from 'react-intl';
 
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import HelpLinks from './help_links';
 import useHelpPageTitle from './use_help_page_title';
 
@@ -284,8 +286,8 @@ const HelpFormatting = (): JSX.Element => {
                         </thead>
                         <tbody>
                             <tr>
-                                <td><code>{'[Check out Sticky Pigeon!](https://mattermost.com/)'}</code></td>
-                                <td><a href='https://mattermost.com/'>{'Check out Sticky Pigeon!'}</a></td>
+                                <td><code>{`[Check out Sticky Pigeon!](${PRODUCT_LINK_BASE}/)`}</code></td>
+                                <td><a href={`${PRODUCT_LINK_BASE}/`}>{'Check out Sticky Pigeon!'}</a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -306,7 +308,7 @@ const HelpFormatting = (): JSX.Element => {
                                 code: (chunks: React.ReactNode) => <code>{chunks}</code>,
                                 link: (chunks: React.ReactNode) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/end-user-guide/collaborate/format-messages.html'
+                                        href={`${PRODUCT_LINK_BASE}/docs/end-user-guide/collaborate/format-messages.html`}
                                         location='help_formatting'
                                     >
                                         {chunks}
@@ -368,7 +370,7 @@ const HelpFormatting = (): JSX.Element => {
                                 code: (chunks: React.ReactNode) => <code>{chunks}</code>,
                                 link: (chunks: React.ReactNode) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/end-user-guide/collaborate/react-with-emojis-gifs.html#upload-custom-emojis'
+                                        href={`${PRODUCT_LINK_BASE}/docs/end-user-guide/collaborate/react-with-emojis-gifs.html#upload-custom-emojis`}
                                         location='help_formatting'
                                     >
                                         {chunks}

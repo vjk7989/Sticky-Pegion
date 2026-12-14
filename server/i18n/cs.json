@@ -2357,7 +2357,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Překročen limit velikosti. Zkuste zvýšit nastavení maximální velikosti stránky. Další podrobnosti najdete na: https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
+    "translation": "Překročen limit velikosti. Zkuste zvýšit nastavení maximální velikosti stránky. Další podrobnosti najdete na: https://stickypigeon.example/docs/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded."
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
@@ -3820,7 +3820,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Zadaný kanál nebyl nalezen. Použijte prosím [identifikátor kanálu](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) k určení kanálů."
+    "translation": "Zadaný kanál nebyl nalezen. Použijte prosím [identifikátor kanálu](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) k určení kanálů."
   },
   {
     "id": "api.command_mute.name",
@@ -3949,7 +3949,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "Nelze najít kanál {{.Channel}}. K identifikaci kanálů prosím použijte [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)."
+    "translation": "Nelze najít kanál {{.Channel}}. K identifikaci kanálů prosím použijte [channel handle](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)."
   },
   {
     "id": "api.command_invite.permission.app_error",
@@ -4914,7 +4914,7 @@
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Nelze získat zkušební licenci, prosím zkuste to znovu nebo kontaktujte support@mattermost.com."
+    "translation": "Nelze získat zkušební licenci, prosím zkuste to znovu nebo kontaktujte support@stickypigeon.example."
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
@@ -6886,7 +6886,7 @@
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "Nebylo možné zpracovat požadavek kvůli omezením pro embargoované země. Zjistěte více v naší dokumentaci nebo se obraťte na legal@mattermost.com s dotazy ohledně exportních omezení."
+    "translation": "Nebylo možné zpracovat požadavek kvůli omezením pro embargoované země. Zjistěte více v naší dokumentaci nebo se obraťte na legal@stickypigeon.example s dotazy ohledně exportních omezení."
   },
   {
     "id": "api.payload.parse.error",
@@ -7598,7 +7598,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Nahrávání přes mmctl na cloudovou instanci není podporováno. Prosím, podívejte se na dokumentaci zde: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Nahrávání přes mmctl na cloudovou instanci není podporováno. Prosím, podívejte se na dokumentaci zde: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.getThreadsForUser.bad_only_params",
@@ -11132,7 +11132,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Obraťte se na odborníka Sticky Pigeon</a>, který vám pomůže s plány a možnostmi obnovení."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Obraťte se na odborníka Sticky Pigeon</a>, který vám pomůže s plány a možnostmi obnovení."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -11184,15 +11184,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Funkce trvalého smazání kanálu není povolena. Pro použití tohoto příkazu musí být ServiceSettings.EnableAPIChannelDeletion nastaveno na true. Další informace naleznete na https://mattermost.com/pl/environment-configuration-settings"
+    "translation": "Funkce trvalého smazání kanálu není povolena. Pro použití tohoto příkazu musí být ServiceSettings.EnableAPIChannelDeletion nastaveno na true. Další informace naleznete na https://stickypigeon.example/pl/environment-configuration-settings"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Funkce trvalého smazání týmu není povolena. Pro použití tohoto příkazu musí být ServiceSettings.EnableAPITeamDeletion nastaveno na true. Další informace naleznete na https://mattermost.com/pl/environment-configuration-settings."
+    "translation": "Funkce trvalého smazání týmu není povolena. Pro použití tohoto příkazu musí být ServiceSettings.EnableAPITeamDeletion nastaveno na true. Další informace naleznete na https://stickypigeon.example/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Funkce trvalého smazání uživatele není povolena. Pro použití tohoto příkazu musí být ServiceSettings.EnableAPIUserDeletion nastaveno na true. Další informace naleznete na https://mattermost.com/pl/environment-configuration-settings."
+    "translation": "Funkce trvalého smazání uživatele není povolena. Pro použití tohoto příkazu musí být ServiceSettings.EnableAPIUserDeletion nastaveno na true. Další informace naleznete na https://stickypigeon.example/pl/environment-configuration-settings."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -16320,7 +16320,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Naplánujte postupnou aktualizaci na podporované vydání s rozšířenou podporou nebo na nejnovější vydání. Podporované verze jsou uvedeny na https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Naplánujte postupnou aktualizaci na podporované vydání s rozšířenou podporou nebo na nejnovější vydání. Podporované verze jsou uvedeny na https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

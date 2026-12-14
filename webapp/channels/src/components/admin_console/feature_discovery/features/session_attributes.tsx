@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import GroupsSVG from './images/groups_svg';
 
@@ -23,7 +23,7 @@ const SessionAttributesFeatureDiscovery: React.FC = () => {
                 id: 'admin.session_attributes_feature_discovery.desc',
                 defaultMessage: 'Define and tune session attributes such as network status, client type, and device posture for use in attribute-based access control policies.',
             })}
-            learnMoreURL='https://docs.mattermost.com/administration-guide/manage/admin/attribute-based-access-control.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/administration-guide/manage/admin/attribute-based-access-control.html`}
             featureDiscoveryImage={
                 <GroupsSVG
                     width={294}

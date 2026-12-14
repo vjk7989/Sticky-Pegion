@@ -40,7 +40,7 @@ import TeamAnalytics from 'components/analytics/team_analytics';
 import {searchableStrings as teamAnalyticsSearchableStrings} from 'components/analytics/team_analytics/team_analytics';
 import ExternalLink from 'components/external_link';
 
-import {AboutLinks, CacheTypes, Constants, DeveloperLinks, DocLinks, LicenseSkus} from 'utils/constants';
+import {AboutLinks, CacheTypes, Constants, DeveloperLinks, DocLinks, LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 import {ID_PATH_PATTERN} from 'utils/path';
 import {getSiteURL} from 'utils/url';
 
@@ -2438,7 +2438,7 @@ const AdminDefinition: AdminDefinitionType = {
                                 link: (msg: string) => (
                                     <ExternalLink
                                         location='admin_console'
-                                        href='https://mattermost.com/pl/default-allow-untrusted-internal-connections'
+                                        href={`${PRODUCT_LINK_BASE}/pl/default-allow-untrusted-internal-connections`}
                                     >
                                         {msg}
                                     </ExternalLink>
@@ -2525,7 +2525,7 @@ const AdminDefinition: AdminDefinitionType = {
                                     featureName: 'intune_mam',
                                     title: defineMessage({id: 'admin.intune_feature_discovery.title', defaultMessage: 'Protect mobile data with Microsoft Intune App Protection Policies (MAM) and Entra ID authentication'}),
                                     description: defineMessage({id: 'admin.intune_feature_discovery.description', defaultMessage: 'With Sticky Pigeon Enterprise Advanced, you can enable Microsoft Intune Mobile Application Management (MAM) to enforce App Protection Policies (APP) on Sticky Pigeon Mobile. Users sign in with Microsoft Entra ID (Azure AD), and Intune MAM applies data protection, selective wipe, and compliance policies on supported iOS devices.'}),
-                                    learnMoreURL: 'https://docs.mattermost.com/deployment-guide/mobile/configure-microsoft-intune-mam.html',
+                                    learnMoreURL: `${PRODUCT_LINK_BASE}/docs/deployment-guide/mobile/configure-microsoft-intune-mam.html`,
                                     svgImage: IntuneMAMSvg,
                                 },
                             },
@@ -2606,7 +2606,7 @@ const AdminDefinition: AdminDefinitionType = {
                                     featureName: 'mobile_ephemeral_mode',
                                     title: defineMessage({id: 'admin.mobileSecurity.ephemeralMode_feature_discovery.title', defaultMessage: 'Control mobile data persistence with Mobile Ephemeral Mode'}),
                                     description: defineMessage({id: 'admin.mobileSecurity.ephemeralMode_feature_discovery.description', defaultMessage: 'With Sticky Pigeon Enterprise Advanced, you can enable Mobile Ephemeral Mode to enforce data persistence policies on mobile devices. Configure disconnection timeouts, offline data retention, and automatic cache cleanup.'}),
-                                    learnMoreURL: 'https://docs.mattermost.com/configure/environment-configuration-settings.html#mobile-security',
+                                    learnMoreURL: `${PRODUCT_LINK_BASE}/docs/configure/environment-configuration-settings.html#mobile-security`,
                                 },
                             },
                             isHidden: it.configIsFalse('FeatureFlags', 'MobileEphemeralMode'),
@@ -2892,7 +2892,7 @@ const AdminDefinition: AdminDefinitionType = {
                             type: 'dropdown',
                             key: 'SupportSettings.ReportAProblemType',
                             label: defineMessage({id: 'admin.support.reportAProblemTypeTitle', defaultMessage: 'Report a Problem:'}),
-                            help_text: defineMessage({id: 'admin.support.reportAProblemTypeDescriptionUnlicensed', defaultMessage: 'By default, selecting "Report a Problem" from the help menu opens the [Sticky Pigeon troubleshooting forums](https://mattermost.com/pl/report_a_problem_unlicensed). You may provide a custom URL or email address for end user support by choosing "Custom link" or "Email address". "Hide link" removes the "Report a Problem" option from the app.'}),
+                            help_text: defineMessage({id: 'admin.support.reportAProblemTypeDescriptionUnlicensed', defaultMessage: 'By default, selecting "Report a Problem" from the help menu opens the [Sticky Pigeon troubleshooting forums](https://stickypigeon.example/pl/report_a_problem_unlicensed). You may provide a custom URL or email address for end user support by choosing "Custom link" or "Email address". "Hide link" removes the "Report a Problem" option from the app.'}),
                             help_text_markdown: true,
                             isDisabled: it.not(it.userHasWritePermissionOnResource(RESOURCE_KEYS.SITE.CUSTOMIZATION)),
                             isHidden: it.any(
@@ -3640,7 +3640,7 @@ const AdminDefinition: AdminDefinitionType = {
                                         linkKnownIssues: (msg: string) => (
                                             <ExternalLink
                                                 location='admin_console'
-                                                href='https://support.mattermost.com/hc/en-us/articles/4413183568276'
+                                                href={`${PRODUCT_LINK_BASE}/support/hc/en-us/articles/4413183568276`}
                                             >
                                                 {msg}
                                             </ExternalLink>
@@ -3648,7 +3648,7 @@ const AdminDefinition: AdminDefinitionType = {
                                         linkCommunityChannel: (msg: string) => (
                                             <ExternalLink
                                                 location='admin_console'
-                                                href='https://community-daily.mattermost.com/core/channels/folded-reply-threads'
+                                                href={`${PRODUCT_LINK_BASE}/community-daily/core/channels/folded-reply-threads`}
                                             >
                                                 {msg}
                                             </ExternalLink>
@@ -3739,7 +3739,7 @@ const AdminDefinition: AdminDefinitionType = {
                                         link: (msg: string) => (
                                             <ExternalLink
                                                 location='admin_console'
-                                                href='https://mattermost.com/pl/message-priority/'
+                                                href={`${PRODUCT_LINK_BASE}/pl/message-priority/`}
                                             >
                                                 {msg}
                                             </ExternalLink>
@@ -3757,7 +3757,7 @@ const AdminDefinition: AdminDefinitionType = {
                                         link: (msg: string) => (
                                             <ExternalLink
                                                 location='admin_console'
-                                                href='https://mattermost.com/pl/message-priority/'
+                                                href={`${PRODUCT_LINK_BASE}/pl/message-priority/`}
                                             >
                                                 {msg}
                                             </ExternalLink>
@@ -3776,7 +3776,7 @@ const AdminDefinition: AdminDefinitionType = {
                                         link: (msg: string) => (
                                             <ExternalLink
                                                 location='admin_console'
-                                                href='https://mattermost.com/pl/message-priority/'
+                                                href={`${PRODUCT_LINK_BASE}/pl/message-priority/`}
                                             >
                                                 {msg}
                                             </ExternalLink>
@@ -3798,7 +3798,7 @@ const AdminDefinition: AdminDefinitionType = {
                                         link: (msg: string) => (
                                             <ExternalLink
                                                 location='admin_console'
-                                                href='https://mattermost.com/pl/message-priority/'
+                                                href={`${PRODUCT_LINK_BASE}/pl/message-priority/`}
                                             >
                                                 {msg}
                                             </ExternalLink>
@@ -3821,7 +3821,7 @@ const AdminDefinition: AdminDefinitionType = {
                                         link: (msg: string) => (
                                             <ExternalLink
                                                 location='admin_console'
-                                                href='https://mattermost.com/pl/message-priority/'
+                                                href={`${PRODUCT_LINK_BASE}/pl/message-priority/`}
                                             >
                                                 {msg}
                                             </ExternalLink>
@@ -3843,7 +3843,7 @@ const AdminDefinition: AdminDefinitionType = {
                                         link: (msg: string) => (
                                             <ExternalLink
                                                 location='admin_console'
-                                                href='https://mattermost.com/pl/message-priority/'
+                                                href={`${PRODUCT_LINK_BASE}/pl/message-priority/`}
                                             >
                                                 {msg}
                                             </ExternalLink>
@@ -3871,7 +3871,7 @@ const AdminDefinition: AdminDefinitionType = {
                                     featureName: 'burn_on_read',
                                     title: defineMessage({id: 'admin.burn_on_read_feature_discovery.title', defaultMessage: 'Send burn-on-read messages that are automatically deleted after being read'}),
                                     description: defineMessage({id: 'admin.burn_on_read_feature_discovery.description', defaultMessage: 'With Sticky Pigeon Enterprise Advanced, users can send transient messages that are automatically deleted a fixed time after they are read by a recipient.'}),
-                                    learnMoreURL: 'https://docs.mattermost.com/end-user-guide/collaborate/send-messages.html#send-burn-on-read-messages',
+                                    learnMoreURL: `${PRODUCT_LINK_BASE}/docs/end-user-guide/collaborate/send-messages.html#send-burn-on-read-messages`,
                                     svgImage: BurnOnReadSVG,
                                 },
                             },
@@ -4723,7 +4723,7 @@ const AdminDefinition: AdminDefinitionType = {
                                 link: (msg: string) => (
                                     <ExternalLink
                                         location='admin_console'
-                                        href='http://docs.mattermost.com/deployment/sso-saml.html'
+                                        href={`${PRODUCT_LINK_BASE}/docs/deployment/sso-saml.html`}
                                     >
                                         {msg}
                                     </ExternalLink>
@@ -6155,7 +6155,7 @@ const AdminDefinition: AdminDefinitionType = {
                             help_text: defineMessage({id: 'admin.service.outgoingOAuthConnectionsDesc', defaultMessage: 'When true, outgoing webhooks and slash commands will use the configured OAuth connections to authenticate with third party services. See <link>documentation</link> to learn more.'}),
                             help_text_values: {
                                 link: (text: string) => (
-                                    <a href='https://mattermost.com/pl/outgoing-oauth-connections'>{text}</a>
+                                    <a href={`${PRODUCT_LINK_BASE}/pl/outgoing-oauth-connections`}>{text}</a>
                                 ),
                             },
                             help_text_markdown: false,
@@ -6345,7 +6345,7 @@ const AdminDefinition: AdminDefinitionType = {
                                 linkDocumentation: (msg: string) => (
                                     <ExternalLink
                                         location='admin_console'
-                                        href='https://mattermost.com/pl/default-bot-accounts'
+                                        href={`${PRODUCT_LINK_BASE}/pl/default-bot-accounts`}
                                     >
                                         {msg}
                                     </ExternalLink>

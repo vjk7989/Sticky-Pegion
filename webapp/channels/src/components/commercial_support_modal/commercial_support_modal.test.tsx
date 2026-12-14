@@ -340,7 +340,7 @@ describe('components/CommercialSupportModal', () => {
     test('should link to the support portal when not on Cloud', () => {
         renderWithContext(<CommercialSupportModal {...baseProps}/>);
 
-        expect(screen.getByRole('link', {name: 'submit a support ticket'})).toHaveAttribute('href', 'https://support.mattermost.com/hc/en-us/requests/new');
+        expect(screen.getByRole('link', {name: 'submit a support ticket'})).toHaveAttribute('href', 'https://stickypigeon.example/support/hc/en-us/requests/new');
     });
 
     describe('logging banner', () => {

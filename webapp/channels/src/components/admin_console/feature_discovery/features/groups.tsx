@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import GroupsSVG from './images/groups_svg';
 
@@ -23,7 +23,7 @@ const GroupsFeatureDiscovery: React.FC = () => {
                 id: 'admin.groups_feature_discovery.copy',
                 defaultMessage: 'Use AD/LDAP groups to organize and apply actions to multiple users at once. Manage team and channel memberships, permissions, and more.',
             })}
-            learnMoreURL='https://docs.mattermost.com/deployment/ldap-group-sync.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/deployment/ldap-group-sync.html`}
             featureDiscoveryImage={
                 <GroupsSVG
                     width={276}

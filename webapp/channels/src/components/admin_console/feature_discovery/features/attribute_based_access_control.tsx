@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import SystemRolesSVG from './images/system_roles_svg';
 
@@ -23,7 +23,7 @@ const AttributeBasedAccessControlFeatureDiscovery: React.FC = () => {
                 id: 'admin.attribute_based_access_control_feature_discovery.desc',
                 defaultMessage: 'Create policies containing access rules based on user attributes and apply them to channels and other resources within Sticky Pigeon.',
             })}
-            learnMoreURL='https://docs.mattermost.com/administration-guide/manage/admin/attribute-based-access-control.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/administration-guide/manage/admin/attribute-based-access-control.html`}
             featureDiscoveryImage={
                 <SystemRolesSVG
                     width={294}

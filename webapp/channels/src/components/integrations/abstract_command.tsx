@@ -17,7 +17,7 @@ import FormError from 'components/form_error';
 import LocalizedPlaceholderInput from 'components/localized_placeholder_input';
 import SpinnerButton from 'components/spinner_button';
 
-import {Constants, DeveloperLinks} from 'utils/constants';
+import {Constants, DeveloperLinks, PRODUCT_LINK_BASE} from 'utils/constants';
 import * as Utils from 'utils/utils';
 
 import OAuthConnectionAudienceInput from './outgoing_oauth_connections/oauth_connection_audience_input';
@@ -546,7 +546,7 @@ export default class AbstractCommand extends React.PureComponent<Props, State> {
                                         defaultMessage={'You can connect commands to <link>outgoing OAuth connections</link>.'}
                                         values={{
                                             link: (text) => (
-                                                <a href='https://mattermost.com/pl/outgoing-oauth-connections'>{text}</a>
+                                                <a href={`${PRODUCT_LINK_BASE}/pl/outgoing-oauth-connections`}>{text}</a>
                                             ),
                                         }}
                                     />

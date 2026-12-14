@@ -9,6 +9,8 @@ import {GenericModal} from '@mattermost/components';
 
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 export default function ReactionLimitReachedModal(props: {isAdmin: boolean; onExited: () => void}) {
     const body = props.isAdmin ? (
         <FormattedMessage
@@ -18,7 +20,7 @@ export default function ReactionLimitReachedModal(props: {isAdmin: boolean; onEx
                 link: (msg: React.ReactNode) => (
                     <ExternalLink
                         location='reaction_limit_reached_modal'
-                        href='https://mattermost.com/pl/configure-unique-emoji-reaction-limit'
+                        href={`${PRODUCT_LINK_BASE}/pl/configure-unique-emoji-reaction-limit`}
                     >
                         {msg}
                     </ExternalLink>

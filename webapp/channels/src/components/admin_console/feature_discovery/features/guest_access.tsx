@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import GuestAccessSVG from './images/guest_access_svg';
 
@@ -23,7 +23,7 @@ const GuestAccessFeatureDiscovery: React.FC = () => {
                 id: 'admin.guest_access_feature_discovery.copy',
                 defaultMessage: 'Collaborate with users outside of your organization while tightly controlling their access to channels and team members.',
             })}
-            learnMoreURL='https://docs.mattermost.com/deployment/guest-accounts.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/deployment/guest-accounts.html`}
             featureDiscoveryImage={<GuestAccessSVG/>}
         />
     );

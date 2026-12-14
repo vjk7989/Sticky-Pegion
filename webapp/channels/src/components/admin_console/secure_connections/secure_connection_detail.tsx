@@ -29,6 +29,7 @@ import AdminHeader from 'components/widgets/admin_console/admin_header';
 import AdminPanel from 'components/widgets/admin_console/admin_panel';
 
 import {getChannelIconComponent} from 'utils/channel_utils';
+import {PRODUCT_LINK_BASE} from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
 
@@ -158,7 +159,7 @@ export default function SecureConnectionDetail(props: Props) {
                                         values={{
                                             link: (
                                                 <ExternalLink
-                                                    href='https://mattermost.com/pl/connected-workspaces-destination'
+                                                    href={`${PRODUCT_LINK_BASE}/pl/connected-workspaces-destination`}
                                                     location='secure_connection_detail'
                                                 >
                                                     <FormattedMessage

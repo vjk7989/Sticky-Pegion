@@ -621,7 +621,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "Impossibile trovare il canale {{.Channel}}. Usare [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) per identificare i canali."
+    "translation": "Impossibile trovare il canale {{.Channel}}. Usare [channel handle](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) per identificare i canali."
   },
   {
     "id": "api.command_invite.desc",
@@ -757,7 +757,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "Impossibile trovare il canale {{.Channel}}. Usare [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) per identificare i canali."
+    "translation": "Impossibile trovare il canale {{.Channel}}. Usare [channel handle](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) per identificare i canali."
   },
   {
     "id": "api.command_mute.hint",
@@ -769,7 +769,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Impossibile trovare il canale specificato. Usare [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) per identificare i canali."
+    "translation": "Impossibile trovare il canale specificato. Usare [channel handle](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) per identificare i canali."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -4653,7 +4653,7 @@
   },
   {
     "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} disattivato. Hanno gestito questi account bot che adesso sono disattivati.\n\n{{.BotNames}}{{else}}{{.UserName}} disattivato. Hanno gestito {{.NumBots}} account bot che sono stati disattivati, inclusi i seguenti:\n\n{{.BotNames}}{{end}}Puoi impossessarti di ciascuno di questi bot attivandoli in **Integrazioni > Account Bot** e creando nuovi token per il bot.\n\nPer ulteriori informazioni, vedere la [documentazione](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} disattivato. Hanno gestito i sequenti account bot che sono ancora attivi.\n\n{{.BotNames}}\n{{else}}{{.UserName}} disattivato. Hanno gestito {{.NumBots}} account bot che sono ancora attivi, inclusi i seguenti:\n\n{{.BotNames}}{{end}} Si raccomanda caldamente di impossessarsi di ciascuno di questi bot riattivandoli in **Integrazioni > Account Bot** e creando nuovi token per i bot.\n\nPer ulteriori informazioni, vedere la [documentazione](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nSe desideri che gli account bot siano disattivati automaticamente dopo la disattivazione dell'utente, impostare “Disattiva gli account bot dopo la disattivazione dell'utente” nella *Console di Sistema > Integrazioni > Account Bot** a vero.{{end}}"
+    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} disattivato. Hanno gestito questi account bot che adesso sono disattivati.\n\n{{.BotNames}}{{else}}{{.UserName}} disattivato. Hanno gestito {{.NumBots}} account bot che sono stati disattivati, inclusi i seguenti:\n\n{{.BotNames}}{{end}}Puoi impossessarti di ciascuno di questi bot attivandoli in **Integrazioni > Account Bot** e creando nuovi token per il bot.\n\nPer ulteriori informazioni, vedere la [documentazione](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} disattivato. Hanno gestito i sequenti account bot che sono ancora attivi.\n\n{{.BotNames}}\n{{else}}{{.UserName}} disattivato. Hanno gestito {{.NumBots}} account bot che sono ancora attivi, inclusi i seguenti:\n\n{{.BotNames}}{{end}} Si raccomanda caldamente di impossessarsi di ciascuno di questi bot riattivandoli in **Integrazioni > Account Bot** e creando nuovi token per i bot.\n\nPer ulteriori informazioni, vedere la [documentazione](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nSe desideri che gli account bot siano disattivati automaticamente dopo la disattivazione dell'utente, impostare “Disattiva gli account bot dopo la disattivazione dell'utente” nella *Console di Sistema > Integrazioni > Account Bot** a vero.{{end}}"
   },
   {
     "id": "app.channel.get_channels.not_found.app_error",
@@ -4745,7 +4745,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Limite Dimensione Superato. Controllare [dimensione massima pagina](https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
+    "translation": "Limite Dimensione Superato. Controllare [dimensione massima pagina](https://stickypigeon.example/docs/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
   },
   {
     "id": "group_not_associated_to_synced_team",
@@ -4825,7 +4825,7 @@
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Impossibile ottenere una licenza di prova, per favore riprovare o contattare support@mattermost.com."
+    "translation": "Impossibile ottenere una licenza di prova, per favore riprovare o contattare support@stickypigeon.example."
   },
   {
     "id": "api.admin.saml.failure_parse_idp_certificate.app_error",
@@ -7756,7 +7756,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Parla con un esperto Sticky Pigeon</a> per assistenza su piani e opzioni di rinnovo."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Parla con un esperto Sticky Pigeon</a> per assistenza su piani e opzioni di rinnovo."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -7888,15 +7888,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "La funzionalità di eliminazione definitiva dei canali non è abilitata. ServiceSettings.EnableAPIChannelDeletion deve essere impostato su true per usare questo comando. Vedi https://mattermost.com/pl/environment-configuration-settings per maggiori informazioni"
+    "translation": "La funzionalità di eliminazione definitiva dei canali non è abilitata. ServiceSettings.EnableAPIChannelDeletion deve essere impostato su true per usare questo comando. Vedi https://stickypigeon.example/pl/environment-configuration-settings per maggiori informazioni"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "La funzionalità di eliminazione definitiva delle squadre non è abilitata. ServiceSettings.EnableAPITeamDeletion deve essere impostato su true per usare questo comando. Vedi https://mattermost.com/pl/environment-configuration-settings per maggiori informazioni."
+    "translation": "La funzionalità di eliminazione definitiva delle squadre non è abilitata. ServiceSettings.EnableAPITeamDeletion deve essere impostato su true per usare questo comando. Vedi https://stickypigeon.example/pl/environment-configuration-settings per maggiori informazioni."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "La funzionalità di eliminazione definitiva degli utenti non è abilitata. ServiceSettings.EnableAPIUserDeletion deve essere impostato su true per usare questo comando. Vedi https://mattermost.com/pl/environment-configuration-settings per maggiori informazioni."
+    "translation": "La funzionalità di eliminazione definitiva degli utenti non è abilitata. ServiceSettings.EnableAPIUserDeletion deve essere impostato su true per usare questo comando. Vedi https://stickypigeon.example/pl/environment-configuration-settings per maggiori informazioni."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -12668,7 +12668,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Il caricamento tramite mmctl su un'istanza Cloud non è supportato. Consulta la documentazione qui: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Il caricamento tramite mmctl su un'istanza Cloud non è supportato. Consulta la documentazione qui: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -12756,11 +12756,11 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Impossibile applicare la nuova licenza di prova perché il tuo spazio di lavoro ha già applicato una licenza di prova. Se desideri estendere il tuo periodo di prova, [contatta il nostro team commerciale](https://mattermost.com/contact-us/)."
+    "translation": "Impossibile applicare la nuova licenza di prova perché il tuo spazio di lavoro ha già applicato una licenza di prova. Se desideri estendere il tuo periodo di prova, [contatta il nostro team commerciale](https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "Non è stato possibile elaborare la richiesta a causa delle limitazioni per i paesi sotto embargo. [Scopri di più nella nostra documentazione](https://mattermost.com/pl/limitations-for-embargoed-countries), oppure scrivi a legal@mattermost.com per domande sulle limitazioni all'esportazione."
+    "translation": "Non è stato possibile elaborare la richiesta a causa delle limitazioni per i paesi sotto embargo. [Scopri di più nella nostra documentazione](https://stickypigeon.example/pl/limitations-for-embargoed-countries), oppure scrivi a legal@stickypigeon.example per domande sulle limitazioni all'esportazione."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -16286,7 +16286,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Pianifica un aggiornamento graduale a una versione con supporto esteso supportata o all'ultima versione. Le versioni supportate sono elencate su https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Pianifica un aggiornamento graduale a una versione con supporto esteso supportata o all'ultima versione. Le versioni supportate sono elencate su https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

@@ -11,7 +11,7 @@ import {memoizeResult} from 'mattermost-redux/utils/helpers';
 import ExternalLink from 'components/external_link';
 import AdminPanel from 'components/widgets/admin_console/admin_panel';
 
-import Constants from 'utils/constants';
+import Constants, {PRODUCT_LINK_BASE} from 'utils/constants';
 
 import SystemRolePermission from './system_role_permission';
 import type {PermissionsToUpdate, PermissionToUpdate, SystemSection} from './types';
@@ -214,7 +214,7 @@ export default class SystemRolePermissions extends React.PureComponent<Props, St
                             values={{
                                 a: (chunks) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/welcome/manage-custom-groups.html'
+                                        href={`${PRODUCT_LINK_BASE}/docs/welcome/manage-custom-groups.html`}
                                         location='adminConsoleSystemRoles'
                                     >
                                         {chunks}
@@ -253,7 +253,7 @@ export default class SystemRolePermissions extends React.PureComponent<Props, St
                             values={{
                                 a: (chunks) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/administration-guide/onboard/connected-workspaces.html'
+                                        href={`${PRODUCT_LINK_BASE}/docs/administration-guide/onboard/connected-workspaces.html`}
                                         location='adminConsoleSystemRoles'
                                     >
                                         {chunks}

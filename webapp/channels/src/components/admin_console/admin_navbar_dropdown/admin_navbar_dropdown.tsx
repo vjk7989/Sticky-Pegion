@@ -20,7 +20,7 @@ import AboutBuildModal from 'components/about_build_modal';
 import CommercialSupportModal from 'components/commercial_support_modal';
 import * as Menu from 'components/menu';
 
-import {ModalIdentifiers} from 'utils/constants';
+import {ModalIdentifiers, PRODUCT_LINK_BASE} from 'utils/constants';
 import {filterAndSortTeamsByDisplayName} from 'utils/team_utils';
 
 import type {GlobalState} from 'types/store';
@@ -68,8 +68,8 @@ const AdminNavbarDropdown = (firstItemFocusProps: Menu.FirstMenuItemProps) => {
     }, [dispatch]);
 
     const adminGuideLink = isCloud ?
-        'https://docs.mattermost.com/guides/administration.html#cloud-workspace-management' :
-        'https://docs.mattermost.com/guides/administration.html';
+        `${PRODUCT_LINK_BASE}/docs/guides/administration.html#cloud-workspace-management` :
+        `${PRODUCT_LINK_BASE}/docs/guides/administration.html`;
 
     const commercialSupportLabels = (
         <FormattedMessage
@@ -139,7 +139,7 @@ const AdminNavbarDropdown = (firstItemFocusProps: Menu.FirstMenuItemProps) => {
             />
             <Menu.ItemExternalLink
                 id='adminConsoleTroubleshootingForum'
-                href='https://forum.mattermost.com/t/how-to-use-the-troubleshooting-forum/150'
+                href={`${PRODUCT_LINK_BASE}/forum/t/how-to-use-the-troubleshooting-forum/150`}
                 location='admin_navbar_dropdown'
                 showOpenInNewIcon={true}
                 labels={
@@ -158,7 +158,7 @@ const AdminNavbarDropdown = (firstItemFocusProps: Menu.FirstMenuItemProps) => {
             ) : (
                 <Menu.ItemExternalLink
                     id='adminConsoleCommercialSupport'
-                    href='https://mattermost.com/support/'
+                    href={`${PRODUCT_LINK_BASE}/support/`}
                     location='admin_navbar_dropdown'
                     showOpenInNewIcon={true}
                     labels={commercialSupportLabels}

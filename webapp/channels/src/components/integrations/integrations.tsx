@@ -19,6 +19,7 @@ import ExternalLink from 'components/external_link';
 import SystemPermissionGate from 'components/permissions_gates/system_permission_gate';
 import TeamPermissionGate from 'components/permissions_gates/team_permission_gate';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
 import * as Utils from 'utils/utils';
 
 import IntegrationOption from './integration_option';
@@ -268,7 +269,7 @@ export default class Integrations extends React.PureComponent <Props> {
                         values={{
                             appDirectory: (
                                 <ExternalLink
-                                    href='https://mattermost.com/marketplace'
+                                    href={`${PRODUCT_LINK_BASE}/marketplace`}
                                     location='integrations'
                                 >
                                     <FormattedMessage

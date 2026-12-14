@@ -15,7 +15,7 @@ import {isAnonymousURLEnabled} from 'selectors/config';
 
 import ExternalLink from 'components/external_link';
 
-import Constants from 'utils/constants';
+import Constants, {PRODUCT_LINK_BASE} from 'utils/constants';
 import {cleanUpUrlable} from 'utils/url';
 
 import DisplayNameStep from './display_name_step';
@@ -191,7 +191,7 @@ export default function CreateTeamForm({step, state: parentState, updateParent, 
                             values={{
                                 link: (msg: React.ReactNode) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/help/getting-started/creating-teams.html#team-url'
+                                        href={`${PRODUCT_LINK_BASE}/docs/help/getting-started/creating-teams.html#team-url`}
                                         location='team_url'
                                     >
                                         {msg}

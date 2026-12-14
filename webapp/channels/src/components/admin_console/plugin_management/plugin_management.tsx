@@ -22,7 +22,7 @@ import LoadingScreen from 'components/loading_screen';
 
 import {isUnlicensedAddOn} from 'utils/addons';
 import {appsPluginID} from 'utils/apps';
-import {DeveloperLinks} from 'utils/constants';
+import {DeveloperLinks, PRODUCT_LINK_BASE} from 'utils/constants';
 import {injectIntl} from 'utils/inject_intl';
 import type {WrappedComponentProps} from 'utils/inject_intl';
 import * as Utils from 'utils/utils';
@@ -1453,7 +1453,7 @@ export class PluginManagement extends OLDAdminSettings<Props, State> {
                                             values={{
                                                 link: (msg: React.ReactNode) => (
                                                     <ExternalLink
-                                                        href='https://mattermost.com/pl/default-mattermost-marketplace.html'
+                                                        href={`${PRODUCT_LINK_BASE}/pl/default-mattermost-marketplace.html`}
                                                         location='plugin_management'
                                                     >
                                                         {msg}

@@ -628,7 +628,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "Kan het kanaal {{.Channel}} niet vinden. Gebruik de [kanaalaanduiding](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) om kanalen aan te duiden."
+    "translation": "Kan het kanaal {{.Channel}} niet vinden. Gebruik de [kanaalaanduiding](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) om kanalen aan te duiden."
   },
   {
     "id": "api.command_invite.desc",
@@ -664,7 +664,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "Kan het kanaal{{.Channel}} niet vinden. Gebruik de [kanaalaanduiding](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) om kanalen aan te duiden."
+    "translation": "Kan het kanaal{{.Channel}} niet vinden. Gebruik de [kanaalaanduiding](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) om kanalen aan te duiden."
   },
   {
     "id": "api.command_invite.success",
@@ -775,7 +775,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "Kan het kanaal {{.Channel}} niet vinden. Gebruik de [kanaalaanduiding](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) om kanalen aan te duiden."
+    "translation": "Kan het kanaal {{.Channel}} niet vinden. Gebruik de [kanaalaanduiding](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) om kanalen aan te duiden."
   },
   {
     "id": "api.command_mute.hint",
@@ -787,7 +787,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Kan het opgegeven kanaal niet vinden. Gebruik de [kanaalaanduiding](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) om kanalen aan te duiden."
+    "translation": "Kan het opgegeven kanaal niet vinden. Gebruik de [kanaalaanduiding](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) om kanalen aan te duiden."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -4356,7 +4356,7 @@
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Fout bij het ophalen van de proeflicentie, probeer opnieuw of neem contact op met support@mattermost.com."
+    "translation": "Fout bij het ophalen van de proeflicentie, probeer opnieuw of neem contact op met support@stickypigeon.example."
   },
   {
     "id": "api.license.request-trial.bad-request",
@@ -4636,7 +4636,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Grootte-limiet overschreden. Probeer je instelling voor maximale paginagrootte te verhogen. Kijk op https://docs.mattermost.com/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded voor meer informatie."
+    "translation": "Grootte-limiet overschreden. Probeer je instelling voor maximale paginagrootte te verhogen. Kijk op https://stickypigeon.example/docs/onboard/ad-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded voor meer informatie."
   },
   {
     "id": "ent.id_loaded.license_disable.app_error",
@@ -4988,7 +4988,7 @@
   },
   {
     "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} werden uitgeschakeld. Ze beheerden volgende bot accouts die nu uitgeschakeld zijn.\n\n{{.BotNames}}{{else}}{{.UserName}} werden uitgeschakeld. Zij beheerden {{.NumBots}} volgende bot accouts die nu uitgeschakeld zijn :\n\n{{.BotNames}}{{end}} Je kan eigenaar worden van elke bot door deze in te schakelen bij **Integratie> Bot Accounts** en nieuwe tokens te generen voor de bot.\n\nVoor verdere informatie, bekijk onze [documentatie](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} werd uitgeschakeld. Ze beheerden volgende bot accounts die nog steeds actief zijn.\n\n{{.BotNames}}\n{{else}}{{.UserName}} werd uitgeschakeld. Ze beheerden {{.NumBots}} volgende bot accounts die nog steeds actief zijn:\n\n{{.BotNames}}{{end}} We raden ten stelligste aan dat je eigenaar wordt van elke bot door deze opnieuw in te schakelen bij **Integraties > Bot Accounts** en nieuwe tokens aan te maken voor de bot.\n\nVoor verdere informatie, bekijk onze [documentatie](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nAls je automatisch bot accounts wil uitschakelen als je een gebruiker deactiveert, stel dan “Schakel bot accounts uit na gebruikersdeactivatie. in bij **Systeem console > Integratie's > Bot Accounts** .{{end}}"
+    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} werden uitgeschakeld. Ze beheerden volgende bot accouts die nu uitgeschakeld zijn.\n\n{{.BotNames}}{{else}}{{.UserName}} werden uitgeschakeld. Zij beheerden {{.NumBots}} volgende bot accouts die nu uitgeschakeld zijn :\n\n{{.BotNames}}{{end}} Je kan eigenaar worden van elke bot door deze in te schakelen bij **Integratie> Bot Accounts** en nieuwe tokens te generen voor de bot.\n\nVoor verdere informatie, bekijk onze [documentatie](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} werd uitgeschakeld. Ze beheerden volgende bot accounts die nog steeds actief zijn.\n\n{{.BotNames}}\n{{else}}{{.UserName}} werd uitgeschakeld. Ze beheerden {{.NumBots}} volgende bot accounts die nog steeds actief zijn:\n\n{{.BotNames}}{{end}} We raden ten stelligste aan dat je eigenaar wordt van elke bot door deze opnieuw in te schakelen bij **Integraties > Bot Accounts** en nieuwe tokens aan te maken voor de bot.\n\nVoor verdere informatie, bekijk onze [documentatie](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nAls je automatisch bot accounts wil uitschakelen als je een gebruiker deactiveert, stel dan “Schakel bot accounts uit na gebruikersdeactivatie. in bij **Systeem console > Integratie's > Bot Accounts** .{{end}}"
   },
   {
     "id": "app.bot.createbot.internal_error",
@@ -7683,7 +7683,7 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Het is niet gelukt om een nieuwe proeflicentie toe te passen omdat je werkruimte al een proeflicentie heeft. Als je je proefperiode wilt verlengen, neem dan [contact op met ons verkoopteam](https://mattermost.com/contact-us/)."
+    "translation": "Het is niet gelukt om een nieuwe proeflicentie toe te passen omdat je werkruimte al een proeflicentie heeft. Als je je proefperiode wilt verlengen, neem dan [contact op met ons verkoopteam](https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -7979,7 +7979,7 @@
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "We konden het verzoek niet verwerken vanwege beperkingen voor landen die onder een embargo vallen. [Meer informatie vind je in onze documentatie](https://mattermost.com/pl/limitations-for-embargoed-countries), of neem contact op met legal@mattermost.com voor vragen over exportbeperkingen."
+    "translation": "We konden het verzoek niet verwerken vanwege beperkingen voor landen die onder een embargo vallen. [Meer informatie vind je in onze documentatie](https://stickypigeon.example/pl/limitations-for-embargoed-countries), of neem contact op met legal@stickypigeon.example voor vragen over exportbeperkingen."
   },
   {
     "id": "api.getThreadsForUser.bad_only_params",
@@ -7991,7 +7991,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Uploaden via mmctl naar een Cloud instance wordt niet ondersteund. Raadpleeg de documentatie hier: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Uploaden via mmctl naar een Cloud instance wordt niet ondersteund. Raadpleeg de documentatie hier: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "model.config.is_valid.image_decoder_concurrency.app_error",
@@ -10381,15 +10381,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Permanente kanaalverwijdering is niet ingeschakeld. ServiceSettings.EnableAPIChannelDeletion moet op true staan om dit commando te kunnen gebruiken. Zie https://mattermost.com/pl/environment-configuration-settings voor meer informatie"
+    "translation": "Permanente kanaalverwijdering is niet ingeschakeld. ServiceSettings.EnableAPIChannelDeletion moet op true staan om dit commando te kunnen gebruiken. Zie https://stickypigeon.example/pl/environment-configuration-settings voor meer informatie"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "De permanente teamverwijderingsfunctie is niet ingeschakeld. ServiceSettings.EnableAPITeamDeletion moet op true staan om deze opdracht te kunnen gebruiken. Zie https://mattermost.com/pl/environment-configuration-settings voor meer informatie."
+    "translation": "De permanente teamverwijderingsfunctie is niet ingeschakeld. ServiceSettings.EnableAPITeamDeletion moet op true staan om deze opdracht te kunnen gebruiken. Zie https://stickypigeon.example/pl/environment-configuration-settings voor meer informatie."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "De permanente gebruikersverwijderingsfunctie is niet ingeschakeld. ServiceSettings.EnableAPIUserDeletion moet worden ingesteld op true om deze opdracht te gebruiken. Zie https://mattermost.com/pl/environment-configuration-settings voor meer informatie."
+    "translation": "De permanente gebruikersverwijderingsfunctie is niet ingeschakeld. ServiceSettings.EnableAPIUserDeletion moet worden ingesteld op true om deze opdracht te gebruiken. Zie https://stickypigeon.example/pl/environment-configuration-settings voor meer informatie."
   },
   {
     "id": "app.agents.get_agents.app_error",
@@ -11633,7 +11633,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Praat met een Sticky Pigeon expert</a> voor hulp met plannen en verlengingsopties."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Praat met een Sticky Pigeon expert</a> voor hulp met plannen en verlengingsopties."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -16277,7 +16277,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Plan een gefaseerde upgrade naar een ondersteunde release met verlengde ondersteuning (ESR) of naar de nieuwste release. De ondersteunde versies staan op https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Plan een gefaseerde upgrade naar een ondersteunde release met verlengde ondersteuning (ESR) of naar de nieuwste release. De ondersteunde versies staan op https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

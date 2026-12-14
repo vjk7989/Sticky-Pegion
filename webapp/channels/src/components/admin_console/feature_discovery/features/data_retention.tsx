@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import DataRetentionSVG from './images/data_retention_svg';
 
@@ -23,7 +23,7 @@ const DataRetentionFeatureDiscovery: React.FC = () => {
                 id: 'admin.data_retention_feature_discovery.copy',
                 defaultMessage: 'Hold on to your data only as long as you need to. Create data retention jobs for select channels and teams to automatically delete disposable data.',
             })}
-            learnMoreURL='https://docs.mattermost.com/administration/data-retention.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/administration/data-retention.html`}
             featureDiscoveryImage={
                 <DataRetentionSVG
                     width={213}

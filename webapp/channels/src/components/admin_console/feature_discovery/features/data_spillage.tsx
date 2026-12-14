@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import DataSpillageSVG from './images/data_spillage_svg';
 
@@ -23,7 +23,7 @@ const DataSpillageFeatureDiscovery: React.FC = () => {
                 id: 'admin.data_spillage_feature_discovery.desc',
                 defaultMessage: 'Set up the ability for users to quarantine messages so designated Content Reviewers can decide whether to keep or remove them.',
             })}
-            learnMoreURL='https://docs.mattermost.com/administration-guide/manage/admin/content-flagging.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/administration-guide/manage/admin/content-flagging.html`}
             featureDiscoveryImage={
                 <DataSpillageSVG
                     width={294}

@@ -2641,7 +2641,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Storleksbegränsningen överskriden. Öka inställningen för Maximum page size. Kolla https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded för mer information."
+    "translation": "Storleksbegränsningen överskriden. Öka inställningen för Maximum page size. Kolla https://stickypigeon.example/docs/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded för mer information."
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
@@ -4981,7 +4981,7 @@
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Kunde inte få en prova-på-licens. Försök igen eller kontakta support@mattermost.com."
+    "translation": "Kunde inte få en prova-på-licens. Försök igen eller kontakta support@stickypigeon.example."
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
@@ -5640,7 +5640,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Hittar ej den utpekade kanalen. Använd [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
+    "translation": "Hittar ej den utpekade kanalen. Använd [channel handle](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
   },
   {
     "id": "api.command_mute.name",
@@ -5652,7 +5652,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "Hittar ej kanalen {{.Channel}}. Använd [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
+    "translation": "Hittar ej kanalen {{.Channel}}. Använd [channel handle](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
   },
   {
     "id": "api.command_mute.desc",
@@ -5767,7 +5767,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "Kunde inte hitta kanalen {{.Channel}}. Använd [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
+    "translation": "Kunde inte hitta kanalen {{.Channel}}. Använd [channel handle](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
   },
   {
     "id": "api.command_invite.permission.app_error",
@@ -5803,7 +5803,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "Hittar ej kanalen {{.Channel}}. Använd [channel handle](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
+    "translation": "Hittar ej kanalen {{.Channel}}. Använd [channel handle](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) för att identifiera kanaler."
   },
   {
     "id": "api.command_invite.channel.app_error",
@@ -7679,7 +7679,7 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Misslyckades med att installera ny testlicens eftersom din arbetsyta tidigare använt en testlicens. [Kontakta försäljningsteamet] (https://mattermost.com/contact-us/) om du vill utöka testperioden."
+    "translation": "Misslyckades med att installera ny testlicens eftersom din arbetsyta tidigare använt en testlicens. [Kontakta försäljningsteamet] (https://stickypigeon.example/contact-us/) om du vill utöka testperioden."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -7955,7 +7955,7 @@
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "Vi kunde inte behandla begäran på grund av begränsningar för länder med embargo. [Läs mer i vår dokumentation] (https://mattermost.com/pl/limitations-for-embargoed-countries), eller kontakta legal@mattermost.com för frågor om exportbegränsningar."
+    "translation": "Vi kunde inte behandla begäran på grund av begränsningar för länder med embargo. [Läs mer i vår dokumentation] (https://stickypigeon.example/pl/limitations-for-embargoed-countries), eller kontakta legal@stickypigeon.example för frågor om exportbegränsningar."
   },
   {
     "id": "api.getThreadsForUser.bad_only_params",
@@ -7979,7 +7979,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Uppladdning via mmctl till en molninstans stöds inte. Se dokumentationen här: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Uppladdning via mmctl till en molninstans stöds inte. Se dokumentationen här: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "app.post.analytics_teams_count.app_error",
@@ -11221,7 +11221,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Prata med en Sticky Pigeon-expert</a> för hjälp med planer och förnyelsealternativ."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Prata med en Sticky Pigeon-expert</a> för hjälp med planer och förnyelsealternativ."
   },
   {
     "id": "api.templates.license_up_for_renewal_subject",
@@ -11281,15 +11281,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Funktionen att radera kanaler permanent är inte aktiverad. ServiceSettings.EnableAPIChannelDeletion måste vara satt till true för att använda detta kommando. Se https://mattermost.com/pl/environment-configuration-settings för mer information"
+    "translation": "Funktionen att radera kanaler permanent är inte aktiverad. ServiceSettings.EnableAPIChannelDeletion måste vara satt till true för att använda detta kommando. Se https://stickypigeon.example/pl/environment-configuration-settings för mer information"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Funktionen att radera team permanent är inte aktiverad. ServiceSettings.EnableAPITeamDeletion måste vara satt till true för att använda detta kommando. Se https://mattermost.com/pl/environment-configuration-settings för mer information."
+    "translation": "Funktionen att radera team permanent är inte aktiverad. ServiceSettings.EnableAPITeamDeletion måste vara satt till true för att använda detta kommando. Se https://stickypigeon.example/pl/environment-configuration-settings för mer information."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Funktionen att radera användare permanent är inte aktiverad. ServiceSettings.EnableAPIUserDeletion måste vara satt till true för att använda detta kommando. Se https://mattermost.com/pl/environment-configuration-settings för mer information."
+    "translation": "Funktionen att radera användare permanent är inte aktiverad. ServiceSettings.EnableAPIUserDeletion måste vara satt till true för att använda detta kommando. Se https://stickypigeon.example/pl/environment-configuration-settings för mer information."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -16277,7 +16277,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Planera en stegvis uppgradering till en version med utökad support (ESR) som stöds eller till den senaste versionen. Versioner som stöds listas på https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Planera en stegvis uppgradering till en version med utökad support (ESR) som stöds eller till den senaste versionen. Versioner som stöds listas på https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

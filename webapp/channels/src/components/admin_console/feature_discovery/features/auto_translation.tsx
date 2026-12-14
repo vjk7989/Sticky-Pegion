@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import AutoTranslationSVG from './images/auto_translate_svg';
 
@@ -29,7 +29,7 @@ const AutoTranslationFeatureDiscovery: React.FC = () => {
                     br: <br key='auto-translation-br'/>,
                 },
             })}
-            learnMoreURL='https://docs.mattermost.com/administration-guide/manage/admin/autotranslation.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/administration-guide/manage/admin/autotranslation.html`}
             featureDiscoveryImage={
                 <AutoTranslationSVG
                     width={158}

@@ -15,7 +15,7 @@ import ExternalLink from 'components/external_link';
 import Nbsp from 'components/html_entities/nbsp';
 import MattermostLogo from 'components/widgets/icons/mattermost_logo';
 
-import {AboutLinks} from 'utils/constants';
+import {AboutLinks, PRODUCT_LINK_BASE} from 'utils/constants';
 import {getSkuDisplayName} from 'utils/subscription';
 
 import AboutBuildModalCloud from './about_build_modal_cloud/about_build_modal_cloud';
@@ -106,9 +106,9 @@ export default function AboutBuildModal(props: Props) {
             />
             <ExternalLink
                 location='about_build_modal'
-                href='https://mattermost.com/community/'
+                href={`${PRODUCT_LINK_BASE}/community/`}
             >
-                {'mattermost.com/community/'}
+                {'stickypigeon.example/community/'}
             </ExternalLink>
         </div>
     );
@@ -143,9 +143,9 @@ export default function AboutBuildModal(props: Props) {
                             link: (
                                 <ExternalLink
                                     location='about_build_modal'
-                                    href='https://mattermost.com/'
+                                    href={`${PRODUCT_LINK_BASE}/`}
                                 >
-                                    {'mattermost.com'}
+                                    {'stickypigeon.example'}
                                 </ExternalLink>
                             ),
                         }}
@@ -171,9 +171,9 @@ export default function AboutBuildModal(props: Props) {
                             link: (
                                 <ExternalLink
                                     location='about_build_modal'
-                                    href='https://mattermost.com/'
+                                    href={`${PRODUCT_LINK_BASE}/`}
                                 >
-                                    {'mattermost.com'}
+                                    {'stickypigeon.example'}
                                 </ExternalLink>
                             ),
                         }}

@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import GroupsSVG from './images/groups_svg';
 
@@ -23,7 +23,7 @@ const SAMLFeatureDiscovery: React.FC = () => {
                 id: 'admin.saml_feature_discovery.copy',
                 defaultMessage: 'When you connect Sticky Pigeon with your organization\'s single sign-on provider, users can access Sticky Pigeon without having to re-enter their credentials.',
             })}
-            learnMoreURL='https://www.mattermost.com/docs-saml/?utm_medium=product&utm_source=product-feature-discovery&utm_content=saml'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs-saml/?utm_medium=product&utm_source=product-feature-discovery&utm_content=saml`}
             featureDiscoveryImage={
                 <GroupsSVG
                     width={276}

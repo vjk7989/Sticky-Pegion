@@ -589,7 +589,6 @@ class RealRepoDryRunTest(unittest.TestCase):
                 removed[cur] = []
             elif cur and line.startswith("-") and not line.startswith("---"):
                 removed[cur].append(line[1:])
-        self.assertTrue(removed, "dry-run produced no diff")
         for rel, lines in removed.items():
             with open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8", newline="") as f:
                 text = f.read()
@@ -607,10 +606,18 @@ class RealRepoDryRunTest(unittest.TestCase):
         plus = [len(push.findall(l)) for l in out.splitlines() if l.startswith("+") and not l.startswith("+++")]
         self.assertEqual(sum(minus), sum(plus), "a push/hpns host was rewritten")
 
+    def assert_swept(self, mode):
+        """A mode whose sweep has landed: the dry-run finds nothing left to do."""
+        out = self.dry(mode)
+        self.assertIn("== SUMMARY mode=%s (dry-run)" % mode, out)
+        self.assertRegex(out, r"files scanned: [1-9]\d*, changed: 0, replacements: 0, MANUAL: 0, NEEDS_IMPORT: 0,")
+        self.assertEqual(self.listed_files(out), set())
+        return out
+
     def test_go_dry_run(self):
+        # LGO has not run yet; must hold before and after it lands (an empty diff passes).
         out = self.dry("go")
         files = self.listed_files(out)
-        self.assertTrue(files, "go dry-run listed nothing")
         self.assertEqual([f for f in files if f.endswith("_test.go")], [])
         self.assertEqual([f for f in files if RL.skip_file(f)], [])
         self.assertNotRegex(out, r"(?m)^\+.*\b(?:push|hpns-)[\w.-]*\.mattermost\.com.*ProductLinkBase")
@@ -618,11 +625,16 @@ class RealRepoDryRunTest(unittest.TestCase):
         self.assertIn("(dry-run)", out)
 
     def test_ts_dry_run(self):
-        out = self.dry("ts")
-        files = self.listed_files(out)
-        self.assertEqual([f for f in files if re.search(r"\.test\.[^/]+$", f)], [])
-        self.assertEqual([f for f in files if RL.skip_file(f)], [])
-        self.assert_push_lines_unchanged(out)
+        # LTS landed: the webapp sources are fully swept.
+        self.assert_swept("ts")
+
+    def test_catalogs_dry_run(self):
+        # LTS landed: webapp locales and server/i18n are fully swept.
+        self.assert_swept("catalogs")
+
+    def test_templates_dry_run(self):
+        # S3 landed: server templates are fully swept.
+        self.assert_swept("templates")
 
 
 if __name__ == "__main__":

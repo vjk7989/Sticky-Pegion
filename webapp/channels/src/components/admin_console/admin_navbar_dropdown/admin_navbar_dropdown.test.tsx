@@ -144,7 +144,7 @@ describe('components/admin_console/admin_navbar_dropdown', () => {
         const item = screen.getByRole('menuitem', {name: "Administrator's Guide"});
 
         expect(item.tagName).toBe('A');
-        expect(item).toHaveAttribute('href', expect.stringContaining('https://docs.mattermost.com/guides/administration.html'));
+        expect(item).toHaveAttribute('href', expect.stringContaining('https://stickypigeon.example/docs/guides/administration.html'));
         expect(item).toHaveAttribute('target', '_blank');
         expect(item).toHaveAttribute('rel', 'noopener noreferrer');
     });
@@ -166,7 +166,7 @@ describe('components/admin_console/admin_navbar_dropdown', () => {
         const item = screen.getByRole('menuitem', {name: 'Commercial Support'});
 
         expect(item.tagName).toBe('A');
-        expect(item).toHaveAttribute('href', expect.stringContaining('https://mattermost.com/support/'));
+        expect(item).toHaveAttribute('href', expect.stringContaining('https://stickypigeon.example/support/'));
         expect(item).toHaveAttribute('target', '_blank');
         expect(item).toHaveAttribute('rel', 'noopener noreferrer');
         expect(openModalMock).not.toHaveBeenCalled();

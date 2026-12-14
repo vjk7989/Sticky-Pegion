@@ -35,7 +35,7 @@ import SettingItemMin from 'components/setting_item_min';
 import type SettingItemMinComponent from 'components/setting_item_min';
 import WarningIcon from 'components/widgets/icons/fa_warning_icon';
 
-import {Constants, DeveloperLinks} from 'utils/constants';
+import {Constants, DeveloperLinks, PRODUCT_LINK_BASE} from 'utils/constants';
 import {injectIntl} from 'utils/inject_intl';
 import type {WrappedComponentProps} from 'utils/inject_intl';
 import * as Keyboard from 'utils/keyboard';
@@ -807,7 +807,7 @@ class UserAccessTokenSection extends React.PureComponent<Props, State> {
                             ),
                             linkAPI: (msg: React.ReactNode) => (
                                 <ExternalLink
-                                    href='https://api.mattermost.com/#tag/authentication'
+                                    href={`${PRODUCT_LINK_BASE}/api/#tag/authentication`}
                                     location='user_access_token_section'
                                 >
                                     {msg}
@@ -834,7 +834,7 @@ class UserAccessTokenSection extends React.PureComponent<Props, State> {
                             ),
                             linkAPI: (msg: React.ReactNode) => (
                                 <ExternalLink
-                                    href='https://api.mattermost.com/#tag/authentication'
+                                    href={`${PRODUCT_LINK_BASE}/api/#tag/authentication`}
                                     location='user_access_token_section'
                                 >
                                     {msg}

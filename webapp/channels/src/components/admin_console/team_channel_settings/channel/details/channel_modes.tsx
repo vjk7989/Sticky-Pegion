@@ -7,6 +7,8 @@ import {FormattedMessage, defineMessage, useIntl} from 'react-intl';
 import ExternalLink from 'components/external_link';
 import AdminPanel from 'components/widgets/admin_console/admin_panel';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import AdminSettingsSegmentedRow from '../../admin_settings_segmented_row';
 import AdminSettingsSwitch from '../../admin_settings_switch';
 
@@ -43,7 +45,7 @@ const SyncGroupsToggle = (props: Props): JSX.Element => {
                     values={{
                         link: (msg: React.ReactNode) => (
                             <ExternalLink
-                                href='https://mattermost.com/pl/default-ldap-group-constrained-team-channel.html'
+                                href={`${PRODUCT_LINK_BASE}/pl/default-ldap-group-constrained-team-channel.html`}
                                 location='channel_modes'
                             >
                                 {msg}

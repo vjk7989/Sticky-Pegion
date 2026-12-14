@@ -44,7 +44,7 @@ describe('components/admin_console/feature_discovery/features/AutoTranslationFea
         expect(screen.getByRole('button', {name: 'Contact sales'})).toBeInTheDocument();
         expect(screen.getByRole('link', {name: 'Learn more'})).toHaveAttribute(
             'href',
-            expect.stringContaining('docs.mattermost.com/administration-guide/manage/admin/autotranslation.html'),
+            expect.stringContaining('stickypigeon.example/docs/administration-guide/manage/admin/autotranslation.html'),
         );
         expect(screen.getByTestId('featureDiscovery').querySelector('svg')).toBeInTheDocument();
     });

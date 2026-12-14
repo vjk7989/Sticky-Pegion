@@ -13,7 +13,7 @@ import BackstageList from 'components/backstage/components/backstage_list';
 import OauthApplicationsSvg from 'components/common/svg_images_components/oauth_applications_svg';
 import ExternalLink from 'components/external_link';
 
-import {DeveloperLinks} from 'utils/constants';
+import {DeveloperLinks, PRODUCT_LINK_BASE} from 'utils/constants';
 import {localizeMessage} from 'utils/utils';
 
 import InstalledOAuthApp from '../installed_oauth_app';
@@ -164,7 +164,7 @@ export default class InstalledOAuthApps extends React.PureComponent<Props, State
                             ),
                             appDirectory: (
                                 <ExternalLink
-                                    href='https://mattermost.com/marketplace/'
+                                    href={`${PRODUCT_LINK_BASE}/marketplace/`}
                                     location='installed_oauth_apps'
                                 >
                                     <FormattedMessage

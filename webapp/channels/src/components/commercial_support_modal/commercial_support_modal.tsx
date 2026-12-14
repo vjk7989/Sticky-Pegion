@@ -20,6 +20,8 @@ import {Client4} from 'mattermost-redux/client';
 import AlertBanner from 'components/alert_banner';
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import './commercial_support_modal.scss';
 
 const BASIC_CONTENTS_ID = 'basic.contents';
@@ -295,10 +297,10 @@ export default class CommercialSupportModal extends React.PureComponent<Props, S
     getSupportLink = (): string => {
         const {isCloud, currentUser} = this.props;
         if (!isCloud) {
-            return 'https://support.mattermost.com/hc/en-us/requests/new';
+            return `${PRODUCT_LINK_BASE}/support/hc/en-us/requests/new`;
         }
 
-        return 'https://customers.mattermost.com/cloud/contact-us' + buildQueryString({
+        return `${PRODUCT_LINK_BASE}/customers/cloud/contact-us` + buildQueryString({
             name: [currentUser.first_name, currentUser.last_name].filter(Boolean).join(' '),
             email: currentUser.email,
             inquiry: 'technical',

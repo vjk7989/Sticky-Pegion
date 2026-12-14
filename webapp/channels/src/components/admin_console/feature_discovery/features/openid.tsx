@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import GroupsSVG from './images/groups_svg';
 
@@ -23,7 +23,7 @@ const OpenIDFeatureDiscovery: React.FC = () => {
                 id: 'admin.openid_feature_discovery.copy',
                 defaultMessage: 'Use OpenID Connect for authentication and single sign-on (SSO) with any service that supports the OIDC specification such as Google, Entra ID, Apple, Okta, OneLogin, and more.',
             })}
-            learnMoreURL='https://docs.mattermost.com/cloud/cloud-administration/sso-openid-connect.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/cloud/cloud-administration/sso-openid-connect.html`}
             featureDiscoveryImage={
                 <GroupsSVG
                     width={276}

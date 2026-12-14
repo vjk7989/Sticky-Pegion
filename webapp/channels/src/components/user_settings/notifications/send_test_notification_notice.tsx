@@ -13,6 +13,8 @@ import {sendTestNotification} from 'actions/notification_actions';
 
 import {useExternalLink} from 'components/common/hooks/use_external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import SectionNoticeActions from './section_notice_actions';
 
 const sectionNoticeContainerStyle: React.CSSProperties = {marginTop: 20};
@@ -34,7 +36,7 @@ const SendTestNotificationNotice = ({
     const [buttonState, setButtonState] = useState<ButtonState>('idle');
     const isSending = useRef(false);
     const timeout = useRef<NodeJS.Timeout>(undefined);
-    const [externalLink] = useExternalLink('https://mattermost.com/pl/troubleshoot-notifications');
+    const [externalLink] = useExternalLink(`${PRODUCT_LINK_BASE}/pl/troubleshoot-notifications`);
 
     const onGoToNotificationDocumentation = useCallback(() => {
         window.open(externalLink);

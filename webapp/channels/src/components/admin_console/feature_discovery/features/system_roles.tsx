@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import SystemRolesSVG from './images/system_roles_svg';
 
@@ -23,7 +23,7 @@ const SystemRolesFeatureDiscovery: React.FC = () => {
                 id: 'admin.system_roles_feature_discovery.copy',
                 defaultMessage: 'Assign customizable admin roles to give designated users read and/or write access to select sections of System Console.',
             })}
-            learnMoreURL='https://docs.mattermost.com/deployment/admin-roles.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/deployment/admin-roles.html`}
             featureDiscoveryImage={
                 <SystemRolesSVG
                     width={294}

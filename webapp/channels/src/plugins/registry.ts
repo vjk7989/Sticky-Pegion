@@ -38,7 +38,7 @@ import {compassIconForName} from 'components/channel_type_icon';
 import {clearLoggedMatcherErrors} from 'components/channel_type_icon/channel_icon_override';
 
 import {clearLoggedChannelKindErrors} from 'utils/channel_kind';
-import {ActionTypes} from 'utils/constants';
+import {ActionTypes, PRODUCT_LINK_BASE} from 'utils/constants';
 import {reArg} from 'utils/func';
 import {registerRHSPluginPopoutListener, type PopoutListeners} from 'utils/popouts/popout_windows';
 import {generateId} from 'utils/utils';
@@ -941,7 +941,7 @@ export default class PluginRegistry {
                 `${this.id}: This plugin is using registerPostDropdownMenuComponent which is deprecated in Mattermost ` +
                 'v11.0. That API will be removed in a future release, and plugins that use it may not work correctly. ' +
                 'Please update the plugin to use registerPostDropdownMenuAction instead. See ' +
-                'https://forum.mattermost.com/t/deprecating-a-post-dropdown-menu-component-plugin-api-v11/25001 for ' +
+                `${PRODUCT_LINK_BASE}/forum/t/deprecating-a-post-dropdown-menu-component-plugin-api-v11/25001 for ` +
                 'more information.',
             );
             this.warnedAboutRegisterPostDropdownMenuComponent = true;

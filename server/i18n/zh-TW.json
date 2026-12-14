@@ -627,7 +627,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "找不到頻道 {{.Channel}}。請用[頻道代號](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)以分辨頻道。"
+    "translation": "找不到頻道 {{.Channel}}。請用[頻道代號](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)以分辨頻道。"
   },
   {
     "id": "api.command_invite.desc",
@@ -663,7 +663,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "找不到頻道 {{.Channel}}。請用[頻道代號](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)以分辨頻道。"
+    "translation": "找不到頻道 {{.Channel}}。請用[頻道代號](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)以分辨頻道。"
   },
   {
     "id": "api.command_invite.success",
@@ -773,7 +773,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "找不到頻道 {{.Channel}}。請用[頻道代號](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)以分辨頻道。"
+    "translation": "找不到頻道 {{.Channel}}。請用[頻道代號](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)以分辨頻道。"
   },
   {
     "id": "api.command_mute.hint",
@@ -785,7 +785,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "找不到指定的頻道。請用[頻道代號](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)找出頻道。"
+    "translation": "找不到指定的頻道。請用[頻道代號](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)找出頻道。"
   },
   {
     "id": "api.command_mute.success_mute",
@@ -4539,7 +4539,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "超過大小限制。請檢查[最大分頁大小](https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)。"
+    "translation": "超過大小限制。請檢查[最大分頁大小](https://stickypigeon.example/docs/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)。"
   },
   {
     "id": "ent.id_loaded.license_disable.app_error",
@@ -5343,7 +5343,7 @@
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "無法取得試用授權，請再嘗試一次或聯絡 support@mattermost.com。"
+    "translation": "無法取得試用授權，請再嘗試一次或聯絡 support@stickypigeon.example。"
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
@@ -6943,7 +6943,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "不支援從 mmctl 上傳至雲端個體。請查閱文件：https://docs.mattermost.com/manage/cloud-data-export.html。"
+    "translation": "不支援從 mmctl 上傳至雲端個體。請查閱文件：https://stickypigeon.example/docs/manage/cloud-data-export.html。"
   },
   {
     "id": "api.file.file_exists.app_error",
@@ -7535,7 +7535,7 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "無法套用新的試用授權。您先前已在此 Sticky Pigeon 個體套用過試用授權…若您想延長試用期，請[洽我們的銷售團隊](https://mattermost.com/contact-us/)。"
+    "translation": "無法套用新的試用授權。您先前已在此 Sticky Pigeon 個體套用過試用授權…若您想延長試用期，請[洽我們的銷售團隊](https://stickypigeon.example/contact-us/)。"
   },
   {
     "id": "api.license_error",
@@ -8571,7 +8571,7 @@
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "我們無法為受禁令限制的國家處理請求。[請參閱文件以了解詳情](https://mattermost.com/pl/limitations-for-embargoed-countries)，或透過 legal@mattermost.com 詢問關於出口限制的問題。"
+    "translation": "我們無法為受禁令限制的國家處理請求。[請參閱文件以了解詳情](https://stickypigeon.example/pl/limitations-for-embargoed-countries)，或透過 legal@stickypigeon.example 詢問關於出口限制的問題。"
   },
   {
     "id": "api.server.license_up_for_renewal.error_sending_email",
@@ -10223,7 +10223,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">請洽 Sticky Pigeon 專家</a>，取得方案與續約選項的協助。"
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">請洽 Sticky Pigeon 專家</a>，取得方案與續約選項的協助。"
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -10307,15 +10307,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "永久刪除頻道功能未啟用。必須將 ServiceSettings.EnableAPIChannelDeletion 設為 true 才能使用此命令。詳情請參閱 https://mattermost.com/pl/environment-configuration-settings"
+    "translation": "永久刪除頻道功能未啟用。必須將 ServiceSettings.EnableAPIChannelDeletion 設為 true 才能使用此命令。詳情請參閱 https://stickypigeon.example/pl/environment-configuration-settings"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "永久刪除團隊功能未啟用。必須將 ServiceSettings.EnableAPITeamDeletion 設為 true 才能使用此命令。詳情請參閱 https://mattermost.com/pl/environment-configuration-settings。"
+    "translation": "永久刪除團隊功能未啟用。必須將 ServiceSettings.EnableAPITeamDeletion 設為 true 才能使用此命令。詳情請參閱 https://stickypigeon.example/pl/environment-configuration-settings。"
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "永久刪除使用者功能未啟用。必須將 ServiceSettings.EnableAPIUserDeletion 設為 true 才能使用此命令。詳情請參閱 https://mattermost.com/pl/environment-configuration-settings。"
+    "translation": "永久刪除使用者功能未啟用。必須將 ServiceSettings.EnableAPIUserDeletion 設為 true 才能使用此命令。詳情請參閱 https://stickypigeon.example/pl/environment-configuration-settings。"
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -16279,7 +16279,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "請規劃分階段升級至受支援的延長支援版本或最新發行版本。受支援的版本列於 https://docs.mattermost.com/product-overview/mattermost-server-releases.html。"
+    "translation": "請規劃分階段升級至受支援的延長支援版本或最新發行版本。受支援的版本列於 https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html。"
   },
   {
     "id": "health.rule.version_eol.title",

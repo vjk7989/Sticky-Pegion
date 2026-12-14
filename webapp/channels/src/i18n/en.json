@@ -3676,7 +3676,7 @@
     "description": "Admin console help text for the Global Relay Email Address field on the Compliance Export admin page."
   },
   "admin.complianceExport.globalRelayEmailAddress.example": {
-    "defaultMessage": "E.g.: \"globalrelay@mattermost.com\"",
+    "defaultMessage": "E.g.: \"globalrelay@stickypigeon.example\"",
     "description": "Placeholder in the Global Relay Email Address input showing an example email address."
   },
   "admin.complianceExport.globalRelayEmailAddress.title": {
@@ -3688,7 +3688,7 @@
     "description": "Help text under the Sender Address field in System Console > Compliance > Compliance Export, shown when the export format is GlobalRelay. 'From', 'To' and 'SMTP envelope sender' are email header/protocol terms; EML is the exported email file format."
   },
   "admin.complianceExport.globalRelaySenderAddress.example": {
-    "defaultMessage": "E.g.: \"compliance-export@mattermost.com\"",
+    "defaultMessage": "E.g.: \"compliance-export@stickypigeon.example\"",
     "description": "Placeholder in the GlobalRelay Sender Address input in System Console > Compliance > Compliance Export. 'E.g.:' introduces a sample value; the email address inside the quotes is literal and must not be translated."
   },
   "admin.complianceExport.globalRelaySenderAddress.title": {
@@ -9612,7 +9612,7 @@
     "description": "Legal-terms sentence below the Start trial button in the System Console trial banner; <strong> wraps the button name and the link tags wrap agreement names."
   },
   "admin.license.trial-request.embargoed": {
-    "defaultMessage": "We were unable to process the request due to limitations for embargoed countries. <link>Learn more in our documentation</link>, or reach out to legal@mattermost.com for questions around export limitations.",
+    "defaultMessage": "We were unable to process the request due to limitations for embargoed countries. <link>Learn more in our documentation</link>, or reach out to legal@stickypigeon.example for questions around export limitations.",
     "description": "Error shown when a trial license request is rejected because the server is in an embargoed country; <link> wraps the documentation link text."
   },
   "admin.license.trial-request.embargoed.button": {
@@ -16220,7 +16220,7 @@
     "description": "Admin console help text for the Report a Problem type dropdown, shown on licensed servers; the quoted phrases are the dropdown option labels defined elsewhere."
   },
   "admin.support.reportAProblemTypeDescriptionUnlicensed": {
-    "defaultMessage": "By default, selecting \"Report a Problem\" from the help menu opens the [Sticky Pigeon troubleshooting forums](https://mattermost.com/pl/report_a_problem_unlicensed). You may provide a custom URL or email address for end user support by choosing \"Custom link\" or \"Email address\". \"Hide link\" removes the \"Report a Problem\" option from the app.",
+    "defaultMessage": "By default, selecting \"Report a Problem\" from the help menu opens the [Sticky Pigeon troubleshooting forums](https://stickypigeon.example/pl/report_a_problem_unlicensed). You may provide a custom URL or email address for end user support by choosing \"Custom link\" or \"Email address\". \"Hide link\" removes the \"Report a Problem\" option from the app.",
     "description": "Admin console help text for the Report a Problem type dropdown, shown on unlicensed servers; supports Markdown (link to the Mattermost forums); the quoted phrases are dropdown option labels."
   },
   "admin.support.reportAProblemTypeTitle": {
@@ -18548,7 +18548,7 @@
     "description": "Sentence appended to the license renewal banner when renewal fails; <a> wraps 'Contact support' as a mailto link. Keep the trailing period."
   },
   "announcement_bar.warn.contact_support_text": {
-    "defaultMessage": "To renew your license, contact support at support@mattermost.com.",
+    "defaultMessage": "To renew your license, contact support at support@stickypigeon.example.",
     "description": "Fallback text in the license renewal announcement banner directing admins to email support."
   },
   "announcement_bar.warn.no_internet_connection": {
@@ -20784,7 +20784,7 @@
     "description": "Fragment appended (note the leading space) after the sender's name in a desktop notification body when the message contains an image."
   },
   "channel_loader.socketError": {
-    "defaultMessage": "Please check connection, Sticky Pigeon unreachable. If issue persists, ask administrator to [check WebSocket port](!https://docs.mattermost.com/install/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port).",
+    "defaultMessage": "Please check connection, Sticky Pigeon unreachable. If issue persists, ask administrator to [check WebSocket port](!https://stickypigeon.example/docs/install/troubleshooting.html#please-check-connection-mattermost-unreachable-if-issue-persists-ask-administrator-to-check-websocket-port).",
     "description": "Error shown in the announcement bar when the WebSocket connection to the server fails; supports markdown and the bracketed text becomes a documentation link, keep the link syntax intact."
   },
   "channel_loader.someone": {

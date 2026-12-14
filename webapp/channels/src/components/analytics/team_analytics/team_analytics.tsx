@@ -25,7 +25,7 @@ import ExternalLink from 'components/external_link';
 import LoadingScreen from 'components/loading_screen';
 import AdminHeader from 'components/widgets/admin_console/admin_header';
 
-import {StatTypes} from 'utils/constants';
+import {StatTypes, PRODUCT_LINK_BASE} from 'utils/constants';
 import {getMonthLong} from 'utils/i18n';
 
 import {formatPostsPerDayData, formatUsersWithPostsPerDayData, synchronizeChartLabels} from '../format';
@@ -225,7 +225,7 @@ export default class TeamAnalytics extends React.PureComponent<Props, State> {
                             values={{
                                 link: (msg: React.ReactNode) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/administration/statistics.html'
+                                        href={`${PRODUCT_LINK_BASE}/docs/administration/statistics.html`}
                                         location='team_analytics'
                                     >
                                         {msg}

@@ -16,7 +16,7 @@ import {getCurrentUser} from 'mattermost-redux/selectors/entities/users';
 
 import AnnouncementBar from 'components/announcement_bar/default_announcement_bar';
 
-import {AnnouncementBarTypes, Preferences} from 'utils/constants';
+import {AnnouncementBarTypes, Preferences, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import type {GlobalState} from 'types/store';
 
@@ -25,7 +25,7 @@ type Props = {
     userIsAdmin: boolean;
 };
 
-const learnMoreExternalLink = 'https://mattermost.com/pl/error-code-error-safety-limits-exceeded';
+const learnMoreExternalLink = `${PRODUCT_LINK_BASE}/pl/error-code-error-safety-limits-exceeded`;
 
 function UsersLimitsAnnouncementBar(props: Props) {
     const dispatch = useDispatch();

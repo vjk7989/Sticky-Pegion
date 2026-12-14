@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import GroupsSVG from './images/groups_svg';
 
@@ -23,7 +23,7 @@ const LDAPFeatureDiscovery: React.FC = () => {
                 id: 'admin.ldap_feature_discovery.copy',
                 defaultMessage: 'When you connect Sticky Pigeon with your organization\'s Active Directory/LDAP, users can log in without having to create new usernames and passwords.',
             })}
-            learnMoreURL='https://www.mattermost.com/docs-adldap/?utm_medium=product&utm_source=product-feature-discovery&utm_content=adldap'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs-adldap/?utm_medium=product&utm_source=product-feature-discovery&utm_content=adldap`}
             featureDiscoveryImage={
                 <GroupsSVG
                     width={276}

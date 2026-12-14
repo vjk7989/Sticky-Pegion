@@ -8,6 +8,7 @@ MODE is one of: go | ts | catalogs | templates. Python 3 stdlib only.
 import argparse
 import difflib
 import json
+import posixpath
 import re
 import sys
 from collections import Counter
@@ -23,7 +24,7 @@ SUBS = {'docs', 'support', 'developers', 'api', 'forum', 'community',
         'handbook'}
 
 COMBINED = re.compile(
-    r'(?:(?<![A-Za-z0-9._%+-])(?P<local>[A-Za-z0-9._%+-]+)@mattermost\.com(?![\w-]|\.[\w-])'
+    r'(?:(?<![A-Za-z0-9._%+-])(?P<local>[A-Za-z0-9._%+-]+)@mattermost\.com(?![A-Za-z0-9_-]|\.[A-Za-z0-9_-])'
     r'|https?://(?P<host>[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*)(?P<port>:\d+)?'
     r'(?P<rest>(?:[/?#][^\s\'"`<>\\)}]*)?))')
 TRAIL = '.,;:!?*'
@@ -398,6 +399,97 @@ def _has_plb(t):
                 re.search(r'(?:const|let|var)\s+PRODUCT_LINK_BASE\b', t))
 
 
+# ---- ts import insertion
+
+IMPORT_RE = re.compile(r"""^import\s(?:[^;'"]*?\sfrom\s+)?(['"])([^'"\n]+)\1;?[ \t]*(?=(?://[^\n]*|/\*[^\n]*?\*/)?[ \t]*\r?$)""", re.M)
+PLB_IMPORT = "import {PRODUCT_LINK_BASE} from 'utils/constants';"
+EXTERNAL_PREFIXES = ('@mattermost/', 'mattermost-redux/', 'components/', 'actions', 'selectors', 'stores',
+                     'store', 'reducers')
+
+
+def _import_rank(mod):
+    """Group order from import/order config: external < @mattermost < redux < selectors.. < components < internal < sibling < parent."""
+    if mod.startswith('..'):
+        return 6
+    if mod.startswith('.'):
+        return 5
+    if mod.startswith('@mattermost/'):
+        return 1
+    if mod.startswith('mattermost-redux/'):
+        return 2
+    if re.match(r'(selectors|actions|stores|store|reducers)(/|$)', mod):
+        return 3
+    if mod.startswith('components/'):
+        return 3.5
+    if re.match(r'types(/|$)', mod):
+        return 4.5
+    if mod.startswith(('react', 'lodash', 'classnames', 'redux', 'styled', 'moment', 'luxon')) or '/' not in mod and not mod.startswith(('utils', 'types')):
+        return 0
+    return 4
+
+
+def _is_utils_constants(mod, rel):
+    if mod == 'utils/constants':
+        return True
+    return mod.startswith('.') and posixpath.normpath(
+        posixpath.join(posixpath.dirname(rel), mod)) == 'webapp/channels/src/utils/constants'
+
+
+def ensure_import(text, rel, base=DEFAULT_BASE):
+    """Make PRODUCT_LINK_BASE available: import from utils/constants in channels/src, else a local const."""
+    if _has_plb(text) or 'PRODUCT_LINK_BASE' not in text:
+        return text
+    nl = '\r\n' if '\r\n' in text else '\n'
+    ms = list(IMPORT_RE.finditer(text))
+    local = not rel.startswith('webapp/channels/src/') or '/packages/mattermost-redux/' in rel
+    if local:
+        const = "const PRODUCT_LINK_BASE = '%s';" % base
+        if ms:
+            at = ms[-1].end()
+            return text[:at] + nl + nl + const + text[at:]
+        return const + nl + nl + text
+    # merge into an existing value import from utils/constants
+    for m in ms:
+        if not _is_utils_constants(m.group(2), rel) or re.match(r'import\s+(type\b|\*)', m.group(0)):
+            continue
+        stmt = m.group(0)
+        if '{' in stmt:
+            if '\n' in stmt:
+                # multi-line: add a trailing-comma entry on its own line
+                inner = re.search(r'\{(.*?)\}', stmt, re.S)
+                body = inner.group(1).rstrip()
+                indent = re.search(r'\n([ \t]*)\S', inner.group(1)).group(1)
+                body = body if body.endswith(',') else body + ','
+                new = stmt[:inner.start()] + '{' + body + nl + indent + 'PRODUCT_LINK_BASE,' + nl + '}' + stmt[inner.end():]
+            else:
+                inner = re.search(r'\{\s*(.*?)\s*\}', stmt)
+                names = inner.group(1)
+                new = stmt[:inner.start()] + '{' + (names + ', ' if names else '') + 'PRODUCT_LINK_BASE}' + stmt[inner.end():]
+        else:
+            new = re.sub(r'^import\s+(\w+)', r'import \1, {PRODUCT_LINK_BASE}', stmt, count=1)
+        return text[:m.start()] + new + text[m.end():]
+    # new statement: after the last import in the 'internal' group, alphabetised, else a new group
+    ranked = [(m, _import_rank(m.group(2))) for m in ms]
+    same = [m for m, r in ranked if r == 4]
+    stmt = PLB_IMPORT
+    if same:
+        after = [m for m in same if m.group(2).lower() < 'utils/constants']
+        if after:
+            at = after[-1].end()
+            return text[:at] + nl + stmt + text[at:]
+        at = same[0].start()
+        return text[:at] + stmt + nl + text[at:]
+    higher = [m for m, r in ranked if r > 4]  # types/ first, then siblings; a new group goes before them
+    if higher:
+        at = higher[0].start()
+        return text[:at] + stmt + nl + nl + text[at:]
+    if ms:
+        at = ms[-1].end()
+        return text[:at] + nl + nl + stmt + text[at:]
+    m = re.search(r'^(?://[^\n]*\r?\n|\s)*', text)
+    return text[:m.end()] + stmt + nl + nl + text[m.end():]
+
+
 # ---------------------------------------------------------------- raw modes
 
 def process_raw(text, ctx, check_json=False):
@@ -424,6 +516,8 @@ def skip_file(rel):
         return True
     if name == 'test_suite.go':
         return True
+    if rel.endswith('webapp/channels/src/i18n/en.json'):
+        return True
     for tail in ('cmd/mmctl/commands/sampledata_util.go', 'server/public/model/config.go',
                  'server/public/model/push_notification.go'):
         if rel == tail or rel.endswith('/' + tail):
@@ -446,7 +540,7 @@ DEFAULT_GLOBS = {
     'ts': ['webapp/channels/src/**/*.' + x for x in ('ts', 'tsx', 'js', 'jsx')] +
           ['webapp/platform/%s/src/**/*.%s' % (p, x)
            for p in ('shared', 'components') for x in ('ts', 'tsx')],
-    'catalogs': ['webapp/channels/src/i18n/*.json', 'server/i18n/*.json'],
+    'catalogs': ['webapp/channels/src/i18n/*.json', 'server/i18n/*.json'],  # webapp en.json is generated: skipped
     'templates': ['server/templates/*.html', 'server/templates/*.mjml'],
 }
 IGNORE_DIRS = {'node_modules', 'vendor', '.git'}
@@ -505,6 +599,9 @@ def run(mode, base, dry, paths):
             print('ERROR %s: %s' % (rel, ex), file=sys.stderr)
             continue
         manual.extend('%s:%d' % (rel, ln) for ln in res.manual)
+        if res.needs_import and mode == 'ts' and res.text != text:
+            res.text = ensure_import(res.text, rel, ctx.base)
+            res.needs_import = False
         if res.needs_import:
             needs.append(rel)
         if res.text == text:
@@ -688,6 +785,7 @@ def selftest():
          "<p>Don't use 'a' https://mattermost.com/x</p>\n", 0)
     case('ts string with // in url then comment', 'ts', "const a = 'https://mattermost.com/x'; // c\n",
          'const a = `${PRODUCT_LINK_BASE}/x`; // c\n')
+    case('email before CJK', 'templates', 'a support@mattermost.com\uc5d0 b\n', 'a support@stickypigeon.example\uc5d0 b\n', 1)
     case('ts www', 'ts', "const a = 'https://www.mattermost.com/x';\n",
          'const a = `${PRODUCT_LINK_BASE}/x`;\n')
 
@@ -730,6 +828,45 @@ def selftest():
     # --- scanner robustness
     case('ts regex with quote', 'ts', "const r = /['\"]/;\nconst a = 'https://mattermost.com/x';\n",
          "const r = /['\"]/;\nconst a = `${PRODUCT_LINK_BASE}/x`;\n")
+
+    # --- ts import insertion
+    CH = 'webapp/channels/src/components/x/y.tsx'
+    use = 'const a = `${PRODUCT_LINK_BASE}/x`;\n'
+    imp = [
+        ('import new group', "import React from 'react';\n\nimport {A} from './a';\n\n" + use,
+         "import React from 'react';\n\nimport {PRODUCT_LINK_BASE} from 'utils/constants';\n\nimport {A} from './a';\n\n" + use, CH),
+        ('import merge single', "import {A} from 'utils/constants';\n" + use,
+         "import {A, PRODUCT_LINK_BASE} from 'utils/constants';\n" + use, CH),
+        ('import merge multi', "import {\n    A,\n    B,\n} from 'utils/constants';\n" + use,
+         "import {\n    A,\n    B,\n    PRODUCT_LINK_BASE,\n} from 'utils/constants';\n" + use, CH),
+        ('import merge default', "import Constants from 'utils/constants';\n" + use,
+         "import Constants, {PRODUCT_LINK_BASE} from 'utils/constants';\n" + use, CH),
+        ('import sorted into utils group', "import {A} from 'utils/a';\nimport {Z} from 'utils/z';\n" + use,
+         "import {A} from 'utils/a';\nimport {PRODUCT_LINK_BASE} from 'utils/constants';\nimport {Z} from 'utils/z';\n" + use, CH),
+        ('import after last when none higher', "import React from 'react';\n" + use,
+         "import React from 'react';\n\nimport {PRODUCT_LINK_BASE} from 'utils/constants';\n" + use, CH),
+        ('import already present', "import {PRODUCT_LINK_BASE} from 'utils/constants';\n" + use,
+         "import {PRODUCT_LINK_BASE} from 'utils/constants';\n" + use, CH),
+        ('import crlf', "import {A} from 'utils/constants';\r\n" + use.replace('\n', '\r\n'),
+         "import {A, PRODUCT_LINK_BASE} from 'utils/constants';\r\n" + use.replace('\n', '\r\n'), CH),
+        ('import types group after utils', "import {A} from 'utils/a';\n\nimport type {S} from 'types/store';\n" + use,
+         "import {A} from 'utils/a';\nimport {PRODUCT_LINK_BASE} from 'utils/constants';\n\nimport type {S} from 'types/store';\n" + use, CH),
+        ('import types only -> new group before', "import type {S} from 'types/store';\n" + use,
+         "import {PRODUCT_LINK_BASE} from 'utils/constants';\n\nimport type {S} from 'types/store';\n" + use, CH),
+        ('import merge relative ./constants', "import {LicenseLinks} from './constants';\n" + use,
+         "import {LicenseLinks, PRODUCT_LINK_BASE} from './constants';\n" + use, 'webapp/channels/src/utils/z.ts'),
+        ('import namespace gets named import', "import * as C from 'utils/constants';\n" + use,
+         "import {PRODUCT_LINK_BASE} from 'utils/constants';\nimport * as C from 'utils/constants';\n" + use, CH),
+        ('import merge with trailing comment', "import {A} from 'utils/constants'; // eslint-disable-line\n" + use,
+         "import {A, PRODUCT_LINK_BASE} from 'utils/constants'; // eslint-disable-line\n" + use, CH),
+        ('import merge with block comment', "import {A} from 'utils/constants'; /* c */\n" + use,
+         "import {A, PRODUCT_LINK_BASE} from 'utils/constants'; /* c */\n" + use, CH),
+        ('redux local const', "import {A} from 'x/y';\n" + use,
+         "import {A} from 'x/y';\n\nconst PRODUCT_LINK_BASE = '%s';\n" % B + use,
+         'webapp/channels/src/packages/mattermost-redux/src/a.ts'),
+    ]
+    for name, inp, want, rel in imp:
+        check(name, ensure_import(inp, rel, B), want)
 
     for f in fails:
         print('FAIL ' + f)

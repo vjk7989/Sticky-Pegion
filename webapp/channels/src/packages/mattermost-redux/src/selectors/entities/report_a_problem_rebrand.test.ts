@@ -60,7 +60,7 @@ describe('report_a_problem rebrand', () => {
 
         test('still addressed to the upstream report address', () => {
             const link = getDefaultReportAProblemMailtoLink(makeState());
-            expect(link.startsWith('mailto:reportaproblem@mattermost.com?subject=')).toBe(true);
+            expect(link.startsWith('mailto:reportaproblem@stickypigeon.example?subject=')).toBe(true);
         });
 
         test('subject spaces are percent-encoded, not raw or "+"', () => {
@@ -126,7 +126,7 @@ describe('report_a_problem rebrand', () => {
 
         test('default type, unlicensed: unlicensed URL, no mailto', () => {
             const link = getReportAProblemLink(makeState({config: {ReportAProblemType: 'default'}, license: {IsLicensed: 'false'}}));
-            expect(link).toBe('https://mattermost.com/pl/report_a_problem_unlicensed');
+            expect(link).toBe('https://stickypigeon.example/pl/report_a_problem_unlicensed');
         });
 
         test('link type with a custom link returns it unchanged', () => {
@@ -141,7 +141,7 @@ describe('report_a_problem rebrand', () => {
 
         test('link type with empty link and entry SKU falls through to the unlicensed URL', () => {
             const link = getReportAProblemLink(makeState({config: {ReportAProblemType: 'link', ReportAProblemLink: ''}, license: {IsLicensed: 'true', SkuShortName: 'entry'}}));
-            expect(link).toBe('https://mattermost.com/pl/report_a_problem_unlicensed');
+            expect(link).toBe('https://stickypigeon.example/pl/report_a_problem_unlicensed');
         });
 
         test.each([

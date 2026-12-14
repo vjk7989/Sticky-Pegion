@@ -6,6 +6,8 @@ import {defineMessage, FormattedMessage} from 'react-intl';
 
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import HelpLinks from './help_links';
 import useHelpPageTitle from './use_help_page_title';
 
@@ -127,8 +129,8 @@ const HelpMessaging = (): JSX.Element => {
                                 <td><code className='Help__inline-code'>{'In-line code'}</code></td>
                             </tr>
                             <tr>
-                                <td><code>{'[hyperlink](https://mattermost.com)'}</code></td>
-                                <td><a href='https://mattermost.com'>{'hyperlink'}</a></td>
+                                <td><code>{`[hyperlink](${PRODUCT_LINK_BASE})`}</code></td>
+                                <td><a href={`${PRODUCT_LINK_BASE}`}>{'hyperlink'}</a></td>
                             </tr>
                             <tr>
                                 <td><code>{'![embedded image](travis-ci.org/mattermost/platform.svg)'}</code></td>
@@ -160,7 +162,7 @@ const HelpMessaging = (): JSX.Element => {
                                 code: (chunks: React.ReactNode) => <code>{chunks}</code>,
                                 link: (chunks: React.ReactNode) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/end-user-guide/collaborate/react-with-emojis-gifs.html#upload-custom-emojis'
+                                        href={`${PRODUCT_LINK_BASE}/docs/end-user-guide/collaborate/react-with-emojis-gifs.html#upload-custom-emojis`}
                                         location='help_messaging'
                                     >
                                         {chunks}

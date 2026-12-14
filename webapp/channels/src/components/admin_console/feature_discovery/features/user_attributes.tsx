@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import GroupsSVG from './images/groups_svg';
 
@@ -23,7 +23,7 @@ const UserAttributesFeatureDiscovery: React.FC = () => {
                 id: 'admin.user_attributes_feature_discovery.desc',
                 defaultMessage: 'Define and manage organization-specific user profile attributes that can synchronize with your AD/LDAP or SAML identity provider.',
             })}
-            learnMoreURL='https://docs.mattermost.com/manage/admin/user-attributes.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/manage/admin/user-attributes.html`}
             featureDiscoveryImage={
                 <GroupsSVG
                     width={294}

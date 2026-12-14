@@ -57,7 +57,7 @@ describe('components/admin_console/feature_discovery/features/MobileSecurityFeat
 
         // Verify learn more URL
         expect(screen.getByTestId('learn-more-url')).toHaveTextContent(
-            'https://docs.mattermost.com/configure/environment-configuration-settings.html#mobile-security',
+            'https://stickypigeon.example/docs/configure/environment-configuration-settings.html#mobile-security',
         );
 
         // Verify SVG is rendered

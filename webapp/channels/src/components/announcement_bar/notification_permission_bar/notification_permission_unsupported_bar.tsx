@@ -8,13 +8,13 @@ import BrowserStore from 'stores/browser_store';
 
 import AnnouncementBar from 'components/announcement_bar/default_announcement_bar';
 
-import {AnnouncementBarTypes} from 'utils/constants';
+import {AnnouncementBarTypes, PRODUCT_LINK_BASE} from 'utils/constants';
 
 export default function UnsupportedNotificationAnnouncementBar() {
     const [show, setShow] = useState(!BrowserStore.getHideNotificationPermissionRequestBanner());
 
     const handleClick = useCallback(async () => {
-        window.open('https://mattermost.com/pl/pc-web-requirements', '_blank', 'noopener,noreferrer');
+        window.open(`${PRODUCT_LINK_BASE}/pl/pc-web-requirements`, '_blank', 'noopener,noreferrer');
     }, []);
 
     const handleClose = useCallback(() => {

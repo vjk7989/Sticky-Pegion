@@ -627,7 +627,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)을 사용하세요."
+    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)을 사용하세요."
   },
   {
     "id": "api.command_invite.desc",
@@ -663,7 +663,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들을](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) 사용하세요."
+    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들을](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) 사용하세요."
   },
   {
     "id": "api.command_invite.success",
@@ -773,7 +773,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) 을 사용하세요."
+    "translation": "{{.Channel}} 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) 을 사용하세요."
   },
   {
     "id": "api.command_mute.hint",
@@ -785,7 +785,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "지정한 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel)을 사용하세요."
+    "translation": "지정한 채널을 찾을 수 없습니다. 채널을 식별하려면 [채널 핸들](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel)을 사용하세요."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -4607,7 +4607,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "크기 제한을 초과했습니다. [최대 페이지 크기]를 확인하십시오 (https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
+    "translation": "크기 제한을 초과했습니다. [최대 페이지 크기]를 확인하십시오 (https://stickypigeon.example/docs/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
   },
   {
     "id": "ent.id_loaded.license_disable.app_error",
@@ -4951,7 +4951,7 @@
   },
   {
     "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}}이/가 비황성화 되었습니다. 그는 아래 봇 계정들을 관리 중 이었으며 지금 모든 봇 계정도 비활성화 되었습니다.\n\n{{.BotNames}}{{else}}{{.UserName}} 이/가 비황성화 되었습니다. 그들은 {{.NumBots}} 개 봇 계정을 관리 중이었으며 지금 모든 봇 계정도 비활성화 되었습니다:\n\n{{.BotNames}}{{end}} 각각 봇을 직접 관리하려면 **통합관리 > 봇 계정** 메뉴로 이동해서 신규 토큰을 발급하세요.\n\n더 자세한 설명은 관련 [문서](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled)를 통해서 확인하세요.{{else}}{{if .printAllBots}}{{.UserName}} 이/가 비황성화 되었습니다. 그는 아래 봇 계정들을 관리 중이었으며, 봇 계정들이 아직 활성화된 상태입니다.\n\n{{.BotNames}}\n{{else}}{{.UserName}} 이/가 비황성화 되었습니다. 그들은 {{.NumBots}} 개 봇 계정을 관리 중이었으며, 봇 계정들이 아직 활성화된 상태입니다.\n\n{{.BotNames}}{{end}} **통합관리 > 봇 계정** 에서 각 봇을 다시 활성화하고 봇을 위한 새로운 토큰을 생성하여 각 봇의 소유권을 갖는 것을 강력히 권장합니다.\n\n더 자세한 설명은 관련 [문서](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled)를 통해서 확인하세요.\n\n소유자 비활성화 후 봇 계정을 자동으로 비활성화하려면 **시스템 콘솔 > 통합 > 봇 계정**에서 \"소유자 비활성화 시 봇 계정 비활성화\"를 true로 설정하세요{{end}}"
+    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}}이/가 비황성화 되었습니다. 그는 아래 봇 계정들을 관리 중 이었으며 지금 모든 봇 계정도 비활성화 되었습니다.\n\n{{.BotNames}}{{else}}{{.UserName}} 이/가 비황성화 되었습니다. 그들은 {{.NumBots}} 개 봇 계정을 관리 중이었으며 지금 모든 봇 계정도 비활성화 되었습니다:\n\n{{.BotNames}}{{end}} 각각 봇을 직접 관리하려면 **통합관리 > 봇 계정** 메뉴로 이동해서 신규 토큰을 발급하세요.\n\n더 자세한 설명은 관련 [문서](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled)를 통해서 확인하세요.{{else}}{{if .printAllBots}}{{.UserName}} 이/가 비황성화 되었습니다. 그는 아래 봇 계정들을 관리 중이었으며, 봇 계정들이 아직 활성화된 상태입니다.\n\n{{.BotNames}}\n{{else}}{{.UserName}} 이/가 비황성화 되었습니다. 그들은 {{.NumBots}} 개 봇 계정을 관리 중이었으며, 봇 계정들이 아직 활성화된 상태입니다.\n\n{{.BotNames}}{{end}} **통합관리 > 봇 계정** 에서 각 봇을 다시 활성화하고 봇을 위한 새로운 토큰을 생성하여 각 봇의 소유권을 갖는 것을 강력히 권장합니다.\n\n더 자세한 설명은 관련 [문서](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled)를 통해서 확인하세요.\n\n소유자 비활성화 후 봇 계정을 자동으로 비활성화하려면 **시스템 콘솔 > 통합 > 봇 계정**에서 \"소유자 비활성화 시 봇 계정 비활성화\"를 true로 설정하세요{{end}}"
   },
   {
     "id": "app.bot.createbot.internal_error",
@@ -5647,7 +5647,7 @@
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "평가판 라이선스를 얻을 수 없는 경우 다시 시도하거나 support@mattermost.com에 문의해주세요."
+    "translation": "평가판 라이선스를 얻을 수 없는 경우 다시 시도하거나 support@stickypigeon.example에 문의해주세요."
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
@@ -6991,7 +6991,7 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "새로운 체험판 라이선스를 적용하는데 실패하였습니다. 이 Sticky Pigeon 인스턴스에는 이전에 적용된 체험판 라이센스를 유지합니다. 체험 기간을 연장하시려면 [저희 영업 팀에 연락해주세요](https://mattermost.com/contact-us/)."
+    "translation": "새로운 체험판 라이선스를 적용하는데 실패하였습니다. 이 Sticky Pigeon 인스턴스에는 이전에 적용된 체험판 라이센스를 유지합니다. 체험 기간을 연장하시려면 [저희 영업 팀에 연락해주세요](https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.file.file_reader.app_error",
@@ -7179,7 +7179,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "mmctl를 통한 클라우드 인스턴스 업로딩은 지원되지 않습니다. [이곳](https://docs.mattermost.com/manage/cloud-data-export.html)을 확인해주시기 바랍니다."
+    "translation": "mmctl를 통한 클라우드 인스턴스 업로딩은 지원되지 않습니다. [이곳](https://stickypigeon.example/docs/manage/cloud-data-export.html)을 확인해주시기 바랍니다."
   },
   {
     "id": "api.drafts.disabled.app_error",
@@ -7715,7 +7715,7 @@
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "수출 금지 국가에 대한 제한으로 인해 요청을 처리할 수 없습니다. [자세한 내용은 문서(https://mattermost.com/pl/limitations-for-embargoed-countries)를 참조하거나 수출 제한에 관한 질문이 있는 경우 legal@mattermost.com 으로 문의하시기 바랍니다."
+    "translation": "수출 금지 국가에 대한 제한으로 인해 요청을 처리할 수 없습니다. [자세한 내용은 문서(https://stickypigeon.example/pl/limitations-for-embargoed-countries)를 참조하거나 수출 제한에 관한 질문이 있는 경우 legal@stickypigeon.example 으로 문의하시기 바랍니다."
   },
   {
     "id": "api.oauth.get_access_token.bad_request.app_error",
@@ -10979,7 +10979,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "요금제 및 갱신 옵션에 대한 도움이 필요하시면 <a href=\"https://mattermost.com/contact-sales/\">Sticky Pigeon 전문가와 상담</a>하세요."
+    "translation": "요금제 및 갱신 옵션에 대한 도움이 필요하시면 <a href=\"https://stickypigeon.example/contact-sales/\">Sticky Pigeon 전문가와 상담</a>하세요."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -11047,15 +11047,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "영구 채널 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPIChannelDeletion을 true로 설정해야 합니다. 자세한 내용은 https://mattermost.com/pl/environment-configuration-settings 를 참고하세요"
+    "translation": "영구 채널 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPIChannelDeletion을 true로 설정해야 합니다. 자세한 내용은 https://stickypigeon.example/pl/environment-configuration-settings 를 참고하세요"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "영구 팀 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPITeamDeletion을 true로 설정해야 합니다. 자세한 내용은 https://mattermost.com/pl/environment-configuration-settings 를 참고하세요."
+    "translation": "영구 팀 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPITeamDeletion을 true로 설정해야 합니다. 자세한 내용은 https://stickypigeon.example/pl/environment-configuration-settings 를 참고하세요."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "영구 사용자 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPIUserDeletion을 true로 설정해야 합니다. 자세한 내용은 https://mattermost.com/pl/environment-configuration-settings 를 참고하세요."
+    "translation": "영구 사용자 삭제 기능이 활성화되어 있지 않습니다. 이 명령을 사용하려면 ServiceSettings.EnableAPIUserDeletion을 true로 설정해야 합니다. 자세한 내용은 https://stickypigeon.example/pl/environment-configuration-settings 를 참고하세요."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -16275,7 +16275,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "지원되는 확장 지원 릴리스나 최신 릴리스로의 단계적 업그레이드를 계획하세요. 지원되는 버전은 https://docs.mattermost.com/product-overview/mattermost-server-releases.html 에서 확인할 수 있습니다."
+    "translation": "지원되는 확장 지원 릴리스나 최신 릴리스로의 단계적 업그레이드를 계획하세요. 지원되는 버전은 https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html 에서 확인할 수 있습니다."
   },
   {
     "id": "health.rule.version_eol.title",

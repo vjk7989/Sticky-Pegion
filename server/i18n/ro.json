@@ -629,7 +629,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "Canalul nu a putut fi găsit {{.Channel}}. Utilizați [mânerul canalului](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) pentru a identifica canalele."
+    "translation": "Canalul nu a putut fi găsit {{.Channel}}. Utilizați [mânerul canalului](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) pentru a identifica canalele."
   },
   {
     "id": "api.command_invite.desc",
@@ -765,7 +765,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "Canalul nu a putut fi găsit {{.Channel}}. Utilizați [mânerul canalului](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) pentru a identifica canalele."
+    "translation": "Canalul nu a putut fi găsit {{.Channel}}. Utilizați [mânerul canalului](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) pentru a identifica canalele."
   },
   {
     "id": "api.command_mute.hint",
@@ -777,7 +777,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "Canalul specificat nu a putut găsi. Vă rugăm să folosiţi [mâner canal](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) pentru a identifica canalele."
+    "translation": "Canalul specificat nu a putut găsi. Vă rugăm să folosiţi [mâner canal](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) pentru a identifica canalele."
   },
   {
     "id": "api.command_mute.success_mute",
@@ -4505,7 +4505,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "Limita de dimensiune a fost depășită. Încercați să verificați [mărimea paginii maximă] (https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
+    "translation": "Limita de dimensiune a fost depășită. Încercați să verificați [mărimea paginii maximă] (https://stickypigeon.example/docs/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded)."
   },
   {
     "id": "ent.id_loaded.license_disable.app_error",
@@ -4825,7 +4825,7 @@
   },
   {
     "id": "app.bot.get_disable_bot_sysadmin_message",
-    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} a fost dezactivat. Au gestionat următoarele conturi bot care acum au fost dezactivate.\n\n{{.BotNames}}{{else}}{{.UserName}} a fost dezactivat. Au gestionat {{.NumBots}} conturi bot care acum au fost dezactivate, inclusiv următoarele:\n\n{{.BotNames}}{{end}} Puteți deține proprietatea fiecărui bot activându-l la **Integrări > Conturi bot** și crearea de noi jetoane pentru bot.\n\nPentru mai multe informații, consultați [documentația](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} a fost dezactivat. Au gestionat următoarele conturi bot care sunt încă activate.\n\n{{.BotNames}}\n{{else}}{{.UserName}} a fost dezactivat. Au gestionat {{.NumBots}} conturi de bot care sunt încă activate, inclusiv următoarele:\n\n{{.BotNames}}{{end}}Vă recomandăm cu tărie să luați proprietatea fiecărui bot reactivându-l la **Integrări > Conturi bot** și crearea de noi jetoane pentru bot.\n\nPentru mai multe informații, consultați [documentația](https://docs.mattermost.com/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nDacă doriți ca conturile bot să se dezactiveze automat după dezactivarea utilizatorului, setați “Dezactivați conturile bot după dezactivarea utilizatorului” în **Consola de sistem > Integrări > Conturi bot** la adevărat.{{end}}"
+    "translation": "{{if .disableBotsSetting}}{{if .printAllBots}}{{.UserName}} a fost dezactivat. Au gestionat următoarele conturi bot care acum au fost dezactivate.\n\n{{.BotNames}}{{else}}{{.UserName}} a fost dezactivat. Au gestionat {{.NumBots}} conturi bot care acum au fost dezactivate, inclusiv următoarele:\n\n{{.BotNames}}{{end}} Puteți deține proprietatea fiecărui bot activându-l la **Integrări > Conturi bot** și crearea de noi jetoane pentru bot.\n\nPentru mai multe informații, consultați [documentația](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).{{else}}{{if .printAllBots}}{{.UserName}} a fost dezactivat. Au gestionat următoarele conturi bot care sunt încă activate.\n\n{{.BotNames}}\n{{else}}{{.UserName}} a fost dezactivat. Au gestionat {{.NumBots}} conturi de bot care sunt încă activate, inclusiv următoarele:\n\n{{.BotNames}}{{end}}Vă recomandăm cu tărie să luați proprietatea fiecărui bot reactivându-l la **Integrări > Conturi bot** și crearea de noi jetoane pentru bot.\n\nPentru mai multe informații, consultați [documentația](https://stickypigeon.example/docs/developer/bot-accounts.html#what-happens-when-a-user-who-owns-bot-accounts-is-disabled).\n\nDacă doriți ca conturile bot să se dezactiveze automat după dezactivarea utilizatorului, setați “Dezactivați conturile bot după dezactivarea utilizatorului” în **Consola de sistem > Integrări > Conturi bot** la adevărat.{{end}}"
   },
   {
     "id": "app.bot.createbot.internal_error",
@@ -5253,7 +5253,7 @@
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "Nu se poate obține o licență de încercare, încercați din nou sau contactați la adresa support@mattermost.com."
+    "translation": "Nu se poate obține o licență de încercare, încercați din nou sau contactați la adresa support@stickypigeon.example."
   },
   {
     "id": "api.license.request-trial.bad-request.terms-not-accepted",
@@ -8141,7 +8141,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "Încărcarea prin mmctl către o instanță Cloud nu este acceptată. Vă rugăm să consultați documentația aici: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "Încărcarea prin mmctl către o instanță Cloud nu este acceptată. Vă rugăm să consultați documentația aici: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.get_file.abac_denied.app_error",
@@ -8277,11 +8277,11 @@
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "Nu s-a putut aplica o nouă licență de probă, deoarece spațiul dvs. de lucru a aplicat deja o licență de probă. Dacă doriți să vă extindeți perioada de probă, vă rugăm să [contactați echipa noastră de vânzări](https://mattermost.com/contact-us/)."
+    "translation": "Nu s-a putut aplica o nouă licență de probă, deoarece spațiul dvs. de lucru a aplicat deja o licență de probă. Dacă doriți să vă extindeți perioada de probă, vă rugăm să [contactați echipa noastră de vânzări](https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "Nu am putut procesa cererea din cauza limitărilor pentru țările aflate sub embargo. [Aflați mai multe în documentația noastră](https://mattermost.com/pl/limitations-for-embargoed-countries) sau contactați legal@mattermost.com pentru întrebări legate de limitările de export."
+    "translation": "Nu am putut procesa cererea din cauza limitărilor pentru țările aflate sub embargo. [Aflați mai multe în documentația noastră](https://stickypigeon.example/pl/limitations-for-embargoed-countries) sau contactați legal@stickypigeon.example pentru întrebări legate de limitările de export."
   },
   {
     "id": "api.license.upgrade_needed.app_error",
@@ -8933,7 +8933,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">Discutați cu un expert Sticky Pigeon</a> pentru ajutor privind planurile și opțiunile de reînnoire."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">Discutați cu un expert Sticky Pigeon</a> pentru ajutor privind planurile și opțiunile de reînnoire."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -9061,15 +9061,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "Funcția de ștergere permanentă a canalului nu este activată. ServiceSettings.EnableAPIChannelDeletion trebuie setat la true pentru a utiliza această comandă. Consultați https://mattermost.com/pl/environment-configuration-settings pentru mai multe informații"
+    "translation": "Funcția de ștergere permanentă a canalului nu este activată. ServiceSettings.EnableAPIChannelDeletion trebuie setat la true pentru a utiliza această comandă. Consultați https://stickypigeon.example/pl/environment-configuration-settings pentru mai multe informații"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "Funcția de ștergere permanentă a echipei nu este activată. ServiceSettings.EnableAPITeamDeletion trebuie setat la true pentru a utiliza această comandă. Consultați https://mattermost.com/pl/environment-configuration-settings pentru mai multe informații."
+    "translation": "Funcția de ștergere permanentă a echipei nu este activată. ServiceSettings.EnableAPITeamDeletion trebuie setat la true pentru a utiliza această comandă. Consultați https://stickypigeon.example/pl/environment-configuration-settings pentru mai multe informații."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "Funcția de ștergere permanentă a utilizatorului nu este activată. ServiceSettings.EnableAPIUserDeletion trebuie setat la true pentru a utiliza această comandă. Consultați https://mattermost.com/pl/environment-configuration-settings pentru mai multe informații."
+    "translation": "Funcția de ștergere permanentă a utilizatorului nu este activată. ServiceSettings.EnableAPIUserDeletion trebuie setat la true pentru a utiliza această comandă. Consultați https://stickypigeon.example/pl/environment-configuration-settings pentru mai multe informații."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -16289,7 +16289,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "Planificați o actualizare în etape la o versiune cu suport extins aflată în suport sau la cea mai recentă versiune. Versiunile aflate în suport sunt listate la https://docs.mattermost.com/product-overview/mattermost-server-releases.html."
+    "translation": "Planificați o actualizare în etape la o versiune cu suport extins aflată în suport sau la cea mai recentă versiune. Versiunile aflate în suport sunt listate la https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html."
   },
   {
     "id": "health.rule.version_eol.title",

@@ -16,7 +16,7 @@ import FormError from 'components/form_error';
 
 import imagePath from 'images/openid-convert/emoticon-outline.svg';
 import {getHistory} from 'utils/browser_history';
-import {Constants} from 'utils/constants';
+import {Constants, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import './openid_convert.scss';
 
@@ -99,7 +99,7 @@ const OpenIdConvert = ({
                     >
                         <ExternalLink
                             location='openid_convert'
-                            href='https://www.mattermost.com/default-openid-docs'
+                            href={`${PRODUCT_LINK_BASE}/default-openid-docs`}
                             data-testid='openIdLearnMore'
                         >
                             <FormattedMessage

@@ -1673,7 +1673,7 @@
   },
   {
     "id": "ent.ldap.syncronize.search_failure_size_exceeded.app_error",
-    "translation": "بیش از حد مجاز [حداکثر اندازه صفحه](https://docs.mattermost.com/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded) را امتحان کنید"
+    "translation": "بیش از حد مجاز [حداکثر اندازه صفحه](https://stickypigeon.example/docs/deployment/sso-ldap.html#i-see-the-log-error-ldap-result-code-4-size-limit-exceeded) را امتحان کنید"
   },
   {
     "id": "ent.ldap.syncronize.search_failure.app_error",
@@ -5547,11 +5547,11 @@
   },
   {
     "id": "api.license.request_trial_license.app_error",
-    "translation": "دریافت مجوز آزمایشی امکان پذیر نیست ، لطفاً دوباره امتحان کنید یا با support@mattermost.com تماس بگیرید."
+    "translation": "دریافت مجوز آزمایشی امکان پذیر نیست ، لطفاً دوباره امتحان کنید یا با support@stickypigeon.example تماس بگیرید."
   },
   {
     "id": "api.license.request-trial.can-start-trial.not-allowed",
-    "translation": "نمی‌توان مجوز دوره آزمایشی جدیدی اعمال کرد. شما از قبل یک مجوز دوره آزمایشی در این مترموست اعمال کرده‌اید. اگر می‌خواهید دوره آزمایشی خود را تمدید کنید، لطفاً [با بخش فروش ما تماس بگیرید] (https://mattermost.com/contact-us/)."
+    "translation": "نمی‌توان مجوز دوره آزمایشی جدیدی اعمال کرد. شما از قبل یک مجوز دوره آزمایشی در این مترموست اعمال کرده‌اید. اگر می‌خواهید دوره آزمایشی خود را تمدید کنید، لطفاً [با بخش فروش ما تماس بگیرید] (https://stickypigeon.example/contact-us/)."
   },
   {
     "id": "api.license.request-trial.can-start-trial.error",
@@ -6482,7 +6482,7 @@
   },
   {
     "id": "api.command_mute.no_channel.error",
-    "translation": "کانال مشخص شده یافت نشد. برای شناسایی کانال ها لطفاً از [هندل کانال](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) استفاده کنید."
+    "translation": "کانال مشخص شده یافت نشد. برای شناسایی کانال ها لطفاً از [هندل کانال](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) استفاده کنید."
   },
   {
     "id": "api.command_mute.name",
@@ -6494,7 +6494,7 @@
   },
   {
     "id": "api.command_mute.error",
-    "translation": "کانال {{.Channel}} پیدا نشد. برای شناسایی کانال ها لطفاً از [هندل کانال](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) استفاده کنید."
+    "translation": "کانال {{.Channel}} پیدا نشد. برای شناسایی کانال ها لطفاً از [هندل کانال](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) استفاده کنید."
   },
   {
     "id": "api.command_mute.desc",
@@ -6598,7 +6598,7 @@
   },
   {
     "id": "api.command_invite.private_channel.app_error",
-    "translation": "کانال {{.Channel}} پیدا نشد. لطفاً از [شناساگر کانال](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) برای شناسایی کانال‌ها استفاده کنید."
+    "translation": "کانال {{.Channel}} پیدا نشد. لطفاً از [شناساگر کانال](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) برای شناسایی کانال‌ها استفاده کنید."
   },
   {
     "id": "api.command_invite.permission.app_error",
@@ -6634,7 +6634,7 @@
   },
   {
     "id": "api.command_invite.channel.error",
-    "translation": "کانال {{.Channel}} پیدا نشد. برای شناسایی کانال ها لطفاً از [هندل کانال](https://docs.mattermost.com/messaging/managing-channels.html#naming-a-channel) استفاده کنید."
+    "translation": "کانال {{.Channel}} پیدا نشد. برای شناسایی کانال ها لطفاً از [هندل کانال](https://stickypigeon.example/docs/messaging/managing-channels.html#naming-a-channel) استفاده کنید."
   },
   {
     "id": "api.oauth.revoke_access_token.del_token.app_error",
@@ -8364,7 +8364,7 @@
   },
   {
     "id": "api.file.cloud_upload.app_error",
-    "translation": "بارگذاری از طریق mmctl به یک نمونه Cloud پشتیبانی نمی‌شود. لطفاً مستندات را اینجا بررسی کنید: https://docs.mattermost.com/manage/cloud-data-export.html."
+    "translation": "بارگذاری از طریق mmctl به یک نمونه Cloud پشتیبانی نمی‌شود. لطفاً مستندات را اینجا بررسی کنید: https://stickypigeon.example/docs/manage/cloud-data-export.html."
   },
   {
     "id": "api.file.get_file.abac_denied.app_error",
@@ -8496,7 +8496,7 @@
   },
   {
     "id": "api.license.request_trial_license.embargoed",
-    "translation": "به دلیل محدودیت‌های مربوط به کشورهای تحریم‌شده، امکان پردازش درخواست وجود نداشت. [در مستندات ما بیشتر بدانید](https://mattermost.com/pl/limitations-for-embargoed-countries) یا برای پرسش‌های مربوط به محدودیت‌های صادرات با legal@mattermost.com تماس بگیرید."
+    "translation": "به دلیل محدودیت‌های مربوط به کشورهای تحریم‌شده، امکان پردازش درخواست وجود نداشت. [در مستندات ما بیشتر بدانید](https://stickypigeon.example/pl/limitations-for-embargoed-countries) یا برای پرسش‌های مربوط به محدودیت‌های صادرات با legal@stickypigeon.example تماس بگیرید."
   },
   {
     "id": "api.license_error",
@@ -9108,7 +9108,7 @@
   },
   {
     "id": "api.templates.license_need_help.info",
-    "translation": "<a href=\"https://mattermost.com/contact-sales/\">با یک کارشناس Sticky Pigeon صحبت کنید</a> تا درباره طرح‌ها و گزینه‌های تمدید راهنمایی بگیرید."
+    "translation": "<a href=\"https://stickypigeon.example/contact-sales/\">با یک کارشناس Sticky Pigeon صحبت کنید</a> تا درباره طرح‌ها و گزینه‌های تمدید راهنمایی بگیرید."
   },
   {
     "id": "api.templates.license_need_help.title",
@@ -9224,15 +9224,15 @@
   },
   {
     "id": "api.user.delete_channel.not_enabled.for_admin.app_error",
-    "translation": "قابلیت حذف دائمی کانال فعال نیست. برای استفاده از این فرمان، ServiceSettings.EnableAPIChannelDeletion باید روی true تنظیم شود. برای اطلاعات بیشتر به https://mattermost.com/pl/environment-configuration-settings مراجعه کنید"
+    "translation": "قابلیت حذف دائمی کانال فعال نیست. برای استفاده از این فرمان، ServiceSettings.EnableAPIChannelDeletion باید روی true تنظیم شود. برای اطلاعات بیشتر به https://stickypigeon.example/pl/environment-configuration-settings مراجعه کنید"
   },
   {
     "id": "api.user.delete_team.not_enabled.for_admin.app_error",
-    "translation": "قابلیت حذف دائمی تیم فعال نیست. برای استفاده از این فرمان، ServiceSettings.EnableAPITeamDeletion باید روی true تنظیم شود. برای اطلاعات بیشتر به https://mattermost.com/pl/environment-configuration-settings مراجعه کنید."
+    "translation": "قابلیت حذف دائمی تیم فعال نیست. برای استفاده از این فرمان، ServiceSettings.EnableAPITeamDeletion باید روی true تنظیم شود. برای اطلاعات بیشتر به https://stickypigeon.example/pl/environment-configuration-settings مراجعه کنید."
   },
   {
     "id": "api.user.delete_user.not_enabled.for_admin.app_error",
-    "translation": "قابلیت حذف دائمی کاربر فعال نیست. برای استفاده از این فرمان، ServiceSettings.EnableAPIUserDeletion باید روی true تنظیم شود. برای اطلاعات بیشتر به https://mattermost.com/pl/environment-configuration-settings مراجعه کنید."
+    "translation": "قابلیت حذف دائمی کاربر فعال نیست. برای استفاده از این فرمان، ServiceSettings.EnableAPIUserDeletion باید روی true تنظیم شود. برای اطلاعات بیشتر به https://stickypigeon.example/pl/environment-configuration-settings مراجعه کنید."
   },
   {
     "id": "api.user.demote_user_to_guest.bot_not_allowed.app_error",
@@ -16278,7 +16278,7 @@
   },
   {
     "id": "health.rule.version_eol.remediation",
-    "translation": "یک ارتقای مرحله‌ای به یک نسخهٔ پشتیبانی گستردهٔ پشتیبانی‌شده یا به آخرین نسخه را برنامه‌ریزی کنید. نسخه‌های پشتیبانی‌شده در https://docs.mattermost.com/product-overview/mattermost-server-releases.html فهرست شده‌اند."
+    "translation": "یک ارتقای مرحله‌ای به یک نسخهٔ پشتیبانی گستردهٔ پشتیبانی‌شده یا به آخرین نسخه را برنامه‌ریزی کنید. نسخه‌های پشتیبانی‌شده در https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html فهرست شده‌اند."
   },
   {
     "id": "health.rule.version_eol.title",

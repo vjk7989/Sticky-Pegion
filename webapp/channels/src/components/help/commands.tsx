@@ -6,6 +6,8 @@ import {defineMessage, FormattedMessage} from 'react-intl';
 
 import ExternalLink from 'components/external_link';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 import HelpLinks from './help_links';
 import useHelpPageTitle from './use_help_page_title';
 
@@ -52,7 +54,7 @@ const HelpCommands = (): JSX.Element => {
                             values={{
                                 link: (chunks: React.ReactNode) => (
                                     <ExternalLink
-                                        href='https://docs.mattermost.com/integrations-guide/built-in-slash-commands.html'
+                                        href={`${PRODUCT_LINK_BASE}/docs/integrations-guide/built-in-slash-commands.html`}
                                         location='help_commands'
                                     >
                                         {chunks}
@@ -173,7 +175,7 @@ const HelpCommands = (): JSX.Element => {
                                 b: (chunks: React.ReactNode) => <b>{chunks}</b>,
                                 link: (chunks: React.ReactNode) => (
                                     <ExternalLink
-                                        href='https://developers.mattermost.com/integrate/slash-commands/custom/'
+                                        href={`${PRODUCT_LINK_BASE}/developers/integrate/slash-commands/custom/`}
                                         location='help_commands'
                                     >
                                         {chunks}

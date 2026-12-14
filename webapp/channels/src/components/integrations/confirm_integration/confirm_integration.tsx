@@ -19,7 +19,7 @@ import {parseBotCreateWarnings, stripBotCreateWarningsParam} from 'components/in
 import BotCreateWarningsBanner from 'components/integrations/bots/bot_create_warnings_banner';
 import {takePendingBotToken} from 'components/integrations/bots/bot_pending_token';
 
-import {Constants, DeveloperLinks, ErrorPageTypes} from 'utils/constants';
+import {Constants, DeveloperLinks, ErrorPageTypes, PRODUCT_LINK_BASE} from 'utils/constants';
 import {getSiteURL} from 'utils/url';
 
 type Props = {
@@ -470,7 +470,7 @@ const ConfirmIntegration = ({team, location, commands, oauthApps, incomingHooks,
                         strong: (msg) => <b>{msg}</b>,
                         link: (msg) => (
                             <ExternalLink
-                                href='https://mattermost.com/pl/default-bot-accounts'
+                                href={`${PRODUCT_LINK_BASE}/pl/default-bot-accounts`}
                                 location='confirm_integration'
                             >
                                 {msg}
@@ -505,7 +505,7 @@ const ConfirmIntegration = ({team, location, commands, oauthApps, incomingHooks,
                     values={{
                         link: (msg) => (
                             <ExternalLink
-                                href='https://mattermost.com/pl/default-bot-accounts'
+                                href={`${PRODUCT_LINK_BASE}/pl/default-bot-accounts`}
                                 location='confirm_integration'
                             >
                                 {msg}

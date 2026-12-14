@@ -40,7 +40,7 @@ import TeamSettingsModal from 'components/team_settings_modal';
 import RestrictedIndicator from 'components/widgets/menu/menu_items/restricted_indicator';
 
 import {FREEMIUM_TO_ENTERPRISE_TRIAL_LENGTH_DAYS} from 'utils/cloud_utils';
-import {LicenseSkus, ModalIdentifiers, MattermostFeatures} from 'utils/constants';
+import {LicenseSkus, ModalIdentifiers, MattermostFeatures, PRODUCT_LINK_BASE} from 'utils/constants';
 import {isCloudLicense} from 'utils/license_utils';
 
 import type {GlobalState} from 'types/store';
@@ -452,7 +452,7 @@ function RestrictedIndicatorForCreateTeam() {
     );
 }
 
-const MATTERMOST_ACADEMY_TEAM_TRAINING_LINK = 'https://mattermost.com/pl/mattermost-academy-team-training';
+const MATTERMOST_ACADEMY_TEAM_TRAINING_LINK = `${PRODUCT_LINK_BASE}/pl/mattermost-academy-team-training`;
 
 function LearnAboutTeamsMenuItem() {
     const handleClick = useCallback(() => {

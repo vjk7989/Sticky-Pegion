@@ -6,6 +6,7 @@ import {useIntl} from 'react-intl';
 
 import {SectionNotice} from '@mattermost/compass-ui/components/section-notice';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
 import {NotificationPermissionDenied} from 'utils/notifications';
 
 interface Props {
@@ -25,7 +26,7 @@ export default function NotificationPermissionDesktopDeniedSectionNotice(props: 
     }
 
     const handleInstructionButtonClick = useCallback(() => {
-        window.open('https://mattermost.com/pl/manage-notifications', '_blank', 'noopener,noreferrer');
+        window.open(`${PRODUCT_LINK_BASE}/pl/manage-notifications`, '_blank', 'noopener,noreferrer');
     }, []);
 
     const title = checkedPermissionDenied ? intl.formatMessage({

@@ -15,7 +15,7 @@ import {getExternalBotAccounts} from 'mattermost-redux/selectors/entities/bots';
 import ConfirmModalRedux from 'components/confirm_modal_redux';
 import ExternalLink from 'components/external_link';
 
-import Constants from 'utils/constants';
+import Constants, {PRODUCT_LINK_BASE} from 'utils/constants';
 
 type Props = {
     user: UserProfile;
@@ -116,7 +116,7 @@ export default function DeactivateMemberModal({user, onExited, onSuccess, onErro
                                         ),
                                         linkDocumentation: (msg: React.ReactNode) => (
                                             <ExternalLink
-                                                href='https://mattermost.com/pl/default-bot-accounts'
+                                                href={`${PRODUCT_LINK_BASE}/pl/default-bot-accounts`}
                                                 location='system_users_dropdown'
                                             >
                                                 {msg}

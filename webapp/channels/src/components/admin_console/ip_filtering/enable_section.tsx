@@ -7,6 +7,8 @@ import {FormattedMessage, defineMessages} from 'react-intl';
 import ExternalLink from 'components/external_link';
 import AdminPanel from 'components/widgets/admin_console/admin_panel';
 
+import {PRODUCT_LINK_BASE} from 'utils/constants';
+
 type Props = {
     filterToggle: boolean;
     setFilterToggle: (value: boolean) => void;
@@ -41,7 +43,7 @@ const EnableSectionContent: React.FC<Props> = ({filterToggle, setFilterToggle}) 
             subtitleValues={{
                 learnmore: (msg: string) => (
                     <ExternalLink
-                        href='https://mattermost.com/pl/cloud-ip-filtering'
+                        href={`${PRODUCT_LINK_BASE}/pl/cloud-ip-filtering`}
                         location={'ip_filtering_enable_section'}
                     >
                         {msg}

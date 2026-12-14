@@ -4,7 +4,7 @@
 import React from 'react';
 import {defineMessage} from 'react-intl';
 
-import {LicenseSkus} from 'utils/constants';
+import {LicenseSkus, PRODUCT_LINK_BASE} from 'utils/constants';
 
 import AnnouncementBannerSVG from './images/announcement_banner_svg';
 
@@ -23,7 +23,7 @@ const AnnouncementBannerFeatureDiscovery: React.FC = () => {
                 id: 'admin.announcement_banner_feature_discovery.copy',
                 defaultMessage: 'Create announcement banners to notify all members of important information.',
             })}
-            learnMoreURL='https://docs.mattermost.com/administration/announcement-banner.html'
+            learnMoreURL={`${PRODUCT_LINK_BASE}/docs/administration/announcement-banner.html`}
             featureDiscoveryImage={
                 <AnnouncementBannerSVG
                     width={294}

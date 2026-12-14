@@ -15,7 +15,7 @@ import ExternalLink from 'components/external_link';
 import LoadingScreen from 'components/loading_screen';
 import Avatar from 'components/widgets/users/avatar';
 
-import {DeveloperLinks} from 'utils/constants';
+import {DeveloperLinks, PRODUCT_LINK_BASE} from 'utils/constants';
 
 export type Props = {
 
@@ -206,7 +206,7 @@ export default class ManageTokensModal extends React.PureComponent<Props, State>
                         values={{
                             linkAuthentication: (msg: React.ReactNode) => (
                                 <ExternalLink
-                                    href='https://api.mattermost.com/#tag/authentication'
+                                    href={`${PRODUCT_LINK_BASE}/api/#tag/authentication`}
                                     location='manage_tokens_modal'
                                 >
                                     {msg}

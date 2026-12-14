@@ -33,7 +33,7 @@ import BotTag from 'components/widgets/tag/bot_tag';
 import Avatar from 'components/widgets/users/avatar';
 
 import {getHistory} from 'utils/browser_history';
-import {ModalIdentifiers} from 'utils/constants';
+import {ModalIdentifiers, PRODUCT_LINK_BASE} from 'utils/constants';
 import DesktopApp from 'utils/desktop_api';
 import messageHtmlToComponent from 'utils/message_html_to_component';
 import * as NotificationSounds from 'utils/notification_sounds';
@@ -55,7 +55,7 @@ import Textbox from './textbox';
 // Note: We can't directly use the hook here, but we can create a function that opens the external pricing page
 // For plugins, we'll always try to open the external page and let the browser handle if it's blocked
 const openPricingModalForPlugins = () => {
-    (window as any).open('https://mattermost.com/pricing', '_blank', 'noopener,noreferrer');
+    (window as any).open(`${PRODUCT_LINK_BASE}/pricing`, '_blank', 'noopener,noreferrer');
 };
 
 interface WindowWithLibraries {

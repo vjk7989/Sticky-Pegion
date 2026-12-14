@@ -8,7 +8,7 @@ import ExternalLink from 'components/external_link';
 import BaseSettingItem from 'components/widgets/modals/components/base_setting_item';
 import PublicPrivateSelector from 'components/widgets/public-private-selector/public-private-selector';
 
-import {Constants} from 'utils/constants';
+import {Constants, PRODUCT_LINK_BASE} from 'utils/constants';
 
 type Props = {
     isPublic: boolean;
@@ -28,7 +28,7 @@ const OpenInvite = ({isPublic, isGroupConstrained, onChange}: Props) => {
                 }, {
                     link: (msg: React.ReactNode) => (
                         <ExternalLink
-                            href='https://mattermost.com/pl/default-ldap-group-constrained-team-channel.html'
+                            href={`${PRODUCT_LINK_BASE}/pl/default-ldap-group-constrained-team-channel.html`}
                             location='open_invite'
                         >
                             {msg}
