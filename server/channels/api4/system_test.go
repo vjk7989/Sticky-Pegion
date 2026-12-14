@@ -106,6 +106,10 @@ func TestGetPing(t *testing.T) {
 	th.TestForAllClients(t, func(t *testing.T, client *model.Client4) {
 		err := th.App.ReloadConfig()
 		require.NoError(t, err)
+		th.App.UpdateConfig(func(cfg *model.Config) {
+			*cfg.EmailSettings.SendPushNotifications = true
+			*cfg.EmailSettings.PushNotificationServer = "https://push.example.com"
+		})
 		resp, err := client.DoAPIGet(context.Background(), "/system/ping?device_id=platform:id", "")
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
@@ -1778,6 +1782,10 @@ func TestServerBusy503(t *testing.T) {
 func TestPushNotificationAck(t *testing.T) {
 	mainHelper.Parallel(t)
 	th := Setup(t).InitBasic(t)
+	th.App.UpdateConfig(func(cfg *model.Config) {
+		*cfg.EmailSettings.SendPushNotifications = true
+		*cfg.EmailSettings.PushNotificationServer = "https://push.example.com"
+	})
 
 	api, err := Init(th.Server)
 	require.NoError(t, err)

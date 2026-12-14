@@ -1771,6 +1771,7 @@ func TestSendTestPushNotification(t *testing.T) {
 	defer pushServer.Close()
 
 	th.App.UpdateConfig(func(cfg *model.Config) {
+		*cfg.EmailSettings.SendPushNotifications = true
 		*cfg.EmailSettings.PushNotificationServer = pushServer.URL
 	})
 
@@ -1883,6 +1884,7 @@ func TestAllPushNotifications(t *testing.T) {
 	defer pushServer.Close()
 
 	th.App.UpdateConfig(func(cfg *model.Config) {
+		*cfg.EmailSettings.SendPushNotifications = true
 		*cfg.EmailSettings.PushNotificationContents = model.GenericNotification
 		*cfg.EmailSettings.PushNotificationServer = pushServer.URL
 	})

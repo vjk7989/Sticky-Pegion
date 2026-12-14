@@ -1874,7 +1874,10 @@ func TestPatchConfig(t *testing.T) {
 
 		t.Run("should patch the config", func(t *testing.T) {
 			*th.App.Config().ExperimentalSettings.RestrictSystemAdmin = false
-			th.App.UpdateConfig(func(cfg *model.Config) { cfg.TeamSettings.ExperimentalDefaultChannels = []string{"some-channel"} })
+			th.App.UpdateConfig(func(cfg *model.Config) {
+				cfg.TeamSettings.ExperimentalDefaultChannels = []string{"some-channel"}
+				cfg.PluginSettings.PluginStates["com.mattermost.nps"] = &model.PluginState{Enable: true}
+			})
 
 			oldConfig, _, err := client.GetConfig(context.Background())
 			require.NoError(t, err)

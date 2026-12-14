@@ -249,6 +249,9 @@ func TestBuildHealthSnapshotLatestVersionTimeout(t *testing.T) {
 	}))
 	t.Cleanup(stalled.Close)
 	th := Setup(t, LatestVersionURL(stalled.URL))
+	th.App.UpdateConfig(func(cfg *model.Config) {
+		*cfg.ServiceSettings.EnableSecurityFixAlert = true
+	})
 
 	err := th.App.clearLatestVersionCache()
 	require.NoError(t, err)
@@ -280,6 +283,9 @@ func TestBuildHealthSnapshotLatestVersionDropsTagPrefix(t *testing.T) {
 	}))
 	t.Cleanup(release.Close)
 	th := Setup(t, LatestVersionURL(release.URL))
+	th.App.UpdateConfig(func(cfg *model.Config) {
+		*cfg.ServiceSettings.EnableSecurityFixAlert = true
+	})
 
 	err = th.App.clearLatestVersionCache()
 	require.NoError(t, err)
@@ -323,6 +329,7 @@ func TestHealthSnapshotLiveOfflineParity(t *testing.T) {
 	th := Setup(t, LatestVersionURL(latestVersionServer(t).URL)).InitBasic(t)
 	th.App.UpdateConfig(func(cfg *model.Config) {
 		cfg.ServiceSettings.SiteURL = model.NewPointer("http://chat.example.com")
+		cfg.ServiceSettings.EnableSecurityFixAlert = model.NewPointer(true)
 		cfg.EmailSettings.SendPushNotifications = model.NewPointer(true)
 		cfg.EmailSettings.PushNotificationServer = model.NewPointer("http://push.example.com")
 		// The live and packet collections each probe SMTP and could disagree.

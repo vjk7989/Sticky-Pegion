@@ -1597,11 +1597,11 @@ func TestConfigDefaultServiceSettingsExperimentalGroupUnreadChannels(t *testing.
 }
 
 func TestConfigDefaultNPSPluginState(t *testing.T) {
-	t.Run("should enable NPS plugin by default", func(t *testing.T) {
+	t.Run("should not enable NPS plugin by default, since diagnostics default to off", func(t *testing.T) {
 		c1 := Config{}
 		c1.SetDefaults()
 
-		assert.True(t, c1.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
+		assert.False(t, c1.PluginSettings.PluginStates["com.mattermost.nps"].Enable)
 	})
 
 	t.Run("should enable NPS plugin if diagnostics are enabled", func(t *testing.T) {
@@ -1770,7 +1770,7 @@ func TestPluginSettingsSetDefaultsRemovesNilPluginStates(t *testing.T) {
 			assert.False(t, present, "nil entry for the channel export plugin should be removed")
 
 			require.NotNil(t, states[PluginIdNPS])
-			assert.True(t, states[PluginIdNPS].Enable)
+			assert.False(t, states[PluginIdNPS].Enable)
 			require.NotNil(t, states[PluginIdCalls])
 			assert.True(t, states[PluginIdCalls].Enable)
 			require.NotNil(t, states[PluginIdPlaybooks])
@@ -4408,7 +4408,7 @@ func TestConfigMarketplaceDefaults(t *testing.T) {
 		c := Config{}
 		c.SetDefaults()
 
-		require.True(t, *c.PluginSettings.EnableMarketplace)
+		require.False(t, *c.PluginSettings.EnableMarketplace)
 		require.Equal(t, PluginSettingsDefaultMarketplaceURL, *c.PluginSettings.MarketplaceURL)
 	})
 
@@ -4419,7 +4419,7 @@ func TestConfigMarketplaceDefaults(t *testing.T) {
 		*c.PluginSettings.MarketplaceURL = PluginSettingsOldMarketplaceURL
 		c.SetDefaults()
 
-		require.True(t, *c.PluginSettings.EnableMarketplace)
+		require.False(t, *c.PluginSettings.EnableMarketplace)
 		require.Equal(t, PluginSettingsDefaultMarketplaceURL, *c.PluginSettings.MarketplaceURL)
 	})
 
@@ -4430,7 +4430,7 @@ func TestConfigMarketplaceDefaults(t *testing.T) {
 		*c.PluginSettings.MarketplaceURL = "https://marketplace.example.com"
 		c.SetDefaults()
 
-		require.True(t, *c.PluginSettings.EnableMarketplace)
+		require.False(t, *c.PluginSettings.EnableMarketplace)
 		require.Equal(t, "https://marketplace.example.com", *c.PluginSettings.MarketplaceURL)
 	})
 }
