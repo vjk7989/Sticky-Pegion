@@ -243,7 +243,7 @@ describe('ProductBranding', () => {
         expect(screen.queryByText('Channels')).not.toBeInTheDocument();
     });
 
-    test('should fall back to Mattermost when no site name is set', () => {
+    test('should fall back to Sticky Pigeon when no site name is set', () => {
         const state = {
             entities: {
                 general: {
@@ -256,7 +256,7 @@ describe('ProductBranding', () => {
 
         renderWithContext(<ProductBranding/>, state);
 
-        expect(screen.getByText('Mattermost')).toBeInTheDocument();
+        expect(screen.getByText('Sticky Pigeon')).toBeInTheDocument();
     });
 
     test('should keep the product name while the rail is hidden, as on mobile', () => {

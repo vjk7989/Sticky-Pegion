@@ -35,7 +35,7 @@ const PasswordResetForm = ({location, siteName, actions}: Props) => {
                 id: 'password_form.pageTitle',
                 defaultMessage: 'Password Reset | {siteName}',
             },
-            {siteName: siteName || 'Mattermost'},
+            {siteName: siteName || 'Sticky Pigeon'},
         );
     }, [intl, siteName]);
 
@@ -78,7 +78,7 @@ const PasswordResetForm = ({location, siteName, actions}: Props) => {
                         <FormattedMessage
                             id='password_form.enter'
                             defaultMessage='Enter a new password for your {siteName} account.'
-                            values={{siteName}}
+                            values={{siteName: siteName || 'Sticky Pigeon'}}
                         />
                     </p>
                     <div className={classNames('form-group', {'has-error': error})}>

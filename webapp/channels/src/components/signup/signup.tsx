@@ -342,7 +342,7 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
                 id: 'signup.title',
                 defaultMessage: 'Create Account | {siteName}',
             },
-            {siteName: SiteName || 'Mattermost'},
+            {siteName: SiteName || 'Sticky Pigeon'},
         );
     }, [formatMessage, SiteName]);
 
@@ -675,7 +675,7 @@ const Signup = ({onCustomizeHeader}: SignupProps) => {
                     id: 'signup_user_completed.emailIs',
                     defaultMessage: "You'll use this address to sign in to {siteName}.",
                 },
-                {siteName: SiteName},
+                {siteName: SiteName || 'Sticky Pigeon'},
             ),
         } : null;
 

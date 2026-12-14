@@ -262,7 +262,7 @@ export const ldapWizardAdminDefinition: LDAPAdminDefinitionConfigSchemaSettings 
     {
         key: 'admin.authentication.ldap.dn_and_filters',
         title: 'User Filters',
-        subtitle: 'Tell Mattermost how to identify your users within LDAP',
+        subtitle: 'Tell Sticky Pigeon how to identify your users within LDAP',
         settings: [
             {
                 type: 'text',
