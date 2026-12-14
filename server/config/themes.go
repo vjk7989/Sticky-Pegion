@@ -28,7 +28,7 @@ func ValidateAllowedThemesChange(active, proposed *model.Config) *model.AppError
 	keys := themeKeys(themes)
 	for _, key := range keys {
 		switch key {
-		case "denim", "sapphire", "quartz", "indigo", "onyx":
+		case "sticky_pigeon_light", "sticky_pigeon_dark":
 			return nil
 		}
 	}
