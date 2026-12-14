@@ -15,7 +15,7 @@ describe('components/post_view/message_attachments/action_button.jsx', () => {
     const baseProps = {
         action: {id: 'action_id_1', name: 'action_name_1', cookie: 'cookie-contents'},
         handleAction: jest.fn(),
-        theme: Preferences.THEMES.denim as unknown as Theme,
+        theme: Preferences.THEMES.sticky_pigeon_light as unknown as Theme,
     };
 
     test('should match default component state with given props', () => {
@@ -62,7 +62,7 @@ describe('components/post_view/message_attachments/action_button.jsx', () => {
 
         const button = screen.getByRole('button');
 
-        const tint = Preferences.THEMES.denim.onlineIndicator;
+        const tint = Preferences.THEMES.sticky_pigeon_light.onlineIndicator;
         expect(button).toHaveClass('ActionButton--tinted');
         expect(button).toHaveStyle({
             '--action-button-tint': tint,
@@ -76,14 +76,14 @@ describe('components/post_view/message_attachments/action_button.jsx', () => {
     test('should have correct styles when provided color from not default theme', () => {
         const props = {
             ...baseProps,
-            theme: Preferences.THEMES.indigo as unknown as Theme,
+            theme: Preferences.THEMES.sticky_pigeon_dark as unknown as Theme,
             action: {...baseProps.action, style: 'danger'},
         };
 
         renderWithContext(<ActionButton {...props}/>);
 
         const button = screen.getByRole('button');
-        const tint = Preferences.THEMES.indigo.errorTextColor;
+        const tint = Preferences.THEMES.sticky_pigeon_dark.errorTextColor;
 
         expect(button).toHaveClass('ActionButton--tinted');
         expect(button).toHaveStyle({

@@ -127,20 +127,22 @@ type ThemeTypeMap = Record<ThemeType | LegacyThemeType, ThemeKey>;
 // object mapping theme types to their respective keys for retrieving the source themes directly
 // - supports mapping old themes to new themes
 const themeTypeMap: ThemeTypeMap = {
-    Mattermost: 'denim',
-    Organization: 'sapphire',
-    'Mattermost Dark': 'indigo',
-    'Windows Dark': 'onyx',
-    Denim: 'denim',
-    Sapphire: 'sapphire',
-    Quartz: 'quartz',
-    Indigo: 'indigo',
-    Onyx: 'onyx',
+    Mattermost: 'sticky_pigeon_light',
+    Organization: 'sticky_pigeon_light',
+    Denim: 'sticky_pigeon_light',
+    Sapphire: 'sticky_pigeon_light',
+    Quartz: 'sticky_pigeon_light',
+    'Mattermost Dark': 'sticky_pigeon_dark',
+    'Windows Dark': 'sticky_pigeon_dark',
+    Indigo: 'sticky_pigeon_dark',
+    Onyx: 'sticky_pigeon_dark',
+    'Sticky Pigeon Light': 'sticky_pigeon_light',
+    'Sticky Pigeon Dark': 'sticky_pigeon_dark',
 };
 
 // setThemeDefaults will set defaults on the theme for any unset properties.
 export function setThemeDefaults(theme: Partial<Theme>): Theme {
-    const defaultTheme = Preferences.THEMES.denim;
+    const defaultTheme = Preferences.THEMES.sticky_pigeon_light;
 
     const processedTheme = {...theme};
 

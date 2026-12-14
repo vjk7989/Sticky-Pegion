@@ -36,7 +36,7 @@ describe('notifySaveFailed', () => {
 describe('getApplyToAllTeams', () => {
     const team = (id: string) => ({id, delete_at: 0});
     const member = (id: string) => ({team_id: id, user_id: 'user1'});
-    const override = {user_id: 'user1', category: 'theme', name: 'team1', value: '{"type":"Onyx"}'};
+    const override = {user_id: 'user1', category: 'theme', name: 'team1', value: '{"type":"Sticky Pigeon Dark"}'};
 
     function makeState(teamIds: string[], preferences: Array<typeof override>) {
         return {
@@ -67,7 +67,7 @@ describe('getApplyToAllTeams', () => {
 });
 
 describe('getHasManualTheme', () => {
-    const themePreference = (name: string) => ({user_id: 'user1', category: 'theme', name, value: '{"type":"Onyx"}'});
+    const themePreference = (name: string) => ({user_id: 'user1', category: 'theme', name, value: '{"type":"Sticky Pigeon Dark"}'});
 
     function makeState(preferences: Array<ReturnType<typeof themePreference>>) {
         return {

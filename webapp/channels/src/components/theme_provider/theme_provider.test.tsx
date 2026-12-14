@@ -62,7 +62,7 @@ describe('ThemeProvider', () => {
         mockSystemAppearance(true);
         const store = configureStore(syncEnabled);
         expect(window.matchMedia).toHaveBeenCalledWith('(prefers-color-scheme: dark)');
-        expect(getTheme(store.getState())).toBe(Preferences.THEMES.onyx);
+        expect(getTheme(store.getState())).toBe(Preferences.THEMES.sticky_pigeon_dark);
     });
 
     it('updates all theme consumers, CSS and Desktop without reloading', () => {
@@ -72,56 +72,56 @@ describe('ThemeProvider', () => {
         jest.mocked(window.matchMedia).mockReturnValueOnce({matches: false} as MediaQueryList);
         const desktop = jest.spyOn(DesktopApp, 'updateTheme');
         const {store, unmount} = renderWithContext(app, syncEnabled);
-        const {onyx, denim} = Preferences.THEMES;
-        expect(desktop.mock.calls).toEqual([[{...onyx, isUsingSystemTheme: true}]]);
+        const {sticky_pigeon_dark: darkTheme, sticky_pigeon_light: lightTheme} = Preferences.THEMES;
+        expect(desktop.mock.calls).toEqual([[{...darkTheme, isUsingSystemTheme: true}]]);
         expect(cssVars).toHaveBeenCalledTimes(1);
-        expect(cssVars).toHaveBeenLastCalledWith({variables: expect.objectContaining({'center-channel-bg': onyx.centerChannelBg})});
+        expect(cssVars).toHaveBeenLastCalledWith({variables: expect.objectContaining({'center-channel-bg': darkTheme.centerChannelBg})});
 
         act(() => changeAppearance(false));
-        expect(getTheme(store.getState())).toBe(denim);
-        expect(desktop).toHaveBeenLastCalledWith({...denim, isUsingSystemTheme: true});
-        expect(cssVars).toHaveBeenLastCalledWith({variables: expect.objectContaining({'center-channel-bg': denim.centerChannelBg})});
+        expect(getTheme(store.getState())).toBe(lightTheme);
+        expect(desktop).toHaveBeenLastCalledWith({...lightTheme, isUsingSystemTheme: true});
+        expect(cssVars).toHaveBeenLastCalledWith({variables: expect.objectContaining({'center-channel-bg': lightTheme.centerChannelBg})});
 
-        // The visual theme stays Denim. Electron still needs the changed native-theme mode.
+        // The visual theme stays Sticky Pigeon Light. Electron still needs the changed native-theme mode.
         jest.mocked(cssVars).mockClear();
         act(() => {
             store.dispatch({type: PreferenceTypes.RECEIVED_PREFERENCES, data: [syncPreference(false)]});
         });
-        expect(desktop).toHaveBeenLastCalledWith({...denim, isUsingSystemTheme: false});
+        expect(desktop).toHaveBeenLastCalledWith({...lightTheme, isUsingSystemTheme: false});
         expect(cssVars).not.toHaveBeenCalled();
 
         desktop.mockClear();
         act(() => changeAppearance(true));
         expect(getSystemDarkMode(store.getState())).toBe(true);
-        expect(getTheme(store.getState())).toBe(denim);
+        expect(getTheme(store.getState())).toBe(lightTheme);
         expect(desktop).not.toHaveBeenCalled();
 
         act(() => {
             store.dispatch({type: PreferenceTypes.RECEIVED_PREFERENCES, data: [syncPreference(true)]});
         });
-        expect(getTheme(store.getState())).toBe(onyx);
-        expect(desktop).toHaveBeenLastCalledWith({...onyx, isUsingSystemTheme: true});
+        expect(getTheme(store.getState())).toBe(darkTheme);
+        expect(desktop).toHaveBeenLastCalledWith({...darkTheme, isUsingSystemTheme: true});
 
         unmount();
         changeAppearance(false);
         expect(getSystemDarkMode(store.getState())).toBe(true);
     });
 
-    it('keeps fixed routes Denim while Desktop follows the synced account palette', () => {
+    it('keeps fixed routes Sticky Pigeon Light while Desktop follows the synced account palette', () => {
         const changeAppearance = mockSystemAppearance(true);
         const desktop = jest.spyOn(DesktopApp, 'updateTheme');
         renderWithContext(<ThemeProvider>{null}</ThemeProvider>, syncEnabled);
-        expect(desktop.mock.calls).toEqual([[{...Preferences.THEMES.onyx, isUsingSystemTheme: true}]]);
-        expect(cssVars).toHaveBeenLastCalledWith({variables: expect.objectContaining({'center-channel-bg': Preferences.THEMES.denim.centerChannelBg})});
+        expect(desktop.mock.calls).toEqual([[{...Preferences.THEMES.sticky_pigeon_dark, isUsingSystemTheme: true}]]);
+        expect(cssVars).toHaveBeenLastCalledWith({variables: expect.objectContaining({'center-channel-bg': Preferences.THEMES.sticky_pigeon_light.centerChannelBg})});
         act(() => changeAppearance(false));
-        expect(desktop).toHaveBeenLastCalledWith({...Preferences.THEMES.denim, isUsingSystemTheme: true});
+        expect(desktop).toHaveBeenLastCalledWith({...Preferences.THEMES.sticky_pigeon_light, isUsingSystemTheme: true});
         expect(cssVars).toHaveBeenCalledTimes(1);
     });
 
-    it('does not publish an intermediate Denim on a themed manual-mode mount', () => {
+    it('does not publish an intermediate Sticky Pigeon Light on a themed manual-mode mount', () => {
         const desktop = jest.spyOn(DesktopApp, 'updateTheme');
-        renderWithContext(app, {entities: {general: {config: {DefaultTheme: 'indigo'}}}});
-        expect(desktop.mock.calls).toEqual([[{...Preferences.THEMES.indigo, isUsingSystemTheme: false}]]);
+        renderWithContext(app, {entities: {general: {config: {DefaultTheme: 'sticky_pigeon_dark'}}}});
+        expect(desktop.mock.calls).toEqual([[{...Preferences.THEMES.sticky_pigeon_dark, isUsingSystemTheme: false}]]);
         expect(cssVars).toHaveBeenCalledTimes(1);
     });
 
@@ -132,7 +132,7 @@ describe('ThemeProvider', () => {
             user_id: 'user',
             category: Preferences.CATEGORY_THEME,
             name: '',
-            value: JSON.stringify({...Preferences.THEMES.sapphire, type: 'custom'}),
+            value: JSON.stringify({...Preferences.THEMES.sticky_pigeon_light, type: 'custom'}),
         };
         const {store} = renderWithContext(app, {entities: {
             general: {config: {AllowCustomThemes: 'true'}},
@@ -155,7 +155,7 @@ describe('ThemeProvider', () => {
             entities: {...syncEnabled.entities, general: {systemDarkMode: true}},
         });
         expect(getSystemDarkMode(store.getState())).toBe(false);
-        expect(getTheme(store.getState())).toBe(Preferences.THEMES.denim);
+        expect(getTheme(store.getState())).toBe(Preferences.THEMES.sticky_pigeon_light);
     });
 });
 
@@ -196,7 +196,7 @@ describe('code theme stylesheet', () => {
     });
 
     it('recovers and retries the same theme after either an HTTP failure or a stylesheet error', () => {
-        const theme = Preferences.THEMES.onyx;
+        const theme = Preferences.THEMES.sticky_pigeon_dark;
         applyThemeStyles(theme);
         expect(codeVisibility()).toBe('hidden');
         finishRequest(0, 503);
@@ -219,29 +219,29 @@ describe('code theme stylesheet', () => {
     });
 
     it('ignores stale requests and link events even when returning to the same palette', () => {
-        const {denim, onyx} = Preferences.THEMES;
-        applyThemeStyles(denim);
-        applyThemeStyles(onyx);
-        applyThemeStyles(denim);
+        const {sticky_pigeon_light: lightTheme, sticky_pigeon_dark: darkTheme} = Preferences.THEMES;
+        applyThemeStyles(lightTheme);
+        applyThemeStyles(darkTheme);
+        applyThemeStyles(lightTheme);
         finishRequest(2, 200);
-        const firstDenim = link();
+        const firstLight = link();
         finishRequest(0, 200);
         requests[1].dispatchEvent(new Event('error'));
-        expect(link()).toBe(firstDenim);
+        expect(link()).toBe(firstLight);
 
-        applyThemeStyles(onyx);
-        applyThemeStyles(denim);
+        applyThemeStyles(darkTheme);
+        applyThemeStyles(lightTheme);
         finishRequest(4, 200);
         finishRequest(3, 200);
-        expect(link()).toHaveAttribute('href', `/${denim.codeTheme}.css`);
-        expect(link()).not.toBe(firstDenim);
+        expect(link()).toHaveAttribute('href', `/${lightTheme.codeTheme}.css`);
+        expect(link()).not.toBe(firstLight);
 
-        firstDenim.dispatchEvent(new Event('load'));
-        firstDenim.dispatchEvent(new Event('error'));
+        firstLight.dispatchEvent(new Event('load'));
+        firstLight.dispatchEvent(new Event('error'));
         expect(codeVisibility()).toBe('hidden');
         link().dispatchEvent(new Event('load'));
         expect(codeVisibility()).toBe('visible');
-        applyThemeStyles(denim);
+        applyThemeStyles(lightTheme);
         expect(requests).toHaveLength(5);
     });
 });

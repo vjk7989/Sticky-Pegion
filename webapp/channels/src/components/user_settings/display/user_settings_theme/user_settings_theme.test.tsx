@@ -28,18 +28,18 @@ jest.mock('@mattermost/shared/utils/user_agent', () => ({
 
 describe('components/user_settings/display/user_settings_theme/user_settings_theme', () => {
     const requiredProps: ComponentProps<typeof UserSettingsTheme> = {
-        theme: Preferences.THEMES.denim,
-        manualTheme: Preferences.THEMES.denim,
-        lightTheme: Preferences.THEMES.sapphire,
-        darkTheme: Preferences.THEMES.onyx,
-        savedLightTheme: Preferences.THEMES.sapphire,
-        savedDarkTheme: Preferences.THEMES.onyx,
+        theme: Preferences.THEMES.sticky_pigeon_light,
+        manualTheme: Preferences.THEMES.sticky_pigeon_light,
+        lightTheme: Preferences.THEMES.sticky_pigeon_light,
+        darkTheme: Preferences.THEMES.sticky_pigeon_dark,
+        savedLightTheme: Preferences.THEMES.sticky_pigeon_light,
+        savedDarkTheme: Preferences.THEMES.sticky_pigeon_dark,
         syncEnabled: false,
         systemDarkMode: false,
         hasManualTheme: true,
         currentTeamId: 'teamId',
         currentUserId: 'userId',
-        allowedThemeKeys: ['denim', 'onyx', 'quartz', 'sapphire', 'indigo'],
+        allowedThemeKeys: ['sticky_pigeon_light', 'sticky_pigeon_dark'],
         selected: false,
         updateSection: jest.fn(),
         setRequireConfirm: jest.fn(),
@@ -134,11 +134,11 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
     });
 
     it('follows a remote switch between premade and custom themes in the open picker', () => {
-        const props = {...requiredProps, selected: true, manualTheme: Preferences.THEMES.onyx};
+        const props = {...requiredProps, selected: true, manualTheme: Preferences.THEMES.sticky_pigeon_dark};
         const {rerender} = renderWithContext(<UserSettingsTheme {...props}/>);
         expect(screen.getByLabelText('Premade themes')).toBeChecked();
 
-        const customTheme = {...Preferences.THEMES.onyx, type: 'custom' as const, sidebarBg: '#aa0000'};
+        const customTheme = {...Preferences.THEMES.sticky_pigeon_dark, type: 'custom' as const, sidebarBg: '#aa0000'};
         rerender(
             <UserSettingsTheme
                 {...props}
@@ -151,11 +151,11 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         rerender(
             <UserSettingsTheme
                 {...props}
-                manualTheme={Preferences.THEMES.indigo}
+                manualTheme={Preferences.THEMES.sticky_pigeon_dark}
             />,
         );
         expect(screen.getByLabelText('Premade themes')).toBeChecked();
-        expect(screen.getByRole('button', {name: 'Indigo', pressed: true})).toBeVisible();
+        expect(screen.getByRole('button', {name: 'Sticky Pigeon Dark', pressed: true})).toBeVisible();
     });
 
     it('should deleteTeamSpecificThemes if applyToAllTeams is enabled', async () => {
@@ -209,17 +209,17 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         expect(applyTheme).toHaveBeenLastCalledWith(requiredProps.lightTheme, true);
         expect(screen.queryByRole('checkbox', {name: /all my teams/})).not.toBeInTheDocument();
 
-        await userEvent.click(lightPicker().getByRole('button', {name: 'Quartz'}));
-        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.quartz, true);
+        await userEvent.click(lightPicker().getByRole('button', {name: 'Sticky Pigeon Light'}));
+        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.sticky_pigeon_light, true);
         jest.mocked(applyTheme).mockClear();
-        await userEvent.click(darkPicker().getByRole('button', {name: 'Indigo'}));
+        await userEvent.click(darkPicker().getByRole('button', {name: 'Sticky Pigeon Dark'}));
         expect(applyTheme).not.toHaveBeenCalled();
-        expect(lightPicker().getByRole('button', {name: 'Quartz', pressed: true})).toBeVisible();
-        expect(darkPicker().getByRole('button', {name: 'Indigo', pressed: true})).toBeVisible();
+        expect(lightPicker().getByRole('button', {name: 'Sticky Pigeon Light', pressed: true})).toBeVisible();
+        expect(darkPicker().getByRole('button', {name: 'Sticky Pigeon Dark', pressed: true})).toBeVisible();
         expect(requiredProps.actions.saveSystemThemePreferences).not.toHaveBeenCalled();
 
         await userEvent.click(screen.getByRole('button', {name: 'Save'}));
-        expect(requiredProps.actions.saveSystemThemePreferences).toHaveBeenCalledWith({enabled: true, light: Preferences.THEMES.quartz, dark: Preferences.THEMES.indigo});
+        expect(requiredProps.actions.saveSystemThemePreferences).toHaveBeenCalledWith({enabled: true, light: Preferences.THEMES.sticky_pigeon_light, dark: Preferences.THEMES.sticky_pigeon_dark});
         expect(requiredProps.actions.saveTheme).not.toHaveBeenCalled();
         expect(requiredProps.actions.deleteTeamSpecificThemes).not.toHaveBeenCalled();
     });
@@ -261,16 +261,16 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
                 syncEnabled={true}
                 allowCustomThemes={false}
             />,
-            {entities: {general: {config: {AllowedThemes: 'denim,onyx'}}}},
+            {entities: {general: {config: {AllowedThemes: 'sticky_pigeon_light,sticky_pigeon_dark'}}}},
         );
         for (const picker of [lightPicker(), darkPicker()]) {
             expect(picker.queryByRole('radio', {name: 'Custom theme'})).not.toBeInTheDocument();
-            expect(picker.queryByRole('button', {name: 'Quartz'})).not.toBeInTheDocument();
+            expect(picker.getAllByRole('button', {name: /Sticky Pigeon/})).toHaveLength(1);
         }
-        expect(lightPicker().getByRole('button', {name: 'Denim'})).toBeVisible();
-        expect(lightPicker().queryByRole('button', {name: 'Onyx'})).not.toBeInTheDocument();
-        expect(darkPicker().getByRole('button', {name: 'Onyx'})).toBeVisible();
-        expect(darkPicker().queryByRole('button', {name: 'Denim'})).not.toBeInTheDocument();
+        expect(lightPicker().getByRole('button', {name: 'Sticky Pigeon Light'})).toBeVisible();
+        expect(lightPicker().queryByRole('button', {name: 'Sticky Pigeon Dark'})).not.toBeInTheDocument();
+        expect(darkPicker().getByRole('button', {name: 'Sticky Pigeon Dark'})).toBeVisible();
+        expect(darkPicker().queryByRole('button', {name: 'Sticky Pigeon Light'})).not.toBeInTheDocument();
     });
 
     it('offers each scheme only its own presets', () => {
@@ -282,8 +282,8 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
             />,
         );
 
-        expect(presets('light-')).toEqual(['Denim', 'Sapphire', 'Quartz']);
-        expect(presets('dark-')).toEqual(['Indigo', 'Onyx']);
+        expect(presets('light-')).toEqual(['Sticky Pigeon Light']);
+        expect(presets('dark-')).toEqual(['Sticky Pigeon Dark']);
     });
 
     it('lists every allowed preset in the single picker shown when sync is off', () => {
@@ -293,7 +293,7 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
                 selected={true}
             />,
         );
-        expect(presets('')).toEqual(['Denim', 'Sapphire', 'Quartz', 'Indigo', 'Onyx']);
+        expect(presets('')).toEqual(['Sticky Pigeon Light', 'Sticky Pigeon Dark']);
     });
 
     it('selects and previews an allowed fallback when a fresh account enables sync on a dark device', async () => {
@@ -304,18 +304,18 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
                 updateSection={jest.fn()}
                 allowCustomThemes={false}
             />,
-            {entities: {general: {systemDarkMode: true, config: {AllowedThemes: 'denim', AllowCustomThemes: 'false'}}}},
+            {entities: {general: {systemDarkMode: true, config: {AllowedThemes: 'sticky_pigeon_light', AllowCustomThemes: 'false'}}}},
         );
         await userEvent.click(syncCheckbox());
-        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.denim, true);
+        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.sticky_pigeon_light, true);
         for (const picker of [lightPicker(), darkPicker()]) {
-            expect(picker.getByRole('button', {name: 'Denim', pressed: true})).toBeVisible();
-            expect(picker.queryByRole('button', {name: 'Onyx'})).not.toBeInTheDocument();
+            expect(picker.getByRole('button', {name: 'Sticky Pigeon Light', pressed: true})).toBeVisible();
+            expect(picker.queryByRole('button', {name: 'Sticky Pigeon Dark'})).not.toBeInTheDocument();
         }
     });
 
     it('carries a dark manual theme into the dark slot when sync is turned on', async () => {
-        const manual = {user_id: 'userId', category: 'theme', name: '', value: JSON.stringify(Preferences.THEMES.indigo)};
+        const manual = {user_id: 'userId', category: 'theme', name: '', value: JSON.stringify(Preferences.THEMES.sticky_pigeon_dark)};
         renderWithContext(
             <ConnectedUserSettingsTheme
                 selected={true}
@@ -326,43 +326,47 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
             {entities: {preferences: {myPreferences: {'theme--': manual}}}},
         );
         await userEvent.click(syncCheckbox());
-        expect(lightPicker().getByRole('button', {name: 'Denim', pressed: true})).toBeVisible();
-        expect(darkPicker().getByRole('button', {name: 'Indigo', pressed: true})).toBeVisible();
-        expect(lightPicker().queryByRole('button', {name: 'Indigo'})).not.toBeInTheDocument();
+        expect(lightPicker().getByRole('button', {name: 'Sticky Pigeon Light', pressed: true})).toBeVisible();
+        expect(darkPicker().getByRole('button', {name: 'Sticky Pigeon Dark', pressed: true})).toBeVisible();
+        expect(lightPicker().queryByRole('button', {name: 'Sticky Pigeon Dark'})).not.toBeInTheDocument();
     });
 
     it('revalidates an active draft when the allowed built-ins change and keeps a valid edit in the other slot', async () => {
-        const props = {...requiredProps, selected: true, syncEnabled: true, theme: requiredProps.lightTheme};
+        const savedLightSlot = Preferences.THEMES.sticky_pigeon_dark;
+        const savedDarkSlot = {...Preferences.THEMES.sticky_pigeon_dark, type: 'custom' as const, sidebarBg: '#123456'};
+        const props = {...requiredProps, selected: true, syncEnabled: true, theme: savedLightSlot, lightTheme: savedLightSlot, savedLightTheme: savedLightSlot, darkTheme: savedDarkSlot, savedDarkTheme: savedDarkSlot};
         const {rerender, updateStoreState} = renderWithContext(<UserSettingsTheme {...props}/>);
-        await userEvent.click(lightPicker().getByRole('button', {name: 'Quartz'}));
-        await userEvent.click(darkPicker().getByRole('button', {name: 'Indigo'}));
-        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.quartz, true);
+        await userEvent.click(lightPicker().getByRole('button', {name: 'Sticky Pigeon Light'}));
+        await userEvent.click(darkPicker().getByRole('radio', {name: 'Premade themes'}));
+        await userEvent.click(darkPicker().getByRole('button', {name: 'Sticky Pigeon Dark'}));
+        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.sticky_pigeon_light, true);
 
-        updateStoreState({entities: {general: {config: {AllowedThemes: 'denim,indigo,onyx'}}}});
+        updateStoreState({entities: {general: {config: {AllowedThemes: 'sticky_pigeon_dark'}}}});
         rerender(
             <UserSettingsTheme
                 {...props}
-                allowedThemeKeys={['denim', 'indigo', 'onyx']}
-                lightTheme={Preferences.THEMES.denim}
+                allowedThemeKeys={['sticky_pigeon_dark']}
+                lightTheme={Preferences.THEMES.sticky_pigeon_dark}
             />,
         );
         expect(lightPicker().getByRole('alert')).toHaveTextContent(/no longer allows your selected light theme/);
-        expect(lightPicker().queryByRole('button', {name: 'Quartz'})).not.toBeInTheDocument();
-        await waitFor(() => expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.denim, true));
-        expect(darkPicker().getByRole('button', {name: 'Indigo', pressed: true})).toBeVisible();
+        expect(lightPicker().queryByRole('button', {name: 'Sticky Pigeon Light'})).not.toBeInTheDocument();
+        await waitFor(() => expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.sticky_pigeon_dark, true));
+        expect(darkPicker().getByRole('button', {name: 'Sticky Pigeon Dark', pressed: true})).toBeVisible();
         const save = screen.getByRole('button', {name: 'Save'});
         expect(save).toBeDisabled();
         await userEvent.click(save);
         expect(props.actions.saveSystemThemePreferences).not.toHaveBeenCalled();
 
-        await userEvent.click(lightPicker().getByRole('button', {name: 'Denim'}));
+        await userEvent.click(lightPicker().getByRole('button', {name: 'Sticky Pigeon Dark'}));
         expect(lightPicker().queryByRole('alert')).not.toBeInTheDocument();
         await userEvent.click(save);
-        expect(props.actions.saveSystemThemePreferences).toHaveBeenCalledWith({enabled: true, light: Preferences.THEMES.denim, dark: Preferences.THEMES.indigo});
+        expect(props.actions.saveSystemThemePreferences).toHaveBeenCalledWith({enabled: true, dark: Preferences.THEMES.sticky_pigeon_dark});
     });
 
     it('requires a valid replacement for a revoked custom draft without writing an untouched slot', async () => {
-        const props = {...requiredProps, selected: true, syncEnabled: true, systemDarkMode: true, theme: requiredProps.darkTheme};
+        const savedDarkSlot = Preferences.THEMES.sticky_pigeon_light;
+        const props = {...requiredProps, selected: true, syncEnabled: true, systemDarkMode: true, theme: savedDarkSlot, darkTheme: savedDarkSlot, savedDarkTheme: savedDarkSlot};
         const {rerender} = renderWithContext(<UserSettingsTheme {...props}/>);
         await userEvent.click(darkPicker().getByRole('radio', {name: 'Custom theme'}));
         await userEvent.click(darkPicker().getByRole('button', {name: /Center Channel Styles/}));
@@ -380,9 +384,9 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         await waitFor(() => expect(applyTheme).toHaveBeenLastCalledWith(props.darkTheme, true));
         const save = screen.getByRole('button', {name: 'Save'});
         expect(save).toBeDisabled();
-        await userEvent.click(darkPicker().getByRole('button', {name: 'Indigo'}));
+        await userEvent.click(darkPicker().getByRole('button', {name: 'Sticky Pigeon Dark'}));
         await userEvent.click(save);
-        expect(props.actions.saveSystemThemePreferences).toHaveBeenCalledWith({enabled: true, dark: Preferences.THEMES.indigo});
+        expect(props.actions.saveSystemThemePreferences).toHaveBeenCalledWith({enabled: true, dark: Preferences.THEMES.sticky_pigeon_dark});
     });
 
     it('returns to the manual team theme when disabling sync without rewriting any overrides', async () => {
@@ -409,7 +413,7 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         ['dark', true, 'darkTheme'],
         ['light', false, 'lightTheme'],
     ] as const)('keeps the %s theme on screen when sync is disabled with nothing saved to restore', async (name, systemDarkMode, slot) => {
-        const props = {...requiredProps, selected: true, syncEnabled: true, hasManualTheme: false, systemDarkMode, theme: requiredProps[slot]};
+        const props = {...requiredProps, selected: true, syncEnabled: true, hasManualTheme: false, systemDarkMode, theme: requiredProps[slot], manualTheme: Preferences.THEMES[systemDarkMode ? 'sticky_pigeon_light' : 'sticky_pigeon_dark']};
         renderWithContext(<UserSettingsTheme {...props}/>);
 
         await userEvent.click(syncCheckbox());
@@ -428,13 +432,13 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         await userEvent.click(syncCheckbox());
         await userEvent.click(syncCheckbox());
         expect(applyTheme).toHaveBeenLastCalledWith(props.manualTheme, false);
-        expect(screen.getByRole('button', {name: 'Denim', pressed: true})).toBeVisible();
+        expect(screen.getByRole('button', {name: 'Sticky Pigeon Light', pressed: true})).toBeVisible();
         expect(props.setRequireConfirm).toHaveBeenLastCalledWith(false);
     });
 
     it('summarizes the saved selection while the section is collapsed', () => {
         const {rerender} = renderWithContext(<UserSettingsTheme {...requiredProps}/>);
-        expect(screen.getByText('Denim')).toBeVisible();
+        expect(screen.getByText('Sticky Pigeon Light')).toBeVisible();
 
         rerender(
             <UserSettingsTheme
@@ -442,12 +446,12 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
                 syncEnabled={true}
             />,
         );
-        expect(screen.getByText('Sync with OS: Sapphire (light), Onyx (dark)')).toBeVisible();
+        expect(screen.getByText('Sync with OS: Sticky Pigeon Light (light), Sticky Pigeon Dark (dark)')).toBeVisible();
 
         rerender(
             <UserSettingsTheme
                 {...requiredProps}
-                manualTheme={{...Preferences.THEMES.denim, type: 'custom'}}
+                manualTheme={{...Preferences.THEMES.sticky_pigeon_light, type: 'custom'}}
             />,
         );
         expect(screen.getByText('Custom Theme')).toBeVisible();
@@ -459,19 +463,19 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         await userEvent.click(syncCheckbox());
         expect(applyTheme).toHaveBeenLastCalledWith(props.manualTheme, true);
 
-        const updated = {...props, manualTheme: Preferences.THEMES.quartz};
+        const updated = {...props, manualTheme: Preferences.THEMES.sticky_pigeon_light};
         rerender(<UserSettingsTheme {...updated}/>);
-        expect(screen.getByRole('button', {name: 'Quartz', pressed: true})).toBeVisible();
+        expect(screen.getByRole('button', {name: 'Sticky Pigeon Light', pressed: true})).toBeVisible();
         await waitFor(() => expect(applyTheme).toHaveBeenLastCalledWith(updated.manualTheme, true));
 
         jest.mocked(applyTheme).mockClear();
-        const inactiveUpdate = {...updated, lightTheme: Preferences.THEMES.indigo, savedLightTheme: Preferences.THEMES.indigo};
+        const inactiveUpdate = {...updated, lightTheme: Preferences.THEMES.sticky_pigeon_dark, savedLightTheme: Preferences.THEMES.sticky_pigeon_dark};
         rerender(<UserSettingsTheme {...inactiveUpdate}/>);
         await new Promise(requestAnimationFrame);
         expect(applyTheme).not.toHaveBeenCalled();
 
-        await userEvent.click(screen.getByRole('button', {name: 'Indigo'}));
-        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.indigo, true);
+        await userEvent.click(screen.getByRole('button', {name: 'Sticky Pigeon Dark'}));
+        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.sticky_pigeon_dark, true);
         jest.mocked(applyTheme).mockClear();
         rerender(
             <UserSettingsTheme
@@ -480,7 +484,7 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
             />,
         );
         await new Promise(requestAnimationFrame);
-        expect(screen.getByRole('button', {name: 'Indigo', pressed: true})).toBeVisible();
+        expect(screen.getByRole('button', {name: 'Sticky Pigeon Dark', pressed: true})).toBeVisible();
         expect(applyTheme).not.toHaveBeenCalled();
     });
 
@@ -488,14 +492,15 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         renderWithContext(
             <UserSettingsTheme
                 {...requiredProps}
+                manualTheme={Preferences.THEMES.sticky_pigeon_dark}
                 selected={true}
                 syncEnabled={true}
             />,
         );
         await userEvent.click(syncCheckbox());
-        await userEvent.click(screen.getByRole('button', {name: 'Quartz'}));
+        await userEvent.click(screen.getByRole('button', {name: 'Sticky Pigeon Light'}));
         await userEvent.click(screen.getByRole('button', {name: 'Save'}));
-        expect(requiredProps.actions.saveSystemThemePreferences).toHaveBeenCalledWith({enabled: false, manual: Preferences.THEMES.quartz, teamId: ''});
+        expect(requiredProps.actions.saveSystemThemePreferences).toHaveBeenCalledWith({enabled: false, manual: Preferences.THEMES.sticky_pigeon_light, teamId: ''});
         expect(requiredProps.actions.saveTheme).not.toHaveBeenCalled();
         await waitFor(() => expect(requiredProps.actions.deleteTeamSpecificThemes).toHaveBeenCalledTimes(1));
     });
@@ -525,6 +530,7 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         renderWithContext(
             <UserSettingsTheme
                 {...requiredProps}
+                manualTheme={Preferences.THEMES.sticky_pigeon_dark}
                 selected={true}
                 syncEnabled={true}
                 applyToAllTeams={false}
@@ -533,23 +539,26 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
             />,
         );
         await userEvent.click(syncCheckbox());
-        await userEvent.click(screen.getByRole('button', {name: 'Quartz'}));
+        await userEvent.click(screen.getByRole('button', {name: 'Sticky Pigeon Light'}));
         await userEvent.click(screen.getByRole('button', {name: 'Save'}));
         expect(screen.getByText('Could not save your theme settings. Try again.')).toBeVisible();
-        expect(save).toHaveBeenCalledWith({enabled: false, manual: Preferences.THEMES.quartz, teamId: 'teamId'});
+        expect(save).toHaveBeenCalledWith({enabled: false, manual: Preferences.THEMES.sticky_pigeon_light, teamId: 'teamId'});
         expect(applyTheme).toHaveBeenLastCalledWith(requiredProps.lightTheme, true);
         expect(requiredProps.actions.saveTheme).not.toHaveBeenCalled();
         expect(requiredProps.actions.deleteTeamSpecificThemes).not.toHaveBeenCalled();
     });
 
     it('restores the latest effective theme on cancel and on close', async () => {
+        const darkSlot = Preferences.THEMES.sticky_pigeon_light;
         function Settings({dark}: {dark: boolean}) {
             const [selected, setSelected] = useState(true);
             return (
                 <UserSettingsTheme
                     {...requiredProps}
+                    darkTheme={darkSlot}
+                    savedDarkTheme={darkSlot}
                     syncEnabled={true}
-                    theme={dark ? requiredProps.darkTheme : requiredProps.lightTheme}
+                    theme={dark ? darkSlot : requiredProps.lightTheme}
                     systemDarkMode={dark}
                     selected={selected}
                     updateSection={(section) => setSelected(section === 'theme')}
@@ -558,17 +567,17 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         }
 
         const {rerender, unmount} = renderWithContext(<Settings dark={false}/>);
-        await userEvent.click(darkPicker().getByRole('button', {name: 'Indigo'}));
+        await userEvent.click(darkPicker().getByRole('button', {name: 'Sticky Pigeon Dark'}));
         rerender(<Settings dark={true}/>);
-        await waitFor(() => expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.indigo, true));
+        await waitFor(() => expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.sticky_pigeon_dark, true));
 
         await userEvent.click(screen.getByRole('button', {name: 'Cancel'}));
-        expect(applyTheme).toHaveBeenLastCalledWith(requiredProps.darkTheme, true);
+        expect(applyTheme).toHaveBeenLastCalledWith(darkSlot, true);
         await userEvent.click(screen.getByRole('button', {name: /Edit/}));
-        expect(darkPicker().getByRole('button', {name: 'Onyx', pressed: true})).toBeVisible();
+        expect(darkPicker().queryByRole('button', {pressed: true})).not.toBeInTheDocument();
         await userEvent.click(syncCheckbox());
         unmount();
-        expect(applyTheme).toHaveBeenLastCalledWith(requiredProps.darkTheme, true);
+        expect(applyTheme).toHaveBeenLastCalledWith(darkSlot, true);
         expect(requiredProps.actions.saveSystemThemePreferences).not.toHaveBeenCalled();
         expect(requiredProps.actions.saveTheme).not.toHaveBeenCalled();
         expect(requiredProps.actions.deleteTeamSpecificThemes).not.toHaveBeenCalled();
@@ -635,43 +644,45 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
     });
 
     it('saves only edited slots and reapplies the draft when the persisted palette changes', async () => {
-        const props = {...requiredProps, selected: true, syncEnabled: true, theme: requiredProps.lightTheme};
+        const darkPalette = Preferences.THEMES.sticky_pigeon_dark;
+        const changedPalette = {...darkPalette, type: 'custom' as const, sidebarBg: '#123456'};
+        const props = {...requiredProps, selected: true, syncEnabled: true, theme: darkPalette, lightTheme: darkPalette, savedLightTheme: darkPalette};
         const {rerender, unmount} = renderWithContext(<UserSettingsTheme {...props}/>);
-        await userEvent.click(lightPicker().getByRole('button', {name: 'Quartz'}));
+        await userEvent.click(lightPicker().getByRole('button', {name: 'Sticky Pigeon Light'}));
         jest.mocked(applyTheme).mockClear();
         rerender(
             <UserSettingsTheme
                 {...props}
-                theme={Preferences.THEMES.denim}
-                lightTheme={Preferences.THEMES.denim}
-                darkTheme={Preferences.THEMES.indigo}
+                theme={changedPalette}
+                lightTheme={changedPalette}
+                darkTheme={Preferences.THEMES.sticky_pigeon_dark}
             />,
         );
-        await waitFor(() => expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.quartz, true));
-        expect(darkPicker().getByRole('button', {name: 'Indigo', pressed: true})).toBeVisible();
+        await waitFor(() => expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.sticky_pigeon_light, true));
+        expect(darkPicker().getByRole('button', {name: 'Sticky Pigeon Dark', pressed: true})).toBeVisible();
         await userEvent.click(screen.getByRole('button', {name: 'Save'}));
-        expect(props.actions.saveSystemThemePreferences).toHaveBeenCalledWith({enabled: true, light: Preferences.THEMES.quartz});
+        expect(props.actions.saveSystemThemePreferences).toHaveBeenCalledWith({enabled: true, light: Preferences.THEMES.sticky_pigeon_light});
         unmount();
-        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.denim, true);
+        expect(applyTheme).toHaveBeenLastCalledWith(changedPalette, true);
     });
 
     it('recalculates the discard prompt for changes to the saved mode and to an inactive slot', async () => {
-        const props = {...requiredProps, selected: true, systemDarkMode: true};
+        const props = {...requiredProps, selected: true, systemDarkMode: true, lightTheme: Preferences.THEMES.sticky_pigeon_dark, savedLightTheme: Preferences.THEMES.sticky_pigeon_dark};
         const {rerender} = renderWithContext(<UserSettingsTheme {...props}/>);
         await userEvent.click(syncCheckbox());
-        await userEvent.click(lightPicker().getByRole('button', {name: 'Quartz'}));
+        await userEvent.click(lightPicker().getByRole('button', {name: 'Sticky Pigeon Light'}));
         await userEvent.click(syncCheckbox());
         expect(props.setRequireConfirm).toHaveBeenLastCalledWith(false);
 
         const synced = {...props, syncEnabled: true, theme: props.darkTheme};
         rerender(<UserSettingsTheme {...synced}/>);
-        expect(lightPicker().getByRole('button', {name: 'Quartz', pressed: true})).toBeVisible();
+        expect(lightPicker().getByRole('button', {name: 'Sticky Pigeon Light', pressed: true})).toBeVisible();
         expect(props.setRequireConfirm).toHaveBeenLastCalledWith(true);
         rerender(
             <UserSettingsTheme
                 {...synced}
-                lightTheme={Preferences.THEMES.quartz}
-                savedLightTheme={Preferences.THEMES.quartz}
+                lightTheme={Preferences.THEMES.sticky_pigeon_light}
+                savedLightTheme={Preferences.THEMES.sticky_pigeon_light}
             />,
         );
         expect(props.setRequireConfirm).toHaveBeenLastCalledWith(false);
@@ -683,7 +694,7 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         jest.mocked(isDesktopApp).mockReturnValue(true);
 
         // A light slot may contain a dark palette: applying it must not pin the media query back to dark.
-        const props = {...requiredProps, selected: true, systemDarkMode: true, lightTheme: Preferences.THEMES.onyx, savedLightTheme: Preferences.THEMES.onyx};
+        const props = {...requiredProps, selected: true, systemDarkMode: true, lightTheme: Preferences.THEMES.sticky_pigeon_dark, savedLightTheme: Preferences.THEMES.sticky_pigeon_dark};
         const {rerender, unmount} = renderWithContext(<UserSettingsTheme {...props}/>);
         expect(syncCheckbox()).not.toHaveAccessibleDescription(/currently set to/);
         await userEvent.click(syncCheckbox());
@@ -694,11 +705,11 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
                 systemDarkMode={false}
             />,
         );
-        await waitFor(() => expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.onyx, true));
+        await waitFor(() => expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.sticky_pigeon_dark, true));
         expect(syncCheckbox()).toHaveAccessibleDescription(/currently set to light/);
 
-        await userEvent.click(lightPicker().getByRole('button', {name: 'Quartz'}));
-        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.quartz, true);
+        await userEvent.click(lightPicker().getByRole('button', {name: 'Sticky Pigeon Light'}));
+        expect(applyTheme).toHaveBeenLastCalledWith(Preferences.THEMES.sticky_pigeon_light, true);
         expect(jest.mocked(applyTheme).mock.calls.every(([, system]) => system)).toBe(true);
         unmount();
         expect(applyTheme).toHaveBeenLastCalledWith(props.theme, false);
@@ -714,7 +725,7 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
             />,
         );
         await userEvent.click(syncCheckbox());
-        await userEvent.click(lightPicker().getByRole('button', {name: 'Quartz'}));
+        await userEvent.click(lightPicker().getByRole('button', {name: 'Sticky Pigeon Light'}));
         await userEvent.click(screen.getByRole('button', {name: 'Save'}));
         expect(screen.getByText('Could not save your theme settings. Try again.')).toBeVisible();
         expect(applyTheme).toHaveBeenLastCalledWith(requiredProps.theme, false);
@@ -724,7 +735,7 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         await userEvent.click(screen.getByRole('button', {name: 'Save'}));
 
         // Turning sync on saves the whole pair shown.
-        expect(save).toHaveBeenLastCalledWith({enabled: true, light: Preferences.THEMES.quartz, dark: Preferences.THEMES.onyx});
+        expect(save).toHaveBeenLastCalledWith({enabled: true, light: Preferences.THEMES.sticky_pigeon_light, dark: Preferences.THEMES.sticky_pigeon_dark});
         expect(requiredProps.updateSection).toHaveBeenCalledWith('');
         expect(requiredProps.setRequireConfirm).toHaveBeenLastCalledWith(false);
     });

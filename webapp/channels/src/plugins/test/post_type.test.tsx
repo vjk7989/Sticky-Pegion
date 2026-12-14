@@ -31,7 +31,7 @@ describe('plugins/PostMessageView', () => {
                 type: '',
             },
         },
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.sticky_pigeon_light,
         enableFormatting: true,
         currentRelativeTeamUrl: 'team_url',
         isChannelAutotranslated: false,

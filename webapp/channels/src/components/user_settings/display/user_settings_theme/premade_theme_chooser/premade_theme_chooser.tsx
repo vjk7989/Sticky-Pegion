@@ -32,7 +32,7 @@ const PremadeThemeChooser = ({idPrefix = '', labelledBy, theme, updateTheme, all
                 key={'premade-theme-key' + k}
             >
                 <button
-                    id={`${idPrefix}premadeTheme${premadeTheme.type?.replace(' ', '')}`}
+                    id={`${idPrefix}premadeTheme${premadeTheme.type?.replaceAll(' ', '')}`}
                     className={`premadeThemeButton ${activeClass}`}
                     aria-label={premadeTheme.type}
                     aria-pressed={premadeTheme.type === theme.type}

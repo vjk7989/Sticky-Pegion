@@ -53,12 +53,13 @@ Keys `sticky_pigeon_light` / `sticky_pigeon_dark`; types 'Sticky Pigeon Light' /
 | sidebarTeamBarBg | #f0f0f0 | #1a212b |
 | onlineIndicator | #22c55e | #4ade80 |
 | awayIndicator | #f59e0b | #fcd34d |
-| dndIndicator / errorTextColor | #ef4444 | #f87171 |
+| dndIndicator | #ef4444 | #f87171 |
+| errorTextColor | #dc2626 | #f87171 |
 | mentionBg = mentionBj | #4f46e5 | #818cf8 |
 | mentionColor | #ffffff | #000000 |
 | centerChannelBg | #ffffff | #1a212b |
 | centerChannelColor | #000000 | #ffffff |
-| newMessageSeparator | #14b8a6 | #2dd4bf |
+| newMessageSeparator | #0d9488 | #2dd4bf |
 | linkColor = buttonBg | #4f46e5 | #818cf8 |
 | buttonColor | #ffffff | #000000 |
 | mentionHighlightBg / Link | #f59e0b / #000000 | #333333 / #fcd34d |

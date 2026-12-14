@@ -74,7 +74,7 @@ function getPreviewField(settings: Settings, systemDarkMode: boolean): ThemeFiel
 }
 
 function ThemeName({theme}: {theme: Theme}) {
-    const key = theme.type?.toLowerCase();
+    const key = theme.type?.toLowerCase().replaceAll(' ', '_');
     if (!key || !Object.hasOwn(Preferences.THEMES, key)) {
         return (
             <FormattedMessage

@@ -113,7 +113,7 @@ export const getTeammateNameDisplaySetting: (state: GlobalState) => string = cre
 
 export const getThemePreferences = makeGetCategory('getThemePreferences', Preferences.CATEGORY_THEME);
 
-export type ThemeKey = 'denim' | 'sapphire' | 'quartz' | 'indigo' | 'onyx';
+export type ThemeKey = 'sticky_pigeon_light' | 'sticky_pigeon_dark';
 
 export type ThemeScheme = 'light' | 'dark';
 
@@ -128,9 +128,9 @@ export function filterThemeKeysForScheme(allowedKeys: ThemeKey[], scheme: ThemeS
     return keys.length ? keys : allowedKeys;
 }
 
-export type LegacyThemeType = 'Mattermost' | 'Organization' | 'Mattermost Dark' | 'Windows Dark';
+export type LegacyThemeType = 'Mattermost' | 'Organization' | 'Mattermost Dark' | 'Windows Dark' | 'Denim' | 'Sapphire' | 'Quartz' | 'Indigo' | 'Onyx';
 
-export type ThemeType = 'Denim' | 'Sapphire' | 'Quartz' | 'Indigo' | 'Onyx';
+export type ThemeType = 'Sticky Pigeon Light' | 'Sticky Pigeon Dark';
 
 export type Theme = {
     [key: string]: string | undefined;
@@ -164,7 +164,7 @@ export type Theme = {
 
 function getDefaultThemeKey(state: GlobalState): ThemeKey {
     const key = getConfig(state).DefaultTheme;
-    return key && Object.hasOwn(Preferences.THEMES, key) ? key as ThemeKey : 'denim';
+    return key && Object.hasOwn(Preferences.THEMES, key) ? key as ThemeKey : 'sticky_pigeon_light';
 }
 
 const getDefaultTheme = (state: GlobalState): Theme => Preferences.THEMES[getDefaultThemeKey(state)];
@@ -226,16 +226,16 @@ export const getLightTheme: (state: GlobalState) => Theme = createShallowSelecto
         if (!isDarkTheme(globalTheme)) {
             return resolveTheme(preference, globalTheme);
         }
-        return resolveTheme(preference, isDarkTheme(defaultTheme) ? Preferences.THEMES.denim : defaultTheme);
+        return resolveTheme(preference, isDarkTheme(defaultTheme) ? Preferences.THEMES.sticky_pigeon_light : defaultTheme);
     },
 );
 
-// Until a dark theme is saved, it is the global manual theme if that is dark, or else Onyx.
+// Until a dark theme is saved, it is the global manual theme if that is dark, or else Sticky Pigeon Dark.
 export const getDarkTheme: (state: GlobalState) => Theme = createShallowSelector(
     'getDarkTheme',
     (state: GlobalState) => getPreferenceObject(state, Preferences.CATEGORY_DARK_THEME, ''),
     getGlobalTheme,
-    (preference, globalTheme) => resolveTheme(preference, isDarkTheme(globalTheme) ? globalTheme : Preferences.THEMES.onyx),
+    (preference, globalTheme) => resolveTheme(preference, isDarkTheme(globalTheme) ? globalTheme : Preferences.THEMES.sticky_pigeon_dark),
 );
 
 export function getIsSystemThemeEnabled(state: GlobalState): boolean {
@@ -261,7 +261,7 @@ export const getAllowedThemeKeys = createIdsSelector(
 );
 
 export function isThemeAllowed(theme: Theme, allowedKeys: ThemeKey[], allowCustom: boolean): boolean {
-    const key = theme.type?.toLowerCase();
+    const key = theme.type?.toLowerCase().replaceAll(' ', '_');
     const builtIn = key && Object.hasOwn(Preferences.THEMES, key);
 
     // Custom themes saved by older clients may have no type.
@@ -291,7 +291,7 @@ export const getSyncedLightTheme = createSelector(
     getAllowedThemeKeys,
     getAllowCustomThemes,
     (theme, defaultTheme, allowedKeys, allowCustom) => {
-        const fallback = isDarkTheme(defaultTheme) ? Preferences.THEMES.denim : defaultTheme;
+        const fallback = isDarkTheme(defaultTheme) ? Preferences.THEMES.sticky_pigeon_light : defaultTheme;
         return getAllowedTheme(theme, fallback, 'light', allowedKeys, allowCustom);
     },
 );
@@ -301,7 +301,7 @@ export const getSyncedDarkTheme = createSelector(
     getDarkTheme,
     getAllowedThemeKeys,
     getAllowCustomThemes,
-    (theme, allowedKeys, allowCustom) => getAllowedTheme(theme, Preferences.THEMES.onyx, 'dark', allowedKeys, allowCustom),
+    (theme, allowedKeys, allowCustom) => getAllowedTheme(theme, Preferences.THEMES.sticky_pigeon_dark, 'dark', allowedKeys, allowCustom),
 );
 
 export function getTheme(state: GlobalState): Theme {

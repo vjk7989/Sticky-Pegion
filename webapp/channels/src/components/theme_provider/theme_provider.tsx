@@ -26,7 +26,7 @@ export default function ThemeProvider({children}: {children: React.ReactNode}) {
         dispatch(setSystemDarkMode(query?.matches ?? false));
 
         // Child routes register their theme in layout effects, too. Wait for those updates and the
-        // snapshot before applying or publishing anything; a transient Denim can change Electron's appearance.
+        // snapshot before applying or publishing anything; a transient Sticky Pigeon Light can change Electron's appearance.
         setReady(true);
         return () => query?.removeEventListener('change', onChange);
     }, [dispatch]);
@@ -39,7 +39,7 @@ export default function ThemeProvider({children}: {children: React.ReactNode}) {
     // The light and manual selectors can resolve the same custom palette to separate objects.
     const accountTheme = useSelector(getTheme, shallowEqual);
     const syncWithOS = useSelector(getIsSystemThemeEnabled);
-    const pageTheme = usingUserTheme > 0 ? accountTheme : Preferences.THEMES.denim;
+    const pageTheme = usingUserTheme > 0 ? accountTheme : Preferences.THEMES.sticky_pigeon_light;
     const desktopTheme = syncWithOS ? accountTheme : pageTheme;
 
     useLayoutEffect(() => {

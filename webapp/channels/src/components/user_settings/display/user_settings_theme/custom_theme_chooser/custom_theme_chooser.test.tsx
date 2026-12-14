@@ -11,7 +11,7 @@ import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 
 describe('components/user_settings/display/CustomThemeChooser', () => {
     const baseProps = {
-        theme: Preferences.THEMES.denim,
+        theme: Preferences.THEMES.sticky_pigeon_light,
         updateTheme: jest.fn(),
     };
 

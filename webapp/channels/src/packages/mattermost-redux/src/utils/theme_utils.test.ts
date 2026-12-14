@@ -70,10 +70,26 @@ describe('ThemeUtils', () => {
     describe('setThemeDefaults', () => {
         it('blank theme', () => {
             const input = {};
-            const expected = {...Preferences.THEMES.denim};
+            const expected = {...Preferences.THEMES.sticky_pigeon_light};
             delete expected.type;
 
             expect(ThemeUtils.setThemeDefaults(input)).toEqual(expected);
+        });
+
+        it.each([
+            ['Mattermost', 'sticky_pigeon_light'],
+            ['Organization', 'sticky_pigeon_light'],
+            ['Denim', 'sticky_pigeon_light'],
+            ['Sapphire', 'sticky_pigeon_light'],
+            ['Quartz', 'sticky_pigeon_light'],
+            ['Mattermost Dark', 'sticky_pigeon_dark'],
+            ['Windows Dark', 'sticky_pigeon_dark'],
+            ['Indigo', 'sticky_pigeon_dark'],
+            ['Onyx', 'sticky_pigeon_dark'],
+            ['Sticky Pigeon Light', 'sticky_pigeon_light'],
+            ['Sticky Pigeon Dark', 'sticky_pigeon_dark'],
+        ] as const)('maps the %s type to %s', (type, key) => {
+            expect(ThemeUtils.setThemeDefaults({type: type as any})).toBe(Preferences.THEMES[key]);
         });
 
         it('correctly updates the sidebarTeamBarBg variable', () => {
@@ -174,11 +190,11 @@ describe('getContrastingSimpleColor', () => {
 
 describe('isDarkTheme', () => {
     it.each(Object.entries(Preferences.THEMES))('classifies the %s preset', (key, theme) => {
-        expect(ThemeUtils.isDarkTheme(theme)).toBe(key === 'indigo' || key === 'onyx');
+        expect(ThemeUtils.isDarkTheme(theme)).toBe(key === 'sticky_pigeon_dark');
     });
 
     it('reads short hex and rgb backgrounds', () => {
-        expect(ThemeUtils.isDarkTheme({...Preferences.THEMES.denim, centerChannelBg: '#222'})).toBe(true);
-        expect(ThemeUtils.isDarkTheme({...Preferences.THEMES.denim, centerChannelBg: 'rgb(250,250,250)'})).toBe(false);
+        expect(ThemeUtils.isDarkTheme({...Preferences.THEMES.sticky_pigeon_light, centerChannelBg: '#222'})).toBe(true);
+        expect(ThemeUtils.isDarkTheme({...Preferences.THEMES.sticky_pigeon_light, centerChannelBg: 'rgb(250,250,250)'})).toBe(false);
     });
 });

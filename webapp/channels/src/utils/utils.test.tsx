@@ -385,8 +385,8 @@ describe('Utils.makeIsEligibleForClick', () => {
 });
 
 describe('Utils.applyTheme code theme', () => {
-    const githubTheme = {...Preferences.THEMES.denim, codeTheme: 'github'};
-    const monokaiTheme = {...Preferences.THEMES.denim, codeTheme: 'monokai'};
+    const githubTheme = {...Preferences.THEMES.sticky_pigeon_light, codeTheme: 'github'};
+    const monokaiTheme = {...Preferences.THEMES.sticky_pigeon_light, codeTheme: 'monokai'};
     const originalXMLHttpRequest = window.XMLHttpRequest;
 
     let code: HTMLElement;

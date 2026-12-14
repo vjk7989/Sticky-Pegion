@@ -45,7 +45,7 @@ const ComponentLibrary = () => {
     useEffect(() => {
         applyThemeStyles(Preferences.THEMES[selectedTheme]);
     }, [selectedTheme]);
-    useLayoutEffect(() => () => applyThemeStyles(Preferences.THEMES.denim), []);
+    useLayoutEffect(() => () => applyThemeStyles(Preferences.THEMES.sticky_pigeon_light), []);
 
     const componentOptions = useMemo(() => {
         return Object.keys(componentMap).map((v) => (

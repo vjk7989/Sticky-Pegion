@@ -239,8 +239,8 @@ describe('Actions.Preferences', () => {
             const teamTheme = {user_id: userId, category: 'theme', name: 'team1', value: '{"type":"Sapphire"}'};
             store.dispatch({type: PreferenceTypes.RECEIVED_PREFERENCES, data: [teamTheme]});
 
-            const light = Preferences.THEMES.quartz;
-            const dark = Preferences.THEMES.indigo;
+            const light = Preferences.THEMES.sticky_pigeon_light;
+            const dark = Preferences.THEMES.sticky_pigeon_dark;
             const flag = {user_id: userId, category: 'display_settings', name: 'sync_theme_with_os', value: 'true'};
             const lightPreference = {user_id: userId, category: 'light_theme', name: '', value: JSON.stringify(light)};
             const darkPreference = {user_id: userId, category: 'dark_theme', name: '', value: JSON.stringify(dark)};
@@ -270,7 +270,7 @@ describe('Actions.Preferences', () => {
 
         it('disables sync and changes the selected team theme in a single request', async () => {
             const userId = TestHelper.basicUser!.id;
-            const manual = Preferences.THEMES.indigo;
+            const manual = Preferences.THEMES.sticky_pigeon_dark;
             const request = nock(Client4.getUsersRoute()).
                 put(`/${userId}/preferences`, [
                     {user_id: userId, category: 'display_settings', name: 'sync_theme_with_os', value: 'false'},
@@ -288,7 +288,7 @@ describe('Actions.Preferences', () => {
             const oldFlag = {user_id: userId, category: 'display_settings', name: 'sync_theme_with_os', value: 'false'};
             store.dispatch({type: PreferenceTypes.RECEIVED_PREFERENCES, data: [oldDark, oldFlag]});
 
-            const dark = Preferences.THEMES.indigo;
+            const dark = Preferences.THEMES.sticky_pigeon_dark;
             const request = nock(Client4.getUsersRoute()).
                 put(`/${userId}/preferences`, [{...oldFlag, value: 'true'}, {...oldDark, value: JSON.stringify(dark)}]).
                 reply(400, {id: 'bad.preference', message: 'Save failed', status_code: 400});

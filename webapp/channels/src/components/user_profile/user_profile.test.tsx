@@ -18,7 +18,7 @@ describe('components/UserProfile', () => {
         isMobileView: false,
         user: {username: 'username'} as UserProfileType,
         userId: 'user_id',
-        theme: Preferences.THEMES.onyx,
+        theme: Preferences.THEMES.sticky_pigeon_dark,
         isShared: false,
         remoteNames: [],
         actions: {

@@ -180,7 +180,7 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as unknown as GlobalState)).toEqual(Preferences.THEMES.denim);
+            } as unknown as GlobalState)).toEqual(Preferences.THEMES.sticky_pigeon_light);
         });
 
         it('custom theme', () => {
@@ -430,13 +430,13 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as GlobalState).mentionHighlightLink).toEqual(Preferences.THEMES.denim.mentionHighlightLink);
+            } as GlobalState).mentionHighlightLink).toEqual(Preferences.THEMES.sticky_pigeon_light.mentionHighlightLink);
         });
 
         it('system theme with missing colours', () => {
             const currentTeamId = '1234';
             const theme = {
-                type: Preferences.THEMES.indigo.type,
+                type: Preferences.THEMES.sticky_pigeon_dark.type,
                 sidebarBg: '#ff0000',
             };
 
@@ -458,13 +458,13 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as GlobalState).sidebarText).toEqual(Preferences.THEMES.indigo.sidebarText);
+            } as GlobalState).sidebarText).toEqual(Preferences.THEMES.sticky_pigeon_dark.sidebarText);
         });
 
         it('non-default system theme', () => {
             const currentTeamId = '1234';
             const theme = {
-                type: Preferences.THEMES.onyx.type,
+                type: Preferences.THEMES.sticky_pigeon_dark.type,
             };
 
             expect(Selectors.getTheme({
@@ -485,7 +485,7 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as GlobalState).codeTheme).toEqual(Preferences.THEMES.onyx.codeTheme);
+            } as GlobalState).codeTheme).toEqual(Preferences.THEMES.sticky_pigeon_dark.codeTheme);
         });
 
         it('should return the server-configured theme by default', () => {
@@ -493,7 +493,7 @@ describe('Selectors.Preferences', () => {
                 entities: {
                     general: {
                         config: {
-                            DefaultTheme: 'indigo',
+                            DefaultTheme: 'sticky_pigeon_dark',
                         },
                     },
                     teams: {
@@ -505,14 +505,14 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as unknown as GlobalState).codeTheme).toEqual(Preferences.THEMES.indigo.codeTheme);
+            } as unknown as GlobalState).codeTheme).toEqual(Preferences.THEMES.sticky_pigeon_dark.codeTheme);
 
             // Opposite case
             expect(Selectors.getTheme({
                 entities: {
                     general: {
                         config: {
-                            DefaultTheme: 'onyx',
+                            DefaultTheme: 'sticky_pigeon_light',
                         },
                     },
                     teams: {
@@ -524,7 +524,7 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as unknown as GlobalState).codeTheme).not.toEqual(Preferences.THEMES.indigo.codeTheme);
+            } as unknown as GlobalState).codeTheme).not.toEqual(Preferences.THEMES.sticky_pigeon_dark.codeTheme);
         });
 
         it('returns the "default" theme if the server-configured value is not present', () => {
@@ -544,12 +544,12 @@ describe('Selectors.Preferences', () => {
                         },
                     },
                 },
-            } as unknown as GlobalState).codeTheme).toEqual(Preferences.THEMES.denim.codeTheme);
+            } as unknown as GlobalState).codeTheme).toEqual(Preferences.THEMES.sticky_pigeon_light.codeTheme);
         });
     });
 
     describe('system theme preferences', () => {
-        function stateWith(preferences: Record<string, {value: string}>, allowedThemes?: string, defaultTheme = 'quartz') {
+        function stateWith(preferences: Record<string, {value: string}>, allowedThemes?: string, defaultTheme = 'sticky_pigeon_light') {
             return {
                 entities: {
                     general: {config: {DefaultTheme: defaultTheme, AllowedThemes: allowedThemes}},
@@ -568,53 +568,53 @@ describe('Selectors.Preferences', () => {
             });
 
             expect(Selectors.getLightTheme(state).sidebarBg).toBe('#abcdef');
-            expect(Selectors.getDarkTheme(state)).toEqual(Preferences.THEMES.indigo);
-            expect(Selectors.getGlobalTheme(state)).toEqual(Preferences.THEMES.onyx);
-            expect(Selectors.getManualTheme(state)).toEqual(Preferences.THEMES.sapphire);
+            expect(Selectors.getDarkTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_dark);
+            expect(Selectors.getGlobalTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_dark);
+            expect(Selectors.getManualTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
         });
 
         it('uses the server default and Onyx when nothing is saved', () => {
             const state = stateWith({'theme--team1': {value: JSON.stringify({type: 'Indigo'})}});
 
-            expect(Selectors.getLightTheme(state)).toEqual(Preferences.THEMES.quartz);
-            expect(Selectors.getDarkTheme(state)).toEqual(Preferences.THEMES.onyx);
+            expect(Selectors.getLightTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
+            expect(Selectors.getDarkTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_dark);
         });
 
         it('carries a light manual theme into the light slot only', () => {
             const state = stateWith({'theme--': {value: JSON.stringify({type: 'Sapphire'})}});
 
-            expect(Selectors.getLightTheme(state)).toEqual(Preferences.THEMES.sapphire);
-            expect(Selectors.getDarkTheme(state)).toEqual(Preferences.THEMES.onyx);
+            expect(Selectors.getLightTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
+            expect(Selectors.getDarkTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_dark);
         });
 
         it('carries a dark manual theme into the dark slot only', () => {
             const state = stateWith({'theme--': {value: JSON.stringify({type: 'Indigo'})}});
 
-            expect(Selectors.getLightTheme(state)).toEqual(Preferences.THEMES.quartz);
-            expect(Selectors.getDarkTheme(state)).toEqual(Preferences.THEMES.indigo);
+            expect(Selectors.getLightTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
+            expect(Selectors.getDarkTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_dark);
         });
 
         it('sorts a custom manual theme by its background', () => {
-            const dark = {...Preferences.THEMES.onyx, type: 'custom', sidebarBg: '#123456'};
-            const light = {...Preferences.THEMES.denim, type: 'custom', sidebarBg: '#654321'};
+            const dark = {...Preferences.THEMES.sticky_pigeon_dark, type: 'custom', sidebarBg: '#123456'};
+            const light = {...Preferences.THEMES.sticky_pigeon_light, type: 'custom', sidebarBg: '#654321'};
 
             expect(Selectors.getDarkTheme(stateWith({'theme--': {value: JSON.stringify(dark)}}))).toEqual(dark);
-            expect(Selectors.getLightTheme(stateWith({'theme--': {value: JSON.stringify(dark)}}))).toEqual(Preferences.THEMES.quartz);
+            expect(Selectors.getLightTheme(stateWith({'theme--': {value: JSON.stringify(dark)}}))).toEqual(Preferences.THEMES.sticky_pigeon_light);
             expect(Selectors.getLightTheme(stateWith({'theme--': {value: JSON.stringify(light)}}))).toEqual(light);
-            expect(Selectors.getDarkTheme(stateWith({'theme--': {value: JSON.stringify(light)}}))).toEqual(Preferences.THEMES.onyx);
+            expect(Selectors.getDarkTheme(stateWith({'theme--': {value: JSON.stringify(light)}}))).toEqual(Preferences.THEMES.sticky_pigeon_dark);
         });
 
         it('uses Denim for the light slot when the server default is dark', () => {
             const state = stateWith({'theme--': {value: JSON.stringify({type: 'Indigo'})}});
-            state.entities.general.config.DefaultTheme = 'onyx';
+            state.entities.general.config.DefaultTheme = 'sticky_pigeon_dark';
 
-            expect(Selectors.getLightTheme(state)).toEqual(Preferences.THEMES.denim);
+            expect(Selectors.getLightTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
         });
 
         it('treats a legacy null team theme as unset', () => {
             const state = stateWith({'theme--team1': {value: 'null'}, 'theme--': {value: '{"type":"Sapphire"}'}});
 
-            expect(Selectors.getManualTheme(state)).toEqual(Preferences.THEMES.sapphire);
+            expect(Selectors.getManualTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
         });
 
         it('normalizes null properties in live theme preferences as the server does on save', () => {
@@ -622,49 +622,49 @@ describe('Selectors.Preferences', () => {
                 'light_theme--': {value: '{"type":"Quartz","image":null}'},
                 'dark_theme--': {value: '{"type":"custom","sidebarBg":null,"codeTheme":null}'},
             });
-            expect(Selectors.getLightTheme(live)).toEqual(Preferences.THEMES.quartz);
+            expect(Selectors.getLightTheme(live)).toEqual(Preferences.THEMES.sticky_pigeon_light);
             expect(Selectors.getDarkTheme(live)).toMatchObject({type: 'custom', sidebarBg: '#ffffff', codeTheme: ''});
         });
 
         it('prefers an allowed dark built-in over a light one for the dark slot', () => {
-            const state = stateWith({'display_settings--sync_theme_with_os': {value: 'true'}}, 'quartz,indigo');
+            const state = stateWith({'display_settings--sync_theme_with_os': {value: 'true'}}, 'sticky_pigeon_light,sticky_pigeon_dark');
 
-            expect(Selectors.getSyncedLightTheme(state)).toBe(Preferences.THEMES.quartz);
-            expect(Selectors.getSyncedDarkTheme(state)).toBe(Preferences.THEMES.indigo);
+            expect(Selectors.getSyncedLightTheme(state)).toBe(Preferences.THEMES.sticky_pigeon_light);
+            expect(Selectors.getSyncedDarkTheme(state)).toBe(Preferences.THEMES.sticky_pigeon_dark);
         });
 
         it('never falls back to a dark theme for the light slot', () => {
-            const state = stateWith({'light_theme--': {value: '{"type":"Sapphire"}'}}, 'denim,onyx', 'onyx');
+            const state = stateWith({'light_theme--': {value: '{"type":"Sapphire"}'}}, 'sticky_pigeon_light,sticky_pigeon_dark', 'sticky_pigeon_dark');
 
-            expect(Selectors.getSyncedLightTheme(state)).toBe(Preferences.THEMES.denim);
+            expect(Selectors.getSyncedLightTheme(state)).toBe(Preferences.THEMES.sticky_pigeon_light);
         });
 
         it('sorts presets into schemes by their background', () => {
-            expect(Selectors.filterThemeKeysForScheme(['denim', 'indigo', 'quartz', 'onyx'], 'light')).toEqual(['denim', 'quartz']);
-            expect(Selectors.filterThemeKeysForScheme(['denim', 'indigo', 'quartz', 'onyx'], 'dark')).toEqual(['indigo', 'onyx']);
-            expect(Selectors.filterThemeKeysForScheme(['denim'], 'dark')).toEqual(['denim']);
+            expect(Selectors.filterThemeKeysForScheme(['sticky_pigeon_light', 'sticky_pigeon_dark'], 'light')).toEqual(['sticky_pigeon_light']);
+            expect(Selectors.filterThemeKeysForScheme(['sticky_pigeon_light', 'sticky_pigeon_dark'], 'dark')).toEqual(['sticky_pigeon_dark']);
+            expect(Selectors.filterThemeKeysForScheme(['sticky_pigeon_light'], 'dark')).toEqual(['sticky_pigeon_light']);
         });
 
-        it('keeps Onyx for the dark slot whenever it is allowed', () => {
-            const state = stateWith({'dark_theme--': {value: '{"type":"Quartz"}'}}, 'sapphire,indigo,onyx');
+        it('keeps Sticky Pigeon Dark for the dark slot whenever it is allowed', () => {
+            const state = stateWith({'dark_theme--': {value: '{"type":"Quartz"}'}}, 'sticky_pigeon_dark');
 
-            expect(Selectors.getSyncedDarkTheme(state)).toBe(Preferences.THEMES.onyx);
+            expect(Selectors.getSyncedDarkTheme(state)).toBe(Preferences.THEMES.sticky_pigeon_dark);
         });
 
         it('keeps a light theme saved in the dark slot while it is allowed', () => {
-            const state = stateWith({'dark_theme--': {value: '{"type":"Quartz"}'}}, 'quartz,onyx');
+            const state = stateWith({'dark_theme--': {value: '{"type":"Quartz"}'}}, 'sticky_pigeon_light,sticky_pigeon_dark');
 
-            expect(Selectors.getSyncedDarkTheme(state)).toEqual(Preferences.THEMES.quartz);
+            expect(Selectors.getSyncedDarkTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
         });
 
         it('uses an available built-in for both missing slots, including the effective theme', () => {
             const state = stateWith({'display_settings--sync_theme_with_os': {value: 'true'}});
-            state.entities.general.config.AllowedThemes = ' DeNiM, unknown, DENIM, ,';
-            expect(Selectors.getAllowedThemeKeys(state)).toEqual(['denim']);
-            expect(Selectors.getSyncedLightTheme(state)).toBe(Preferences.THEMES.denim);
-            expect(Selectors.getSyncedDarkTheme(state)).toBe(Preferences.THEMES.denim);
+            state.entities.general.config.AllowedThemes = ' StIcKy_PiGeOn_LiGhT, unknown, STICKY_PIGEON_LIGHT, ,';
+            expect(Selectors.getAllowedThemeKeys(state)).toEqual(['sticky_pigeon_light']);
+            expect(Selectors.getSyncedLightTheme(state)).toBe(Preferences.THEMES.sticky_pigeon_light);
+            expect(Selectors.getSyncedDarkTheme(state)).toBe(Preferences.THEMES.sticky_pigeon_light);
             state.entities.general.systemDarkMode = true;
-            expect(Selectors.getTheme(state)).toBe(Preferences.THEMES.denim);
+            expect(Selectors.getTheme(state)).toBe(Preferences.THEMES.sticky_pigeon_light);
         });
 
         it('uses only the server default as a built-in fallback for an invalid legacy list', () => {
@@ -674,16 +674,16 @@ describe('Selectors.Preferences', () => {
             };
             const state = stateWith(preferences, 'unknown');
             state.entities.general.systemDarkMode = true;
-            expect(Selectors.getAllowedThemeKeys(state)).toEqual(['quartz']);
-            expect(Selectors.getTheme(state)).toBe(Preferences.THEMES.quartz);
-            const correctedState = stateWith(preferences, 'INDIGO');
+            expect(Selectors.getAllowedThemeKeys(state)).toEqual(['sticky_pigeon_light']);
+            expect(Selectors.getTheme(state)).toBe(Preferences.THEMES.sticky_pigeon_light);
+            const correctedState = stateWith(preferences, 'STICKY_PIGEON_DARK');
             correctedState.entities.general.systemDarkMode = true;
-            expect(Selectors.getTheme(correctedState)).toBe(Preferences.THEMES.indigo);
+            expect(Selectors.getTheme(correctedState)).toBe(Preferences.THEMES.sticky_pigeon_dark);
         });
 
         it('keeps the picker choices stable when an unused default changes', () => {
-            const allowed = Selectors.getAllowedThemeKeys(stateWith({}, 'onyx'));
-            expect(Selectors.getAllowedThemeKeys(stateWith({}, 'onyx', 'denim'))).toBe(allowed);
+            const allowed = Selectors.getAllowedThemeKeys(stateWith({}, 'sticky_pigeon_dark'));
+            expect(Selectors.getAllowedThemeKeys(stateWith({}, 'sticky_pigeon_dark', 'sticky_pigeon_light'))).toBe(allowed);
         });
 
         it('respects the allowed list and custom policy without modifying the saved manual theme', () => {
@@ -697,22 +697,22 @@ describe('Selectors.Preferences', () => {
                 return state;
             };
 
-            const allowed = withPolicy('true', 'quartz,onyx');
+            const allowed = withPolicy('true', 'sticky_pigeon_light,sticky_pigeon_dark');
             expect(Selectors.getSyncedLightTheme(allowed).sidebarBg).toBe('#abcdef');
-            expect(Selectors.getSyncedDarkTheme(allowed)).toBe(Preferences.THEMES.onyx);
+            expect(Selectors.getSyncedDarkTheme(allowed)).toBe(Preferences.THEMES.sticky_pigeon_dark);
 
-            const restricted = withPolicy('false', 'quartz');
-            expect(Selectors.getSyncedLightTheme(restricted)).toBe(Preferences.THEMES.quartz);
-            expect(Selectors.getSyncedDarkTheme(restricted)).toBe(Preferences.THEMES.quartz);
+            const restricted = withPolicy('false', 'sticky_pigeon_light');
+            expect(Selectors.getSyncedLightTheme(restricted)).toBe(Preferences.THEMES.sticky_pigeon_light);
+            expect(Selectors.getSyncedDarkTheme(restricted)).toBe(Preferences.THEMES.sticky_pigeon_light);
             expect(Selectors.getTheme(restricted).sidebarBg).toBe('#abcdef');
         });
 
         it.each(['invalid JSON', 'null', '[]', '{"sidebarBg":42}', '{"type":"Indigo","image":{}}'])('falls back for a malformed slot: %s', (value) => {
             const state = stateWith({'theme--': {value}, 'light_theme--': {value}, 'dark_theme--': {value}});
 
-            expect(Selectors.getGlobalTheme(state)).toEqual(Preferences.THEMES.quartz);
-            expect(Selectors.getLightTheme(state)).toEqual(Preferences.THEMES.quartz);
-            expect(Selectors.getDarkTheme(state)).toEqual(Preferences.THEMES.onyx);
+            expect(Selectors.getGlobalTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
+            expect(Selectors.getLightTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
+            expect(Selectors.getDarkTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_dark);
         });
 
         it('enables system theme only for an explicitly true flag', () => {
@@ -728,11 +728,11 @@ describe('Selectors.Preferences', () => {
                 'theme--team1': {value: JSON.stringify({type: 'Indigo'})},
                 'display_settings--sync_theme_with_os': {value: 'true'},
             });
-            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.quartz);
+            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
             state.entities.general.systemDarkMode = true;
-            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.onyx);
+            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_dark);
             delete state.entities.preferences.myPreferences['display_settings--sync_theme_with_os'];
-            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.indigo);
+            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_dark);
         });
 
         it('turning sync on keeps a dark manual theme for dark mode and the default light theme for light mode', () => {
@@ -740,9 +740,9 @@ describe('Selectors.Preferences', () => {
                 'theme--': {value: JSON.stringify({type: 'Onyx'})},
                 'display_settings--sync_theme_with_os': {value: 'true'},
             });
-            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.quartz);
+            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
             state.entities.general.systemDarkMode = true;
-            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.onyx);
+            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_dark);
         });
 
         it('keeps the configured theme when administrators disable theme selection', () => {
@@ -750,9 +750,9 @@ describe('Selectors.Preferences', () => {
             state.entities.general.config.EnableThemeSelection = 'false';
             state.entities.general.systemDarkMode = true;
             expect(Selectors.getIsSystemThemeEnabled(state)).toBe(false);
-            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.quartz);
+            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_light);
             state.entities.general.config.EnableThemeSelection = 'true';
-            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.onyx);
+            expect(Selectors.getTheme(state)).toEqual(Preferences.THEMES.sticky_pigeon_dark);
         });
     });
 
