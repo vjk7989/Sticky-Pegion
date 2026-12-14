@@ -445,7 +445,7 @@ func TestSaveConfigAllowedThemes(t *testing.T) {
 	})
 
 	t.Run("can correct a legacy list", func(t *testing.T) {
-		themes := []string{"unknown", "  ONYX "}
+		themes := []string{"unknown", "  Sticky_Pigeon_Dark "}
 		cfg, _, err := client.PatchConfig(ctx, &model.Config{ThemeSettings: model.ThemeSettings{AllowedThemes: themes}})
 		require.NoError(t, err)
 		require.Equal(t, themes, cfg.ThemeSettings.AllowedThemes)
@@ -2563,7 +2563,7 @@ func TestRestoreHistoricalConfig(t *testing.T) {
 		legacy, err := th.App.GetConfigHistory(0, 1)
 		require.NoError(t, err)
 		require.Len(t, legacy, 1)
-		th.App.UpdateConfig(func(cfg *model.Config) { cfg.ThemeSettings.AllowedThemes = []string{"denim"} })
+		th.App.UpdateConfig(func(cfg *model.Config) { cfg.ThemeSettings.AllowedThemes = []string{"sticky_pigeon_dark"} })
 
 		th.TestForSystemAdminAndLocal(t, func(t *testing.T, client *model.Client4) {
 			for _, dryRun := range []bool{true, false} {
@@ -2571,7 +2571,7 @@ func TestRestoreHistoricalConfig(t *testing.T) {
 				require.Error(t, err)
 				CheckBadRequestStatus(t, resp)
 				CheckErrorID(t, err, "app.save_config.allowed_themes.app_error")
-				require.Equal(t, []string{"denim"}, th.App.Config().ThemeSettings.AllowedThemes)
+				require.Equal(t, []string{"sticky_pigeon_dark"}, th.App.Config().ThemeSettings.AllowedThemes)
 			}
 		})
 	})

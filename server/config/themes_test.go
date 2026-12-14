@@ -23,12 +23,11 @@ func TestValidateAllowedThemesChange(t *testing.T) {
 	}{
 		{"empty list", []string{}, false},
 		{"only separators and whitespace", []string{"", " , \t", " "}, false},
-		{"denim", []string{" Denim "}, false},
-		{"sapphire", []string{"SAPPHIRE"}, false},
-		{"quartz", []string{"quartz"}, false},
-		{"indigo", []string{"indigo"}, false},
-		{"mixed recognized and unknown", []string{"unknown", "  ONYX "}, false},
-		{"comma-separated array entry", []string{"unknown, Sapphire"}, false},
+		{"sticky_pigeon_light", []string{" Sticky_Pigeon_Light "}, false},
+		{"sticky_pigeon_dark", []string{"STICKY_PIGEON_DARK"}, false},
+		{"mixed recognized and unknown", []string{"unknown", "  Sticky_Pigeon_Dark "}, false},
+		{"comma-separated array entry", []string{"unknown, Sticky_Pigeon_Light"}, false},
+		{"new list with only removed built-in keys", []string{" Denim ", "onyx"}, true},
 		{"unchanged legacy list", []string{" legacy ", ""}, false},
 		{"legacy list after console formatting", []string{"legacy"}, false},
 		{"changed all-unknown list", []string{"default", "", "missing"}, true},
@@ -45,4 +44,10 @@ func TestValidateAllowedThemesChange(t *testing.T) {
 			}
 		})
 	}
+
+	t.Run("resubmitted legacy built-in list", func(t *testing.T) {
+		legacy := &model.Config{ThemeSettings: model.ThemeSettings{AllowedThemes: []string{" Denim ", ""}}}
+		cfg := &model.Config{ThemeSettings: model.ThemeSettings{AllowedThemes: []string{"denim"}}}
+		require.Nil(t, ValidateAllowedThemesChange(legacy, cfg))
+	})
 }

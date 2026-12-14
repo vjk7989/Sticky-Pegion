@@ -12413,7 +12413,7 @@
   },
   {
     "id": "app.save_config.allowed_themes.app_error",
-    "translation": "Allowed Themes must include at least one of denim, sapphire, quartz, indigo, or onyx. Leave it blank to allow all themes.",
+    "translation": "Allowed Themes must include at least one of sticky_pigeon_light or sticky_pigeon_dark. Leave it blank to allow all themes.",
     "description": "Error shown to an administrator saving an Allowed Themes list with no recognized theme. The lowercase theme keys are configuration values and must not be translated."
   },
   {
