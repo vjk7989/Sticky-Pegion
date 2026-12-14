@@ -29,10 +29,10 @@ func TestSyncPushNotificationServerWithLicense(t *testing.T) {
 		expectedServer string
 	}{
 		{
-			name:           "entitled license switches TPNS to Global",
+			name:           "entitled license leaves empty server untouched",
 			license:        licenseWithMHPNS,
 			initialServer:  model.GenericNotificationServer,
-			expectedServer: model.MHPNSGlobal,
+			expectedServer: model.GenericNotificationServer,
 		},
 		{
 			name:           "entitlement removed reverts Global to TPNS",
@@ -108,7 +108,7 @@ func TestSyncPushNotificationServerWithLicense(t *testing.T) {
 		})
 	}
 
-	t.Run("direct call switches TPNS to Global on the startup path", func(t *testing.T) {
+	t.Run("direct call leaves empty server untouched on the startup path", func(t *testing.T) {
 		th.App.Srv().SetLicense(licenseWithMHPNS)
 		th.App.UpdateConfig(func(cfg *model.Config) {
 			*cfg.EmailSettings.PushNotificationServer = model.GenericNotificationServer
@@ -116,7 +116,7 @@ func TestSyncPushNotificationServerWithLicense(t *testing.T) {
 
 		th.Server.syncPushNotificationServerWithLicense()
 
-		assert.Equal(t, model.MHPNSGlobal, *th.App.Config().EmailSettings.PushNotificationServer)
+		assert.Equal(t, model.GenericNotificationServer, *th.App.Config().EmailSettings.PushNotificationServer)
 	})
 
 	t.Run("license with nil MHPNS feature is unentitled and reverts Global to TPNS", func(t *testing.T) {
@@ -139,7 +139,7 @@ func TestSyncPushNotificationServerWithLicense(t *testing.T) {
 	})
 
 	t.Run("environment override leaves setting untouched", func(t *testing.T) {
-		t.Setenv("MM_EMAILSETTINGS_PUSHNOTIFICATIONSERVER", model.GenericNotificationServer)
+		t.Setenv("MM_EMAILSETTINGS_PUSHNOTIFICATIONSERVER", model.MHPNSGlobal)
 
 		// The config value alone can't prove the env-override guard fired: a save of this
 		// config would be a no-op anyway, because the store re-applies env overrides and
@@ -161,15 +161,15 @@ func TestSyncPushNotificationServerWithLicense(t *testing.T) {
 		// that read it. Setup also isolates the env var set above.
 		envTh := SetupWithClusterMock(t, clusterMock)
 
-		envTh.App.Srv().SetLicense(licenseWithMHPNS)
+		envTh.App.Srv().SetLicense(licenseWithoutMHPNS)
 		envTh.App.UpdateConfig(func(cfg *model.Config) {
-			*cfg.EmailSettings.PushNotificationServer = model.GenericNotificationServer
+			*cfg.EmailSettings.PushNotificationServer = model.MHPNSGlobal
 		})
 
 		envTh.Server.syncPushNotificationServerWithLicense()
 
 		clusterMock.AssertNotCalled(t, "ConfigChanged", mock.Anything, mock.Anything, mock.Anything)
-		assert.Equal(t, model.GenericNotificationServer, *envTh.App.Config().EmailSettings.PushNotificationServer)
+		assert.Equal(t, model.MHPNSGlobal, *envTh.App.Config().EmailSettings.PushNotificationServer)
 	})
 
 	t.Run("reverting hosted endpoint does not re-init email batching", func(t *testing.T) {

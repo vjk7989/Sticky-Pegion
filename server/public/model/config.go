@@ -79,7 +79,8 @@ const (
 
 	GenericNoChannelNotification = "generic_no_channel"
 	GenericNotification          = "generic"
-	GenericNotificationServer    = "https://push-test.mattermost.com"
+	GenericNotificationServer    = ""
+	ProductLinkBase              = "https://stickypigeon.example"
 	MmSupportAdvisorAddress      = "support-advisor@mattermost.com"
 	FullNotification             = "full"
 	IdLoadedNotification         = "id_loaded"
@@ -150,7 +151,7 @@ const (
 	ServiceSettingsDefaultMaxEmailInvitationsPerUserPerHour    = 20
 	ServiceSettingsMaxEmailInvitationsPerUserPerHourUpperLimit = 1000
 
-	TeamSettingsDefaultSiteName              = "Mattermost"
+	TeamSettingsDefaultSiteName              = "Sticky Pigeon"
 	TeamSettingsDefaultMaxUsersPerTeam       = 0
 	TeamSettingsDefaultMaxChannelsPerTeam    = 0
 	TeamSettingsDefaultCustomBrandText       = ""
@@ -181,11 +182,11 @@ const (
 
 	EmailSettingsDefaultFeedbackOrganization = ""
 
-	SupportSettingsDefaultTermsOfServiceLink = "https://mattermost.com/pl/terms-of-use/"
-	SupportSettingsDefaultPrivacyPolicyLink  = "https://mattermost.com/pl/privacy-policy/"
-	SupportSettingsDefaultAboutLink          = "https://mattermost.com/pl/about-mattermost"
-	SupportSettingsDefaultHelpLink           = "https://mattermost.com/pl/help/"
-	SupportSettingsDefaultReportAProblemLink = "https://mattermost.com/pl/report-a-bug"
+	SupportSettingsDefaultTermsOfServiceLink = ProductLinkBase + "/pl/terms-of-use/"
+	SupportSettingsDefaultPrivacyPolicyLink  = ProductLinkBase + "/pl/privacy-policy/"
+	SupportSettingsDefaultAboutLink          = ProductLinkBase + "/pl/about-mattermost"
+	SupportSettingsDefaultHelpLink           = ProductLinkBase + "/pl/help/"
+	SupportSettingsDefaultReportAProblemLink = ProductLinkBase + "/pl/report-a-bug"
 	SupportSettingsDefaultSupportEmail       = ""
 	SupportSettingsDefaultReAcceptancePeriod = 365
 
@@ -228,9 +229,9 @@ const (
 	SamlSettingsCanonicalAlgorithmC14n11  = "Canonical1.1"
 	SamlSettingsDefaultCanonicalAlgorithm = SamlSettingsCanonicalAlgorithmC14n
 
-	NativeappSettingsDefaultAppDownloadLink        = "https://mattermost.com/pl/download-apps"
-	NativeappSettingsDefaultAndroidAppDownloadLink = "https://mattermost.com/pl/android-app/"
-	NativeappSettingsDefaultIosAppDownloadLink     = "https://mattermost.com/pl/ios-app/"
+	NativeappSettingsDefaultAppDownloadLink        = ProductLinkBase + "/pl/download-apps"
+	NativeappSettingsDefaultAndroidAppDownloadLink = ProductLinkBase + "/pl/android-app/"
+	NativeappSettingsDefaultIosAppDownloadLink     = ProductLinkBase + "/pl/ios-app/"
 
 	ExperimentalSettingsDefaultLinkMetadataTimeoutMilliseconds                       = 5000
 	ExperimentalSettingsDefaultUsersStatusAndProfileFetchingPollIntervalMilliseconds = 3000
@@ -239,7 +240,7 @@ const (
 
 	AnnouncementSettingsDefaultBannerColor                  = "#f2a93b"
 	AnnouncementSettingsDefaultBannerTextColor              = "#333333"
-	AnnouncementSettingsDefaultNoticesJsonURL               = "https://notices.mattermost.com/"
+	AnnouncementSettingsDefaultNoticesJsonURL               = ""
 	AnnouncementSettingsDefaultNoticesFetchFrequencySeconds = 3600
 
 	AutoTranslationDefaultWorkers = 6
@@ -277,8 +278,8 @@ const (
 
 	PluginSettingsDefaultDirectory          = "./plugins"
 	PluginSettingsDefaultClientDirectory    = "./client/plugins"
-	PluginSettingsDefaultEnableMarketplace  = true
-	PluginSettingsDefaultMarketplaceURL     = "https://api.integrations.mattermost.com"
+	PluginSettingsDefaultEnableMarketplace  = false
+	PluginSettingsDefaultMarketplaceURL     = ""
 	PluginSettingsOldMarketplaceURL         = "https://marketplace.integrations.mattermost.com"
 	PluginSettingsDefaultHookTimeoutSeconds = 30
 
@@ -314,10 +315,10 @@ const (
 	Office365SettingsDefaultTokenEndpoint   = "https://login.microsoftonline.com/common/oauth2/v2.0/token"
 	Office365SettingsDefaultUserAPIEndpoint = "https://graph.microsoft.com/v1.0/me"
 
-	CloudSettingsDefaultCwsURL        = "https://customers.mattermost.com"
-	CloudSettingsDefaultCwsAPIURL     = "https://portal.internal.prod.cloud.mattermost.com"
-	CloudSettingsDefaultCwsURLTest    = "https://portal.test.cloud.mattermost.com"
-	CloudSettingsDefaultCwsAPIURLTest = "https://api.internal.test.cloud.mattermost.com"
+	CloudSettingsDefaultCwsURL        = ""
+	CloudSettingsDefaultCwsAPIURL     = ""
+	CloudSettingsDefaultCwsURLTest    = ""
+	CloudSettingsDefaultCwsAPIURLTest = ""
 
 	OpenidSettingsDefaultScope = "profile openid email"
 
@@ -616,7 +617,7 @@ func (s *ServiceSettings) SetDefaults(isUpdate bool) {
 	}
 
 	if s.EnableSecurityFixAlert == nil {
-		s.EnableSecurityFixAlert = new(true)
+		s.EnableSecurityFixAlert = new(false)
 	}
 
 	if s.EnableInsecureOutgoingConnections == nil {
@@ -1828,7 +1829,7 @@ func (s *LogSettings) SetDefaults() {
 	}
 
 	if s.EnableDiagnostics == nil {
-		s.EnableDiagnostics = new(true)
+		s.EnableDiagnostics = new(false)
 	}
 
 	if s.EnableSentry == nil {
@@ -2390,7 +2391,7 @@ func (s *EmailSettings) SetDefaults(isUpdate bool) {
 	}
 
 	if s.SendPushNotifications == nil {
-		s.SendPushNotifications = new(!isUpdate)
+		s.SendPushNotifications = new(false)
 	}
 
 	if s.PushNotificationServer == nil {
@@ -2671,11 +2672,11 @@ func (s *AnnouncementSettings) SetDefaults() {
 	}
 
 	if s.AdminNoticesEnabled == nil {
-		s.AdminNoticesEnabled = new(true)
+		s.AdminNoticesEnabled = new(false)
 	}
 
 	if s.UserNoticesEnabled == nil {
-		s.UserNoticesEnabled = new(true)
+		s.UserNoticesEnabled = new(false)
 	}
 	if s.NoticesURL == nil {
 		s.NoticesURL = new(AnnouncementSettingsDefaultNoticesJsonURL)
@@ -3863,7 +3864,7 @@ func (s *PluginSettings) SetDefaults(ls LogSettings, ms MetricsSettings) {
 	}
 
 	if s.EnableRemoteMarketplace == nil {
-		s.EnableRemoteMarketplace = new(true)
+		s.EnableRemoteMarketplace = new(false)
 	}
 
 	if s.AutomaticPrepackagedPlugins == nil {

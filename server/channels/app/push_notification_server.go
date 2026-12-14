@@ -9,16 +9,16 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/request"
 )
 
-// syncPushNotificationServerWithLicense switches EmailSettings.PushNotificationServer to the
-// hosted push notification service (MHPNS) endpoint when the license grants MHPNS access, and
-// back to the test (TPNS) endpoint when it no longer does. It runs on license changes, on
-// server start, and when this node becomes the cluster leader.
+// syncPushNotificationServerWithLicense resets EmailSettings.PushNotificationServer to "" (push
+// disabled) when a hosted push notification service (MHPNS) endpoint is configured but the
+// license no longer grants MHPNS access. It runs on license changes, on server start, and when
+// this node becomes the cluster leader.
 //
-// The contract: promote only from exact TPNS to the Global endpoint; on entitlement loss,
-// revert any Mattermost-hosted production endpoint (global, regional, or legacy) to TPNS, so
-// a lapsed license never leaves push pointing at an endpoint that refuses to send. Custom
-// endpoints and env-managed values are never touched. The sync stays stateless because both
-// directions derive entirely from the current config value and the license.
+// The contract: there is no promotion of an empty or test server to the Global endpoint; on
+// entitlement loss, any Mattermost-hosted production endpoint (global, regional, or legacy)
+// reverts to "", so a lapsed license never leaves push pointing at an endpoint that refuses to
+// send. Custom endpoints and env-managed values are never touched. The sync stays stateless
+// because it derives entirely from the current config value and the license.
 func (s *Server) syncPushNotificationServerWithLicense() {
 	if !s.IsLeader() {
 		return
@@ -53,8 +53,6 @@ func (s *Server) syncPushNotificationServerWithLicense() {
 
 	var target string
 	switch {
-	case entitled && current == model.GenericNotificationServer:
-		target = model.MHPNSGlobal
 	case !entitled && model.IsMHPNSEndpoint(current):
 		target = model.GenericNotificationServer
 	default:
