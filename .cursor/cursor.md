@@ -128,7 +128,7 @@ Cross-repo changes:
 
 ## Translations
 
-- Change only `en.json` (`server/i18n/en.json`, `webapp/channels/src/i18n/en.json`). Never edit another locale's catalog unless you are doing a translation run on a `translations/*` branch, even to remove keys `en.json` dropped or to fix a translation your English change broke. CI fails any other branch that changes one, and the next translation run does both.
+- Change only `en.json` (`server/i18n/en.json`, `webapp/channels/src/i18n/en.json`). Other locales' catalogs may be edited by the branding scripts (`branding/rebrand_text.py`, `branding/rebrand_links.py`); only `i18n/baseline.json` is reserved for translation runs on a `translations/*` branch. Never run `make i18n-extract` in `server/` in this fork (it drops enterprise-only ids): edit `server/i18n/en.json` directly.
 
 ## Tests And Setup
 

@@ -65,7 +65,7 @@ the English is multiplied by the number of locales. Three things come first.
    translating, in a PR of their own: a translation run never changes the
    English. The webapp's `en.json` is generated, so fix the `defaultMessage` in
    source and run `npm run i18n-extract` from `webapp/channels`. The server's
-   is hand-maintained, so edit it and run `make i18n-extract` from `server`.
+   is hand-maintained, so edit it directly (not `make i18n-extract`: in this fork it drops enterprise-only ids).
 3. **New product vocabulary is in the glossary.** See
    [Glossary candidates](#glossary-candidates).
 
@@ -364,17 +364,16 @@ stay until someone changes those strings.
 
 ## Do not
 
-- Change a non-English catalog or `baseline.json` anywhere but a translation
-  run's `translations/*` branch, even to remove keys `en.json` dropped or to
-  fix a translation an English change broke. CI fails any other branch that
-  does; the next run does both.
+- Change `baseline.json` anywhere but a translation run's `translations/*`
+  branch. CI fails any other branch that does. Non-English catalogs may be
+  edited by script, such as the branding scripts.
 - Hand-edit `webapp/channels/src/i18n/imports.ts`. Run
   `npm run gen-lang-imports` from `webapp/`.
 - Add non-locale files to `server/i18n/` or `webapp/channels/src/i18n/`. Both
   directories are scanned wholesale by tooling that assumes every `.json` in
   them is a catalog. Translator context goes in `en.json`'s `description`, and
   guidance goes in the `AGENTS.md` already there.
-- Add, rename or remove a key in `en.json` by hand. Change the source and
+- Add, rename or remove a key in the webapp's `en.json` by hand. Change the source and
   re-extract. What you write by hand is each entry's `description`, and on the
   server its English `translation`.
 - Seed missing keys as `""`. An empty value fails both checkers, while CI and

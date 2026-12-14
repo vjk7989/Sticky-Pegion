@@ -2,11 +2,11 @@
 
 Never run `go mod tidy` directly. Always run `make modules-tidy` instead — it excludes private enterprise imports that would otherwise break the tidy.
 
-After editing `i18n/en.json`, always run `make i18n-extract` — it regenerates the file with strings in the required order.
+In this fork, never run `make i18n-extract` (ADR-013: it drops 171 enterprise-only ids). Edit `i18n/en.json` directly, keeping key order and each entry's `description`, then check with `make i18n-verify`.
 
-Every entry in `i18n/en.json` carries a `description` explaining where the string appears and how it is used. It is context for translators, human or AI, and the one field a person is expected to write by hand: `make i18n-extract` preserves it, and a newly extracted id arrives with an empty one to fill in, which CI fails until you do. The server never reads it — go-i18n parses only `id` and `translation` and discards the rest — so it is not worth stripping before release.
+Every entry in `i18n/en.json` carries a `description` explaining where the string appears and how it is used. It is context for translators, human or AI, and the one field a person is expected to write by hand: a new id needs one, and CI fails until it has it. The server never reads it — go-i18n parses only `id` and `translation` and discards the rest — so it is not worth stripping before release.
 
-Locale catalogs may be edited by branding scripts (`branding/rebrand_text.py`, `branding/rebrand_links.py`). `make i18n-extract` regenerates `en.json` alone.
+Locale catalogs may be edited by branding scripts (`branding/rebrand_text.py`, `branding/rebrand_links.py`).
 
 Do not interpolate internal file-store or filesystem paths into error text shown to non-admin users. Keep that text generic and put the path only in the server log; error details reach any client when developer mode is enabled.
 

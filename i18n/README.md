@@ -15,16 +15,14 @@ recipe they follow for a run.
 ## What a contributor does
 
 - **Change only `en.json`.** A feature or bug fix adds and rewords English
-  strings and leaves every other catalog alone, with no exceptions: not to
-  remove keys `en.json` dropped, not to fix a translation the English change
-  broke. The next automated run prunes, translates and repairs them, and an
-  edit anywhere else conflicts with it, so CI fails any branch but a
-  `translations/*` one that changes a non-English catalog or `baseline.json`. On the webapp, `en.json` is generated: change the
+  strings and leaves every other catalog alone; the next automated run prunes,
+  translates and repairs them. In this fork the branding scripts may edit any
+  catalog, and CI fails only a branch other than a `translations/*` one that
+  changes `baseline.json`. On the webapp, `en.json` is generated: change the
   `defaultMessage` in source and run `npm run i18n-extract` from
-  `webapp/channels`. On the server, use the id in code and run
-  `make i18n-extract` from `server`, which adds it to `en.json` with an empty
-  English translation and removes ids the code no longer uses; then write the
-  new entry's English and description in `en.json`.
+  `webapp/channels`. On the server, use the id in code and
+  do not run `make i18n-extract` (in this fork it drops enterprise-only ids): add the
+  entry to `en.json` by hand, with its English and description.
 - **Describe every string you add.** Each `en.json` entry has a `description`:
   where the string appears and what its variables refer to. Every translator,
   in every language, reads it, and it is usually the difference between a
@@ -130,14 +128,14 @@ normal month is one slice per language; a large backlog is a dozen or so.
   the wrong form of address, or a path like "Settings > Display" that names a
   step differently from the label the product shows, land only with a written
   reason, which goes in the pull request. [`AGENTS.md`](./AGENTS.md#the-rules) lists them all.
-- **Only a `translations/*` branch changes a non-English catalog.** CI tells
+- **Only a `translations/*` branch changes `baseline.json`.** CI tells
   `scripts/check_changes.mjs` and `make i18n-verify-all` which kind of pull
   request it is, in `I18N_TRANSLATION_RUN`: `true` for a `translations/*`
   branch of this repository, `false` for anything else, a fork's included.
   Run locally, unset, they go by the current branch's name. Anywhere else, a
-  change to a non-English catalog or `baseline.json` fails, and only `en.json`
-  is checked, since a change to the English may leave the translations behind
-  until the next run.
+  change to `baseline.json` fails, and only `en.json` is checked, since a
+  change to the English may leave the translations behind until the next run.
+  Non-English catalogs may be edited by script on any branch.
 - **CI checks every pull request** that touches the catalogs with
   `scripts/check_changes.mjs`: each `en.json` key it adds has a description,
   and on a `translations/*` branch, each translation it adds or changes passes

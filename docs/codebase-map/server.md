@@ -34,7 +34,7 @@ Typical flow: gorilla/mux route (api4 `Init*`) -> wrapper builds `web.Context` (
 | `einterfaces/` | Interfaces for enterprise-only features; OSS has nil/stub impls |
 | `enterprise/` | Import hooks/placeholders for the private enterprise repo (`external_imports.go`, `local_imports.go`; elasticsearch, message_export, metrics dirs) |
 | `config/` | Config store (file/database backends), env overrides, client-config generation (`client.go`), emitter, diff |
-| `i18n/` | Server translation catalogs (`en.json` is the only one to edit; others via translation run) |
+| `i18n/` | Server translation catalogs (`en.json` is edited by hand; other locales by translation run or branding scripts) |
 | `templates/` | Email/HTML templates (mjml compiled by `make build-templates`) |
 | `build/` | Docker/packaging scripts |
 | `scripts/`, `tests/`, `fonts/`, `fips/`, `bin/` | helper scripts, test fixtures, fonts, FIPS build bits, tool binaries |
@@ -83,7 +83,7 @@ Typical flow: gorilla/mux route (api4 `Init*`) -> wrapper builds `web.Context` (
 - Jobs: `channels/jobs/server.go`, `jobs.go`, `base_workers.go`, `base_schedulers.go`, `batch_worker.go`; per-job dirs; model `public/model/job.go`; REST `channels/api4/job.go`, `channels/app/job.go`.
 - Config: model + defaults `public/model/config.go` (`Config`, `SetDefaults` ~4481); store `config/` (`file.go`, `database.go`, `environment.go` for `MM_*` env overrides); client config `config/client.go` (`GenerateClientConfig`, `GenerateLimitedClientConfig`); app `channels/app/config.go`, `platform/config.go`; REST `channels/api4/config.go`.
 - Feature flags: struct `public/model/feature_flags.go` (`FeatureFlags`); sync `channels/app/featureflag/feature_flags_sync.go`; platform `channels/app/platform/feature_flags.go`; env `MM_FEATUREFLAGS_*`.
-- i18n: `server/i18n/en.json` (+ `AGENTS.md`, `README.md`); use `i18n.T` / `model.NewAppError("Where", "app.xxx.id", ...)`; extraction via `tools/mmgotool`.
+- i18n: `server/i18n/en.json` (+ `AGENTS.md`, `README.md`); use `i18n.T` / `model.NewAppError("Where", "app.xxx.id", ...)`; extraction via `tools/mmgotool` (not used in this fork; ADR-013).
 - Email: `channels/app/email/`, `platform/shared/mail/`, `templates/`.
 - Files: `channels/app/file.go`, `file_info.go`, `upload.go` (api4 `file.go`, `upload.go`); backends `platform/shared/filestore/`.
 - Search: interface `platform/services/searchengine/interface.go`; app `channels/app/searchengine.go`, `platform/searchengine.go`, `search_backfill.go`; store-level `channels/store/searchlayer/`; ES/OpenSearch/bleve are in the enterprise repo (`einterfaces`, `enterprise/elasticsearch`); api4 `elasticsearch.go`.
@@ -122,7 +122,7 @@ Typical flow: gorilla/mux route (api4 `Init*`) -> wrapper builds `web.Context` (
 
 ### New server i18n string
 1. Use the id in code (`model.NewAppError(where, "app.domain.what.error", nil, ...)` or `i18n.T`).
-2. Edit only `server/i18n/en.json` (include `description`), then `make i18n-extract`; check with `make i18n-verify`. Never edit other locales.
+2. Edit only `server/i18n/en.json` (include `description`), keeping key order (never `make i18n-extract` in this fork: it drops enterprise-only ids); check with `make i18n-verify`. Other locales are edited only by script (branding).
 
 ### New DB migration
 1. `make new-migration name=<desc>` (morph; creates up/down in `channels/db/migrations/postgres/`).
@@ -142,7 +142,7 @@ Typical flow: gorilla/mux route (api4 `Init*`) -> wrapper builds `web.Context` (
 - Tests: `make test-server`, `test-server-quick` (-short), `test-server-race`, `test-server-ee`, `test-server-elasticsearch`, `test-server-opensearch`, `test-compile`. Single package: `go test ./channels/api4 -run TestName` (needs docker DB).
 - Lint: `make check-style` (plugin-checker, vet, golangci-lint, check-go-fix), `make vet`, `make golangci-lint`, `make vet-api`.
 - Generated: `make generated` (all), `make layers` (store-layers + pluginapi), `make store-layers`, `make pluginapi`, `make mocks` (store-mocks, filestore-, ldap-, plugin-, einterfaces-, searchengine-, sharedchannel-, misc-, email-, platform-, mmctl-, cache-mocks), `make gen-serialized`, `make migrations-extract`, `make build-templates`, `make default-roles-permissions`, `make default-feature-flags`.
-- Other: `make modules-tidy` (never raw `go mod tidy`), `make i18n-extract`, `make i18n-verify`, `make new-migration name=...`.
+- Other: `make modules-tidy` (never raw `go mod tidy`), `make i18n-verify`, `make new-migration name=...`.
 
 ## 6. Gotchas
 - `go.work` is gitignored; created by `make setup-go-work`. It points `server/public` at the local dir; read public types from there, not the version in go.mod.
@@ -154,5 +154,5 @@ Typical flow: gorilla/mux route (api4 `Init*`) -> wrapper builds `web.Context` (
 - Do not interpolate filesystem/file-store paths into user-visible error text.
 - Generated files (`timerlayer`, `retrylayer`, `public/plugin/*_generated.go`, mocks, `migrations.list`) must be regenerated, not hand-edited.
 - Integration tests use `CI_*_HOST/PORT` (default localhost); do not `t.Skip` when unset.
-- Never edit non-English i18n catalogs outside a translation run; ABAC changes require reading `../enterprise/abac/rules/`.
+- Only `i18n/baseline.json` is reserved for translation runs (branding scripts may edit other catalogs); ABAC changes require reading `../enterprise/abac/rules/`.
 - Enterprise code (bleve, ES, LDAP, SAML impls) is not in this repo; only `einterfaces/` contracts are. Tool-graph note: `server/public` is not in the code graph.
