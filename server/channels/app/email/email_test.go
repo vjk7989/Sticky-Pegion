@@ -50,44 +50,44 @@ func TestGetLicenseSkuName(t *testing.T) {
 		{
 			name:             "nil license",
 			license:          nil,
-			expectedSku:      "Mattermost",
-			expectedPrefixed: "Mattermost",
+			expectedSku:      "Sticky Pigeon",
+			expectedPrefixed: "Sticky Pigeon",
 		},
 		{
 			name:             "empty sku name",
 			license:          &model.License{SkuName: ""},
-			expectedSku:      "Mattermost",
-			expectedPrefixed: "Mattermost",
+			expectedSku:      "Sticky Pigeon",
+			expectedPrefixed: "Sticky Pigeon",
 		},
 		{
 			name:             "Professional",
 			license:          &model.License{SkuName: "Professional"},
 			expectedSku:      "Professional",
-			expectedPrefixed: "Mattermost Professional",
+			expectedPrefixed: "Sticky Pigeon Professional",
 		},
 		{
 			name:             "Enterprise",
 			license:          &model.License{SkuName: "Enterprise"},
 			expectedSku:      "Enterprise",
-			expectedPrefixed: "Mattermost Enterprise",
+			expectedPrefixed: "Sticky Pigeon Enterprise",
 		},
 		{
 			name:             "Enterprise Advanced",
 			license:          &model.License{SkuName: "Enterprise Advanced"},
 			expectedSku:      "Enterprise Advanced",
-			expectedPrefixed: "Mattermost Enterprise Advanced",
+			expectedPrefixed: "Sticky Pigeon Enterprise Advanced",
 		},
 		{
 			name:             "Entry",
 			license:          &model.License{SkuName: "Entry"},
 			expectedSku:      "Entry",
-			expectedPrefixed: "Mattermost Entry",
+			expectedPrefixed: "Sticky Pigeon Entry",
 		},
 		{
 			name:             "Mattermost Entry (prefixed by license server)",
 			license:          &model.License{SkuName: "Mattermost Entry"},
 			expectedSku:      "Entry",
-			expectedPrefixed: "Mattermost Entry",
+			expectedPrefixed: "Sticky Pigeon Entry",
 		},
 	}
 

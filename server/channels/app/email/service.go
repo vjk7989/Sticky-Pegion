@@ -223,32 +223,39 @@ type ServiceInterface interface {
 }
 
 // getLicenseSkuName returns the license tier descriptor (e.g. "Professional",
-// "Entry", "Enterprise"), stripping the "Mattermost " prefix if the license server
-// included it. Falls back to "Mattermost" when the SKU name is absent so
+// "Entry", "Enterprise"), stripping the upstream "Mattermost " prefix if the license server
+// included it. Falls back to "Sticky Pigeon" when the SKU name is absent so
 // that body text like "Your {{.SkuName}} license..." still reads naturally.
 func (es *Service) getLicenseSkuName() string {
 	if license := es.license(); license != nil && license.SkuName != "" {
-		return strings.TrimPrefix(license.SkuName, "Mattermost ")
+		sku := strings.TrimSpace(license.SkuName)
+		if len(sku) >= len("Mattermost") && strings.EqualFold(sku[:len("Mattermost")], "Mattermost") &&
+			(len(sku) == len("Mattermost") || sku[len("Mattermost")] == ' ') {
+			sku = strings.TrimSpace(sku[len("Mattermost"):])
+		}
+		if sku != "" {
+			return sku
+		}
 	}
-	return "Mattermost"
+	return "Sticky Pigeon"
 }
 
-// getPrefixedLicenseSkuName returns the full product name including "Mattermost"
-// (e.g. "Mattermost Professional"), suitable for email subjects. Falls back
-// to "Mattermost" when no license exists or the SKU name is empty.
+// getPrefixedLicenseSkuName returns the full product name including "Sticky Pigeon"
+// (e.g. "Sticky Pigeon Professional"), suitable for email subjects. Falls back
+// to "Sticky Pigeon" when no license exists or the SKU name is empty.
 func (es *Service) getPrefixedLicenseSkuName() string {
 	skuName := es.getLicenseSkuName()
-	if skuName == "Mattermost" {
-		return "Mattermost"
+	if skuName == "Sticky Pigeon" {
+		return "Sticky Pigeon"
 	}
-	return "Mattermost " + skuName
+	return "Sticky Pigeon " + skuName
 }
 
 func (es *Service) getConfigSiteName() string {
 	if siteName := *es.config().TeamSettings.SiteName; siteName != "" {
 		return siteName
 	}
-	return "Mattermost"
+	return "Sticky Pigeon"
 }
 
 func (es *Service) Store() store.Store {

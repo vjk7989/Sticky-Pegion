@@ -48,7 +48,7 @@ func newRandomBase32String(size int) string {
 }
 
 func getIssuerFromURL(uri string) string {
-	issuer := "Mattermost"
+	issuer := "Sticky Pigeon"
 	siteURL := strings.TrimSpace(uri)
 
 	if siteURL != "" {
@@ -60,13 +60,20 @@ func getIssuerFromURL(uri string) string {
 	return url.QueryEscape(issuer)
 }
 
+// buildAuthLink builds the otpauth URI from the query-escaped issuer.
+func buildAuthLink(issuer, userEmail, secret string) string {
+	// issuer is query-escaped, so a space is "+" (a literal "+" is "%2B"); the label path needs "%20".
+	label := strings.ReplaceAll(issuer, "+", "%20")
+	return fmt.Sprintf("otpauth://totp/%s:%s?secret=%s&issuer=%s", label, userEmail, secret, issuer)
+}
+
 // GenerateSecret generates a new user mfa secret and store it with the StoreSecret function provided
 func (m *MFA) GenerateSecret(siteURL, userEmail, userID string) (string, []byte, error) {
 	issuer := getIssuerFromURL(siteURL)
 
 	secret := newRandomBase32String(mfaSecretSize)
 
-	authLink := fmt.Sprintf("otpauth://totp/%s:%s?secret=%s&issuer=%s", issuer, userEmail, secret, issuer)
+	authLink := buildAuthLink(issuer, userEmail, secret)
 
 	code, err := qr.Encode(authLink, qr.H)
 
