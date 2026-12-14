@@ -1,0 +1,62 @@
+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// See LICENSE.txt for license information.
+
+package main
+
+import (
+	"fmt"
+	"strings"
+	"time"
+
+	"github.com/mattermost/mattermost/server/public/model"
+	"github.com/mattermost/mattermost/server/public/plugin"
+	"github.com/mattermost/mattermost/server/v8/channels/app/plugin_api_tests"
+	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
+)
+
+type MyPlugin struct {
+	plugin.MattermostPlugin
+	configuration plugin_api_tests.BasicConfig
+}
+
+func (p *MyPlugin) OnConfigurationChange() error {
+	if err := p.API.LoadPluginConfiguration(&p.configuration); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *MyPlugin) MessageWillBePosted(_ *plugin.Context, _ *model.Post) (*model.Post, string) {
+	to := p.configuration.BasicUserEmail
+	subject := "testing plugin api sending email"
+	body := "this is a test."
+
+	if err := p.API.SendMail(to, subject, body); err != nil {
+		return nil, err.Error()
+	}
+
+	// Check if we received the email
+	resultsMailbox, errMail := mail.WaitForMailbox(to, 20*time.Second)
+	if errMail != nil {
+		return nil, errMail.Error()
+	}
+	if !strings.Contains(resultsMailbox[len(resultsMailbox)-1].To[0], to) {
+		return nil, "Result doesn't contain recipient"
+	}
+
+	resultsEmail, err1 := mail.GetMessageFromMailbox(to, resultsMailbox[len(resultsMailbox)-1].ID)
+	if err1 != nil {
+		return nil, err1.Error()
+	}
+	if resultsEmail.Subject != subject {
+		return nil, fmt.Sprintf("subject differs: %v vs %s", resultsEmail.Subject, subject)
+	}
+	if resultsEmail.Body.Text != body {
+		return nil, fmt.Sprintf("body differs: %v vs %s", resultsEmail.Body.Text, body)
+	}
+	return nil, "OK"
+}
+
+func main() {
+	plugin.ClientMain(&MyPlugin{})
+}

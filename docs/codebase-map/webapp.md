@@ -1,0 +1,55 @@
+# Webapp map (`webapp/`)
+
+React + Redux + TypeScript. npm workspaces (see `webapp/package.json`).
+
+## Workspaces
+| Package | Path | Purpose |
+|---|---|---|
+| channels | `webapp/channels` | The web app itself |
+| client | `webapp/platform/client` | `Client4` REST client (`src/client4.ts`), websocket client (`websocket.ts`, `websocket_events.ts`, `websocket_message.ts`) |
+| types | `webapp/platform/types/src` | Shared TS types (`@mattermost/types`) |
+| components | `webapp/platform/components` | Shared UI components |
+| mattermost-redux | `webapp/platform/mattermost-redux` (code under `channels/src/packages/mattermost-redux/src`) | Redux core: `action_types`, `actions`, `client`, `constants`, `reducers`, `selectors`, `store`, `types`, `utils` |
+| shared | `webapp/platform/shared` | `@mattermost/shared` (e.g. `Emoji`) |
+| eslint-plugin | `webapp/platform/eslint-plugin` | Lint rules |
+
+Always import by package name (`@mattermost/shared/...`), never by relative path into a package.
+
+## `channels/src` top level
+| Dir / file | Purpose |
+|---|---|
+| `entry.tsx` → `root.tsx` → `components/root/index.ts` | App entry and root component (`root.html` template) |
+| `module_registry.ts` | Module registration |
+| `actions/` | Webapp thunks; `actions/websocket_actions.ts` handles WS events |
+| `components/` | All UI. Big areas: `admin_console`, `post_view`, `channel_view`, `sidebar`, `threading`, `root`, `channel_layout`, `*_rhs` (e.g. `channel_info_rhs`, `channel_members_rhs`) |
+| `reducers/` | `reducers/views/*` = UI state |
+| `selectors/` | Webapp selectors (entity selectors live in mattermost-redux) |
+| `store/` | `store/index.ts` store setup |
+| `plugins/` | `plugins/registry.ts` plugin registry API |
+| `i18n/` | `en.json` (only file you edit) |
+| `hooks/`, `utils/`, `types/`, `sass/`, `stores/`, `client/`, `tests/` | Helpers, styles, test utils |
+
+## Data flow
+component → thunk (`channels/src/actions` or `mattermost-redux/src/actions`) → `Client4` → server `/api/v4`.
+Redux state: `entities` (mattermost-redux reducers, server data) and `views` (`channels/src/reducers/views`, UI state).
+Server push: websocket → `actions/websocket_actions.ts` → dispatch.
+
+## Routing
+No `src/routes` dir. Routes are in `components/root/` and `components/channel_layout/channel_controller.tsx`.
+
+## Recipes
+- **New API call**: method in `platform/client/src/client4.ts` → types in `platform/types/src` → action type in `mattermost-redux/src/action_types` → thunk in `mattermost-redux/src/actions` → reducer/selector.
+- **New System Console setting**: `components/admin_console/admin_definition.tsx` (+ `admin_definition_constants.tsx`, `admin_definition_helpers.tsx`; per-feature tests `admin_definition_*.test.tsx`). Server side: see `server.md` "new config setting".
+- **New string**: `channels/src/i18n/en.json` only, then `npm run i18n-extract` (in `webapp/channels`).
+- **New component**: own folder under `components/`, test file beside it.
+
+## Commands (`webapp/package.json`, `webapp/channels/package.json`)
+`npm run build` · `npm run run` · `npm run dev-server` · `npm test` (jest, `TZ=Etc/UTC`) · `npm run check` (eslint + stylelint) · `npm run fix` · `npm run check-types` (`tsc -b`) · `npm run i18n-extract`
+
+## Gotchas
+- Follow `webapp/STYLE_GUIDE.md`; see `webapp/AGENTS.md`, `webapp/CLAUDE.OPTIONAL.md`.
+- Compass UI for new UI; icons `@mattermost/compass-icons`; emoji via `Emoji` from `@mattermost/shared`; modals via `GenericModal`.
+- No `isMounted` refs; adjust state during render rather than `useEffect`.
+- A small wording fix to a `defaultMessage` keeps its id.
+- `components/menu` copies children into a modal on mobile; later renders don't update them.
+- `window.WebappUtils` is a plugin-facing surface (see `webapp/AGENTS.md`).

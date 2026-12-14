@@ -1,0 +1,93 @@
+// Compass StatusBadge placed on the bottom-right corner of an avatar inside `.status-wrapper`.
+// Badge size comes from the StatusBadge `size` prop; the corner offset (right/bottom in px), the ring and the
+// xx-small / medium box come from modifiers. All follow compass-ui UserAvatar (see getStatusBadgeClassName in
+// utils/status_badge.ts). The ring is a box-shadow in the surface colour (--status-badge-bg) that separates the
+// badge from the avatar.
+.status-wrapper .user-status-badge {
+    position: absolute;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    box-shadow: 0 0 0 var(--user-status-badge-ring, 1px) var(--status-badge-bg, var(--center-channel-bg));
+    line-height: 0;
+
+    &.user-status-badge--offset-0 {
+        right: 0;
+        bottom: 0;
+    }
+
+    &.user-status-badge--offset-2 {
+        right: 2px;
+        bottom: 2px;
+    }
+
+    &.user-status-badge--offset-4 {
+        right: 4px;
+        bottom: 4px;
+    }
+
+    &.user-status-badge--offset-7 {
+        right: 7px;
+        bottom: 7px;
+    }
+
+    &.user-status-badge--ring-1 {
+        --user-status-badge-ring: 1px;
+    }
+
+    &.user-status-badge--ring-1-5 {
+        --user-status-badge-ring: 1.5px;
+    }
+
+    &.user-status-badge--ring-2 {
+        --user-status-badge-ring: 2px;
+    }
+
+    // UserAvatar draws the xx-small badge as the 10px glyph, without the margin of its 12px box
+    &.user-status-badge--xx-small {
+        width: 10px;
+        height: 10px;
+    }
+
+    // ...and the medium badge at the 20px glyph size, without the 2px margin of its 24px box
+    &.user-status-badge--medium {
+        width: var(--icon-size-20);
+        height: var(--icon-size-20);
+    }
+}
+
+// Container around an avatar and its status badge
+.status-wrapper {
+    position: relative;
+    display: inline-flex;
+    height: 32px;
+    align-items: center;
+    align-self: center;
+
+    .sidebar--left & {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+// Group channel "G" / member count icon (`.status.status--group`)
+.status {
+    position: relative;
+    top: 2px;
+    display: inline-block;
+    width: 15px;
+    margin: 0 7px 0 1px;
+
+    &.status--group {
+        top: 0;
+        width: 15px;
+        height: 15px;
+        border-radius: 2px;
+        margin: 0 9px 0 -1px;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 14px;
+        text-align: center;
+    }
+}

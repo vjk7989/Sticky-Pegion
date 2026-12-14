@@ -1,0 +1,137 @@
+@use "utils/variables";
+
+.emoji-picker {
+    pointer-events: auto;
+
+    li.custom-emoji-tab:not(.active) {
+        a {
+            width: max-content;
+            padding-top: 7px !important;
+
+            svg,
+            div {
+                color: rgba(var(--center-channel-color-rgb), 0.64);
+                fill: rgba(var(--center-channel-color-rgb), 0.64);
+            }
+
+            &:hover {
+                svg,
+                div {
+                    color: rgba(var(--center-channel-color-rgb), 0.8);
+                    fill: rgba(var(--center-channel-color-rgb), 0.8);
+                }
+            }
+        }
+    }
+
+    li.custom-emoji-tab.active {
+        a {
+            width: max-content;
+            padding-top: 7px !important;
+            border-bottom-color: var(--button-bg) !important;
+
+            svg,
+            div {
+                color: var(--button-bg);
+                fill: var(--button-bg);
+            }
+
+            &:hover {
+                svg,
+                div {
+                    color: var(--button-bg);
+                    fill: var(--button-bg);
+                }
+            }
+        }
+    }
+
+    .nav.nav-tabs {
+        width: fit-content;
+        width: -moz-fit-content;
+    }
+}
+
+// The Compass popover supplies the border, radius, elevation and motion. The doubled class outranks the
+// popover's own padding (`.popover-menu` in compass-ui's popover-menu/PopoverMenu.module.scss), which would
+// otherwise add space above and below the picker. PopoverMenu has no prop to remove that padding, so
+// recheck this when bumping compass-ui.
+.emoji-picker-popover.emoji-picker-popover {
+    overflow: hidden;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+
+    .emoji-picker {
+        border: 0;
+        border-radius: 0;
+        margin-right: 0;
+        box-shadow: none;
+
+        // No gap between the Emojis and GIFs tabs
+        .nav.nav-tabs li.custom-emoji-tab a {
+            margin-right: 0;
+            margin-left: 0;
+        }
+
+        // Compass dividers use 12% of the center channel color. These also outrank the 20% borders that
+        // applyTheme sets on `.app__body .emoji-picker__items`.
+        .tab-content,
+        .emoji-picker__items,
+        .emoji-picker__footer {
+            border-color: rgba(var(--center-channel-color-rgb), 0.12);
+        }
+    }
+}
+
+.emoji-picker-overlay {
+    z-index: variables.$z-index-popover;
+    pointer-events: none;
+}
+
+.custom-emoji-tab__icon__text {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.custom-emoji-tab {
+    display: flex;
+}
+
+.custom-emoji-tab__icon {
+    margin-right: 7px;
+}
+
+#emoji-picker-tabs {
+    display: flex;
+
+    // These prevent a flex element from overflowing its parent
+    min-width: 0;
+    min-height: 0;
+
+    flex: 1;
+    flex-direction: column;
+
+    .tab-content {
+        display: flex;
+
+        // These prevent a flex element from overflowing its parent
+        min-width: 0;
+        min-height: 0;
+
+        flex: 1;
+
+        .tab-pane {
+            display: flex;
+
+            // These prevent a flex element from overflowing its parent
+            min-width: 0;
+            min-height: 0;
+
+            flex: 1;
+            flex-direction: column;
+        }
+    }
+}
