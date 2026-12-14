@@ -9,7 +9,7 @@ export function getBrowserInfo() {
 
     // Check if it's Mattermost Desktop App first
     if (userAgent.includes('mattermost')) {
-        browser = 'Mattermost Desktop App';
+        browser = 'Sticky Pigeon Desktop App';
         const match = userAgent.match(/mattermost\/(\d+(\.\d+)*)/i);
 
         if (match && match[1]) {

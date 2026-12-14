@@ -237,7 +237,7 @@ describe('components/admin_console/license_settings/enterprise_edition/enterpris
         );
 
         // Check for the title section - should only show the plan name, not "Enterprise Edition"
-        expect(screen.getByText('Mattermost Entry')).toBeInTheDocument();
+        expect(screen.getByText('Sticky Pigeon Entry')).toBeInTheDocument();
 
         // Verify that "Enterprise Edition" pre-title is no longer displayed
         expect(screen.queryByText('Enterprise Edition')).not.toBeInTheDocument();

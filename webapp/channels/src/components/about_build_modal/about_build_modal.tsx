@@ -318,7 +318,7 @@ export default function AboutBuildModal(props: Props) {
                     <FormattedMessage
                         id='about.title'
                         values={{
-                            appTitle: config.SiteName || 'Mattermost',
+                            appTitle: config.SiteName || 'Sticky Pigeon',
                         }}
                         defaultMessage='About {appTitle}'
                     />
@@ -332,7 +332,7 @@ export default function AboutBuildModal(props: Props) {
                     <div>
                         <h3 className='about-modal__title'>
                             <strong>
-                                {'Mattermost'} {title}
+                                {'Sticky Pigeon'} {title}
                             </strong>
                         </h3>
                         <p className='about-modal__subtitle pb-2'>
