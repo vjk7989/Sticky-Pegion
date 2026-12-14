@@ -46,6 +46,11 @@
                 fill: var(--center-channel-color);
             }
 
+            img {
+                width: 170px;
+                height: auto;
+            }
+
             .freeBadge {
                 position: relative;
                 top: 1px;
@@ -96,7 +101,8 @@
         padding: 0 24px;
 
         .header-main {
-            .header-logo-link svg {
+            .header-logo-link svg,
+            .header-logo-link img {
                 width: 145px;
             }
         }

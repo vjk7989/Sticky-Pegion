@@ -37,12 +37,6 @@ $menuWidth: 240px;
             align-items: center;
             gap: 12px;
 
-            &-logo {
-                path {
-                    fill: rgba(var(--sidebar-text-rgb), 0.75);
-                }
-            }
-
             &-badge {
                 display: flex;
                 align-self: center;
