@@ -25,6 +25,7 @@ import DatePicker from 'components/date_picker/date_picker';
 import EditChannelHeaderModal from 'components/edit_channel_header_modal';
 import * as Menu from 'components/menu';
 import {useNotifyAdmin} from 'components/notify_admin_cta/notify_admin_cta';
+import PigeonLoader from 'components/pigeon_loader';
 import PostMessagePreview from 'components/post_view/post_message_preview';
 import StartTrialFormModal from 'components/start_trial_form_modal';
 import ThreadViewer from 'components/threading/thread_viewer';
@@ -125,6 +126,7 @@ interface WindowWithLibraries {
         MenuSeparator: typeof Menu.Separator;
         AccessControlTableEditor: typeof AccessControlTableEditor;
         AccessControlCELEditor: typeof AccessControlCELEditor;
+        PigeonLoader: typeof PigeonLoader;
     };
     ProductApi: {
         useWebSocket: typeof useWebSocket;
@@ -248,6 +250,7 @@ window.Components = {
     MenuSeparator: Menu.Separator,
     AccessControlTableEditor,
     AccessControlCELEditor,
+    PigeonLoader,
 };
 
 // This is a prototype of the Product API for use by internal plugins only while we transition to the proper architecture

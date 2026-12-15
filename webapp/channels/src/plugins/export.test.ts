@@ -10,6 +10,8 @@ import {LogLevel} from '@mattermost/types/client4';
 
 import {Client4} from 'mattermost-redux/client';
 
+import PigeonLoader from 'components/pigeon_loader';
+
 import {act, render} from 'tests/react_testing_utils';
 import messageHtmlToComponent from 'utils/message_html_to_component';
 
@@ -122,6 +124,12 @@ describe('window.Components exposes ABAC policy editors', () => {
 
     test('AccessControlCELEditor is defined', () => {
         expect((window as any).Components.AccessControlCELEditor).toBeDefined();
+    });
+});
+
+describe('window.Components exposes the loader', () => {
+    test('PigeonLoader is the PigeonLoader component', () => {
+        expect((window as any).Components.PigeonLoader).toBe(PigeonLoader);
     });
 });
 

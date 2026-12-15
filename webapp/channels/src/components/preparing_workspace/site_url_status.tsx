@@ -4,7 +4,7 @@
 import React from 'react';
 import {FormattedMessage, defineMessage} from 'react-intl';
 
-import loadingIcon from 'images/spinner-48x48-blue.apng';
+import PigeonLoader from 'components/pigeon_loader';
 
 export const SiteUrlStatuses = {
     Idle: 'Idle',
@@ -38,9 +38,8 @@ const SiteUrlStatus = ({status}: {status: SiteUrlStatusType}) => {
     case SiteUrlStatuses.Testing:
         return (
             <div className='SiteUrl__status'>
-                <img
-                    src={loadingIcon}
-                    alt=''
+                <PigeonLoader
+                    size={24}
                     className='SiteUrl__status-spinner'
                 />
                 <FormattedMessage

@@ -113,14 +113,14 @@
 
 ### 3b.1 Branding + pigeon loader
 - 3b.1.1 noscript text [.] edge tests green
-- 3b.1.2a footer source (en.json + desktop page) [.] server tests on CI ci/3b1-footer
+- 3b.1.2a footer source (en.json + desktop page) [.] CI: email test path bug (stat /i18n), fix round 1
 - 3b.1.2b footer locales via rebrand_text.py [.] fix done, pytest 327 green; server tests on CI ci/3b1-footer
 - 3b.1.3 pigeon design (Fable) [x]
 - 3b.1.4 PigeonLoader component [x]
 - 3b.1.5 first-load screen [x]
 - 3b.1.6 LoadingScreen / LoadingSpinner [x]
-- 3b.1.7 apng removal [.] done; edge tests being written
-- 3b.1.8a host export PigeonLoader [.] done; edge tests being written
+- 3b.1.7 apng removal [x]
+- 3b.1.8a host export PigeonLoader [x]
 - 3b.1.8b workbench loading [.] done (1625 tests pass); edge tests being written
 - 3b.1.9 onboarding media + notification/PWA icon check [ ]
 
@@ -131,7 +131,7 @@
 - 3b.2.5 compass-ui bridge [x]
 - 3b.2.6 design-system doc [x]
 - 3b.2.7 IBM Plex fonts [.] 81 edge tests green; commits with 3b.2.8
-- 3b.2.8 font literal sweep [.] tree clean; 9 script edge bugs, fix round 1
+- 3b.2.8 font literal sweep [.] fix round 1 done (55 green); Haiku run
 
 ### 3b.3 Icons
 - 3b.3.0 recon (plan §17) [x]

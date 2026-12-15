@@ -9,8 +9,7 @@ import {CSSTransition} from 'react-transition-group';
 import {GeneralTypes} from 'mattermost-redux/action_types';
 
 import LogoSvg from 'components/common/svg_images_components/logo_dark_blue_svg';
-
-import loadingIcon from 'images/spinner-48x48-blue.apng';
+import PigeonLoader from 'components/pigeon_loader';
 
 import Description from './description';
 import {Animations, mapAnimationReasonToClass} from './steps';
@@ -65,9 +64,7 @@ function LaunchingWorkspace(props: Props) {
             className={bodyClass}
         >
             <div className='LaunchingWorkspace__spinner'>
-                <img
-                    src={loadingIcon}
-                />
+                <PigeonLoader size={48}/>
             </div>
             <Title>
                 <FormattedMessage
