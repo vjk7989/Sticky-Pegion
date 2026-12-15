@@ -1,6 +1,6 @@
 # hand-off
 
-_Last updated: 2026-12-15 (afternoon). Phase 1 done; **Phase 3 (Huly-style) in progress**: plan `docs/plans/phase-3-huly.md`, ADR-016..020._
+_Last updated: 2026-12-15 (evening). Phase 1 done; Phase 3 waves H0-H5 done; H6 next. Plan `docs/plans/phase-3-huly.md`, ADR-016..034._
 
 ## State
 - Repos (fresh history, public):
@@ -22,25 +22,14 @@ _Last updated: 2026-12-15 (afternoon). Phase 1 done; **Phase 3 (Huly-style) in p
   - 326 branding tests pass.
   - The fork-verify branch job is green for the server packages app, app/email, app/platform, web, api4, healthcheck and public/model.
 
-## Phase 3 status (2026-12-15, H0 + H3 + H4 done, H5 in progress)
-- **On master (pushed), all green locally:**
-  - H0 Huly restyle complete: palettes, rail default on, icon app-bar, full-height shell, panels/density (efe6ad70), menus at rail bottom.
-  - H1 workbench foundation; H2 Tracker MVP (projects, issues KEY-n, list + board, aside, live updates, reconnect resync).
-  - H3 Inbox + MetaBrain complete (03d91a6a, e14e3d40, f90fd58f).
-  - H4 Tracker v2 complete (ADR-024..026): migration 000003 + meta/issue/search store (7985a625), meta REST + issue fields + search route (e76d0d64, CI green), web meta/filters/pickers (3d3b02c8), table view + meta manager (a6d9fd2f), search box (7ff7d68c).
-- **In flight: H5 Documents MVP** (ADR-027..034, plan docs/plans/phase-3-huly.md §8). Lane B (Go): H5.1 ExtractDoc done (edge tests running), H5.2 migration 000004 + teamspace/doc store in progress, then H5.3..H5.7. Lane C (web): H5.8 types+client done (edge tests running, uncommitted: types.ts, client.ts, client_docs.test.ts, backlinks.tsx, inbox_main.tsx, client_inbox_edge.test.ts), H5.9 docs_store in progress, then H5.13, H5.10, H5.11, H5.12. Status per sub-task is in todo.md.
-- **Lesson:** never commit a store change alone when the plugin package consumes its types (7985a625 broke master go CI until e76d0d64). Commit store + API together or check `go vet ./...` against the committed tree.
-- **CI:** workbench-verify runs Go tests with `-race` (Linux only; -race can't run on this Windows box). Store timing asserts use `budget()` (x10 under race). Check the latest master run with `gh run list --workflow workbench-verify.yml --limit 1`.
-- **Then:** H6 Calendar/Planner ... H14 per the roadmap table in docs/plans/phase-3-huly.md.
-- **Lanes:** B plugin server, C workbench webapp, A core shell (idle). Agent ids don't survive compaction: re-brief fresh lean-developer agents from todo + plan.
-- **Workbench gotchas:**
-  - `route()` helper in `workbench/server/api.go`: per-route methods, 405 JSON before auth.
-  - Migrations: digits-only versions, no BEGIN/COMMIT. 000001..000003 are committed (000001/000002 applied on the preview DB): never edit them; new schema goes in 000004+.
-  - Plugin RPC gob-encodes ws payloads: always go through `wirePayload`.
-  - Store tests use local DB `workbench_test`; run Go tests with `-p=1`.
-  - Tests must never compare against `HEAD`; use root commit afd460b1.
-  - Webapp tests: edge tests pin current behaviour labelled FINDING; a fix round flips them.
-  - Disk: G: ~1 GB free, C: ~6 GB. Run heavy jobs one at a time with `nice -n 19`. The preview binary/webapp are stale (pre-H0.1); rebuilding needs disk.
+## Phase 3 status (2026-12-15 evening: H0, H3, H4, H5 done)
+- **Done waves:** H0 restyle (Huly palettes, app-bar shell), H1 plugin scaffold, H2 Tracker MVP, H3 Inbox + MetaBrain, H4 Tracker v2, **H5 Documents MVP** (ADR-027..034).
+- **H5 commits:** 9398789a (types/client), 338189a4 (docs store), 482e43a3 (inbox/backlinks), a55f7802 (editor), ccd63aec (aside), 02760b53 (server H5.1-H5.7), 0f4e6e23 (Documents product). Every sub-task had separate Opus edge tests (about 520 new tests in H5), fix rounds, then a Haiku run.
+- **Map:** `docs/codebase-map/workbench.md` describes the plugin (added this session; the map had no workbench entry before).
+- **CI:** `Workbench verify` (Go with `-race` + Postgres, webapp jest/tsc/lint/build) is green on 02760b53. Upstream `Web App CI` was red since H0.4 (25af74a3) because three structure SCSS tests ran `git show afd460b1` on a shallow clone; fixed in 6ff5b60c (H0.4f, fixture file). Upstream `Server CI` fails on most pushes; not yet investigated.
+- **Open follow-ups:** H4f.1 (tracker patch handlers detect no-ops by stale `update_at`; return a store `changed` flag as H5.6 does).
+- **Accepted H5 limits:** no live co-editing (409 + conflict banner), restore discards unsaved edits after a confirm, created snapshot is overwritten within 10 min (ADR-031), navigator capped at 5000 docs, search is ILIKE without an index, bundle is about 506 KB (TipTap).
+- **H5b backlog:** Yjs co-editing, private teamspaces, mention picker, version diff, inline comments, tables/images, Markdown import/export, sibling reorder and cross-teamspace moves, trash, follower notifications, issue chips, chat previews.
 
 ## Local preview (user-authorized)
 - Server: http://localhost:8065, admin / Preview-pass-123!. Binary `G:/saas-run/preview/mattermost.exe` (built from master before H0.1), config `G:/saas-run/preview/config.json`, DB `sp_preview` on local Postgres 17 (sp_preview / sp_preview_local).
@@ -50,11 +39,11 @@ _Last updated: 2026-12-15 (afternoon). Phase 1 done; **Phase 3 (Huly-style) in p
 - Screenshots go to `G:/saas-run/preview/screens/` (playwright-core in `G:/saas-run/preview/pw`).
 
 ## Next step
-1. Disk: desktop needs ~5 GB and Android ≥15 GB on G:. C: and G: each have ~4.5 GB now.
-2. Mobile plan W0..W4, then the desktop Rust/Tauri port W0..W4 (see their todo sections).
-3. Phase 2 (deep rename: Go module path, npm scopes, binaries, cookies, env vars, CLI help) is not yet planned. Run lean-planner first.
-4. Optional: the upstream bug in todo (`server/channels/utils/api.go:138` RenderMobileError scheme match).
-5. To set a real domain later, change `model.ProductLinkBase` and `PRODUCT_LINK_BASE` (webapp utils/constants), then re-run `branding/rebrand_links.py catalogs` with `--base`.
+1. Confirm upstream `Web App CI` is green on 6ff5b60c or later.
+2. H6 Calendar + Planner: run lean-planner for plan §9 (sub-tasks, ADRs), then lanes B (Go) and C (webapp) as in H5.
+3. H4f.1 when convenient. Later waves: H7 Drive, H8 Contacts/HR, H9 CRM, H10 Recruiting, H11 Inventory, H12 Video (Calls fork), H13 Integrations, H14 AI (Agents fork).
+4. Rebuild the preview (workbench `build.sh` + `deploy.sh`) once disk allows; take Documents screenshots.
+5. Older items: mobile plan W0..W4, desktop Rust/Tauri port, Phase 2 deep rename (not planned).
 
 ## Gotchas
 - **Server tests:** GitHub Actions only.

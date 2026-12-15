@@ -8,6 +8,7 @@ you know where to look.
 |---|---|
 | [server.md](server.md) | Go backend: layers (web → api4 → app → store → migrations), subsystems, how-to recipes, make targets |
 | [webapp.md](webapp.md) | React/Redux frontend: workspaces, `channels/src` layout, data flow, recipes, npm scripts |
+| [workbench.md](workbench.md) | Workbench plugin (Phase 3 Huly-style features): Go server, store and migrations, React webapp, recipes |
 | [tooling.md](tooling.md) | `api/` OpenAPI, `e2e-tests/`, `i18n/`, `tools/`, `docs/`, `.github/` workflows (and which fail without secrets), dev setup |
 
 ## At a glance
