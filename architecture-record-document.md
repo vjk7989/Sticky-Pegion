@@ -75,3 +75,101 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   PATH and run npm as
   `node $NVM_HOME/v24.11.1/node_modules/npm/bin/npm-cli.js`, because the repo
   pins npm 11.6.2 and the global npm is 11.17.
+
+## ADR-009: Desktop app rewritten in Rust on Tauri 2 (2026-12-14)
+- **Status:** Accepted (user request: "convert it from TypeScript to Rust").
+- **Context:** Mattermost Desktop is Electron + TypeScript. The chat UI is the
+  server's web app; the desktop adds tabs per server, tray, notifications, deep
+  links, downloads, certificates, updates and a preload API the web app calls.
+- **Decision:** New Rust app in `vjk7989/Sticky-Pegion-Desktop` on Tauri 2.
+  Native/main-process logic is Rust. The app's own screens (server list, tabs,
+  settings, dialogs) are Leptos (Rust → WASM), so no TypeScript remains. The
+  server web app loads in Tauri webviews and keeps the desktop API contract the
+  web app expects (bridged by a small injected script, the one unavoidable JS
+  shim). Electron sources stay as reference until feature parity, then are deleted.
+- **Consequences:** Feature parity is tracked against `docs/port-inventory.md`
+  in the desktop repo. Windows builds first; macOS/Linux later.
+
+## ADR-010: Companion repos with fresh history (2026-12-14)
+- **Status:** Accepted
+- **Decision:** `mattermost/desktop` → `G:\saas-run\desktop` →
+  `vjk7989/Sticky-Pegion-Desktop`; `mattermost/mattermost-mobile` →
+  `G:\saas-run\mobile` → `vjk7989/Sticky-Pegion-Mobile`. Both public, each one
+  initial commit; mobile keeps the private `libraries/@mattermost/intune`
+  submodule pointer (not fetchable; internal builds only).
+- **Mobile builds:** Android on this Windows machine (SDK at `G:\asdk`); iOS
+  needs macOS + Xcode and is out of reach here.
+
+## ADR-011: Desktop port architecture (2026-12-14)
+- **Status:** Accepted (plan: `desktop/docs/plans/rust-port.md`).
+- **Decision:**
+  - One `main` window holds a Leptos UI webview plus one child webview per server. This needs
+    tauri's `unstable` multi-webview feature, so tauri is pinned exactly. Window-per-server is the
+    fallback only if spike SP1 fails.
+  - Server webviews append the User-Agent compatibility tokens `Mattermost/6.5.0 Electron/45.2.1`,
+    so stock and our servers detect the desktop app. There are no UA-parsing changes server-side.
+  - Deep-link scheme is `stickypigeon://` only. Our webapp's SSO hand-off is patched to match (X1).
+  - `window.desktopAPI` comes from one init-script shim that calls a single `desktop_api` command,
+    allowed by a per-server runtime capability and origin-pinned again in Rust. Tier-2 methods are stubbed.
+  - Config lives in `%APPDATA%\com.stickypigeon.desktop\config.json`, with a one-time import of a
+    Mattermost Desktop v4 config.
+  - Packaging: NSIS per-user installer, unsigned, Windows first.
+  - Toolchain is pinned to Rust 1.95.0 with one shared `CARGO_TARGET_DIR` on G:, because disk is tight.
+
+## ADR-012: Mobile rebrand approach (2026-12-14)
+- **Status:** Accepted (plan: `mobile/docs/plans/rebrand-android.md`).
+- **Decision:**
+  - Change only `applicationId` (`com.stickypigeon.app`). The Android `namespace` and the
+    Kotlin/Java packages stay `com.mattermost.*`.
+  - Deep-link scheme is `stickypigeon://`, and one auth scheme, `stickypigeonauth://`, covers both
+    config keys. The server default lists the new scheme first and keeps `mmauth`/`mmauthbeta`;
+    a saved server config needs an admin change.
+  - A placeholder `google-services.json` with format-valid dummy values and no Mattermost project
+    data, so push stays off until the user supplies a real file.
+  - The deliverable is `assembleRelease` for arm64-v8a, signed with the debug key until the user's
+    keystore exists.
+  - The mobile asset generator lives in `branding/` in this repo and writes to the mobile repo
+    through `--mobile-root`.
+  - The mobile build uses system Node 22.18, with Gradle home, npm cache and TEMP on G:, and LF
+    line endings in the mobile tree.
+  - The `Mattermost Mobile/` UA and the RN component name `Mattermost` stay.
+
+## ADR-013: i18n gates are measured against baseline (2026-12-14)
+- **Status:** Accepted
+- **Context:** On the unmodified tree, `make i18n-verify`, `npm run i18n-verify-translations`
+  and `i18n/scripts/check_glossary.mjs` already fail. Upstream locale catalogs are out of sync
+  with en.json (thousands of missing/extra ids). The checkers also want LF, and the Windows
+  working copy is CRLF (`core.autocrlf=true`; the committed blobs are LF). `make i18n-extract`
+  on the server drops 171 enterprise-only ids (e.g. `app.pap.*`), because the enterprise source
+  is not in this repo.
+- **Decision:** An i18n gate passes when a change adds no new errors versus the HEAD baseline
+  and no error involves brand text. **Never run `make i18n-extract` in `server/`.** Server
+  en.json is edited by script or by hand. The webapp extract (`npm run i18n-extract`) is still
+  used because the webapp source is complete.
+
+## ADR-014: Server Go tests run in a Linux container (2026-12-14)
+- **Status:** Accepted
+- **Context:** On native Windows, the server test packages can't run:
+  - `channels/testlib` needs symlink privilege.
+  - The config DB store joins embed paths with backslashes.
+  - Temp-dir and permission tests assume Unix.
+  Upstream CI runs them on Linux.
+- **Decision:** Build checks (`go build`, `go vet`) still run on Windows. Go *tests* run in a
+  `golang` container on the Podman machine, with the repo mounted and the network shared with
+  the `mm-postgres` container (postgres:15; host port 5433, because a native Windows Postgres
+  owns 5432). Go caches live in the named volumes `mm-gocache` and `mm-gomod`.
+  `TestFindManifest_FolderPermission` is a known Windows-only baseline failure.
+
+## ADR-015: Server Go tests are verified in GitHub Actions (2026-12-14)
+- **Status:** Accepted (user choice). Supersedes the local-container part of ADR-014.
+- **Context:** The local Podman container fills drive C: and crashes the VM. Native Windows
+  cannot run the server test packages.
+- **Decision:** `.github/workflows/fork-verify.yml` runs only on pushes to `ci/**` branches.
+  - It starts upstream's compose dependencies and runs `go test` in the `golang` image on the
+    same network, the way upstream CI does.
+  - Two matrix jobs run the same packages, one on the branch and one on `master` as a baseline.
+    A failure counts only if it is new on the branch.
+  - Packages are set by `VERIFY_PKGS` and `VERIFY_PUBLIC_PKGS`.
+  - A server change is pushed to `ci/<task>` and lands on `master` only when green.
+- **Note:** The upstream workflows trigger on `master`/`release-*` pushes and on PRs. A `ci/**`
+  push runs only fork-verify.

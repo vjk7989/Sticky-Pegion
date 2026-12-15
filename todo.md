@@ -8,13 +8,81 @@
 - Wipe git history, init fresh repo, single initial commit [x]
 - Create public GitHub repo `vjk7989/Sticky-Pegion` and push `master` [x]
 
-## Phase 1: surface rebrand to "Sticky Pigeon"
-- Record brand/theme/links/i18n decisions (ADR-004..007) [x]
+## Phase 1: surface rebrand to "Sticky Pigeon" (plan: docs/plans/phase-1-surface-rebrand.md)
+- Record brand/theme/links/i18n decisions (ADR-004..008) [x]
 - Copy logo source art into `branding/source/` [x]
 - Install toolchain: Go 1.27.5, make 4.4.1, Node 24.11.1 + npm 11.6.2 (nvm path) [x]
 - Containers: Podman 6.2.1 machine instead of Docker Desktop (Kiri distro present but stopped) [x]
-- T0 webapp `npm ci` (deps + postinstall green on Windows) [x]
-  - T0.1 Fix Windows path bug in `platform/shared/build/parcel-namer-shared.ts` [x]
-  - T0.2 Edge-case tests for the namer: 23 cases, mutation-checked [x]
-  - T0.3 Run tests + full postinstall (test runner): green [x]
-- Plan Phase 1 tasks/sub-tasks (lean-planner) [.] planner running
+- Plan Phase 1 tasks/sub-tasks (lean-planner) [x]
+- Wave 0
+  - T0 setup + baselines (go build -p=2 green 233s, tsc 0 errors, theme jest 98/98) [x]
+    - T0.1 Fix Windows path bug in `platform/shared/build/parcel-namer-shared.ts` [x]
+    - T0.2 Edge-case tests for the namer: 23 cases, mutation-checked [x]
+    - T0.3 Run tests + full postinstall: green [x]
+  - I0a Remove non-English-catalog rule from 5 AGENTS files [x]
+  - A1 `branding/build_assets.py` + favicons/logos (35 tests green) [x]
+- Wave 1
+  - I1 `branding/rebrand_text.py` + locale/server catalogs + glossary (73 tests, 1 fix round, 0 new i18n errors) [x]
+  - S1 Server phone-home defaults off, SiteName, `model.ProductLinkBase` (CI green vs master, 3 fix rounds) [x]
+  - L0 `branding/rebrand_links.py` (257 selftests + 99 tests, 1 fix round) [x]
+  - TH1 Theme core (2 Sticky Pigeon themes, legacy map) [x]
+- Wave 2
+  - I2 defaultMessage sweep + en.json extract (115 py + 664 jest tests, tsc 0, 1 fix round) [x]
+  - LGO Go link sweep (20 files; CI branch job green) [x]
+  - F1 Fonts DM Sans + Space Mono (31 tests, 1 fix round: template fonts) [x]
+  - TH2a Theme consumers [x]
+- Wave 3
+  - WLIT Non-i18n brand literals (explorer map: KEEP UA detection, legacy theme types, plugin/legal names, dev log text) [x]
+    - WLIT-1 about_build_modal(+cloud), enterprise/team/starter edition panels (127 tests) [x]
+    - WLIT-2 SiteName fallbacks: switch_product_about, product_branding, admin_navbar_dropdown, signup, create_team (183 tests, 1 fix round: empty SiteName) [x]
+    - WLIT-3 password_reset_send_link, password_reset_form, site_name_and_description, admin_definition_ldap_wizard, help/formatting (40 tests, 1 fix round) [x]
+    - WLIT-4 browser_info.ts, report_a_problem.ts, header_footer_template.tsx (+ tests) (74 tests) [x]
+  - S2 Go product-name strings (from S3: channels/app/email/service.go:226-251 getLicenseSkuName/getPrefixedLicenseSkuName/getConfigSiteName 'Mattermost' fallbacks + TrimPrefix; email_test.go:53-90) + mfa issuer (CI green, 1 fix round) [x]
+  - A2 Logo React components [x]
+    - A2-a widgets/icons/mattermost_logo.tsx → img of square mark (+6 scss rules svg→svg,img) (158 tests, 1 fix round: scss) [x]
+    - A2-b logo_dark_blue_svg.tsx → img of wordmark (theme-aware on global header) + header_footer_route/header.tsx (141 tests, 1 fix round) [x]
+    - A2-c linking_landing_page.tsx: logo.svg → png + ' Mattermost' app sentence + SiteName fallback (40 tests) [x]
+  - TH2b Theme picker [x]
+- Wave 4
+  - LTS TS link sweep + `PRODUCT_LINK_BASE` + catalogs (86 files, 57 catalogs; 2 fix rounds) [x]
+  - S3 Email/static templates (5 templates; 14 tests; 1 fix round) [x]
+  - P1 Page title + PWA manifest (19 tests) [x]
+  - TH2c Remaining theme tests; lane: 395 tests green, tsc 0, 1 fix round (contrast) [x]
+- Wave 5
+  - THadm Admin default-theme options + locale strings (356 tests, 1 fix round) [x]
+  - TH3 Server allowed-theme validation (config/themes.go accepts sticky_pigeon_* keys; en.json error text) (CI green, 1 fix round) [x]
+  - I0b Remaining docs + drop i18n CI locale guard [x]
+    - I0b-1 CI guard: check_changes.mjs + tests + workflow comment + tooling.md (90 tests; 1 Windows-only EPERM baseline) [x]
+    - I0b-2 Docs (6 files + 21-test doc check, 2 fix rounds) [x]
+- Wave 6
+  - F2 Font-family sweep (77 files, 98 tests) [x]
+  - TH5 Playwright + Cypress theme names (static review; not browser-run) [x]
+- Cross-repo (from desktop/mobile plans)
+  - X1 Webapp SSO hand-off scheme → `stickypigeon:` (`desktop_auth_token.tsx:84-86`) (CI green) [x]
+  - SV1 Server default `AppCustomURLSchemes` adds `stickypigeonauth://` first (`config.go:349-350`) (CI green) [x]
+  - SV2 Webapp open-in-app scheme `linking_landing_page.tsx:77` → `stickypigeon` (CI green) [x]
+  - Note: I1's `rebrand_text.py` must accept explicit paths + flat `{id: string}` catalogs (mobile reuses it) [x]
+- Upstream bug noticed (not ours): `server/channels/utils/api.go:138` RenderMobileError looks up `u.Scheme` in a list whose entries end in `://`, so it never matches (mobile error page always links to SiteURL) [ ]
+- Final gate (webapp check-types/lint/test, i18n verify, server build/tests, glossary): Web App CI green on master; i18n icu/glossary/server verify 0 new errors vs afd460b1; branding 326 tests; fork-verify branch job green [x]
+
+## Desktop: Rust/Tauri rewrite (repo `G:\saas-run\desktop` → vjk7989/Sticky-Pegion-Desktop)
+- Clone, fresh history, push (ADR-010) [x]
+- Feature inventory of Electron app → `docs/port-inventory.md` [x]
+- Plan Rust port → `docs/plans/rust-port.md`, ADR-011 [x]
+- W0 scaffolding: W0.1 toolchain [ ] · W0.2 move Electron → legacy-electron/ [ ] · W0.3 icons [ ] · W0.4 workspace [ ] · C6 dto [ ] · W0.5 Leptos shell [ ] · W0.6 Tauri shell [ ]
+- W1 spikes + core: SP1 multi-webview [ ] · SP2 remote IPC [ ] · SP3 toast [ ] · C1 config [ ] · C2 server [ ] · C5 unread/ua/downloads [ ] · C3 deeplink/nav [ ] · C4 desktop_api [ ] · U0 UI skeleton [ ]
+- W2: S1 shim + contract test [ ] · T0 app skeleton/state [ ]
+- W3: T1 views [ ] · T2 commands/probe [ ] · T3 ipc [ ] · T4 notify [ ] · T5 tray [ ] · T6 deeplink [ ] · T7 downloads [ ] · U1 tabbar [ ] · U2 server form [ ] · U3 status [ ] · U4 downloads UI [ ] · U5 settings [ ]
+- W4: P1 NSIS installer [ ] · P2 smoke script [ ] · L1 delete legacy (after user MVP sign-off) [ ]
+- Blocked on: disk space (needs ~5-7 GB on G:), RAM (server/webapp jobs first)
+
+## Mobile: rebrand + Android build (repo `G:\saas-run\mobile` → vjk7989/Sticky-Pegion-Mobile)
+- Clone, fresh history, push (ADR-010) [x]
+- Rebrand map + Android build prerequisites → `docs/rebrand-map.md` [x]
+- Plan → `docs/plans/rebrand-android.md`, ADR-012 [x]
+- W0: W0.1 LF + longpaths + G: dirs [ ] · W0.2 npm ci [ ] · W0.3 JS baselines [ ] · W0.4 Gradle baseline [ ]
+- W1: MTH1 themes [ ] · MID app id + Firebase placeholder [ ] · MA1 Android art [ ] · MN1 name [ ] · MSCH schemes [ ]
+- W2: MTH2 theme tests [ ] · MI1 catalogs [ ] · MIOS1 iOS ids [ ] · ML1 links [ ]
+- W3: MF1 fonts (optional) [ ] · MI2 defaultMessages [ ] · MLIT literals [ ] · MIOS2 iOS art [ ]
+- W4: MB1 gate + release APK [ ]
+- Blocked on: ≥15 GB free on G:
