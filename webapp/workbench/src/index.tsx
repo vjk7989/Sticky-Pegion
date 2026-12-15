@@ -4,6 +4,7 @@
 import React from 'react';
 
 import {listProjects} from './client';
+import InboxMain from './components/inbox_main';
 import TrackerMain, {setHostStore} from './components/tracker_main';
 import {reloadInboxIfLoaded} from './inbox_store';
 import {linkifyIssueKeys} from './linkify';
@@ -20,18 +21,19 @@ type HostEntities = {
 };
 
 type Registry = {
-    registerProduct(...args: unknown[]): string;
+    registerProduct?(...args: unknown[]): string;
     registerWebSocketEventHandler?(event: string, handler: (msg: {data?: unknown}) => void): void;
     registerReconnectHandler?(handler: () => void): void;
     registerMessageWillFormatHook?(hook: (post: unknown, message: string) => string): void;
 };
 
 const TrackerIcon = () => <i className='icon icon-checkbox-multiple-marked-outline'/>;
+const InboxIcon = () => <i className='icon icon-email-outline'/>;
 
 export class Plugin {
     initialize(registry: Registry, store?: HostStore) {
         setHostStore(store ?? null);
-        registry.registerProduct(
+        registry.registerProduct?.(
             '/tracker', // baseURL
             <TrackerIcon/>, // switcherIcon
             'Tracker', // switcherText
@@ -44,6 +46,20 @@ export class Plugin {
             true, // wrapped
             undefined, // publicComponent
             true, // isTeamScoped: host prefixes /:team to baseURL and switcherLinkURL
+        );
+        registry.registerProduct?.(
+            '/inbox', // baseURL
+            <InboxIcon/>, // switcherIcon
+            'Inbox', // switcherText
+            '/inbox', // switcherLinkURL
+            InboxMain, // mainComponent
+            null, // headerCentreComponent
+            null, // headerRightComponent
+            true, // showTeamSidebar
+            false, // showAppBar
+            true, // wrapped
+            undefined, // publicComponent
+            true, // isTeamScoped
         );
         for (const [event, handler] of Object.entries(wsHandlers)) {
             registry.registerWebSocketEventHandler?.(event, handler);

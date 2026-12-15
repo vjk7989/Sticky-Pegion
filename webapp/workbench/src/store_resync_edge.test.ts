@@ -377,6 +377,6 @@ describe('reconnect registration', () => {
     test('a registry without registerReconnectHandler (older host) initializes without error', () => {
         const registry = {registerProduct: jest.fn()};
         expect(() => load(undefined, registry)).not.toThrow();
-        expect(registry.registerProduct).toHaveBeenCalledTimes(1);
+        expect(registry.registerProduct).toHaveBeenCalledTimes(2);
     });
 });

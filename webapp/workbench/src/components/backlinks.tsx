@@ -24,7 +24,7 @@ const styles = {
 type BrowserHistory = {push?: (path: string) => void};
 
 // Client-side navigation through the host router when available; otherwise the plain href applies.
-function onLinkClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+export function onLinkClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
     const history = (window as unknown as {WebappUtils?: {browserHistory?: BrowserHistory}}).WebappUtils?.browserHistory;
     if (typeof history?.push !== 'function' || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
         return;

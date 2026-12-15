@@ -11,10 +11,14 @@ export type InboxState = {
     unreadCount: number;
     loaded: boolean;
     loading: boolean;
+    nextPage: number; // the page loadMoreInbox() asks for
+    hasMore: boolean; // the last page loaded was full
     error?: string;
 };
 
-export const initialInbox: InboxState = {items: [], unreadCount: 0, loaded: false, loading: false};
+export const PAGE_SIZE = 60;
+
+export const initialInbox: InboxState = {items: [], unreadCount: 0, loaded: false, loading: false, nextPage: 1, hasMore: false};
 
 let state = initialInbox;
 const listeners = new Set<() => void>();
@@ -114,7 +118,14 @@ export async function loadInbox(page = 0) {
     } else {
         items = [...state.items, ...dedupe(res.items).filter((i) => !state.items.some((s) => s.id === i.id))];
     }
-    set({...state, items, unreadCount, loaded: true, loading});
+    set({...state, items, unreadCount, loaded: true, loading, nextPage: page + 1, hasMore: res.items.length === PAGE_SIZE});
+}
+
+export function loadMoreInbox() {
+    if (!state.hasMore || state.loading) {
+        return undefined;
+    }
+    return loadInbox(state.nextPage);
 }
 
 // Optimistic: only unread rows change. On failure those rows are restored and the count gets back what was

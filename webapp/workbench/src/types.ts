@@ -77,6 +77,7 @@ export type InboxItem = {
     snippet: string;
     create_at: number;
     read_at: number;
+    activity_kind?: 'created' | 'updated' | 'deleted';
     issue_key?: string;
     issue_title?: string;
     changes?: unknown;

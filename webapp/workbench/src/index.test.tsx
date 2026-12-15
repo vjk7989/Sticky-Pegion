@@ -21,11 +21,11 @@ describe('workbench plugin', () => {
         expect(registerPlugin.mock.calls[0][1]).toBeInstanceOf(Plugin);
     });
 
-    test('initialize registers the Tracker product exactly once', () => {
+    test('initialize registers the Tracker and Inbox products, Tracker first', () => {
         const registerProduct = jest.fn();
         new Plugin().initialize({registerProduct});
 
-        expect(registerProduct).toHaveBeenCalledTimes(1);
+        expect(registerProduct).toHaveBeenCalledTimes(2);
         const args = registerProduct.mock.calls[0];
         expect(args[0]).toBe('/tracker');
         expect(args[2]).toBe('Tracker');

@@ -5,7 +5,7 @@ import {act, render} from '@testing-library/react';
 import {createElement} from 'react';
 
 import * as client from './client';
-import {getInbox, inboxItemReceived, initialInbox, loadInbox, markAllRead, markRead, reloadInboxIfLoaded, resetInbox, subscribeInbox, useInbox} from './inbox_store';
+import {getInbox, inboxItemReceived, initialInbox, loadInbox, loadMoreInbox, markAllRead, markRead, reloadInboxIfLoaded, resetInbox, subscribeInbox, useInbox} from './inbox_store';
 import {resetState, wsHandlers} from './store';
 import type {InboxItem, InboxPage} from './types';
 
@@ -520,7 +520,7 @@ describe('resetInbox', () => {
         await loadInbox(0);
         expect(getInbox().error).toBe('e');
         resetInbox();
-        expect(getInbox()).toEqual({items: [], unreadCount: 0, loaded: false, loading: false});
+        expect(getInbox()).toEqual({items: [], unreadCount: 0, loaded: false, loading: false, nextPage: 1, hasMore: false});
         expect(getInbox()).toBe(initialInbox);
     });
 
@@ -617,5 +617,59 @@ describe('fuzz: invariants under random op sequences', () => {
         await Promise.all(running);
         check(`seed ${seedValue} end`);
         expect(getInbox().loading).toBe(false);
+    });
+});
+
+describe('paging state (nextPage / hasMore)', () => {
+    const full = (prefix: string, start: number) => Array.from({length: 60}, (_, i) => mk(`${prefix}${i}`, 1, start - i));
+
+    test('page 0 sets nextPage 1; a full page sets hasMore; a short page clears it', async () => {
+        await seed(full('p', 1000), 0);
+        expect(getInbox()).toMatchObject({nextPage: 1, hasMore: true});
+        mocked.listInbox.mockResolvedValueOnce({items: [mk('x', 1, 5)], unread_count: 0});
+        await loadMoreInbox();
+        expect(mocked.listInbox).toHaveBeenLastCalledWith(1);
+        expect(getInbox()).toMatchObject({nextPage: 2, hasMore: false});
+        mocked.listInbox.mockClear();
+        expect(loadMoreInbox()).toBeUndefined(); // nothing more
+        expect(mocked.listInbox).not.toHaveBeenCalled();
+    });
+
+    test('a page-0 reload resets the paging state', async () => {
+        await seed(full('p', 1000), 0);
+        mocked.listInbox.mockResolvedValueOnce({items: full('q', 500), unread_count: 0});
+        await loadMoreInbox();
+        expect(getInbox().nextPage).toBe(2);
+        mocked.listInbox.mockResolvedValueOnce({items: [mk('only', 1, 9)], unread_count: 0});
+        await loadInbox(0);
+        expect(getInbox()).toMatchObject({nextPage: 1, hasMore: false});
+    });
+
+    test('a stale page does not change nextPage or hasMore', async () => {
+        await seed(full('p', 1000), 0);
+        const stale = deferred<InboxPage>();
+        mocked.listInbox.mockReturnValueOnce(stale.promise);
+        const more = loadMoreInbox();
+        mocked.listInbox.mockResolvedValueOnce({items: [mk('s', 1, 7)], unread_count: 0});
+        await loadInbox(0);
+        expect(getInbox()).toMatchObject({nextPage: 1, hasMore: false});
+        stale.resolve({items: full('old', 400), unread_count: 0});
+        await more;
+        expect(getInbox()).toMatchObject({nextPage: 1, hasMore: false});
+        expect(getInbox().items.map((i) => i.id)).toEqual(['s']);
+    });
+
+    test('a failed page keeps nextPage so Load more retries the same page; loadMore is ignored while loading', async () => {
+        await seed(full('p', 1000), 0);
+        mocked.listInbox.mockRejectedValueOnce(new Error('no'));
+        await loadMoreInbox();
+        expect(getInbox()).toMatchObject({nextPage: 1, hasMore: true, error: 'no'});
+        const d = deferred<InboxPage>();
+        mocked.listInbox.mockReturnValueOnce(d.promise);
+        const first = loadMoreInbox();
+        expect(loadMoreInbox()).toBeUndefined();
+        d.resolve({items: [], unread_count: 0});
+        await first;
+        expect(mocked.listInbox).toHaveBeenCalledTimes(3);
     });
 });

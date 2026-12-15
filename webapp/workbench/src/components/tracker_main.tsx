@@ -48,6 +48,11 @@ export function useCurrentUserId(): string {
     return useSyncExternalStore(subscribeHost, readUserId);
 }
 
+// Reads a stable slice of the host redux state (the selector must return the same reference while unchanged).
+export function useHostSelector<T>(select: (state: unknown) => T): T {
+    return useSyncExternalStore(subscribeHost, () => select(hostStore?.getState()));
+}
+
 export function useCurrentTeamId(): string {
     return useSyncExternalStore(subscribeHost, readTeamId);
 }
