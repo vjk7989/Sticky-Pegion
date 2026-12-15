@@ -69,6 +69,8 @@ func (p *Plugin) handleCreateIssue(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p.publishToTeam("issue_created", proj.TeamID, map[string]any{"issue": issue})
+	p.recordActivity(r, issue, proj.TeamID, "created", nil, issue.AssigneeID)
+	p.syncIssueRefs(r.Context(), issue, proj.TeamID)
 	writeJSON(w, http.StatusCreated, issue)
 }
 
@@ -209,6 +211,10 @@ func (p *Plugin) handlePatchIssue(w http.ResponseWriter, r *http.Request) {
 	// An unchanged update_at means the patch was a no-op: nothing to announce.
 	if updated.UpdateAt != issue.UpdateAt {
 		p.publishToTeam("issue_updated", proj.TeamID, map[string]any{"issue": updated})
+		p.recordActivity(r, updated, proj.TeamID, "updated", issueDiff(issue, updated), updated.AssigneeID, issue.AssigneeID)
+		if updated.Title != issue.Title || updated.Description != issue.Description {
+			p.syncIssueRefs(r.Context(), updated, proj.TeamID)
+		}
 	}
 	writeJSON(w, http.StatusOK, updated)
 }
@@ -223,5 +229,106 @@ func (p *Plugin) handleDeleteIssue(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p.publishToTeam("issue_deleted", proj.TeamID, map[string]any{"issue_id": issue.ID, "project_id": issue.ProjectID})
+	p.recordActivity(r, issue, proj.TeamID, "deleted", nil, issue.AssigneeID)
+	p.deleteIssueRefs(r.Context(), issue.ID)
 	w.WriteHeader(http.StatusNoContent)
+}
+
+// activityStore records issue activity and the inbox items it produces.
+type activityStore interface {
+	AddActivity(ctx context.Context, act *store.Activity, recipients []string) ([]*store.InboxItem, error)
+}
+
+// issueDiff lists the changed fields as {field: {from, to}}. A changed
+// description is recorded as true, without its text.
+func issueDiff(old, cur *store.Issue) map[string]any {
+	d := map[string]any{}
+	pair := func(from, to any) map[string]any { return map[string]any{"from": from, "to": to} }
+	if old.Title != cur.Title {
+		d["title"] = pair(old.Title, cur.Title)
+	}
+	if old.StatusID != cur.StatusID {
+		d["status_id"] = pair(old.StatusID, cur.StatusID)
+	}
+	if old.Priority != cur.Priority {
+		d["priority"] = pair(old.Priority, cur.Priority)
+	}
+	if old.AssigneeID != cur.AssigneeID {
+		d["assignee_id"] = pair(old.AssigneeID, cur.AssigneeID)
+	}
+	if old.Description != cur.Description {
+		d["description"] = true
+	}
+	return d
+}
+
+// recordActivity stores one activity row and notifies the recipients. Failures
+// are logged and never change the HTTP response.
+func (p *Plugin) recordActivity(r *http.Request, issue *store.Issue, teamID, kind string, changes map[string]any, recipients ...string) {
+	defer p.recoverHook("recordActivity")
+	if p.activity == nil {
+		return
+	}
+	raw := json.RawMessage(`{}`)
+	if len(changes) > 0 {
+		b, err := json.Marshal(changes)
+		if err != nil {
+			p.API.LogError("workbench: encode activity changes failed", "issue_id", issue.ID, "error", err.Error())
+			return
+		}
+		raw = b
+	}
+	var rcpt []string
+	seen := map[string]bool{"": true}
+	for _, id := range recipients {
+		if !seen[id] {
+			seen[id] = true
+			rcpt = append(rcpt, id)
+		}
+	}
+	act := &store.Activity{IssueID: issue.ID, TeamID: teamID, ActorID: requestUser(r), Kind: kind, Changes: raw}
+	items, err := p.activity.AddActivity(r.Context(), act, rcpt)
+	if err != nil {
+		p.API.LogError("workbench: record activity failed", "issue_id", issue.ID, "error", err.Error())
+		return
+	}
+	for _, it := range items {
+		p.publishToUser("inbox_item", it.UserID, map[string]any{"item": it})
+	}
+}
+
+// syncIssueRefs replaces the issue's outgoing refs with the issue keys found in
+// its title and description, leaving out the issue itself.
+func (p *Plugin) syncIssueRefs(ctx context.Context, issue *store.Issue, teamID string) {
+	defer p.recoverHook("syncIssueRefs")
+	if p.refs == nil {
+		return
+	}
+	var ids []string
+	if keys := store.ParseIssueKeys(issue.Title + "\n" + issue.Description); len(keys) > 0 {
+		resolved, err := p.refs.ResolveIssueKeys(ctx, teamID, keys)
+		if err != nil {
+			p.API.LogError("workbench: resolve issue keys failed", "issue_id", issue.ID, "error", err.Error())
+			return
+		}
+		for _, k := range keys {
+			if id, ok := resolved[k]; ok && id != issue.ID {
+				ids = append(ids, id)
+			}
+		}
+	}
+	if err := p.refs.ReplaceRefs(ctx, "issue", issue.ID, teamID, "", ids); err != nil {
+		p.API.LogError("workbench: replace issue refs failed", "issue_id", issue.ID, "error", err.Error())
+	}
+}
+
+// deleteIssueRefs drops the issue's outgoing refs; failures are logged only.
+func (p *Plugin) deleteIssueRefs(ctx context.Context, issueID string) {
+	defer p.recoverHook("deleteIssueRefs")
+	if p.refs == nil {
+		return
+	}
+	if err := p.refs.DeleteRefsBySource(ctx, "issue", issueID); err != nil {
+		p.API.LogError("workbench: delete issue refs failed", "issue_id", issueID, "error", err.Error())
+	}
 }

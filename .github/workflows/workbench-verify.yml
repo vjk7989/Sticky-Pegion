@@ -52,7 +52,7 @@ jobs:
           go-version-file: server/.go-version
       - name: ci/vet-test
         working-directory: workbench/server
-        run: go vet ./... && go test ./... -count=1
+        run: go vet ./... && go test ./... -count=1 -race
       - name: ci/build-linux
         working-directory: workbench/server
         run: GOOS=linux GOARCH=amd64 go build -o /dev/null .

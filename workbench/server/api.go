@@ -35,6 +35,10 @@ func newRouter(p *Plugin) *mux.Router {
 		http.MethodPatch:  p.withIssues(p.handlePatchIssue),
 		http.MethodDelete: p.withIssues(p.handleDeleteIssue),
 	}))
+	api.HandleFunc("/issues/{issue_id}/backlinks", route(map[string]http.HandlerFunc{http.MethodGet: p.withIssues(p.withInboxAPI(p.handleBacklinks))}))
+	api.HandleFunc("/inbox", route(map[string]http.HandlerFunc{http.MethodGet: p.withInboxAPI(p.handleListInbox)}))
+	api.HandleFunc("/inbox/read", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkRead)}))
+	api.HandleFunc("/inbox/read_all", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkAllRead)}))
 	api.HandleFunc("/teams/{team_id}/issues/key/{key}", route(map[string]http.HandlerFunc{http.MethodGet: p.withIssues(p.handleGetIssueByKey)}))
 	return router
 }

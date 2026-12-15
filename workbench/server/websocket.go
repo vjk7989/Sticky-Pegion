@@ -55,3 +55,13 @@ func wirePayload(payload map[string]any) map[string]any {
 	}
 	return out
 }
+
+// publishToUser sends a plugin websocket event to one user's connections.
+// An empty user id would broadcast server-wide, so it is refused.
+func (p *Plugin) publishToUser(event, userID string, payload map[string]any) {
+	if strings.TrimSpace(userID) == "" {
+		p.API.LogError("workbench: publishToUser called without user id", "event", event)
+		return
+	}
+	p.API.PublishWebSocketEvent(event, wirePayload(payload), &model.WebsocketBroadcast{UserId: userID})
+}

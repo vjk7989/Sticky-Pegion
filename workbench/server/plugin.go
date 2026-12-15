@@ -21,6 +21,12 @@ type Plugin struct {
 	// store is set by OnActivate; tests inject a fake.
 	store  projectStore
 	issues issueStore
+	refs   refsStore
+	inbox  inboxStore
+
+	// inboxAPI serves the inbox and backlinks routes.
+	inboxAPI inboxAPIStore
+	activity activityStore
 }
 
 // OnActivate is called when the plugin is activated.
@@ -48,7 +54,7 @@ func (p *Plugin) migrateDB() error {
 	if err := st.Migrate(context.Background()); err != nil {
 		return err
 	}
-	p.store, p.issues = st, st
+	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity = st, st, st, st, st, st
 	return nil
 }
 
