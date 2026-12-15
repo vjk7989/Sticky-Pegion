@@ -148,6 +148,33 @@ func TestListInboxFiltersByPermission(t *testing.T) {
 	assert.Equal(t, 5, got.Unread, "unread count is the store's, unfiltered")
 }
 
+func TestListInboxDocItemsAreTeamScoped(t *testing.T) {
+	p, fi, api := inboxPlugin(t)
+	fi.unread = 3
+	fi.items = []*store.InboxItem{
+		{ID: "1", Kind: "doc", TeamID: teamID, DocID: "d1", DocTitle: "Spec"},
+		{ID: "2", Kind: "doc", TeamID: ibTeam2, DocID: "d2", DocTitle: "Hidden"},
+		{ID: "3", Kind: "doc", TeamID: "", DocID: "d3"},
+		{ID: "4", Kind: "mention", ChannelID: ""},
+	}
+	api.On("HasPermissionToTeam", "u1", teamID, model.PermissionViewTeam).Return(true).Once()
+	api.On("HasPermissionToTeam", "u1", ibTeam2, model.PermissionViewTeam).Return(false).Once()
+
+	w := projReq(p, "GET", inboxPath, "u1", "")
+	require.Equal(t, 200, w.Code, w.Body.String())
+	var got struct {
+		Items  []store.InboxItem `json:"items"`
+		Unread int               `json:"unread_count"`
+	}
+	require.NoError(t, json.Unmarshal(w.Body.Bytes(), &got))
+	require.Len(t, got.Items, 1)
+	assert.Equal(t, "1", got.Items[0].ID)
+	assert.Equal(t, "doc", got.Items[0].Kind)
+	assert.Equal(t, "d1", got.Items[0].DocID)
+	assert.Equal(t, "Spec", got.Items[0].DocTitle)
+	assert.Equal(t, 3, got.Unread)
+}
+
 func TestListInboxEmptyIsArray(t *testing.T) {
 	p, _, _ := inboxPlugin(t)
 	w := projReq(p, "GET", inboxPath, "u1", "")

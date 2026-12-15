@@ -31,6 +31,9 @@ func (p *Plugin) withInboxAPI(h http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
+// teamScopedKinds are checked against team access; other kinds need channel access.
+var teamScopedKinds = map[string]bool{"issue": true, "doc": true}
+
 // handleListInbox returns the caller's items the caller can still see. The
 // unread count comes from the store and may include items filtered out here.
 func (p *Plugin) handleListInbox(w http.ResponseWriter, r *http.Request) {
@@ -61,7 +64,7 @@ func (p *Plugin) handleListInbox(w http.ResponseWriter, r *http.Request) {
 	perms := p.newPerms(userID)
 	items := []*store.InboxItem{}
 	for _, it := range all {
-		if it.Kind == "issue" {
+		if teamScopedKinds[it.Kind] {
 			if it.TeamID == "" || !perms.team(it.TeamID) {
 				continue
 			}
