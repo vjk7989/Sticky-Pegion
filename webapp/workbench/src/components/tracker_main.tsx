@@ -8,6 +8,7 @@ import FilterBar from './filter_bar';
 import IssueAside from './issue_aside';
 import IssueBoard from './issue_board';
 import IssueList from './issue_list';
+import IssueSearch from './issue_search';
 import IssueTable from './issue_table';
 import ProjectNav from './project_nav';
 
@@ -204,8 +205,8 @@ const TrackerMain = () => {
         };
     }, [teamId]);
 
-    const changeFilters = (next: Filters) => {
-        const url = window.location.pathname + writeFilters(window.location.search, next) + window.location.hash;
+    // Rewrites the URL without adding a history entry (host history when it works, else replaceState).
+    const replaceUrl = (url: string) => {
         selfNavigation.current = true;
         try {
             const history = hostHistory();
@@ -220,7 +221,27 @@ const TrackerMain = () => {
         } finally {
             selfNavigation.current = false;
         }
+    };
+
+    const changeFilters = (next: Filters) => {
+        replaceUrl(window.location.pathname + writeFilters(window.location.search, next) + window.location.hash);
         setFilters(next);
+    };
+
+    // A search result opens like a deep link: its own project is selected and ?issue=KEY is written.
+    const openSearchResult = (found: Issue) => {
+        const project = projects.find((p) => p.id === found.project_id);
+        if (!project) {
+            setLinkError(`Issue #${found.number} is in a project that isn't available`);
+            return;
+        }
+        setLinkError('');
+        const params = new URLSearchParams(window.location.search);
+        params.set('issue', `${project.identifier}-${found.number}`);
+        replaceUrl(`${window.location.pathname}?${params.toString()}${window.location.hash}`);
+        dispatch({type: 'issueUpserted', issue: found});
+        setSelectedId(project.id);
+        setIssueId(found.id);
     };
 
     // Filters belong to what the user is looking at: a team switch starts clean.
@@ -230,7 +251,7 @@ const TrackerMain = () => {
             changeFilters({});
         }
         previousTeam.current = teamId;
-    }, [teamId]);
+    }, [teamId]); // eslint-disable-line react-hooks/exhaustive-deps
 
     // Apply a looked-up issue once the team's projects are known, using the issue's own project.
     useEffect(() => {
@@ -306,6 +327,14 @@ const TrackerMain = () => {
                 onNew={teamId ? openCreate : undefined}
             />
             <main style={styles.main}>
+                {teamId && (
+                    <IssueSearch
+                        teamId={teamId}
+                        projects={projects}
+                        statusName={(i) => statusesByProject[i.project_id]?.find((s) => s.id === i.status_id)?.name}
+                        onOpen={openSearchResult}
+                    />
+                )}
                 {loadError && <div role='alert'>{loadError}</div>}
                 {linkPending && !selected && <p style={styles.muted}>{'Opening issue…'}</p>}
                 {linkError && (
