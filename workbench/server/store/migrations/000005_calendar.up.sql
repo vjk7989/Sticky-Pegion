@@ -1,0 +1,14 @@
+CREATE TABLE wb_calendars (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL, owner_id VARCHAR(26) NOT NULL DEFAULT '', name VARCHAR(64) NOT NULL, color VARCHAR(7) NOT NULL CHECK (color ~ '^#[0-9a-fA-F]{6}$'), created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL);
+CREATE UNIQUE INDEX wb_calendars_personal ON wb_calendars (team_id, owner_id) WHERE owner_id <> '';
+CREATE UNIQUE INDEX wb_calendars_team_name ON wb_calendars (team_id, lower(name)) WHERE owner_id = '';
+CREATE INDEX idx_wb_calendars_team ON wb_calendars (team_id);
+CREATE TABLE wb_events (id VARCHAR(26) PRIMARY KEY, calendar_id VARCHAR(26) NOT NULL REFERENCES wb_calendars(id) ON DELETE CASCADE, team_id VARCHAR(26) NOT NULL, title VARCHAR(256) NOT NULL, description TEXT NOT NULL DEFAULT '' CHECK (char_length(description) <= 4000), location VARCHAR(256) NOT NULL DEFAULT '', start_at BIGINT NOT NULL, end_at BIGINT NOT NULL, all_day BOOLEAN NOT NULL DEFAULT false, tz VARCHAR(64) NOT NULL DEFAULT 'UTC', rrule VARCHAR(256) NOT NULL DEFAULT '', exdates JSONB NOT NULL DEFAULT '[]', series_end_at BIGINT NOT NULL DEFAULT 0, visibility VARCHAR(7) NOT NULL DEFAULT 'team' CHECK (visibility IN ('team','private')), issue_id VARCHAR(26) NOT NULL DEFAULT '', created_by VARCHAR(26) NOT NULL, updated_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL, CHECK (end_at > start_at));
+CREATE INDEX idx_wb_events_team_start ON wb_events (team_id, start_at);
+CREATE INDEX idx_wb_events_calendar ON wb_events (calendar_id);
+CREATE INDEX idx_wb_events_issue ON wb_events (issue_id) WHERE issue_id <> '';
+CREATE TABLE wb_event_participants (event_id VARCHAR(26) NOT NULL REFERENCES wb_events(id) ON DELETE CASCADE, user_id VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, PRIMARY KEY (event_id, user_id));
+CREATE INDEX idx_wb_event_participants_user ON wb_event_participants (user_id);
+ALTER TABLE wb_inbox DROP CONSTRAINT wb_inbox_kind_check;
+ALTER TABLE wb_inbox ADD CONSTRAINT wb_inbox_kind_check CHECK (kind IN ('mention','reply','issue','doc','event'));
+ALTER TABLE wb_inbox ADD COLUMN event_id VARCHAR(26) NOT NULL DEFAULT '';
+CREATE INDEX idx_wb_inbox_event ON wb_inbox (event_id) WHERE event_id <> '';
