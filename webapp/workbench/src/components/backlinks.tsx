@@ -99,7 +99,7 @@ const Backlinks = ({issueId, currentTeamId, teams}: Props) => {
                 aria-label='Mentioned in'
                 style={styles.list}
             >
-                {links.map((l) => {
+                {links.map((l, i) => {
                     if (l.kind === 'issue') {
                         const name = teamName(currentTeamId);
                         const href = name ? `/${encodeURIComponent(name)}/tracker?issue=${encodeURIComponent(l.key)}` : undefined;
@@ -125,10 +125,11 @@ const Backlinks = ({issueId, currentTeamId, teams}: Props) => {
                     }
                     if (l.kind === 'doc') {
                         const name = teamName(currentTeamId);
-                        const href = name ? `/${encodeURIComponent(name)}/docs?doc=${encodeURIComponent(l.doc_id)}` : undefined;
-                        const title = <span style={styles.text}>{l.title}</span>;
+                        const href = name && l.doc_id ? `/${encodeURIComponent(name)}/docs?doc=${encodeURIComponent(l.doc_id)}` : undefined;
+                        const title = <span style={styles.text}>{l.title?.trim() || 'Untitled'}</span>;
                         return (
-                            <li key={`doc:${l.doc_id}`}>
+                            // eslint-disable-next-line react/no-array-index-key
+                            <li key={`doc:${i}`}>
                                 {href ? (
                                     <a
                                         href={href}

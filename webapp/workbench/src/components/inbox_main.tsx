@@ -9,7 +9,7 @@ import {useCurrentTeamId, useHostSelector} from './tracker_main';
 import {loadInbox, loadMoreInbox, markAllRead, markRead, useInbox} from '../inbox_store';
 import type {InboxItem} from '../types';
 
-const KIND_LABEL: Record<InboxItem['kind'], string> = {mention: 'Mention', reply: 'Reply', issue: 'Issue', doc: 'Doc'};
+const KIND_LABEL: Record<InboxItem['kind'], string> = {mention: 'Mention', reply: 'Reply', issue: 'Issue', doc: 'Document'};
 
 // Keys of the server's issue diff (api_issues.go issueDiff) as short phrases; unknown keys are ignored, never raw JSON.
 const CHANGE_PHRASE: Record<string, string> = {
@@ -86,6 +86,9 @@ const InboxMain = () => {
         if (item.kind === 'issue') {
             return item.issue_key ? `/${encodeURIComponent(team)}/tracker?issue=${encodeURIComponent(item.issue_key)}` : undefined;
         }
+        if (item.kind === 'doc') {
+            return item.doc_id ? `/${encodeURIComponent(team)}/docs?doc=${encodeURIComponent(item.doc_id)}` : undefined;
+        }
         return item.post_id ? `/${encodeURIComponent(team)}/pl/${encodeURIComponent(item.post_id)}` : undefined;
     };
 
@@ -129,7 +132,13 @@ const InboxMain = () => {
                     const unread = !item.read_at;
                     const href = hrefFor(item);
                     const summary = item.kind === 'issue' ? summarize(item) : '';
-                    const text = item.kind === 'issue' ? `${item.issue_key ?? ''} ${item.issue_title ?? ''}`.trim() : item.snippet;
+                    let text = item.snippet;
+                    if (item.kind === 'issue') {
+                        text = `${item.issue_key ?? ''} ${item.issue_title ?? ''}`.trim();
+                    } else if (item.kind === 'doc') {
+                        const title = item.doc_title?.trim() || 'Untitled';
+                        text = item.snippet?.trim() ? `${title} — ${item.snippet}` : title;
+                    }
                     const content = (
                         <>
                             {unread ? (

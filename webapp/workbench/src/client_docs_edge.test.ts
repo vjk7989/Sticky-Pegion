@@ -322,7 +322,7 @@ describe('InboxMain doc label', () => {
         mockFetch(200, {items: [item], unread_count: 1});
         render(React.createElement(InboxMain));
         const list = await screen.findByRole('list', {name: 'Inbox items'});
-        expect(within(list).getByText('Doc')).toBeTruthy();
+        expect(within(list).getByText('Document')).toBeTruthy();
         expect(within(list).getByText(/mentioned you in Plan/)).toBeTruthy();
     });
 });
