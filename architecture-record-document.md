@@ -368,3 +368,81 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - Google Calendar and Outlook sync move to H13.
   - The ICS feed moves to H6b, together with a one-off authenticated `.ics` download. A feed needs per-user secret tokens, because calendar apps can't send the session.
   - Reminders, RSVP and free/busy move to H6b.
+
+## ADR-043: Design tokens as one `--sp-*` CSS layer (2026-12-15)
+- **Status:** Accepted. Plan: `docs/plans/phase-3b-design-system.md` §2 and §16.
+- **Decision:**
+  - The tokens are generated from `webapp/channels/src/sass/tokens/sp_tokens.ts` into `_sp_tokens.scss`, with a `--check` drift test.
+  - The Mattermost theme object stays the source for its 26 slots, and `--sp-*` aliases them.
+  - Huly surface colours are fixed only for built-in themes (`data-sp-theme="dark|light"`, set in `applyThemeStyles`). Custom themes get values derived from the slot rgb vars (`custom-dark|custom-light`).
+  - The shared scales cover colour ramps, type, space, radius, shadow, motion and shell sizes.
+  - A bridge, imported from `entry.tsx` after compass-ui styles, re-points compass-ui's root vars to `--sp-*`.
+  - New SCSS uses `--sp-*` only.
+- **Why:** this gives the whole app (host and workbench) Huly's look from one source while the theme editor and custom themes keep working. Colour values and sizes are facts restated as our own tokens (ADR-016).
+
+## ADR-044: Theme values revision (2026-12-15)
+- **Status:** Accepted (user decisions D1 and D3). This supersedes the colour and font parts of ADR-019.
+- **Decision:**
+  - Text: Huly's .8 alpha made opaque, `#D0D1D1` dark and `#333333` light. Secondary shades use the Huly alpha ramp.
+  - Accent: Huly blue, `#5190EC` dark and `#205DC2` light, replacing indigo.
+  - Away `#9099A2`, new-message separator `#F47758`, light app bar `#FBFBFC`.
+  - The light centre stays `#FFFFFF`, with `#F1F1F4` as the app background.
+- **Consequence:** `setThemeDefaults` already resolves built-in types to the current preset, so every user on a preset sees the new colours at once. Custom themes are untouched.
+
+## ADR-045: (withdrawn): saved-preset refresh not needed; `resolveTheme` → `setThemeDefaults` already does it.
+
+## ADR-046: Icon system from Lucide via CSS masks and aliased components (2026-12-15)
+- **Status:** Accepted (D8: stroke 1.5).
+- **Decision:**
+  - The `@mattermost/compass-icons` font classes are replaced by generated CSS-mask classes with the same names.
+  - `@mattermost/compass-icons/components` (index and `.js` subpaths) is aliased in webpack and jest to generated components with the same names and props.
+  - Glyph source order: Lucide (ISC), then Tabler (MIT), then the original compass path (MIT).
+  - The chosen source SVGs and a NOTICE are committed under `src/sp_icons/src/`, and the generator reads only from the repo.
+  - The `mattermost` glyph maps to the pigeon mark.
+  - Masks carry forced-colours and print rules.
+  - Icon `fill:` rules move to `color`.
+  - Font Awesome uses gets mask classes from the same generator.
+  - The compass font file stays loaded for prepackaged plugins, whose own bundled icons keep the old look.
+  - No Huly icons are used (EPL-2.0).
+- **Why:** this restyles every icon with no call-site edits. A per-call-site migration would touch about 700 files, and an icon font would need a stroke-outline toolchain fixed at stroke 2.
+
+## ADR-047: Pigeon loader (2026-12-15)
+- **Status:** Accepted (D4, D6).
+- **Decision:**
+  - An original SVG pigeon designed by Fable, with a CSS wing flap and body bob, readable in light and dark.
+  - The pigeon is used at 24px and up: first load, `LoadingScreen`, `LoadingSpinner` at 24px and up, the workspace screens, and the workbench via `window.Components.PigeonLoader`.
+  - Below 24px and inside buttons, the theme-coloured ring stays.
+  - With reduced motion, the wings stop.
+  - The first-load screen keeps a short exit fade on `LoadingAnimation__pigeon-shrink`, plus a watchdog timeout so it can never hang.
+  - The hex-texture background is deleted.
+
+## ADR-048: Font IBM Plex Sans and Plex Mono (2026-12-15)
+- **Status:** Accepted (user decision D2). This supersedes the DM Sans and Space Mono choice (ADR-019, Phase 1 F1).
+- **Decision:**
+  - Self-hosted woff2 from IBM/Google Fonts (OFL, licence file committed), never from Huly. Subset latin and latin-ext, weights 400–700 plus 400 italic.
+  - All font-family literals use `var(--sp-font-sans)` or `var(--sp-font-mono)`.
+
+## ADR-049: Legal footer (2026-12-15)
+- **Status:** Accepted (user decision D5).
+- **Decision:**
+  - The email footer (`api.templates.email_footer_v2`, all locales) and the unsupported-desktop-app page say "© {year} Sticky Pigeon", with no address.
+  - The About box keeps the upstream "Copyright Mattermost, Inc." code attribution, under the legal-inc rule.
+
+## ADR-050: The workbench takes visual values only from the host (2026-12-15)
+- **Status:** Accepted.
+- **Decision:**
+  - The plugin uses host `var(--sp-*)` names, through `workbench/src/style_tokens.ts`, which holds names only.
+  - It uses the host loader through `window.Components.PigeonLoader`, with a text fallback.
+  - It has no palette of its own. Label colours use `--sp-label-*`, under our own names.
+
+## ADR-051: Roadmap additions (2026-12-15)
+- **Status:** Accepted (user decision D7: all four groups).
+- **Decision:** after H14, add these waves:
+  - H15 Time reports (estimates, reported time, per-user and per-project reports).
+  - H16 Test management (suites, cases, runs and results linked to issues).
+  - H17 Controlled documents / QMS (approval workflow, sign-off, effective versions, training records).
+  - H18 Custom cards and processes (user-defined record types, workflow automation).
+  - H19 Surveys and polls.
+  - Screen and video recording joins H12.
+  - Smaller items join existing waves: approvals in H8, public share and print in H5b, message templates, PR diffs in H13.
+  - Each wave gets its own plan section when it starts.

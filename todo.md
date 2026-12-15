@@ -103,3 +103,47 @@
 - H5f.1 inbox list drops doc items (api_inbox.go checks channel for every non-issue kind) [x]
 - H6 Calendar + Planner (ADR-035..042; plan §9): H6.9 tz helpers [x] · H6.1 RRULE subset [x] · H6.2 migration 000005 + calendars store [x] · H6.3 events store [x] · H6.4 inbox event items [x] · H6.5 calendar/event REST + audience events [x] · H6.6 participant invitations [x] · H6.7 assigned-issues route [x] · H6.8 types + client [x] · H6.11 calendar_store + ws [x] · H6.10 layout [x] · H6.12 time grid [x] · H6.13 month grid [x] · H6.14 event dialog [x] · H6.17 inbox event items [x] · H6.15 CalendarMain + /calendar [x] · H6.16 Planner + /planner [x]
 - Phase 3 plan: H6 wave plan + ADR-035..042 [x]
+
+## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
+- Audit leftover Mattermost branding (loading, logos, pages) [x]
+- Research Huly design tokens, components and icons (+ icon licence) [x]
+- Plan (lean-planner) docs/plans/phase-3b-design-system.md [x]
+- Independent plan review (Fable): approve with changes, applied in plan §16 [x]
+- User decisions D1-D8 (text .8, IBM Plex, Huly colours, ring <24px, © Sticky Pigeon, drop texture, add H15-H19, stroke 1.5) [x]
+
+### 3b.1 Branding + pigeon loader
+- 3b.1.1 noscript text [ ]
+- 3b.1.2a footer source (en.json + desktop page) [ ]
+- 3b.1.2b footer locales via rebrand_text.py [ ]
+- 3b.1.3 pigeon design (Fable) [ ]
+- 3b.1.4 PigeonLoader component [ ]
+- 3b.1.5 first-load screen [ ]
+- 3b.1.6 LoadingScreen / LoadingSpinner [ ]
+- 3b.1.7 apng removal [ ]
+- 3b.1.8a host export PigeonLoader [ ]
+- 3b.1.8b workbench loading [ ]
+- 3b.1.9 onboarding media + notification/PWA icon check [ ]
+
+### 3b.2 Tokens + font
+- 3b.2.1 token source + generator [ ]
+- 3b.2.2 data-sp-theme in applyThemeStyles [ ]
+- 3b.2.3 theme values (ADR-044) [ ]
+- 3b.2.5 compass-ui bridge [ ]
+- 3b.2.6 design-system doc [ ]
+- 3b.2.7 IBM Plex fonts [ ]
+- 3b.2.8 font literal sweep [ ]
+
+### 3b.3 Icons
+- 3b.3.0 recon [ ]
+- 3b.3.1 map A-L [ ]
+- 3b.3.2 map M-Z [ ]
+- 3b.3.3 generator [ ]
+- 3b.3.4 wire-in [ ]
+- 3b.3.5 compass codepoint fixes [ ]
+- 3b.3.6 visual review [ ]
+- 3b.3.7 fill to color (groups) [ ]
+- 3b.3.8 Font Awesome masks [ ]
+
+### 3b.4 Restyle (~29 sub-tasks, planned after 3b.2/3b.3) [ ]
+### 3b.5 Workbench alignment (~8 sub-tasks) [ ]
+### 3b.6 Roadmap: add H15-H19 to phase-3-huly.md [ ]
