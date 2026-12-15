@@ -53,6 +53,9 @@ type InboxItem struct {
 	ActivityKind string          `json:"activity_kind,omitempty"`
 	DocID        string          `json:"doc_id"`
 	DocTitle     string          `json:"doc_title,omitempty"`
+	EventID      string          `json:"event_id,omitempty"`
+	EventTitle   string          `json:"event_title,omitempty"`
+	EventStartAt int64           `json:"event_start_at,omitempty"`
 }
 
 func truncRunes(s string, n int) string {
@@ -232,13 +235,15 @@ func (s *Store) ListInbox(ctx context.Context, userID string, page, perPage int)
 		return []*InboxItem{}, nil
 	}
 	rows, err := s.db.QueryContext(ctx, `SELECT n.id, n.user_id, n.kind, n.team_id, n.channel_id, n.post_id, n.root_id, n.activity_id, n.actor_id,
-			n.snippet, n.create_at, n.read_at, n.doc_id, COALESCE(d.title, ''),
-			COALESCE(p.identifier || '-' || i.number::text, ''), COALESCE(i.title, ''), COALESCE(a.changes::text, ''), COALESCE(a.kind, '')
+			CASE WHEN n.kind = 'event' THEN '' ELSE n.snippet END, n.create_at, n.read_at, n.doc_id, COALESCE(d.title, ''),
+			COALESCE(p.identifier || '-' || i.number::text, ''), COALESCE(i.title, ''), COALESCE(a.changes::text, ''), CASE WHEN n.kind = 'event' THEN n.snippet ELSE COALESCE(a.kind, '') END,
+			n.event_id, COALESCE(ev.title, ''), COALESCE(ev.start_at, 0)
 		FROM wb_inbox n
 		LEFT JOIN wb_activity a ON a.id = n.activity_id AND n.activity_id <> ''
 		LEFT JOIN wb_issues i ON i.id = a.issue_id
 		LEFT JOIN wb_projects p ON p.id = i.project_id
 		LEFT JOIN wb_docs d ON d.id = n.doc_id AND n.doc_id <> ''
+		LEFT JOIN wb_events ev ON ev.id = n.event_id AND n.event_id <> ''
 		WHERE n.user_id = $1
 		ORDER BY n.create_at DESC, n.id DESC LIMIT $2 OFFSET $3`, userID, perPage, page*perPage)
 	if err != nil {
@@ -250,7 +255,8 @@ func (s *Store) ListInbox(ctx context.Context, userID string, page, perPage int)
 		var it InboxItem
 		var changes string
 		if err := rows.Scan(&it.ID, &it.UserID, &it.Kind, &it.TeamID, &it.ChannelID, &it.PostID, &it.RootID, &it.ActivityID, &it.ActorID,
-			&it.Snippet, &it.CreateAt, &it.ReadAt, &it.DocID, &it.DocTitle, &it.IssueKey, &it.IssueTitle, &changes, &it.ActivityKind); err != nil {
+			&it.Snippet, &it.CreateAt, &it.ReadAt, &it.DocID, &it.DocTitle, &it.IssueKey, &it.IssueTitle, &changes, &it.ActivityKind,
+			&it.EventID, &it.EventTitle, &it.EventStartAt); err != nil {
 			return nil, err
 		}
 		if changes != "" {
@@ -385,4 +391,72 @@ func (s *Store) AddDocItems(ctx context.Context, items []*InboxItem) ([]*InboxIt
 		return nil, err
 	}
 	return items, nil
+}
+
+// EventInboxItem is one invitation or change notice for a calendar event.
+// ActivityKind is invited, updated or cancelled.
+type EventInboxItem struct {
+	UserID       string
+	TeamID       string
+	EventID      string
+	ActorID      string
+	ActivityKind string
+}
+
+// AddEventItems inserts "event" items in one transaction and returns the rows
+// it wrote. An item for its own actor is skipped, and repeats of the same user,
+// event and activity kind in the batch collapse to one. Nothing is written when
+// any item is invalid. The activity kind is kept in the snippet column; the
+// title and start are joined in by ListInbox, and stay empty once the event is
+// gone, so a cancelled event still lists.
+func (s *Store) AddEventItems(ctx context.Context, items []*EventInboxItem) ([]*InboxItem, error) {
+	type key struct{ user, event, kind string }
+	seen := map[key]bool{}
+	var todo []*EventInboxItem
+	for _, it := range items {
+		if it == nil {
+			return nil, invalid("item", "must not be nil")
+		}
+		switch {
+		case !model.IsValidId(it.EventID):
+			return nil, invalid("event_id", "must be a valid id")
+		case !model.IsValidId(it.TeamID):
+			return nil, invalid("team_id", "must be a valid id")
+		case !model.IsValidId(it.UserID):
+			return nil, invalid("user_id", "must be a valid id")
+		case !model.IsValidId(it.ActorID):
+			return nil, invalid("actor_id", "must be a valid id")
+		case it.ActivityKind != "invited" && it.ActivityKind != "updated" && it.ActivityKind != "cancelled":
+			return nil, invalid("activity_kind", "must be invited, updated or cancelled")
+		}
+		k := key{it.UserID, it.EventID, it.ActivityKind}
+		if it.UserID == it.ActorID || seen[k] {
+			continue
+		}
+		seen[k] = true
+		todo = append(todo, it)
+	}
+	out := []*InboxItem{}
+	if len(todo) == 0 {
+		return out, nil
+	}
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = tx.Rollback() }()
+	now := model.GetMillis()
+	for _, it := range todo {
+		id := model.NewId()
+		if _, err := tx.ExecContext(ctx, `INSERT INTO wb_inbox (id, user_id, kind, team_id, event_id, actor_id, snippet, create_at)
+			VALUES ($1, $2, 'event', $3, $4, $5, $6, $7)`, id, it.UserID, it.TeamID, it.EventID, it.ActorID, it.ActivityKind, now); err != nil {
+			return nil, err
+		}
+		out = append(out, &InboxItem{ID: id, UserID: it.UserID, Kind: "event", TeamID: it.TeamID, EventID: it.EventID,
+			ActorID: it.ActorID, ActivityKind: it.ActivityKind, CreateAt: now})
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+	return out, nil
 }

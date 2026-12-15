@@ -175,6 +175,36 @@ func TestListInboxDocItemsAreTeamScoped(t *testing.T) {
 	assert.Equal(t, 3, got.Unread)
 }
 
+func TestListInboxEventItemsAreTeamScoped(t *testing.T) {
+	p, fi, api := inboxPlugin(t)
+	fi.unread = 2
+	fi.items = []*store.InboxItem{
+		{ID: "1", Kind: "event", TeamID: teamID, EventID: "e1", EventTitle: "Standup", EventStartAt: 1234, ActivityKind: "invited"},
+		{ID: "2", Kind: "event", TeamID: ibTeam2, EventID: "e2"},
+		{ID: "3", Kind: "event", TeamID: "", EventID: "e3"},
+		{ID: "4", Kind: "event", TeamID: teamID, EventID: "e4", ActivityKind: "cancelled"},
+	}
+	api.On("HasPermissionToTeam", "u1", teamID, model.PermissionViewTeam).Return(true).Once()
+	api.On("HasPermissionToTeam", "u1", ibTeam2, model.PermissionViewTeam).Return(false).Once()
+
+	w := projReq(p, "GET", inboxPath, "u1", "")
+	require.Equal(t, 200, w.Code, w.Body.String())
+	var got struct {
+		Items  []store.InboxItem `json:"items"`
+		Unread int               `json:"unread_count"`
+	}
+	require.NoError(t, json.Unmarshal(w.Body.Bytes(), &got))
+	require.Len(t, got.Items, 2)
+	assert.Equal(t, "1", got.Items[0].ID)
+	assert.Equal(t, "event", got.Items[0].Kind)
+	assert.Equal(t, "e1", got.Items[0].EventID)
+	assert.Equal(t, "Standup", got.Items[0].EventTitle)
+	assert.Equal(t, int64(1234), got.Items[0].EventStartAt)
+	assert.Equal(t, "invited", got.Items[0].ActivityKind)
+	assert.Equal(t, "4", got.Items[1].ID, "a cancelled item with no snapshot is kept")
+	assert.Equal(t, 2, got.Unread)
+}
+
 func TestListInboxEmptyIsArray(t *testing.T) {
 	p, _, _ := inboxPlugin(t)
 	w := projReq(p, "GET", inboxPath, "u1", "")
