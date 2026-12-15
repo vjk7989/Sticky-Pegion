@@ -523,7 +523,7 @@ func TestEdgeProjectGetShapeAndTeam(t *testing.T) {
 	assert.Equal(t, []string{projID}, fs.getIDs)
 	var keys map[string]any
 	require.NoError(t, json.Unmarshal(w.Body.Bytes(), &keys))
-	assert.Len(t, keys, 2)
+	assert.Len(t, keys, 4) // project, statuses, milestones, components (H4.4)
 }
 
 // A project in a team the user is not in: 403 with only {"error"}; no project fields leak.

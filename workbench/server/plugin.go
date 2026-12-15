@@ -27,6 +27,12 @@ type Plugin struct {
 	// inboxAPI serves the inbox and backlinks routes.
 	inboxAPI inboxAPIStore
 	activity activityStore
+
+	// meta serves labels, milestones and components.
+	meta metaStore
+
+	// search serves issue search.
+	search searchStore
 }
 
 // OnActivate is called when the plugin is activated.
@@ -54,7 +60,7 @@ func (p *Plugin) migrateDB() error {
 	if err := st.Migrate(context.Background()); err != nil {
 		return err
 	}
-	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity = st, st, st, st, st, st
+	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search = st, st, st, st, st, st, st, st
 	return nil
 }
 

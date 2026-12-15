@@ -1,11 +1,14 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"io"
 	"net/http"
+	"slices"
+	"sort"
 	"strconv"
 
 	"github.com/gorilla/mux"
@@ -42,13 +45,16 @@ func (p *Plugin) handleCreateIssue(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var body struct {
-		Title       string  `json:"title"`
-		Description string  `json:"description"`
-		StatusID    string  `json:"status_id"`
-		Priority    int     `json:"priority"`
-		AssigneeID  string  `json:"assignee_id"`
-		ParentID    string  `json:"parent_id"`
-		SortOrder   float64 `json:"sort_order"`
+		Title       string    `json:"title"`
+		Description string    `json:"description"`
+		StatusID    string    `json:"status_id"`
+		Priority    int       `json:"priority"`
+		AssigneeID  string    `json:"assignee_id"`
+		ParentID    string    `json:"parent_id"`
+		SortOrder   float64   `json:"sort_order"`
+		MilestoneID string    `json:"milestone_id"`
+		ComponentID string    `json:"component_id"`
+		LabelIDs    []*string `json:"label_ids"` // pointers so a null element is detectable
 	}
 	if !decodeBody(w, r, &body, true) {
 		return
@@ -62,7 +68,17 @@ func (p *Plugin) handleCreateIssue(w http.ResponseWriter, r *http.Request) {
 		AssigneeID:  body.AssigneeID,
 		ParentID:    body.ParentID,
 		SortOrder:   body.SortOrder,
+		MilestoneID: body.MilestoneID,
+		ComponentID: body.ComponentID,
 		CreatedBy:   requestUser(r),
+	}
+	if body.LabelIDs != nil {
+		ids, ok := derefLabelIDs(body.LabelIDs)
+		if !ok {
+			writeError(w, http.StatusBadRequest, "label_ids must be an array of strings")
+			return
+		}
+		issue.LabelIDs = ids
 	}
 	if err := p.issues.CreateIssue(r.Context(), issue); err != nil {
 		p.writeStoreError(w, err)
@@ -188,13 +204,16 @@ func (p *Plugin) handlePatchIssue(w http.ResponseWriter, r *http.Request) {
 	}
 	// A pointer so a JSON null (which leaves it nil) is rejected like other non-objects.
 	var body *struct {
-		Title       *string  `json:"title"`
-		Description *string  `json:"description"`
-		StatusID    *string  `json:"status_id"`
-		AssigneeID  *string  `json:"assignee_id"`
-		ParentID    *string  `json:"parent_id"`
-		Priority    *int     `json:"priority"`
-		SortOrder   *float64 `json:"sort_order"`
+		Title       *string         `json:"title"`
+		Description *string         `json:"description"`
+		StatusID    *string         `json:"status_id"`
+		AssigneeID  *string         `json:"assignee_id"`
+		ParentID    *string         `json:"parent_id"`
+		Priority    *int            `json:"priority"`
+		SortOrder   *float64        `json:"sort_order"`
+		MilestoneID *string         `json:"milestone_id"`
+		ComponentID *string         `json:"component_id"`
+		LabelIDs    json.RawMessage `json:"label_ids"` // raw so null can be told from absent
 	}
 	if !decodeBody(w, r, &body, true) {
 		return
@@ -203,15 +222,34 @@ func (p *Plugin) handlePatchIssue(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "invalid JSON body")
 		return
 	}
-	updated, err := p.issues.PatchIssue(r.Context(), issue.ID, store.IssuePatch(*body))
+	patch := store.IssuePatch{Title: body.Title, Description: body.Description, StatusID: body.StatusID, AssigneeID: body.AssigneeID,
+		ParentID: body.ParentID, Priority: body.Priority, SortOrder: body.SortOrder, MilestoneID: body.MilestoneID, ComponentID: body.ComponentID}
+	if body.LabelIDs != nil {
+		// Absent leaves labels alone, [] clears them, null is rejected.
+		var raw []*string
+		ids, ok := []string(nil), false
+		if !bytes.Equal(bytes.TrimSpace(body.LabelIDs), []byte("null")) && json.Unmarshal(body.LabelIDs, &raw) == nil {
+			ids, ok = derefLabelIDs(raw)
+		}
+		if !ok {
+			writeError(w, http.StatusBadRequest, "label_ids must be an array of strings")
+			return
+		}
+		patch.LabelIDs = &ids
+	}
+	updated, err := p.issues.PatchIssue(r.Context(), issue.ID, patch)
 	if err != nil {
 		p.writeStoreError(w, err)
 		return
 	}
 	// An unchanged update_at means the patch was a no-op: nothing to announce.
-	if updated.UpdateAt != issue.UpdateAt {
+	// An empty diff (update_at moved but nothing visible changed, e.g. the same
+	// title re-sent) is also not announced; sort order and parent are not part
+	// of the diff but are real changes.
+	diff := issueDiff(issue, updated)
+	if updated.UpdateAt != issue.UpdateAt && (len(diff) > 0 || updated.SortOrder != issue.SortOrder || updated.ParentID != issue.ParentID) {
 		p.publishToTeam("issue_updated", proj.TeamID, map[string]any{"issue": updated})
-		p.recordActivity(r, updated, proj.TeamID, "updated", issueDiff(issue, updated), updated.AssigneeID, issue.AssigneeID)
+		p.recordActivity(r, updated, proj.TeamID, "updated", diff, updated.AssigneeID, issue.AssigneeID)
 		if updated.Title != issue.Title || updated.Description != issue.Description {
 			p.syncIssueRefs(r.Context(), updated, proj.TeamID)
 		}
@@ -255,6 +293,15 @@ func issueDiff(old, cur *store.Issue) map[string]any {
 	}
 	if old.AssigneeID != cur.AssigneeID {
 		d["assignee_id"] = pair(old.AssigneeID, cur.AssigneeID)
+	}
+	if old.MilestoneID != cur.MilestoneID {
+		d["milestone_id"] = pair(old.MilestoneID, cur.MilestoneID)
+	}
+	if old.ComponentID != cur.ComponentID {
+		d["component_id"] = pair(old.ComponentID, cur.ComponentID)
+	}
+	if from, to := sortedIDs(old.LabelIDs), sortedIDs(cur.LabelIDs); !slices.Equal(from, to) {
+		d["label_ids"] = pair(from, to)
 	}
 	if old.Description != cur.Description {
 		d["description"] = true
@@ -331,4 +378,25 @@ func (p *Plugin) deleteIssueRefs(ctx context.Context, issueID string) {
 	if err := p.refs.DeleteRefsBySource(ctx, "issue", issueID); err != nil {
 		p.API.LogError("workbench: delete issue refs failed", "issue_id", issueID, "error", err.Error())
 	}
+}
+
+// sortedIDs returns a sorted copy, never nil, so it compares as a set and
+// encodes as [].
+func sortedIDs(in []string) []string {
+	out := append([]string{}, in...)
+	sort.Strings(out)
+	return out
+}
+
+// derefLabelIDs turns decoded label ids into strings; ok is false when any
+// element was null. The result is never nil.
+func derefLabelIDs(in []*string) ([]string, bool) {
+	out := make([]string, 0, len(in))
+	for _, s := range in {
+		if s == nil {
+			return nil, false
+		}
+		out = append(out, *s)
+	}
+	return out, true
 }

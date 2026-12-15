@@ -40,6 +40,26 @@ func newRouter(p *Plugin) *mux.Router {
 	api.HandleFunc("/inbox/read", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkRead)}))
 	api.HandleFunc("/inbox/read_all", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkAllRead)}))
 	api.HandleFunc("/teams/{team_id}/issues/key/{key}", route(map[string]http.HandlerFunc{http.MethodGet: p.withIssues(p.handleGetIssueByKey)}))
+	api.HandleFunc("/teams/{team_id}/issues/search", route(map[string]http.HandlerFunc{http.MethodGet: p.handleSearchIssues}))
+	m := p.withMeta
+	api.HandleFunc("/teams/{team_id}/labels", route(map[string]http.HandlerFunc{
+		http.MethodGet:  m(p.handleListLabels),
+		http.MethodPost: m(p.handleCreateLabel),
+	}))
+	api.HandleFunc("/labels/{label_id}", route(map[string]http.HandlerFunc{
+		http.MethodPatch:  m(p.handlePatchLabel),
+		http.MethodDelete: m(p.handleDeleteLabel),
+	}))
+	api.HandleFunc("/projects/{project_id}/milestones", route(map[string]http.HandlerFunc{http.MethodPost: m(p.handleCreateMilestone)}))
+	api.HandleFunc("/milestones/{milestone_id}", route(map[string]http.HandlerFunc{
+		http.MethodPatch:  m(p.handlePatchMilestone),
+		http.MethodDelete: m(p.handleDeleteMilestone),
+	}))
+	api.HandleFunc("/projects/{project_id}/components", route(map[string]http.HandlerFunc{http.MethodPost: m(p.handleCreateComponent)}))
+	api.HandleFunc("/components/{component_id}", route(map[string]http.HandlerFunc{
+		http.MethodPatch:  m(p.handlePatchComponent),
+		http.MethodDelete: m(p.handleDeleteComponent),
+	}))
 	return router
 }
 

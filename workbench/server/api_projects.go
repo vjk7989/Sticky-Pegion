@@ -31,6 +31,8 @@ func (p *Plugin) writeStoreError(w http.ResponseWriter, err error) {
 		writeError(w, http.StatusBadRequest, err.Error())
 	case errors.Is(err, store.ErrConflict):
 		writeError(w, http.StatusConflict, err.Error())
+	case errors.Is(err, store.ErrRetry):
+		writeError(w, http.StatusConflict, "please retry")
 	case errors.Is(err, store.ErrNotFound):
 		writeError(w, http.StatusNotFound, "not found")
 	default:
@@ -115,7 +117,23 @@ func (p *Plugin) handleGetProject(w http.ResponseWriter, r *http.Request) {
 		p.writeStoreError(w, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"project": proj, "statuses": statuses})
+	milestones, components := []*store.Milestone{}, []*store.Component{}
+	if p.meta != nil {
+		if milestones, err = p.meta.ListMilestones(r.Context(), proj.ID); err == nil {
+			components, err = p.meta.ListComponents(r.Context(), proj.ID)
+		}
+		if err != nil {
+			p.writeStoreError(w, err)
+			return
+		}
+		if milestones == nil {
+			milestones = []*store.Milestone{}
+		}
+		if components == nil {
+			components = []*store.Component{}
+		}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"project": proj, "statuses": statuses, "milestones": milestones, "components": components})
 }
 
 // projectAccess loads the project and checks the user is in its team. It
