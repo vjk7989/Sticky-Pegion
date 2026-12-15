@@ -17,6 +17,10 @@ type Plugin struct {
 
 	// migrate runs the database migrations; nil means the real implementation.
 	migrate func() error
+
+	// store is set by OnActivate; tests inject a fake.
+	store  projectStore
+	issues issueStore
 }
 
 // OnActivate is called when the plugin is activated.
@@ -41,7 +45,11 @@ func (p *Plugin) migrateDB() error {
 	if err != nil {
 		return err
 	}
-	return st.Migrate(context.Background())
+	if err := st.Migrate(context.Background()); err != nil {
+		return err
+	}
+	p.store, p.issues = st, st
+	return nil
 }
 
 // ServeHTTP routes plugin HTTP requests.

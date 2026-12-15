@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -392,16 +393,35 @@ func TestEdgeContextCanceledBeforeRun(t *testing.T) {
 
 func TestEdgeContextCanceledMidFileRollsBack(t *testing.T) {
 	db := newTestDB(t)
-	ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
+	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	start := time.Now()
+	// Cancel only once 000001 is committed, so cancellation always lands in 000002.
+	var canceledAt atomic.Int64
+	done := make(chan struct{})
+	defer func() { <-done }()
+	go func() {
+		defer close(done)
+		deadline := time.Now().Add(10 * time.Second)
+		for time.Now().Before(deadline) {
+			var ok bool
+			if err := db.QueryRow(`SELECT EXISTS (SELECT 1 FROM wb_schema_migrations WHERE version = 1)`).Scan(&ok); err == nil && ok {
+				canceledAt.Store(time.Now().UnixNano())
+				cancel()
+				return
+			}
+			time.Sleep(20 * time.Millisecond)
+		}
+		cancel()
+	}()
 	err := migrate(ctx, db, fsOf(map[string]string{
 		"000001_a.up.sql":    `CREATE TABLE mid_a (id INT)`,
-		"000002_slow.up.sql": `CREATE TABLE mid_b (id INT); SELECT pg_sleep(10);`,
+		"000002_slow.up.sql": `CREATE TABLE mid_b (id INT); SELECT pg_sleep(30);`,
 		"000003_c.up.sql":    `CREATE TABLE mid_c (id INT)`,
 	}))
 	require.Error(t, err)
-	assert.Less(t, time.Since(start), 8*time.Second, "cancellation should interrupt pg_sleep")
+	<-done
+	require.NotZero(t, canceledAt.Load(), "000001 was never observed as committed")
+	assert.Less(t, time.Since(time.Unix(0, canceledAt.Load())), 8*time.Second, "cancellation should interrupt pg_sleep")
 	assert.Contains(t, err.Error(), "000002_slow.up.sql")
 	assert.True(t, edgeTableExists(t, db, "mid_a"))
 	assert.False(t, edgeTableExists(t, db, "mid_b"))

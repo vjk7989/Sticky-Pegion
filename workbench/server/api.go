@@ -19,27 +19,42 @@ func newRouter(p *Plugin) *mux.Router {
 	})
 
 	api := router.PathPrefix("/api/v1").Subrouter()
-	api.Use(methodGuard(http.MethodGet), requireUser)
-	api.HandleFunc("/ping", handlePing)
-	api.HandleFunc("/teams/{team_id}/access", p.handleTeamAccess)
+	api.HandleFunc("/ping", route(map[string]http.HandlerFunc{http.MethodGet: handlePing}))
+	api.HandleFunc("/teams/{team_id}/access", route(map[string]http.HandlerFunc{http.MethodGet: p.handleTeamAccess}))
+	api.HandleFunc("/teams/{team_id}/projects", route(map[string]http.HandlerFunc{
+		http.MethodGet:  p.handleListProjects,
+		http.MethodPost: p.handleCreateProject,
+	}))
+	api.HandleFunc("/projects/{project_id}", route(map[string]http.HandlerFunc{http.MethodGet: p.handleGetProject}))
+	api.HandleFunc("/projects/{project_id}/issues", route(map[string]http.HandlerFunc{
+		http.MethodGet:  p.withIssues(p.handleListIssues),
+		http.MethodPost: p.withIssues(p.handleCreateIssue),
+	}))
+	api.HandleFunc("/issues/{issue_id}", route(map[string]http.HandlerFunc{
+		http.MethodGet:    p.withIssues(p.handleGetIssue),
+		http.MethodPatch:  p.withIssues(p.handlePatchIssue),
+		http.MethodDelete: p.withIssues(p.handleDeleteIssue),
+	}))
+	api.HandleFunc("/teams/{team_id}/issues/key/{key}", route(map[string]http.HandlerFunc{http.MethodGet: p.withIssues(p.handleGetIssueByKey)}))
 	return router
 }
 
-// methodGuard answers disallowed methods with 405 before authentication. It
-// replaces mux's Methods(): in gorilla/mux 1.8.1 a method mismatch on one
-// route is turned into a 404 once a later sibling route does not match the path.
-// Every route is GET-only for now; extend allowed when a route needs more.
-func methodGuard(allowed ...string) mux.MiddlewareFunc {
-	return func(next http.Handler) http.Handler {
-		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			for _, m := range allowed {
-				if r.Method == m {
-					next.ServeHTTP(w, r)
-					return
-				}
-			}
+// route dispatches by HTTP method: an unlisted method gets 405 JSON before
+// authentication, a listed one runs behind requireUser. It replaces mux's
+// Methods(): in gorilla/mux 1.8.1 a method mismatch on one route is turned
+// into a 404 once a later sibling route does not match the path.
+func route(handlers map[string]http.HandlerFunc) http.HandlerFunc {
+	authed := make(map[string]http.Handler, len(handlers))
+	for m, h := range handlers {
+		authed[m] = requireUser(h)
+	}
+	return func(w http.ResponseWriter, r *http.Request) {
+		h, ok := authed[r.Method]
+		if !ok {
 			writeError(w, http.StatusMethodNotAllowed, "method not allowed")
-		})
+			return
+		}
+		h.ServeHTTP(w, r)
 	}
 }
 
