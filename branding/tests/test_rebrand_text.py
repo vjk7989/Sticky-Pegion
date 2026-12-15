@@ -416,6 +416,17 @@ class CliOnTempFiles(TmpMixin, unittest.TestCase):
         self.assertEqual(self.bytes_of(f).decode("utf-8"), '{\n\t"a": "Sticky Pigeon \\u00e9 é",\n\t"Mattermost": "x"\n}\n')
         self.assertNotIn(b"\r\n", self.bytes_of(f))
 
+    def test_footer_override_only_for_its_id(self):
+        old = "\u00a9 2015 - {{ .CurrentYear }} Mattermost, Inc. 2100 Geng Road"
+        srv = ('[{"id": "api.templates.email_footer_v2", "translation": "%s"}, '
+               '{"id": "other.legal", "translation": "%s"}]') % (old, old)
+        p = self.write("srv/de.json", srv)
+        for _ in range(2):  # second run: idempotent
+            self.assertEqual(run_cli("catalogs", p).returncode, 0)
+        got = json.loads(self.bytes_of(p).decode("utf-8"))
+        self.assertEqual(got[0]["translation"], "\u00a9 {{ .CurrentYear }} Sticky Pigeon")
+        self.assertEqual(got[1]["translation"], old)
+
     def test_idempotent(self):
         p = self.write("srv/de.json", self.SRV)
         run_cli("catalogs", p)
@@ -521,11 +532,14 @@ def base_json(rel):
 # Sticky Pigeon themes in webapp en.json and every webapp locale catalog. Only these key
 # changes vs BASE are allowed; any other added/removed key still fails.
 _THEME = "admin.customization.defaultTheme.options."
+# Server catalog ids whose translation/description intentionally differ from BASE (ADR-049,
+# 3b.1.2a/b: email footer is now the Sticky Pigeon copyright line).
+SERVER_INTENTIONAL_IDS = {"api.templates.email_footer_v2"}
 INTENTIONAL_KEY_CHANGES = {
     "removed": {_THEME + k for k in ("denim", "sapphire", "quartz", "indigo", "onyx")},
-    "added": {_THEME + k for k in ("sticky_pigeon_light", "sticky_pigeon_dark")},
+    "added": {_THEME + k for k in ("sticky_pigeon_light", "sticky_pigeon_dark")} | {"product_rail.itemLabelWithMentions", "product_rail.itemLabelWithUrgentMentions"},  # H0.3 (e2680659)
     # THadm also rewrote this entry's translator description to name the new theme ids.
-    "description_changed": {"admin.customization.allowedThemesDesc"},
+    "description_changed": {"admin.customization.allowedThemesDesc", "product_rail.more"},  # product_rail.more: H0.3
 }
 
 
@@ -605,7 +619,8 @@ class RealRepo(unittest.TestCase):
         with open(os.path.join(ROOT, "server/i18n/en.json"), encoding="utf-8") as fh:
             now = json.load(fh)
         self.assertEqual([x["id"] for x in now], [x["id"] for x in head])
-        self.assertEqual([x.get("description") for x in now], [x.get("description") for x in head])
+        self.assertEqual([x.get("description") for x in now if x["id"] not in SERVER_INTENTIONAL_IDS],
+                         [x.get("description") for x in head if x["id"] not in SERVER_INTENTIONAL_IDS])
         self.assertEqual([list(x) for x in now], [list(x) for x in head])
         self.assertEqual([type(x.get("translation")) for x in now], [type(x.get("translation")) for x in head])
 
@@ -614,7 +629,7 @@ class RealRepo(unittest.TestCase):
         for p in sorted(Path(ROOT, "server/i18n").glob("*.json")):
             head = base_json(f"server/i18n/{p.name}")
             now = json.loads(p.read_text(encoding="utf-8"))
-            if [(x.get("id"), x.get("description")) for x in now] != [(x.get("id"), x.get("description")) for x in head]:
+            if [(x.get("id"), x.get("description")) for x in now if x["id"] not in SERVER_INTENTIONAL_IDS] != [(x.get("id"), x.get("description")) for x in head if x["id"] not in SERVER_INTENTIONAL_IDS]:
                 bad.append(p.name)
         self.assertEqual(bad, [])
 

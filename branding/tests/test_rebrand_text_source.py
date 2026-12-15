@@ -332,9 +332,9 @@ ROOTP = Path(ROOT)
 _THEME = "admin.customization.defaultTheme.options."
 INTENTIONAL_KEY_CHANGES = {
     "removed": {_THEME + k for k in ("denim", "sapphire", "quartz", "indigo", "onyx")},
-    "added": {_THEME + k for k in ("sticky_pigeon_light", "sticky_pigeon_dark")},
+    "added": {_THEME + k for k in ("sticky_pigeon_light", "sticky_pigeon_dark")} | {"product_rail.itemLabelWithMentions", "product_rail.itemLabelWithUrgentMentions"},  # H0.3 (e2680659)
     # THadm also rewrote this entry's translator description to name the new theme ids.
-    "description_changed": {"admin.customization.allowedThemesDesc"},
+    "description_changed": {"admin.customization.allowedThemesDesc", "product_rail.more"},  # product_rail.more: H0.3
     # THadm rewrote these defaultMessages (theme ids), so they are not plain I2 rebrands.
     "text_changed": {"admin.customization.allowedThemesDesc", "admin.customization.allowedThemesPlaceholder"},
 }

@@ -42,6 +42,9 @@ DENYLIST = [
 ]
 DENY_RE = [(n, re.compile(p)) for n, p in DENYLIST]
 
+# Exact-id overrides for server lists of {id, translation}: the whole translation is replaced.
+OVERRIDES = {"api.templates.email_footer_v2": "\u00a9 {{ .CurrentYear }} Sticky Pigeon"}
+
 TOKEN_RE = re.compile(r'"(?:[^"\\]|\\.)*"|[{}\[\],:]|[^\s"{}\[\],:]+')
 OLD_RE = re.compile(r"mattermost", re.I)
 
@@ -104,6 +107,9 @@ def translatable_strings(raw):
 
 def rebrand_catalog(raw):
     """Return (new_raw, count)."""
+    for oid, tr in OVERRIDES.items():
+        rx = re.compile(r'("id":\s*"' + re.escape(oid) + r'",\s*"translation":\s*)"(?:[^"\\]|\\.)*"')
+        raw = rx.sub(lambda m: m.group(1) + json.dumps(tr, ensure_ascii=False), raw)
     out, last, n = [], 0, 0
     for s, e in translatable_strings(raw):
         new, c = sub_text(raw[s:e])

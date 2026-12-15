@@ -112,9 +112,9 @@
 - User decisions D1-D8 (text .8, IBM Plex, Huly colours, ring <24px, © Sticky Pigeon, drop texture, add H15-H19, stroke 1.5) [x]
 
 ### 3b.1 Branding + pigeon loader
-- 3b.1.1 noscript text [.] edge tests green
-- 3b.1.2a footer source (en.json + desktop page) [.] CI green (run 49623152224); local Haiku run
-- 3b.1.2b footer locales via rebrand_text.py [.] fix done, pytest 327 green; server tests on CI ci/3b1-footer
+- 3b.1.1 noscript text [x]
+- 3b.1.2a footer source (en.json + desktop page) [x]
+- 3b.1.2b footer locales via rebrand_text.py [x]
 - 3b.1.3 pigeon design (Fable) [x]
 - 3b.1.4 PigeonLoader component [x]
 - 3b.1.5 first-load screen [x]
