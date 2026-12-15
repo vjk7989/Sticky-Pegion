@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERIFY_PKGS: "./config/... ./channels/web/ ./channels/app/ ./channels/api4/ ./platform/services/telemetry/"
+  VERIFY_PKGS: "./channels/app/ ./channels/app/email/ ./channels/app/platform/ ./channels/web/ ./channels/api4/ ./platform/shared/healthcheck/..."
   VERIFY_PUBLIC_PKGS: "./model/..."
 
 jobs:

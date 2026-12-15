@@ -34,7 +34,7 @@ func init() {
 
 const (
 	searchConsolePath = "/admin_console/environment/elasticsearch"
-	searchDocsURL     = "https://mattermost.com/pl/setup-elasticsearch"
+	searchDocsURL     = model.ProductLinkBase + "/pl/setup-elasticsearch"
 
 	connectionURLSubject   = "ElasticsearchSettings.ConnectionURL"
 	enableSearchingSubject = "ElasticsearchSettings.EnableSearching"

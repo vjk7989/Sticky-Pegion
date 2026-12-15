@@ -15,7 +15,7 @@ func init() {
 	healthcheck.Register(intuneSamlNoIDAttribute, intuneSamlIDNotObjectID, intuneLdapIDNotAADObjectID)
 }
 
-const intuneDocsURL = "https://docs.mattermost.com/deployment-guide/mobile/configure-microsoft-intune-mam.html"
+const intuneDocsURL = model.ProductLinkBase + "/docs/deployment-guide/mobile/configure-microsoft-intune-mam.html"
 
 var (
 	// The Entra ID Domain Services attributes that store the object ID; objectGUID holds a different value.

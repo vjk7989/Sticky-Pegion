@@ -287,3 +287,7 @@ func TestRebrandConfigIsValidWithEmptyURLDefaults(t *testing.T) {
 		assert.Nil(t, c.IsValid())
 	})
 }
+
+func TestDefaultAppCustomURLSchemesStickyPigeonFirst(t *testing.T) {
+	require.Equal(t, []string{"stickypigeonauth://", "mmauth://", "mmauthbeta://"}, GetDefaultAppCustomURLSchemes())
+}

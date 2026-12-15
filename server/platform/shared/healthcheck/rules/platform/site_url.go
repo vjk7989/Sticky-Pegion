@@ -17,7 +17,7 @@ func init() {
 const (
 	siteURLSubject     = "ServiceSettings.SiteURL"
 	siteURLConsolePath = "/admin_console/environment/web_server"
-	siteURLDocsURL     = "https://mattermost.com/pl/configure-site-url"
+	siteURLDocsURL     = model.ProductLinkBase + "/pl/configure-site-url"
 )
 
 var siteURLEmpty = healthcheck.Rule{
