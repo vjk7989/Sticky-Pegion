@@ -501,7 +501,7 @@
             .section-title {
                 margin: 0 0 8px;
                 color: var(--center-channel-color);
-                font-family: 'DM Sans', sans-serif;
+                font-family: var(--sp-font-sans);
                 font-size: 14px;
                 font-weight: 600;
                 line-height: 20px;
@@ -511,7 +511,7 @@
                 display: block;
                 margin-bottom: 8px;
                 color: var(--center-channel-color);
-                font-family: 'DM Sans', sans-serif;
+                font-family: var(--sp-font-sans);
                 font-size: 14px;
                 font-weight: 600;
                 line-height: 20px;

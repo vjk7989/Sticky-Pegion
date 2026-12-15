@@ -47,7 +47,7 @@ const styles = {
         ...baseStyles,
         padding: '4px 6px 4px 10px',
         color: 'var(--center-channel-color)',
-        fontFamily: 'DM Sans',
+        fontFamily: 'var(--sp-font-sans)',
         fontSize: '10px',
         fontWeight: 600,
         lineHeight: '12px',

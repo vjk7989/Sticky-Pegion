@@ -83,7 +83,7 @@ const CompletedWrapper = styled.div`
         width: 90%;
         margin-top: 15px;
         color: rgba(var(--center-channel-color-rgb), 0.75);
-        font-family: "DM Sans";
+        font-family: var(--sp-font-sans);
         font-style: normal;
         font-weight: normal;
         line-height: 16px;

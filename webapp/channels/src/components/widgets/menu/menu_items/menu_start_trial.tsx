@@ -23,7 +23,7 @@ const FreeVersionBadge = styled.div`
      margin-bottom: 6px;
      background: rgba(var(--center-channel-color-rgb), 0.08);
      color: rgba(var(--center-channel-color-rgb), 0.75);
-     font-family: 'DM Sans', sans-serif;
+     font-family: var(--sp-font-sans);
      font-size: 10px;
      font-weight: 600;
      letter-spacing: 0.025em;

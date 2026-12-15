@@ -40,7 +40,7 @@ const TagWrapper = styled.div<TagWrapperProps>`
     border: none;
     border-radius: 4px;
 
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--sp-font-sans);
     font-weight: 600;
     line-height: 16px;
     ${({uppercase}) => (

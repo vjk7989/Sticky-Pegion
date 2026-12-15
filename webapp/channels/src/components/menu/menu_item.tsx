@@ -293,7 +293,7 @@ export const MenuItemStyled = styled(MuiMenuItem, {
 
         return ({
             '&.MuiMenuItem-root': {
-                fontFamily: '"DM Sans", sans-serif',
+                fontFamily: 'var(--sp-font-sans)',
                 color: isRegular ? 'var(--center-channel-color)' : 'var(--error-text)',
                 padding: '6px 20px',
                 display: 'flex',

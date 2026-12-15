@@ -86,7 +86,7 @@ const Title = styled.div`
 `;
 
 const Description = styled.p`
-    font-family: DM Sans;
+    font-family: var(--sp-font-sans);
     font-size: 14px;
     font-style: normal;
     font-weight: 400;

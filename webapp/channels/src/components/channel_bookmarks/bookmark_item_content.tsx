@@ -213,7 +213,7 @@ const Chip = styled.div<{$disableInteractions: boolean}>`
         min-width: 0;
         overflow: hidden;
         color: rgba(var(--center-channel-color-rgb), 1);
-        font-family: DM Sans;
+        font-family: var(--sp-font-sans);
         font-size: 12px;
         font-style: normal;
         font-weight: 600;

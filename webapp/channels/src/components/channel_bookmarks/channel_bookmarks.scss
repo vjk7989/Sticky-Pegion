@@ -16,7 +16,7 @@
     border-radius: 4px;
     background: transparent;
     color: rgba(var(--center-channel-color-rgb), 0.56);
-    font-family: DM Sans;
+    font-family: var(--sp-font-sans);
     font-size: 12px;
     font-weight: 600;
     gap: 5px;
@@ -89,7 +89,7 @@
     background: var(--center-channel-bg);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     color: var(--center-channel-color);
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--sp-font-sans);
     font-size: 12px;
     font-weight: 600;
     line-height: 16px;

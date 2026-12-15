@@ -33,7 +33,7 @@
             height: 24px;
             border-radius: 4px;
             color: rgba(var(--center-channel-color-rgb), 0.75) !important;
-            font-family: 'DM Sans', sans-serif;
+            font-family: var(--sp-font-sans);
             font-size: 32px;
             font-weight: 400;
 
@@ -71,7 +71,7 @@
             margin: 0 auto;
             margin-top: 8px;
             color: rgb(var(--center-channel-color-rgb));
-            font-family: 'DM Sans';
+            font-family: var(--sp-font-sans);
             font-size: 14px;
             font-style: normal;
             font-weight: 400;

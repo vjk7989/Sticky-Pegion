@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// These tests check the bundled web fonts (DM Sans, Space Mono) against the stylesheet and the build config
+// These tests check the bundled web fonts (IBM Plex Sans, IBM Plex Mono) against the stylesheet and the build config
 // that reference them. They read files from disk; nothing is rendered.
 
 const channelsRoot = path.resolve(__dirname, '../../..');
@@ -20,19 +20,9 @@ const repoRoot = path.resolve(channelsRoot, '../..');
 // css-loader resolves them against the entry file's directory (src/sass), not the partial's.
 const cssEntryDir = sassDir;
 
-const LATIN_RANGE = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
-const LATIN_EXT_RANGE = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF';
-
-const EXPECTED_FONT_FILES = [
-    'dm-sans-latin-wght-normal.woff2',
-    'dm-sans-latin-wght-italic.woff2',
-    'dm-sans-latin-ext-wght-normal.woff2',
-    'dm-sans-latin-ext-wght-italic.woff2',
-    'space-mono-latin-400-normal.woff2',
-    'space-mono-latin-700-normal.woff2',
-    'space-mono-latin-ext-400-normal.woff2',
-    'space-mono-latin-ext-700-normal.woff2',
-];
+const SANS_FILES = ['Regular', 'Medium', 'SemiBold', 'Bold', 'Italic'].flatMap((w) => ['Latin1', 'Latin2'].map((l) => `IBMPlexSans-${w}-${l}.woff2`));
+const MONO_FILES = ['Regular', 'Medium', 'SemiBold'].flatMap((w) => ['Latin1', 'Latin2'].map((l) => `IBMPlexMono-${w}-${l}.woff2`));
+const EXPECTED_FONT_FILES = [...SANS_FILES, ...MONO_FILES];
 
 const METROPOLIS_FILES = [
     'Metropolis-SemiBold.woff',
@@ -126,8 +116,8 @@ function gitDiffHead(...files: string[]): string {
 
 const typography = fs.readFileSync(typographyPath, 'utf8');
 const faces = parseFontFaces(typography);
-const dmSansFaces = faces.filter((f) => unquote(f.props['font-family'] ?? '') === 'DM Sans');
-const spaceMonoFaces = faces.filter((f) => unquote(f.props['font-family'] ?? '') === 'Space Mono');
+const plexSansFaces = faces.filter((f) => unquote(f.props['font-family'] ?? '') === 'IBM Plex Sans');
+const plexMonoFaces = faces.filter((f) => unquote(f.props['font-family'] ?? '') === 'IBM Plex Mono');
 const metropolisFaces = faces.filter((f) => unquote(f.props['font-family'] ?? '') === 'Metropolis');
 
 describe('font files in src/fonts', () => {
@@ -140,16 +130,20 @@ describe('font files in src/fonts', () => {
         expect(buf.length).toBeGreaterThan(10 * 1024);
     });
 
-    test.each([
-        ['OFL-DMSans.txt', 'DM Sans'],
-        ['OFL-SpaceMono.txt', 'Space Mono'],
-    ])('%s is the SIL Open Font License and names %s', (file, fontName) => {
-        const full = path.join(fontsDir, file);
+    test('OFL-IBMPlex.txt is the SIL Open Font License and names IBM Plex', () => {
+        const full = path.join(fontsDir, 'OFL-IBMPlex.txt');
         expect(fs.existsSync(full)).toBe(true);
 
         const text = fs.readFileSync(full, 'utf8');
         expect(text).toContain('SIL OPEN FONT LICENSE');
-        expect(text).toContain(fontName);
+        expect(text).toContain('Plex');
+    });
+
+    test('DM Sans and Space Mono files are gone and the font set stays small', () => {
+        const files = fs.readdirSync(fontsDir);
+        expect(files.filter((f) => (/dm-?sans|space-?mono/i).test(f))).toEqual([]);
+        const total = files.filter((f) => f.endsWith('.woff2')).reduce((n, f) => n + fs.statSync(path.join(fontsDir, f)).size, 0);
+        expect(total).toBeLessThan(300 * 1024);
     });
 
     test('no Open Sans file remains', () => {
@@ -179,13 +173,13 @@ describe('_typography.scss', () => {
         expect(typography).not.toMatch(/open-sans/i);
     });
 
-    test('body uses DM Sans with a generic fallback', () => {
+    test('body uses IBM Plex Sans with a generic fallback', () => {
         const body = (/(^|\n)body\s*\{([^}]*)\}/).exec(stripComments(typography));
         expect(body).not.toBeNull();
         const family = (/font-family\s*:\s*([^;]+);/).exec(body![2]);
         expect(family).not.toBeNull();
         const stack = family![1].split(',').map((s) => unquote(s.trim()));
-        expect(stack[0]).toBe('DM Sans');
+        expect(stack[0]).toBe('IBM Plex Sans');
         expect(stack[stack.length - 1]).toMatch(/^(sans-serif|system-ui|ui-sans-serif)$/);
     });
 
@@ -220,75 +214,47 @@ describe('_typography.scss', () => {
         expect(new Set(urls).size).toBe(urls.length);
     });
 
-    test('DM Sans: normal and italic, variable weight 100 1000, latin and latin-ext', () => {
-        expect(dmSansFaces).toHaveLength(4);
-        for (const style of ['normal', 'italic']) {
-            for (const [subset, range] of [['latin', LATIN_RANGE], ['latin-ext', LATIN_EXT_RANGE]]) {
-                const file = `dm-sans-${subset}-wght-${style}.woff2`;
-                const face = dmSansFaces.find((f) => f.urls[0] === `../fonts/${file}`);
-                expect({file, found: Boolean(face)}).toEqual({file, found: true});
+    test('IBM Plex Sans: 400-700 normal and 400 italic, latin and latin-ext', () => {
+        expect(plexSansFaces).toHaveLength(10);
+        const expected: Array<[string, string, string]> = [
+            ['Regular', 'normal', '400'], ['Medium', 'normal', '500'], ['SemiBold', 'normal', '600'], ['Bold', 'normal', '700'], ['Italic', 'italic', '400'],
+        ];
+        for (const [file, style, weight] of expected) {
+            for (const subset of ['Latin1', 'Latin2']) {
+                const url = `../fonts/IBMPlexSans-${file}-${subset}.woff2`;
+                const face = plexSansFaces.find((f) => f.urls[0] === url);
+                expect({url, found: Boolean(face)}).toEqual({url, found: true});
                 expect(face!.props['font-style']).toBe(style);
-                expect(face!.props['font-weight'].replace(/\s+/g, ' ')).toBe('100 1000');
-                expect(normalizeRange(face!.props['unicode-range'] ?? '')).toBe(normalizeRange(range));
-                expect(face!.props.src).toMatch(/format\(\s*['"]woff2(-variations)?['"]\s*\)/);
-            }
-        }
-    });
-
-    test('Space Mono: 400 and 700, normal style, latin and latin-ext', () => {
-        expect(spaceMonoFaces).toHaveLength(4);
-        for (const weight of ['400', '700']) {
-            for (const [subset, range] of [['latin', LATIN_RANGE], ['latin-ext', LATIN_EXT_RANGE]]) {
-                const file = `space-mono-${subset}-${weight}-normal.woff2`;
-                const face = spaceMonoFaces.find((f) => f.urls[0] === `../fonts/${file}`);
-                expect({file, found: Boolean(face)}).toEqual({file, found: true});
-                expect(face!.props['font-style']).toBe('normal');
                 expect(face!.props['font-weight']).toBe(weight);
-                expect(normalizeRange(face!.props['unicode-range'] ?? '')).toBe(normalizeRange(range));
+                expect(face!.props['unicode-range']).toBeTruthy();
                 expect(face!.props.src).toMatch(/format\(\s*['"]woff2['"]\s*\)/);
             }
         }
     });
 
-    test('unicode-range is identical across each latin pair and latin/latin-ext do not overlap', () => {
-        const byKey = new Map<string, Set<string>>();
-        for (const face of [...dmSansFaces, ...spaceMonoFaces]) {
-            const subset = (/-latin-ext-/).test(face.urls[0]) ? 'latin-ext' : 'latin';
-            const k = `${subset}`;
-            const set = byKey.get(k) ?? new Set<string>();
-            set.add(normalizeRange(face.props['unicode-range'] ?? ''));
-            byKey.set(k, set);
-        }
-        expect(byKey.get('latin')?.size).toBe(1);
-        expect(byKey.get('latin-ext')?.size).toBe(1);
-
-        // Parse ranges and confirm the subsets overlap only where the upstream Google Fonts subsets do: dotless i,
-        // the OE ligatures, three combining marks, and the dagger inside latin's U+2000-206F.
-        const toRanges = (r: string) => r.split(',').map((part) => {
-            const [lo, hi] = part.replace(/^U\+/, '').split('-');
-            return [parseInt(lo, 16), parseInt(hi ?? lo, 16)] as const;
-        });
-        const latin = toRanges(normalizeRange(LATIN_RANGE));
-        const latinExt = toRanges(normalizeRange(LATIN_EXT_RANGE));
-        const sharedMarks = new Set([0x0131, 0x0152, 0x0153, 0x0304, 0x0308, 0x0329, 0x2020]);
-        for (const [alo, ahi] of latin) {
-            for (const [blo, bhi] of latinExt) {
-                const lo = Math.max(alo, blo);
-                const hi = Math.min(ahi, bhi);
-                if (lo <= hi) {
-                    for (let cp = lo; cp <= hi; cp++) {
-                        expect({cp: cp.toString(16), shared: sharedMarks.has(cp)}).toEqual({cp: cp.toString(16), shared: true});
-                    }
-                }
+    test('IBM Plex Mono: 400, 500 and 600 normal, latin and latin-ext', () => {
+        expect(plexMonoFaces).toHaveLength(6);
+        for (const [file, weight] of [['Regular', '400'], ['Medium', '500'], ['SemiBold', '600']]) {
+            for (const subset of ['Latin1', 'Latin2']) {
+                const url = `../fonts/IBMPlexMono-${file}-${subset}.woff2`;
+                const face = plexMonoFaces.find((f) => f.urls[0] === url);
+                expect({url, found: Boolean(face)}).toEqual({url, found: true});
+                expect(face!.props['font-style']).toBe('normal');
+                expect(face!.props['font-weight']).toBe(weight);
+                expect(face!.props['unicode-range']).toBeTruthy();
             }
         }
-
-        // Basic Latin must be in the latin subset so ASCII text uses the smaller file.
-        expect(latin.some(([lo, hi]) => lo <= 0x41 && hi >= 0x7A)).toBe(true);
     });
 
-    test('every DM Sans and Space Mono @font-face sets font-display', () => {
-        for (const face of [...dmSansFaces, ...spaceMonoFaces]) {
+    test('unicode-range is the same for every Latin1 face and every Latin2 face', () => {
+        for (const subset of ['Latin1', 'Latin2']) {
+            const ranges = new Set([...plexSansFaces, ...plexMonoFaces].filter((f) => f.urls[0].includes(subset)).map((f) => normalizeRange(f.props['unicode-range'] ?? '')));
+            expect(ranges.size).toBe(1);
+        }
+    });
+
+    test('every IBM Plex @font-face sets font-display', () => {
+        for (const face of [...plexSansFaces, ...plexMonoFaces]) {
             expect(face.props['font-display']).toMatch(/^(swap|fallback|optional|block|auto)$/);
         }
     });
@@ -313,12 +279,12 @@ describe('_typography.scss', () => {
         );
         const compiledFaces = parseFontFaces(result.css);
         expect(compiledFaces).toHaveLength(faces.length);
-        expect(compiledFaces.filter((f) => unquote(f.props['font-family']) === 'DM Sans')).toHaveLength(4);
-        expect(compiledFaces.filter((f) => unquote(f.props['font-family']) === 'Space Mono')).toHaveLength(4);
+        expect(compiledFaces.filter((f) => unquote(f.props['font-family']) === 'IBM Plex Sans')).toHaveLength(10);
+        expect(compiledFaces.filter((f) => unquote(f.props['font-family']) === 'IBM Plex Mono')).toHaveLength(6);
         for (const face of compiledFaces) {
             expect(fs.existsSync(resolveFromEntry(face.urls[0]))).toBe(true);
         }
-        expect(result.css).toMatch(/body\s*\{[^}]*font-family:\s*["']DM Sans["'],\s*sans-serif/);
+        expect(result.css).toMatch(/body\s*\{[^}]*font-family:\s*["']IBM Plex Sans["'],\s*sans-serif/);
         expect(result.css).not.toMatch(/Open Sans/);
     });
 });
@@ -358,9 +324,9 @@ describe('webpack.config.js CopyWebpackPlugin', () => {
     const webpackConfig = fs.readFileSync(webpackConfigPath, 'utf8');
     const patterns = [...webpackConfig.matchAll(/\{\s*from:\s*'([^']+)',\s*to:\s*'([^']+)'/g)].map((m) => ({from: m[1], to: m[2]}));
 
-    test('copies DM Sans latin normal to fonts/', () => {
-        expect(patterns).toContainEqual({from: 'src/fonts/dm-sans-latin-wght-normal.woff2', to: 'fonts'});
-        expect(fs.existsSync(path.join(channelsRoot, 'src/fonts/dm-sans-latin-wght-normal.woff2'))).toBe(true);
+    test('copies IBM Plex Sans regular latin to fonts/', () => {
+        expect(patterns).toContainEqual({from: 'src/fonts/IBMPlexSans-Regular-Latin1.woff2', to: 'fonts'});
+        expect(fs.existsSync(path.join(channelsRoot, 'src/fonts/IBMPlexSans-Regular-Latin1.woff2'))).toBe(true);
     });
 
     test('has no open-sans entries', () => {

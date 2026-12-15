@@ -14,8 +14,7 @@
             border-radius: 4px;
             color: rgba(var(--center-channel-color-rgb), 0.75) !important;
             font-family:
-                'DM Sans',
-                sans-serif;
+                var(--sp-font-sans);
             font-size: 32px;
             font-weight: 400;
 
@@ -69,7 +68,7 @@
                 margin-top: 32px;
 
                 .btn {
-                    font-family: 'DM Sans', sans-serif;
+                    font-family: var(--sp-font-sans);
                     font-size: 12px;
                     font-weight: 600;
                 }

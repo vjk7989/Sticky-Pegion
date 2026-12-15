@@ -12,7 +12,7 @@
 }
 
 .BillingSubscriptions__tooltip.tooltip {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--sp-font-sans);
 
     &.bottom {
         padding: 10px 0;

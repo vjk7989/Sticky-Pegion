@@ -10,7 +10,7 @@ import {isKeyPressed} from 'utils/keyboard';
 
 const Title = styled.div`
     flex:1;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--sp-font-sans);
     font-weight: 600;
     font-size: 14px;
     line-height: 20px;

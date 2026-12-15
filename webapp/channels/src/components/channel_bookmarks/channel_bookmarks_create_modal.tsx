@@ -510,7 +510,7 @@ const checkedIcon = (
 const FieldLabel = styled.span`
     display: inline-block;
     margin-bottom: 8px;
-    font-family: DM Sans;
+    font-family: var(--sp-font-sans);
     font-size: 14px;
     line-height: 16px;
     font-style: normal;
@@ -528,7 +528,7 @@ const VisualButton = styled.div`
     color: rgba(var(--center-channel-color-rgb), 0.56);
     font-size: 11px;
     font-weight: 600;
-    font-family: DM Sans;
+    font-family: var(--sp-font-sans);
 `;
 
 const FileInputContainer = styled.div`

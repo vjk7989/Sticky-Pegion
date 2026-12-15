@@ -35,7 +35,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
     h1,
     h2,
     h3 {
-        font-family: 'DM Sans', sans-serif;
+        font-family: var(--sp-font-sans);
     }
 
     &.dragging {
@@ -225,7 +225,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
             border-radius: 4px;
             margin-bottom: 8px;
             background: rgba(var(--sidebar-text-rgb), 0.08);
-            font-family: 'DM Sans', sans-serif;
+            font-family: var(--sp-font-sans);
             font-size: 12px;
             text-align: left;
 
@@ -560,7 +560,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
         background-color: var(--sidebar-bg);
         box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.33);
         color: rgba(var(--sidebar-text-rgb), 0.64);
-        font-family: 'DM Sans', sans-serif;
+        font-family: var(--sp-font-sans);
         text-align: left;
         text-overflow: ellipsis;
         text-transform: uppercase;
@@ -654,7 +654,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
         background-color: transparent;
         box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.33);
         color: rgba(var(--sidebar-text-rgb), 0.64);
-        font-family: 'DM Sans', sans-serif;
+        font-family: var(--sp-font-sans);
         font-size: 12px;
         font-weight: 600;
         letter-spacing: 0.05em;
@@ -929,7 +929,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
             width: 24px;
             height: 20px;
             margin-right: 16px;
-            font-family: 'DM Sans', sans-serif;
+            font-family: var(--sp-font-sans);
             font-size: 21px;
             font-weight: 600;
             line-height: 16px;

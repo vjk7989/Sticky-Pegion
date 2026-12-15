@@ -124,7 +124,7 @@
     &__placeholder {
         @include log_viewer.viewer-placeholder;
 
-        font-family: 'DM Sans', sans-serif;
+        font-family: var(--sp-font-sans);
     }
 
     // Footer

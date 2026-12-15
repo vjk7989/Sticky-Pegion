@@ -34,8 +34,7 @@
             border-radius: 4px;
             color: rgba(var(--center-channel-color-rgb), 0.56) !important;
             font-family:
-                'DM Sans',
-                sans-serif;
+                var(--sp-font-sans);
             font-size: 32px;
             font-weight: 400;
 
@@ -88,7 +87,7 @@
                 height: 52px;
                 padding: 16px;
                 color: var(--center-channel-color, #3f4350);
-                font-family: DM Sans;
+                font-family: var(--sp-font-sans);
                 font-size: 14px;
                 font-style: normal;
                 font-weight: 600;
@@ -113,7 +112,7 @@
 
         .inputs {
             color: var(--center-channel-color, #3f4350);
-            font-family: DM Sans;
+            font-family: var(--sp-font-sans);
             font-size: 14px;
             font-style: normal;
             font-weight: 600;
@@ -147,7 +146,7 @@
         padding: 24px 32px;
         border-radius: 12px;
         border-top: none;
-        font-family: DM Sans;
+        font-family: var(--sp-font-sans);
         font-size: 14px;
         font-style: normal;
         font-weight: 600;

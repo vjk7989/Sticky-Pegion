@@ -15,7 +15,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        font-family: "DM Sans", sans-serif;
+        font-family: var(--sp-font-sans);
 
         > .tooltipContentTitleContainer {
             display: flex;

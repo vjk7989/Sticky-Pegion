@@ -130,8 +130,8 @@
 - 3b.2.3 theme values (ADR-044) [x] (dark mention badge 3.21:1 open for user)
 - 3b.2.5 compass-ui bridge [x]
 - 3b.2.6 design-system doc [x]
-- 3b.2.7 IBM Plex fonts [.] 81 edge tests green; commits with 3b.2.8
-- 3b.2.8 font literal sweep [.] fix round 1 done (55 green); Haiku run
+- 3b.2.7 IBM Plex fonts [x]
+- 3b.2.8 font literal sweep [x]
 
 ### 3b.3 Icons
 - 3b.3.0 recon (plan §17) [x]
