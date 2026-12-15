@@ -52,23 +52,23 @@ const PLAN_COLORS: Record<ThemeKey, Record<string, string>> = {
         type: 'Sticky Pigeon Light',
         sidebarBg: '#fbfbfc',
         sidebarHeaderBg: '#fbfbfc',
-        sidebarText: '#3c4149',
+        sidebarText: '#323232',
         sidebarUnreadText: '#000000',
         sidebarTextActiveColor: '#000000',
         sidebarHeaderTextColor: '#000000',
-        sidebarTextHoverBg: '#e0e0e0',
-        sidebarTextActiveBorder: '#6e79d6',
-        sidebarTeamBarBg: '#d9d9dd',
+        sidebarTextHoverBg: '#f1f1f2',
+        sidebarTextActiveBorder: '#205dc2',
+        sidebarTeamBarBg: '#fbfbfc',
         onlineIndicator: '#05a05c',
-        awayIndicator: '#f59e0b',
+        awayIndicator: '#9099a2',
         dndIndicator: '#cb4b42',
         errorTextColor: '#cb4b42',
-        mentionBg: '#6e79d6',
-        mentionBj: '#6e79d6',
+        mentionBg: '#205dc2',
+        mentionBj: '#205dc2',
         mentionColor: '#ffffff',
         centerChannelBg: '#ffffff',
-        centerChannelColor: '#3c4149',
-        newMessageSeparator: '#6e79d6',
+        centerChannelColor: '#333333',
+        newMessageSeparator: '#f47758',
         linkColor: '#377ae6',
         buttonBg: '#205dc2',
         buttonColor: '#ffffff',
@@ -80,23 +80,23 @@ const PLAN_COLORS: Record<ThemeKey, Record<string, string>> = {
         type: 'Sticky Pigeon Dark',
         sidebarBg: '#0e0f10',
         sidebarHeaderBg: '#0e0f10',
-        sidebarText: '#8a8f98',
+        sidebarText: '#cfcfcf',
         sidebarUnreadText: '#ffffff',
         sidebarTextActiveColor: '#ffffff',
         sidebarHeaderTextColor: '#ffffff',
-        sidebarTextHoverBg: '#22262b',
-        sidebarTextActiveBorder: '#5e6ad2',
+        sidebarTextHoverBg: '#18191a',
+        sidebarTextActiveBorder: '#5190ec',
         sidebarTeamBarBg: '#0e0f10',
         onlineIndicator: '#05a05c',
-        awayIndicator: '#fcd34d',
+        awayIndicator: '#9099a2',
         dndIndicator: '#cb4b42',
         errorTextColor: '#cb4b42',
-        mentionBg: '#5e6ad2',
-        mentionBj: '#5e6ad2',
+        mentionBg: '#5190ec',
+        mentionBj: '#5190ec',
         mentionColor: '#ffffff',
         centerChannelBg: '#161719',
-        centerChannelColor: '#8a8f98',
-        newMessageSeparator: '#5e6ad2',
+        centerChannelColor: '#d0d1d1',
+        newMessageSeparator: '#f47758',
         linkColor: '#377ae6',
         buttonBg: '#205dc2',
         buttonColor: '#ffffff',
@@ -326,6 +326,16 @@ describe('Sticky Pigeon theme rebrand', () => {
         ])('global preference with legacy type %s resolves via getTheme', (type, expected) => {
             const state = stateWith(globalPref(JSON.stringify({type})));
             expect(Selectors.getTheme(state)).toBe(expected);
+        });
+
+        test.each([
+            ['Sticky Pigeon Light', LIGHT],
+            ['Sticky Pigeon Dark', DARK],
+        ])('stored %s preference carrying old colours resolves to the refreshed preset (ADR-044)', (type, expected) => {
+            const stored = {type, centerChannelColor: '#8a8f98', sidebarText: '#3c4149', mentionBg: '#6e79d6', sidebarTextActiveBorder: '#5e6ad2'};
+            const state = stateWith(globalPref(JSON.stringify(stored)));
+            expect(Selectors.getTheme(state)).toBe(expected);
+            expect(setThemeDefaults(stored as unknown as Partial<Theme>)).toBe(expected);
         });
 
         test.each([

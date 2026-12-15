@@ -121,13 +121,13 @@
 - 3b.1.6 LoadingScreen / LoadingSpinner [x]
 - 3b.1.7 apng removal [.] done; edge tests being written
 - 3b.1.8a host export PigeonLoader [.] done; edge tests being written
-- 3b.1.8b workbench loading [.] dev working
+- 3b.1.8b workbench loading [.] done (1625 tests pass); edge tests being written
 - 3b.1.9 onboarding media + notification/PWA icon check [ ]
 
 ### 3b.2 Tokens + font
 - 3b.2.1 token source + generator [x]
 - 3b.2.2 data-sp-theme in applyThemeStyles [x]
-- 3b.2.3 theme values (ADR-044) [.] done; edge tests being written
+- 3b.2.3 theme values (ADR-044) [x] (dark mention badge 3.21:1 open for user)
 - 3b.2.5 compass-ui bridge [x]
 - 3b.2.6 design-system doc [x]
 - 3b.2.7 IBM Plex fonts [.] 81 edge tests green; commits with 3b.2.8
