@@ -9,7 +9,7 @@ import {useCurrentTeamId, useHostSelector} from './tracker_main';
 import {loadInbox, loadMoreInbox, markAllRead, markRead, useInbox} from '../inbox_store';
 import type {InboxItem} from '../types';
 
-const KIND_LABEL: Record<InboxItem['kind'], string> = {mention: 'Mention', reply: 'Reply', issue: 'Issue'};
+const KIND_LABEL: Record<InboxItem['kind'], string> = {mention: 'Mention', reply: 'Reply', issue: 'Issue', doc: 'Doc'};
 
 // Keys of the server's issue diff (api_issues.go issueDiff) as short phrases; unknown keys are ignored, never raw JSON.
 const CHANGE_PHRASE: Record<string, string> = {

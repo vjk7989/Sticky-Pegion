@@ -123,6 +123,24 @@ const Backlinks = ({issueId, currentTeamId, teams}: Props) => {
                             </li>
                         );
                     }
+                    if (l.kind === 'doc') {
+                        const name = teamName(currentTeamId);
+                        const href = name ? `/${encodeURIComponent(name)}/docs?doc=${encodeURIComponent(l.doc_id)}` : undefined;
+                        const title = <span style={styles.text}>{l.title}</span>;
+                        return (
+                            <li key={`doc:${l.doc_id}`}>
+                                {href ? (
+                                    <a
+                                        href={href}
+                                        style={styles.link}
+                                        onClick={(e) => onLinkClick(e, href)}
+                                    >
+                                        {title}
+                                    </a>
+                                ) : <span style={{...styles.link, color: 'inherit'}}>{title}</span>}
+                            </li>
+                        );
+                    }
                     const name = teamName(l.team_id);
                     const href = name ? `/${encodeURIComponent(name)}/pl/${encodeURIComponent(l.post_id)}` : undefined;
                     const snippet = <span style={styles.text}>{l.snippet}</span>;

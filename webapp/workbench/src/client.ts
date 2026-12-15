@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Backlink, Component, InboxPage, Issue, IssueFilter, IssuePatch, Label, Milestone, NewIssue, NewProject, Project, ProjectDetail} from './types';
+import type {Backlink, Component, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, InboxPage, Issue, IssueFilter, IssuePatch, Label, Milestone, NewIssue, NewProject, Project, ProjectDetail, Teamspace} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -129,3 +129,41 @@ export const patchComponent = (id: string, c: {name: string}) => request<Compone
 export const deleteComponent = (id: string) => request<void>('DELETE', () => `/components/${pathSeg(id)}`);
 
 export const searchIssues = (teamId: string, q: string, page?: number, perPage?: number) => request<Issue[]>('GET', () => `/teams/${pathSeg(teamId)}/issues/search${query({q, page, per_page: perPage})}`);
+
+export const listTeamDocs = (teamId: string) => request<DocNav>('GET', () => `/teams/${pathSeg(teamId)}/docs`);
+
+export const createTeamspace = (teamId: string, t: {name: string; description?: string}) => request<Teamspace>('POST', () => `/teams/${pathSeg(teamId)}/teamspaces`, t);
+
+export const patchTeamspace = (id: string, t: {name?: string; description?: string}) => request<Teamspace>('PATCH', () => `/teamspaces/${pathSeg(id)}`, t);
+
+export const deleteTeamspace = (id: string) => request<void>('DELETE', () => `/teamspaces/${pathSeg(id)}`);
+
+export const createDoc = (teamspaceId: string, d: {title?: string; parent_id?: string; content?: unknown; is_template?: boolean}) => request<Doc>('POST', () => `/teamspaces/${pathSeg(teamspaceId)}/docs`, d);
+
+export const getDoc = (id: string) => request<Doc>('GET', () => `/docs/${pathSeg(id)}`);
+
+export type DocPatch = {base_version?: number; title?: string; content?: unknown; is_template?: boolean; parent_id?: string; sort_order?: number};
+
+export const patchDoc = (id: string, p: DocPatch) => request<Doc>('PATCH', () => `/docs/${pathSeg(id)}`, p);
+
+export const deleteDoc = (id: string) => request<{deleted_ids: string[]}>('DELETE', () => `/docs/${pathSeg(id)}`);
+
+export const listDocVersions = (id: string) => request<DocVersionMeta[]>('GET', () => `/docs/${pathSeg(id)}/versions`);
+
+export const getDocVersion = (id: string, versionId: string) => request<DocVersion>('GET', () => `/docs/${pathSeg(id)}/versions/${pathSeg(versionId)}`);
+
+export const listDocComments = (id: string) => request<DocComment[]>('GET', () => `/docs/${pathSeg(id)}/comments`);
+
+export const createDocComment = (id: string, message: string) => request<DocComment>('POST', () => `/docs/${pathSeg(id)}/comments`, {message});
+
+export const patchDocComment = (commentId: string, message: string) => request<DocComment>('PATCH', () => `/doc_comments/${pathSeg(commentId)}`, {message});
+
+export const deleteDocComment = (commentId: string) => request<void>('DELETE', () => `/doc_comments/${pathSeg(commentId)}`);
+
+export const starDoc = (id: string) => request<void>('POST', () => `/docs/${pathSeg(id)}/star`);
+
+export const unstarDoc = (id: string) => request<void>('DELETE', () => `/docs/${pathSeg(id)}/star`);
+
+export const getDocBacklinks = (id: string) => request<Backlink[]>('GET', () => `/docs/${pathSeg(id)}/backlinks`);
+
+export const searchDocs = (teamId: string, q: string, page?: number, perPage?: number) => request<DocMeta[]>('GET', () => `/teams/${pathSeg(teamId)}/docs/search${query({q, page, per_page: perPage})}`);

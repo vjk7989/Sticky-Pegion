@@ -246,6 +246,8 @@ describe('Backlink discriminated union (compile-time)', () => {
             return `post:${b.post_id}:${b.channel_id}`;
         case 'issue':
             return `issue:${b.key}:${b.title}`;
+        case 'doc':
+            return `doc:${b.doc_id}`;
         default: {
             const never: never = b;
             return never;
