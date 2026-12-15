@@ -135,17 +135,17 @@ func TestParseIssueKeysLargeTextFast(t *testing.T) {
 	text := b.String()
 	start := time.Now()
 	_ = ParseIssueKeys(text)
-	require.Less(t, time.Since(start), time.Second, "1 MB mixed text")
+	require.Less(t, time.Since(start), budget(time.Second), "1 MB mixed text")
 
 	many := strings.Repeat("TSK-1 ", (1<<20)/6)
 	start = time.Now()
 	require.Equal(t, []string{"TSK-1"}, ParseIssueKeys(many))
-	require.Less(t, time.Since(start), time.Second, "1 MB of one key")
+	require.Less(t, time.Since(start), budget(time.Second), "1 MB of one key")
 
 	ticks := strings.Repeat("`", 1<<20)
 	start = time.Now()
 	require.Nil(t, ParseIssueKeys(ticks))
-	require.Less(t, time.Since(start), time.Second, "1 MB of backticks")
+	require.Less(t, time.Since(start), budget(time.Second), "1 MB of backticks")
 }
 
 // ---------- ResolveIssueKeys ----------

@@ -35,21 +35,22 @@ type Activity struct {
 // InboxItem is one entry in a user's inbox. IssueKey, IssueTitle and Changes
 // are read-only values joined in for kind "issue".
 type InboxItem struct {
-	ID         string          `json:"id"`
-	UserID     string          `json:"user_id"`
-	Kind       string          `json:"kind"`
-	TeamID     string          `json:"team_id"`
-	ChannelID  string          `json:"channel_id"`
-	PostID     string          `json:"post_id"`
-	RootID     string          `json:"root_id"`
-	ActivityID string          `json:"activity_id"`
-	ActorID    string          `json:"actor_id"`
-	Snippet    string          `json:"snippet"`
-	CreateAt   int64           `json:"create_at"`
-	ReadAt     int64           `json:"read_at"`
-	IssueKey   string          `json:"issue_key,omitempty"`
-	IssueTitle string          `json:"issue_title,omitempty"`
-	Changes    json.RawMessage `json:"changes,omitempty"`
+	ID           string          `json:"id"`
+	UserID       string          `json:"user_id"`
+	Kind         string          `json:"kind"`
+	TeamID       string          `json:"team_id"`
+	ChannelID    string          `json:"channel_id"`
+	PostID       string          `json:"post_id"`
+	RootID       string          `json:"root_id"`
+	ActivityID   string          `json:"activity_id"`
+	ActorID      string          `json:"actor_id"`
+	Snippet      string          `json:"snippet"`
+	CreateAt     int64           `json:"create_at"`
+	ReadAt       int64           `json:"read_at"`
+	IssueKey     string          `json:"issue_key,omitempty"`
+	IssueTitle   string          `json:"issue_title,omitempty"`
+	Changes      json.RawMessage `json:"changes,omitempty"`
+	ActivityKind string          `json:"activity_kind,omitempty"`
 }
 
 func truncRunes(s string, n int) string {
@@ -110,7 +111,7 @@ func (s *Store) AddActivity(ctx context.Context, act *Activity, recipients []str
 	users := make([]string, 0, len(rcpt))
 	for _, r := range rcpt {
 		it := &InboxItem{ID: model.NewId(), UserID: r, Kind: "issue", TeamID: act.TeamID, ActivityID: id,
-			ActorID: act.ActorID, CreateAt: now, Changes: changes}
+			ActorID: act.ActorID, CreateAt: now, Changes: changes, ActivityKind: act.Kind}
 		items = append(items, it)
 		ids = append(ids, it.ID)
 		users = append(users, r)
@@ -230,7 +231,7 @@ func (s *Store) ListInbox(ctx context.Context, userID string, page, perPage int)
 	}
 	rows, err := s.db.QueryContext(ctx, `SELECT n.id, n.user_id, n.kind, n.team_id, n.channel_id, n.post_id, n.root_id, n.activity_id, n.actor_id,
 			n.snippet, n.create_at, n.read_at,
-			COALESCE(p.identifier || '-' || i.number::text, ''), COALESCE(i.title, ''), COALESCE(a.changes::text, '')
+			COALESCE(p.identifier || '-' || i.number::text, ''), COALESCE(i.title, ''), COALESCE(a.changes::text, ''), COALESCE(a.kind, '')
 		FROM wb_inbox n
 		LEFT JOIN wb_activity a ON a.id = n.activity_id AND n.activity_id <> ''
 		LEFT JOIN wb_issues i ON i.id = a.issue_id
@@ -246,7 +247,7 @@ func (s *Store) ListInbox(ctx context.Context, userID string, page, perPage int)
 		var it InboxItem
 		var changes string
 		if err := rows.Scan(&it.ID, &it.UserID, &it.Kind, &it.TeamID, &it.ChannelID, &it.PostID, &it.RootID, &it.ActivityID, &it.ActorID,
-			&it.Snippet, &it.CreateAt, &it.ReadAt, &it.IssueKey, &it.IssueTitle, &changes); err != nil {
+			&it.Snippet, &it.CreateAt, &it.ReadAt, &it.IssueKey, &it.IssueTitle, &changes, &it.ActivityKind); err != nil {
 			return nil, err
 		}
 		if changes != "" {

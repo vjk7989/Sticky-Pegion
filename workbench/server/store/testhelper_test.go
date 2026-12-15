@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"os"
 	"testing"
+	"time"
 
 	_ "github.com/lib/pq"
 	"github.com/stretchr/testify/require"
@@ -58,4 +59,12 @@ func newTestDB(t *testing.T) *sql.DB {
 		_ = admin.Close()
 	})
 	return db
+}
+
+// budget scales a wall-clock limit for the race detector, which slows code down.
+func budget(d time.Duration) time.Duration {
+	if raceEnabled {
+		return d * 10
+	}
+	return d
 }

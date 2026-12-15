@@ -257,3 +257,26 @@ func TestMarkReadAndUnread(t *testing.T) {
 	require.ErrorIs(t, err, ErrInvalid)
 	require.ErrorIs(t, e.s.MarkAllRead(e.ctx, "x"), ErrInvalid)
 }
+
+func TestActivityKindInListAndAddActivity(t *testing.T) {
+	e := newIssueEnv(t, "TSK")
+	i := e.issue(t, "x")
+	u := model.NewId()
+	for _, kind := range []string{"created", "updated", "deleted"} {
+		items, err := e.s.AddActivity(e.ctx, &Activity{IssueID: i.ID, TeamID: e.team, ActorID: model.NewId(), Kind: kind}, []string{u})
+		require.NoError(t, err)
+		require.Len(t, items, 1)
+		require.Equal(t, kind, items[0].ActivityKind)
+		time.Sleep(2 * time.Millisecond)
+	}
+	_, err := e.s.UpsertPostItems(e.ctx, []*InboxItem{postItem(u, model.NewId(), "reply")})
+	require.NoError(t, err)
+
+	l, err := e.s.ListInbox(e.ctx, u, 0, 10)
+	require.NoError(t, err)
+	var kinds []string
+	for _, it := range l {
+		kinds = append(kinds, it.ActivityKind)
+	}
+	require.Equal(t, []string{"", "deleted", "updated", "created"}, kinds)
+}

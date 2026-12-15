@@ -687,7 +687,7 @@ func TestIbAddActivityRecipientsEdge(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, items, 1000)
 	require.Equal(t, 1000, countRows(t, e.s, "wb_inbox"))
-	require.Less(t, took, 2*time.Second, "1000 recipients took %s", took)
+	require.Less(t, took, budget(2*time.Second), "1000 recipients took %s", took)
 	// order of recipients preserved, all unread, all issue kind
 	for k, it := range items {
 		require.Equal(t, rcpt[k], it.UserID)

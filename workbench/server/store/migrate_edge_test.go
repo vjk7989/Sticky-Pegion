@@ -421,7 +421,7 @@ func TestEdgeContextCanceledMidFileRollsBack(t *testing.T) {
 	require.Error(t, err)
 	<-done
 	require.NotZero(t, canceledAt.Load(), "000001 was never observed as committed")
-	assert.Less(t, time.Since(time.Unix(0, canceledAt.Load())), 8*time.Second, "cancellation should interrupt pg_sleep")
+	assert.Less(t, time.Since(time.Unix(0, canceledAt.Load())), budget(8*time.Second), "cancellation should interrupt pg_sleep")
 	assert.Contains(t, err.Error(), "000002_slow.up.sql")
 	assert.True(t, edgeTableExists(t, db, "mid_a"))
 	assert.False(t, edgeTableExists(t, db, "mid_b"))
