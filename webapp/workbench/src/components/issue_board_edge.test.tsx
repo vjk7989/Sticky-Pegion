@@ -409,11 +409,11 @@ describe('tracker main integration', () => {
         expect(pressed('Board')).toBe('true');
 
         const nav = screen.getByRole('navigation', {name: 'Projects'});
-        fireEvent.click(within(nav).getByRole('button', {name: /Beta/}));
+        fireEvent.click(within(nav).getByRole('button', {name: /^(?!Manage).*Beta/}));
         await waitFor(() => expect(pressed('List')).toBe('true'));
         expect(localStorage.getItem('wb.view.q')).toBeNull();
 
-        fireEvent.click(within(nav).getByRole('button', {name: /Alpha/}));
+        fireEvent.click(within(nav).getByRole('button', {name: /^(?!Manage).*Alpha/}));
         await waitFor(() => expect(pressed('Board')).toBe('true'));
         expect(localStorage.getItem('wb.view.p')).toBe('board');
     });

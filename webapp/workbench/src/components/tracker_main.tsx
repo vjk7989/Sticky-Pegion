@@ -8,6 +8,7 @@ import FilterBar from './filter_bar';
 import IssueAside from './issue_aside';
 import IssueBoard from './issue_board';
 import IssueList from './issue_list';
+import IssueTable from './issue_table';
 import ProjectNav from './project_nav';
 
 import {ApiError, getIssueByKey, listProjects} from '../client';
@@ -73,13 +74,16 @@ const styles = {
     primary: {marginTop: 12, padding: '8px 14px', border: 'none', borderRadius: 4, background: 'var(--button-bg)', color: 'var(--button-color)', cursor: 'pointer'},
 } satisfies Record<string, React.CSSProperties>;
 
-type View = 'list' | 'board';
+type View = 'list' | 'board' | 'table';
+
+const VIEW_NAMES: Record<View, string> = {list: 'List', board: 'Board', table: 'Table'};
 
 const viewKey = (projectId: string) => `wb.view.${projectId}`;
 
 function readView(projectId: string): View {
     try {
-        return localStorage.getItem(viewKey(projectId)) === 'board' ? 'board' : 'list';
+        const stored = localStorage.getItem(viewKey(projectId));
+        return stored === 'board' || stored === 'table' ? stored : 'list';
     } catch {
         return 'list';
     }
@@ -329,7 +333,7 @@ const TrackerMain = () => {
                             aria-label='View'
                             style={styles.views}
                         >
-                            {(['list', 'board'] as const).map((v) => (
+                            {(['list', 'board', 'table'] as const).map((v) => (
                                 <button
                                     type='button'
                                     key={v}
@@ -337,7 +341,7 @@ const TrackerMain = () => {
                                     style={{...styles.viewButton, ...(view === v ? styles.viewActive : {})}}
                                     onClick={() => setView(v)}
                                 >
-                                    {v === 'list' ? 'List' : 'Board'}
+                                    {VIEW_NAMES[v]}
                                 </button>
                             ))}
                         </div>
@@ -363,7 +367,18 @@ const TrackerMain = () => {
                                 </button>
                             </p>
                         )}
-                        {view === 'board' ? (
+                        {view === 'table' && (
+                            <IssueTable
+                                key={selected.id}
+                                project={selected}
+                                selectedIssueId={issueId}
+                                onSelectIssue={setIssueId}
+                                filters={filters}
+                                onDetail={onDetail}
+                                names={names}
+                            />
+                        )}
+                        {view === 'board' && (
                             <IssueBoard
                                 project={selected}
                                 selectedIssueId={issueId}
@@ -371,7 +386,8 @@ const TrackerMain = () => {
                                 filters={filters}
                                 onDetail={onDetail}
                             />
-                        ) : (
+                        )}
+                        {view === 'list' && (
                             <IssueList
                                 project={selected}
                                 selectedIssueId={issueId}

@@ -65,7 +65,7 @@ test('loads the current team projects on mount and selects the first', async () 
 
     await screen.findByRole('heading', {name: /Alpha/});
     expect(mocked.listProjects).toHaveBeenCalledWith('t1');
-    expect(screen.getByRole('button', {name: /Alpha/}).getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('button', {name: /^(?!Manage).*Alpha/}).getAttribute('aria-current')).toBe('page');
 });
 
 test('shows the empty state when the team has no projects', async () => {
@@ -143,7 +143,7 @@ test('creating a project calls the client, selects it and closes the modal', asy
     await screen.findByRole('heading', {name: /Sticky Pigeon/});
     expect(mocked.createProject).toHaveBeenCalledWith('t1', {identifier: 'TSK', name: 'Sticky Pigeon', description: 'd'});
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.getByRole('button', {name: /Sticky Pigeon/}).getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('button', {name: /^(?!Manage).*Sticky Pigeon/}).getAttribute('aria-current')).toBe('page');
 });
 
 test('client-side validation blocks the request', async () => {

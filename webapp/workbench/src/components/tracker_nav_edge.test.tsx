@@ -126,7 +126,7 @@ describe('team source and loading', () => {
         render(<TrackerMain/>);
         await screen.findByRole('heading', {name: /Alpha/});
 
-        const beta = screen.getByRole('button', {name: /Beta/});
+        const beta = screen.getByRole('button', {name: /^(?!Manage).*Beta/});
         expect(beta.querySelectorAll('span')[0].textContent).toBe('BBB');
         expect(beta.querySelectorAll('span')[1].textContent).toBe('Beta');
         expect(beta.hasAttribute('aria-current')).toBe(false);
@@ -134,7 +134,7 @@ describe('team source and loading', () => {
         fireEvent.click(beta);
 
         expect(beta.getAttribute('aria-current')).toBe('page');
-        expect(screen.getByRole('button', {name: /Alpha/}).hasAttribute('aria-current')).toBe(false);
+        expect(screen.getByRole('button', {name: /^(?!Manage).*Alpha/}).hasAttribute('aria-current')).toBe(false);
         expect(screen.getByRole('heading', {name: /Beta/})).toBeTruthy();
         expect(screen.getAllByRole('button', {name: 'New project'}).length).toBeGreaterThanOrEqual(1);
     });
@@ -145,7 +145,7 @@ describe('team source and loading', () => {
         mocked.listProjects.mockImplementation(async (t) => (t === 't1' ? [proj('p1', 't1', 'AAA', 'Alpha'), proj('p2', 't1', 'BBB', 'Beta')] : []));
         render(<TrackerMain/>);
         await screen.findByRole('heading', {name: /Alpha/});
-        fireEvent.click(screen.getByRole('button', {name: /Beta/}));
+        fireEvent.click(screen.getByRole('button', {name: /^(?!Manage).*Beta/}));
         expect(screen.getByRole('heading', {name: /Beta/})).toBeTruthy();
 
         act(() => host.setTeam('t2'));
@@ -169,7 +169,7 @@ describe('race: team switch while listProjects is pending', () => {
         act(() => host.setTeam('t2'));
         await act(async () => t2.resolve([proj('p3', 't2', 'CCC', 'Charlie'), proj('p4', 't2', 'DDD', 'Delta')]));
         await screen.findByRole('heading', {name: /Charlie/});
-        fireEvent.click(screen.getByRole('button', {name: /Delta/}));
+        fireEvent.click(screen.getByRole('button', {name: /^(?!Manage).*Delta/}));
 
         await act(async () => t1.resolve([proj('p1', 't1', 'AAA', 'Aardvark')]));
 
@@ -503,7 +503,7 @@ describe('live project_created event', () => {
 
         act(() => wsHandlers[event]({data: {project: JSON.stringify(proj('p2', 't1', 'BBB', 'Beta'))}}));
 
-        expect(screen.getByRole('button', {name: /Beta/})).toBeTruthy();
+        expect(screen.getByRole('button', {name: /^(?!Manage).*Beta/})).toBeTruthy();
         expect(activeNav()?.textContent).toContain('Alpha');
         expect(mocked.listProjects).toHaveBeenCalledTimes(1);
     });

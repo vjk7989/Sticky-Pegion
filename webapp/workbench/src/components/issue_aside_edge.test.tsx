@@ -439,7 +439,7 @@ test('AC close: switching project closes the aside', async () => {
     mocked.getProject.mockImplementation(async (id) => ({project: id === 'p' ? project : other, statuses}));
     mocked.listIssues.mockImplementation(async (id) => (id === 'p' ? [issue] : []));
     await open();
-    fireEvent.click(screen.getByRole('button', {name: /Zeta/}));
+    fireEvent.click(screen.getByRole('button', {name: /^(?!Manage).*Zeta/}));
     await waitFor(() => expect(screen.queryByRole('complementary')).toBeNull());
 });
 

@@ -1,7 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import React from 'react';
+import React, {useRef, useState} from 'react';
+
+import MetaManager from './meta_manager';
 
 import type {Project} from '../types';
 
@@ -44,6 +46,8 @@ const styles = {
         borderRadius: 4,
         background: 'var(--sidebar-text-hover-bg)',
     },
+    row: {display: 'flex', alignItems: 'center'},
+    manage: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', padding: '4px 12px', opacity: 0.7},
     newButton: {
         margin: '8px 16px 0',
         padding: '6px 10px',
@@ -55,41 +59,75 @@ const styles = {
     },
 } satisfies Record<string, React.CSSProperties>;
 
-const ProjectNav = ({projects, selectedId, onSelect, onNew}: Props) => (
-    <nav
-        aria-label='Projects'
-        style={styles.nav}
-    >
-        <div style={styles.heading}>{'Projects'}</div>
-        {projects.map((p) => {
-            const active = p.id === selectedId;
-            return (
+const ProjectNav = ({projects, selectedId, onSelect, onNew}: Props) => {
+    const [managingId, setManagingId] = useState<string | null>(null);
+    const opener = useRef<HTMLElement | null>(null);
+    const managing = projects.find((p) => p.id === managingId);
+    const closeManager = () => {
+        setManagingId(null);
+        opener.current?.focus();
+    };
+
+    return (
+        <nav
+            aria-label='Projects'
+            style={styles.nav}
+        >
+            <div style={styles.heading}>{'Projects'}</div>
+            {projects.map((p) => {
+                const active = p.id === selectedId;
+                return (
+                    <div
+                        key={p.id}
+                        style={styles.row}
+                    >
+                        <button
+                            type='button'
+                            aria-current={active ? 'page' : undefined}
+                            onClick={() => onSelect(p.id)}
+                            style={{
+                                ...styles.item,
+                                flex: 1,
+                                width: 'auto',
+                                background: active ? 'var(--sidebar-text-hover-bg)' : 'transparent',
+                                borderLeftColor: active ? 'var(--sidebar-text-active-border)' : 'transparent',
+                            }}
+                        >
+                            <span style={styles.badge}>{p.identifier}</span>
+                            <span>{p.name}</span>
+                        </button>
+                        <button
+                            type='button'
+                            aria-label={`Manage labels, milestones and components for ${p.name}`}
+                            title={`Manage labels, milestones and components for ${p.name}`}
+                            style={styles.manage}
+                            onClick={(e) => {
+                                opener.current = e.currentTarget;
+                                setManagingId(p.id);
+                            }}
+                        >
+                            {'⚙'}
+                        </button>
+                    </div>
+                );
+            })}
+            {onNew && (
                 <button
-                    key={p.id}
                     type='button'
-                    aria-current={active ? 'page' : undefined}
-                    onClick={() => onSelect(p.id)}
-                    style={{
-                        ...styles.item,
-                        background: active ? 'var(--sidebar-text-hover-bg)' : 'transparent',
-                        borderLeftColor: active ? 'var(--sidebar-text-active-border)' : 'transparent',
-                    }}
+                    onClick={onNew}
+                    style={styles.newButton}
                 >
-                    <span style={styles.badge}>{p.identifier}</span>
-                    <span>{p.name}</span>
+                    {'New project'}
                 </button>
-            );
-        })}
-        {onNew && (
-            <button
-                type='button'
-                onClick={onNew}
-                style={styles.newButton}
-            >
-                {'New project'}
-            </button>
-        )}
-    </nav>
-);
+            )}
+            {managing && (
+                <MetaManager
+                    project={managing}
+                    onClose={closeManager}
+                />
+            )}
+        </nav>
+    );
+};
 
 export default ProjectNav;
