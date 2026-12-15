@@ -173,3 +173,62 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - A server change is pushed to `ci/<task>` and lands on `master` only when green.
 - **Note:** The upstream workflows trigger on `master`/`release-*` pushes and on PRs. A `ci/**`
   push runs only fork-verify.
+
+## ADR-016: Huly-style UI and feature set (2026-12-15)
+- **Status:** Accepted (user choice).
+- **Context:** The user wants Sticky Pigeon to look like Huly (hcengineering/platform) and to have all of its features.
+  - Huly is EPL-2.0.
+  - Its upstream is frozen ("no longer actively maintained").
+  - It is a Svelte/TypeScript microservice stack on CockroachDB, Elasticsearch, MinIO and Redpanda.
+- **Decision:** Keep the Mattermost-based Sticky Pigeon.
+  - Restyle it to Huly's layout and colours, then re-implement Huly's features in this codebase (Go + React).
+  - **No Huly source code is copied.** Huly is a reference for behaviour and look only, because EPL-2.0 does not mix cleanly with this codebase's licences.
+- **Huly reference palette** (from `packages/theme/styles/_colors.scss`):
+
+  | Token | Dark | Light |
+  |---|---|---|
+  | bg | `#161719` | `#F1F1F4` |
+  | back | `#0E0F10` | `#D9D9DD` |
+  | panel | `#161719` | `#FFFFFF` |
+  | navpanel | `#0E0F10` | `#FBFBFC` |
+  | popup | `#1F2328` | `#FFFFFF` |
+  | accent card | `#22262B` | — |
+  | primary | `#5e6ad2` | `#6e79d6` |
+  | divider | `#303236` | `#e0e0e0` |
+  | content text | `#8a8f98` | `#3c4149` |
+
+  - Shared: button `#205DC2`, link `#377AE6`, positive `#05A05C`, negative `#CB4B42`.
+- **Details:** the roadmap is in `docs/plans/phase-3-huly.md`, from lean-planner.
+
+## ADR-017: Feature architecture: core shell plus one in-repo workbench plugin (2026-12-15)
+- **Status:** Accepted
+- **Decision:** Shell, theme and layout changes go in core, about 10 files. All Huly-style feature areas go in one plugin, `com.stickypigeon.workbench`.
+  - Server: `workbench/server`, with its own `go.mod` and a replace to `server/public`.
+  - Webapp: workspace `webapp/workbench`.
+  - Each area registers one product in the ProductRail.
+  - Data lives in Postgres `wb_*` tables through `GetMasterDB`, with an embedded migration runner and an advisory lock. Core tables are never touched.
+- **Access:** teamspace = Mattermost team. MVP access is team membership.
+- **Verification:** `.github/workflows/workbench-verify.yml`.
+- **Details:** `docs/plans/phase-3-huly.md` §1.
+
+## ADR-018: ProductRail is the Huly app-bar (2026-12-15)
+- **Status:** Accepted
+- **Decision:**
+  - The upstream `ProductRail` feature flag defaults to true in the fork.
+  - The rail is restyled into Huly's icon app-bar and runs full height.
+  - The global header spans only the main columns.
+  - The user menu moves to the bottom of the rail.
+
+## ADR-019: Sticky Pigeon themes take the Huly palettes (2026-12-15)
+- **Status:** Accepted. Supersedes the colour part of ADR-004.
+- **Decision:** Sticky Pigeon Light and Dark use the Huly palettes in `docs/plans/phase-3-huly.md` §2.
+  - Theme keys stay the same.
+  - Fonts stay DM Sans and Space Mono (user choice).
+  - Main text uses Huly's grey exactly (user choice): dark centerChannelColor `#8a8f98`, light `#3c4149`. Secondary text is derived from it, so it is lower-contrast; accepted.
+
+## ADR-020: Calls and Agents are forked from source and rebranded (2026-12-15)
+- **Status:** Accepted (user choice, for H12 and H14).
+- **Decision:** Fork the source of mattermost-plugin-calls (AGPL-3.0) and mattermost-plugin-agents (Apache-2.0) into Sticky Pigeon repos, rebrand them, and build them ourselves.
+  - Licence notices are kept.
+  - The Calls fork stays AGPL.
+  - Licence gating for group calls is looked at during that wave.

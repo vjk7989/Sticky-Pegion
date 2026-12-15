@@ -86,3 +86,12 @@
 - W3: MF1 fonts (optional) [ ] · MI2 defaultMessages [ ] · MLIT literals [ ] · MIOS2 iOS art [ ]
 - W4: MB1 gate + release APK [ ]
 - Blocked on: ≥15 GB free on G:
+
+## Phase 3: Huly-style Sticky Pigeon (ADR-016; plan: docs/plans/phase-3-huly.md)
+- Research Huly (license EPL-2.0, frozen upstream, stack, palette, feature list) [x]
+- User decision: restyle + re-implement all features in this codebase, no Huly code copied [x]
+- Roadmap + architecture plan → docs/plans/phase-3-huly.md, ADR-017..020; user decisions: keep fonts, Huly grey text, planned order, fork+rebrand Calls/Agents [x]
+- H0 restyle: H0.1 palettes [.] · H0.2 rail default on [ ] · H0.3 rail look [ ] · H0.4 full-height shell [ ] · H0.5 panels/density [ ] · H0.6 user menu on rail [ ]
+- H1 foundation: H1.1 server scaffold [.] · H1.2a webapp workspace [.] · H1.2b webapp entry [ ] · H1.3 bundle/deploy [ ] · H1.4 CI workflow [ ] · H1.5 migration runner [ ] · H1.6 API base [ ]
+- H2 Tracker MVP: H2.1 schema+projects [ ] · H2.2 issues store [ ] · H2.3 project REST [ ] · H2.4 issue REST [ ] · H2.5..H2.10 webapp [ ]
+- H3 Inbox+MetaBrain [ ] · H4 Tracker v2 [ ] · H5 Documents [ ] · H6 Calendar+Planner [ ] · H7 Drive [ ] · H8 Contacts+HR [ ] · H9 CRM [ ] · H10 Recruiting [ ] · H11 Inventory [ ] · H12 Video office (Calls fork) [ ] · H13 Integrations [ ] · H14 AI (Agents fork) [ ]
