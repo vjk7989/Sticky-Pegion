@@ -40,6 +40,7 @@ func newRouter(p *Plugin) *mux.Router {
 	api.HandleFunc("/inbox/read", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkRead)}))
 	api.HandleFunc("/inbox/read_all", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkAllRead)}))
 	api.HandleFunc("/teams/{team_id}/issues/key/{key}", route(map[string]http.HandlerFunc{http.MethodGet: p.withIssues(p.handleGetIssueByKey)}))
+	api.HandleFunc("/teams/{team_id}/issues/assigned", route(map[string]http.HandlerFunc{http.MethodGet: p.handleAssignedIssues}))
 	api.HandleFunc("/teams/{team_id}/issues/search", route(map[string]http.HandlerFunc{http.MethodGet: p.handleSearchIssues}))
 	d := p.withDocs
 	api.HandleFunc("/teams/{team_id}/docs", route(map[string]http.HandlerFunc{http.MethodGet: d(p.handleListDocs)}))
@@ -89,6 +90,22 @@ func newRouter(p *Plugin) *mux.Router {
 	api.HandleFunc("/components/{component_id}", route(map[string]http.HandlerFunc{
 		http.MethodPatch:  m(p.handlePatchComponent),
 		http.MethodDelete: m(p.handleDeleteComponent),
+	}))
+	c := p.withCalendar
+	api.HandleFunc("/teams/{team_id}/calendars", route(map[string]http.HandlerFunc{
+		http.MethodGet:  c(p.handleListCalendars),
+		http.MethodPost: c(p.handleCreateCalendar),
+	}))
+	api.HandleFunc("/calendars/{calendar_id}", route(map[string]http.HandlerFunc{
+		http.MethodPatch:  c(p.handlePatchCalendar),
+		http.MethodDelete: c(p.handleDeleteCalendar),
+	}))
+	api.HandleFunc("/teams/{team_id}/events", route(map[string]http.HandlerFunc{http.MethodGet: c(p.handleListEvents)}))
+	api.HandleFunc("/calendars/{calendar_id}/events", route(map[string]http.HandlerFunc{http.MethodPost: c(p.handleCreateEvent)}))
+	api.HandleFunc("/events/{event_id}", route(map[string]http.HandlerFunc{
+		http.MethodGet:    c(p.handleGetEvent),
+		http.MethodPatch:  c(p.handlePatchEvent),
+		http.MethodDelete: c(p.handleDeleteEvent),
 	}))
 	return router
 }

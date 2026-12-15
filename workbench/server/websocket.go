@@ -17,6 +17,23 @@ func (p *Plugin) publishToTeam(event, teamID string, payload map[string]any) {
 	p.API.PublishWebSocketEvent(event, wirePayload(payload), &model.WebsocketBroadcast{TeamId: teamID})
 }
 
+// publishToTeamExcept is publishToTeam without the listed users, who get a
+// different event instead (so they never see two events for one change).
+func (p *Plugin) publishToTeamExcept(event, teamID string, payload map[string]any, omit []string) {
+	if strings.TrimSpace(teamID) == "" {
+		p.API.LogError("workbench: publishToTeamExcept called without team id", "event", event)
+		return
+	}
+	b := &model.WebsocketBroadcast{TeamId: teamID}
+	if len(omit) > 0 {
+		b.OmitUsers = make(map[string]bool, len(omit))
+		for _, u := range omit {
+			b.OmitUsers[u] = true
+		}
+	}
+	p.API.PublishWebSocketEvent(event, wirePayload(payload), b)
+}
+
 // wirePayload makes the payload safe for the plugin RPC, which gob-encodes it:
 // gob only knows primitives, map[string]any and []any, and an unregistered
 // struct such as *store.Issue fails the encode and corrupts the connection.

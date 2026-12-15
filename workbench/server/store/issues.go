@@ -535,3 +535,54 @@ func metaFK(err error) error {
 	}
 	return err
 }
+
+// AssignedIssue is an issue with its display key (project identifier and number).
+type AssignedIssue struct {
+	Issue
+	Key string `json:"key"`
+}
+
+const maxAssignedIssues = 200
+
+// ListAssignedIssues returns the user's live issues in the team's live
+// projects whose status category is neither completed nor canceled: by
+// priority (urgent first, "no priority" last), then newest update_at, then id.
+// At most 200; never nil.
+func (s *Store) ListAssignedIssues(ctx context.Context, teamID, userID string) ([]*AssignedIssue, error) {
+	if !model.IsValidId(teamID) {
+		return nil, invalid("team_id", "must be a valid id")
+	}
+	if !model.IsValidId(userID) {
+		return nil, invalid("user_id", "must be a valid id")
+	}
+	rows, err := s.db.QueryContext(ctx, `SELECT `+issueCols+`, p.identifier || '-' || i.number::text
+		FROM wb_issues i
+		JOIN wb_projects p ON p.id = i.project_id
+		JOIN wb_statuses st ON st.id = i.status_id
+		WHERE p.team_id = $1 AND p.delete_at = 0 AND i.delete_at = 0 AND i.assignee_id = $2
+		AND st.category NOT IN ('completed', 'canceled')
+		ORDER BY (CASE WHEN i.priority = 0 THEN 5 ELSE i.priority END), i.update_at DESC, i.id
+		LIMIT $3`, teamID, userID, maxAssignedIssues)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []*AssignedIssue{}
+	for rows.Next() {
+		var key string
+		i, err := scanIssue(withExtra{rows, []any{&key}})
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, &AssignedIssue{Issue: *i, Key: key})
+	}
+	return out, rows.Err()
+}
+
+// withExtra lets scanIssue read the columns after the issue columns too.
+type withExtra struct {
+	rows  *sql.Rows
+	extra []any
+}
+
+func (w withExtra) Scan(dest ...any) error { return w.rows.Scan(append(dest, w.extra...)...) }

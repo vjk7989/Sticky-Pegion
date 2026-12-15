@@ -40,6 +40,15 @@ type Plugin struct {
 	// docInbox adds inbox items for doc and doc comment mentions.
 	docInbox docInboxStore
 
+	// eventInbox adds inbox items for event invitations and changes.
+	eventInbox eventInboxStore
+
+	// calendar serves calendars and events.
+	calendar calendarStore
+
+	// assigned serves the planner's assigned-issues list.
+	assigned assignedStore
+
 	// search serves issue search.
 	search searchStore
 }
@@ -69,7 +78,7 @@ func (p *Plugin) migrateDB() error {
 	if err := st.Migrate(context.Background()); err != nil {
 		return err
 	}
-	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox = st, st, st, st, st, st, st, st, st, st, st
+	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox = st, st, st, st, st, st, st, st, st, st, st, st, st, st
 	return nil
 }
 
