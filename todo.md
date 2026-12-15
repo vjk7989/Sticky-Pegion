@@ -113,7 +113,7 @@
 
 ### 3b.1 Branding + pigeon loader
 - 3b.1.1 noscript text [.] edge tests green
-- 3b.1.2a footer source (en.json + desktop page) [.] CI: email test path bug (stat /i18n), fix round 1
+- 3b.1.2a footer source (en.json + desktop page) [.] test path fixed; CI re-run on ci/3b1-footer
 - 3b.1.2b footer locales via rebrand_text.py [.] fix done, pytest 327 green; server tests on CI ci/3b1-footer
 - 3b.1.3 pigeon design (Fable) [x]
 - 3b.1.4 PigeonLoader component [x]
@@ -122,7 +122,8 @@
 - 3b.1.7 apng removal [x]
 - 3b.1.8a host export PigeonLoader [x]
 - 3b.1.8b workbench loading [x]
-- 3b.1.9 onboarding media + notification/PWA icon check [.] Fable reviewing
+- 3b.1.9 onboarding media + notification/PWA icon check [x]
+- 3b.1.9f TourTip step-dot key on inner <a> (React key warning; pre-existing, found by 3b.1.9 tests) [ ]
 
 ### 3b.2 Tokens + font
 - 3b.2.1 token source + generator [x]

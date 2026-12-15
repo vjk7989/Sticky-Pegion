@@ -439,7 +439,7 @@ if (DEV) {
     });
 
     // Optimize images in production builds.
-    // GIFs are excluded from sharp: animated GIFs (e.g. Customize-Your-Experience.gif)
+    // GIFs are excluded from sharp: animated GIFs
     // lose frames or grow in size when re-encoded by sharp.
     config.optimization = {
         ...config.optimization,

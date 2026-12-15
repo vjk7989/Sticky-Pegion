@@ -6,8 +6,6 @@ import {FormattedMessage} from 'react-intl';
 
 import {useMeasurePunchouts} from '@mattermost/components';
 
-import CustomImg from 'images/Customize-Your-Experience.gif';
-
 import OnboardingTourTip from './onboarding_tour_tip';
 
 const translate = {x: -56, y: 4};
@@ -35,7 +33,6 @@ export const CustomizeYourExperienceTour = () => {
         <OnboardingTourTip
             title={title}
             screen={screen}
-            imageURL={CustomImg}
             placement='bottom-start'
             pulsatingDotPlacement='right-end'
             pulsatingDotTranslate={translate}
