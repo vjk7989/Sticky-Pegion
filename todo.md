@@ -95,6 +95,11 @@
 - H1 foundation [x]: H1.1 server scaffold [x] · H1.2a webapp workspace [x] · H1.2b webapp entry (62 tests, team-scoped) [x] · H1.3 bundle/deploy (31 tests, 1 fix round) [x] · H1.4 CI workflow (green, proven red on failure) [x] · H1.5 migration runner (1 fix round) [x] · H1.6 API base (124 server tests) [x]
 - H2 Tracker MVP: H2.1 schema+projects [x] · H2.2 issues store [x] · H2.3 project REST [x] · H2.4 issue REST [x] · H2.5 webapp client+state [x] · H2.6 navigator+project create [x] · H2.7 issue list [x] · H2.8 issue aside [x] · H2.9 board [x] · H2.10 reconnect resync [x]
 - H3 Inbox+MetaBrain [x] · H4 Tracker v2 (plan §7, ADR-024..026) [x] · H5 Documents (ADR-027..034) [x] · H6 Calendar+Planner (plan §9, ADR-035..042) [x] · H7 Drive [ ] · H8 Contacts+HR [ ] · H9 CRM [ ] · H10 Recruiting [ ] · H11 Inventory [ ] · H12 Video office (Calls fork) [ ] · H13 Integrations [ ] · H14 AI (Agents fork) [ ]
+- H15 Time reports (ADR-051) [ ]
+- H16 Test management [ ]
+- H17 Controlled documents / QMS [ ]
+- H18 Custom cards + processes [ ]
+- H19 Surveys/polls + screen recorder (recorder with H12) [ ]
 - H3 Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store [x] · H3.2 inbox/activity store [x] · H3.3 post hooks + publishToUser [x] · H3.4 inbox/backlinks API [x] · H3.5 tracker activity + description refs [x] · H3.6 client+types [x] · H3.7 inbox store+ws [x] · H3.8 inbox UI+product [x] · H3.9 tracker deep link [x] · H3.10 chat linkify [x] · H3.11 aside backlinks [x] · H3.12 activity kind on inbox items [x]
 - H4 Tracker v2 (ADR-024..026; plan §7): H4.1 migration 000003 + meta store [x] · H4.2 issue fields + labels store [x] · H4.3 search store [x] · H4.4 meta REST + events [x] · H4.5 issue REST fields + search route [x] · H4.6 types + client [x] · H4.7 store meta + ws [x] · H4.8 filters [x] · H4.9 table view [x] · H4.12 search box [x] · H4.10 aside pickers [x] · H4.11 meta manager [x]
 - H5 Documents MVP (ADR-027..034; plan §8): H5.1 ProseMirror validation + text extraction [x] · H5.2 migration 000004 + teamspace/doc store [x] · H5.3 comments/stars/backlinks/search store [x] · H5.4 refs + inbox accept docs [x] · H5.5 teamspace + doc REST + events [x] · H5.6 comment/star/version/backlink/search routes [x] · H5.7 doc refs + mentions [x] · H5.8 types + client [x] · H5.13 doc items in inbox + backlinks [x] · H5.9 docs_store + ws [x] · H5.10 editor [x] · H5.11 aside [x] · H5.12 DocsMain + navigator + product [x]
@@ -147,6 +152,6 @@
 - 3b.3.8 Font Awesome masks [x]
 - check_icu.test.js "cannot read: EACCES" fails on Windows only (chmod ignored); pre-existing, not Phase 3b [ ]
 
-### 3b.4 Restyle (~29 sub-tasks, planned after 3b.2/3b.3) [ ]
+### 3b.4 Restyle (~29 sub-tasks, planned after 3b.2/3b.3) [.] detailed plan being written (lean-planner)
 ### 3b.5 Workbench alignment (~8 sub-tasks) [ ]
-### 3b.6 Roadmap: add H15-H19 to phase-3-huly.md [ ]
+### 3b.6 Roadmap: add H15-H19 to phase-3-huly.md [x]

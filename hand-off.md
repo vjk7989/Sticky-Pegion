@@ -1,6 +1,6 @@
 # hand-off
 
-_Last updated: 2026-12-15 (night). Phase 1 done; Phase 3 waves H0-H6 done; H7 next. Plan `docs/plans/phase-3-huly.md`, ADR-016..042._
+_Last updated: 2026-12-16. Phase 1 done; Phase 3 H0-H6 done; **Phase 3b (Huly design system) in progress**: 3b.1-3b.3 done except visual review 3b.3.6; 3b.4/3b.5 being planned. Plans: `docs/plans/phase-3-huly.md`, `docs/plans/phase-3b-design-system.md`, context `docs/phases/3b/CONTEXT.md`. ADR-016..052._
 
 ## State
 - Repos (fresh history, public):
@@ -21,6 +21,14 @@ _Last updated: 2026-12-15 (night). Phase 1 done; Phase 3 waves H0-H6 done; H7 ne
   - i18n gates (ICU, glossary, server verify) show 0 new errors vs the root commit afd460b1.
   - 326 branding tests pass.
   - The fork-verify branch job is green for the server packages app, app/email, app/platform, web, api4, healthcheck and public/model.
+
+## Phase 3b status (2026-12-16)
+- **Method (ADR-052, GSD):** discuss (CONTEXT.md) -> plan (Opus planner + Opus review) -> execute (Sonnet lean-developer, <=5 files) -> Opus lean-test-writer edge tests -> Haiku lean-test-runner -> commit green only. At most 2 extra Opus agents at once. Fable only for visual judgement.
+- **Done and pushed:** branding leftovers + legal line "(c) {year} Sticky Pigeon" (3b.1.1-1.2, 1.9), pigeon loader everywhere (3b.1.4-1.8), tokens `--sp-*` + `data-sp-theme` + Huly palettes (3b.2.x), IBM Plex fonts + sweep (3b.2.7-2.8), Lucide icon set + generator (3b.3.1-3.3), wire-in (3b.3.4, e794a80b), no compass codepoints (3b.3.5), icon colour via `color` not `fill` + changeCss guard/lookup fix + two unresolved `v()` colours (3b.3.7, e794a80b), Font Awesome as masks (3b.3.8, 2699bb4a).
+- **In flight:** lean-planner writing the 3b.4 restyle + 3b.5 workbench sub-task plan (to be saved as `docs/plans/phase-3b-restyle.md`, then a second Opus review); developer adding H15-H19 to `phase-3-huly.md` (3b.6).
+- **Blocked on disk:** 3b.3.6 Fable visual review (needs a fresh preview build; G: ~2 GB free). Include the channel-header favourite star (now an outline) and plugin screens.
+- **Open user decisions:** dark mention badge contrast 3.21:1, light secondary text 4.17:1, unread favicon badge indigo vs Huly blue, PWA theme_color; H6 single-occurrence cancel notices and moving events between calendars.
+- **Gotchas:** tests must not read git history (CI clones shallow; use committed fixtures). `changeCss` selectors must use the browser-serialised form (`[fill="none"]`). Masked hand-written `::before` need forced-colors + print rules and `display`. Plain declarations go above nested `@media` (Sass mixed-decls). Known local-only failures: floating_timestamp / post_list (IST), check_icu EACCES (Windows chmod).
 
 ## Phase 3 status (2026-12-15 night: H0-H6 done)
 - **Done waves:** H0 restyle (Huly palettes, app-bar shell), H1 plugin scaffold, H2 Tracker MVP, H3 Inbox + MetaBrain, H4 Tracker v2, H5 Documents MVP (ADR-027..034), **H6 Calendar + Planner** (ADR-035..042).

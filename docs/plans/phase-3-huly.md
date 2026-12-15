@@ -80,6 +80,11 @@ ADR-016 (user decision): restyle Sticky Pigeon to Huly's look and re-implement a
 | H12 | Virtual office / video | M | H0 | Calls enabled, rooms = persistent channels + room map | recordings |
 | H13 | Integrations | XL | H4, H9 | GitHub two-way issue sync, Telegram notifications | Gmail |
 | H14 | AI assistant | S/M | H0 | Agents plugin, provider-agnostic | workbench tools |
+| H15 | Time reports | M | H2, H4 | goal: track estimates vs time spent; entities: estimate, time report; issue estimate field, log time on issue, per-user and per-project report | decided at wave planning |
+| H16 | Test management | L | H2, H4 | goal: manage QA in the tracker; entities: test suite, test case, test run, result; results link to issues | decided at wave planning |
+| H17 | Controlled documents / QMS | L/XL | H5 | goal: regulated docs with approval; entities: controlled document, effective version, sign-off, training record; approval workflow, effective versions | decided at wave planning |
+| H18 | Custom cards + processes | XL | H1, H5 | goal: user-defined records and automation; entities: card type, card, process, step; define type and fields, simple workflow automation | decided at wave planning |
+| H19 | Surveys/polls + recorder | M | H0, H12 | goal: collect feedback and capture screens; entities: survey, question, response; build and answer survey, results view; screen/video recorder rides on H12 video office | decided at wave planning |
 
 ## 4. Detailed sub-tasks (H0, H1, start of H2)
 Lanes: A core/shell, B plugin API, C store/webapp/build.
