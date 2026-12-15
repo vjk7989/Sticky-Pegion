@@ -3,15 +3,26 @@
 
 import React from 'react';
 
+import {listProjects} from './client';
 import TrackerMain, {setHostStore} from './components/tracker_main';
+import {linkifyIssueKeys} from './linkify';
 import {pluginId} from './manifest';
-import {wsHandlers} from './store';
+import {dispatch, getState, resync, wsHandlers} from './store';
 
 type HostStore = Parameters<typeof setHostStore>[0];
+
+type HostEntities = {
+    entities?: {
+        teams?: {currentTeamId?: string; teams?: Record<string, {name?: string}>};
+        channels?: {channels?: Record<string, {team_id?: string}>};
+    };
+};
 
 type Registry = {
     registerProduct(...args: unknown[]): string;
     registerWebSocketEventHandler?(event: string, handler: (msg: {data?: unknown}) => void): void;
+    registerReconnectHandler?(handler: () => void): void;
+    registerMessageWillFormatHook?(hook: (post: unknown, message: string) => string): void;
 };
 
 const TrackerIcon = () => <i className='icon icon-checkbox-multiple-marked-outline'/>;
@@ -36,6 +47,34 @@ export class Plugin {
         for (const [event, handler] of Object.entries(wsHandlers)) {
             registry.registerWebSocketEventHandler?.(event, handler);
         }
+        const currentTeamId = () => (store?.getState() as {entities?: {teams?: {currentTeamId?: string}}} | undefined)?.entities?.teams?.currentTeamId ?? '';
+        const requested = new Set<string>();
+        registry.registerMessageWillFormatHook?.((post, message) => {
+            try {
+                const entities = (store?.getState() as HostEntities | undefined)?.entities;
+
+                // The post's own team (via its channel); DMs, GMs and unknown channels fall back to the current team.
+                const channelId = (post as {channel_id?: string} | null | undefined)?.channel_id;
+                const teamId = (channelId && entities?.channels?.channels?.[channelId]?.team_id) || entities?.teams?.currentTeamId;
+                const teamName = teamId ? entities?.teams?.teams?.[teamId]?.name : undefined;
+                if (!teamId || !teamName) {
+                    return message;
+                }
+                const identifiers = new Set(getState().projects.filter((p) => p.team_id === teamId && !p.delete_at).map((p) => p.identifier));
+                if (identifiers.size === 0) {
+                    // Load the team's projects once; messages already rendered stay unlinked.
+                    if (!requested.has(teamId)) {
+                        requested.add(teamId);
+                        listProjects(teamId).then((projects) => dispatch({type: 'projectsLoaded', projects})).catch(() => requested.delete(teamId));
+                    }
+                    return message;
+                }
+                return linkifyIssueKeys(message, identifiers, teamName);
+            } catch {
+                return message;
+            }
+        });
+        registry.registerReconnectHandler?.(() => resync(currentTeamId(), currentTeamId));
     }
 
     uninitialize() {}

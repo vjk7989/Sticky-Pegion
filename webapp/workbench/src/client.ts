@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Issue, IssueFilter, IssuePatch, NewIssue, NewProject, Project, Status} from './types';
+import type {Backlink, InboxPage, Issue, IssueFilter, IssuePatch, NewIssue, NewProject, Project, Status} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -89,3 +89,11 @@ export const patchIssue = (id: string, p: IssuePatch) => request<Issue>('PATCH',
 export const deleteIssue = (id: string) => request<void>('DELETE', `/issues/${enc(id)}`);
 
 export const getIssueByKey = (teamId: string, key: string) => request<Issue>('GET', `/teams/${enc(teamId)}/issues/key/${enc(key)}`);
+
+export const listInbox = (page?: number, perPage?: number) => request<InboxPage>('GET', `/inbox${query({page, per_page: perPage})}`);
+
+export const markInboxRead = (ids: string[]) => (ids.length === 0 ? Promise.resolve() : request<void>('POST', '/inbox/read', {ids}));
+
+export const markAllInboxRead = () => request<void>('POST', '/inbox/read_all');
+
+export const getBacklinks = (issueId: string) => request<Backlink[]>('GET', `/issues/${enc(issueId)}/backlinks`);

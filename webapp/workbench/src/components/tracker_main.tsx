@@ -9,8 +9,9 @@ import IssueBoard from './issue_board';
 import IssueList from './issue_list';
 import ProjectNav from './project_nav';
 
-import {listProjects} from '../client';
+import {ApiError, getIssueByKey, listProjects} from '../client';
 import {dispatch, useTrackerState} from '../store';
+import type {Issue} from '../types';
 
 type HostStore = {
     getState(): unknown;
@@ -52,6 +53,7 @@ const styles = {
     views: {display: 'flex', gap: 4, margin: '8px 0'},
     viewButton: {padding: '4px 12px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', cursor: 'pointer'},
     viewActive: {background: 'var(--sidebar-text-hover-bg)', fontWeight: 600},
+    dismiss: {marginLeft: 8, border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer'},
     primary: {marginTop: 12, padding: '8px 14px', border: 'none', borderRadius: 4, background: 'var(--button-bg)', color: 'var(--button-color)', cursor: 'pointer'},
 } satisfies Record<string, React.CSSProperties>;
 
@@ -67,6 +69,23 @@ function readView(projectId: string): View {
     }
 }
 
+const ISSUE_KEY = /^[A-Z]{2,5}-[1-9][0-9]{0,17}$/;
+
+type BrowserHistory = {listen(cb: () => void): (() => void) | void};
+
+// Subscribes to client-side navigation: the host's history when exposed, else popstate.
+function listenNavigation(cb: () => void): () => void {
+    const history = (window as unknown as {WebappUtils?: {browserHistory?: BrowserHistory}}).WebappUtils?.browserHistory;
+    if (typeof history?.listen === 'function') {
+        const unlisten = history.listen(cb);
+        return typeof unlisten === 'function' ? unlisten : () => {};
+    }
+    window.addEventListener('popstate', cb);
+    return () => window.removeEventListener('popstate', cb);
+}
+
+const urlKey = () => new URLSearchParams(window.location.search).get('issue') ?? '';
+
 const TrackerMain = () => {
     const teamId = useCurrentTeamId();
     const currentUserId = useCurrentUserId();
@@ -78,12 +97,19 @@ const TrackerMain = () => {
     const [creating, setCreating] = useState(false);
     const openerRef = useRef<HTMLElement | null>(null);
     const [loadError, setLoadError] = useState('');
+    const [linkError, setLinkError] = useState('');
+    const [projectsReady, setProjectsReady] = useState(false);
+
+    // A deep-link lookup is pending (or its result is waiting for the projects): do not auto-select a project.
+    const [linkPending, setLinkPending] = useState(() => ISSUE_KEY.test(urlKey()));
+    const [linkTarget, setLinkTarget] = useState<{issue: Issue; key: string} | null>(null);
 
     useEffect(() => {
         setCreating(false);
         setSelectedId(null);
         setIssueId(null);
         setLoadError('');
+        setProjectsReady(false);
         if (!teamId) {
             return undefined;
         }
@@ -91,16 +117,74 @@ const TrackerMain = () => {
         listProjects(teamId).then((loaded) => {
             if (!cancelled) {
                 dispatch({type: 'projectsLoaded', projects: loaded});
+                setProjectsReady(true);
             }
         }).catch((err: Error) => {
             if (!cancelled) {
                 setLoadError(err.message);
+                setProjectsReady(true);
             }
         });
         return () => {
             cancelled = true;
         };
     }, [teamId]);
+
+    // Deep link: ?issue=KEY opens that issue's aside. A malformed key is ignored.
+    useEffect(() => {
+        setLinkError('');
+        setLinkTarget(null);
+        if (!teamId) {
+            setLinkPending(false);
+            return undefined;
+        }
+        let latest = 0;
+        const open = () => {
+            latest += 1; // every navigation supersedes an in-flight lookup
+            const mine = latest;
+            const key = urlKey();
+            if (!ISSUE_KEY.test(key)) {
+                setLinkPending(false);
+                setLinkTarget(null);
+                return;
+            }
+            setLinkPending(true);
+            getIssueByKey(teamId, key).then((issue) => {
+                if (mine === latest) {
+                    setLinkError('');
+                    setLinkTarget({issue, key});
+                }
+            }).catch((err: Error) => {
+                if (mine === latest) {
+                    setLinkPending(false);
+                    setLinkError(err instanceof ApiError && err.status === 404 ? `Issue ${key} not found` : err.message);
+                }
+            });
+        };
+        open();
+        const stop = listenNavigation(open);
+        return () => {
+            latest += 1;
+            stop();
+        };
+    }, [teamId]);
+
+    // Apply a looked-up issue once the team's projects are known, using the issue's own project.
+    useEffect(() => {
+        if (!linkTarget || !projectsReady) {
+            return;
+        }
+        const {issue, key} = linkTarget;
+        setLinkTarget(null);
+        setLinkPending(false);
+        if (!projects.some((p) => p.id === issue.project_id)) {
+            setLinkError(`Issue ${key} is in a project that isn't available`);
+            return;
+        }
+        dispatch({type: 'issueUpserted', issue});
+        setSelectedId(issue.project_id);
+        setIssueId(issue.id);
+    }, [linkTarget, projectsReady, projects]);
 
     const openCreate = () => {
         openerRef.current = document.activeElement as HTMLElement | null;
@@ -117,7 +201,7 @@ const TrackerMain = () => {
         setIssueId(null);
     };
 
-    const selected = projects.find((p) => p.id === selectedId) ?? projects[0] ?? null;
+    const selected = linkPending ? null : (projects.find((p) => p.id === selectedId) ?? projects[0] ?? null);
     const view = selected ? (views[selected.id] ?? readView(selected.id)) : 'list';
     const setView = (v: View) => {
         if (!selected) {
@@ -141,6 +225,20 @@ const TrackerMain = () => {
             />
             <main style={styles.main}>
                 {loadError && <div role='alert'>{loadError}</div>}
+                {linkPending && !selected && <p style={styles.muted}>{'Opening issue…'}</p>}
+                {linkError && (
+                    <div role='alert'>
+                        {linkError}
+                        <button
+                            type='button'
+                            aria-label='Dismiss'
+                            style={styles.dismiss}
+                            onClick={() => setLinkError('')}
+                        >
+                            {'×'}
+                        </button>
+                    </div>
+                )}
                 {selected ? (
                     <>
                         <h2>
@@ -179,7 +277,7 @@ const TrackerMain = () => {
                             />
                         )}
                     </>
-                ) : (
+                ) : !linkPending && (
                     <>
                         <h2>{'Create your first project'}</h2>
                         <p style={styles.muted}>{'Projects hold the issues your team tracks.'}</p>

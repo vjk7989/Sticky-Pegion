@@ -63,3 +63,27 @@ export type IssueFilter = {
     page?: number;
     per_page?: number;
 };
+
+export type InboxItem = {
+    id: string;
+    user_id: string;
+    kind: 'mention' | 'reply' | 'issue';
+    team_id: string;
+    channel_id: string;
+    post_id: string;
+    root_id: string;
+    activity_id: string;
+    actor_id: string;
+    snippet: string;
+    create_at: number;
+    read_at: number;
+    issue_key?: string;
+    issue_title?: string;
+    changes?: unknown;
+};
+
+export type InboxPage = {items: InboxItem[]; unread_count: number};
+
+export type Backlink =
+    | {kind: 'post'; post_id: string; channel_id: string; team_id: string; snippet: string; create_at: number} |
+    {kind: 'issue'; issue_id: string; key: string; title: string; create_at: number};
