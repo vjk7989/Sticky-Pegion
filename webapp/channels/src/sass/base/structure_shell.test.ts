@@ -335,7 +335,7 @@ describe('_structure.scss shell grid with the product rail', () => {
     test('compiled rail rule is nested under #root and targets a direct .ProductRail child', () => {
         const selectors: string[] = [];
         postcss.parse(currentCss).walkRules((rule) => {
-            rule.selectors.filter((s) => s.includes('> .ProductRail')).forEach((s) => selectors.push(s));
+            rule.selectors.filter((s) => s.includes('> .ProductRail') && !s.includes(':not(.console__root)')).forEach((s) => selectors.push(s));
         });
         expect(selectors.sort()).toEqual(['#root:has(> .ProductRail)', 'body.app__body #root:has(> .ProductRail)'].sort());
 

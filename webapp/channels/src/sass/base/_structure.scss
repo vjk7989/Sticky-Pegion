@@ -331,6 +331,71 @@ body.app__body #root {
             transition: none;
         }
     }
+
+    // Huly panels with the app bar shown: the channel sidebar, the center and the right-hand side are
+    // cards, 8px apart and inset 8px from the window edge, on the backdrop that the rail and the header
+    // also sit on. Last in #root so it wins ties with the rules above. Mobile keeps its single panel and
+    // the System Console keeps its own layout.
+    &:has(> .ProductRail):not(.console__root) {
+        @media screen and (min-width: 769px) {
+            .main-wrapper {
+                border: none;
+                margin: 0 8px 8px 0;
+                background-color: transparent;
+                border-radius: 0;
+            }
+
+            #SidebarContainer,
+            #channel_view,
+            .product-wrapper,
+            #sidebar-right {
+                border: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
+                border-radius: var(--radius-m);
+            }
+
+            #channel_view,
+            #sidebar-right {
+                overflow: hidden;
+            }
+
+            #SidebarContainer {
+                margin-right: 8px;
+            }
+
+            #channel_view,
+            .product-wrapper {
+                background-color: var(--center-channel-bg);
+            }
+
+            &.rhs-open .sidebar--right--width-holder {
+                margin-left: 8px;
+            }
+
+            // Denser sidebar: 28px rows of 13px text, and 28px section headers of 11px capitals.
+            #SidebarContainer .SidebarChannel {
+                height: 28px;
+            }
+
+            #SidebarContainer .SidebarChannel .SidebarLink {
+                height: 28px;
+                padding-bottom: 4px;
+                padding-top: 4px;
+                font-size: 13px;
+            }
+
+            #SidebarContainer .SidebarChannelGroup .SidebarChannelGroupHeader,
+            #SidebarContainer .SidebarChannelGroupHeader_groupButton {
+                height: 28px;
+                font-size: 11px;
+            }
+        }
+
+        @media screen and (min-width: 769px) and (max-width: 1200px) {
+            &.rhs-open-expanded #sidebar-right {
+                border-radius: var(--radius-m);
+            }
+        }
+    }
 }
 
 /* stylelint-enable -- grid-template indentation */
