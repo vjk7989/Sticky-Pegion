@@ -6,7 +6,7 @@ import type React from 'react';
 import {Preferences} from 'mattermost-redux/constants';
 
 import Constants, {FileTypes} from './constants';
-import {applyTheme, copyToClipboard, getFileType, getSuggestionBoxAlgn, makeIsEligibleForClick} from './utils';
+import {applyTheme, applyThemeStyles, copyToClipboard, getFileType, getSuggestionBoxAlgn, makeIsEligibleForClick} from './utils';
 
 describe('Utils.getFileType', () => {
     test('should identify image files by extension', () => {
@@ -520,6 +520,39 @@ describe('Utils.applyTheme code theme', () => {
 
         expect(link().getAttribute('href')).toBe('/static/monokai.css');
         expect(code).toBeVisible();
+    });
+});
+
+describe('Utils.applyThemeStyles data-sp-theme', () => {
+    const spTheme = () => document.documentElement.dataset.spTheme;
+    const customLight = {...Preferences.THEMES.sticky_pigeon_light, type: 'custom'};
+    const customDark = {...Preferences.THEMES.sticky_pigeon_dark, type: 'custom'};
+
+    test('built-in themes', () => {
+        applyThemeStyles(Preferences.THEMES.sticky_pigeon_dark);
+        expect(spTheme()).toBe('dark');
+        applyThemeStyles(Preferences.THEMES.sticky_pigeon_light);
+        expect(spTheme()).toBe('light');
+    });
+
+    test('legacy built-in type names map to the preset', () => {
+        applyThemeStyles({...Preferences.THEMES.sticky_pigeon_dark, type: 'Onyx'});
+        expect(spTheme()).toBe('dark');
+    });
+
+    test('custom themes', () => {
+        applyThemeStyles(customDark);
+        expect(spTheme()).toBe('custom-dark');
+        applyThemeStyles(customLight);
+        expect(spTheme()).toBe('custom-light');
+    });
+
+    test('switching between built-in and custom updates the attribute', () => {
+        applyThemeStyles(Preferences.THEMES.sticky_pigeon_dark);
+        applyThemeStyles(customDark);
+        expect(spTheme()).toBe('custom-dark');
+        applyThemeStyles(Preferences.THEMES.sticky_pigeon_light);
+        expect(spTheme()).toBe('light');
     });
 });
 

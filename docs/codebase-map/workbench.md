@@ -89,3 +89,5 @@ the websocket handlers, and reloads stores on reconnect.
   (store tests need the local `workbench_test` DB). `-race` runs only in CI.
 - Webapp: `cd webapp/workbench && npx jest && npx tsc --noEmit && npx webpack --mode production`, then
   `npm run check -w workbench` from `webapp/`. Workbench sources must use LF line endings.
+
+See also: [design system](../design-system.md) (tokens, themes, fonts, icons).

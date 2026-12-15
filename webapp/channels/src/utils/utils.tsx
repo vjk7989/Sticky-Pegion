@@ -28,6 +28,7 @@ import {
 import {getPost as getPostAction} from 'mattermost-redux/actions/posts';
 import {getTeamByName as getTeamByNameAction} from 'mattermost-redux/actions/teams';
 import {Client4} from 'mattermost-redux/client';
+import {Preferences} from 'mattermost-redux/constants';
 import {
     getChannel,
     getChannelsNameMapInTeam,
@@ -42,7 +43,7 @@ import {
     isTeamSameWithCurrentTeam,
 } from 'mattermost-redux/selectors/entities/teams';
 import {getCurrentUser, getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
-import {blendColors, changeOpacity} from 'mattermost-redux/utils/theme_utils';
+import {blendColors, changeOpacity, isDarkTheme, setThemeDefaults} from 'mattermost-redux/utils/theme_utils';
 import {displayUsername} from 'mattermost-redux/utils/user_utils';
 
 import {searchForTerm} from 'actions/post_actions';
@@ -366,6 +367,10 @@ export function updateDesktopTheme(theme: Theme, isUsingSystemTheme: boolean) {
 
 // A local preview must not change the Desktop app's native appearance.
 export function applyThemeStyles(theme: Theme) {
+    const builtIn = Object.values(Preferences.THEMES).includes(setThemeDefaults(theme));
+    const mode = isDarkTheme(theme) ? 'dark' : 'light';
+    document.documentElement.dataset.spTheme = builtIn ? mode : `custom-${mode}`;
+
     if (theme.centerChannelColor) {
         changeCss('.app__body .markdown__table tbody tr:nth-child(2n)', 'background:' + changeOpacity(theme.centerChannelColor, 0.07));
         changeCss('.app__body .channel-header__info .header-dropdown__icon', 'color:' + changeOpacity(theme.centerChannelColor, 0.75));

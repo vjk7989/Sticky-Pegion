@@ -126,10 +126,10 @@
 
 ### 3b.2 Tokens + font
 - 3b.2.1 token source + generator [x]
-- 3b.2.2 data-sp-theme in applyThemeStyles [.] 45 edge tests; 2 re-pinned (pre-existing throw)
+- 3b.2.2 data-sp-theme in applyThemeStyles [x]
 - 3b.2.3 theme values (ADR-044) [.] done; edge tests being written
 - 3b.2.5 compass-ui bridge [x]
-- 3b.2.6 design-system doc [.] done; commits with 3b.2.2
+- 3b.2.6 design-system doc [x]
 - 3b.2.7 IBM Plex fonts [.] 81 edge tests green; commits with 3b.2.8
 - 3b.2.8 font literal sweep [.] tree clean; 9 script edge bugs, fix round 1
 
