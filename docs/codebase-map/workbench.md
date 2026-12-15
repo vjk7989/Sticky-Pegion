@@ -27,7 +27,9 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_projects.go` | Projects; `writeStoreError` (ErrInvalid 400, ErrNotFound 404, ErrConflict/ErrRetry 409, else 500), `teamAccess` |
 | `api_issues.go`, `api_meta.go`, `api_search.go` | Tracker issues, labels/milestones/components, issue search; `decodeBody`/`decodeBodyLimit` |
 | `api_docs.go`, `api_doc_extras.go` | Documents: teamspaces and docs (1 MiB bodies, `base_version`), comments, stars, versions, backlinks, search |
-| `api_inbox.go` | Inbox list and mark-read |
+| `api_inbox.go` | Inbox list and mark-read; `teamScopedKinds` (issue, doc, event use the team check, the rest the channel check) |
+| `api_calendar.go` | Calendars and events (ADR-035..039): `calendarStore` interface (503 via `withCalendar`), edit rights (team calendar: any member; personal: owner only), private-event visibility, `eventAudience` + `publishEventUpdate` (team event to the team, private to owner/creator/participants one by one; removed users get `calendar_event_deleted`), `issue_id` must be a same-team issue |
+| `calendar_notify.go` | Event invitations (ADR-041): `eventNotices` (create: invited; patch: added invited, removed cancelled, staying participants updated only for time, rrule, location or title changes; delete: cancelled), `notifyEventParticipants` skips the actor, bots, deactivated users and non-members, then `AddEventItems` and an `inbox_item` websocket event per recipient; failures are logged only |
 | `hooks.go` | Post hooks: `@mention` parsing (`parseMentions`), issue-key refs from posts (ADR-023) |
 | `docs_notify.go` | Doc saves and comments: issue refs into `wb_refs`, new `@mentions` into the inbox (ADR-032/033) |
 | `websocket.go` | `wirePayload`, `publishToTeam`, `publishToUser` |
@@ -40,7 +42,9 @@ Store (`workbench/server/store`):
 | `store.go`, `migrate.go` | Connection, error values (`ErrInvalid`, `ErrNotFound`, `ErrConflict`, `ErrRetry`), migration runner |
 | `projects.go`, `issues.go`, `meta.go`, `search.go` | Tracker (`wb_projects`, `wb_issues`, labels, milestones, components) |
 | `refs.go` | `wb_refs` (post, issue and doc sources → issues), `ParseIssueKeys`, backlinks |
-| `inbox.go` | `wb_inbox` (mention, reply, issue and doc items) |
+| `inbox.go` | `wb_inbox` (mention, reply, issue, doc and event items; `AddEventItems` keeps the activity kind in `snippet`, `ListInbox` joins the event title and start) |
+| `rrule.go` | RRULE subset (`ParseRRule`, `SeriesEnd`, `Expand`, `ValidEventTZ`), wall-clock stepping in the event zone |
+| `calendars.go`, `events.go` | `wb_calendars` (team and personal), `wb_events` and participants; range listing expands series, earliest `limit` occurrences win |
 | `docs.go` | `wb_teamspaces`, `wb_docs`, `wb_doc_versions`, `wb_doc_links`; tree, versioning, snapshots |
 | `doc_text.go` | ProseMirror validation and text extraction (`ExtractDoc`: text, ref_text, linked doc ids) |
 | `doc_comments.go`, `doc_search.go` | Comments, stars, doc backlinks; doc search |
@@ -49,7 +53,7 @@ Migrations are append-only: never edit a committed `00000N` file; add the next n
 
 ## Webapp (`webapp/workbench/src`)
 
-`index.tsx` registers three products (Tracker `/tracker`, Documents `/docs`, Inbox `/inbox`) and
+`index.tsx` registers five products (Tracker `/tracker`, Documents `/docs`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`) and
 the websocket handlers, and reloads stores on reconnect.
 
 | File | Role |
@@ -59,11 +63,17 @@ the websocket handlers, and reloads stores on reconnect.
 | `store.ts`, `filters.ts` | Tracker state and websocket handlers; URL-backed filters |
 | `docs_store.ts` | Documents state: teamspaces, doc metas, stars, comments; team-epoch guards, tombstones, recent docs |
 | `inbox_store.ts` | Inbox state |
+| `calendar_store.ts` | Calendar state: calendars, events and occurrences of the loaded range, hidden set (localStorage); team-epoch guards, tombstones, optimistic event patch, websocket handlers |
+| `calendar_layout.ts`, `tz.ts` | Pure layout (week days, month grid, day segments, overlap columns, snap, month chips) and zone math on native `Intl` |
+| `event_form.ts` | Event dialog model: RRULE build/parse (ADR-038 subset), form state, validation, edit diff |
 | `components/tracker_main.tsx` + `issue_*`, `meta_*`, `project_nav`, `filter_bar` | Tracker UI |
 | `components/docs_main.tsx`, `docs_nav.tsx` | Documents product: navigator tree, search, starred, recent, restore |
 | `components/doc_editor.tsx`, `doc_link_picker.tsx` | TipTap editor, autosave on per-doc sessions, conflict banner, link picker |
 | `components/doc_aside.tsx` | Comments, History and Links tabs |
 | `components/inbox_main.tsx`, `backlinks.tsx` | Inbox and "Mentioned in" lists |
+| `components/calendar_main.tsx` | Calendar product: toolbar, calendar list, day/week/month, `?event=&at=` deep link, event create/edit/delete wiring |
+| `components/planner_main.tsx` | Planner product: assigned-issue backlog, one-day time grid, drop or "Schedule" an issue as a 30-minute private block |
+| `components/time_grid.tsx`, `month_grid.tsx`, `event_dialog.tsx` | Day/week time grid (pointer create, move, resize), month grid, event dialog |
 
 ## Recipes
 

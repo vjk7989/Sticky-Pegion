@@ -8,6 +8,7 @@ import {useCurrentTeamId, useHostSelector} from './tracker_main';
 
 import {loadInbox, loadMoreInbox, markAllRead, markRead, useInbox} from '../inbox_store';
 import type {InboxItem} from '../types';
+import {userTimezone} from '../tz';
 
 const KIND_LABEL: Record<InboxItem['kind'], string> = {mention: 'Mention', reply: 'Reply', issue: 'Issue', doc: 'Document', event: 'Event'};
 
@@ -42,6 +43,13 @@ function relativeTime(ms: number): string {
     return rtf.format(0, 'second');
 }
 
+const EVENT_ACTIVITY: Record<string, string> = {invited: 'invited you', updated: 'updated', cancelled: 'cancelled'};
+
+// The event's start as the user's zone shows it, or '' when the item carries none.
+function eventWhen(ms: number | undefined, tz: string): string {
+    return ms ? new Intl.DateTimeFormat(undefined, {timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}).format(ms) : '';
+}
+
 type Teams = Record<string, {name?: string}>;
 type Profiles = Record<string, {username?: string; nickname?: string}>;
 type HostState = {entities?: {teams?: {teams?: Teams}; users?: {profiles?: Profiles}}} | undefined;
@@ -68,6 +76,7 @@ const InboxMain = () => {
     const currentTeamId = useCurrentTeamId();
     const teams = useHostSelector((s) => (s as HostState)?.entities?.teams?.teams ?? NONE) as Teams;
     const profiles = useHostSelector((s) => (s as HostState)?.entities?.users?.profiles ?? NONE) as Profiles;
+    const tz = useHostSelector((s) => userTimezone(s as Parameters<typeof userTimezone>[0]));
 
     useEffect(() => {
         if (!inbox.loaded && !inbox.loading) {
@@ -88,6 +97,9 @@ const InboxMain = () => {
         }
         if (item.kind === 'doc') {
             return item.doc_id ? `/${encodeURIComponent(team)}/docs?doc=${encodeURIComponent(item.doc_id)}` : undefined;
+        }
+        if (item.kind === 'event') {
+            return item.event_id ? `/${encodeURIComponent(team)}/calendar?event=${encodeURIComponent(item.event_id)}${item.event_start_at ? `&at=${item.event_start_at}` : ''}` : undefined;
         }
         return item.post_id ? `/${encodeURIComponent(team)}/pl/${encodeURIComponent(item.post_id)}` : undefined;
     };
@@ -131,13 +143,18 @@ const InboxMain = () => {
                 {inbox.items.map((item) => {
                     const unread = !item.read_at;
                     const href = hrefFor(item);
-                    const summary = item.kind === 'issue' ? summarize(item) : '';
+                    let summary = item.kind === 'issue' ? summarize(item) : '';
                     let text = item.snippet;
                     if (item.kind === 'issue') {
                         text = `${item.issue_key ?? ''} ${item.issue_title ?? ''}`.trim();
                     } else if (item.kind === 'doc') {
                         const title = item.doc_title?.trim() || 'Untitled';
                         text = item.snippet?.trim() ? `${title} — ${item.snippet}` : title;
+                    }
+                    if (item.kind === 'event') {
+                        const when = eventWhen(item.event_start_at, tz);
+                        text = `${item.event_title?.trim() || '(no title)'}${when ? `, ${when}` : ''}`;
+                        summary = item.activity_kind && Object.hasOwn(EVENT_ACTIVITY, item.activity_kind) ? EVENT_ACTIVITY[item.activity_kind] : 'Event';
                     }
                     const content = (
                         <>

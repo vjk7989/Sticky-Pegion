@@ -176,8 +176,8 @@ describe('product registration', () => {
             require('../index');
         });
         const calls = registerProduct.mock.calls;
-        expect(calls.map((c) => c[0])).toEqual(['/tracker', '/docs', '/inbox']);
-        const inbox = calls[2];
+        expect(calls.map((c) => c[0])).toEqual(['/tracker', '/docs', '/calendar', '/planner', '/inbox']);
+        const inbox = calls[4];
         expect(inbox[2]).toBe('Inbox');
         expect(inbox[3]).toBe('/inbox');
         expect(typeof inbox[4]).toBe('function');
@@ -206,5 +206,88 @@ describe('activity_kind summary', () => {
         expect(screen.getByRole('link').textContent).not.toContain('(');
         act(() => inboxItemReceived(mk('live', {kind: 'issue', issue_key: 'TSK-4', issue_title: 'y', activity_kind: 'created', create_at: Date.now()})));
         expect(await screen.findByText(/TSK-4 y \(created\)/)).toBeTruthy();
+    });
+});
+
+describe('event items', () => {
+    const START = Date.UTC(2027, 1, 10, 14, 0); // 2027-02-10 14:00Z
+    const whenIn = (tz: string) => new Intl.DateTimeFormat(undefined, {timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}).format(START);
+    const hostIn = (tz: string) => ({
+        entities: {
+            teams: host.entities.teams,
+            users: {currentUserId: 'me', profiles: {...host.entities.users.profiles, me: {timezone: {useAutomaticTimezone: false, manualTimezone: tz}}}},
+        },
+    });
+    const useZone = (tz: string) => {
+        const state = hostIn(tz); // the same object on every getState, as a redux store would give
+        setHostStore({getState: () => state, subscribe: () => () => {}});
+    };
+    const eventItem = (id: string, extra: Partial<InboxItem> = {}) => mk(id, {kind: 'event', post_id: '', event_id: `ev-${id}`, event_title: 'Standup', event_start_at: START, activity_kind: 'invited', ...extra});
+
+    test('shows the title, the start in the user timezone and the activity label', async () => {
+        useZone('America/New_York');
+        await load([eventItem('a')]);
+        const text = screen.getByRole('link').textContent!;
+        expect(text).toContain('Event');
+        expect(text).toContain(`Annie: Standup, ${whenIn('America/New_York')} (invited you)`);
+    });
+
+    test('the same instant reads differently in another timezone', async () => {
+        useZone('Pacific/Kiritimati');
+        await load([eventItem('a')]);
+        expect(screen.getByRole('link').textContent).toContain(whenIn('Pacific/Kiritimati'));
+        expect(whenIn('Pacific/Kiritimati')).not.toBe(whenIn('America/New_York'));
+    });
+
+    test.each([
+        ['invited', 'invited you'],
+        ['updated', 'updated'],
+        ['cancelled', 'cancelled'],
+        ['created', 'Event'],
+        ['deleted', 'Event'],
+        [undefined, 'Event'],
+    ] as const)('activity %s is labelled %s', async (kind, label) => {
+        useZone('UTC');
+        await load([eventItem('a', {activity_kind: kind})]);
+        expect(screen.getByRole('link').textContent).toContain(`(${label})`);
+    });
+
+    test('links to the calendar with the event and its start, marks it read and navigates in the app', async () => {
+        const push = jest.fn();
+        (window as unknown as {WebappUtils: unknown}).WebappUtils = {browserHistory: {push}};
+        mocked.markInboxRead.mockResolvedValue(undefined as never);
+        await load([eventItem('a')]);
+        const link = screen.getByRole('link');
+        expect(link.getAttribute('href')).toBe(`/loft/calendar?event=ev-a&at=${START}`);
+        fireEvent.click(link);
+        expect(mocked.markInboxRead).toHaveBeenCalledWith(['a']);
+        expect(push).toHaveBeenCalledWith(`/loft/calendar?event=ev-a&at=${START}`);
+    });
+
+    test('an event id is URL-encoded, and a missing start omits at', async () => {
+        await load([eventItem('a', {event_id: 'a&b c', event_start_at: undefined})]);
+        expect(screen.getByRole('link').getAttribute('href')).toBe('/loft/calendar?event=a%26b%20c');
+    });
+
+    test('an item without an event id is text with no link', async () => {
+        await load([eventItem('a', {event_id: undefined}), eventItem('b', {event_id: ''})]);
+        expect(screen.queryByRole('link')).toBeNull();
+        expect(screen.getAllByText(/Standup/)).toHaveLength(2);
+    });
+
+    test('a missing title, start or blank title still renders sensibly, and HTML stays text', async () => {
+        useZone('UTC');
+        const html = '<img src=x onerror=alert(1)>';
+        await load([eventItem('a', {event_title: '  ', event_start_at: undefined}), eventItem('b', {event_title: html})]);
+        const links = screen.getAllByRole('link');
+        expect(links[0].textContent).toContain('Annie: (no title) (invited you)');
+        expect(links[1].textContent).toContain(html);
+        expect(document.querySelector('img')).toBeNull();
+    });
+
+    test('an invalid host timezone falls back and does not crash', async () => {
+        useZone('Not/AZone');
+        await load([eventItem('a')]);
+        expect(screen.getByRole('link').textContent).toContain('Standup');
     });
 });

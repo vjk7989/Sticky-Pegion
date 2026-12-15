@@ -120,7 +120,7 @@ export type InboxItem = {
     snippet: string;
     create_at: number;
     read_at: number;
-    activity_kind?: 'created' | 'updated' | 'deleted';
+    activity_kind?: 'created' | 'updated' | 'deleted' | 'invited' | 'cancelled';
     doc_id?: string;
     doc_title?: string;
     issue_key?: string;

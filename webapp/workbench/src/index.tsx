@@ -3,9 +3,12 @@
 
 import React from 'react';
 
+import {calendarWsHandlers, reloadCalendarIfLoaded} from './calendar_store';
 import {listProjects} from './client';
+import CalendarMain from './components/calendar_main';
 import DocsMain from './components/docs_main';
 import InboxMain from './components/inbox_main';
+import PlannerMain from './components/planner_main';
 import TrackerMain, {setHostStore} from './components/tracker_main';
 import {docsWsHandlers, reloadDocsIfLoaded} from './docs_store';
 import {reloadInboxIfLoaded} from './inbox_store';
@@ -31,6 +34,8 @@ type Registry = {
 
 const TrackerIcon = () => <i className='icon icon-checkbox-multiple-marked-outline'/>;
 const DocsIcon = () => <i className='icon icon-file-document-outline'/>;
+const CalendarIcon = () => <i className='icon icon-calendar-outline'/>;
+const PlannerIcon = () => <i className='icon icon-clipboard-check-outline'/>;
 const InboxIcon = () => <i className='icon icon-email-outline'/>;
 
 export class Plugin {
@@ -65,6 +70,34 @@ export class Plugin {
             true, // isTeamScoped
         );
         registry.registerProduct?.(
+            '/calendar', // baseURL
+            <CalendarIcon/>, // switcherIcon
+            'Calendar', // switcherText
+            '/calendar', // switcherLinkURL
+            CalendarMain, // mainComponent
+            null, // headerCentreComponent
+            null, // headerRightComponent
+            true, // showTeamSidebar
+            false, // showAppBar
+            true, // wrapped
+            undefined, // publicComponent
+            true, // isTeamScoped
+        );
+        registry.registerProduct?.(
+            '/planner', // baseURL
+            <PlannerIcon/>, // switcherIcon
+            'Planner', // switcherText
+            '/planner', // switcherLinkURL
+            PlannerMain, // mainComponent
+            null, // headerCentreComponent
+            null, // headerRightComponent
+            true, // showTeamSidebar
+            false, // showAppBar
+            true, // wrapped
+            undefined, // publicComponent
+            true, // isTeamScoped
+        );
+        registry.registerProduct?.(
             '/inbox', // baseURL
             <InboxIcon/>, // switcherIcon
             'Inbox', // switcherText
@@ -78,7 +111,7 @@ export class Plugin {
             undefined, // publicComponent
             true, // isTeamScoped
         );
-        for (const [event, handler] of Object.entries({...wsHandlers, ...docsWsHandlers})) {
+        for (const [event, handler] of Object.entries({...wsHandlers, ...docsWsHandlers, ...calendarWsHandlers})) {
             registry.registerWebSocketEventHandler?.(event, handler);
         }
         const currentTeamId = () => (store?.getState() as {entities?: {teams?: {currentTeamId?: string}}} | undefined)?.entities?.teams?.currentTeamId ?? '';
@@ -111,6 +144,7 @@ export class Plugin {
         registry.registerReconnectHandler?.(() => {
             reloadInboxIfLoaded();
             reloadDocsIfLoaded();
+            reloadCalendarIfLoaded();
             return resync(currentTeamId(), currentTeamId);
         });
     }

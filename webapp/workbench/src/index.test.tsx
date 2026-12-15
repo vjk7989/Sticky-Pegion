@@ -21,11 +21,11 @@ describe('workbench plugin', () => {
         expect(registerPlugin.mock.calls[0][1]).toBeInstanceOf(Plugin);
     });
 
-    test('initialize registers the Tracker, Documents and Inbox products, in that order', () => {
+    test('initialize registers the Tracker, Documents, Calendar, Planner and Inbox products, in that order', () => {
         const registerProduct = jest.fn();
         new Plugin().initialize({registerProduct});
 
-        expect(registerProduct).toHaveBeenCalledTimes(3);
+        expect(registerProduct).toHaveBeenCalledTimes(5);
         const args = registerProduct.mock.calls[0];
         expect(args[0]).toBe('/tracker');
         expect(args[2]).toBe('Tracker');
@@ -38,8 +38,37 @@ describe('workbench plugin', () => {
         expect(docs[0]).toBe('/docs');
         expect(docs[2]).toBe('Documents');
         expect(docs[3]).toBe('/docs');
-        expect(registerProduct.mock.calls[2][0]).toBe('/inbox');
         expect(docs.slice(5)).toEqual([null, null, true, false, true, undefined, true]);
+        const calendar = registerProduct.mock.calls[2];
+        expect(calendar[0]).toBe('/calendar');
+        expect(calendar[2]).toBe('Calendar');
+        expect(calendar[3]).toBe('/calendar');
+        expect(typeof calendar[4]).toBe('function');
+        expect(calendar.slice(5)).toEqual([null, null, true, false, true, undefined, true]);
+        const planner = registerProduct.mock.calls[3];
+        expect(planner[0]).toBe('/planner');
+        expect(planner[2]).toBe('Planner');
+        expect(planner[3]).toBe('/planner');
+        expect(typeof planner[4]).toBe('function');
+        expect(planner.slice(5)).toEqual([null, null, true, false, true, undefined, true]);
+        expect(registerProduct.mock.calls[4][0]).toBe('/inbox');
+    });
+
+    test('registers the calendar websocket handlers next to the tracker and docs ones', () => {
+        const registerWebSocketEventHandler = jest.fn();
+        new Plugin().initialize({registerProduct: jest.fn(), registerWebSocketEventHandler});
+        const events = registerWebSocketEventHandler.mock.calls.map((c) => c[0]);
+        for (const name of ['calendar_created', 'calendar_updated', 'calendar_deleted', 'calendar_event_created', 'calendar_event_updated', 'calendar_event_deleted']) {
+            expect(events).toContain(`custom_${pluginId}_${name}`);
+        }
+        expect(events).toContain(`custom_${pluginId}_doc_created`);
+        expect(new Set(events).size).toBe(events.length);
+    });
+
+    test('the reconnect handler reloads the calendar if it was loaded, and does not throw before', () => {
+        const registerReconnectHandler = jest.fn();
+        new Plugin().initialize({registerProduct: jest.fn(), registerReconnectHandler});
+        expect(() => registerReconnectHandler.mock.calls[0][0]()).not.toThrow();
     });
 
     test('uninitialize is safe', () => {
