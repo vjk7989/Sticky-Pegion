@@ -41,6 +41,36 @@ func newRouter(p *Plugin) *mux.Router {
 	api.HandleFunc("/inbox/read_all", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkAllRead)}))
 	api.HandleFunc("/teams/{team_id}/issues/key/{key}", route(map[string]http.HandlerFunc{http.MethodGet: p.withIssues(p.handleGetIssueByKey)}))
 	api.HandleFunc("/teams/{team_id}/issues/search", route(map[string]http.HandlerFunc{http.MethodGet: p.handleSearchIssues}))
+	d := p.withDocs
+	api.HandleFunc("/teams/{team_id}/docs", route(map[string]http.HandlerFunc{http.MethodGet: d(p.handleListDocs)}))
+	api.HandleFunc("/teams/{team_id}/teamspaces", route(map[string]http.HandlerFunc{http.MethodPost: d(p.handleCreateTeamspace)}))
+	api.HandleFunc("/teamspaces/{teamspace_id}", route(map[string]http.HandlerFunc{
+		http.MethodPatch:  d(p.handlePatchTeamspace),
+		http.MethodDelete: d(p.handleDeleteTeamspace),
+	}))
+	api.HandleFunc("/teamspaces/{teamspace_id}/docs", route(map[string]http.HandlerFunc{http.MethodPost: d(p.handleCreateDoc)}))
+	api.HandleFunc("/docs/{doc_id}", route(map[string]http.HandlerFunc{
+		http.MethodGet:    d(p.handleGetDoc),
+		http.MethodPatch:  d(p.handlePatchDoc),
+		http.MethodDelete: d(p.handleDeleteDoc),
+	}))
+	x := p.withDocExtras
+	api.HandleFunc("/teams/{team_id}/docs/search", route(map[string]http.HandlerFunc{http.MethodGet: x(p.handleSearchDocs)}))
+	api.HandleFunc("/docs/{doc_id}/versions", route(map[string]http.HandlerFunc{http.MethodGet: x(p.handleListVersions)}))
+	api.HandleFunc("/docs/{doc_id}/versions/{version_id}", route(map[string]http.HandlerFunc{http.MethodGet: x(p.handleGetVersion)}))
+	api.HandleFunc("/docs/{doc_id}/comments", route(map[string]http.HandlerFunc{
+		http.MethodGet:  x(p.handleListDocComments),
+		http.MethodPost: x(p.handleCreateDocComment),
+	}))
+	api.HandleFunc("/doc_comments/{comment_id}", route(map[string]http.HandlerFunc{
+		http.MethodPatch:  x(p.handlePatchDocComment),
+		http.MethodDelete: x(p.handleDeleteDocComment),
+	}))
+	api.HandleFunc("/docs/{doc_id}/star", route(map[string]http.HandlerFunc{
+		http.MethodPost:   x(p.handleStarDoc),
+		http.MethodDelete: x(p.handleUnstarDoc),
+	}))
+	api.HandleFunc("/docs/{doc_id}/backlinks", route(map[string]http.HandlerFunc{http.MethodGet: x(p.handleDocBacklinks)}))
 	m := p.withMeta
 	api.HandleFunc("/teams/{team_id}/labels", route(map[string]http.HandlerFunc{
 		http.MethodGet:  m(p.handleListLabels),

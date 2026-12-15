@@ -46,6 +46,12 @@ func snippetOf(msg string) string {
 }
 
 func parseMentions(msg string) []string {
+	return parseMentionsLimit(msg, maxMentions)
+}
+
+// parseMentionsLimit returns the distinct mentioned usernames in order of
+// appearance, at most limit of them (limit <= 0 means no cap).
+func parseMentionsLimit(msg string, limit int) []string {
 	msg = store.StripCode(msg)
 	var out []string
 	seen := map[string]bool{}
@@ -59,7 +65,7 @@ func parseMentions(msg string) []string {
 		}
 		seen[name] = true
 		out = append(out, name)
-		if len(out) == maxMentions {
+		if limit > 0 && len(out) == limit {
 			break
 		}
 	}

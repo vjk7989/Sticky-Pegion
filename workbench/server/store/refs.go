@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"regexp"
 	"strconv"
 	"strings"
@@ -106,8 +107,8 @@ func (s *Store) ResolveIssueKeys(ctx context.Context, teamID string, keys []stri
 }
 
 func validRefSource(kind, id string) error {
-	if kind != "post" && kind != "issue" {
-		return invalid("source_kind", "must be post or issue")
+	if kind != "post" && kind != "issue" && kind != "doc" {
+		return invalid("source_kind", "must be post, issue or doc")
 	}
 	if !model.IsValidId(id) {
 		return invalid("source_id", "must be a valid id")
@@ -139,6 +140,18 @@ func (s *Store) ReplaceRefs(ctx context.Context, sourceKind, sourceID, teamID, c
 	defer func() { _ = tx.Rollback() }()
 	if err := lockSource(ctx, tx, sourceKind, sourceID); err != nil {
 		return err
+	}
+	if sourceKind == "doc" {
+		// Refs of a missing or deleted doc are meaningless (and would race with
+		// DeleteDoc, which clears them under the same lock): write nothing.
+		var live int
+		err := tx.QueryRowContext(ctx, `SELECT 1 FROM wb_docs d JOIN wb_teamspaces t ON t.id = d.teamspace_id WHERE d.id = $1 AND d.delete_at = 0 AND t.delete_at = 0`, sourceID).Scan(&live)
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
 	}
 	if _, err := tx.ExecContext(ctx, `DELETE FROM wb_refs WHERE source_kind = $1 AND source_id = $2`, sourceKind, sourceID); err != nil {
 		return err
@@ -182,7 +195,10 @@ func (s *Store) ListBacklinks(ctx context.Context, issueID string) ([]Ref, error
 	}
 	rows, err := s.db.QueryContext(ctx, `SELECT r.issue_id, r.source_kind, r.source_id, r.team_id, r.channel_id, r.create_at
 		FROM wb_refs r LEFT JOIN wb_issues si ON r.source_kind = 'issue' AND si.id = r.source_id
+		LEFT JOIN wb_docs sd ON r.source_kind = 'doc' AND sd.id = r.source_id
+		LEFT JOIN wb_teamspaces st ON st.id = sd.teamspace_id
 		WHERE r.issue_id = $1 AND (r.source_kind <> 'issue' OR si.delete_at = 0)
+			AND (r.source_kind <> 'doc' OR (sd.delete_at = 0 AND st.delete_at = 0))
 		ORDER BY r.create_at DESC, r.source_id DESC LIMIT $2`, issueID, maxBacklink)
 	if err != nil {
 		return nil, err

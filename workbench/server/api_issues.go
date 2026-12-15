@@ -94,7 +94,12 @@ func (p *Plugin) handleCreateIssue(w http.ResponseWriter, r *http.Request) {
 // rejects unknown fields. It writes the error (413 too large, else 400) and
 // reports whether decoding succeeded.
 func decodeBody(w http.ResponseWriter, r *http.Request, v any, strict bool) bool {
-	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBodyBytes))
+	return decodeBodyLimit(w, r, v, strict, maxBodyBytes)
+}
+
+// decodeBodyLimit is decodeBody with an explicit size cap in bytes.
+func decodeBodyLimit(w http.ResponseWriter, r *http.Request, v any, strict bool, limit int64) bool {
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, limit))
 	if strict {
 		dec.DisallowUnknownFields()
 	}

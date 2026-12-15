@@ -51,6 +51,8 @@ type InboxItem struct {
 	IssueTitle   string          `json:"issue_title,omitempty"`
 	Changes      json.RawMessage `json:"changes,omitempty"`
 	ActivityKind string          `json:"activity_kind,omitempty"`
+	DocID        string          `json:"doc_id"`
+	DocTitle     string          `json:"doc_title,omitempty"`
 }
 
 func truncRunes(s string, n int) string {
@@ -230,12 +232,13 @@ func (s *Store) ListInbox(ctx context.Context, userID string, page, perPage int)
 		return []*InboxItem{}, nil
 	}
 	rows, err := s.db.QueryContext(ctx, `SELECT n.id, n.user_id, n.kind, n.team_id, n.channel_id, n.post_id, n.root_id, n.activity_id, n.actor_id,
-			n.snippet, n.create_at, n.read_at,
+			n.snippet, n.create_at, n.read_at, n.doc_id, COALESCE(d.title, ''),
 			COALESCE(p.identifier || '-' || i.number::text, ''), COALESCE(i.title, ''), COALESCE(a.changes::text, ''), COALESCE(a.kind, '')
 		FROM wb_inbox n
 		LEFT JOIN wb_activity a ON a.id = n.activity_id AND n.activity_id <> ''
 		LEFT JOIN wb_issues i ON i.id = a.issue_id
 		LEFT JOIN wb_projects p ON p.id = i.project_id
+		LEFT JOIN wb_docs d ON d.id = n.doc_id AND n.doc_id <> ''
 		WHERE n.user_id = $1
 		ORDER BY n.create_at DESC, n.id DESC LIMIT $2 OFFSET $3`, userID, perPage, page*perPage)
 	if err != nil {
@@ -247,7 +250,7 @@ func (s *Store) ListInbox(ctx context.Context, userID string, page, perPage int)
 		var it InboxItem
 		var changes string
 		if err := rows.Scan(&it.ID, &it.UserID, &it.Kind, &it.TeamID, &it.ChannelID, &it.PostID, &it.RootID, &it.ActivityID, &it.ActorID,
-			&it.Snippet, &it.CreateAt, &it.ReadAt, &it.IssueKey, &it.IssueTitle, &changes, &it.ActivityKind); err != nil {
+			&it.Snippet, &it.CreateAt, &it.ReadAt, &it.DocID, &it.DocTitle, &it.IssueKey, &it.IssueTitle, &changes, &it.ActivityKind); err != nil {
 			return nil, err
 		}
 		if changes != "" {
@@ -334,4 +337,52 @@ func hasNul(v any) bool {
 		}
 	}
 	return false
+}
+
+// AddDocItems inserts "doc" items (a mention in a doc or doc comment) in one
+// transaction. Each item needs kind "doc" and valid doc_id, team_id, user_id and
+// actor_id; it fills ID and CreateAt. Nothing is written when any item is invalid.
+func (s *Store) AddDocItems(ctx context.Context, items []*InboxItem) ([]*InboxItem, error) {
+	for _, it := range items {
+		if it == nil {
+			return nil, invalid("item", "must not be nil")
+		}
+		switch {
+		case it.Kind != "doc":
+			return nil, invalid("kind", "must be doc")
+		case !model.IsValidId(it.DocID):
+			return nil, invalid("doc_id", "must be a valid id")
+		case !model.IsValidId(it.TeamID):
+			return nil, invalid("team_id", "must be a valid id")
+		case !model.IsValidId(it.UserID):
+			return nil, invalid("user_id", "must be a valid id")
+		case !model.IsValidId(it.ActorID):
+			return nil, invalid("actor_id", "must be a valid id")
+		}
+		if err := validText("snippet", it.Snippet); err != nil {
+			return nil, err
+		}
+	}
+	if len(items) == 0 {
+		return items, nil
+	}
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = tx.Rollback() }()
+	now := model.GetMillis()
+	for _, it := range items {
+		it.Snippet = truncRunes(it.Snippet, maxSnippetRunes)
+		id := model.NewId()
+		if _, err := tx.ExecContext(ctx, `INSERT INTO wb_inbox (id, user_id, kind, team_id, doc_id, actor_id, snippet, create_at)
+			VALUES ($1, $2, 'doc', $3, $4, $5, $6, $7)`, id, it.UserID, it.TeamID, it.DocID, it.ActorID, it.Snippet, now); err != nil {
+			return nil, err
+		}
+		it.ID, it.CreateAt = id, now
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }

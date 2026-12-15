@@ -31,6 +31,15 @@ type Plugin struct {
 	// meta serves labels, milestones and components.
 	meta metaStore
 
+	// docs serves teamspaces and documents.
+	docs docStore
+
+	// docExtras serves doc versions, comments, stars, backlinks and search.
+	docExtras docExtraStore
+
+	// docInbox adds inbox items for doc and doc comment mentions.
+	docInbox docInboxStore
+
 	// search serves issue search.
 	search searchStore
 }
@@ -60,7 +69,7 @@ func (p *Plugin) migrateDB() error {
 	if err := st.Migrate(context.Background()); err != nil {
 		return err
 	}
-	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search = st, st, st, st, st, st, st, st
+	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox = st, st, st, st, st, st, st, st, st, st, st
 	return nil
 }
 
