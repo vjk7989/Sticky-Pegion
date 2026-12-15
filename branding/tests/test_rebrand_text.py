@@ -516,6 +516,30 @@ BASE = git("rev-list", "--max-parents=0", "HEAD").split()[0]
 def base_json(rel):
     return json.loads(git("show", f"{BASE}:{rel}"))
 
+
+# THadm (f2670698) deliberately replaced the five upstream default-theme options with the two
+# Sticky Pigeon themes in webapp en.json and every webapp locale catalog. Only these key
+# changes vs BASE are allowed; any other added/removed key still fails.
+_THEME = "admin.customization.defaultTheme.options."
+INTENTIONAL_KEY_CHANGES = {
+    "removed": {_THEME + k for k in ("denim", "sapphire", "quartz", "indigo", "onyx")},
+    "added": {_THEME + k for k in ("sticky_pigeon_light", "sticky_pigeon_dark")},
+    # THadm also rewrote this entry's translator description to name the new theme ids.
+    "description_changed": {"admin.customization.allowedThemesDesc"},
+}
+
+
+def unexpected_key_changes(now, base):
+    """Keys removed/added vs base that the allowlist does not cover (empty lists = ok)."""
+    removed = sorted(set(base) - set(now) - INTENTIONAL_KEY_CHANGES["removed"])
+    added = sorted(set(now) - set(base) - INTENTIONAL_KEY_CHANGES["added"])
+    return removed, added
+
+
+def common_keys(seq, other):
+    """Keys of seq (in seq's order) that also exist in other."""
+    return [k for k in seq if k in other]
+
 class RealRepo(unittest.TestCase):
     CAT_DIRS = ["webapp/channels/src/i18n", "server/i18n"]
 
@@ -569,9 +593,11 @@ class RealRepo(unittest.TestCase):
         base = base_json(rel)
         with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
             now = json.load(fh)
-        self.assertEqual(list(now), list(base))
-        bad = [k for k, b in base.items() if isinstance(b, dict)
-               and (list(now[k]) != list(b) or now[k].get("description") != b.get("description"))]
+        self.assertEqual(unexpected_key_changes(now, base), ([], []))
+        self.assertEqual(common_keys(now, base), common_keys(base, now))
+        bad = [k for k, b in base.items() if isinstance(b, dict) and k in now
+               and (list(now[k]) != list(b) or (now[k].get("description") != b.get("description")
+                                                and k not in INTENTIONAL_KEY_CHANGES["description_changed"]))]
         self.assertEqual(bad[:10], [], f"{len(bad)} entries changed shape/description")
 
     def test_server_en_ids_and_descriptions_equal_base(self):
@@ -597,8 +623,8 @@ class RealRepo(unittest.TestCase):
         for p in sorted(Path(ROOT, "webapp/channels/src/i18n").glob("*.json")):
             head = base_json(f"webapp/channels/src/i18n/{p.name}")
             now = json.loads(p.read_text(encoding="utf-8"))
-            if list(now) != list(head):
-                bad.append(p.name)
+            if unexpected_key_changes(now, head) != ([], []) or common_keys(now, head) != common_keys(head, now):
+                bad.append((p.name, unexpected_key_changes(now, head)))
         self.assertEqual(bad, [])
 
     def test_line_endings_and_trailing_newline_equal_base(self):

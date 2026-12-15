@@ -326,6 +326,22 @@ class Cli(TmpMixin, unittest.TestCase):
 BASE = git("rev-list", "--max-parents=0", "HEAD").split()[0]
 ROOTP = Path(ROOT)
 
+# THadm (f2670698) deliberately replaced the five upstream default-theme options with the two
+# Sticky Pigeon themes in webapp en.json. Only these key changes vs BASE are allowed; any
+# other added/removed key still fails.
+_THEME = "admin.customization.defaultTheme.options."
+INTENTIONAL_KEY_CHANGES = {
+    "removed": {_THEME + k for k in ("denim", "sapphire", "quartz", "indigo", "onyx")},
+    "added": {_THEME + k for k in ("sticky_pigeon_light", "sticky_pigeon_dark")},
+    # THadm also rewrote this entry's translator description to name the new theme ids.
+    "description_changed": {"admin.customization.allowedThemesDesc"},
+    # THadm rewrote these defaultMessages (theme ids), so they are not plain I2 rebrands.
+    "text_changed": {"admin.customization.allowedThemesDesc", "admin.customization.allowedThemesPlaceholder"},
+}
+# LTS (45218165) pointed catalog links at the placeholder product base; such entries are no
+# longer the plain I2 rebrand of their base text either.
+LINK_BASE = "stickypigeon.example"
+
 
 def js_unescape(lit):
     body = lit[1:-1]
@@ -371,15 +387,22 @@ class RealRepo(unittest.TestCase):
         rel = "webapp/channels/src/i18n/en.json"
         base = json.loads(git("show", f"{BASE}:{rel}"))
         now = json.loads((ROOTP / rel).read_text(encoding="utf-8"))
-        self.assertEqual(list(now), list(base))
-        self.assertEqual([list(v) for v in now.values()], [list(v) for v in base.values()])
-        self.assertEqual([v.get("description") for v in now.values()], [v.get("description") for v in base.values()])
+        self.assertEqual(sorted(set(base) - set(now) - INTENTIONAL_KEY_CHANGES["removed"]), [])
+        self.assertEqual(sorted(set(now) - set(base) - INTENTIONAL_KEY_CHANGES["added"]), [])
+        keys = [k for k in now if k in base]
+        self.assertEqual(keys, [k for k in base if k in now])
+        self.assertEqual([list(now[k]) for k in keys], [list(base[k]) for k in keys])
+        dkeys = [k for k in keys if k not in INTENTIONAL_KEY_CHANGES["description_changed"]]
+        self.assertEqual([now[k].get("description") for k in dkeys], [base[k].get("description") for k in dkeys])
 
     def test_en_json_matches_source_for_sample(self):
         rel = "webapp/channels/src/i18n/en.json"
         base = json.loads(git("show", f"{BASE}:{rel}"))
         now = json.loads((ROOTP / rel).read_text(encoding="utf-8"))
-        changed = sorted(k for k in now if now[k].get("defaultMessage") != base[k].get("defaultMessage"))
+        changed = sorted(k for k in now if k in base  # keys added by THadm have no base text
+                         and k not in INTENTIONAL_KEY_CHANGES["text_changed"]
+                         and LINK_BASE not in now[k].get("defaultMessage", "")
+                         and now[k].get("defaultMessage") != base[k].get("defaultMessage"))
         self.assertGreater(len(changed), 0)
         sample = random.Random(0).sample(changed, min(50, len(changed)))
         texts = {p: p.read_text(encoding="utf-8") for p in self.files}
