@@ -130,6 +130,19 @@ body.app__body #root {
         width: 100%;
     }
 
+    // With the product rail shown, the team sidebar and the rail run the full height and the header
+    // spans only the main and app sidebar columns.
+    &:has(> .ProductRail) {
+        grid-template:
+            "classification-banner classification-banner classification-banner classification-banner" min-content
+            "announcement announcement announcement announcement" min-content
+            "admin-announcement admin-announcement admin-announcement admin-announcement" min-content
+            "team-sidebar product-rail header header" min-content
+            "team-sidebar product-rail main app-sidebar"
+            "classification-banner-bottom classification-banner-bottom classification-banner-bottom classification-banner-bottom" min-content
+            "footer footer footer footer" min-content / var(--columns);
+    }
+
     &.console__root {
         background-color: inherit;
         padding-bottom: 0;
