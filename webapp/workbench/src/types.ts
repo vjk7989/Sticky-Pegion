@@ -1,0 +1,65 @@
+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// See LICENSE.txt for license information.
+
+export type StatusCategory = 'backlog' | 'unstarted' | 'started' | 'completed' | 'canceled';
+
+export type Project = {
+    id: string;
+    team_id: string;
+    identifier: string;
+    name: string;
+    description: string;
+    seq: number;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+    delete_at: number;
+};
+
+export type Status = {
+    id: string;
+    project_id: string;
+    name: string;
+    category: StatusCategory;
+    color: string;
+    sort_order: number;
+};
+
+export type Issue = {
+    id: string;
+    project_id: string;
+    number: number;
+    title: string;
+    description: string;
+    status_id: string;
+    priority: number;
+    assignee_id: string;
+    parent_id: string;
+    sort_order: number;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+    delete_at: number;
+};
+
+export type NewProject = {identifier: string; name: string; description?: string};
+
+export type NewIssue = {
+    title: string;
+    description?: string;
+    status_id: string;
+    priority?: number;
+    assignee_id?: string;
+    parent_id?: string;
+    sort_order?: number;
+};
+
+export type IssuePatch = Partial<Omit<NewIssue, 'status_id'> & {status_id: string}>;
+
+export type IssueFilter = {
+    status_id?: string;
+    assignee_id?: string;
+    parent_id?: string;
+    page?: number;
+    per_page?: number;
+};

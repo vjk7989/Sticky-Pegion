@@ -1,0 +1,250 @@
+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// See LICENSE.txt for license information.
+
+import React, {useEffect, useState} from 'react';
+
+import {createIssue, getProject, listIssues} from '../client';
+import {dispatch, useTrackerState} from '../store';
+import type {Project, Status} from '../types';
+
+type Props = {
+    project: Project;
+    selectedIssueId?: string | null;
+    onSelectIssue?: (id: string) => void;
+};
+
+const PAGE_SIZE = 200;
+const OTHER_GROUP = '__no_status__';
+
+const PRIORITIES = [
+    {label: 'No priority', glyph: '---', color: 'inherit'},
+    {label: 'Urgent', glyph: '!!!', color: 'var(--error-text)'},
+    {label: 'High', glyph: '▲', color: 'var(--away-indicator)'},
+    {label: 'Medium', glyph: '■', color: 'var(--mention-bg)'},
+    {label: 'Low', glyph: '▼', color: 'inherit'},
+];
+
+const styles = {
+    header: {display: 'flex', alignItems: 'center', gap: 8, height: 32, padding: '0 8px', background: 'var(--sidebar-text-hover-bg)', borderRadius: 4, marginTop: 8},
+    toggle: {display: 'flex', alignItems: 'center', gap: 8, flex: 1, border: 'none', background: 'transparent', color: 'inherit', fontWeight: 600, cursor: 'pointer', textAlign: 'left'},
+    row: {display: 'flex', alignItems: 'center', gap: 12, width: '100%', height: 36, padding: '0 8px', border: 'none', borderBottom: '1px solid var(--sidebar-text-hover-bg)', background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer'},
+    selected: {background: 'var(--sidebar-text-hover-bg)'},
+    priority: {width: 28, textAlign: 'center', fontSize: 11, fontWeight: 700},
+    key: {width: 72, fontSize: 12, opacity: 0.7},
+    title: {flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
+    avatar: {width: 22, height: 22, lineHeight: '22px', borderRadius: '50%', textAlign: 'center', fontSize: 10, background: 'var(--button-bg)', color: 'var(--button-color)'},
+    input: {flex: 1, height: 28, padding: '0 8px', borderRadius: 4, border: '1px solid var(--center-channel-color)', background: 'transparent', color: 'inherit'},
+    link: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', opacity: 0.8},
+    error: {color: 'var(--error-text)', fontSize: 12, padding: '4px 8px'},
+    muted: {opacity: 0.7},
+} satisfies Record<string, React.CSSProperties>;
+
+type NewIssueInputProps = {
+    projectId: string;
+    statusId: string;
+    onDone: () => void;
+};
+
+const NewIssueInput = ({projectId, statusId, onDone}: NewIssueInputProps) => {
+    const [title, setTitle] = useState('');
+    const [error, setError] = useState('');
+    const [busy, setBusy] = useState(false);
+
+    const submit = async () => {
+        const trimmed = title.trim();
+        if (!trimmed || busy) {
+            return;
+        }
+        if (Array.from(trimmed).length > 256) {
+            setError('Title is too long (max 256 characters)');
+            return;
+        }
+        setBusy(true);
+        try {
+            const issue = await createIssue(projectId, {title: trimmed, status_id: statusId});
+            dispatch({type: 'issueUpserted', issue});
+            onDone();
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not create the issue.');
+            setBusy(false);
+        }
+    };
+
+    return (
+        <div>
+            <div style={styles.row}>
+                <input
+                    aria-label='New issue title'
+                    placeholder='Issue title'
+                    style={styles.input}
+                    value={title}
+                    disabled={busy}
+                    onChange={(e) => setTitle(e.target.value)}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            submit();
+                        } else if (e.key === 'Escape') {
+                            onDone();
+                        }
+                    }}
+                />
+            </div>
+            {error && (
+                <div
+                    role='alert'
+                    style={styles.error}
+                >
+                    {error}
+                </div>
+            )}
+        </div>
+    );
+};
+
+const IssueList = ({project, selectedIssueId, onSelectIssue}: Props) => {
+    const {issues: allIssues} = useTrackerState();
+    const [statuses, setStatuses] = useState<Status[]>([]);
+    const [error, setError] = useState('');
+    const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+    const [adding, setAdding] = useState<string | null>(null);
+    const [truncated, setTruncated] = useState(false);
+
+    useEffect(() => {
+        setStatuses([]);
+        setError('');
+        setCollapsed(new Set());
+        setAdding(null);
+        setTruncated(false);
+        let cancelled = false;
+        Promise.all([getProject(project.id), listIssues(project.id, {page: 0, per_page: PAGE_SIZE})]).then(([detail, issues]) => {
+            if (cancelled) {
+                return;
+            }
+            setStatuses([...detail.statuses].sort((a, b) => a.sort_order - b.sort_order));
+            setTruncated(issues.length === PAGE_SIZE);
+            dispatch({type: 'issuesLoaded', issues, replace: {projectId: project.id}});
+        }).catch((err: Error) => {
+            if (!cancelled) {
+                setError(err.message);
+            }
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [project.id]);
+
+    const issues = allIssues.filter((i) => i.project_id === project.id);
+    const statusIds = new Set(statuses.map((st) => st.id));
+    const orphans = statuses.length > 0 && issues.some((i) => !statusIds.has(i.status_id));
+
+    // Issues whose status is unknown (deleted, or created after the load) stay visible in a trailing group.
+    const groups = orphans ? [...statuses, {id: OTHER_GROUP, name: 'No status', color: 'transparent'}] : statuses;
+    const toggle = (id: string) => setCollapsed((prev) => {
+        const next = new Set(prev);
+        if (!next.delete(id)) {
+            next.add(id);
+        }
+        return next;
+    });
+
+    return (
+        <div>
+            {error && <div role='alert'>{error}</div>}
+            {issues.length === 0 && statuses.length > 0 && (
+                <div style={{...styles.muted, margin: '8px 0'}}>
+                    <p>{'No issues yet'}</p>
+                    <button
+                        type='button'
+                        onClick={() => setAdding(statuses.find((s) => s.category === 'unstarted')?.id ?? statuses[0].id)}
+                    >
+                        {'New issue'}
+                    </button>
+                </div>
+            )}
+            {groups.map((status) => {
+                const inGroup = issues.filter((i) => (status.id === OTHER_GROUP ? !statusIds.has(i.status_id) : i.status_id === status.id));
+                const open = !collapsed.has(status.id);
+                return (
+                    <section
+                        key={status.id}
+                        aria-label={status.name}
+                    >
+                        <div style={styles.header}>
+                            <button
+                                type='button'
+                                aria-expanded={open}
+                                style={styles.toggle}
+                                onClick={() => toggle(status.id)}
+                            >
+                                <span
+                                    aria-hidden='true'
+                                    style={{width: 10, height: 10, borderRadius: '50%', background: status.color}}
+                                />
+                                <span>{status.name}</span>
+                                <span style={styles.muted}>{inGroup.length}</span>
+                            </button>
+                            {status.id !== OTHER_GROUP && (
+                                <button
+                                    type='button'
+                                    aria-label={`New issue in ${status.name}`}
+                                    style={styles.link}
+                                    onClick={() => {
+                                        setCollapsed((prev) => {
+                                            const next = new Set(prev);
+                                            next.delete(status.id);
+                                            return next;
+                                        });
+                                        setAdding(status.id);
+                                    }}
+                                >
+                                    {'+'}
+                                </button>
+                            )}
+                        </div>
+                        {open && adding === status.id && (
+                            <NewIssueInput
+                                projectId={project.id}
+                                statusId={status.id}
+                                onDone={() => setAdding(null)}
+                            />
+                        )}
+                        {open && inGroup.map((issue) => {
+                            const prio = PRIORITIES[issue.priority] ?? PRIORITIES[0];
+                            return (
+                                <button
+                                    type='button'
+                                    key={issue.id}
+                                    aria-pressed={issue.id === selectedIssueId}
+                                    style={{...styles.row, ...(issue.id === selectedIssueId ? styles.selected : {})}}
+                                    onClick={() => onSelectIssue?.(issue.id)}
+                                >
+                                    <span
+                                        title={prio.label}
+                                        aria-label={`Priority: ${prio.label}`}
+                                        style={{...styles.priority, color: prio.color}}
+                                    >
+                                        {prio.glyph}
+                                    </span>
+                                    <span style={styles.key}>{`${project.identifier}-${issue.number}`}</span>
+                                    <span style={styles.title}>{issue.title}</span>
+                                    {issue.assignee_id && (
+                                        <span
+                                            title={issue.assignee_id}
+                                            style={styles.avatar}
+                                        >
+                                            {issue.assignee_id.substring(0, 2).toUpperCase()}
+                                        </span>
+                                    )}
+                                </button>
+                            );
+                        })}
+                    </section>
+                );
+            })}
+            {truncated && <p style={styles.muted}>{`Showing the first ${PAGE_SIZE} issues`}</p>}
+        </div>
+    );
+};
+
+export default IssueList;

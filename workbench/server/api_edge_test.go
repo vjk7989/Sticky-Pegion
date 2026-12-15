@@ -282,7 +282,8 @@ func TestEdgePublishToTeamExactBroadcast(t *testing.T) {
 	p, api := apiPlugin(t)
 	payload := map[string]any{"id": "x", "n": 1}
 	var got *model.WebsocketBroadcast
-	api.On("PublishWebSocketEvent", "task_updated", payload, mock.Anything).Run(func(a mock.Arguments) {
+	// The payload goes through JSON, so numbers arrive as float64.
+	api.On("PublishWebSocketEvent", "task_updated", map[string]any{"id": "x", "n": float64(1)}, mock.Anything).Run(func(a mock.Arguments) {
 		got = a.Get(2).(*model.WebsocketBroadcast)
 	}).Return().Once()
 	p.publishToTeam("task_updated", teamID, payload)

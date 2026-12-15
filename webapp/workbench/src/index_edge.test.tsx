@@ -57,6 +57,14 @@ function initializeWith(registerProduct: jest.Mock): Record<string, unknown> {
     return namedArgs(registerProduct);
 }
 
+// Shares the React instance with Testing Library (isolateModules would load a second copy, breaking hooks).
+function initializeShared(registerProduct: jest.Mock): Record<string, unknown> {
+    window.registerPlugin = jest.fn();
+    const {Plugin} = require('./index') as IndexModule;
+    new Plugin().initialize({registerProduct});
+    return namedArgs(registerProduct);
+}
+
 describe('workbench plugin entry: module load', () => {
     test('calls window.registerPlugin exactly once with the manifest id and a Plugin instance', () => {
         const registerPlugin = jest.fn();
@@ -138,26 +146,25 @@ describe('workbench plugin entry: initialize', () => {
         expect(args.isTeamScoped).toBe(true);
     });
 
-    test('mainComponent renders the Tracker placeholder', () => {
+    test('mainComponent renders the Tracker empty state', () => {
         const registerProduct = jest.fn();
-        const {mainComponent} = initializeWith(registerProduct);
+        const {mainComponent} = initializeShared(registerProduct);
         const Main = mainComponent as React.ComponentType;
 
         render(<Main/>);
 
-        expect(screen.getByText(/Tracker/)).toBeTruthy();
-        expect(screen.getByText('Tracker - coming soon')).toBeTruthy();
+        expect(screen.getByText('Create your first project')).toBeTruthy();
     });
 
     test('mainComponent renders twice independently (no shared state between mounts)', () => {
         const registerProduct = jest.fn();
-        const {mainComponent} = initializeWith(registerProduct);
+        const {mainComponent} = initializeShared(registerProduct);
         const Main = mainComponent as React.ComponentType;
 
         render(<Main/>);
         render(<Main/>);
 
-        expect(screen.getAllByText('Tracker - coming soon')).toHaveLength(2);
+        expect(screen.getAllByText('Create your first project')).toHaveLength(2);
     });
 
     test('switcherIcon is a React element that renders a compass icon', () => {

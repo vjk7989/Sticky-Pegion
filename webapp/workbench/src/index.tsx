@@ -3,24 +3,28 @@
 
 import React from 'react';
 
+import TrackerMain, {setHostStore} from './components/tracker_main';
 import {pluginId} from './manifest';
+import {wsHandlers} from './store';
+
+type HostStore = Parameters<typeof setHostStore>[0];
 
 type Registry = {
     registerProduct(...args: unknown[]): string;
+    registerWebSocketEventHandler?(event: string, handler: (msg: {data?: unknown}) => void): void;
 };
-
-const MainPlaceholder = () => <div>{'Tracker - coming soon'}</div>;
 
 const TrackerIcon = () => <i className='icon icon-checkbox-multiple-marked-outline'/>;
 
 export class Plugin {
-    initialize(registry: Registry) {
+    initialize(registry: Registry, store?: HostStore) {
+        setHostStore(store ?? null);
         registry.registerProduct(
             '/tracker', // baseURL
             <TrackerIcon/>, // switcherIcon
             'Tracker', // switcherText
             '/tracker', // switcherLinkURL
-            MainPlaceholder, // mainComponent
+            TrackerMain, // mainComponent
             null, // headerCentreComponent
             null, // headerRightComponent
             true, // showTeamSidebar
@@ -29,6 +33,9 @@ export class Plugin {
             undefined, // publicComponent
             true, // isTeamScoped: host prefixes /:team to baseURL and switcherLinkURL
         );
+        for (const [event, handler] of Object.entries(wsHandlers)) {
+            registry.registerWebSocketEventHandler?.(event, handler);
+        }
     }
 
     uninitialize() {}

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"strings"
 
 	"github.com/mattermost/mattermost/server/public/model"
@@ -13,5 +14,44 @@ func (p *Plugin) publishToTeam(event, teamID string, payload map[string]any) {
 		p.API.LogError("workbench: publishToTeam called without team id", "event", event)
 		return
 	}
-	p.API.PublishWebSocketEvent(event, payload, &model.WebsocketBroadcast{TeamId: teamID})
+	p.API.PublishWebSocketEvent(event, wirePayload(payload), &model.WebsocketBroadcast{TeamId: teamID})
+}
+
+// wirePayload makes the payload safe for the plugin RPC, which gob-encodes it:
+// gob only knows primitives, map[string]any and []any, and an unregistered
+// struct such as *store.Issue fails the encode and corrupts the connection.
+// The whole payload goes through its JSON form, so structs nested inside maps
+// and slices are converted too (numbers become float64). If some value cannot
+// be marshaled, each key is converted on its own and only the bad keys become
+// nil, so one bad value does not drop the event.
+func wirePayload(payload map[string]any) map[string]any {
+	if payload == nil {
+		return nil
+	}
+	if raw, err := json.Marshal(payload); err == nil {
+		var out map[string]any
+		if err := json.Unmarshal(raw, &out); err == nil {
+			return out
+		}
+	}
+	out := make(map[string]any, len(payload))
+	for k, v := range payload {
+		switch v.(type) {
+		case nil, string, bool, int, int64, float64, map[string]any, []any:
+			out[k] = v
+			continue
+		}
+		raw, err := json.Marshal(v)
+		if err != nil {
+			out[k] = nil
+			continue
+		}
+		var generic any
+		if err := json.Unmarshal(raw, &generic); err != nil {
+			out[k] = nil
+			continue
+		}
+		out[k] = generic
+	}
+	return out
 }
