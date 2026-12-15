@@ -192,3 +192,37 @@ Shared files stay in one lane. Only one heavy job runs at a time. Never run the 
   - No Huly code.
   - Calls source is AGPL; the compiled build is MIT but may gate group calls when unlicensed (H12 spike).
   - Borrowed Apache code needs a NOTICE.
+
+## 6. Wave H3: Inbox + MetaBrain (ADR-021..023)
+- **Migration `000002_inbox.up.sql`** (new file; never edit 000001). Tables:
+  - `wb_refs (issue_id, source_kind post|issue, source_id, team_id, channel_id, create_at)`, PK (issue_id, source_kind, source_id).
+  - `wb_activity (id, issue_id, team_id, actor_id, kind created|updated|deleted, changes JSONB, create_at)`.
+  - `wb_inbox (id, user_id, kind mention|reply|issue, team_id, channel_id, post_id, root_id, activity_id, actor_id, snippet ≤300, create_at, read_at)`. Unique (user_id, post_id) where post_id <> ''; a mention beats a reply.
+- **API:**
+  - `GET /inbox?page&per_page` returns `{items, unread_count}`, permission-filtered on read.
+  - `POST /inbox/read {ids≤200}` and `POST /inbox/read_all`.
+  - `GET /issues/{id}/backlinks`, capped at 50.
+  - Websocket event `inbox_item` goes to the recipient only (`publishToUser`).
+- **Webapp:**
+  - Second product `/inbox`.
+  - Clicking an item marks it read and navigates: post permalink, or tracker `?issue=KEY`.
+  - `registerMessageWillFormatHook` linkify.
+  - Aside "Mentioned in" section.
+  - Reconnect resync (H2.10).
+- **Lane B (server):**
+  - H3.1: migration + refs store (`refs.go`, `ParseIssueKeys`, `ResolveIssueKeys`, `ReplaceRefs`, `ListBacklinks`).
+  - H3.2: inbox and activity store (`inbox.go`).
+  - H3.3: post hooks (`hooks.go`) + `publishToUser` + plugin wiring.
+  - H3.4: `api_inbox.go` (inbox, read, read_all, backlinks).
+  - H3.5: activity and description refs in `api_issues.go`.
+- **Lane C (webapp):**
+  - H2.10: reconnect resync (`store.ts`, `index.tsx`).
+  - H3.6: client and types.
+  - H3.9: tracker `?issue=KEY` deep link.
+  - H3.10: `linkify.ts` + format hook.
+  - H3.7: `inbox_store.ts` + websocket.
+  - H3.8: `inbox_main.tsx` + product.
+  - H3.11: aside backlinks.
+- **Verify:**
+  - Go: `cd workbench/server && GOFLAGS=-p=1 go vet ./... && go test ./... -count=1 -p=1`.
+  - Web: `cd webapp/workbench && npx jest && npx tsc --noEmit && npm run check -w workbench` (from `webapp/`).

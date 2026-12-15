@@ -238,3 +238,17 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - dark error text: 3.95
 
   The theme tests pin these measured floors. mentionHighlightLink keeps the earlier accessible values, because it is not part of Huly's palette.
+
+## ADR-021: Inbox by server-side fan-out in plugin hooks (2026-12-15)
+- **Status:** Accepted. Supersedes plan §5 "Inbox merges client-side".
+- **Decision:** the workbench plugin's MessageHasBeenPosted/Updated/Deleted hooks and the issue API write one `wb_inbox` row per recipient; read state (`read_at`) lives in the plugin. Kinds: `mention` (`@username` only), `reply` (thread followers plus root author), `issue` (tracker activity for creator and current/previous assignee).
+- **Why:** Client4 isn't exported to plugins; merging three core feeds client-side means full-text mention search, CRT-owned read state and broken paging. Fan-out gives one read model, real paging and local Go tests, with no core changes.
+- **Accepted limits (MVP):** no `@channel/@here/@all`, keyword or group mentions; posts before install aren't covered; Inbox read state is separate from CRT; snippets stored at post time, permission re-checked on read.
+
+## ADR-022: Tracker activity recorded in the API handlers (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** create/patch/delete handlers record one `wb_activity` row (patch: a JSONB diff of changed fields; description recorded without text) after the store call succeeds; a no-op patch records nothing. Failure to record is logged and does not fail the request.
+
+## ADR-023: Issue keys resolve within one team (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** `KEY-N` resolves only against live projects of the channel's (or issue's) team; DM/GM posts create no refs. Chat linkify rewrites only identifiers of projects known in the current team, never inside code, links, URLs or @mentions.
