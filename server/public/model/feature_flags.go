@@ -280,7 +280,7 @@ func (f *FeatureFlags) SetDefaults() {
 
 	f.EnableDocs = false
 
-	f.ProductRail = false
+	f.ProductRail = true
 
 	f.CJKSearch = true
 

@@ -42,7 +42,7 @@ export const defaultFeatureFlags: Record<string, string> = {
     PolicySimulation: 'true',
     PostAttributes: 'false',
     PostDeliveryTracking: 'false',
-    ProductRail: 'false',
+    ProductRail: 'true',
     PropertyFieldBounds: 'false',
     PropertyFieldGraph: 'true',
     PropertyFieldPermissionsV3: 'true',

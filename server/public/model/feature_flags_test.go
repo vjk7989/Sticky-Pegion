@@ -32,6 +32,11 @@ func TestFeatureFlagsSetDefaults(t *testing.T) {
 		require.Equal(t, "true", f.ToMap()["ChannelAttributes"])
 	})
 
+	t.Run("ProductRail defaults to true and serializes correctly", func(t *testing.T) {
+		require.True(t, f.ProductRail)
+		require.Equal(t, "true", f.ToMap()["ProductRail"])
+	})
+
 	t.Run("MmBlocksEnabled defaults to true", func(t *testing.T) {
 		require.True(t, f.MmBlocksEnabled)
 		require.Equal(t, "true", f.ToMap()["MmBlocksEnabled"])
