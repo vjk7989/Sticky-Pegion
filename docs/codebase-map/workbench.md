@@ -90,4 +90,6 @@ the websocket handlers, and reloads stores on reconnect.
 - Webapp: `cd webapp/workbench && npx jest && npx tsc --noEmit && npx webpack --mode production`, then
   `npm run check -w workbench` from `webapp/`. Workbench sources must use LF line endings.
 
+- Loading states use `components/loading.tsx`: the host's `window.Components.PigeonLoader` when present (one `role=status` named "Loading…"), plain text otherwise.
+
 See also: [design system](../design-system.md) (tokens, themes, fonts, icons).

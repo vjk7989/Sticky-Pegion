@@ -4,6 +4,7 @@
 import React, {useEffect} from 'react';
 
 import {onLinkClick} from './backlinks';
+import Loading from './loading';
 import {useCurrentTeamId, useHostSelector} from './tracker_main';
 
 import {loadInbox, loadMoreInbox, markAllRead, markRead, useInbox} from '../inbox_store';
@@ -134,7 +135,7 @@ const InboxMain = () => {
                     </button>
                 </div>
             )}
-            {!inbox.loaded && inbox.loading && <p style={styles.muted}>{'Loading…'}</p>}
+            {!inbox.loaded && inbox.loading && <Loading style={styles.muted}/>}
             {inbox.loaded && inbox.items.length === 0 && !inbox.error && <p style={styles.muted}>{'You\'re all caught up'}</p>}
             <ul
                 aria-label='Inbox items'

@@ -7,6 +7,7 @@ import DocAside from './doc_aside';
 import type {AsideTab} from './doc_aside';
 import DocEditor from './doc_editor';
 import DocsNav from './docs_nav';
+import Loading from './loading';
 import {useCurrentTeamId, useCurrentUserId, useHostSelector} from './tracker_main';
 
 import {ApiError, patchDoc} from '../client';
@@ -167,7 +168,7 @@ const DocsMain = () => {
                         onToggleAside={toggleAside}
                     />
                 )}
-                {!docId && loading && !ready && <p style={styles.muted}>{'Loading…'}</p>}
+                {!docId && loading && !ready && <Loading style={styles.muted}/>}
                 {!docId && ready && (noSpaces ? (
                     <div>
                         <p style={styles.muted}>{'No teamspaces yet.'}</p>

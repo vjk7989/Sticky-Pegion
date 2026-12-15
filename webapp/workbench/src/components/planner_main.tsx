@@ -5,6 +5,7 @@ import React, {useEffect, useMemo, useRef, useState} from 'react';
 
 import {computeRange} from './calendar_main';
 import EventDialog from './event_dialog';
+import Loading from './loading';
 import TimeGrid from './time_grid';
 import {useCurrentTeamId, useCurrentUserId, useHostSelector} from './tracker_main';
 
@@ -268,7 +269,7 @@ const PlannerMain = ({now}: {now?: number}) => {
                         </button>
                     </div>
                 )}
-                {backlogHere.loading && <div style={styles.muted}>{'Loading…'}</div>}
+                {backlogHere.loading && <Loading style={styles.muted}/>}
                 {!backlogHere.loading && !backlogHere.error && backlogHere.issues.length === 0 && <div style={styles.muted}>{'No open issues assigned to you'}</div>}
                 <ul style={styles.list}>
                     {backlogHere.issues.map((issue) => (

@@ -121,8 +121,8 @@
 - 3b.1.6 LoadingScreen / LoadingSpinner [x]
 - 3b.1.7 apng removal [x]
 - 3b.1.8a host export PigeonLoader [x]
-- 3b.1.8b workbench loading [.] done (1625 tests pass); edge tests being written
-- 3b.1.9 onboarding media + notification/PWA icon check [ ]
+- 3b.1.8b workbench loading [x]
+- 3b.1.9 onboarding media + notification/PWA icon check [.] Fable reviewing
 
 ### 3b.2 Tokens + font
 - 3b.2.1 token source + generator [x]

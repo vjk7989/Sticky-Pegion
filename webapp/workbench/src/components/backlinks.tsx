@@ -3,6 +3,8 @@
 
 import React, {useEffect, useState} from 'react';
 
+import Loading from './loading';
+
 import {getBacklinks} from '../client';
 import type {Backlink} from '../types';
 
@@ -85,7 +87,12 @@ const Backlinks = ({issueId, currentTeamId, teams}: Props) => {
         );
     }
     if (loading) {
-        return <div style={styles.muted}>{'Loading…'}</div>;
+        return (
+            <Loading
+                size={24}
+                style={styles.muted}
+            />
+        );
     }
     if (links.length === 0) {
         return null;
