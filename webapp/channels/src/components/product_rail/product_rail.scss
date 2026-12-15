@@ -5,7 +5,7 @@
     z-index: 17;
     display: flex;
     overflow: hidden;
-    width: 72px;
+    width: 56px;
     flex-direction: column;
     align-items: center;
 
@@ -39,20 +39,20 @@
 
     &__item {
         display: flex;
-        width: 64px;
-        flex-direction: column;
+        width: 40px;
+        height: 40px;
         align-items: center;
-        padding: 4px 0;
+        justify-content: center;
+        padding: 0;
 
         // Items without a destination render as buttons, which shouldn't look any different.
         border: none;
         border-radius: var(--radius-m);
         background: none;
         font-family: inherit;
-        gap: 4px;
 
         &:hover .ProductRail__icon {
-            background: rgba(var(--sidebar-text-rgb), 0.08);
+            background: var(--sidebar-text-hover-bg);
         }
 
         &:focus-visible {
@@ -60,9 +60,6 @@
             outline: none;
         }
 
-        &--unread .ProductRail__label {
-            font-weight: 600;
-        }
     }
 
     .app__body &__item:hover,
@@ -72,9 +69,15 @@
         color: var(--sidebar-text);
     }
 
+    .app__body &__item--active,
+    .app__body &__item--active:hover,
+    .app__body &__item--active:focus {
+        color: var(--sidebar-text-active-border);
+    }
+
     &__item--active .ProductRail__icon,
     &__item--active:hover .ProductRail__icon {
-        background: rgba(var(--sidebar-text-rgb), 0.16);
+        background: rgba(var(--sidebar-text-active-border-rgb), 0.16);
     }
 
     &__icon {
@@ -88,6 +91,8 @@
         transition: background-color 0.15s ease;
 
         svg {
+            width: 20px;
+            height: 20px;
             fill: currentColor;
         }
 
@@ -95,17 +100,6 @@
             width: 20px;
             height: 20px;
         }
-    }
-
-    &__label {
-        overflow: hidden;
-        max-width: 100%;
-        padding: 0 2px;
-        font-size: 11px;
-        font-weight: 500;
-        line-height: 14px;
-        text-overflow: ellipsis;
-        white-space: nowrap;
     }
 
     &__badge {

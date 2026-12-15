@@ -210,6 +210,28 @@ describe('ProductRail', () => {
         expect(screen.getByRole('link', {name: /Channels/})).not.toHaveAttribute('aria-current');
     });
 
+    test('should render icon-only items named by aria-label, with the label in a tooltip', async () => {
+        const boards = {...TestHelper.makeProduct('Boards'), baseURL: '/boards', switcherLinkURL: '/boards'};
+        const playbooks = {...TestHelper.makeProduct('Playbooks'), baseURL: '/playbooks', switcherLinkURL: '/playbooks'};
+
+        renderAt('/boards/board/abc', getState({products: [boards, playbooks]}));
+
+        // The label is no longer visible text in the item, only its accessible name.
+        const active = screen.getByRole('link', {name: 'Boards'});
+        const other = screen.getByRole('link', {name: 'Playbooks'});
+        expect(active).toHaveAttribute('aria-label', 'Boards');
+        expect(other).toHaveAttribute('aria-label', 'Playbooks');
+        expect(active).not.toHaveTextContent('Boards');
+        expect(other).not.toHaveTextContent('Playbooks');
+        expect(document.querySelector('.ProductRail__item .ProductRail__label')).toBeNull();
+
+        expect(active).toHaveClass('ProductRail__item--active');
+        expect(other).not.toHaveClass('ProductRail__item--active');
+
+        await userEvent.hover(other);
+        expect(await screen.findByRole('tooltip')).toHaveTextContent('Playbooks');
+    });
+
     test('should point a team-scoped product at the current team', () => {
         const spaces = {...TestHelper.makeProduct('Spaces'), baseURL: '/spaces', switcherLinkURL: '/spaces', isTeamScoped: true};
 
@@ -263,6 +285,13 @@ describe('ProductRail', () => {
 
             expect(screen.getByRole('link', {name: /Channels/})).toHaveTextContent('1');
             expect(screen.getByRole('link', {name: /Boards/})).toHaveTextContent('4');
+        });
+
+        test('should include the mention count in the item\'s accessible name', () => {
+            renderAt('/playbooks', inPlaybooks(getBoardsState(townSquare.id)));
+
+            expect(screen.getByRole('link', {name: 'Channels, 1 mention'})).toBeInTheDocument();
+            expect(screen.getByRole('link', {name: 'Boards, 4 mentions'})).toBeInTheDocument();
         });
 
         test('should not badge the active item, whose unreads its own sidebar shows', () => {
@@ -661,6 +690,17 @@ describe('ProductRail', () => {
             renderAt('/team-one/channels/town-square', getHiddenState(['boards']));
 
             expect(screen.getByRole('button', {name: 'More products, 4 mentions'})).toBeInTheDocument();
+        });
+
+        test('should render the More item icon-only, with its label in a tooltip', async () => {
+            renderAt('/team-one/channels/town-square', getHiddenState(['boards']));
+
+            const more = screen.getByRole('button', {name: /More products/});
+            expect(more).not.toHaveTextContent('More');
+            expect(document.querySelector('.ProductRail__label')).toBeNull();
+
+            await userEvent.hover(more);
+            expect(await screen.findByRole('tooltip')).toHaveTextContent('More');
         });
 
         test('should show no More item while nothing is hidden', () => {

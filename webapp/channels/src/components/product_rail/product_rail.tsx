@@ -72,7 +72,7 @@ const messages = defineMessages({
     more: {
         id: 'product_rail.more',
         defaultMessage: 'More',
-        description: 'Label under the three-dots item at the end of the product navigation rail. It opens a menu of the products the user unpinned from the rail.',
+        description: 'Tooltip of the three-dots item at the end of the product navigation rail. It opens a menu of the products the user unpinned from the rail.',
     },
     moreMenuLabel: {
         id: 'product_rail.moreMenu.label',
@@ -88,6 +88,11 @@ const messages = defineMessages({
         id: 'product_rail.moreMenu.labelWithUnreads',
         defaultMessage: 'More products, unread activity',
         description: 'Accessible name of the More item at the end of the product navigation rail when its unpinned products have unread activity but no mentions, shown as a dot on it.',
+    },
+    itemLabelWithMentions: {
+        id: 'product_rail.itemLabelWithMentions',
+        defaultMessage: '{label}, {count, plural, one {# mention} other {# mentions}}',
+        description: 'Accessible name of an icon-only item in the product navigation rail, such as Channels or Boards, when it has mentions. {label} is the item name and {count} the mentions shown in a badge on it.',
     },
     itemMenuLabel: {
         id: 'product_rail.itemMenu.label',
@@ -325,7 +330,9 @@ export default function ProductRail() {
             elementId: `product-rail-item-${productsPerPlugin.get(pluginId)! > 1 ? itemId : pluginId}`,
             to: lastPaths[productTab(product)]?.[currentTeam.id] ?? link,
             icon,
-            label: product.switcherText,
+
+            // The item is icon-only, so its label has to be text; a product with a non-text one falls back to its id.
+            label: typeof product.switcherText === 'string' ? product.switcherText : product.id,
             active: currentProduct?.id === product.id,
             hideable: true,
         };
@@ -491,18 +498,16 @@ export default function ProductRail() {
                 </DragDropContext>
                 {moreItems.length > 0 && (
                     <Menu.Container
+                        menuButtonTooltip={{text: formatMessage(messages.more)}}
                         menuButton={{
                             id: 'product-rail-item-more',
                             class: 'ProductRail__item',
                             'aria-label': moreButtonLabel,
                             children: (
-                                <>
-                                    <span className='ProductRail__icon'>
-                                        <DotsHorizontalIcon size={20}/>
-                                        {renderIndicator(moreMentions, moreItems.some((entry) => entry.hasUrgent), moreUnread)}
-                                    </span>
-                                    <span className='ProductRail__label'>{formatMessage(messages.more)}</span>
-                                </>
+                                <span className='ProductRail__icon'>
+                                    <DotsHorizontalIcon size={20}/>
+                                    {renderIndicator(moreMentions, moreItems.some((entry) => entry.hasUrgent), moreUnread)}
+                                </span>
                             ),
                         }}
                         menu={{
@@ -624,7 +629,7 @@ type RailEntry = {
     to: string;
     onClick?: () => void;
     icon: React.ReactNode;
-    label: React.ReactNode;
+    label: string;
     active: boolean;
 
     // Boards and products can be unpinned into the More menu; Channels always shows.
@@ -786,7 +791,7 @@ type ProductRailItemProps = {
     to?: string;
     onClick?: () => void;
     icon: React.ReactNode;
-    label: React.ReactNode;
+    label: string;
     active: boolean;
     mentions?: number;
     hasUrgent?: boolean;
@@ -797,6 +802,8 @@ type ProductRailItemProps = {
 };
 
 function ProductRailItem({id, to, onClick, icon, label, active, mentions = 0, hasUrgent = false, unread = false, describedBy}: ProductRailItemProps) {
+    const {formatMessage} = useIntl();
+
     // The item's side effects (such as switching the sidebar's section) are for following the link
     // here, not for opening it elsewhere with a modifier key or another button.
     const handleLinkClick = onClick && ((event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -809,44 +816,50 @@ function ProductRailItem({id, to, onClick, icon, label, active, mentions = 0, ha
     // The item the user is in shows its unreads in its own sidebar, so it marks none here.
     const indicator = active ? null : renderIndicator(mentions, hasUrgent, unread);
 
+    // The badge is no longer read as part of visible text, so its mention count joins the name.
+    const accessibleName = !active && mentions > 0 ? formatMessage(messages.itemLabelWithMentions, {label, count: mentions}) : label;
+
     const className = classNames('ProductRail__item', {
         'ProductRail__item--active': active,
         'ProductRail__item--unread': !active && (unread || mentions > 0),
     });
     const content = (
-        <>
-            <span className='ProductRail__icon'>
-                {icon}
-                {indicator}
-            </span>
-            <span className='ProductRail__label'>{label}</span>
-        </>
+        <span className='ProductRail__icon'>
+            {icon}
+            {indicator}
+        </span>
     );
 
     if (!to) {
         return (
-            <button
-                id={id}
-                type='button'
-                onClick={onClick}
-                className={className}
-            >
-                {content}
-            </button>
+            <WithTooltip title={label}>
+                <button
+                    id={id}
+                    type='button'
+                    onClick={onClick}
+                    className={className}
+                    aria-label={accessibleName}
+                >
+                    {content}
+                </button>
+            </WithTooltip>
         );
     }
 
     return (
-        <Link
-            id={id}
-            to={to}
-            onClick={handleLinkClick}
-            className={className}
-            aria-current={active ? 'page' : undefined}
-            aria-describedby={describedBy}
-            draggable={false}
-        >
-            {content}
-        </Link>
+        <WithTooltip title={label}>
+            <Link
+                id={id}
+                to={to}
+                onClick={handleLinkClick}
+                className={className}
+                aria-label={accessibleName}
+                aria-current={active ? 'page' : undefined}
+                aria-describedby={describedBy}
+                draggable={false}
+            >
+                {content}
+            </Link>
+        </WithTooltip>
     );
 }
