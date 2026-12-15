@@ -91,7 +91,7 @@
 - Research Huly (license EPL-2.0, frozen upstream, stack, palette, feature list) [x]
 - User decision: restyle + re-implement all features in this codebase, no Huly code copied [x]
 - Roadmap + architecture plan → docs/plans/phase-3-huly.md, ADR-017..020; user decisions: keep fonts, Huly grey text, planned order, fork+rebrand Calls/Agents [x]
-- H0 restyle: H0.1 palettes (339 tests) [x] · H0.2 rail default on [x] · H0.3 rail look [x] · H0.4 full-height shell [x] · H0.5 panels/density [.] (fix round re-briefed to a fresh dev after compaction; 11 edge tests failing) · H0.6 user menu + switcher menu at rail bottom [x]
+- H0 restyle: H0.1 palettes (339 tests) [x] · H0.2 rail default on [x] · H0.3 rail look [x] · H0.4 full-height shell [x] · H0.5 panels/density [x] · H0.6 user menu + switcher menu at rail bottom [x]
 - H1 foundation [x]: H1.1 server scaffold [x] · H1.2a webapp workspace [x] · H1.2b webapp entry (62 tests, team-scoped) [x] · H1.3 bundle/deploy (31 tests, 1 fix round) [x] · H1.4 CI workflow (green, proven red on failure) [x] · H1.5 migration runner (1 fix round) [x] · H1.6 API base (124 server tests) [x]
 - H2 Tracker MVP: H2.1 schema+projects [x] · H2.2 issues store [x] · H2.3 project REST [x] · H2.4 issue REST [x] · H2.5 webapp client+state [x] · H2.6 navigator+project create [x] · H2.7 issue list [x] · H2.8 issue aside [x] · H2.9 board [x] · H2.10 reconnect resync [x]
 - H3 Inbox+MetaBrain [ ] · H4 Tracker v2 [ ] · H5 Documents [ ] · H6 Calendar+Planner [ ] · H7 Drive [ ] · H8 Contacts+HR [ ] · H9 CRM [ ] · H10 Recruiting [ ] · H11 Inventory [ ] · H12 Video office (Calls fork) [ ] · H13 Integrations [ ] · H14 AI (Agents fork) [ ]
