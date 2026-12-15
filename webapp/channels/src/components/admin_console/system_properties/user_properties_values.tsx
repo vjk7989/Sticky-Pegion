@@ -361,7 +361,7 @@ const styles: SelectProps['styles'] = {
     multiValueLabel: (base) => ({
         ...base,
         color: 'var(--center-channel-color)',
-        fontFamily: 'Open Sans',
+        fontFamily: 'DM Sans',
         fontSize: '12px',
         fontStyle: 'normal',
         fontWeight: 600,
