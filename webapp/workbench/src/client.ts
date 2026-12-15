@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Backlink, Component, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, InboxPage, Issue, IssueFilter, IssuePatch, Label, Milestone, NewIssue, NewProject, Project, ProjectDetail, Teamspace} from './types';
+import type {AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, EventPatch, EventRange, InboxPage, Issue, IssueFilter, IssuePatch, Label, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, Project, ProjectDetail, Teamspace} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -16,8 +16,12 @@ export class ApiError extends Error {
 
 type WindowWithBasename = Window & {basename?: string};
 
+function hostBase(): string {
+    return ((window as WindowWithBasename).basename || '').replace(/\/+$/, '');
+}
+
 function baseUrl(): string {
-    return `${((window as WindowWithBasename).basename || '').replace(/\/+$/, '')}/plugins/${pluginId}/api/v1`;
+    return `${hostBase()}/plugins/${pluginId}/api/v1`;
 }
 
 function csrfToken(): string {
@@ -26,7 +30,10 @@ function csrfToken(): string {
 }
 
 async function request<T>(method: string, path: string | (() => string), body?: unknown): Promise<T> {
-    const url = baseUrl() + (typeof path === 'function' ? path() : path);
+    return send<T>(method, baseUrl() + (typeof path === 'function' ? path() : path), body);
+}
+
+async function send<T>(method: string, url: string, body?: unknown): Promise<T> {
     const headers: Record<string, string> = {'X-Requested-With': 'XMLHttpRequest'};
     if (body !== undefined) {
         headers['Content-Type'] = 'application/json';
@@ -167,3 +174,40 @@ export const unstarDoc = (id: string) => request<void>('DELETE', () => `/docs/${
 export const getDocBacklinks = (id: string) => request<Backlink[]>('GET', () => `/docs/${pathSeg(id)}/backlinks`);
 
 export const searchDocs = (teamId: string, q: string, page?: number, perPage?: number) => request<DocMeta[]>('GET', () => `/teams/${pathSeg(teamId)}/docs/search${query({q, page, per_page: perPage})}`);
+
+export const listCalendars = (teamId: string) => request<Calendar[]>('GET', () => `/teams/${pathSeg(teamId)}/calendars`);
+
+export const createCalendar = (teamId: string, c: NewCalendar) => request<Calendar>('POST', () => `/teams/${pathSeg(teamId)}/calendars`, c);
+
+export const patchCalendar = (id: string, p: CalendarPatch) => request<Calendar>('PATCH', () => `/calendars/${pathSeg(id)}`, p);
+
+export const deleteCalendar = (id: string) => request<void>('DELETE', () => `/calendars/${pathSeg(id)}`);
+
+// from and to are epoch ms; anything but a safe integer would reach the server as "NaN" or "1e+21".
+export const listEvents = (teamId: string, from: number, to: number) => request<EventRange>('GET', () => {
+    if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to)) {
+        throw new ApiError('invalid range', 400);
+    }
+    return `/teams/${pathSeg(teamId)}/events${query({from, to})}`;
+});
+
+export const createEvent = (calendarId: string, e: NewEvent) => request<CalendarEvent>('POST', () => `/calendars/${pathSeg(calendarId)}/events`, e);
+
+export const getEvent = (id: string) => request<CalendarEvent>('GET', () => `/events/${pathSeg(id)}`);
+
+export const patchEvent = (id: string, p: EventPatch) => request<CalendarEvent>('PATCH', () => `/events/${pathSeg(id)}`, p);
+
+export const deleteEvent = (id: string) => request<void>('DELETE', () => `/events/${pathSeg(id)}`);
+
+export const listAssignedIssues = (teamId: string) => request<AssignedIssue[]>('GET', () => `/teams/${pathSeg(teamId)}/issues/assigned`);
+
+// Host API (not the plugin API): no other workbench code calls one yet, so this reuses send() with the host
+// prefix. GET needs no CSRF token. An empty team id would drop the team filter, so it is rejected like any id.
+export async function autocompleteUsers(teamId: string, term: string): Promise<AutocompleteUser[]> {
+    pathSeg(teamId);
+    const data = await send<{users?: AutocompleteUser[]} | null>('GET', `${hostBase()}/api/v4/users/autocomplete${query({in_team: teamId, name: term})}`);
+    if (!data || typeof data !== 'object') {
+        throw new ApiError('invalid response', 200);
+    }
+    return Array.isArray(data.users) ? data.users : [];
+}

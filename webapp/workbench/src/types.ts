@@ -110,7 +110,7 @@ export type IssueFilter = {
 export type InboxItem = {
     id: string;
     user_id: string;
-    kind: 'mention' | 'reply' | 'issue' | 'doc';
+    kind: 'mention' | 'reply' | 'issue' | 'doc' | 'event';
     team_id: string;
     channel_id: string;
     post_id: string;
@@ -126,6 +126,9 @@ export type InboxItem = {
     issue_key?: string;
     issue_title?: string;
     changes?: unknown;
+    event_id?: string;
+    event_title?: string;
+    event_start_at?: number;
 };
 
 export type InboxPage = {items: InboxItem[]; unread_count: number};
@@ -184,3 +187,73 @@ export type DocComment = {
 };
 
 export type DocNav = {teamspaces: Teamspace[]; docs: DocMeta[]; starred: string[]};
+
+export type Calendar = {
+    id: string;
+    team_id: string;
+    owner_id: string;
+    name: string;
+    color: string;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type NewCalendar = {name: string; color?: string};
+
+export type CalendarPatch = {name?: string; color?: string};
+
+export type CalendarEvent = {
+    id: string;
+    calendar_id: string;
+    team_id: string;
+    title: string;
+    description: string;
+    location: string;
+    start_at: number;
+    end_at: number;
+    all_day: boolean;
+    tz: string;
+    rrule: string;
+    exdates: number[];
+    series_end_at: number;
+    visibility: 'team' | 'private';
+    issue_id: string;
+    participant_ids: string[];
+    created_by: string;
+    updated_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type NewEvent = {
+    title: string;
+    description?: string;
+    location?: string;
+    start_at: number;
+    end_at: number;
+    all_day?: boolean;
+    tz: string;
+    rrule?: string;
+    exdates?: number[];
+    visibility?: 'team' | 'private';
+    issue_id?: string;
+    participant_ids?: string[];
+};
+
+// participant_ids and exdates replace the stored lists in full.
+export type EventPatch = Partial<NewEvent>;
+
+export type Occurrence = {event_id: string; start_at: number; end_at: number};
+
+export type EventRange = {events: CalendarEvent[]; occurrences: Occurrence[]; truncated: boolean};
+
+export type AssignedIssue = Issue & {key: string};
+
+export type AutocompleteUser = {
+    id: string;
+    username: string;
+    first_name: string;
+    last_name: string;
+    nickname: string;
+};
