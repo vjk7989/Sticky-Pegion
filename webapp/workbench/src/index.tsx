@@ -5,6 +5,7 @@ import React from 'react';
 
 import {listProjects} from './client';
 import TrackerMain, {setHostStore} from './components/tracker_main';
+import {reloadInboxIfLoaded} from './inbox_store';
 import {linkifyIssueKeys} from './linkify';
 import {pluginId} from './manifest';
 import {dispatch, getState, resync, wsHandlers} from './store';
@@ -74,7 +75,10 @@ export class Plugin {
                 return message;
             }
         });
-        registry.registerReconnectHandler?.(() => resync(currentTeamId(), currentTeamId));
+        registry.registerReconnectHandler?.(() => {
+            reloadInboxIfLoaded();
+            return resync(currentTeamId(), currentTeamId);
+        });
     }
 
     uninitialize() {}

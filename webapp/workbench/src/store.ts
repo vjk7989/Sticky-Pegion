@@ -4,8 +4,9 @@
 import {useSyncExternalStore} from 'react';
 
 import {listIssues, listProjects} from './client';
+import {inboxItemReceived} from './inbox_store';
 import {pluginId} from './manifest';
-import type {Issue, Project} from './types';
+import type {InboxItem, Issue, Project} from './types';
 
 export type TrackerState = {
     projects: Project[]; // ordered by name
@@ -206,6 +207,12 @@ export const wsHandlers: Record<string, (msg: WsMessage) => void> = {
         const issue = field<Issue>(msg?.data, 'issue');
         if (issue?.id) {
             dispatch({type: 'issueUpserted', issue});
+        }
+    },
+    [`custom_${pluginId}_inbox_item`]: (msg) => {
+        const item = field<InboxItem>(msg?.data, 'item');
+        if (item && typeof item === 'object' && typeof item.id === 'string' && item.id !== '') {
+            inboxItemReceived(item);
         }
     },
     [`custom_${pluginId}_issue_deleted`]: (msg) => {

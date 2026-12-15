@@ -32,6 +32,13 @@ function readTeamId(): string {
     return state?.entities?.teams?.currentTeamId ?? '';
 }
 
+function readTeams(): Record<string, {name?: string}> {
+    const state = hostStore?.getState() as {entities?: {teams?: {teams?: Record<string, {name?: string}>}}} | undefined;
+    return state?.entities?.teams?.teams ?? NO_TEAMS;
+}
+
+const NO_TEAMS: Record<string, {name?: string}> = {};
+
 function readUserId(): string {
     const state = hostStore?.getState() as {entities?: {users?: {currentUserId?: string}}} | undefined;
     return state?.entities?.users?.currentUserId ?? '';
@@ -89,6 +96,7 @@ const urlKey = () => new URLSearchParams(window.location.search).get('issue') ??
 const TrackerMain = () => {
     const teamId = useCurrentTeamId();
     const currentUserId = useCurrentUserId();
+    const teams = useSyncExternalStore(subscribeHost, readTeams);
     const {projects: allProjects} = useTrackerState();
     const projects = allProjects.filter((p) => p.team_id === teamId);
     const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -299,6 +307,8 @@ const TrackerMain = () => {
                     project={selected}
                     issueId={issueId}
                     currentUserId={currentUserId}
+                    currentTeamId={teamId}
+                    teams={teams}
                     onClose={closeIssue}
                 />
             )}

@@ -3,6 +3,8 @@
 
 import React, {useEffect, useRef, useState} from 'react';
 
+import Backlinks from './backlinks';
+
 import {ApiError, deleteIssue, getProject, patchIssue} from '../client';
 import {dispatch, useTrackerState} from '../store';
 import type {IssuePatch, Project, Status} from '../types';
@@ -11,6 +13,8 @@ type Props = {
     project: Project;
     issueId: string;
     currentUserId: string;
+    currentTeamId: string;
+    teams: Record<string, {name?: string}>;
     onClose: () => void;
 };
 
@@ -52,7 +56,7 @@ const styles = {
     muted: {opacity: 0.7, fontSize: 12},
 } satisfies Record<string, React.CSSProperties>;
 
-const IssueAside = ({project, issueId, currentUserId, onClose}: Props) => {
+const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onClose}: Props) => {
     const {issues} = useTrackerState();
     const issue = issues.find((i) => i.id === issueId);
     const [statuses, setStatuses] = useState<Status[]>([]);
@@ -330,6 +334,11 @@ const IssueAside = ({project, issueId, currentUserId, onClose}: Props) => {
                     </>
                 )}
             </div>
+            <Backlinks
+                issueId={issue.id}
+                currentTeamId={currentTeamId}
+                teams={teams}
+            />
             <div style={styles.muted}>{`Created ${relativeTime(issue.create_at)}`}</div>
             <div style={styles.muted}>{`Updated ${relativeTime(issue.update_at)}`}</div>
             {(loadError || error) && (
