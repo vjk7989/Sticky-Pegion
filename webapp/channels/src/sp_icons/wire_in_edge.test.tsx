@@ -169,11 +169,11 @@ describe('sp_icons wire-in: CSS cascade (AC 1)', () => {
         expect(important).toEqual([]);
     });
 
-    test('icons.css rules stay at or below compass specificity (no selector out-ranks a plugin .icon-x rule)', () => {
+    test('icons.css rules stay at or below compass specificity (except .fa.fa-x, which must beat FA; no selector out-ranks a plugin .icon-x rule)', () => {
         const tooStrong: string[] = [];
         ours.root.walkRules((rule) => {
             for (const selector of rule.selectors) {
-                if (compare(specificity(selector), [0, 1, 1]) > 0) {
+                if (!selector.startsWith('.fa.fa-') && compare(specificity(selector), [0, 1, 1]) > 0) {
                     tooStrong.push(selector);
                 }
             }

@@ -247,7 +247,7 @@ describe('build_sp_icons edges: css', () => {
         postcss.parse(css).walkRules(() => {
             n++;
         });
-        expect(n).toBe(355 + 3);
+        expect(n).toBe(355 + 3 + 48);
     });
 
     test('uses no compass font-family or icon-font content', () => {

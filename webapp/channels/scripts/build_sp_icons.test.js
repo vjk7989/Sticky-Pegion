@@ -120,3 +120,38 @@ describe('build_sp_icons', () => {
         expect(html.match(/<figure>/g)).toHaveLength(355);
     });
 });
+
+describe('build_sp_icons Font Awesome glyphs', () => {
+    const css = fs.readFileSync(path.join(REPO_ROOT, 'icons.css'), 'utf8');
+    const faNames = Object.keys(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'map_fa.json'), 'utf8'))).filter((n) => n !== '_comment');
+
+    test('every mapped name emits a .fa.fa-<name> mask rule', () => {
+        expect(faNames.length).toBeGreaterThan(0);
+        for (const name of faNames) {
+            expect(css).toMatch(new RegExp(`^\\.fa\\.fa-${name}::before \\{\\n    -webkit-mask-image: url\\(`, 'm'));
+        }
+    });
+
+    test('the base rule blanks the FA font glyph', () => {
+        const base = css.slice(0, css.indexOf('}'));
+        expect(base).toContain('.fa.fa-plus::before');
+        expect(base).toContain("content: '';");
+    });
+
+    test('forced-colors rule covers FA glyphs', () => {
+        const forced = css.slice(css.indexOf('@media (forced-colors: active)'), css.indexOf('@media print'));
+        expect(forced).toContain('.fa.fa-plus::before');
+        expect(forced).toContain('background-color: CanvasText');
+    });
+
+    test('an unknown FA name fails clearly', () => {
+        const root = scratchRoot();
+        const mapFile = path.join(root, 'map_fa.json');
+        const map = JSON.parse(fs.readFileSync(mapFile, 'utf8'));
+        map.bogus = 'lucide:no-such-icon';
+        fs.writeFileSync(mapFile, JSON.stringify(map));
+        const res = run('--root', root);
+        expect(res.code).toBe(1);
+        expect(res.out).toContain('bogus: missing source');
+    });
+});

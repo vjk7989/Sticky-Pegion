@@ -144,7 +144,8 @@
 - 3b.3.6 visual review (include: favourite star filled vs outline, plugin screens) [ ]
 - 3b.3.7 fill to color (groups a-n + TSX; list G:/saas-run/logs/fill-groups.txt) [x]
 - 3b.3.7f pre-existing unresolved v() in custom_status.scss:177 (color: v(button-bg) dropped by browsers; fix to var(--button-bg)) [x]
-- 3b.3.8 Font Awesome masks [ ]
+- 3b.3.8 Font Awesome masks [x]
+- check_icu.test.js "cannot read: EACCES" fails on Windows only (chmod ignored); pre-existing, not Phase 3b [ ]
 
 ### 3b.4 Restyle (~29 sub-tasks, planned after 3b.2/3b.3) [ ]
 ### 3b.5 Workbench alignment (~8 sub-tasks) [ ]
