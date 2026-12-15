@@ -1,0 +1,50 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"net/http"
+
+	"github.com/mattermost/mattermost/server/public/plugin"
+	"github.com/mattermost/mattermost/server/public/pluginapi"
+
+	"github.com/vjk7989/Sticky-Pegion/workbench/store"
+)
+
+// Plugin is the Sticky Pigeon Workbench server plugin.
+type Plugin struct {
+	plugin.MattermostPlugin
+
+	// migrate runs the database migrations; nil means the real implementation.
+	migrate func() error
+}
+
+// OnActivate is called when the plugin is activated.
+func (p *Plugin) OnActivate() error {
+	migrate := p.migrate
+	if migrate == nil {
+		migrate = p.migrateDB
+	}
+	return migrate()
+}
+
+func (p *Plugin) migrateDB() error {
+	cfg := p.API.GetConfig()
+	if cfg == nil || cfg.SqlSettings.DriverName == nil {
+		return errors.New("workbench: server SQL driver name unavailable")
+	}
+	db, err := pluginapi.NewClient(p.API, p.Driver).Store.GetMasterDB()
+	if err != nil {
+		return err
+	}
+	st, err := store.New(db, *cfg.SqlSettings.DriverName)
+	if err != nil {
+		return err
+	}
+	return st.Migrate(context.Background())
+}
+
+// ServeHTTP routes plugin HTTP requests.
+func (p *Plugin) ServeHTTP(_ *plugin.Context, w http.ResponseWriter, r *http.Request) {
+	newRouter(p).ServeHTTP(w, r)
+}
