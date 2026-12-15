@@ -296,3 +296,75 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 ## ADR-034: Doc search and stars server-side, recent docs client-side, templates by flag (2026-12-15)
 - **Status:** Accepted.
 - **Decision:** `GET /teams/{team_id}/docs/search` uses team-scoped ILIKE on title and text, title matches first, paged 60/200. Stars are stored in `wb_doc_stars`. Recent docs are the last 8 ids in localStorage per user and team. Any doc can be flagged `is_template`; "New from template" copies it on the client.
+
+## ADR-035: Calendars are team-scoped: shared team calendars plus one personal calendar per user per team (2026-12-15)
+- **Status:** Accepted.
+- **Decision:**
+  - `wb_calendars.owner_id = ''` marks a team calendar. Any team member can read and write it and its events (as in ADR-030).
+  - `owner_id = <user>` marks that user's personal calendar in that team. Each user has exactly one per team, created on the first `GET /teams/{team_id}/calendars` with `INSERT … ON CONFLICT DO NOTHING`. Only the owner can rename or recolour it, and it can't be deleted.
+  - Deleting a team calendar hard-deletes its events, participants and inbox rows in one transaction.
+  - A team gets no default team calendar; the UI shows an empty state instead.
+  - Cross-team views are a follow-up.
+
+## ADR-036: Event visibility, edit rights and websocket audience (2026-12-15)
+- **Status:** Accepted.
+- **Decision:**
+  - **Visibility:** `team` or `private`. Events on a team calendar are always `team`. A `private` event exists only on a personal calendar and is visible to the calendar owner and the participants.
+  - **Edit rights:** the owner alone edits personal-calendar events; any member edits team-calendar events. Participants (max 50, each must be a team member) can only read.
+  - **Audience:** a `team` event goes to the team. A `private` event goes to the owner plus participants, published one user at a time.
+  - **Audience changes on a patch:** the new audience gets `calendar_event_updated`; users who were only in the old audience get `calendar_event_deleted`.
+  - **Conflicts:** last write wins, with no version check. A patch that writes nothing returns `changed=false` and publishes nothing.
+
+## ADR-037: Time model: UTC instants, per-event IANA zone, rendering in the Mattermost user timezone (2026-12-15)
+- **Status:** Accepted.
+- **Decision:**
+  - **Storage:** `start_at`/`end_at` are UTC milliseconds. Each event stores its creator's IANA `tz`, validated with `time.LoadLocation` and used only for recurrence expansion. The Go store imports `time/tzdata`.
+  - **Display:** the webapp renders in the user's Mattermost timezone, using the same rules as `getUserCurrentTimezone`. `useAutomaticTimezone` may be the string "true". Fallbacks are the browser zone, then UTC; an invalid zone becomes UTC.
+  - **All-day events** are floating dates: UTC midnights with an exclusive end, never shifted by zone.
+  - **Zone math** uses native `Intl.DateTimeFormat` helpers. A time that falls in a DST gap moves forward; an ambiguous time takes the earlier instant. No luxon or moment-timezone.
+  - Weeks start on Monday. Text limits count runes.
+
+## ADR-038: Recurrence is a server-expanded RRULE subset with series-level edits (2026-12-15)
+- **Status:** Accepted.
+- **Decision:**
+  - **Allowed rules:** `FREQ=DAILY|WEEKLY|MONTHLY`, `INTERVAL=1..99`, `BYDAY` (WEEKLY only), and at most one of `COUNT=1..730` or `UNTIL=...Z`. Anything else gives 400. Rules are stored in canonical form. MONTHLY skips months that lack the start's day.
+  - **Range pruning:** `series_end_at` is computed at write time.
+  - **Expansion:** `GET /events` expands occurrences in the event's `tz` (all-day events in UTC), with a per-series iteration cap and at most 2000 occurrences per response (`truncated`).
+  - **Edits** apply to the whole series. "Delete this occurrence" adds an exdate (max 100). Per-occurrence overrides are H6b. Recurring occurrences can't be dragged.
+  - **Why it's in the MVP:** standups and 1:1s are the main use of a team calendar.
+
+## ADR-039: The Planner is a view over personal-calendar events with an optional issue_id (2026-12-15)
+- **Status:** Accepted.
+- **Decision:**
+  - A time block is a `private` event on the user's personal calendar.
+  - Dropping an issue creates a block with `issue_id` (the issue must be live and in the same team, per ADR-023) and the title `KEY-N title`. Dragging across empty time creates an ad-hoc block.
+  - The sidebar lists `GET /teams/{t}/issues/assigned`: the caller's live issues that aren't completed or canceled, max 200, ordered by priority, then update time.
+  - A deleted issue leaves its block in place.
+  - A to-do backlog and done state are H6b.
+
+## ADR-040: Grid interaction with native pointer events; overlap layout by clusters and greedy columns (2026-12-15)
+- **Status:** Accepted.
+- **Decision:**
+  - **Moving and resizing:** Pointer Events with `setPointerCapture`, a 15-minute snap, and an optimistic PATCH that reverts on error.
+  - **Dragging from the Planner sidebar:** HTML5 drag-and-drop (`application/x-wb-issue`). No new dependency. Keyboard users edit times in the dialog.
+  - **Week and day layout:**
+    - Split each event into per-day segments, clipped to the zoned day.
+    - Sort by start, longer first, and group transitively overlapping segments into clusters.
+    - Within a cluster, each segment takes the first column whose last end ≤ its start. Width is 1/columns.
+    - Minimum height is 15 minutes. All-day and multi-day timed events go in the all-day row.
+  - **Month view:** 42 days, up to 3 chips per day plus "+N more".
+
+## ADR-041: Event invitations use the inbox; inbox kinds are team- or channel-scoped (2026-12-15)
+- **Status:** Accepted.
+- **Decision:**
+  - `wb_inbox` gains kind `event` and an `event_id` column.
+  - **Who is notified:** creating an event notifies all participants; a patch notifies only newly added ones. The actor, deactivated users, bots and non-members are never notified.
+  - **Scoping:** `GET /inbox` treats `issue`, `doc` and `event` as team-scoped kinds (team permission check) and `mention`/`reply` as channel-scoped. This also fixes doc items, which the H5 filter dropped (H5f.1).
+  - The list joins the event title and start. Deleting an event or calendar deletes its inbox rows.
+
+## ADR-042: External calendar integration and ICS are deferred (2026-12-15)
+- **Status:** Accepted.
+- **Decision:**
+  - Google Calendar and Outlook sync move to H13.
+  - The ICS feed moves to H6b, together with a one-off authenticated `.ics` download. A feed needs per-user secret tokens, because calendar apps can't send the session.
+  - Reminders, RSVP and free/busy move to H6b.

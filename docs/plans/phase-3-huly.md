@@ -283,3 +283,50 @@ Shared files stay in one lane. Only one heavy job runs at a time. Never run the 
   - The navigator is capped at 5000 docs per team.
   - Search runs ILIKE with no index.
   - The CHECK constraint names are assumed Postgres auto-names.
+
+## 9. Wave H6: Calendar + Planner (ADR-035..042)
+- **Migration `000005_calendar.up.sql`** (never edit 000001-000004):
+  - `wb_calendars (id, team_id, owner_id, name VARCHAR(64), color #rrggbb, created_by, create_at, update_at)`. `owner_id = ''` marks a team calendar; a user id marks that user's personal calendar. Unique `(team_id, owner_id) WHERE owner_id <> ''` and unique `(team_id, lower(name)) WHERE owner_id = ''`.
+  - `wb_events (id, calendar_id FK ON DELETE CASCADE, team_id, title VARCHAR(256), description TEXT ≤4000 runes, location VARCHAR(256), start_at, end_at BIGINT, all_day, tz VARCHAR(64), rrule VARCHAR(256), exdates JSONB '[]', series_end_at BIGINT (0 = open), visibility team|private, issue_id, created_by, updated_by, create_at, update_at, CHECK end_at > start_at)`. Indexes on `(team_id, start_at)`, `(calendar_id)` and `(issue_id) WHERE issue_id <> ''`.
+  - `wb_event_participants (event_id FK ON DELETE CASCADE, user_id, create_at, PK both)`, with an index on `user_id`.
+  - `wb_inbox.kind` CHECK gains `event`; add `wb_inbox.event_id` (default `''`, partial index).
+  - The migration pins in `meta_test.go` and `meta_edge_test.go` become `{1,2,3,4,5}`.
+- **REST:**
+  - `GET /teams/{t}/calendars`: team calendars plus the caller's personal one, created on first read.
+  - `POST /teams/{t}/calendars`.
+  - `PATCH|DELETE /calendars/{id}`: a personal calendar can be patched by its owner only and can't be deleted. Deleting a team calendar cascades.
+  - `GET /teams/{t}/events?from&to`: range ≤ 50 days, returns `{events, occurrences, truncated}`. Recurrences are expanded on the server, visibility is filtered on read, max 2000 occurrences.
+  - `POST /calendars/{id}/events`.
+  - `GET|PATCH|DELETE /events/{id}`: `participant_ids` and `exdates` are full replaces; a no-op returns `changed=false`.
+  - `GET /teams/{t}/issues/assigned`: the caller's open issues, max 200, with `key`.
+- **Websocket:**
+  - `calendar_created|updated|deleted`: team calendars go to the team, personal ones to the owner.
+  - `calendar_event_created|updated|deleted`: sent to the event's audience (ADR-036). Private events are published per user, never to the whole team.
+  - `inbox_item` kind `event` goes to newly added participants.
+- **Webapp:**
+  - `/calendar`: Day/Week/Month views, calendar toggles, event dialog, URL `?view&date&event`.
+  - `/planner`: an assigned-issues sidebar plus a one-day grid. Drop an issue to create a block, or drag across empty time to create one.
+  - The inbox shows `event` items.
+  - Times use the user's Mattermost timezone. Drag and resize use Pointer Events with a 15-minute snap. A reconnect reloads the range.
+- **Lane B (server):** H5f.1 inbox filter fix · H6.9 tz helpers (webapp, taken by B for balance) · H6.1 RRULE subset · H6.2 migration + calendars store · H6.3 events store · H6.4 inbox event items · H6.5 calendar/event REST + audience events · H6.6 participant invitations · H6.7 assigned-issues route.
+- **Lane C (webapp):** H6.8 types + client · H6.11 calendar_store + ws · H6.10 layout · H6.12 time grid · H6.13 month grid · H6.14 event dialog · H6.17 inbox event items · H6.15 CalendarMain + /calendar · H6.16 Planner + /planner.
+- **Commit rule:** a store change is committed together with the plugin code that uses it (this applies to H6.4 and H6.7). New store methods go behind new plugin interfaces with a 503 guard.
+- **H6b backlog:**
+  - per-occurrence overrides; RRULE BYMONTHDAY/BYSETPOS/YEARLY
+  - a to-do backlog with done state, and "mark issue done" from a block
+  - reminders, RSVP, free/busy
+  - a cross-team "my week" view
+  - ICS download and a token-secured feed
+  - a week-start preference
+  - dragging recurring occurrences
+  - event comments and chat chips
+  - **H13:** Google/Outlook sync (reference: the Apache-2.0 google-calendar and mscalendar plugins).
+- **Risks:**
+  - Private events leaking over websocket. A test asserts no `publishToTeam` call for them.
+  - DST math. Tests use America/New_York and Australia/Lord_Howe.
+  - `time/tzdata` adds about 450 KB.
+  - Range queries scan the team's recurring series.
+  - A team calendar delete is a hard cascade, so it needs a confirm.
+  - The host's `useAutomaticTimezone` is a string.
+  - jsdom has no `setPointerCapture`.
+  - The rail grows to five workbench items.
