@@ -22,36 +22,23 @@ _Last updated: 2026-12-15 (afternoon). Phase 1 done; **Phase 3 (Huly-style) in p
   - 326 branding tests pass.
   - The fork-verify branch job is green for the server packages app, app/email, app/platform, web, api4, healthcheck and public/model.
 
-## Phase 3 status (2026-12-15)
-- **On master:**
-  - H0.1 Huly palettes (79ecbd8b).
-  - Workbench foundation H1.1–H1.6:
-    - plugin server: 0981b5a5
-    - webapp workspace + Tracker entry: bb8602d6
-    - CI `workbench-verify.yml`: 02c4d537
-    - build/deploy scripts: 5ca1dde0
-- **Uncommitted, in the pipeline:**
-  - H0.2 rail default on: fork-verify CI on `ci/h0-2`.
-  - H0.3 rail look: edge tests. Its en.json was hand-edited; verify it with the formatjs extract.
-  - H0.4 full-height shell: developer.
-  - H2.1 schema/projects, fix done.
-  - H2.2 issue store and H2.3 project REST: edge tests.
-  - H2.4 issue REST: edge tests.
-  - H2.5 webapp client/state: developer.
-- **Lanes (agent ids change per session; re-brief fresh agents from these notes):**
-  - A: core shell (H0.x).
-  - B: plugin API (H2.3/H2.4).
-  - C: store + webapp (H2.1/H2.2/H2.5).
-- **Next:**
-  - H2.6 navigator + project create → H2.7 list view → H2.8 issue aside → H2.9 board → H2.10 live updates.
-  - H0.5 panels/density → H0.6 user menu on rail.
-  - Commit the H2 server batch after edge tests + Haiku. Push it to `ci/<id>` for workbench-verify; it runs automatically on ci/** and master.
+## Phase 3 status (2026-12-15, H0 + H3 done)
+- **On master (pushed), all green locally:**
+  - H0 Huly restyle complete: palettes, rail default on, icon app-bar, full-height shell, panels/density (efe6ad70), menus at rail bottom.
+  - H1 workbench foundation; H2 Tracker MVP (projects, issues KEY-n, list + board, aside, live updates, reconnect resync).
+  - H3 Inbox + MetaBrain complete: refs/inbox/activity store + migration 000002, post hooks, inbox + backlinks REST (03d91a6a), activity kind (e14e3d40); webapp chat linkify, ?issue deep links, inbox store, "Mentioned in" aside, /inbox product (f90fd58f).
+- **CI:** workbench-verify runs Go tests with `-race` (Linux only; -race can't run on this Windows box). Store timing asserts use `budget()` (x10 under race). Check the latest master run with `gh run list --workflow workbench-verify.yml --limit 1`.
+- **In flight:** H4 Tracker v2 planning (lean-planner): labels, milestones, components, table view, filters, search. Write its plan into docs/plans/phase-3-huly.md §7 + ADRs, then split lanes B (Go) / C (webapp).
+- **Then:** H5 Documents ... H14 per the roadmap table in docs/plans/phase-3-huly.md.
+- **Lanes:** B plugin server, C workbench webapp, A core shell (idle). Agent ids don't survive compaction: re-brief fresh lean-developer agents from todo + plan.
 - **Workbench gotchas:**
-  - `route()` helper in `workbench/server/api.go`: per-route methods, 405 JSON before auth. Don't use mux `.Methods()` (gorilla 1.8.1 quirk).
-  - Migration files: digits-only unique versions, no BEGIN/COMMIT. The unreleased 000001 may still be edited.
-  - Store tests use the local DB `workbench_test`. Plugin and store unit tests run natively; no `-race` on this box (MinGW).
-  - Tests must never compare against `HEAD` (they break after commit). Assert current state, or compare against the root commit afd460b1.
-  - Disk: G: ~2.6 GB free, C: ~9 GB. Put the Go cache and temp on C:.
+  - `route()` helper in `workbench/server/api.go`: per-route methods, 405 JSON before auth.
+  - Migrations: digits-only versions, no BEGIN/COMMIT. 000001 and 000002 are applied on the preview DB: never edit them; new schema goes in 000003+.
+  - Plugin RPC gob-encodes ws payloads: always go through `wirePayload`.
+  - Store tests use local DB `workbench_test`; run Go tests with `-p=1`.
+  - Tests must never compare against `HEAD`; use root commit afd460b1.
+  - Webapp tests: edge tests pin current behaviour labelled FINDING; a fix round flips them.
+  - Disk: G: ~1 GB free, C: ~6 GB. Run heavy jobs one at a time with `nice -n 19`. The preview binary/webapp are stale (pre-H0.1); rebuilding needs disk.
 
 ## Local preview (user-authorized)
 - Server: http://localhost:8065, admin / Preview-pass-123!. Binary `G:/saas-run/preview/mattermost.exe` (built from master before H0.1), config `G:/saas-run/preview/config.json`, DB `sp_preview` on local Postgres 17 (sp_preview / sp_preview_local).
