@@ -53,5 +53,8 @@ No `src/routes` dir. Routes are in `components/root/` and `components/channel_la
 - A small wording fix to a `defaultMessage` keeps its id.
 - `components/menu` copies children into a modal on mobile; later renders don't update them.
 - `window.WebappUtils` is a plugin-facing surface (see `webapp/AGENTS.md`).
+- Loading (ADR-047): `components/pigeon_loader` is the animated pigeon (`role=status`, reduced-motion aware). `LoadingScreen` shows it at 48px; `LoadingSpinner` shows it for sizes ≥24 and the compass-ui ring below; `legacy` keeps Font Awesome.
 - Design tokens (ADR-043): `sass/tokens/sp_tokens.ts` is the source; `scripts/build_sp_tokens.mjs` generates `sass/base/_sp_tokens.scss` (`--sp-*`: aliases of theme slots, alpha ramp, Huly surfaces per `html[data-sp-theme]`, shared scales); `--check` fails on drift. `sass/tokens/_compass_bridge.scss`, imported in `entry.tsx` after compass-ui styles, points compass-ui and app `--radius-*`/`--elevation-*` vars at `--sp-*`. New SCSS uses `--sp-*` only.
 - The product rail (`components/product_rail`) is the Huly-style app bar: icon-only, 56px, full height beside the team sidebar; with it shown (`#root:has(> .ProductRail)` in `sass/base/_structure.scss`) the global header spans only the main and app-sidebar columns; while the rail is shown (`useProductRailShown()`), the product switcher and user account menus sit at its bottom (`product_rail_bottom.tsx`) and are hidden from the header. On desktop the same `#root:has(> .ProductRail):not(.console__root)` block in `_structure.scss` turns the sidebar, center and RHS into 8px-radius cards with 28px sidebar rows.
+
+See also: [design system](../design-system.md) (tokens, themes, fonts, icons).

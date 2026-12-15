@@ -9,12 +9,16 @@ import {useIntl} from 'react-intl';
 import {Spinner} from '@mattermost/compass-ui/components/spinner';
 import type {SpinnerSize} from '@mattermost/compass-ui/components/spinner';
 
+import PigeonLoader from 'components/pigeon_loader';
+
 import {formatAsComponent} from 'utils/i18n';
 
 type Props = {
     text?: React.ReactNode | MessageDescriptor;
     style?: React.CSSProperties;
-    size?: SpinnerSize;
+
+    /** 24 and up render the pigeon; smaller sizes render the Compass ring. */
+    size?: SpinnerSize | '48';
 
     /** Renders the Font Awesome spinner. Used inside buttons until they move to the Compass Button. */
     legacy?: boolean;
@@ -29,6 +33,33 @@ const LoadingSpinner = ({
     const {formatMessage} = useIntl();
     const ariaLabel = formatMessage({id: 'generic_icons.loading', defaultMessage: 'Loading Icon'});
 
+    const px = Number(size);
+
+    let indicator;
+    if (legacy) {
+        indicator = (
+            <span
+                className='fa fa-spinner fa-fw fa-pulse spinner'
+                title={ariaLabel}
+            />
+        );
+    } else if (px >= 24) {
+        indicator = (
+            <PigeonLoader
+                size={px}
+                className='spinner'
+            />
+        );
+    } else {
+        indicator = (
+            <Spinner
+                size={size as SpinnerSize}
+                className='spinner'
+                aria-label={ariaLabel}
+            />
+        );
+    }
+
     return (
         <span
             id='loadingSpinner'
@@ -36,18 +67,7 @@ const LoadingSpinner = ({
             style={style}
             data-testid='loadingSpinner'
         >
-            {legacy ? (
-                <span
-                    className='fa fa-spinner fa-fw fa-pulse spinner'
-                    title={ariaLabel}
-                />
-            ) : (
-                <Spinner
-                    size={size}
-                    className='spinner'
-                    aria-label={ariaLabel}
-                />
-            )}
+            {indicator}
             {formatAsComponent(text)}
         </span>
     );

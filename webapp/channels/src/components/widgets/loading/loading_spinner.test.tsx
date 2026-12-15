@@ -72,10 +72,18 @@ describe('components/widgets/loadingLoadingSpinner', () => {
         expect(screen.queryByTitle('Loading Icon')).not.toBeInTheDocument();
     });
 
-    test('renders the Compass spinner at the given size', () => {
-        renderWithContext(<LoadingSpinner size='24'/>);
+    test('renders the Compass spinner at the given size below 24', () => {
+        renderWithContext(<LoadingSpinner size='20'/>);
 
-        expect(screen.getByRole('status', {name: 'Loading Icon'})).toHaveStyle({width: '24px', height: '24px'});
+        expect(screen.getByRole('status', {name: 'Loading Icon'})).toHaveStyle({width: '20px', height: '20px'});
+    });
+
+    test('renders the pigeon at sizes of 24 and up', () => {
+        const {container} = renderWithContext(<LoadingSpinner size='32'/>);
+
+        expect(screen.getAllByRole('status')).toHaveLength(1);
+        expect(screen.getByRole('status', {name: 'Loading Icon'})).toHaveClass('spinner');
+        expect(container.querySelector('svg')).toHaveAttribute('width', '32');
     });
 
     test('renders the Font Awesome spinner when legacy', () => {

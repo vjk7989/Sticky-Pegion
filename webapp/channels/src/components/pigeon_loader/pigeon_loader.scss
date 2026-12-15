@@ -1,0 +1,72 @@
+.PigeonLoader {
+    display: inline-flex;
+    color: rgba(var(--center-channel-color-rgb), 0.8);
+}
+
+.sp-pigeon {
+    display: inline-block;
+    overflow: visible;
+}
+
+.sp-pigeon__bird,
+.sp-pigeon__wing {
+    transform-box: view-box;
+    animation-duration: 0.3s; /* half cycle; one full flap = 0.6s */
+    animation-timing-function: ease-in-out;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+}
+
+.sp-pigeon__bird {
+    animation-name: sp-pigeon-bob;
+}
+
+.sp-pigeon__wing {
+    animation-name: sp-pigeon-flap;
+}
+
+.sp-pigeon__wing--near {
+    transform-origin: 24px 25px;
+}
+
+.sp-pigeon__wing--far {
+    transform-origin: 26px 24px;
+    animation-delay: -0.06s;
+}
+
+@keyframes sp-pigeon-flap {
+    from {
+        transform: rotate(8deg) scaleY(1);
+    }
+
+    to {
+        transform: rotate(-6deg) scaleY(-0.7);
+    }
+}
+
+/* Body sinks on the upstroke and lifts on the downstroke: 1.5 units = 1.5px at 48px. */
+@keyframes sp-pigeon-bob {
+    from {
+        transform: translateY(0.75px);
+    }
+
+    to {
+        transform: translateY(-0.75px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sp-pigeon__bird,
+    .sp-pigeon__wing {
+        animation: none;
+    }
+
+    /* Wing folded along the back; far wing hidden behind the body. */
+    .sp-pigeon__wing--near {
+        transform: rotate(-64deg) scale(0.78);
+    }
+
+    .sp-pigeon__wing--far {
+        opacity: 0;
+    }
+}
