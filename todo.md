@@ -113,7 +113,7 @@
 
 ### 3b.1 Branding + pigeon loader
 - 3b.1.1 noscript text [.] edge tests green
-- 3b.1.2a footer source (en.json + desktop page) [.] CI: render test green; catalog test can't parse plural entries, fix round 2
+- 3b.1.2a footer source (en.json + desktop page) [.] CI green (run 49623152224); local Haiku run
 - 3b.1.2b footer locales via rebrand_text.py [.] fix done, pytest 327 green; server tests on CI ci/3b1-footer
 - 3b.1.3 pigeon design (Fable) [x]
 - 3b.1.4 PigeonLoader component [x]
@@ -136,9 +136,9 @@
 
 ### 3b.3 Icons
 - 3b.3.0 recon (plan §17) [x]
-- 3b.3.1 map A-L [.] done (lucide 200, tabler 18, compass 2); review with 3b.3.6
-- 3b.3.2 map M-Z [.] done (all 355: lucide 333, tabler 19, compass 2, pigeon 1); review with 3b.3.6
-- 3b.3.3 generator [.] dev working
+- 3b.3.1 map A-L [x]
+- 3b.3.2 map M-Z [x]
+- 3b.3.3 generator [x]
 - 3b.3.4 wire-in [ ]
 - 3b.3.5 compass codepoint fixes [ ]
 - 3b.3.6 visual review [ ]
