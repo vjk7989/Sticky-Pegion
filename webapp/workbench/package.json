@@ -1,0 +1,27 @@
+{
+  "name": "workbench",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "build": "webpack --mode=production",
+    "build:dev": "webpack --mode=development",
+    "test": "jest",
+    "check-types": "tsc --noEmit",
+    "check": "eslint src"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testMatch": ["<rootDir>/src/**/*.test.{ts,tsx}"],
+    "passWithNoTests": true,
+    "transform": {
+      "^.+\\.(ts|tsx)$": "babel-jest"
+    }
+  },
+  "babel": {
+    "presets": [
+      ["@babel/preset-env", {"targets": {"chrome": 110, "firefox": 102, "edge": 110, "safari": "16.4"}}],
+      ["@babel/preset-react", {"runtime": "automatic"}],
+      "@babel/preset-typescript"
+    ]
+  }
+}
