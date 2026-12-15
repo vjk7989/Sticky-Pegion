@@ -73,21 +73,6 @@ function filesReferencing(needle: string, roots: string[]) {
     return files.filter((f) => fs.readFileSync(f, 'utf8').includes(needle));
 }
 
-// TourTip puts the step-dot key on the inner <a>, not the outer <div>, so React warns about a
-// missing key whenever dots render. That predates this change; drop only that warning so the
-// global console guard in setup_jest does not fail these tests on it.
-function dropKnownDotKeyWarning() {
-    const calls = (console.error as unknown as jest.Mock).mock?.calls;
-    if (!calls) {
-        return;
-    }
-    for (let i = calls.length - 1; i >= 0; i--) {
-        if (typeof calls[i][0] === 'string' && calls[i][0].includes('Each child in a list should have a unique "key" prop')) {
-            calls.splice(i, 1);
-        }
-    }
-}
-
 function expectNoImage(container: ParentNode = document) {
     expect(container.querySelector('img')).toBeNull();
     expect(container.querySelector('.tour-tip__image')).toBeNull();
@@ -102,8 +87,6 @@ beforeEach(() => {
 });
 
 describe('CustomizeYourExperienceTour without the onboarding GIF', () => {
-    afterEach(dropKnownDotKeyWarning);
-
     test('renders the title and description', async () => {
         renderWithContext(<CustomizeYourExperienceTour/>);
 
@@ -155,8 +138,6 @@ describe('CustomizeYourExperienceTour without the onboarding GIF', () => {
 });
 
 describe('tour tips without an imageURL', () => {
-    afterEach(dropKnownDotKeyWarning);
-
     const tipTitle = 'Tip title';
     const tipBody = 'Tip body';
     const baseProps = {

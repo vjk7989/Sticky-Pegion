@@ -163,4 +163,23 @@ describe('TourTip', () => {
         expect(optOut.className).not.toMatch(/_button--appearance-inverted_/);
         expect(optOut).toHaveClass('tour-tip__opt-out');
     });
+
+    test('renders the step dots without a React key warning', async () => {
+        const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+        try {
+            const {container} = renderTourTip({
+                singleTip: false,
+                tourSteps: {FIRST: 0, SECOND: 1, THIRD: 2, FINISH: 3},
+                step: 1,
+                nextBtn: <button>{'Next'}</button>,
+            });
+
+            await screen.findByText('Tip title');
+            expect(container.ownerDocument.querySelectorAll('.tour-tip__dot')).toHaveLength(3);
+            expect(errorSpy.mock.calls.flat().join(' ')).not.toMatch(/unique "key" prop/);
+        } finally {
+            errorSpy.mockRestore();
+        }
+    });
 });
