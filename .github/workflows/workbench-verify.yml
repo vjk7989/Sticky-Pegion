@@ -1,0 +1,84 @@
+name: Workbench verify
+on:
+  push:
+    branches:
+      - "ci/**"
+      - master
+    paths:
+      - "workbench/**"
+      - "webapp/workbench/**"
+      - "server/public/**"
+      - ".github/workflows/workbench-verify.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: sp_preview
+          POSTGRES_PASSWORD: sp_preview_local
+          POSTGRES_DB: workbench_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sp_preview -d workbench_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      CI_POSTGRES_HOST: localhost
+      CI_POSTGRES_PORT: "5432"
+      CI_POSTGRES_USER: sp_preview
+      CI_POSTGRES_PASSWORD: sp_preview_local
+      CI_POSTGRES_DB: workbench_test
+    steps:
+      - name: ci/checkout-repo
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: ci/setup-go
+        uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
+        with:
+          go-version-file: server/.go-version
+      - name: ci/vet-test
+        working-directory: workbench/server
+        run: go vet ./... && go test ./... -count=1
+      - name: ci/build-linux
+        working-directory: workbench/server
+        run: GOOS=linux GOARCH=amd64 go build -o /dev/null .
+      - name: ci/build-windows
+        working-directory: workbench/server
+        run: GOOS=windows GOARCH=amd64 go build -o /dev/null .
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: ci/checkout-repo
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      # Same setup as webapp-ci.yml: pinned setup-node, node_modules cache, make node_modules.
+      - name: ci/setup
+        uses: ./.github/actions/webapp-setup
+      - name: ci/lint
+        working-directory: webapp
+        run: npm run check -w workbench
+      - name: ci/check-types
+        working-directory: webapp
+        run: npm run check-types -w workbench
+      - name: ci/test
+        working-directory: webapp
+        run: npm run test -w workbench -- --ci
+      - name: ci/build
+        working-directory: webapp/workbench
+        run: npx webpack --mode=production
