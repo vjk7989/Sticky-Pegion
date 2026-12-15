@@ -1,0 +1,12 @@
+CREATE TABLE wb_labels (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL, name VARCHAR(64) NOT NULL, color VARCHAR(7) NOT NULL, created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL);
+CREATE UNIQUE INDEX wb_labels_team_name ON wb_labels (team_id, lower(name));
+CREATE TABLE wb_milestones (id VARCHAR(26) PRIMARY KEY, project_id VARCHAR(26) NOT NULL REFERENCES wb_projects(id), name VARCHAR(128) NOT NULL, start_at BIGINT NOT NULL DEFAULT 0, target_at BIGINT NOT NULL DEFAULT 0, created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL, CHECK (start_at >= 0 AND target_at >= 0), CHECK (start_at = 0 OR target_at = 0 OR start_at <= target_at));
+CREATE UNIQUE INDEX wb_milestones_project_name ON wb_milestones (project_id, lower(name));
+CREATE TABLE wb_components (id VARCHAR(26) PRIMARY KEY, project_id VARCHAR(26) NOT NULL REFERENCES wb_projects(id), name VARCHAR(64) NOT NULL, created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL);
+CREATE UNIQUE INDEX wb_components_project_name ON wb_components (project_id, lower(name));
+CREATE TABLE wb_issue_labels (issue_id VARCHAR(26) NOT NULL REFERENCES wb_issues(id), label_id VARCHAR(26) NOT NULL REFERENCES wb_labels(id) ON DELETE CASCADE, PRIMARY KEY (issue_id, label_id));
+CREATE INDEX idx_wb_issue_labels_label ON wb_issue_labels (label_id);
+ALTER TABLE wb_issues ADD COLUMN milestone_id VARCHAR(26) NOT NULL DEFAULT '';
+ALTER TABLE wb_issues ADD COLUMN component_id VARCHAR(26) NOT NULL DEFAULT '';
+CREATE INDEX idx_wb_issues_milestone ON wb_issues (milestone_id) WHERE milestone_id <> '';
+CREATE INDEX idx_wb_issues_component ON wb_issues (component_id) WHERE component_id <> '';

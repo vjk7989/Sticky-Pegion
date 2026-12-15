@@ -22,7 +22,7 @@ func ieSeq(t *testing.T, e *issueEnv, projectID string) int64 {
 // ieRaw reads an issue row ignoring delete_at.
 func ieRaw(t *testing.T, e *issueEnv, id string) *Issue {
 	t.Helper()
-	i, err := scanIssue(e.s.db.QueryRow(`SELECT `+issueCols+` FROM wb_issues WHERE id = $1`, id))
+	i, err := scanIssue(e.s.db.QueryRow(`SELECT `+issueCols+` FROM wb_issues i WHERE i.id = $1`, id))
 	require.NoError(t, err)
 	return i
 }

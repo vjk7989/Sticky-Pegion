@@ -503,10 +503,12 @@ func TestMigration000002OnExistingDataDB(t *testing.T) {
 	sts, err := s.ListStatuses(ctx, p.ID)
 	require.NoError(t, err)
 	i := &Issue{ProjectID: p.ID, Title: "pre", StatusID: sts[0].ID, CreatedBy: model.NewId()}
-	require.NoError(t, s.CreateIssue(ctx, i))
+	i.ID, i.Number, i.CreateAt, i.UpdateAt = model.NewId(), 1, 1, 1 // CreateIssue needs the v3 columns; insert with the v1 ones
+	_, err = s.db.ExecContext(ctx, `INSERT INTO wb_issues (id, project_id, number, title, description, status_id, priority, assignee_id, parent_id, sort_order, created_by, create_at, update_at, delete_at) VALUES ($1,$2,1,$3,'',$4,0,'','',0,$5,1,1,0)`, i.ID, p.ID, i.Title, sts[0].ID, i.CreatedBy)
+	require.NoError(t, err)
 
 	require.NoError(t, s.Migrate(ctx))
-	require.Equal(t, []int64{1, 2}, versions(t, s))
+	require.Equal(t, []int64{1, 2, 3}, versions(t, s))
 	got, err := s.GetIssue(ctx, i.ID)
 	require.NoError(t, err)
 	require.Equal(t, "pre", got.Title)
@@ -517,7 +519,7 @@ func TestMigration000002OnExistingDataDB(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, rs, 1)
 	require.NoError(t, s.Migrate(ctx), "re-run is a no-op")
-	require.Equal(t, []int64{1, 2}, versions(t, s))
+	require.Equal(t, []int64{1, 2, 3}, versions(t, s))
 }
 
 // Issues are only ever soft-deleted by the store; the FK makes a hard delete

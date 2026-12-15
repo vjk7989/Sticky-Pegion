@@ -7,28 +7,34 @@ import (
 	"fmt"
 	"math"
 	"regexp"
+	"slices"
+	"sort"
 	"strconv"
 	"strings"
 
+	"github.com/lib/pq"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
 // Issue is a tracker issue. Number is unique per project and gap-free.
 type Issue struct {
-	ID          string  `json:"id"`
-	ProjectID   string  `json:"project_id"`
-	Number      int64   `json:"number"`
-	Title       string  `json:"title"`
-	Description string  `json:"description"`
-	StatusID    string  `json:"status_id"`
-	Priority    int     `json:"priority"`
-	AssigneeID  string  `json:"assignee_id"`
-	ParentID    string  `json:"parent_id"`
-	SortOrder   float64 `json:"sort_order"`
-	CreatedBy   string  `json:"created_by"`
-	CreateAt    int64   `json:"create_at"`
-	UpdateAt    int64   `json:"update_at"`
-	DeleteAt    int64   `json:"delete_at"`
+	ID          string   `json:"id"`
+	ProjectID   string   `json:"project_id"`
+	Number      int64    `json:"number"`
+	Title       string   `json:"title"`
+	Description string   `json:"description"`
+	StatusID    string   `json:"status_id"`
+	Priority    int      `json:"priority"`
+	AssigneeID  string   `json:"assignee_id"`
+	ParentID    string   `json:"parent_id"`
+	MilestoneID string   `json:"milestone_id"`
+	ComponentID string   `json:"component_id"`
+	LabelIDs    []string `json:"label_ids"`
+	SortOrder   float64  `json:"sort_order"`
+	CreatedBy   string   `json:"created_by"`
+	CreateAt    int64    `json:"create_at"`
+	UpdateAt    int64    `json:"update_at"`
+	DeleteAt    int64    `json:"delete_at"`
 }
 
 // IssueFilter narrows ListIssues. Nil fields do not filter; an empty ParentID
@@ -51,12 +57,17 @@ type IssuePatch struct {
 	ParentID    *string
 	Priority    *int
 	SortOrder   *float64
+	MilestoneID *string
+	ComponentID *string
+	LabelIDs    *[]string
 }
 
 const (
 	defaultPerPage = 60
 	maxPerPage     = 200
-	issueCols      = `id, project_id, number, title, description, status_id, priority, assignee_id, parent_id, sort_order, created_by, create_at, update_at, delete_at`
+	issueCols      = `i.id, i.project_id, i.number, i.title, i.description, i.status_id, i.priority, i.assignee_id, i.parent_id, i.sort_order, i.created_by, i.create_at, i.update_at, i.delete_at, i.milestone_id, i.component_id, COALESCE((SELECT array_agg(label_id ORDER BY label_id) FROM wb_issue_labels WHERE issue_id = i.id), '{}')`
+	issueInsCols   = `id, project_id, number, title, description, status_id, priority, assignee_id, parent_id, sort_order, created_by, create_at, update_at, delete_at, milestone_id, component_id`
+	maxIssueLabels = 20
 )
 
 var issueKeyRe = regexp.MustCompile(`^([A-Z]{2,5})-([1-9][0-9]{0,17})$`)
@@ -67,7 +78,10 @@ type querier interface {
 
 func scanIssue(sc interface{ Scan(...any) error }) (*Issue, error) {
 	var i Issue
-	err := sc.Scan(&i.ID, &i.ProjectID, &i.Number, &i.Title, &i.Description, &i.StatusID, &i.Priority, &i.AssigneeID, &i.ParentID, &i.SortOrder, &i.CreatedBy, &i.CreateAt, &i.UpdateAt, &i.DeleteAt)
+	err := sc.Scan(&i.ID, &i.ProjectID, &i.Number, &i.Title, &i.Description, &i.StatusID, &i.Priority, &i.AssigneeID, &i.ParentID, &i.SortOrder, &i.CreatedBy, &i.CreateAt, &i.UpdateAt, &i.DeleteAt, &i.MilestoneID, &i.ComponentID, pq.Array(&i.LabelIDs))
+	if i.LabelIDs == nil {
+		i.LabelIDs = []string{}
+	}
 	return &i, err
 }
 
@@ -144,7 +158,8 @@ func checkParent(ctx context.Context, q querier, projectID, issueID, parentID st
 
 // CreateIssue validates i and inserts it with the next project number in one
 // transaction. It fills ID, Number and the timestamps.
-func (s *Store) CreateIssue(ctx context.Context, i *Issue) error {
+func (s *Store) CreateIssue(ctx context.Context, i *Issue) (err error) {
+	defer func() { err = retryable(err) }()
 	title, err := validTitle(i.Title)
 	if err != nil {
 		return err
@@ -196,17 +211,33 @@ func (s *Store) CreateIssue(ctx context.Context, i *Issue) error {
 	if err = checkParent(ctx, tx, i.ProjectID, "", i.ParentID); err != nil {
 		return err
 	}
-	_, err = tx.ExecContext(ctx, `INSERT INTO wb_issues (`+issueCols+`) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
-		i.ID, i.ProjectID, i.Number, i.Title, i.Description, i.StatusID, i.Priority, i.AssigneeID, i.ParentID, i.SortOrder, i.CreatedBy, i.CreateAt, i.UpdateAt, i.DeleteAt)
+	labels, err := normLabelIDs(i.LabelIDs)
 	if err != nil {
 		return err
 	}
-	return tx.Commit()
+	if err = checkMeta(ctx, tx, i.ProjectID, i.MilestoneID, i.ComponentID, labels); err != nil {
+		return err
+	}
+	_, err = tx.ExecContext(ctx, `INSERT INTO wb_issues (`+issueInsCols+`) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
+		i.ID, i.ProjectID, i.Number, i.Title, i.Description, i.StatusID, i.Priority, i.AssigneeID, i.ParentID, i.SortOrder, i.CreatedBy, i.CreateAt, i.UpdateAt, i.DeleteAt, i.MilestoneID, i.ComponentID)
+	if err != nil {
+		return err
+	}
+	if len(labels) > 0 {
+		if _, err = tx.ExecContext(ctx, `INSERT INTO wb_issue_labels (issue_id, label_id) SELECT $1, unnest($2::varchar[])`, i.ID, pq.Array(labels)); err != nil {
+			return metaFK(err)
+		}
+	}
+	if err = tx.Commit(); err != nil {
+		return err
+	}
+	i.LabelIDs = labels
+	return nil
 }
 
-// GetIssue returns a non-deleted issue.
+// GetIssuereturns a non-deleted issue.
 func (s *Store) GetIssue(ctx context.Context, id string) (*Issue, error) {
-	i, err := scanIssue(s.db.QueryRowContext(ctx, `SELECT `+issueCols+` FROM wb_issues WHERE id = $1 AND delete_at = 0`, id))
+	i, err := scanIssue(s.db.QueryRowContext(ctx, `SELECT `+issueCols+` FROM wb_issues i WHERE i.id = $1 AND i.delete_at = 0`, id))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}
@@ -226,8 +257,7 @@ func (s *Store) GetIssueByKey(ctx context.Context, teamID, key string) (*Issue, 
 	if err != nil {
 		return nil, invalid("key", "number out of range")
 	}
-	cols := "i." + strings.ReplaceAll(issueCols, ", ", ", i.")
-	i, err := scanIssue(s.db.QueryRowContext(ctx, `SELECT `+cols+` FROM wb_issues i JOIN wb_projects p ON p.id = i.project_id
+	i, err := scanIssue(s.db.QueryRowContext(ctx, `SELECT `+issueCols+` FROM wb_issues i JOIN wb_projects p ON p.id = i.project_id
 		WHERE p.team_id = $1 AND p.identifier = $2 AND p.delete_at = 0 AND i.number = $3 AND i.delete_at = 0`, teamID, m[1], number))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
@@ -241,7 +271,7 @@ func (s *Store) GetIssueByKey(ctx context.Context, teamID, key string) (*Issue, 
 // ListIssues returns a project's non-deleted issues ordered by sort_order then
 // number. PerPage defaults to 60 and is capped at 200.
 func (s *Store) ListIssues(ctx context.Context, projectID string, f IssueFilter) ([]*Issue, error) {
-	q := `SELECT ` + issueCols + ` FROM wb_issues WHERE project_id = $1 AND delete_at = 0`
+	q := `SELECT ` + issueCols + ` FROM wb_issues i WHERE i.project_id = $1 AND i.delete_at = 0`
 	args := []any{projectID}
 	add := func(col string, v *string) {
 		if v != nil {
@@ -249,9 +279,9 @@ func (s *Store) ListIssues(ctx context.Context, projectID string, f IssueFilter)
 			q += fmt.Sprintf(" AND %s = $%d", col, len(args))
 		}
 	}
-	add("status_id", f.StatusID)
-	add("assignee_id", f.AssigneeID)
-	add("parent_id", f.ParentID)
+	add("i.status_id", f.StatusID)
+	add("i.assignee_id", f.AssigneeID)
+	add("i.parent_id", f.ParentID)
 	perPage := f.PerPage
 	if perPage <= 0 {
 		perPage = defaultPerPage
@@ -267,7 +297,7 @@ func (s *Store) ListIssues(ctx context.Context, projectID string, f IssueFilter)
 		return []*Issue{}, nil // the offset would overflow: nothing lives there
 	}
 	args = append(args, perPage, page*perPage)
-	q += fmt.Sprintf(" ORDER BY sort_order, number LIMIT $%d OFFSET $%d", len(args)-1, len(args))
+	q += fmt.Sprintf(" ORDER BY i.sort_order, i.number LIMIT $%d OFFSET $%d", len(args)-1, len(args))
 
 	rows, err := s.db.QueryContext(ctx, q, args...)
 	if err != nil {
@@ -288,17 +318,38 @@ func (s *Store) ListIssues(ctx context.Context, projectID string, f IssueFilter)
 // PatchIssue applies p with the same validation as CreateIssue, rejects parent
 // cycles, bumps update_at and returns the updated issue. An empty patch writes
 // nothing and returns the issue with its update_at unchanged.
-func (s *Store) PatchIssue(ctx context.Context, id string, p IssuePatch) (*Issue, error) {
+func (s *Store) PatchIssue(ctx context.Context, id string, p IssuePatch) (_ *Issue, err error) {
+	defer func() { err = retryable(err) }()
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, err
 	}
 	defer func() { _ = tx.Rollback() }()
 
-	i, err := scanIssue(tx.QueryRowContext(ctx, `SELECT `+issueCols+` FROM wb_issues WHERE id = $1 AND delete_at = 0 FOR UPDATE`, id))
+	i, err := scanIssue(tx.QueryRowContext(ctx, `SELECT `+issueCols+` FROM wb_issues i WHERE i.id = $1 AND i.delete_at = 0 FOR UPDATE OF i`, id))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}
+	if err != nil {
+		return nil, err
+	}
+	// The label subquery in the locked SELECT kept the statement snapshot, so
+	// after waiting on another writer it can be stale: re-read under the lock.
+	lrows, err := tx.QueryContext(ctx, `SELECT label_id FROM wb_issue_labels WHERE issue_id = $1 ORDER BY label_id`, i.ID)
+	if err != nil {
+		return nil, err
+	}
+	i.LabelIDs = []string{}
+	for lrows.Next() {
+		var l string
+		if err = lrows.Scan(&l); err != nil {
+			_ = lrows.Close()
+			return nil, err
+		}
+		i.LabelIDs = append(i.LabelIDs, l)
+	}
+	err = lrows.Err()
+	_ = lrows.Close()
 	if err != nil {
 		return nil, err
 	}
@@ -346,11 +397,45 @@ func (s *Store) PatchIssue(ctx context.Context, id string, p IssuePatch) (*Issue
 		}
 		i.ParentID = *p.ParentID
 	}
+	metaChanged := false
+	if p.MilestoneID != nil && *p.MilestoneID != i.MilestoneID {
+		i.MilestoneID, metaChanged = *p.MilestoneID, true
+	}
+	if p.ComponentID != nil && *p.ComponentID != i.ComponentID {
+		i.ComponentID, metaChanged = *p.ComponentID, true
+	}
+	labels := i.LabelIDs
+	labelsChanged := false
+	if p.LabelIDs != nil {
+		if labels, err = normLabelIDs(*p.LabelIDs); err != nil {
+			return nil, err
+		}
+		labelsChanged = !slices.Equal(labels, i.LabelIDs)
+	}
+	if p.MilestoneID != nil || p.ComponentID != nil || p.LabelIDs != nil {
+		if err = checkMeta(ctx, tx, i.ProjectID, i.MilestoneID, i.ComponentID, labels); err != nil {
+			return nil, err
+		}
+	}
+	core := p
+	core.MilestoneID, core.ComponentID, core.LabelIDs = nil, nil, nil
+	if core == (IssuePatch{}) && !metaChanged && !labelsChanged {
+		return i, nil // only meta fields, all unchanged: nothing written
+	}
 	i.UpdateAt = model.GetMillis()
-	_, err = tx.ExecContext(ctx, `UPDATE wb_issues SET title=$2, description=$3, status_id=$4, priority=$5, assignee_id=$6, parent_id=$7, sort_order=$8, update_at=$9 WHERE id=$1`,
-		i.ID, i.Title, i.Description, i.StatusID, i.Priority, i.AssigneeID, i.ParentID, i.SortOrder, i.UpdateAt)
+	_, err = tx.ExecContext(ctx, `UPDATE wb_issues SET title=$2, description=$3, status_id=$4, priority=$5, assignee_id=$6, parent_id=$7, sort_order=$8, update_at=$9, milestone_id=$10, component_id=$11 WHERE id=$1`,
+		i.ID, i.Title, i.Description, i.StatusID, i.Priority, i.AssigneeID, i.ParentID, i.SortOrder, i.UpdateAt, i.MilestoneID, i.ComponentID)
 	if err != nil {
 		return nil, err
+	}
+	if labelsChanged {
+		if _, err = tx.ExecContext(ctx, `DELETE FROM wb_issue_labels WHERE issue_id = $1 AND label_id <> ALL($2::varchar[])`, i.ID, pq.Array(labels)); err != nil {
+			return nil, err
+		}
+		if _, err = tx.ExecContext(ctx, `INSERT INTO wb_issue_labels (issue_id, label_id) SELECT $1, unnest($2::varchar[]) ON CONFLICT DO NOTHING`, i.ID, pq.Array(labels)); err != nil {
+			return nil, metaFK(err)
+		}
+		i.LabelIDs = labels
 	}
 	if err = tx.Commit(); err != nil {
 		return nil, err
@@ -372,4 +457,81 @@ func (s *Store) DeleteIssue(ctx context.Context, id string) error {
 		return ErrNotFound
 	}
 	return nil
+}
+
+// normLabelIDs validates ids and returns them deduped and sorted.
+func normLabelIDs(ids []string) ([]string, error) {
+	seen := map[string]bool{}
+	out := []string{}
+	for _, id := range ids {
+		if !model.IsValidId(id) {
+			return nil, invalid("label_ids", "must be valid ids")
+		}
+		if !seen[id] {
+			seen[id] = true
+			out = append(out, id)
+		}
+	}
+	if len(out) > maxIssueLabels {
+		return nil, invalid("label_ids", fmt.Sprintf("at most %d labels", maxIssueLabels))
+	}
+	sort.Strings(out)
+	return out, nil
+}
+
+// checkMeta verifies, taking FOR SHARE locks on the referenced rows (milestone,
+// component, then labels by id; callers hold the issue or project row lock
+// first, so every path locks issue rows before meta rows), that the
+// milestone and component belong to the project and the labels to its team.
+// Empty milestone/component ids are allowed.
+func checkMeta(ctx context.Context, tx *sql.Tx, projectID, milestoneID, componentID string, labels []string) error {
+	for _, c := range []struct{ field, table, id string }{
+		{"milestone", "wb_milestones", milestoneID},
+		{"component", "wb_components", componentID},
+	} {
+		if c.id == "" {
+			continue
+		}
+		if !model.IsValidId(c.id) {
+			return invalid(c.field, "must be empty or a valid id")
+		}
+		var one int
+		err := tx.QueryRowContext(ctx, `SELECT 1 FROM `+c.table+` WHERE id = $1 AND project_id = $2 FOR SHARE`, c.id, projectID).Scan(&one)
+		if errors.Is(err, sql.ErrNoRows) {
+			return invalid(c.field, "not found in this project")
+		}
+		if err != nil {
+			return err
+		}
+	}
+	if len(labels) == 0 {
+		return nil
+	}
+	rows, err := tx.QueryContext(ctx, `SELECT l.id FROM wb_labels l JOIN wb_projects p ON p.team_id = l.team_id WHERE p.id = $1 AND l.id = ANY($2) ORDER BY l.id FOR SHARE OF l`,
+		projectID, pq.Array(labels))
+	if err != nil {
+		return err
+	}
+	n := 0
+	for rows.Next() {
+		n++
+	}
+	err = rows.Err()
+	_ = rows.Close()
+	if err != nil {
+		return err
+	}
+	if n != len(labels) {
+		return invalid("label_ids", "not found in this team")
+	}
+	return nil
+}
+
+// metaFK maps a foreign-key violation (a label deleted mid-request) to ErrInvalid.
+func metaFK(err error) error {
+	var pqErr *pq.Error
+	if errors.As(err, &pqErr) && pqErr.Code == "23503" {
+		return invalid("label_ids", "label no longer exists")
+	}
+	return err
 }
