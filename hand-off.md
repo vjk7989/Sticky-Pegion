@@ -22,18 +22,20 @@ _Last updated: 2026-12-15 (afternoon). Phase 1 done; **Phase 3 (Huly-style) in p
   - 326 branding tests pass.
   - The fork-verify branch job is green for the server packages app, app/email, app/platform, web, api4, healthcheck and public/model.
 
-## Phase 3 status (2026-12-15, H0 + H3 done)
+## Phase 3 status (2026-12-15, H0 + H3 + H4 done, H5 in progress)
 - **On master (pushed), all green locally:**
   - H0 Huly restyle complete: palettes, rail default on, icon app-bar, full-height shell, panels/density (efe6ad70), menus at rail bottom.
   - H1 workbench foundation; H2 Tracker MVP (projects, issues KEY-n, list + board, aside, live updates, reconnect resync).
-  - H3 Inbox + MetaBrain complete: refs/inbox/activity store + migration 000002, post hooks, inbox + backlinks REST (03d91a6a), activity kind (e14e3d40); webapp chat linkify, ?issue deep links, inbox store, "Mentioned in" aside, /inbox product (f90fd58f).
+  - H3 Inbox + MetaBrain complete (03d91a6a, e14e3d40, f90fd58f).
+  - H4 Tracker v2 complete (ADR-024..026): migration 000003 + meta/issue/search store (7985a625), meta REST + issue fields + search route (e76d0d64, CI green), web meta/filters/pickers (3d3b02c8), table view + meta manager (a6d9fd2f), search box (7ff7d68c).
+- **In flight: H5 Documents MVP** (ADR-027..034, plan docs/plans/phase-3-huly.md §8). Lane B (Go): H5.1 ExtractDoc done (edge tests running), H5.2 migration 000004 + teamspace/doc store in progress, then H5.3..H5.7. Lane C (web): H5.8 types+client done (edge tests running, uncommitted: types.ts, client.ts, client_docs.test.ts, backlinks.tsx, inbox_main.tsx, client_inbox_edge.test.ts), H5.9 docs_store in progress, then H5.13, H5.10, H5.11, H5.12. Status per sub-task is in todo.md.
+- **Lesson:** never commit a store change alone when the plugin package consumes its types (7985a625 broke master go CI until e76d0d64). Commit store + API together or check `go vet ./...` against the committed tree.
 - **CI:** workbench-verify runs Go tests with `-race` (Linux only; -race can't run on this Windows box). Store timing asserts use `budget()` (x10 under race). Check the latest master run with `gh run list --workflow workbench-verify.yml --limit 1`.
-- **In flight:** H4 Tracker v2 planning (lean-planner): labels, milestones, components, table view, filters, search. Write its plan into docs/plans/phase-3-huly.md §7 + ADRs, then split lanes B (Go) / C (webapp).
-- **Then:** H5 Documents ... H14 per the roadmap table in docs/plans/phase-3-huly.md.
+- **Then:** H6 Calendar/Planner ... H14 per the roadmap table in docs/plans/phase-3-huly.md.
 - **Lanes:** B plugin server, C workbench webapp, A core shell (idle). Agent ids don't survive compaction: re-brief fresh lean-developer agents from todo + plan.
 - **Workbench gotchas:**
   - `route()` helper in `workbench/server/api.go`: per-route methods, 405 JSON before auth.
-  - Migrations: digits-only versions, no BEGIN/COMMIT. 000001 and 000002 are applied on the preview DB: never edit them; new schema goes in 000003+.
+  - Migrations: digits-only versions, no BEGIN/COMMIT. 000001..000003 are committed (000001/000002 applied on the preview DB): never edit them; new schema goes in 000004+.
   - Plugin RPC gob-encodes ws payloads: always go through `wirePayload`.
   - Store tests use local DB `workbench_test`; run Go tests with `-p=1`.
   - Tests must never compare against `HEAD`; use root commit afd460b1.
