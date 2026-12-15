@@ -16,7 +16,7 @@ type Props = {
 const PAGE_SIZE = 200;
 const OTHER_GROUP = '__no_status__';
 
-const PRIORITIES = [
+export const PRIORITIES = [
     {label: 'No priority', glyph: '---', color: 'inherit'},
     {label: 'Urgent', glyph: '!!!', color: 'var(--error-text)'},
     {label: 'High', glyph: '▲', color: 'var(--away-indicator)'},
@@ -45,7 +45,7 @@ type NewIssueInputProps = {
     onDone: () => void;
 };
 
-const NewIssueInput = ({projectId, statusId, onDone}: NewIssueInputProps) => {
+export const NewIssueInput = ({projectId, statusId, onDone}: NewIssueInputProps) => {
     const [title, setTitle] = useState('');
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);

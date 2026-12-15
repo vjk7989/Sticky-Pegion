@@ -5,6 +5,7 @@ import React, {useCallback, useEffect, useRef, useState, useSyncExternalStore} f
 
 import CreateProjectModal from './create_project_modal';
 import IssueAside from './issue_aside';
+import IssueBoard from './issue_board';
 import IssueList from './issue_list';
 import ProjectNav from './project_nav';
 
@@ -48,8 +49,23 @@ const styles = {
     main: {flex: 1, padding: 24, overflowY: 'auto'},
     muted: {opacity: 0.7},
     badge: {fontWeight: 700, marginRight: 8},
+    views: {display: 'flex', gap: 4, margin: '8px 0'},
+    viewButton: {padding: '4px 12px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    viewActive: {background: 'var(--sidebar-text-hover-bg)', fontWeight: 600},
     primary: {marginTop: 12, padding: '8px 14px', border: 'none', borderRadius: 4, background: 'var(--button-bg)', color: 'var(--button-color)', cursor: 'pointer'},
 } satisfies Record<string, React.CSSProperties>;
+
+type View = 'list' | 'board';
+
+const viewKey = (projectId: string) => `wb.view.${projectId}`;
+
+function readView(projectId: string): View {
+    try {
+        return localStorage.getItem(viewKey(projectId)) === 'board' ? 'board' : 'list';
+    } catch {
+        return 'list';
+    }
+}
 
 const TrackerMain = () => {
     const teamId = useCurrentTeamId();
@@ -58,6 +74,7 @@ const TrackerMain = () => {
     const projects = allProjects.filter((p) => p.team_id === teamId);
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [issueId, setIssueId] = useState<string | null>(null);
+    const [views, setViews] = useState<Record<string, View>>({});
     const [creating, setCreating] = useState(false);
     const openerRef = useRef<HTMLElement | null>(null);
     const [loadError, setLoadError] = useState('');
@@ -101,6 +118,18 @@ const TrackerMain = () => {
     };
 
     const selected = projects.find((p) => p.id === selectedId) ?? projects[0] ?? null;
+    const view = selected ? (views[selected.id] ?? readView(selected.id)) : 'list';
+    const setView = (v: View) => {
+        if (!selected) {
+            return;
+        }
+        setViews((prev) => ({...prev, [selected.id]: v}));
+        try {
+            localStorage.setItem(viewKey(selected.id), v);
+        } catch {
+            // Storage unavailable: the choice lasts for this session only.
+        }
+    };
 
     return (
         <div style={styles.root}>
@@ -119,11 +148,36 @@ const TrackerMain = () => {
                             {selected.name}
                         </h2>
                         {selected.description && <p style={styles.muted}>{selected.description}</p>}
-                        <IssueList
-                            project={selected}
-                            selectedIssueId={issueId}
-                            onSelectIssue={setIssueId}
-                        />
+                        <div
+                            role='group'
+                            aria-label='View'
+                            style={styles.views}
+                        >
+                            {(['list', 'board'] as const).map((v) => (
+                                <button
+                                    type='button'
+                                    key={v}
+                                    aria-pressed={view === v}
+                                    style={{...styles.viewButton, ...(view === v ? styles.viewActive : {})}}
+                                    onClick={() => setView(v)}
+                                >
+                                    {v === 'list' ? 'List' : 'Board'}
+                                </button>
+                            ))}
+                        </div>
+                        {view === 'board' ? (
+                            <IssueBoard
+                                project={selected}
+                                selectedIssueId={issueId}
+                                onSelectIssue={setIssueId}
+                            />
+                        ) : (
+                            <IssueList
+                                project={selected}
+                                selectedIssueId={issueId}
+                                onSelectIssue={setIssueId}
+                            />
+                        )}
                     </>
                 ) : (
                     <>
