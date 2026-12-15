@@ -5,10 +5,10 @@ import {isDesktopApp} from '@mattermost/shared/utils/user_agent';
 
 import {Measure, measureAndReport} from 'utils/performance_telemetry';
 
-const ANIMATION_CLASS_FOR_MATTERMOST_LOGO_HIDE = 'LoadingAnimation__compass-shrink';
-const ANIMATION_CLASS_FOR_COMPLETE_LOADER_HIDE = 'LoadingAnimation__shrink';
+const ANIMATION_NAME_FOR_LOADER_HIDE = 'LoadingAnimation__pigeon-shrink';
 
 const DESTROY_DELAY_AFTER_ANIMATION_END = 1000;
+const DESTROY_WATCHDOG_DELAY = 1000; // Fallback when animationend never fires
 const MINIMUM_LOADING_TIME = 1000; // Minimum time to show the loading screen (in ms)
 
 const LOADING_CLASS_FOR_SCREEN = 'LoadingScreen';
@@ -25,6 +25,8 @@ export class InitialLoadingScreenClass {
 
     private initialLoadingScreenCSS: HTMLLinkElement | null;
     private startTime: number | null = null;
+    private destroyTimer: ReturnType<typeof setTimeout> | null = null;
+    private watchdogTimer: ReturnType<typeof setTimeout> | null = null;
 
     constructor() {
         this.loadingScreenElement = document.getElementById('initialPageLoadingScreen');
@@ -55,13 +57,14 @@ export class InitialLoadingScreenClass {
             return;
         }
 
-        if (event.animationName === ANIMATION_CLASS_FOR_MATTERMOST_LOGO_HIDE || event.animationName === ANIMATION_CLASS_FOR_COMPLETE_LOADER_HIDE) {
-            if (!this.isLoading) {
+        if (event.animationName === ANIMATION_NAME_FOR_LOADER_HIDE) {
+            if (!this.isLoading && !this.destroyTimer) {
+                this.clearWatchdog();
                 this.loadingAnimationElement.className = STATIC_CLASS_FOR_ANIMATION;
 
                 // Automatically destroy the loading screen after the animation has finished.
                 // Should be changed if we want to loading animation to start again.
-                setTimeout(() => {
+                this.destroyTimer = setTimeout(() => {
                     this.destroy();
                 }, DESTROY_DELAY_AFTER_ANIMATION_END);
             }
@@ -80,7 +83,20 @@ export class InitialLoadingScreenClass {
         }
     }
 
+    private clearWatchdog() {
+        if (this.watchdogTimer) {
+            clearTimeout(this.watchdogTimer);
+            this.watchdogTimer = null;
+        }
+    }
+
     private destroy() {
+        this.clearWatchdog();
+        if (this.destroyTimer) {
+            clearTimeout(this.destroyTimer);
+            this.destroyTimer = null;
+        }
+
         this.removeAnimationEndListener();
 
         if (this.loadingScreenElement) {
@@ -148,6 +164,11 @@ export class InitialLoadingScreenClass {
 
             this.loadingScreenElement.className = LOADING_COMPLETE_CLASS_FOR_SCREEN;
             this.loadingAnimationElement.className = LOADING_COMPLETE_CLASS_FOR_ANIMATION;
+
+            // If animationend never fires (e.g. animations disabled), still remove the screen.
+            this.watchdogTimer = setTimeout(() => {
+                this.destroy();
+            }, DESTROY_WATCHDOG_DELAY);
         }, remainingTime);
     }
 }

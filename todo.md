@@ -117,7 +117,7 @@
 - 3b.1.2b footer locales via rebrand_text.py [.] fix done, pytest 327 green; server tests on CI ci/3b1-footer
 - 3b.1.3 pigeon design (Fable) [x]
 - 3b.1.4 PigeonLoader component [x]
-- 3b.1.5 first-load screen [.] done (template 4817→26 lines); edge tests being written
+- 3b.1.5 first-load screen [x]
 - 3b.1.6 LoadingScreen / LoadingSpinner [x]
 - 3b.1.7 apng removal [.] done; edge tests being written
 - 3b.1.8a host export PigeonLoader [.] done; edge tests being written
@@ -126,12 +126,12 @@
 
 ### 3b.2 Tokens + font
 - 3b.2.1 token source + generator [x]
-- 3b.2.2 data-sp-theme in applyThemeStyles [.] done; edge tests being written
+- 3b.2.2 data-sp-theme in applyThemeStyles [.] 45 edge tests; 2 re-pinned (pre-existing throw)
 - 3b.2.3 theme values (ADR-044) [.] done; edge tests being written
 - 3b.2.5 compass-ui bridge [x]
 - 3b.2.6 design-system doc [.] done; commits with 3b.2.2
 - 3b.2.7 IBM Plex fonts [.] 81 edge tests green; commits with 3b.2.8
-- 3b.2.8 font literal sweep [.] done (65 files); edge tests being written
+- 3b.2.8 font literal sweep [.] tree clean; 9 script edge bugs, fix round 1
 
 ### 3b.3 Icons
 - 3b.3.0 recon (plan §17) [x]
