@@ -3,16 +3,19 @@
 
 import {useSyncExternalStore} from 'react';
 
-import {listIssues, listProjects} from './client';
+import {getProject, listIssues, listLabels, listProjects} from './client';
 import {inboxItemReceived} from './inbox_store';
 import {pluginId} from './manifest';
-import type {InboxItem, Issue, Project} from './types';
+import type {Component, InboxItem, Issue, Label, Milestone, Project} from './types';
 
 export type TrackerState = {
     projects: Project[]; // ordered by name
     issues: Issue[]; // ordered by sort_order, then number
     deletedIssueIds: string[]; // tombstones: late create/update events for these ids are ignored
     deletedAt: Record<string, number>; // client time of each tombstone, so a snapshot fetched earlier cannot resurrect the issue
+    labels: Record<string, Record<string, Label>>; // teamId -> labelId -> label
+    milestones: Record<string, Record<string, Milestone>>; // projectId -> milestoneId -> milestone
+    components: Record<string, Record<string, Component>>; // projectId -> componentId -> component
 };
 
 const MAX_TOMBSTONES = 200;
@@ -26,9 +29,17 @@ export type Action =
     // since: client time the fetch started; changes made locally after it win over the snapshot.
     {type: 'issuesLoaded'; issues: Issue[]; replace?: {projectId: string}; since?: number} |
     {type: 'issueUpserted'; issue: Issue} |
-    {type: 'issueDeleted'; issueId: string; at?: number};
+    {type: 'issueDeleted'; issueId: string; at?: number} |
+    {type: 'labelsLoaded'; teamId: string; labels: Label[]} |
+    {type: 'projectMetaLoaded'; projectId: string; milestones: Milestone[]; components: Component[]} |
+    {type: 'labelUpserted'; label: Label} |
+    {type: 'labelDeleted'; id: string; teamId?: string} | // teamId is not trusted: the label is found by id
+    {type: 'milestoneUpserted'; milestone: Milestone} |
+    {type: 'milestoneDeleted'; id: string; projectId?: string} | // projectId is only a fallback when no project stores the id
+    {type: 'componentUpserted'; component: Component} |
+    {type: 'componentDeleted'; id: string; projectId?: string};
 
-export const initialState: TrackerState = {projects: [], issues: [], deletedIssueIds: [], deletedAt: {}};
+export const initialState: TrackerState = {projects: [], issues: [], deletedIssueIds: [], deletedAt: {}, labels: {}, milestones: {}, components: {}};
 
 const byName = (a: Project, b: Project) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
 const byOrder = (a: Issue, b: Issue) => (a.sort_order - b.sort_order) || (a.number - b.number) || a.id.localeCompare(b.id);
@@ -46,6 +57,65 @@ function upsert<T extends {id: string; update_at: number}>(list: T[], items: T[]
     return [...list.filter((i) => !ids.has(i.id)), ...accepted].sort(cmp);
 }
 
+const byId = <T extends {id: string}>(items: T[]): Record<string, T> => Object.fromEntries(items.map((i) => [i.id, i]));
+
+// Sets one item in a two-level map, unless the stored copy is newer (by update_at).
+function setMeta<T extends {id: string; update_at: number}>(map: Record<string, Record<string, T>>, key: string, item: T) {
+    const old = map[key]?.[item.id];
+    if (old && item.update_at < old.update_at) {
+        return map;
+    }
+    return {...map, [key]: {...map[key], [item.id]: item}};
+}
+
+// Finds the scope that stores id.
+const findScope = <T>(map: Record<string, Record<string, T>>, id: string) => Object.keys(map).find((k) => id in map[k]);
+
+function removeMeta<T>(map: Record<string, Record<string, T>>, key: string | undefined, id: string) {
+    if (key === undefined) {
+        return map;
+    }
+    const {[id]: removed, ...rest} = map[key]; // eslint-disable-line @typescript-eslint/no-unused-vars
+    return {...map, [key]: rest};
+}
+
+function dropKeys<T>(map: Record<string, T>, keys: Set<string>): Record<string, T> {
+    return Object.keys(map).some((k) => keys.has(k)) ? Object.fromEntries(Object.entries(map).filter(([k]) => !keys.has(k))) : map;
+}
+
+// Deletes a milestone or component by id from the project that stores it, then mirrors the cascade on issues.
+function deleteProjectMeta(state: TrackerState, kind: 'milestones' | 'components', id: string, fallbackProjectId?: string): TrackerState {
+    const owner = findScope(state[kind], id);
+    const issues = clearIssueRef(state.issues, kind === 'milestones' ? 'milestone_id' : 'component_id', id, owner ?? fallbackProjectId);
+    if (owner === undefined && issues === state.issues) {
+        return state;
+    }
+    return {...state, [kind]: removeMeta(state[kind], owner, id), issues};
+}
+
+// Mirrors the server cascade (ADR-025) on loaded issues; update_at is left alone.
+function clearIssueRef(issues: Issue[], kind: 'milestone_id' | 'component_id' | 'label_ids', id: string, projectId?: string): Issue[] {
+    let changed = false;
+    const next = issues.map((i) => {
+        if (projectId !== undefined && i.project_id !== projectId) {
+            return i;
+        }
+        if (kind === 'label_ids') {
+            if (!i.label_ids?.includes(id)) {
+                return i;
+            }
+            changed = true;
+            return {...i, label_ids: i.label_ids.filter((l) => l !== id)};
+        }
+        if (i[kind] !== id) {
+            return i;
+        }
+        changed = true;
+        return {...i, [kind]: ''};
+    });
+    return changed ? next : issues;
+}
+
 export function reducer(state: TrackerState, action: Action): TrackerState {
     switch (action.type) {
     case 'projectsLoaded': {
@@ -58,6 +128,8 @@ export function reducer(state: TrackerState, action: Action): TrackerState {
             ...state,
             projects: upsert(state.projects.filter((p) => !gone.has(p.id)), action.projects, byName),
             issues: state.issues.filter((i) => !gone.has(i.project_id)),
+            milestones: dropKeys(state.milestones, gone),
+            components: dropKeys(state.components, gone),
         };
     }
     case 'projectCreated':
@@ -98,6 +170,38 @@ export function reducer(state: TrackerState, action: Action): TrackerState {
             deletedAt: Object.fromEntries(deletedIssueIds.map((id) => [id, id === action.issueId ? (action.at ?? Date.now()) : (state.deletedAt[id] ?? 0)])),
         };
     }
+    case 'labelsLoaded':
+        return {...state, labels: {...state.labels, [action.teamId]: byId(action.labels)}};
+    case 'projectMetaLoaded':
+        return {
+            ...state,
+            milestones: {...state.milestones, [action.projectId]: byId(action.milestones ?? [])},
+            components: {...state.components, [action.projectId]: byId(action.components ?? [])},
+        };
+    case 'labelUpserted': {
+        // A label lives under exactly one team: drop any copy stored under another team first.
+        const other = Object.keys(state.labels).filter((t) => t !== action.label.team_id && action.label.id in state.labels[t]);
+        const base = other.reduce((m, t) => removeMeta(m, t, action.label.id), state.labels);
+        const labels = setMeta(base, action.label.team_id, action.label);
+        return labels === state.labels ? state : {...state, labels};
+    }
+    case 'labelDeleted': {
+        const owner = findScope(state.labels, action.id);
+        const issues = clearIssueRef(state.issues, 'label_ids', action.id);
+        return owner === undefined && issues === state.issues ? state : {...state, labels: removeMeta(state.labels, owner, action.id), issues};
+    }
+    case 'milestoneUpserted': {
+        const milestones = setMeta(state.milestones, action.milestone.project_id, action.milestone);
+        return milestones === state.milestones ? state : {...state, milestones};
+    }
+    case 'milestoneDeleted':
+        return deleteProjectMeta(state, 'milestones', action.id, action.projectId);
+    case 'componentUpserted': {
+        const components = setMeta(state.components, action.component.project_id, action.component);
+        return components === state.components ? state : {...state, components};
+    }
+    case 'componentDeleted':
+        return deleteProjectMeta(state, 'components', action.id, action.projectId);
     default:
         return state;
     }
@@ -130,6 +234,15 @@ export function resetState() {
 
 export const useTrackerState = () => useSyncExternalStore(subscribe, getState);
 
+export async function loadLabels(teamId: string) {
+    dispatch({type: 'labelsLoaded', teamId, labels: await listLabels(teamId)});
+}
+
+export async function loadProjectMeta(projectId: string) {
+    const detail = await getProject(projectId);
+    dispatch({type: 'projectMetaLoaded', projectId, milestones: detail.milestones ?? [], components: detail.components ?? []});
+}
+
 // Reloads what the user is looking at after a websocket reconnect, since events may have been missed.
 // Guarantees: only the newest resync per team applies (older ones are dropped); results are dropped if the
 // current team changed; the team's project set is replaced (removed projects lose their issues); each
@@ -155,7 +268,30 @@ export async function resync(teamId: string, currentTeamId: () => string) {
             return;
         }
         const loaded = new Set(state.issues.map((i) => i.project_id));
-        await Promise.all(projects.filter((p) => loaded.has(p.id)).map(async (p) => {
+        const withMeta = new Set(Object.keys(state.milestones).concat(Object.keys(state.components)));
+        const reloadMeta = Promise.all([
+            (async () => {
+                try {
+                    const labels = await listLabels(teamId);
+                    if (live()) {
+                        dispatch({type: 'labelsLoaded', teamId, labels});
+                    }
+                } catch (err) {
+                    console.warn('workbench: resync of labels failed', err); // eslint-disable-line no-console
+                }
+            })(),
+            ...projects.filter((p) => withMeta.has(p.id) || loaded.has(p.id)).map(async (p) => {
+                try {
+                    const detail = await getProject(p.id);
+                    if (live()) {
+                        dispatch({type: 'projectMetaLoaded', projectId: p.id, milestones: detail.milestones ?? [], components: detail.components ?? []});
+                    }
+                } catch (err) {
+                    console.warn('workbench: resync of project meta failed', err); // eslint-disable-line no-console
+                }
+            }),
+        ]);
+        await Promise.all([reloadMeta, ...projects.filter((p) => loaded.has(p.id)).map(async (p) => {
             const since = Date.now();
             try {
                 const issues = await listIssues(p.id, {page: 0, per_page: 200});
@@ -165,7 +301,7 @@ export async function resync(teamId: string, currentTeamId: () => string) {
             } catch (err) {
                 console.warn('workbench: resync of project issues failed', err); // eslint-disable-line no-console
             }
-        }));
+        })]);
     } catch (err) {
         console.warn('workbench: resync failed', err); // eslint-disable-line no-console
     }
@@ -189,6 +325,27 @@ function field<T>(data: unknown, key: string, parseJson = true): T | undefined {
 }
 
 type WsMessage = {data?: unknown};
+
+// created/updated/deleted handlers for one metadata kind. Payloads: {<kind>} and {<kind>_id, <scopeKey>}; the scope of a delete is optional.
+function metaHandlers<T extends {id: string}>(kind: string, key: string, scopeKey: string, upserted: (item: T) => Action, deleted: (id: string, scope?: string) => Action) {
+    const upsertHandler = (msg: WsMessage) => {
+        const item = field<T>(msg?.data, key);
+        if (item && typeof item === 'object' && typeof item.id === 'string' && item.id !== '') {
+            dispatch(upserted(item));
+        }
+    };
+    return {
+        [`custom_${pluginId}_${kind}_created`]: upsertHandler,
+        [`custom_${pluginId}_${kind}_updated`]: upsertHandler,
+        [`custom_${pluginId}_${kind}_deleted`]: (msg: WsMessage) => {
+            const id = field<string>(msg?.data, `${kind}_id`, false);
+            const scope = field<string>(msg?.data, scopeKey, false);
+            if (typeof id === 'string' && id) {
+                dispatch(deleted(id, typeof scope === 'string' && scope ? scope : undefined));
+            }
+        },
+    };
+}
 
 export const wsHandlers: Record<string, (msg: WsMessage) => void> = {
     [`custom_${pluginId}_project_created`]: (msg) => {
@@ -215,6 +372,9 @@ export const wsHandlers: Record<string, (msg: WsMessage) => void> = {
             inboxItemReceived(item);
         }
     },
+    ...metaHandlers('label', 'label', 'team_id', (label: Label) => ({type: 'labelUpserted', label}), (id, teamId) => ({type: 'labelDeleted', id, teamId})),
+    ...metaHandlers('milestone', 'milestone', 'project_id', (milestone: Milestone) => ({type: 'milestoneUpserted', milestone}), (id, projectId) => ({type: 'milestoneDeleted', id, projectId})),
+    ...metaHandlers('component', 'component', 'project_id', (component: Component) => ({type: 'componentUpserted', component}), (id, projectId) => ({type: 'componentDeleted', id, projectId})),
     [`custom_${pluginId}_issue_deleted`]: (msg) => {
         const issueId = field<string>(msg?.data, 'issue_id', false);
         if (issueId) {

@@ -173,12 +173,20 @@ describe('headers and CSRF', () => {
 });
 
 describe('path encoding', () => {
+    test.each(['', '.', '..'])('id %j rejects with ApiError 400 before any request', async (raw) => {
+        const f = respond(200, async () => ({}));
+        await expect(client.getIssue(raw)).rejects.toMatchObject({name: 'ApiError', status: 400, message: 'invalid id'});
+        await expect(client.getProject(raw)).rejects.toMatchObject({status: 400});
+        await expect(client.createProject(raw, {identifier: 'AB', name: 'n'})).rejects.toMatchObject({status: 400});
+        await expect(client.getIssueByKey('t', raw)).rejects.toMatchObject({status: 400});
+        expect(f).not.toHaveBeenCalled();
+    });
+
     test.each([
         ['a/b', 'a%2Fb'],
         ['a#b', 'a%23b'],
         ['a?b', 'a%3Fb'],
         ['a b', 'a%20b'],
-        ['..', '..'],
         ['a%2Fb', 'a%252Fb'],
         ['é', '%C3%A9'],
     ])('issue id %p is encoded as %p in every id route', async (raw, encoded) => {

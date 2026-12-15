@@ -4,14 +4,17 @@
 import React, {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react';
 
 import CreateProjectModal from './create_project_modal';
+import FilterBar from './filter_bar';
 import IssueAside from './issue_aside';
 import IssueBoard from './issue_board';
 import IssueList from './issue_list';
 import ProjectNav from './project_nav';
 
 import {ApiError, getIssueByKey, listProjects} from '../client';
-import {dispatch, useTrackerState} from '../store';
-import type {Issue} from '../types';
+import {applyFilters, hasFilters, parseFilters, writeFilters} from '../filters';
+import type {Filters} from '../filters';
+import {dispatch, loadLabels, useTrackerState} from '../store';
+import type {Issue, ProjectDetail, Status} from '../types';
 
 type HostStore = {
     getState(): unknown;
@@ -38,6 +41,7 @@ function readTeams(): Record<string, {name?: string}> {
 }
 
 const NO_TEAMS: Record<string, {name?: string}> = {};
+const NO_PROFILES: Record<string, {username?: string}> = {};
 
 function readUserId(): string {
     const state = hostStore?.getState() as {entities?: {users?: {currentUserId?: string}}} | undefined;
@@ -83,11 +87,15 @@ function readView(projectId: string): View {
 
 const ISSUE_KEY = /^[A-Z]{2,5}-[1-9][0-9]{0,17}$/;
 
-type BrowserHistory = {listen(cb: () => void): (() => void) | void};
+type BrowserHistory = {listen(cb: () => void): (() => void) | void; replace?: (path: string) => void};
+
+const hostHistory = () => (window as unknown as {WebappUtils?: {browserHistory?: BrowserHistory}}).WebappUtils?.browserHistory;
+
+const NO_STATUSES: Status[] = [];
 
 // Subscribes to client-side navigation: the host's history when exposed, else popstate.
 function listenNavigation(cb: () => void): () => void {
-    const history = (window as unknown as {WebappUtils?: {browserHistory?: BrowserHistory}}).WebappUtils?.browserHistory;
+    const history = hostHistory();
     if (typeof history?.listen === 'function') {
         const unlisten = history.listen(cb);
         return typeof unlisten === 'function' ? unlisten : () => {};
@@ -102,7 +110,8 @@ const TrackerMain = () => {
     const teamId = useCurrentTeamId();
     const currentUserId = useCurrentUserId();
     const teams = useSyncExternalStore(subscribeHost, readTeams);
-    const {projects: allProjects} = useTrackerState();
+    const {projects: allProjects, issues: allIssues, labels: labelsByTeam, milestones: milestonesByProject, components: componentsByProject} = useTrackerState();
+    const profiles = useHostSelector((s) => (s as {entities?: {users?: {profiles?: Record<string, {username?: string}>}}})?.entities?.users?.profiles ?? NO_PROFILES);
     const projects = allProjects.filter((p) => p.team_id === teamId);
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [issueId, setIssueId] = useState<string | null>(null);
@@ -112,6 +121,9 @@ const TrackerMain = () => {
     const [loadError, setLoadError] = useState('');
     const [linkError, setLinkError] = useState('');
     const [projectsReady, setProjectsReady] = useState(false);
+    const [filters, setFilters] = useState<Filters>(() => parseFilters(window.location.search));
+    const [statusesByProject, setStatusesByProject] = useState<Record<string, Status[]>>({});
+    const selfNavigation = useRef(false); // set while this component rewrites the URL, so the deep-link listener ignores it
 
     // A deep-link lookup is pending (or its result is waiting for the projects): do not auto-select a project.
     const [linkPending, setLinkPending] = useState(() => ISSUE_KEY.test(urlKey()));
@@ -153,6 +165,12 @@ const TrackerMain = () => {
         }
         let latest = 0;
         const open = () => {
+            // The filters live in the URL: follow back/forward and host navigation (same subscription as the deep link).
+            const nextFilters = parseFilters(window.location.search);
+            setFilters((prev) => (JSON.stringify(prev) === JSON.stringify(nextFilters) ? prev : nextFilters));
+            if (selfNavigation.current) {
+                return;
+            }
             latest += 1; // every navigation supersedes an in-flight lookup
             const mine = latest;
             const key = urlKey();
@@ -182,6 +200,34 @@ const TrackerMain = () => {
         };
     }, [teamId]);
 
+    const changeFilters = (next: Filters) => {
+        const url = window.location.pathname + writeFilters(window.location.search, next) + window.location.hash;
+        selfNavigation.current = true;
+        try {
+            const history = hostHistory();
+            try {
+                if (typeof history?.replace !== 'function') {
+                    throw new Error('no host history');
+                }
+                history.replace(url);
+            } catch {
+                window.history.replaceState(window.history.state, '', url);
+            }
+        } finally {
+            selfNavigation.current = false;
+        }
+        setFilters(next);
+    };
+
+    // Filters belong to what the user is looking at: a team switch starts clean.
+    const previousTeam = useRef(teamId);
+    useEffect(() => {
+        if (previousTeam.current && previousTeam.current !== teamId) {
+            changeFilters({});
+        }
+        previousTeam.current = teamId;
+    }, [teamId]);
+
     // Apply a looked-up issue once the team's projects are known, using the issue's own project.
     useEffect(() => {
         if (!linkTarget || !projectsReady) {
@@ -199,6 +245,13 @@ const TrackerMain = () => {
         setIssueId(issue.id);
     }, [linkTarget, projectsReady, projects]);
 
+    // Labels once per team; the project's milestones, components and statuses arrive with the list/board load (onDetail).
+    useEffect(() => {
+        if (teamId) {
+            loadLabels(teamId).catch((err) => console.warn('workbench: loading labels failed', err)); // eslint-disable-line no-console
+        }
+    }, [teamId]);
+
     const openCreate = () => {
         openerRef.current = document.activeElement as HTMLElement | null;
         setCreating(true);
@@ -215,6 +268,18 @@ const TrackerMain = () => {
     };
 
     const selected = linkPending ? null : (projects.find((p) => p.id === selectedId) ?? projects[0] ?? null);
+    const onDetail = (detail: ProjectDetail) => {
+        if (!selected) {
+            return;
+        }
+        setStatusesByProject((prev) => ({...prev, [selected.id]: detail.statuses ?? []}));
+        dispatch({type: 'projectMetaLoaded', projectId: selected.id, milestones: detail.milestones ?? [], components: detail.components ?? []});
+    };
+
+    const projectIssues = selected ? allIssues.filter((i) => i.project_id === selected.id) : [];
+    const noMatches = hasFilters(filters) && projectIssues.length > 0 && applyFilters(projectIssues, filters).length === 0;
+    const sortedByName = <T extends {name: string}>(m: Record<string, T> | undefined): T[] => Object.values(m ?? {}).sort((a, b) => a.name.localeCompare(b.name));
+    const names = Object.fromEntries(projectIssues.filter((i) => i.assignee_id && profiles[i.assignee_id]?.username).map((i) => [i.assignee_id, profiles[i.assignee_id].username as string]));
     const view = selected ? (views[selected.id] ?? readView(selected.id)) : 'list';
     const setView = (v: View) => {
         if (!selected) {
@@ -276,17 +341,43 @@ const TrackerMain = () => {
                                 </button>
                             ))}
                         </div>
+                        <FilterBar
+                            filters={filters}
+                            onChange={changeFilters}
+                            statuses={statusesByProject[selected.id] ?? NO_STATUSES}
+                            assigneeIds={[...new Set(projectIssues.map((i) => i.assignee_id).filter(Boolean))].sort()}
+                            names={names}
+                            labels={sortedByName(labelsByTeam[teamId])}
+                            milestones={sortedByName(milestonesByProject[selected.id])}
+                            components={sortedByName(componentsByProject[selected.id])}
+                        />
+                        {noMatches && (
+                            <p style={styles.muted}>
+                                {'No issues match these filters '}
+                                <button
+                                    type='button'
+                                    style={styles.dismiss}
+                                    onClick={() => changeFilters({})}
+                                >
+                                    {'Clear filters'}
+                                </button>
+                            </p>
+                        )}
                         {view === 'board' ? (
                             <IssueBoard
                                 project={selected}
                                 selectedIssueId={issueId}
                                 onSelectIssue={setIssueId}
+                                filters={filters}
+                                onDetail={onDetail}
                             />
                         ) : (
                             <IssueList
                                 project={selected}
                                 selectedIssueId={issueId}
                                 onSelectIssue={setIssueId}
+                                filters={filters}
+                                onDetail={onDetail}
                             />
                         )}
                     </>

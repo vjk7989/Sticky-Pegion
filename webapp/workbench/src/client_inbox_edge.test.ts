@@ -158,12 +158,16 @@ describe('read endpoints with a non-204 success', () => {
 });
 
 describe('getBacklinks', () => {
+    test.each(['', '.', '..'])('id %j rejects with ApiError 400 before any request', async (id) => {
+        const f = mockFetch(200, []);
+        await expect(client.getBacklinks(id)).rejects.toMatchObject({name: 'ApiError', status: 400, message: 'invalid id'});
+        expect(f).not.toHaveBeenCalled();
+    });
+
     test.each([
         ['a/b', 'a%2Fb'],
         ['a?b=1', 'a%3Fb%3D1'],
         ['a#b', 'a%23b'],
-        ['..', '..'],
-        ['', ''],
     ])('encodes issue id %j as %s', async (id, encoded) => {
         const f = mockFetch(200, []);
         await expect(client.getBacklinks(id)).resolves.toEqual([]);

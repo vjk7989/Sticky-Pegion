@@ -94,8 +94,9 @@ describe('websocket handlers', () => {
     const ev = (name: string) => `custom_com.stickypigeon.workbench_${name}`;
     beforeEach(resetState);
 
-    test('registers exactly the five events', () => {
-        expect(Object.keys(wsHandlers).sort()).toEqual(['project_created', 'issue_created', 'issue_updated', 'issue_deleted', 'inbox_item'].map(ev).sort());
+    test('registers exactly the fourteen events', () => {
+        const meta = ['label', 'milestone', 'component'].flatMap((k) => ['created', 'updated', 'deleted'].map((v) => `${k}_${v}`));
+        expect(Object.keys(wsHandlers).sort()).toEqual(['project_created', 'issue_created', 'issue_updated', 'issue_deleted', 'inbox_item', ...meta].map(ev).sort());
     });
 
     test('handles object payloads', () => {

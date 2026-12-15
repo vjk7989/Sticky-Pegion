@@ -6,15 +6,20 @@ import React, {useEffect, useRef, useState} from 'react';
 import {NewIssueInput, PRIORITIES} from './issue_list';
 
 import {getProject, listIssues, patchIssue} from '../client';
+import {applyFilters} from '../filters';
+import type {Filters} from '../filters';
 import {dispatch, useTrackerState} from '../store';
-import type {Issue, Project, Status} from '../types';
+import type {Issue, Project, ProjectDetail, Status} from '../types';
 
 type Props = {
     project: Project;
     selectedIssueId?: string | null;
     onSelectIssue?: (id: string) => void;
+    filters?: Filters;
+    onDetail?: (detail: ProjectDetail) => void; // the project's statuses, milestones and components, as loaded here
 };
 
+const NO_FILTERS: Filters = {};
 const PAGE_SIZE = 200;
 const OTHER_COLUMN = '__no_status__';
 const DRAG_TYPE = 'application/x-wb-issue';
@@ -35,7 +40,9 @@ const styles = {
     error: {color: 'var(--error-text)', fontSize: 12, padding: '4px 8px'},
 } satisfies Record<string, React.CSSProperties>;
 
-const IssueBoard = ({project, selectedIssueId, onSelectIssue}: Props) => {
+const IssueBoard = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTERS, onDetail}: Props) => {
+    const onDetailRef = useRef(onDetail);
+    onDetailRef.current = onDetail;
     const {issues: allIssues} = useTrackerState();
     const [statuses, setStatuses] = useState<Status[]>([]);
     const [error, setError] = useState('');
@@ -60,6 +67,7 @@ const IssueBoard = ({project, selectedIssueId, onSelectIssue}: Props) => {
                 return;
             }
             setStatuses([...detail.statuses].sort((a, b) => a.sort_order - b.sort_order));
+            onDetailRef.current?.(detail);
             setLoaded(true);
             setTruncated(issues.length === PAGE_SIZE);
             dispatch({type: 'issuesLoaded', issues, replace: {projectId: project.id}});
@@ -73,7 +81,7 @@ const IssueBoard = ({project, selectedIssueId, onSelectIssue}: Props) => {
         };
     }, [project.id]);
 
-    const issues = allIssues.filter((i) => i.project_id === project.id);
+    const issues = applyFilters(allIssues.filter((i) => i.project_id === project.id), filters);
     const statusIds = new Set(statuses.map((s) => s.id));
     const orphans = loaded && issues.some((i) => !statusIds.has(i.status_id));
     const columns: Array<{id: string; name: string; color: string; items: Issue[]}> = statuses.map((s) => ({

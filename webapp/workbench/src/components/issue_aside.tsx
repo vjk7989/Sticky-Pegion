@@ -4,9 +4,10 @@
 import React, {useEffect, useRef, useState} from 'react';
 
 import Backlinks from './backlinks';
+import {LabelPicker, MetaSelect} from './meta_pickers';
 
 import {ApiError, deleteIssue, getProject, patchIssue} from '../client';
-import {dispatch, useTrackerState} from '../store';
+import {dispatch, getState, useTrackerState} from '../store';
 import type {IssuePatch, Project, Status} from '../types';
 
 type Props = {
@@ -20,6 +21,15 @@ type Props = {
 
 const PRIORITY_LABELS = ['No priority', 'Urgent', 'High', 'Medium', 'Low'];
 const MAX_TITLE_RUNES = 256;
+const NO_ITEMS: never[] = [];
+
+// Equal as ids, or as label sets regardless of order (a missing value counts as empty).
+function sameValue(a: unknown, b: unknown): boolean {
+    if (Array.isArray(a) || Array.isArray(b)) {
+        return JSON.stringify([...((a as string[] | undefined) ?? [])].sort()) === JSON.stringify([...((b as string[] | undefined) ?? [])].sort());
+    }
+    return (a ?? '') === (b ?? '');
+}
 
 const UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [
     ['year', 31536000],
@@ -57,7 +67,7 @@ const styles = {
 } satisfies Record<string, React.CSSProperties>;
 
 const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onClose}: Props) => {
-    const {issues} = useTrackerState();
+    const {issues, milestones, components, labels} = useTrackerState();
     const issue = issues.find((i) => i.id === issueId);
     const [statuses, setStatuses] = useState<Status[]>([]);
     const [error, setError] = useState('');
@@ -71,6 +81,10 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
     const draft = useRef(issue?.description ?? '');
     const deleting = useRef(false);
     const titleButton = useRef<HTMLButtonElement>(null);
+
+    // Per-field guard for the optimistic pickers: only the newest request of a field may apply its result,
+    // and a failure rolls back to the value from before the first request still in flight.
+    const guards = useRef<Record<string, {seq: number; pending: number; base: unknown; sent: unknown}>>({});
 
     // Move focus into the aside on open and give it back to the row that opened it on close.
     useEffect(() => {
@@ -166,6 +180,40 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
         }
         if (next !== issue.title) {
             await save({title: next});
+        }
+    };
+
+    const savePicker = async (field: 'milestone_id' | 'component_id' | 'label_ids', value: string | string[]) => {
+        const current = getState().issues.find((i) => i.id === issue.id);
+        if (!current) {
+            return;
+        }
+        const g = guards.current[field] ?? (guards.current[field] = {seq: 0, pending: 0, base: undefined, sent: undefined});
+        if (g.pending === 0) {
+            g.base = current[field];
+        }
+        g.pending++;
+        g.seq++;
+        g.sent = value;
+        const mine = g.seq;
+        setError('');
+        dispatch({type: 'issueUpserted', issue: {...current, [field]: value}});
+        try {
+            const updated = await patchIssue(issue.id, {[field]: value});
+            if (mine === g.seq) {
+                dispatch({type: 'issueUpserted', issue: updated});
+            }
+        } catch (err) {
+            if (mine === g.seq) {
+                // Roll back only while the field still holds what we set; a newer value from elsewhere stays.
+                const latest = getState().issues.find((i) => i.id === issue.id);
+                if (latest && sameValue(latest[field], g.sent)) {
+                    dispatch({type: 'issueUpserted', issue: {...latest, [field]: g.base}});
+                }
+                setError(err instanceof Error ? err.message : 'Could not save the change.');
+            }
+        } finally {
+            g.pending--;
         }
     };
 
@@ -306,6 +354,23 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
                     ))}
                 </select>
             </label>
+            <MetaSelect
+                name='Milestone'
+                value={issue.milestone_id ?? ''}
+                items={Object.values(milestones[project.id] ?? NO_ITEMS)}
+                onChange={(id) => savePicker('milestone_id', id)}
+            />
+            <MetaSelect
+                name='Component'
+                value={issue.component_id ?? ''}
+                items={Object.values(components[project.id] ?? NO_ITEMS)}
+                onChange={(id) => savePicker('component_id', id)}
+            />
+            <LabelPicker
+                selected={issue.label_ids ?? NO_ITEMS}
+                labels={Object.values(labels[project.team_id] ?? NO_ITEMS).sort((a, b) => a.name.localeCompare(b.name))}
+                onChange={(ids) => savePicker('label_ids', ids)}
+            />
             <div style={styles.field}>
                 <span style={styles.label}>{'Assignee'}</span>
                 {issue.assignee_id ? (

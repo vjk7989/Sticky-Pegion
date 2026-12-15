@@ -1,18 +1,23 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 
 import {createIssue, getProject, listIssues} from '../client';
+import {applyFilters} from '../filters';
+import type {Filters} from '../filters';
 import {dispatch, useTrackerState} from '../store';
-import type {Project, Status} from '../types';
+import type {Project, ProjectDetail, Status} from '../types';
 
 type Props = {
     project: Project;
     selectedIssueId?: string | null;
     onSelectIssue?: (id: string) => void;
+    filters?: Filters;
+    onDetail?: (detail: ProjectDetail) => void; // the project's statuses, milestones and components, as loaded here
 };
 
+const NO_FILTERS: Filters = {};
 const PAGE_SIZE = 200;
 const OTHER_GROUP = '__no_status__';
 
@@ -102,7 +107,9 @@ export const NewIssueInput = ({projectId, statusId, onDone}: NewIssueInputProps)
     );
 };
 
-const IssueList = ({project, selectedIssueId, onSelectIssue}: Props) => {
+const IssueList = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTERS, onDetail}: Props) => {
+    const onDetailRef = useRef(onDetail);
+    onDetailRef.current = onDetail;
     const {issues: allIssues} = useTrackerState();
     const [statuses, setStatuses] = useState<Status[]>([]);
     const [error, setError] = useState('');
@@ -122,6 +129,7 @@ const IssueList = ({project, selectedIssueId, onSelectIssue}: Props) => {
                 return;
             }
             setStatuses([...detail.statuses].sort((a, b) => a.sort_order - b.sort_order));
+            onDetailRef.current?.(detail);
             setTruncated(issues.length === PAGE_SIZE);
             dispatch({type: 'issuesLoaded', issues, replace: {projectId: project.id}});
         }).catch((err: Error) => {
@@ -134,7 +142,7 @@ const IssueList = ({project, selectedIssueId, onSelectIssue}: Props) => {
         };
     }, [project.id]);
 
-    const issues = allIssues.filter((i) => i.project_id === project.id);
+    const issues = applyFilters(allIssues.filter((i) => i.project_id === project.id), filters);
     const statusIds = new Set(statuses.map((st) => st.id));
     const orphans = statuses.length > 0 && issues.some((i) => !statusIds.has(i.status_id));
 

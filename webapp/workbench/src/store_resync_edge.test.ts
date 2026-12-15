@@ -12,6 +12,8 @@ jest.mock('./client', () => ({
     ...jest.requireActual('./client'),
     listProjects: jest.fn(),
     listIssues: jest.fn(),
+    listLabels: jest.fn(),
+    getProject: jest.fn(),
 }));
 const mocked = client as jest.Mocked<typeof client>;
 
@@ -38,6 +40,8 @@ beforeEach(() => {
     jest.resetAllMocks();
     resetState();
     warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    mocked.listLabels.mockResolvedValue([]);
+    mocked.getProject.mockResolvedValue({project: {} as Project, statuses: []});
 });
 
 afterEach(() => {

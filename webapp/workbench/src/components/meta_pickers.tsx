@@ -1,0 +1,103 @@
+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// See LICENSE.txt for license information.
+
+import React from 'react';
+
+import type {Component, Label, Milestone} from '../types';
+
+const styles = {
+    field: {display: 'flex', alignItems: 'center', gap: 8},
+    label: {width: 90, opacity: 0.7},
+    labels: {display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center'},
+    chip: {display: 'inline-flex', alignItems: 'center', gap: 4},
+    swatch: {width: 10, height: 10, borderRadius: '50%', display: 'inline-block'},
+    muted: {opacity: 0.7, fontSize: 12},
+    remove: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer'},
+} satisfies Record<string, React.CSSProperties>;
+
+type SelectProps = {
+    name: string;
+    value: string;
+    items: Array<Milestone | Component>;
+    onChange: (id: string) => void;
+};
+
+// A select over a project's milestones or components, plus None. An id that is no longer in the list shows as Unavailable.
+export const MetaSelect = ({name, value, items, onChange}: SelectProps) => (
+    <label style={styles.field}>
+        <span style={styles.label}>{name}</span>
+        <select
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+        >
+            <option value=''>{'None'}</option>
+            {value !== '' && !items.some((i) => i.id === value) && <option value={value}>{'Unavailable'}</option>}
+            {items.map((i) => (
+                <option
+                    key={i.id}
+                    value={i.id}
+                >
+                    {i.name}
+                </option>
+            ))}
+        </select>
+    </label>
+);
+
+type LabelsProps = {
+    selected: string[];
+    labels: Label[];
+    onChange: (ids: string[]) => void; // the full, sorted set
+};
+
+export const LabelPicker = ({selected, labels, onChange}: LabelsProps) => {
+    const toggle = (id: string, on: boolean) => onChange((on ? [...selected, id] : selected.filter((s) => s !== id)).sort());
+    const unknown = selected.filter((id) => !labels.some((l) => l.id === id));
+    return (
+        <div style={styles.field}>
+            <span style={styles.label}>{'Labels'}</span>
+            <div
+                role='group'
+                aria-label='Labels'
+                style={styles.labels}
+            >
+                {labels.length === 0 && (
+                    <span style={styles.muted}>{'No labels yet. Add them from Manage labels, milestones and components in the project menu.'}</span>
+                )}
+                {labels.map((l) => (
+                    <label
+                        key={l.id}
+                        style={styles.chip}
+                    >
+                        <input
+                            type='checkbox'
+                            checked={selected.includes(l.id)}
+                            onChange={(e) => toggle(l.id, e.target.checked)}
+                        />
+                        <span
+                            aria-hidden={true}
+                            style={{...styles.swatch, background: l.color}}
+                        />
+                        {l.name}
+                    </label>
+                ))}
+                {unknown.map((id) => (
+                    <span
+                        key={id}
+                        style={styles.chip}
+                    >
+                        {'Unavailable'}
+                        <button
+                            type='button'
+                            aria-label={`Remove unavailable label ${id}`}
+                            style={styles.remove}
+                            onClick={() => toggle(id, false)}
+                        >
+                            {'×'}
+                        </button>
+                    </span>
+                ))}
+            </div>
+        </div>
+    );
+};

@@ -36,10 +36,50 @@ export type Issue = {
     assignee_id: string;
     parent_id: string;
     sort_order: number;
+    milestone_id?: string;
+    component_id?: string;
+    label_ids?: string[];
     created_by: string;
     create_at: number;
     update_at: number;
     delete_at: number;
+};
+
+export type Label = {
+    id: string;
+    team_id: string;
+    name: string;
+    color: string;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type Milestone = {
+    id: string;
+    project_id: string;
+    name: string;
+    start_at: number;
+    target_at: number;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type Component = {
+    id: string;
+    project_id: string;
+    name: string;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type ProjectDetail = {
+    project: Project;
+    statuses: Status[];
+    milestones?: Milestone[];
+    components?: Component[];
 };
 
 export type NewProject = {identifier: string; name: string; description?: string};
@@ -52,6 +92,9 @@ export type NewIssue = {
     assignee_id?: string;
     parent_id?: string;
     sort_order?: number;
+    milestone_id?: string;
+    component_id?: string;
+    label_ids?: string[];
 };
 
 export type IssuePatch = Partial<Omit<NewIssue, 'status_id'> & {status_id: string}>;
