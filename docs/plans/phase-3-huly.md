@@ -226,3 +226,18 @@ Shared files stay in one lane. Only one heavy job runs at a time. Never run the 
 - **Verify:**
   - Go: `cd workbench/server && GOFLAGS=-p=1 go vet ./... && go test ./... -count=1 -p=1`.
   - Web: `cd webapp/workbench && npx jest && npx tsc --noEmit && npm run check -w workbench` (from `webapp/`).
+
+## 7. Wave H4: Tracker v2 (ADR-024..026)
+- **Migration `000003_tracker_v2.up.sql`** (never edit 000001/000002):
+  - `wb_labels (id, team_id, name ≤64, color #rrggbb, created_by, create_at, update_at)`, unique `(team_id, lower(name))`.
+  - `wb_milestones (id, project_id FK, name ≤128, start_at, target_at, ...)`, CHECK start ≤ target when both set, unique `(project_id, lower(name))`.
+  - `wb_components (id, project_id FK, name ≤64, ...)`, unique `(project_id, lower(name))`.
+  - `wb_issue_labels (issue_id FK, label_id FK ON DELETE CASCADE, PK both)`, index on `label_id`.
+  - `wb_issues` + `milestone_id`, `component_id` (VARCHAR(26) DEFAULT ''), partial indexes.
+- **REST:** `GET|POST /teams/{team_id}/labels`, `PATCH|DELETE /labels/{id}`, `POST /projects/{id}/milestones`, `PATCH|DELETE /milestones/{id}`, `POST /projects/{id}/components`, `PATCH|DELETE /components/{id}`; `GET /projects/{id}` adds `milestones` and `components`; issue create/patch accept `milestone_id`, `component_id`, `label_ids`; `GET /teams/{team_id}/issues/search?q&page&per_page`.
+- **Websocket:** `label_*`, `milestone_*`, `component_*` created/updated/deleted via `publishToTeam`.
+- **Webapp:** types/client, store meta + 9 ws handlers + resync, `filters.ts` + filter bar (URL query), table view, aside pickers, meta manager from project nav, search box.
+- **Lane B (server):** H4.1 migration + meta store · H4.2 issue fields/labels in store · H4.3 search store · H4.4 meta REST + events · H4.5 issue REST fields + search route.
+- **Lane C (webapp):** H4.6 types + client · H4.7 store meta + ws · H4.8 filters · H4.9 table view · H4.12 search box · H4.10 aside pickers · H4.11 meta manager.
+- **Risks:** issueCols change affects every issue read; filters only cover the loaded 200 issues per project; cascade clears send no issue_updated; cross-team/project ids must be rejected.
+

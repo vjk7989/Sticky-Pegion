@@ -252,3 +252,15 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 ## ADR-023: Issue keys resolve within one team (2026-12-15)
 - **Status:** Accepted.
 - **Decision:** `KEY-N` resolves only against live projects of the channel's (or issue's) team; DM/GM posts create no refs. Chat linkify rewrites only identifiers of projects known in the current team, never inside code, links, URLs or @mentions.
+
+## ADR-024: Tracker v2 scopes (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** labels are team-scoped (one set across a team's projects); milestones (optional `start_at`/`target_at`; a milestone with both dates set serves as a sprint) and components are project-scoped. An issue has at most one milestone and one component and up to 20 labels.
+
+## ADR-025: Issue labels and meta deletes (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** issue create/patch carry `label_ids` as a full replace; a same-set patch changes nothing. Deleting a label, milestone or component is a hard delete that, in the same transaction, clears it from issues and bumps their `update_at`; it records no activity and sends only the `*_deleted` event. Clients render unknown ids as unset.
+
+## ADR-026: Filters client-side, search server-side (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** tracker filters (status, priority, assignee, label, milestone, component; `none` = unset) live in the URL query and apply client-side to loaded issues (first 200 per project). Search is server-side, team-scoped SQL ILIKE on title/description plus exact `KEY-N` first, paged 60/200.
