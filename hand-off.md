@@ -1,6 +1,6 @@
 # hand-off
 
-_Last updated: 2026-12-15. **Phase 1 (surface rebrand) is complete and on master.** Next: desktop and mobile (blocked on disk), then Phase 2._
+_Last updated: 2026-12-15 (afternoon). Phase 1 done; **Phase 3 (Huly-style) in progress**: plan `docs/plans/phase-3-huly.md`, ADR-016..020._
 
 ## State
 - Repos (fresh history, public):
@@ -21,6 +21,44 @@ _Last updated: 2026-12-15. **Phase 1 (surface rebrand) is complete and on master
   - i18n gates (ICU, glossary, server verify) show 0 new errors vs the root commit afd460b1.
   - 326 branding tests pass.
   - The fork-verify branch job is green for the server packages app, app/email, app/platform, web, api4, healthcheck and public/model.
+
+## Phase 3 status (2026-12-15)
+- **On master:**
+  - H0.1 Huly palettes (79ecbd8b).
+  - Workbench foundation H1.1–H1.6:
+    - plugin server: 0981b5a5
+    - webapp workspace + Tracker entry: bb8602d6
+    - CI `workbench-verify.yml`: 02c4d537
+    - build/deploy scripts: 5ca1dde0
+- **Uncommitted, in the pipeline:**
+  - H0.2 rail default on: fork-verify CI on `ci/h0-2`.
+  - H0.3 rail look: edge tests. Its en.json was hand-edited; verify it with the formatjs extract.
+  - H0.4 full-height shell: developer.
+  - H2.1 schema/projects, fix done.
+  - H2.2 issue store and H2.3 project REST: edge tests.
+  - H2.4 issue REST: edge tests.
+  - H2.5 webapp client/state: developer.
+- **Lanes (agent ids change per session; re-brief fresh agents from these notes):**
+  - A: core shell (H0.x).
+  - B: plugin API (H2.3/H2.4).
+  - C: store + webapp (H2.1/H2.2/H2.5).
+- **Next:**
+  - H2.6 navigator + project create → H2.7 list view → H2.8 issue aside → H2.9 board → H2.10 live updates.
+  - H0.5 panels/density → H0.6 user menu on rail.
+  - Commit the H2 server batch after edge tests + Haiku. Push it to `ci/<id>` for workbench-verify; it runs automatically on ci/** and master.
+- **Workbench gotchas:**
+  - `route()` helper in `workbench/server/api.go`: per-route methods, 405 JSON before auth. Don't use mux `.Methods()` (gorilla 1.8.1 quirk).
+  - Migration files: digits-only unique versions, no BEGIN/COMMIT. The unreleased 000001 may still be edited.
+  - Store tests use the local DB `workbench_test`. Plugin and store unit tests run natively; no `-race` on this box (MinGW).
+  - Tests must never compare against `HEAD` (they break after commit). Assert current state, or compare against the root commit afd460b1.
+  - Disk: G: ~2.6 GB free, C: ~9 GB. Put the Go cache and temp on C:.
+
+## Local preview (user-authorized)
+- Server: http://localhost:8065, admin / Preview-pass-123!. Binary `G:/saas-run/preview/mattermost.exe` (built from master before H0.1), config `G:/saas-run/preview/config.json`, DB `sp_preview` on local Postgres 17 (sp_preview / sp_preview_local).
+- Start from `server/` with env `MM_FEATUREFLAGS_PRODUCTRAIL=true` (until the binary is rebuilt with H0.2); output goes to `G:/saas-run/preview/server.out`.
+- Workbench plugin: `bash workbench/build.sh`, then `MM_ADMIN_USER=admin MM_ADMIN_PASSWORD=... bash workbench/deploy.sh`.
+- Test DB `workbench_test` (owner sp_preview) is used by the workbench store tests.
+- Screenshots go to `G:/saas-run/preview/screens/` (playwright-core in `G:/saas-run/preview/pw`).
 
 ## Next step
 1. Disk: desktop needs ~5 GB and Android ≥15 GB on G:. C: and G: each have ~4.5 GB now.
