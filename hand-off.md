@@ -1,6 +1,6 @@
 # hand-off
 
-_Last updated: 2026-12-15 (evening). Phase 1 done; Phase 3 waves H0-H5 done; H6 next. Plan `docs/plans/phase-3-huly.md`, ADR-016..034._
+_Last updated: 2026-12-15 (night). Phase 1 done; Phase 3 waves H0-H6 done; H7 next. Plan `docs/plans/phase-3-huly.md`, ADR-016..042._
 
 ## State
 - Repos (fresh history, public):
@@ -22,8 +22,12 @@ _Last updated: 2026-12-15 (evening). Phase 1 done; Phase 3 waves H0-H5 done; H6 
   - 326 branding tests pass.
   - The fork-verify branch job is green for the server packages app, app/email, app/platform, web, api4, healthcheck and public/model.
 
-## Phase 3 status (2026-12-15 evening: H0, H3, H4, H5 done)
-- **Done waves:** H0 restyle (Huly palettes, app-bar shell), H1 plugin scaffold, H2 Tracker MVP, H3 Inbox + MetaBrain, H4 Tracker v2, **H5 Documents MVP** (ADR-027..034).
+## Phase 3 status (2026-12-15 night: H0-H6 done)
+- **Done waves:** H0 restyle (Huly palettes, app-bar shell), H1 plugin scaffold, H2 Tracker MVP, H3 Inbox + MetaBrain, H4 Tracker v2, H5 Documents MVP (ADR-027..034), **H6 Calendar + Planner** (ADR-035..042).
+- **H6 commits:** 64122133 (H5f.1 inbox keeps doc items), a6990fd4 (tz), d26281c4 (RRULE), 6046494b/8d261b54/f52c4be4 (client, layout, calendar store), e1b025ee (migration 000005 + calendars), b12d2c28/4c303cc2 (time grid, month grid), e806fab8/7ae2e0a6 (events store, inbox event items), a111778c (event dialog), 7c65d235 (calendar REST + audience WS, invitations, assigned issues), 5612158b (Calendar + Planner products, inbox event rows). Products now: Tracker, Documents, Calendar, Planner, Inbox.
+- **H6 decisions made in fix rounds (not ADRs):** DST "compatible" rule on server and web (gap moves forward, ambiguous takes earlier); range max 50 days, exdates max 100, event times within years 1..9999; range cap ordered by time; only the owner writes to a personal calendar and sees its private events; all-day events never block Planner slots; Planner slots 09:00-18:00; participants get `updated` only for time/title/location/tz/rrule changes; occurrence deletes (exdates) do not notify; team->private patch omits the new audience from the team `deleted` broadcast.
+- **H6 accepted limits / follow-ups:** cross-batch duplicate invitations; notify does 2 RPCs per participant (no bulk lookup); system admins/guests with view-team are invited; webapp can't move an event to another calendar (EventPatch has no calendar_id); Calendar and Planner share one calendar store range; the full workbench jest run OOMs locally with default workers (use `-w 2`).
+- **H6b backlog (ADR-042):** ICS feed and download, reminders, RSVP, free/busy; Google/Outlook sync in H13.
 - **H5 commits:** 9398789a (types/client), 338189a4 (docs store), 482e43a3 (inbox/backlinks), a55f7802 (editor), ccd63aec (aside), 02760b53 (server H5.1-H5.7), 0f4e6e23 (Documents product). Every sub-task had separate Opus edge tests (about 520 new tests in H5), fix rounds, then a Haiku run.
 - **Map:** `docs/codebase-map/workbench.md` describes the plugin (added this session; the map had no workbench entry before).
 - **CI:** `Workbench verify` (Go with `-race` + Postgres, webapp jest/tsc/lint/build) is green on 02760b53. Upstream `Web App CI` was red since H0.4 (25af74a3) because three structure SCSS tests ran `git show afd460b1` on a shallow clone; fixed in 6ff5b60c (H0.4f, fixture file). Upstream `Server CI` fails on most pushes; not yet investigated.
@@ -39,10 +43,10 @@ _Last updated: 2026-12-15 (evening). Phase 1 done; Phase 3 waves H0-H5 done; H6 
 - Screenshots go to `G:/saas-run/preview/screens/` (playwright-core in `G:/saas-run/preview/pw`).
 
 ## Next step
-1. Confirm upstream `Web App CI` is green on 6ff5b60c or later.
-2. H6 Calendar + Planner: run lean-planner for plan §9 (sub-tasks, ADRs), then lanes B (Go) and C (webapp) as in H5.
-3. H4f.1 when convenient. Later waves: H7 Drive, H8 Contacts/HR, H9 CRM, H10 Recruiting, H11 Inventory, H12 Video (Calls fork), H13 Integrations, H14 AI (Agents fork).
-4. Rebuild the preview (workbench `build.sh` + `deploy.sh`) once disk allows; take Documents screenshots.
+1. Check `Workbench verify` and `Web App CI` on 7c65d235 and 5612158b (were running at hand-off). Web App CI was green on 6ff5b60c.
+2. H7 Drive: run lean-planner for its plan section (sub-tasks, ADRs), then lanes B (Go) and C (webapp) as in H5/H6.
+3. H4f.1 when convenient. Later waves: H8 Contacts/HR, H9 CRM, H10 Recruiting, H11 Inventory, H12 Video (Calls fork), H13 Integrations, H14 AI (Agents fork).
+4. Rebuild the preview (workbench `build.sh` + `deploy.sh`) once disk allows; take Documents, Calendar and Planner screenshots.
 5. Older items: mobile plan W0..W4, desktop Rust/Tauri port, Phase 2 deep rename (not planned).
 
 ## Gotchas
@@ -60,6 +64,7 @@ _Last updated: 2026-12-15 (evening). Phase 1 done; Phase 3 waves H0-H5 done; H6 
   - healthcheck packet/report goldens fail locally because of CRLF.
 - **Memory:** Claude Code may kill background shells under memory pressure. Start it with `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` to avoid that.
 - **Keep "Mattermost"** in: legal names, plugin names, user-agent detection, log text, CLI help, identifiers, legacy theme type names, push/HPNS hosts, and the `mattermost:` autolink scheme (kept alongside `stickypigeon:`).
+- **Workbench jest locally:** run with `-w 2`; the default worker count OOMs. Pin `Intl.DateTimeFormat` to en-US in tests that format dates (machine locale is en-IN).
 - **Agents:** agents from earlier sessions can't be resumed. Re-brief a fresh agent against the partial diff.
 
 ## Commands
