@@ -19,7 +19,7 @@ var sessionExtendOff = healthcheck.Rule{
 	Severity:      healthcheck.SeverityInfo,
 	TitleID:       healthcheck.TranslationId("health.rule.session_extend_off.title"),
 	RemediationID: healthcheck.TranslationId("health.rule.session_extend_off.remediation"),
-	DocsURL:       "https://mattermost.com/pl/configure-session-lengths",
+	DocsURL:       model.ProductLinkBase + "/pl/configure-session-lengths",
 	ConsolePath:   "/admin_console/environment/session_lengths",
 	Surface:       healthcheck.SurfaceProduct,
 	Volatility:    healthcheck.VolatilityStable,

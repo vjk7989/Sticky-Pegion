@@ -11,9 +11,9 @@ import (
 
 const (
 	ldapConsolePath = "/admin_console/authentication/ldap"
-	ldapDocsURL     = "https://mattermost.com/pl/setup-ldap"
+	ldapDocsURL     = model.ProductLinkBase + "/pl/setup-ldap"
 	samlConsolePath = "/admin_console/authentication/saml"
-	samlDocsURL     = "https://docs.mattermost.com/administration-guide/onboard/sso-saml.html"
+	samlDocsURL     = model.ProductLinkBase + "/docs/administration-guide/onboard/sso-saml.html"
 )
 
 // ldapRule checks the LDAP license feature before the config gate: the server ignores LDAP settings without it.

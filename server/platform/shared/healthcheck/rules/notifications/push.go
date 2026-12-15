@@ -20,7 +20,7 @@ func init() {
 const (
 	pushSubject     = "EmailSettings.PushNotificationServer"
 	pushConsolePath = "/admin_console/environment/push_notification_server"
-	pushDocsURL     = "https://mattermost.com/pl/setup-push-notifications"
+	pushDocsURL     = model.ProductLinkBase + "/pl/setup-push-notifications"
 )
 
 var pushEmptyURL = healthcheck.Rule{

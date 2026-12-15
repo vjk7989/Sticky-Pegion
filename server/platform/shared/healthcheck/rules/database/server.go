@@ -15,7 +15,7 @@ const (
 	poolSaturatedPercent = 90
 
 	databaseDriverMySQL      = "mysql"
-	postgresMigrationDocsURL = "https://docs.mattermost.com/administration-guide/manage/admin/postgres-migration.html"
+	postgresMigrationDocsURL = model.ProductLinkBase + "/docs/administration-guide/manage/admin/postgres-migration.html"
 )
 
 // postgresMinimums lists, newest release first, the oldest PostgreSQL major version each
@@ -55,7 +55,7 @@ var dbPostgresUnsupported = healthcheck.Rule{
 	Severity:      healthcheck.SeverityWarning,
 	TitleID:       healthcheck.TranslationId("health.rule.db_postgres_unsupported.title"),
 	RemediationID: healthcheck.TranslationId("health.rule.db_postgres_unsupported.remediation"),
-	DocsURL:       "https://docs.mattermost.com/deployment-guide/software-hardware-requirements.html",
+	DocsURL:       model.ProductLinkBase + "/docs/deployment-guide/software-hardware-requirements.html",
 	Surface:       healthcheck.SurfaceProduct,
 	Volatility:    healthcheck.VolatilityStable,
 	Subject:       "Database.Version",

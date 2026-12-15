@@ -16,7 +16,7 @@ func init() {
 }
 
 const (
-	releasesDocsURL = "https://docs.mattermost.com/product-overview/mattermost-server-releases.html"
+	releasesDocsURL = model.ProductLinkBase + "/docs/product-overview/mattermost-server-releases.html"
 	nearEOLWithin   = 90 * 24 * time.Hour
 )
 

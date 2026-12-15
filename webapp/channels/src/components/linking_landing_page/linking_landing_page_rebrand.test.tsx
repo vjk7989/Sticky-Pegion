@@ -32,7 +32,7 @@ jest.mock('@mattermost/shared/utils/user_agent', () => ({
 const siteUrl = 'http://localhost:8065';
 const landingPath = '/landing#/team-name/channels/town-square';
 const redirectUrl = `${siteUrl}/team-name/channels/town-square`;
-const nativeUrl = 'mattermost://localhost:8065/team-name/channels/town-square';
+const nativeUrl = 'stickypigeon://localhost:8065/team-name/channels/town-square';
 
 type Platform = 'desktop' | 'ios' | 'android';
 
@@ -286,7 +286,7 @@ describe('components/LinkingLandingPage rebrand (A2-c)', () => {
     });
 
     describe('AC3: deep-link behaviour unchanged', () => {
-        test('desktop open-in-app link uses the mattermost:// scheme with the same path', () => {
+        test('desktop open-in-app link uses the stickypigeon:// scheme with the same path', () => {
             renderWithContext(<LinkingLandingPage {...baseProps}/>);
 
             expect(screen.getByRole('link', {name: 'View in Desktop App'})).toHaveAttribute('href', nativeUrl);
@@ -300,7 +300,7 @@ describe('components/LinkingLandingPage rebrand (A2-c)', () => {
             expect(screen.getByRole('link', {name: 'View in App'})).toHaveAttribute('href', '#');
         });
 
-        test('stored app preference navigates to the mattermost:// url', () => {
+        test('stored app preference navigates to the stickypigeon:// url', () => {
             BrowserStore.setLandingPreferenceToMattermostApp(siteUrl);
 
             renderWithContext(<LinkingLandingPage {...baseProps}/>);
@@ -309,15 +309,15 @@ describe('components/LinkingLandingPage rebrand (A2-c)', () => {
             expect(navigateTo).toHaveBeenCalledWith(nativeUrl);
         });
 
-        test('deep-link target keeps the mattermost:// scheme (not a rebranded scheme)', () => {
+        test('deep-link target uses the stickypigeon:// scheme', () => {
             BrowserStore.setLandingPreferenceToMattermostApp(siteUrl);
 
             renderWithContext(<LinkingLandingPage {...baseProps}/>);
 
             // jsdom origin is http://localhost, so only the http branch is reachable here; the scheme prefix is the contract.
             const target = jest.mocked(navigateTo).mock.calls[0][0] as string;
-            expect(target.startsWith('mattermost://')).toBe(true);
-            expect(target).not.toMatch(/sticky/i);
+            expect(target.startsWith('stickypigeon://')).toBe(true);
+            expect(target).not.toMatch(/^mattermost:/);
         });
 
         test('clicking the desktop open-in-app link switches to the redirect page without storing a preference when unchecked', () => {

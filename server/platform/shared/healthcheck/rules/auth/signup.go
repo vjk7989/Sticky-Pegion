@@ -20,7 +20,7 @@ var openSignupUnverified = healthcheck.Rule{
 	Severity:      healthcheck.SeverityWarning,
 	TitleID:       healthcheck.TranslationId("health.rule.open_signup_unverified.title"),
 	RemediationID: healthcheck.TranslationId("health.rule.open_signup_unverified.remediation"),
-	DocsURL:       "https://docs.mattermost.com/administration-guide/configure/authentication-configuration-settings.html#require-email-verification",
+	DocsURL:       model.ProductLinkBase + "/docs/administration-guide/configure/authentication-configuration-settings.html#require-email-verification",
 	ConsolePath:   "/admin_console/authentication/email",
 	Surface:       healthcheck.SurfaceProduct,
 	Volatility:    healthcheck.VolatilityStable,

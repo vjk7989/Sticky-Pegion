@@ -19,7 +19,7 @@ func init() {
 
 const (
 	haConsolePath = "/admin_console/environment/high_availability"
-	haDocsURL     = "https://mattermost.com/pl/high-availability-cluster"
+	haDocsURL     = model.ProductLinkBase + "/pl/high-availability-cluster"
 	// The System Console hides the High Availability page when the license lacks the Cluster feature,
 	// so CLUSTER_NOT_LICENSED links to the license page instead.
 	licenseConsolePath = "/admin_console/about/license"
