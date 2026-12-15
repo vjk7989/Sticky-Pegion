@@ -1,7 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -18,10 +17,8 @@ import type {AtRule, Container, Rule} from 'postcss';
 const channelsRoot = path.resolve(__dirname, '../../..');
 const sassDir = path.join(channelsRoot, 'src', 'sass');
 const structurePath = path.join(sassDir, 'base', '_structure.scss');
-const repoRoot = path.resolve(channelsRoot, '../..');
 
 // The repo's first commit: the no-rail grid must match this version, not HEAD.
-const ROOT_COMMIT = 'afd460b1';
 
 function loadSass() {
     // Load the Node build explicitly: the jsdom environment would otherwise resolve the browser build.
@@ -44,7 +41,7 @@ function compile(source: string): string {
 }
 
 const currentCss = compile(fs.readFileSync(structurePath, 'utf8'));
-const rootCommitCss = compile(execFileSync('git', ['show', `${ROOT_COMMIT}:webapp/channels/src/sass/base/_structure.scss`], {cwd: repoRoot, encoding: 'utf8'}));
+const rootCommitCss = compile(fs.readFileSync(path.join(__dirname, '__fixtures__', 'structure_root.scss.txt'), 'utf8'));
 
 // ---- specificity -----------------------------------------------------------------------------------------
 

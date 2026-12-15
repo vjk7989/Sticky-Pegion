@@ -1,7 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -18,10 +17,8 @@ const channelsRoot = path.resolve(__dirname, '../../..');
 const srcDir = path.join(channelsRoot, 'src');
 const sassDir = path.join(srcDir, 'sass');
 const structurePath = path.join(sassDir, 'base', '_structure.scss');
-const repoRoot = path.resolve(channelsRoot, '../..');
 
 // The repo's first commit: the no-rail and mobile results must match this version, not HEAD.
-const ROOT_COMMIT = 'afd460b1';
 
 // Component stylesheets (imported by their components, not by styles.scss) that style the same elements.
 const COMPONENT_SCSS = [
@@ -64,7 +61,7 @@ const stylesPath = path.join(sassDir, 'styles.scss');
 const bundleCss = compile(fs.readFileSync(stylesPath, 'utf8').replace(/@import '~[^']+';/g, ''), stylesPath) + '\n' +
     COMPONENT_SCSS.map((f) => compileFile(path.join(srcDir, f))).join('\n');
 const structureCss = compileFile(structurePath);
-const rootStructureCss = compile(execFileSync('git', ['show', `${ROOT_COMMIT}:webapp/channels/src/sass/base/_structure.scss`], {cwd: repoRoot, encoding: 'utf8'}), structurePath);
+const rootStructureCss = compile(fs.readFileSync(path.join(__dirname, '__fixtures__', 'structure_root.scss.txt'), 'utf8'), structurePath);
 
 // ---- specificity (same algorithm as structure_shell.test.ts) ------------------------------------------
 
