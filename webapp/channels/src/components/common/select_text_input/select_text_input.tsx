@@ -57,7 +57,6 @@ const styles = {
         ...baseStyles,
         borderRadius: '50%',
         background: 'rgba(var(--center-channel-color-rgb), 0.32)',
-        fontFamily: 'compass-icons',
         fontSize: '12px',
         fontWeight: 400,
         color: 'white',

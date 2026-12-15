@@ -14,7 +14,7 @@
         // 32px inset (the .modal-header gutter, so the search lines up with the
         // title above it), same 12px top offset, same bordered input with an
         // inset magnify icon. The default row has no icon element, so it's drawn
-        // with a ::before (compass-icons magnify glyph).
+        // with a ::before (the sp_icons magnify mask).
         .filter-row {
             padding: 0 32px;
             margin: 12px 0 10px;
@@ -36,10 +36,19 @@
                 z-index: 1;
                 top: 50%;
                 left: 12px;
+                width: 18px;
+                height: 18px;
+                background-color: currentColor;
                 color: rgba(var(--center-channel-color-rgb), 0.56);
-                content: "\f0349";
-                font-family: "compass-icons";
-                font-size: 18px;
+                content: "";
+                -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E");
+                mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E");
+                -webkit-mask-position: center;
+                mask-position: center;
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                -webkit-mask-size: contain;
+                mask-size: contain;
                 pointer-events: none;
                 transform: translateY(-50%);
             }
