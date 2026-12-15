@@ -6,6 +6,7 @@ import React from 'react';
 import {listProjects} from './client';
 import InboxMain from './components/inbox_main';
 import TrackerMain, {setHostStore} from './components/tracker_main';
+import {docsWsHandlers, reloadDocsIfLoaded} from './docs_store';
 import {reloadInboxIfLoaded} from './inbox_store';
 import {linkifyIssueKeys} from './linkify';
 import {pluginId} from './manifest';
@@ -61,7 +62,7 @@ export class Plugin {
             undefined, // publicComponent
             true, // isTeamScoped
         );
-        for (const [event, handler] of Object.entries(wsHandlers)) {
+        for (const [event, handler] of Object.entries({...wsHandlers, ...docsWsHandlers})) {
             registry.registerWebSocketEventHandler?.(event, handler);
         }
         const currentTeamId = () => (store?.getState() as {entities?: {teams?: {currentTeamId?: string}}} | undefined)?.entities?.teams?.currentTeamId ?? '';
@@ -93,6 +94,7 @@ export class Plugin {
         });
         registry.registerReconnectHandler?.(() => {
             reloadInboxIfLoaded();
+            reloadDocsIfLoaded();
             return resync(currentTeamId(), currentTeamId);
         });
     }
