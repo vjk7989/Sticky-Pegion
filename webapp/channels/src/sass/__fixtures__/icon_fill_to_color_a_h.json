@@ -1,0 +1,592 @@
+{
+    "base": "92868e27",
+    "generatedFrom": "git diff -U0 92868e27 -- <group a-h files>",
+    "changedFiles": [
+        "components/admin_console/admin_user_card/admin_user_card.scss",
+        "components/admin_console/content_flagging/delivery_tracking/channel_multiselector.scss",
+        "components/admin_console/ip_filtering/add_edit_ip_filter_modal.scss",
+        "components/admin_console/ip_filtering/save_confirmation_modal.scss",
+        "components/admin_console/system_user_detail/system_user_detail.scss",
+        "components/advanced_text_editor/advanced_text_editor.scss",
+        "components/advanced_text_editor/send_button/send_button.scss",
+        "components/app_bar/app_bar.scss",
+        "components/apps_form/apps_form_component.scss",
+        "components/burn_on_read/burn_on_read_label.scss",
+        "components/channel_attributes/missing_required_attributes_notice.scss",
+        "components/custom_status/custom_status.scss",
+        "components/drafts/draft_actions/action.scss",
+        "components/drafts/drafts_link/drafts_link.scss",
+        "components/global_header/left_controls/left_controls.scss",
+        "components/post_view/acknowledgements/post_acknowledgements.scss",
+        "components/post_view/reaction/reaction.scss",
+        "components/product_rail/product_rail.scss",
+        "components/property_fields/user_attribute_fields/user_attribute_fields.scss",
+        "components/threading/global_threads_link/global_threads_link.scss"
+    ],
+    "entries": [
+        {
+            "file": "components/admin_console/admin_user_card/admin_user_card.scss",
+            "selectorPath": [
+                ".AdminUserCard__picture-edit",
+                "svg"
+            ],
+            "oldLine": 99,
+            "oldFill": "currentColor",
+            "blockRemoved": true,
+            "newDecl": null
+        },
+        {
+            "file": "components/admin_console/content_flagging/delivery_tracking/channel_multiselector.scss",
+            "selectorPath": [
+                ".ChannelSelectorPill",
+                "> svg"
+            ],
+            "oldLine": 37,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.64)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/admin_console/content_flagging/delivery_tracking/channel_multiselector.scss",
+            "selectorPath": [
+                ".ChannelSelectorOption",
+                "> svg"
+            ],
+            "oldLine": 67,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.64)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/admin_console/ip_filtering/add_edit_ip_filter_modal.scss",
+            "selectorPath": [
+                ".IPFilteringAddOrEditModal",
+                ".modal-body",
+                ".current_ip_notice",
+                ".Content",
+                "span",
+                "svg"
+            ],
+            "oldLine": 107,
+            "oldFill": "#5d89ea",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "#5d89ea"
+            }
+        },
+        {
+            "file": "components/admin_console/ip_filtering/save_confirmation_modal.scss",
+            "selectorPath": [
+                ".SaveConfirmationModal",
+                ".modal-body",
+                ".disclaimer",
+                ".Icon",
+                "svg"
+            ],
+            "oldLine": 102,
+            "oldFill": "var(--sidebar-text-active-border, rgba(93, 137, 234, 1))",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "var(--sidebar-text-active-border, rgba(93, 137, 234, 1))"
+            }
+        },
+        {
+            "file": "components/admin_console/system_user_detail/system_user_detail.scss",
+            "selectorPath": [
+                ".SystemUserDetail",
+                ".AdminUserCard__body",
+                ".field-control",
+                "> span:has(> svg), > svg"
+            ],
+            "oldLine": 82,
+            "oldFill": "rgba(var(--sys-color-sidebar-text-rgb), 0.6)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/admin_console/system_user_detail/system_user_detail.scss",
+            "selectorPath": [
+                ".SystemUserDetail",
+                ".AdminUserCard__body",
+                ".field-control",
+                "> span:has(> svg), > svg",
+                "svg"
+            ],
+            "oldLine": 90,
+            "oldFill": "currentColor",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/admin_console/system_user_detail/system_user_detail.scss",
+            "selectorPath": [
+                ".SystemUserDetail",
+                ".AdminUserCard__body",
+                ".user-property-field-values__sync-indicator",
+                "svg"
+            ],
+            "oldLine": 153,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.5)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "rgba(var(--center-channel-color-rgb), 0.5)"
+            }
+        },
+        {
+            "file": "components/advanced_text_editor/advanced_text_editor.scss",
+            "selectorPath": [
+                ".AdvancedTextEditor",
+                "&__action-button"
+            ],
+            "oldLine": 194,
+            "oldFill": "currentColor",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/advanced_text_editor/advanced_text_editor.scss",
+            "selectorPath": [
+                ".AdvancedTextEditor",
+                "&__action-button",
+                "&:hover"
+            ],
+            "oldLine": 199,
+            "oldFill": "currentColor",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/advanced_text_editor/advanced_text_editor.scss",
+            "selectorPath": [
+                ".AdvancedTextEditor",
+                "&__action-button--active"
+            ],
+            "oldLine": 225,
+            "oldFill": "currentColor",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/advanced_text_editor/send_button/send_button.scss",
+            "selectorPath": [
+                ".splitSendButton",
+                "&.disabled",
+                "svg"
+            ],
+            "oldLine": 23,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.32)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "rgba(var(--center-channel-color-rgb), 0.32)"
+            }
+        },
+        {
+            "file": "components/app_bar/app_bar.scss",
+            "selectorPath": [
+                ".app-bar",
+                "&__top",
+                ".app-bar__icon",
+                "span:not(.pulsating_dot)"
+            ],
+            "oldLine": 88,
+            "oldFill": "var(--button-bg)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "var(--button-bg)"
+            }
+        },
+        {
+            "file": "components/app_bar/app_bar.scss",
+            "selectorPath": [
+                ".app-bar",
+                "&__top",
+                ".app-bar__icon.channel-header__icon--active"
+            ],
+            "oldLine": 128,
+            "oldFill": "var(--button-bg)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/apps_form/apps_form_component.scss",
+            "selectorPath": [
+                ".apps-form-select-option",
+                ".select-option-icon"
+            ],
+            "oldLine": 50,
+            "oldFill": "v(center-channel-color)",
+            "correctedValue": "var(--center-channel-color)",
+            "correctionNote": "old fill used sass v() without @use, compiled to the literal v(...) and was dropped by browsers; the intended value is var(--center-channel-color)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "var(--center-channel-color)"
+            }
+        },
+        {
+            "file": "components/burn_on_read/burn_on_read_label.scss",
+            "selectorPath": [
+                ".BurnOnReadLabel",
+                "&__icon"
+            ],
+            "oldLine": 28,
+            "oldFill": "currentColor",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/channel_attributes/missing_required_attributes_notice.scss",
+            "selectorPath": [
+                ".MissingRequiredAttributesNotice",
+                "&__pill",
+                "svg"
+            ],
+            "oldLine": 28,
+            "oldFill": "currentColor",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/custom_status/custom_status.scss",
+            "selectorPath": [
+                ".StatusModal",
+                "&__emoji-button"
+            ],
+            "oldLine": 71,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.64)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/custom_status/custom_status.scss",
+            "selectorPath": [
+                ".StatusModal",
+                "&__emoji-button",
+                "&:hover"
+            ],
+            "oldLine": 76,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.8)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/custom_status/custom_status.scss",
+            "selectorPath": [
+                ".StatusModal",
+                "&__emoji-button",
+                "&:active, &--active, &--active:hover"
+            ],
+            "oldLine": 84,
+            "oldFill": "var(--button-bg)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/drafts/draft_actions/action.scss",
+            "selectorPath": [
+                ".DraftAction",
+                "&__button"
+            ],
+            "oldLine": 12,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.4)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/drafts/draft_actions/action.scss",
+            "selectorPath": [
+                ".DraftAction",
+                ".icon"
+            ],
+            "oldLine": 35,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.64)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/drafts/draft_actions/action.scss",
+            "selectorPath": [
+                ".DraftAction",
+                ".icon",
+                "&:hover"
+            ],
+            "oldLine": 39,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.8)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/drafts/draft_actions/action.scss",
+            "selectorPath": [
+                ".DraftAction",
+                ".icon-trash-can-outline, .icon-trash-can-outline:hover"
+            ],
+            "oldLine": 46,
+            "oldFill": "var(--dnd-indicator)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/drafts/drafts_link/drafts_link.scss",
+            "selectorPath": [
+                "#SidebarContainer .SidebarDrafts",
+                ".SidebarLink",
+                ".icon",
+                "svg"
+            ],
+            "oldLine": 14,
+            "oldFill": "rgba(var(--sidebar-text-rgb), 0.75)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "rgba(var(--sidebar-text-rgb), 0.75)"
+            }
+        },
+        {
+            "file": "components/drafts/drafts_link/drafts_link.scss",
+            "selectorPath": [
+                ".sidebar--left .SidebarDrafts",
+                ".icon",
+                "svg"
+            ],
+            "oldLine": 79,
+            "oldFill": "rgba(var(--sidebar-text-rgb), 0.75)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "rgba(var(--sidebar-text-rgb), 0.75)"
+            }
+        },
+        {
+            "file": "components/global_header/left_controls/left_controls.scss",
+            "selectorPath": [
+                ".globalHeader-leftControls-productSwitcherMenu",
+                "li.globalHeader-leftControls-productSwitcherMenu-productMenuItem",
+                "&[role=\"menuitem\"] > .leading-element",
+                "> svg"
+            ],
+            "oldLine": 118,
+            "oldFill": "var(--button-bg)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/global_header/left_controls/left_controls.scss",
+            "selectorPath": [
+                ".globalHeader-leftControls-productSwitcherMenu",
+                "li.globalHeader-leftControls-productSwitcherMenu-productMenuItem",
+                ".trailing-elements",
+                "svg"
+            ],
+            "oldLine": 134,
+            "oldFill": "var(--button-bg)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "var(--button-bg)"
+            }
+        },
+        {
+            "file": "components/global_header/left_controls/left_controls.scss",
+            "selectorPath": [
+                ".globalHeader-leftControls-productSwitcherMenu",
+                "li.globalHeader-leftControls-productSwitcherMenu-productMenuItem",
+                ".globalHeader-leftControls-productSwitcherMenu-openInNewTabButton",
+                "svg"
+            ],
+            "oldLine": 153,
+            "oldFill": "currentColor",
+            "blockRemoved": true,
+            "newDecl": null
+        },
+        {
+            "file": "components/global_header/left_controls/left_controls.scss",
+            "selectorPath": [
+                ".globalHeader-leftControls-productSwitcherMenu",
+                "&-trialMenuItem[role=\"menuitem\"]",
+                ".leading-element",
+                "svg"
+            ],
+            "oldLine": 176,
+            "oldFill": "var(--button-bg)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "var(--button-bg)"
+            }
+        },
+        {
+            "file": "components/post_view/acknowledgements/post_acknowledgements.scss",
+            "selectorPath": [
+                ".AcknowledgementButton",
+                "> svg"
+            ],
+            "oldLine": 21,
+            "oldFill": "var(--online-indicator)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/post_view/acknowledgements/post_acknowledgements.scss",
+            "selectorPath": [
+                ".AcknowledgementButton",
+                "&--acked",
+                "> svg"
+            ],
+            "oldLine": 48,
+            "oldFill": "#fff",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/post_view/acknowledgements/post_acknowledgements.scss",
+            "selectorPath": [
+                ".AcknowledgementButton",
+                "&--acked",
+                "&.AcknowledgementButton--disabled, &.AcknowledgementButton--disabled:hover, &:disabled",
+                "> svg"
+            ],
+            "oldLine": 59,
+            "oldFill": "#fff",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/post_view/reaction/reaction.scss",
+            "selectorPath": [
+                ".Reaction"
+            ],
+            "oldLine": 26,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.75)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/post_view/reaction/reaction.scss",
+            "selectorPath": [
+                ".Reaction",
+                "&:not(.Reaction--reacted)",
+                "&:hover"
+            ],
+            "oldLine": 45,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.75)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/post_view/reaction/reaction.scss",
+            "selectorPath": [
+                ".Reaction",
+                "&:not(.Reaction--reacted)",
+                "&:active"
+            ],
+            "oldLine": 51,
+            "oldFill": "functions.v(button-bg)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/post_view/reaction/reaction.scss",
+            "selectorPath": [
+                ".Reaction",
+                "&.Reaction__add",
+                "&.Reaction__add--open"
+            ],
+            "oldLine": 68,
+            "oldFill": "functions.v(button-bg)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/post_view/reaction/reaction.scss",
+            "selectorPath": [
+                ".Reaction",
+                "&.Reaction--reacted, &.Reaction--reacting",
+                "&:active"
+            ],
+            "oldLine": 113,
+            "oldFill": "functions.v(button-bg)",
+            "blockRemoved": false,
+            "newDecl": null
+        },
+        {
+            "file": "components/product_rail/product_rail.scss",
+            "selectorPath": [
+                ".ProductRail",
+                "&__showTeamSidebar",
+                "svg"
+            ],
+            "oldLine": 322,
+            "oldFill": "currentColor",
+            "blockRemoved": true,
+            "newDecl": null
+        },
+        {
+            "file": "components/property_fields/user_attribute_fields/user_attribute_fields.scss",
+            "selectorPath": [
+                ".UserAttributeField.cpa-field",
+                ".user-property-field-values__sync-indicator",
+                "svg"
+            ],
+            "oldLine": 39,
+            "oldFill": "rgba(var(--center-channel-color-rgb), 0.5)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "rgba(var(--center-channel-color-rgb), 0.5)"
+            }
+        },
+        {
+            "file": "components/threading/global_threads_link/global_threads_link.scss",
+            "selectorPath": [
+                "#SidebarContainer .SidebarGlobalThreads",
+                ".SidebarLink",
+                ".icon",
+                "svg"
+            ],
+            "oldLine": 18,
+            "oldFill": "rgba(var(--sidebar-text-rgb), 0.64)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "rgba(var(--sidebar-text-rgb), 0.64)"
+            }
+        },
+        {
+            "file": "components/threading/global_threads_link/global_threads_link.scss",
+            "selectorPath": [
+                "#SidebarContainer .SidebarGlobalThreads",
+                ".SidebarLink",
+                "&.unread-title",
+                "svg"
+            ],
+            "oldLine": 25,
+            "oldFill": "var(--sidebar-text)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "var(--sidebar-text)"
+            }
+        },
+        {
+            "file": "components/threading/global_threads_link/global_threads_link.scss",
+            "selectorPath": [
+                ".sidebar--left .SidebarGlobalThreads",
+                ".icon",
+                "svg"
+            ],
+            "oldLine": 51,
+            "oldFill": "rgba(var(--sidebar-text-rgb), 0.75)",
+            "blockRemoved": false,
+            "newDecl": {
+                "prop": "color",
+                "value": "rgba(var(--sidebar-text-rgb), 0.75)"
+            }
+        }
+    ]
+}

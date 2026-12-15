@@ -139,10 +139,11 @@
 - 3b.3.1 map A-L [x]
 - 3b.3.2 map M-Z [x]
 - 3b.3.3 generator [x]
-- 3b.3.4 wire-in [.] done (46 + 642 smoke tests pass); edge tests + snapshot blast radius being checked
+- 3b.3.4 wire-in [x]
 - 3b.3.5 compass codepoint fixes [x]
-- 3b.3.6 visual review [ ]
-- 3b.3.7 fill to color (groups a-n + TSX; list G:/saas-run/logs/fill-groups.txt) [.] a-i,k done (e,k no-op; product_rail split + guard); j+l, m+n in progress; a-h edge tests running
+- 3b.3.6 visual review (include: favourite star filled vs outline, plugin screens) [ ]
+- 3b.3.7 fill to color (groups a-n + TSX; list G:/saas-run/logs/fill-groups.txt) [x]
+- 3b.3.7f pre-existing unresolved v() in custom_status.scss:177 (color: v(button-bg) dropped by browsers; fix to var(--button-bg)) [x]
 - 3b.3.8 Font Awesome masks [ ]
 
 ### 3b.4 Restyle (~29 sub-tasks, planned after 3b.2/3b.3) [ ]

@@ -19,6 +19,7 @@ const config = {
         doNotFake: ['performance', 'nextTick'],
     },
     moduleNameMapper: {
+        '^@mattermost/compass-icons/components(/(.+?))?(\\.js)?$': '<rootDir>/src/sp_icons/components/$2',
         '^@mattermost/(components)$': '<rootDir>/../platform/$1/src',
         '^@mattermost/(client)$': '<rootDir>/../platform/$1/src',
         '^@mattermost/(types)/(.*)$': '<rootDir>/../platform/$1/src/$2',

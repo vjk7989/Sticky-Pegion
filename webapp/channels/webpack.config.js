@@ -128,6 +128,9 @@ var config = {
             'mattermost-redux': 'packages/mattermost-redux/src',
             '@mui/styled-engine': '@mui/styled-engine-sc',
 
+            // Icon components come from our generated set; the package's css/ and font/ stay real.
+            '@mattermost/compass-icons/components': path.resolve(__dirname, 'src', 'sp_icons', 'components'),
+
             // This alias restricts single version of styled components across all packages
             'styled-components': path.resolve(__dirname, '..', 'node_modules', 'styled-components'),
         },

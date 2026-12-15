@@ -19,6 +19,9 @@
     img {
         width: 20px;
         height: 20px;
+    }
+
+    svg:not([fill='none']) {
         fill: var(--button-bg);
     }
 }

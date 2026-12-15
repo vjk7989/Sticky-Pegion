@@ -16,6 +16,9 @@ import 'katex/dist/katex.min.css';
 import '@mattermost/compass-icons/css/compass-icons.css';
 import '@mattermost/compass-ui/styles';
 import './sass/tokens/_compass_bridge.scss';
+
+// Our stroke icons: after the compass CSS and bridge so the mask rules win on source order.
+import './sp_icons/icons.css';
 import '@mattermost/components/dist/index.esm.css';
 
 declare global {

@@ -63,7 +63,6 @@
 
         svg {
             color: inherit;
-            fill: currentColor;
         }
 
         &:hover:not(:disabled) {
@@ -948,7 +947,7 @@
     position: relative;
     top: -1px;
     margin-right: 5px;
-    fill: var(--center-channel-color);
+    color: var(--center-channel-color);
 }
 
 // Specific styling for archive icon in search results context

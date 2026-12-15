@@ -7,7 +7,6 @@ button {
         padding: 10px 12px;
         border-radius: 4px;
         color: rgb(var(--button-bg-rgb));
-        fill: currentColor;
 
         &:hover {
             background: rgba(var(--button-bg-rgb), 0.08);
@@ -34,6 +33,10 @@ button {
             height: 14px;
         }
 
+        svg:not([fill='none']) {
+            fill: currentColor;
+        }
+
         span.call-button-label {
             padding: 1px 0;
             margin: 0 6px;
@@ -44,13 +47,11 @@ button {
 
         &.dropdown {
             color: rgba(var(--center-channel-color-rgb), 0.75);
-            fill: currentColor;
         }
 
         &.disabled {
             color: rgba(var(--center-channel-color-rgb), 0.32);
             cursor: not-allowed;
-            fill: currentColor;
 
             &:hover {
                 background: none;
@@ -77,6 +78,9 @@ button {
                 align-self: flex-start;
                 margin-right: 12px;
                 margin-left: 4px;
+            }
+
+            svg:not([fill='none']) {
                 fill: currentColor;
             }
 
@@ -106,11 +110,13 @@ button {
 
             &.disabled {
                 color: rgba(var(--center-channel-color-rgb), 0.32);
-                fill: currentColor;
 
                 svg {
                     width: 16px;
                     height: 16px;
+                }
+
+                svg:not([fill='none']) {
                     fill: currentColor;
                 }
 

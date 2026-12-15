@@ -38,7 +38,7 @@ const Description = styled.div`
 const StyledCheckIcon = styled(CheckIcon)`
     display: flex;
     margin-left: 24px;
-    fill: var(--button-bg);
+    color: var(--button-bg);
 `;
 
 const Menu = styled(MenuList)`
@@ -80,23 +80,23 @@ const Footer = styled.div`
 `;
 
 const UrgentIcon = styled(AlertOutlineIcon)`
-    fill: rgb(var(--semantic-color-danger));
+    color: rgb(var(--semantic-color-danger));
 `;
 
 const ImportantIcon = styled(AlertCircleOutlineIcon)`
-    fill: rgb(var(--semantic-color-info));
+    color: rgb(var(--semantic-color-info));
 `;
 
 const StandardIcon = styled(MessageTextOutlineIcon)`
-    fill: rgba(var(--center-channel-color-rgb), 0.75);
+    color: rgba(var(--center-channel-color-rgb), 0.75);
 `;
 
 const AcknowledgementIcon = styled(CheckCircleOutlineIcon)`
-    fill: rgba(var(--center-channel-color-rgb), 0.75);
+    color: rgba(var(--center-channel-color-rgb), 0.75);
 `;
 
 const PersistentNotificationsIcon = styled(BellRingOutlineIcon)`
-    fill: rgba(var(--center-channel-color-rgb), 0.75);
+    color: rgba(var(--center-channel-color-rgb), 0.75);
 `;
 
 function ToggleItem({

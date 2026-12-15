@@ -34,7 +34,6 @@
     > svg {
         flex-shrink: 0;
         color: rgba(var(--center-channel-color-rgb), 0.64);
-        fill: rgba(var(--center-channel-color-rgb), 0.64);
     }
 
     // Channels whose details could not be fetched — deleted, or not visible to this admin.
@@ -64,7 +63,6 @@
     > svg {
         flex-shrink: 0;
         color: rgba(var(--center-channel-color-rgb), 0.64);
-        fill: rgba(var(--center-channel-color-rgb), 0.64);
     }
 
     &:hover {

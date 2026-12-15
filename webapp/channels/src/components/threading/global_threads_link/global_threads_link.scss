@@ -15,14 +15,14 @@
             margin-left: -1px;
 
             svg {
-                fill: rgba(var(--sidebar-text-rgb), 0.64);
+                color: rgba(var(--sidebar-text-rgb), 0.64);
                 vertical-align: middle;
             }
         }
 
         &.unread-title {
             svg {
-                fill: var(--sidebar-text);
+                color: var(--sidebar-text);
             }
         }
 
@@ -48,7 +48,7 @@
         margin-top: 1px;
 
         svg {
-            fill: rgba(var(--sidebar-text-rgb), 0.75);
+            color: rgba(var(--sidebar-text-rgb), 0.75);
         }
     }
 

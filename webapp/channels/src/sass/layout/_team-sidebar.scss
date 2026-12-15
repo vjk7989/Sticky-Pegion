@@ -32,10 +32,6 @@
         background: none;
         color: rgba(var(--sidebar-text-rgb), 0.56);
 
-        svg {
-            fill: currentColor;
-        }
-
         &:hover,
         &:focus-visible {
             background: rgba(var(--sidebar-text-rgb), 0.08);

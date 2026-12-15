@@ -9,7 +9,6 @@
         border-radius: 4px;
         background: transparent;
         color: rgba(var(--center-channel-color-rgb), 0.4);
-        fill: rgba(var(--center-channel-color-rgb), 0.4);
 
         &:hover,
         &:active,
@@ -32,18 +31,15 @@
 
     .icon {
         color: rgba(var(--center-channel-color-rgb), 0.64);
-        fill: rgba(var(--center-channel-color-rgb), 0.64);
 
         &:hover {
             color: rgba(var(--center-channel-color-rgb), 0.8);
-            fill: rgba(var(--center-channel-color-rgb), 0.8);
         }
     }
 
     .icon-trash-can-outline,
     .icon-trash-can-outline:hover {
         color: var(--dnd-indicator);
-        fill: var(--dnd-indicator);
     }
 }
 

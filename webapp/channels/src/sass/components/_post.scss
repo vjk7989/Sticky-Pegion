@@ -339,12 +339,10 @@
         margin: 5px 0;
         background: transparent;
         color: rgba(functions.v(center-channel-color-rgb), 0.75);
-        fill: rgba(functions.v(center-channel-color-rgb), 0.75);
 
         &:hover {
             background: rgba(functions.v(center-channel-color-rgb), 0.08);
             color: rgba(functions.v(center-channel-color-rgb), 0.75);
-            fill: rgba(functions.v(center-channel-color-rgb), 0.75);
         }
 
         &:active,
@@ -352,7 +350,6 @@
         &--active:hover {
             background: rgba(var(--button-bg-rgb), 0.08);
             color: functions.v(button-bg);
-            fill: functions.v(button-bg);
         }
 
         & + input {
@@ -1268,7 +1265,9 @@
         text-align: right;
 
         .icon {
-            fill: functions.v(center-channel-color);
+            svg:not([fill='none']) {
+                fill: functions.v(center-channel-color);
+            }
 
             svg,
             img {
@@ -1521,19 +1520,18 @@
 
             svg {
                 padding-top: 2px;
-                fill: rgba(var(--center-channel-color-rgb), 0.75);
             }
 
             // handle 'copy successful' styles
             .svg-check {
-                fill: var(--online-indicator);
+                color: var(--online-indicator);
             }
 
             &:active {
                 background: rgba(var(--button-bg-rgb), 0.08);
 
                 svg {
-                    fill: var(--button-bg);
+                    color: var(--button-bg);
                 }
             }
         }
@@ -1752,7 +1750,7 @@
         svg {
             width: 14px;
             height: 14px;
-            fill: var(--center-channel-color);
+            color: var(--center-channel-color);
         }
     }
 

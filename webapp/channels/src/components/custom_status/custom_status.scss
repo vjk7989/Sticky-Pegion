@@ -68,12 +68,10 @@
         border-radius: 4px;
         background: transparent;
         color: rgba(var(--center-channel-color-rgb), 0.64);
-        fill: rgba(var(--center-channel-color-rgb), 0.64);
 
         &:hover {
             background: rgba(var(--center-channel-color-rgb), 0.08);
             color: rgba(var(--center-channel-color-rgb), 0.8);
-            fill: rgba(var(--center-channel-color-rgb), 0.8);
         }
 
         &:active,
@@ -81,7 +79,6 @@
         &--active:hover {
             background: rgba(var(--button-bg-rgb), 0.08);
             color: var(--button-bg);
-            fill: var(--button-bg);
         }
 
         svg {
@@ -177,7 +174,7 @@
 
         &:active {
             background-color: rgba(var(--button-bg-rgb), 0.08);
-            color: v(button-bg);
+            color: var(--button-bg);
         }
     }
 

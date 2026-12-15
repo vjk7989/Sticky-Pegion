@@ -93,6 +93,9 @@
         svg {
             width: 20px;
             height: 20px;
+        }
+
+        svg:not([fill='none']) {
             fill: currentColor;
         }
 
@@ -318,10 +321,6 @@
         background: none;
         color: rgba(var(--sidebar-text-rgb), 0.56);
 
-        svg {
-            fill: currentColor;
-        }
-
         &:hover,
         &:focus-visible {
             background: rgba(var(--sidebar-text-rgb), 0.08);
@@ -375,6 +374,9 @@
     svg {
         width: 18px;
         height: 18px;
+    }
+
+    svg:not([fill='none']) {
         fill: currentColor;
     }
 

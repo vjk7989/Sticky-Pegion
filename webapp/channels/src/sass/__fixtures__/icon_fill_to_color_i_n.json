@@ -1,0 +1,773 @@
+{
+    "description": "3b.3.7 groups i-n: icon fill -> color. Generated once from `git diff f43d1c2e` and the base compiled CSS so the tests need no git history. Regenerate only if the base for this sub-task changes.",
+    "base": "f43d1c2e",
+    "files": [
+        {
+            "group": "i",
+            "file": "components/widgets/menu/menu_items/menu_item.scss",
+            "changed": true,
+            "removedFillLines": [
+                {
+                    "baseLine": 29,
+                    "text": "fill: rgba(var(--center-channel-color-rgb), 0.64);"
+                }
+            ],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".Menu .MenuItem .MenuItem__compass-icon",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                }
+            ],
+            "baseColors": [
+                {
+                    "selector": ".Menu .MenuItem .MenuItem__compass-icon",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                }
+            ]
+        },
+        {
+            "group": "i",
+            "file": "components/widgets/modals/full_screen_modal.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".FullScreenModal .close-x svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".FullScreenModal .back svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".FullScreenModal .close-x svg:hover",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".FullScreenModal .back svg:hover",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".FullScreenModal .close-x svg:active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".FullScreenModal .back svg:active",
+                    "value": "var(--button-bg)"
+                }
+            ],
+            "baseColors": []
+        },
+        {
+            "group": "i",
+            "file": "components/widgets/public-private-selector/public-private-selector.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".public-private-selector .public-private-selector-button.selected .public-private-selector-button-icon",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".public-private-selector .public-private-selector-button.selected .public-private-selector-button-icon-check",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".public-private-selector .public-private-selector-button .public-private-selector-button-text .public-private-selector-button-title .public-private-selector-button-icon-upgrade",
+                    "value": "var(--online-indicator)"
+                },
+                {
+                    "selector": ".public-private-selector .public-private-selector-button .public-private-selector-button-icon",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                }
+            ],
+            "baseColors": []
+        },
+        {
+            "group": "j",
+            "file": "plugins/call_button/call_button.scss",
+            "changed": true,
+            "removedFillLines": [
+                {
+                    "baseLine": 10,
+                    "text": "fill: currentColor;"
+                },
+                {
+                    "baseLine": 47,
+                    "text": "fill: currentColor;"
+                },
+                {
+                    "baseLine": 53,
+                    "text": "fill: currentColor;"
+                },
+                {
+                    "baseLine": 109,
+                    "text": "fill: currentColor;"
+                }
+            ],
+            "addedLines": [
+                {
+                    "line": 36,
+                    "text": "svg:not([fill='none']) {"
+                },
+                {
+                    "line": 37,
+                    "text": "fill: currentColor;"
+                },
+                {
+                    "line": 83,
+                    "text": "svg:not([fill='none']) {"
+                },
+                {
+                    "line": 119,
+                    "text": "svg:not([fill='none']) {"
+                }
+            ],
+            "baseFills": [
+                {
+                    "selector": "button.call-button",
+                    "value": "currentColor"
+                },
+                {
+                    "selector": "button.call-button.dropdown",
+                    "value": "currentColor"
+                },
+                {
+                    "selector": "button.call-button.disabled",
+                    "value": "currentColor"
+                },
+                {
+                    "selector": ".Menu .MenuItem > button.call-button-dropdown svg",
+                    "value": "currentColor"
+                },
+                {
+                    "selector": ".Menu .MenuItem > button.call-button-dropdown.disabled",
+                    "value": "currentColor"
+                },
+                {
+                    "selector": ".Menu .MenuItem > button.call-button-dropdown.disabled svg",
+                    "value": "currentColor"
+                }
+            ],
+            "baseColors": [
+                {
+                    "selector": "button.call-button",
+                    "value": "rgb(var(--button-bg-rgb))"
+                },
+                {
+                    "selector": "button.call-button.dropdown",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": "button.call-button.disabled",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.32)"
+                },
+                {
+                    "selector": ".Menu .MenuItem > button.call-button-dropdown.disabled",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.32)"
+                }
+            ]
+        },
+        {
+            "group": "i",
+            "file": "sass/components/_channel-header__icon.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".channel-header__icon",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                },
+                {
+                    "selector": ".channel-header__icon:hover",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.8)"
+                },
+                {
+                    "selector": ".channel-header__icon--active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".channel-header__icon--active.btn.btn-icon",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".channel-header__icon--active:hover",
+                    "value": "var(--button-bg)"
+                }
+            ],
+            "baseColors": [
+                {
+                    "selector": ".channel-header__icon",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                },
+                {
+                    "selector": ".channel-header__icon:hover",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.8)"
+                },
+                {
+                    "selector": ".channel-header__icon--active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".channel-header__icon--active.btn.btn-icon",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".channel-header__icon--active:hover",
+                    "value": "var(--button-bg)"
+                }
+            ]
+        },
+        {
+            "group": "k",
+            "file": "sass/components/_emoji-picker-tabs.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab:not(.active) a svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab:not(.active) a div",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab:not(.active) a:hover svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.8)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab:not(.active) a:hover div",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.8)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab.active a svg",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab.active a div",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab.active a:hover svg",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab.active a:hover div",
+                    "value": "var(--button-bg)"
+                }
+            ],
+            "baseColors": [
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab:not(.active) a svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab:not(.active) a div",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab:not(.active) a:hover svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.8)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab:not(.active) a:hover div",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.8)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab.active a svg",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab.active a div",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab.active a:hover svg",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker li.custom-emoji-tab.active a:hover div",
+                    "value": "var(--button-bg)"
+                }
+            ]
+        },
+        {
+            "group": "k",
+            "file": "sass/components/_emoticons.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".reacticon",
+                    "value": "inherit"
+                },
+                {
+                    "selector": ".emoji-picker__search-container .skin-tones__close-icon:active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker__search-container .skin-tones__close-icon--active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker__search-container .skin-tones__close-icon--active:hover",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker__custom a",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker__custom a:hover",
+                    "value": "var(--button-bg)"
+                }
+            ],
+            "baseColors": [
+                {
+                    "selector": ".emoji-picker__search-container .skin-tones__close-icon:active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker__search-container .skin-tones__close-icon--active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker__search-container .skin-tones__close-icon--active:hover",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".emoji-picker__custom a",
+                    "value": "var(--button-bg) !important"
+                },
+                {
+                    "selector": ".emoji-picker__custom a:hover",
+                    "value": "var(--button-bg) !important"
+                }
+            ]
+        },
+        {
+            "group": "k",
+            "file": "sass/components/_permissions.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".permissions-tree .permission-check.checked svg",
+                    "value": "#166de0"
+                },
+                {
+                    "selector": ".permissions-tree .permission-check.intermediate svg",
+                    "value": "#166de0"
+                },
+                {
+                    "selector": ".permissions-tree .permission-row.read-only .permission-check.checked svg",
+                    "value": "rgba(0, 0, 0, 0.3)"
+                },
+                {
+                    "selector": ".permissions-tree .permission-row.read-only .permission-check.intermediate svg",
+                    "value": "rgba(0, 0, 0, 0.3)"
+                },
+                {
+                    "selector": ".permissions-tree .permission-group-row.read-only .permission-check.checked svg",
+                    "value": "rgba(0, 0, 0, 0.3)"
+                },
+                {
+                    "selector": ".permissions-tree .permission-group-row.read-only .permission-check.intermediate svg",
+                    "value": "rgba(0, 0, 0, 0.3)"
+                }
+            ],
+            "baseColors": []
+        },
+        {
+            "group": "l",
+            "file": "sass/components/_post.scss",
+            "changed": true,
+            "removedFillLines": [
+                {
+                    "baseLine": 342,
+                    "text": "fill: rgba(functions.v(center-channel-color-rgb), 0.75);"
+                },
+                {
+                    "baseLine": 347,
+                    "text": "fill: rgba(functions.v(center-channel-color-rgb), 0.75);"
+                },
+                {
+                    "baseLine": 355,
+                    "text": "fill: functions.v(button-bg);"
+                },
+                {
+                    "baseLine": 1271,
+                    "text": "fill: functions.v(center-channel-color);"
+                },
+                {
+                    "baseLine": 1524,
+                    "text": "fill: rgba(var(--center-channel-color-rgb), 0.75);"
+                },
+                {
+                    "baseLine": 1529,
+                    "text": "fill: var(--online-indicator);"
+                },
+                {
+                    "baseLine": 1536,
+                    "text": "fill: var(--button-bg);"
+                },
+                {
+                    "baseLine": 1755,
+                    "text": "fill: var(--center-channel-color);"
+                }
+            ],
+            "addedLines": [
+                {
+                    "line": 1268,
+                    "text": "svg:not([fill='none']) {"
+                },
+                {
+                    "line": 1269,
+                    "text": "fill: functions.v(center-channel-color);"
+                }
+            ],
+            "baseFills": [
+                {
+                    "selector": ".post-list__arrows",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.3)"
+                },
+                {
+                    "selector": ".post-body__actions .post-action",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".post-body__actions .post-action:hover",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".post-body__actions .post-action:active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".post-body__actions .post-action--active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".post-body__actions .post-action--active:hover",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".post .post-pre-header .post-pre-header__icons-container .icon--post-pre-header",
+                    "value": "var(--link-color)"
+                },
+                {
+                    "selector": ".post .post__img .icon",
+                    "value": "var(--center-channel-color)"
+                },
+                {
+                    "selector": ".post .image-preview-utility-buttons-container button.size-aware-image__copy_link svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".post .image-preview-utility-buttons-container a.size-aware-image__download svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".post .image-preview-utility-buttons-container button.size-aware-image__copy_link .svg-check",
+                    "value": "var(--online-indicator)"
+                },
+                {
+                    "selector": ".post .image-preview-utility-buttons-container a.size-aware-image__download .svg-check",
+                    "value": "var(--online-indicator)"
+                },
+                {
+                    "selector": ".post .image-preview-utility-buttons-container button.size-aware-image__copy_link:active svg",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".post .image-preview-utility-buttons-container a.size-aware-image__download:active svg",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".post .post__reply svg",
+                    "value": "currentColor"
+                },
+                {
+                    "selector": ".post .comment-icon__container",
+                    "value": "#166de0"
+                },
+                {
+                    "selector": ".post .comment-icon__container .comment-icon",
+                    "value": "currentColor"
+                },
+                {
+                    "selector": ".post .comment-icon__container path",
+                    "value": "currentColor"
+                },
+                {
+                    "selector": ".post .reacticon__container",
+                    "value": "#166de0"
+                },
+                {
+                    "selector": ".post .card-icon__container svg",
+                    "value": "var(--center-channel-color)"
+                },
+                {
+                    "selector": ".post.current--user.other--root .post__header-set-custom-status-icon > svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                },
+                {
+                    "selector": ".post.current--user.post--root .post__header-set-custom-status-icon > svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                },
+                {
+                    "selector": ".post.current--user.other--root .post__header-set-custom-status:hover-icon > svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.8)"
+                },
+                {
+                    "selector": ".post.current--user.post--root .post__header-set-custom-status:hover-icon > svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.8)"
+                },
+                {
+                    "selector": ".post.current--user.other--root .post__header-set-custom-status:active-icon > svg",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".post.current--user.post--root .post__header-set-custom-status:active-icon > svg",
+                    "value": "var(--button-bg)"
+                }
+            ],
+            "baseColors": [
+                {
+                    "selector": ".post-body__actions .post-action",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".post-body__actions .post-action:hover",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".post-body__actions .post-action:active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".post-body__actions .post-action--active",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".post-body__actions .post-action--active:hover",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".post .post-pre-header .post-pre-header__icons-container .icon--post-pre-header",
+                    "value": "var(--link-color)"
+                }
+            ]
+        },
+        {
+            "group": "k",
+            "file": "sass/components/_react-select.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".react-select .react-select__multi-value__remove svg",
+                    "value": "rgba(var(--sys-center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".react-select .react-select__multi-value__remove svg:hover",
+                    "value": "rgba(var(--sys-center-channel-color-rgb), 0.8)"
+                },
+                {
+                    "selector": ".app__body .react-select .react-select__multi-value__remove svg",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.75)"
+                },
+                {
+                    "selector": ".app__body .react-select .react-select__multi-value__remove svg:hover",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.8)"
+                }
+            ],
+            "baseColors": []
+        },
+        {
+            "group": "m",
+            "file": "sass/components/_search.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".search__icon",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                }
+            ],
+            "baseColors": []
+        },
+        {
+            "group": "m",
+            "file": "sass/components/_sidebar-header-dropdown-button.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".SidebarHeaderDropdownButton .menu-icon",
+                    "value": "rgb(255, 255, 255)"
+                }
+            ],
+            "baseColors": []
+        },
+        {
+            "group": "m",
+            "file": "sass/components/_suggestion-list.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".suggestion-list__item .suggestion-list__icon",
+                    "value": "var(--center-channel-color)"
+                }
+            ],
+            "baseColors": []
+        },
+        {
+            "group": "m",
+            "file": "sass/components/_system-notice.scss",
+            "changed": true,
+            "removedFillLines": [],
+            "addedLines": [
+                {
+                    "line": 24,
+                    "text": "svg:not([fill='none']) {"
+                }
+            ],
+            "baseFills": [
+                {
+                    "selector": ".system-notice__logo svg",
+                    "value": "var(--button-bg)"
+                },
+                {
+                    "selector": ".system-notice__logo img",
+                    "value": "var(--button-bg)"
+                }
+            ],
+            "baseColors": []
+        },
+        {
+            "group": "m",
+            "file": "sass/layout/_headers.scss",
+            "changed": true,
+            "removedFillLines": [
+                {
+                    "baseLine": 66,
+                    "text": "fill: currentColor;"
+                },
+                {
+                    "baseLine": 951,
+                    "text": "fill: var(--center-channel-color);"
+                }
+            ],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".channel-header button.channel-header__favorites svg",
+                    "value": "currentColor"
+                },
+                {
+                    "selector": ".channel-header .channel-header_plugin-dropdown .icon",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                },
+                {
+                    "selector": ".sidebar--left .team__header .sidebar-header-dropdown .admin-navbar-dropdown__icon",
+                    "value": "rgb(255, 255, 255)"
+                },
+                {
+                    "selector": ".sidebar--left .team__header .admin-navbar-dropdown .admin-navbar-dropdown__icon",
+                    "value": "rgb(255, 255, 255)"
+                },
+                {
+                    "selector": "#SidebarContainer .team__header .sidebar-header-dropdown .admin-navbar-dropdown__icon",
+                    "value": "rgb(255, 255, 255)"
+                },
+                {
+                    "selector": "#SidebarContainer .team__header .admin-navbar-dropdown .admin-navbar-dropdown__icon",
+                    "value": "rgb(255, 255, 255)"
+                },
+                {
+                    "selector": ".admin-sidebar .team__header .sidebar-header-dropdown .admin-navbar-dropdown__icon",
+                    "value": "rgb(255, 255, 255)"
+                },
+                {
+                    "selector": ".admin-sidebar .team__header .admin-navbar-dropdown .admin-navbar-dropdown__icon",
+                    "value": "rgb(255, 255, 255)"
+                },
+                {
+                    "selector": ".channel-header-archived-icon",
+                    "value": "var(--center-channel-color)"
+                }
+            ],
+            "baseColors": [
+                {
+                    "selector": ".channel-header button.channel-header__favorites svg",
+                    "value": "inherit"
+                },
+                {
+                    "selector": ".channel-header .channel-header_plugin-dropdown .icon",
+                    "value": "rgba(var(--center-channel-color-rgb), 0.64)"
+                }
+            ]
+        },
+        {
+            "group": "n",
+            "file": "sass/layout/_navigation.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": "#navbar_wrapper .navbar-default .navbar-toggle",
+                    "value": "var(--sidebar-header-text-color)"
+                }
+            ],
+            "baseColors": []
+        },
+        {
+            "group": "n",
+            "file": "sass/layout/_team-sidebar.scss",
+            "changed": true,
+            "removedFillLines": [
+                {
+                    "baseLine": 36,
+                    "text": "fill: currentColor;"
+                }
+            ],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".team-sidebar .team-sidebar__hide svg",
+                    "value": "currentColor"
+                }
+            ],
+            "baseColors": []
+        },
+        {
+            "group": "n",
+            "file": "sass/routes/_admin-console.scss",
+            "changed": false,
+            "removedFillLines": [],
+            "addedLines": [],
+            "baseFills": [
+                {
+                    "selector": ".admin-sidebar .filter-container .search__icon",
+                    "value": "rgba(var(--sys-sidebar-text-rgb), 0.64)"
+                }
+            ],
+            "baseColors": []
+        }
+    ]
+}

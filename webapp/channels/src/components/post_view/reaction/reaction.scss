@@ -23,7 +23,6 @@
     background: rgba(var(--center-channel-color-rgb), 0.08);
     color: rgba(var(--center-channel-color-rgb), 0.75);
     cursor: pointer;
-    fill: rgba(var(--center-channel-color-rgb), 0.75);
     font-size: 11px;
     font-weight: 600;
     transition:
@@ -42,13 +41,11 @@
             border-color: rgba(var(--center-channel-color-rgb), 0.16);
             background-color: functions.v(center-channel-bg);
             color: rgba(var(--center-channel-color-rgb), 0.75);
-            fill: rgba(var(--center-channel-color-rgb), 0.75);
         }
 
         &:active {
             background-color: rgba(var(--button-bg-rgb), 0.08);
             color: functions.v(button-bg);
-            fill: functions.v(button-bg);
         }
     }
 
@@ -65,7 +62,6 @@
         &.Reaction__add--open {
             background-color: rgba(var(--button-bg-rgb), 0.08);
             color: functions.v(button-bg);
-            fill: functions.v(button-bg);
             opacity: 1;
             visibility: visible;
         }
@@ -110,7 +106,6 @@
         &:active {
             background-color: rgba(var(--button-bg-rgb), 0.08);
             color: functions.v(button-bg);
-            fill: functions.v(button-bg);
         }
     }
 
