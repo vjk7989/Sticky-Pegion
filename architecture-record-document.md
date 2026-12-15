@@ -264,3 +264,35 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 ## ADR-026: Filters client-side, search server-side (2026-12-15)
 - **Status:** Accepted.
 - **Decision:** tracker filters (status, priority, assignee, label, milestone, component; `none` = unset) live in the URL query and apply client-side to loaded issues (first 200 per project). Search is server-side, team-scoped SQL ILIKE on title/description plus exact `KEY-N` first, paged 60/200.
+
+## ADR-027: Documents editor is TipTap 3 bundled in the workbench, content stored as ProseMirror JSON (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** the workbench bundles the TipTap 3.35.1 packages already hoisted in `webapp/node_modules` (MIT; StarterKit, TaskList/TaskItem, Placeholder), with no `package.json` or lockfile change. The host's chat composer is not used (it needs a channel, and Enter submits). Content is stored as `content JSONB`. At save time the server derives `text` (for search) and `ref_text` (code blocks and code marks left out, for issue keys and mentions). Bundle growth to about 450 KB is accepted. Markdown import and export are follow-ups.
+
+## ADR-028: No live co-editing in the Documents MVP; optimistic version check (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** `wb_docs.version` rises only on title or content change. A PATCH carrying title or content must send `base_version`; a mismatch gives 409. The client autosaves 1 s after the last edit and on blur, and shows a Load latest / Keep mine banner on a conflict or when a remote update arrives while edits are unsaved. Yjs co-editing is a follow-up (H5b): it needs four new dependencies and a relay design, because there is no Go Yjs library to merge on the server. The schema stays compatible (a later `ydoc BYTEA`).
+
+## ADR-029: Document tree by parent_id and sort_order (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** root documents have `parent_id = ''`. The parent must be a live doc in the same teamspace. Depth is at most 10, and moves that create a cycle are refused. Delete soft-deletes the whole subtree and, in the same transaction, removes its refs, outgoing links and inbox rows. Cross-teamspace moves, sibling drag reorder and trash are follow-ups.
+
+## ADR-030: Teamspaces are team-scoped and public within the team (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** any team member can read and write every teamspace of the team. All access goes through one helper, so private teamspaces (follow-up) change one place. Names are unique per team, case-insensitive, among live teamspaces. Deleting a teamspace that still has live docs gives 409.
+
+## ADR-031: Document versions are throttled snapshots (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** a version row is written at create. A content save adds a new row when the latest row is at least 10 minutes old or by another author; otherwise it overwrites that row. At most 50 rows per doc are kept. Restore is a client PATCH of the old title and content with the current `base_version`.
+
+## ADR-032: Doc references reuse wb_refs; doc-to-doc links in wb_doc_links (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** issue keys in a doc's `ref_text` resolve within the team (ADR-023) and are stored in `wb_refs` with source kind `doc`, so issues list docs under "Mentioned in". Links with `href` containing `/docs?doc=<id>` (at most 50, same team, live) go to `wb_doc_links` and feed doc backlinks.
+
+## ADR-033: Doc mentions use the inbox (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** `wb_inbox` gains kind `doc` and a `doc_id` column. A body save notifies only newly added `@username` mentions; a comment notifies all of its mentions. Recipients are live team members other than the actor. In the MVP, mentions are typed as plain text; a picker is a follow-up.
+
+## ADR-034: Doc search and stars server-side, recent docs client-side, templates by flag (2026-12-15)
+- **Status:** Accepted.
+- **Decision:** `GET /teams/{team_id}/docs/search` uses team-scoped ILIKE on title and text, title matches first, paged 60/200. Stars are stored in `wb_doc_stars`. Recent docs are the last 8 ids in localStorage per user and team. Any doc can be flagged `is_template`; "New from template" copies it on the client.

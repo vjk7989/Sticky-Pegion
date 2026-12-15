@@ -241,3 +241,45 @@ Shared files stay in one lane. Only one heavy job runs at a time. Never run the 
 - **Lane C (webapp):** H4.6 types + client · H4.7 store meta + ws · H4.8 filters · H4.9 table view · H4.12 search box · H4.10 aside pickers · H4.11 meta manager.
 - **Risks:** issueCols change affects every issue read; filters only cover the loaded 200 issues per project; cascade clears send no issue_updated; cross-team/project ids must be rejected.
 
+
+## 8. Wave H5: Documents MVP (ADR-027..034)
+- **Migration `000004_documents.up.sql`:** `wb_teamspaces`, `wb_docs` (content JSONB, text, ref_text, is_template, sort_order, version, parent_id, delete_at), `wb_doc_versions`, `wb_doc_comments`, `wb_doc_links`, `wb_doc_stars`. Widen the `wb_refs.source_kind` and `wb_inbox.kind` CHECKs with `doc`, and add `wb_inbox.doc_id`. The migration-list pins in `meta_test.go` and `meta_edge_test.go` become `{1,2,3,4}`.
+- **REST:**
+  - `GET /teams/{team_id}/docs` (navigator: teamspaces, doc metas, starred)
+  - teamspace POST/PATCH/DELETE
+  - doc POST/GET/PATCH (with `base_version`)/DELETE (subtree)
+  - versions list/get
+  - comments list/create, and patch/delete by the author only
+  - star POST/DELETE
+  - doc backlinks
+  - doc search
+  - Doc bodies up to 1 MiB; other bodies keep 64 KB.
+- **Websocket:** `teamspace_*`, `doc_*` (meta only, no content), `doc_comment_*`.
+- **Webapp:**
+  - A third product, `/docs`, between Tracker and Inbox.
+  - The navigator: search, Starred, Recent, teamspace trees with drag-to-reparent.
+  - A TipTap editor with toolbar, autosave and conflict banner, plus a link picker.
+  - An aside with Comments, History and Links.
+  - Doc items in the inbox and in issue backlinks.
+- **Lane B (server):** H5.1 ProseMirror validation and text extraction · H5.2 migration plus teamspace/doc store · H5.3 comments, stars, doc backlinks and search store · H5.4 refs and inbox accept docs · H5.5 teamspace and doc REST plus events · H5.6 comment, star, version, backlink and search routes · H5.7 doc refs and mentions into refs and inbox.
+- **Lane C (webapp):** H5.8 types and client · H5.13 doc items in the inbox and backlinks · H5.9 docs_store plus ws · H5.10 editor · H5.11 aside · H5.12 DocsMain, navigator and product.
+- **H5b follow-ups:**
+  - Yjs live co-editing and presence
+  - private teamspaces
+  - mention picker
+  - version diff
+  - inline comments
+  - tables and images
+  - Markdown import and export
+  - sibling reorder and cross-teamspace moves
+  - trash
+  - follower notifications
+  - issue chips in the editor
+  - doc previews in chat
+- **Risks:**
+  - The bundle grows to about 450 KB.
+  - Hoisted TipTap versions can drift.
+  - "Keep mine" overwrites the other edit; snapshots allow recovery.
+  - The navigator is capped at 5000 docs per team.
+  - Search runs ILIKE with no index.
+  - The CHECK constraint names are assumed Postgres auto-names.
