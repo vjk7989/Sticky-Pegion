@@ -27,7 +27,11 @@ import type {PropsFromRedux} from './index';
 
 import './user_account_menu.scss';
 
-type Props = PropsFromRedux;
+type Props = PropsFromRedux & {
+
+    // Rendered at the bottom of the product rail: its menu opens beside the rail.
+    inRail?: boolean;
+};
 
 export const ELEMENT_ID_FOR_USER_ACCOUNT_MENU_BUTTON = 'userAccountMenuButton';
 export const ELEMENT_ID_FOR_USER_ACCOUNT_MENU = 'userAccountMenu';
@@ -68,14 +72,8 @@ export default function UserAccountMenu(props: Props) {
                 id: ELEMENT_ID_FOR_USER_ACCOUNT_MENU,
                 width: '264px',
             }}
-            anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'right',
-            }}
-            transformOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-            }}
+            anchorOrigin={{vertical: 'bottom', horizontal: 'right'}}
+            transformOrigin={props.inRail ? {vertical: 'bottom', horizontal: 'left'} : {vertical: 'top', horizontal: 'right'}}
         >
             <UserAccountNameMenuItem
                 profilePicture={props.profilePicture}

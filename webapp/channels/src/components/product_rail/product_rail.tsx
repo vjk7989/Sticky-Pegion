@@ -9,7 +9,7 @@ import {defineMessages, useIntl} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 import {Link, matchPath, useHistory, useLocation} from 'react-router-dom';
 
-import glyphMap, {DockLeftIcon, DotsHorizontalIcon, PinOutlineIcon, ProductBoardsIcon, ProductChannelsIcon} from '@mattermost/compass-icons/components';
+import glyphMap, {DotsHorizontalIcon, PinOutlineIcon, ProductBoardsIcon, ProductChannelsIcon} from '@mattermost/compass-icons/components';
 import type {IconGlyphTypes} from '@mattermost/compass-icons/IconGlyphs';
 import {Icon} from '@mattermost/compass-ui/components/icon';
 import {IconButton} from '@mattermost/compass-ui/components/icon-button';
@@ -21,7 +21,7 @@ import {isProductRailEnabled} from 'mattermost-redux/selectors/entities/general'
 import {getCurrentTeam, getMyTeams} from 'mattermost-redux/selectors/entities/teams';
 import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
 
-import {productRailPathsLoaded, productRailPathViewed, setProductRailItemHidden, setProductRailOrder, setProductRailSection, setTeamSidebarHidden} from 'actions/views/product_rail';
+import {productRailPathsLoaded, productRailPathViewed, setProductRailItemHidden, setProductRailOrder, setProductRailSection} from 'actions/views/product_rail';
 import {selectProducts} from 'selectors/products';
 import {
     getBoardChannelIds,
@@ -41,7 +41,6 @@ import {
 import * as Menu from 'components/menu';
 import type {MenuButtonComponentProps} from 'components/menu';
 
-import Pluggable from 'plugins/pluggable';
 import {isBackstagePath, TEAM_NAME_PATH_PATTERN} from 'utils/path';
 import {getProductSwitcherLinkURL, useCurrentProduct} from 'utils/products';
 
@@ -49,6 +48,7 @@ import type {GlobalState} from 'types/store';
 import type {ProductComponent} from 'types/store/plugins';
 import type {ProductRailSection, ProductRailTab} from 'types/store/views';
 
+import ProductRailBottom from './product_rail_bottom';
 import ProductRailTeamMenu from './product_rail_team_menu';
 
 import './product_rail.scss';
@@ -94,6 +94,11 @@ const messages = defineMessages({
         defaultMessage: '{label}, {count, plural, one {# mention} other {# mentions}}',
         description: 'Accessible name of an icon-only item in the product navigation rail, such as Channels or Boards, when it has mentions. {label} is the item name and {count} the mentions shown in a badge on it.',
     },
+    itemLabelWithUrgentMentions: {
+        id: 'product_rail.itemLabelWithUrgentMentions',
+        defaultMessage: '{label}, {count, plural, one {# urgent mention} other {# urgent mentions}}',
+        description: 'Accessible name of an icon-only item in the product navigation rail, such as Channels or Boards, when at least one of its mentions is urgent. {label} is the item name and {count} the mentions shown in a badge on it.',
+    },
     itemMenuLabel: {
         id: 'product_rail.itemMenu.label',
         defaultMessage: 'Product options',
@@ -108,11 +113,6 @@ const messages = defineMessages({
         id: 'product_rail.itemMenu.pin',
         defaultMessage: 'Pin',
         description: 'Item in the right-click menu of an unpinned product, shown in the product navigation rail only while it is open. It pins the product back on the rail, out of the More menu.',
-    },
-    showTeamSidebar: {
-        id: 'product_rail.showTeamSidebar',
-        defaultMessage: 'Show team sidebar',
-        description: 'Tooltip and accessible name of the button at the bottom of the product navigation rail, shown while the team sidebar is hidden. It brings the team sidebar back.',
     },
     pinProduct: {
         id: 'product_rail.moreMenu.pin',
@@ -590,26 +590,12 @@ export default function ProductRail() {
                     </Menu.Container>
                 )}
             </div>
-            {teamSidebarHidden && (
-                <div className='ProductRail__bottom'>
-                    {/* With the team sidebar hidden, its plugins' icons move here, as there only in Channels. */}
-                    {!currentProduct && (
-                        <div className='ProductRail__plugins'>
-                            <Pluggable pluggableName='BottomTeamSidebar'/>
-                        </div>
-                    )}
-                    {hasSeveralTeams && <WithTooltip title={formatMessage(messages.showTeamSidebar)}>
-                        <button
-                            type='button'
-                            className='ProductRail__showTeamSidebar'
-                            aria-label={formatMessage(messages.showTeamSidebar)}
-                            onClick={() => dispatch(setTeamSidebarHidden(false))}
-                        >
-                            <DockLeftIcon size={20}/>
-                        </button>
-                    </WithTooltip>}
-                </div>
-            )}
+            <ProductRailBottom
+                teamSidebarHidden={teamSidebarHidden}
+                hasSeveralTeams={hasSeveralTeams}
+                showPlugins={!currentProduct}
+                productId={currentProduct?.id ?? null}
+            />
         </nav>
     );
 }
@@ -817,7 +803,10 @@ function ProductRailItem({id, to, onClick, icon, label, active, mentions = 0, ha
     const indicator = active ? null : renderIndicator(mentions, hasUrgent, unread);
 
     // The badge is no longer read as part of visible text, so its mention count joins the name.
-    const accessibleName = !active && mentions > 0 ? formatMessage(messages.itemLabelWithMentions, {label, count: mentions}) : label;
+    let accessibleName = label;
+    if (!active && mentions > 0) {
+        accessibleName = formatMessage(hasUrgent ? messages.itemLabelWithUrgentMentions : messages.itemLabelWithMentions, {label, count: mentions});
+    }
 
     const className = classNames('ProductRail__item', {
         'ProductRail__item--active': active,

@@ -34,11 +34,20 @@ import ProductBranding from '../product_branding';
 
 import '../../header_icon_button/header_icon_button.scss';
 
+// The menu opens to the right of the rail, its bottom level with the button's.
+const RAIL_MENU_PLACEMENT = {
+    anchorOrigin: {vertical: 'bottom', horizontal: 'right'},
+    transformOrigin: {vertical: 'bottom', horizontal: 'left'},
+} as const;
+
 export const ELEMENT_ID_FOR_SWITCH_PRODUCT_MENU = 'switchProductMenu';
 export const ELEMENT_ID_FOR_SWITCH_PRODUCT_MENU_BUTTON = 'switchProductMenuButton';
 
 type Props = {
     productId: ProductIdentifier;
+
+    // Rendered at the bottom of the product rail: an icon-only button whose menu opens beside the rail.
+    inRail?: boolean;
 };
 
 export function SwitchProductMenu(props: Props) {
@@ -86,11 +95,11 @@ export function SwitchProductMenu(props: Props) {
                 id: ELEMENT_ID_FOR_SWITCH_PRODUCT_MENU_BUTTON,
 
                 // Styled by header_icon_button.scss, imported above
-                class: 'HeaderIconButton globalHeader-leftControls-productMenuButton',
+                class: props.inRail ? 'ProductRail__menuButton' : 'HeaderIconButton globalHeader-leftControls-productMenuButton',
 
                 // The branding sits inside the button so that clicking the product
                 // name opens the menu too, not just the icon.
-                children: (
+                children: props.inRail ? <i className='icon-products'/> : (
                     <>
                         <i className='icon-products'/>
                         <ProductBranding/>
@@ -100,7 +109,9 @@ export function SwitchProductMenu(props: Props) {
             }}
             menuButtonTooltip={{
                 text: formatMessage({id: 'globalHeader.productSwitcherMenu.menuButtonLabel', defaultMessage: 'Open product menu'}),
+                isVertical: !props.inRail,
             }}
+            {...(props.inRail && RAIL_MENU_PLACEMENT)}
             menu={{
                 id: ELEMENT_ID_FOR_SWITCH_PRODUCT_MENU,
                 width: '240px',

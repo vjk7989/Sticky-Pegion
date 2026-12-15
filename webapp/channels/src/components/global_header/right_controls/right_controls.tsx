@@ -8,6 +8,7 @@ import type {ProductIdentifier} from '@mattermost/types/products';
 
 import {isCurrentUserGuestUser} from 'mattermost-redux/selectors/entities/users';
 
+import useProductRailShown from 'components/product_rail/use_product_rail_shown';
 import {
     OnboardingTourSteps,
     OnboardingTourStepsForGuestUsers,
@@ -43,6 +44,9 @@ const RightControls = ({productId = null}: Props): JSX.Element => {
 
     const showCustomizeTip = useShowOnboardingTutorialStep(tourStep);
 
+    // With the product rail shown, the user menu sits at the bottom of the rail instead.
+    const productRailShown = useProductRailShown();
+
     return (
         <div className='globalHeader-rightControls'>
             <PlanUpgradeButton/>
@@ -68,7 +72,7 @@ const RightControls = ({productId = null}: Props): JSX.Element => {
                         {showCustomizeTip && <CustomizeYourExperienceTour/>}
                     </>
                 )}
-                <UserAccountMenu/>
+                {!productRailShown && <UserAccountMenu/>}
             </div>
         </div>
     );

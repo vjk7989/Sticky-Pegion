@@ -316,10 +316,10 @@ describe('ProductRail as an icon app-bar', () => {
             expect(screen.getByRole('link', {name: 'Boards, 2 mentions'})).toBeInTheDocument();
         });
 
-        test('should name an urgent mention like a plain one, styling only the badge differently', () => {
+        test('should name an urgent mention as urgent, and style its badge differently', () => {
             fromPlaybooks({channels: {mentions: 2, urgent: true}, boards: {mentions: 2}});
 
-            const channels = screen.getByRole('link', {name: 'Channels, 2 mentions'});
+            const channels = screen.getByRole('link', {name: 'Channels, 2 urgent mentions'});
             const boards = screen.getByRole('link', {name: 'Boards, 2 mentions'});
             expect(channels.querySelector('.ProductRail__badge')).toHaveClass('ProductRail__badge--urgent');
             expect(boards.querySelector('.ProductRail__badge')).not.toHaveClass('ProductRail__badge--urgent');

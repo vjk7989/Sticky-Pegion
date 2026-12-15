@@ -29827,6 +29827,10 @@
     "defaultMessage": "{label}, {count, plural, one {# mention} other {# mentions}}",
     "description": "Accessible name of an icon-only item in the product navigation rail, such as Channels or Boards, when it has mentions. {label} is the item name and {count} the mentions shown in a badge on it."
   },
+  "product_rail.itemLabelWithUrgentMentions": {
+    "defaultMessage": "{label}, {count, plural, one {# urgent mention} other {# urgent mentions}}",
+    "description": "Accessible name of an icon-only item in the product navigation rail, such as Channels or Boards, when at least one of its mentions is urgent. {label} is the item name and {count} the mentions shown in a badge on it."
+  },
   "product_rail.itemMenu.label": {
     "defaultMessage": "Product options",
     "description": "Accessible name of the menu opened by right-clicking a product, such as Boards or Playbooks, in the product navigation rail."

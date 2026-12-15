@@ -41,11 +41,11 @@ describe('LeftControls', () => {
         {history: createMemoryHistory({initialEntries: [pathname]})},
     );
 
-    test('should keep the branding and the product switcher while the rail shows', () => {
+    test('should keep the branding and leave the product switcher to the rail while it shows', () => {
         renderAt('/team-one/channels/town-square', 'true');
 
         expect(screen.getByTestId('product-heading')).toBeInTheDocument();
-        expect(screen.getByTestId('product-switcher')).toBeInTheDocument();
+        expect(screen.queryByTestId('product-switcher')).not.toBeInTheDocument();
     });
 
     test('should show the product switcher when the rail flag is off', () => {
