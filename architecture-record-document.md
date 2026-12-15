@@ -232,3 +232,9 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - Licence notices are kept.
   - The Calls fork stays AGPL.
   - Licence gating for group calls is looked at during that wave.
+- **ADR-019 addendum (2026-12-15):** Huly's link blue `#377AE6` and dark error red `#CB4B42` are kept exactly, on the user's colour preference. They fall below WCAG AA for text:
+  - link on light panel: 4.13
+  - link on dark panel: 4.35
+  - dark error text: 3.95
+
+  The theme tests pin these measured floors. mentionHighlightLink keeps the earlier accessible values, because it is not part of Huly's palette.

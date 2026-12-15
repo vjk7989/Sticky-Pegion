@@ -50,27 +50,27 @@ const NON_COLOR_KEYS = ['type', 'codeTheme'];
 const PLAN_COLORS: Record<ThemeKey, Record<string, string>> = {
     sticky_pigeon_light: {
         type: 'Sticky Pigeon Light',
-        sidebarBg: '#f7f9f3',
-        sidebarHeaderBg: '#f7f9f3',
-        sidebarText: '#000000',
+        sidebarBg: '#fbfbfc',
+        sidebarHeaderBg: '#fbfbfc',
+        sidebarText: '#3c4149',
         sidebarUnreadText: '#000000',
         sidebarTextActiveColor: '#000000',
         sidebarHeaderTextColor: '#000000',
-        sidebarTextHoverBg: '#f0f0f0',
-        sidebarTextActiveBorder: '#4f46e5',
-        sidebarTeamBarBg: '#f0f0f0',
-        onlineIndicator: '#22c55e',
+        sidebarTextHoverBg: '#e0e0e0',
+        sidebarTextActiveBorder: '#6e79d6',
+        sidebarTeamBarBg: '#d9d9dd',
+        onlineIndicator: '#05a05c',
         awayIndicator: '#f59e0b',
-        dndIndicator: '#ef4444',
-        errorTextColor: '#dc2626',
-        mentionBg: '#4f46e5',
-        mentionBj: '#4f46e5',
+        dndIndicator: '#cb4b42',
+        errorTextColor: '#cb4b42',
+        mentionBg: '#6e79d6',
+        mentionBj: '#6e79d6',
         mentionColor: '#ffffff',
         centerChannelBg: '#ffffff',
-        centerChannelColor: '#000000',
-        newMessageSeparator: '#0d9488',
-        linkColor: '#4f46e5',
-        buttonBg: '#4f46e5',
+        centerChannelColor: '#3c4149',
+        newMessageSeparator: '#6e79d6',
+        linkColor: '#377ae6',
+        buttonBg: '#205dc2',
         buttonColor: '#ffffff',
         mentionHighlightBg: '#f59e0b',
         mentionHighlightLink: '#000000',
@@ -78,28 +78,28 @@ const PLAN_COLORS: Record<ThemeKey, Record<string, string>> = {
     },
     sticky_pigeon_dark: {
         type: 'Sticky Pigeon Dark',
-        sidebarBg: '#000000',
-        sidebarHeaderBg: '#000000',
-        sidebarText: '#ffffff',
+        sidebarBg: '#0e0f10',
+        sidebarHeaderBg: '#0e0f10',
+        sidebarText: '#8a8f98',
         sidebarUnreadText: '#ffffff',
         sidebarTextActiveColor: '#ffffff',
         sidebarHeaderTextColor: '#ffffff',
-        sidebarTextHoverBg: '#333333',
-        sidebarTextActiveBorder: '#818cf8',
-        sidebarTeamBarBg: '#1a212b',
-        onlineIndicator: '#4ade80',
+        sidebarTextHoverBg: '#22262b',
+        sidebarTextActiveBorder: '#5e6ad2',
+        sidebarTeamBarBg: '#0e0f10',
+        onlineIndicator: '#05a05c',
         awayIndicator: '#fcd34d',
-        dndIndicator: '#f87171',
-        errorTextColor: '#f87171',
-        mentionBg: '#818cf8',
-        mentionBj: '#818cf8',
-        mentionColor: '#000000',
-        centerChannelBg: '#1a212b',
-        centerChannelColor: '#ffffff',
-        newMessageSeparator: '#2dd4bf',
-        linkColor: '#818cf8',
-        buttonBg: '#818cf8',
-        buttonColor: '#000000',
+        dndIndicator: '#cb4b42',
+        errorTextColor: '#cb4b42',
+        mentionBg: '#5e6ad2',
+        mentionBj: '#5e6ad2',
+        mentionColor: '#ffffff',
+        centerChannelBg: '#161719',
+        centerChannelColor: '#8a8f98',
+        newMessageSeparator: '#5e6ad2',
+        linkColor: '#377ae6',
+        buttonBg: '#205dc2',
+        buttonColor: '#ffffff',
         mentionHighlightBg: '#333333',
         mentionHighlightLink: '#fcd34d',
         codeTheme: 'monokai',
@@ -240,7 +240,7 @@ describe('Sticky Pigeon theme rebrand', () => {
             // Clients save edited themes as type "custom"; a preset type with extra colours is treated as the preset.
             const result = setThemeDefaults({type: 'Denim', sidebarBg: '#123456'} as unknown as Partial<Theme>);
             expect(result).toBe(LIGHT);
-            expect(result.sidebarBg).toBe('#f7f9f3');
+            expect(result.sidebarBg).toBe('#fbfbfc');
         });
 
         test('legacy dark type with full old palette resolves to the new dark preset', () => {
@@ -525,16 +525,20 @@ describe('Sticky Pigeon theme rebrand', () => {
             expect(contrast(theme.sidebarText, theme.sidebarBg)).toBeGreaterThanOrEqual(4.5);
         });
 
-        test.each(presets)('%s linkColor on centerChannelBg >= 4.5', (_, theme) => {
-            expect(contrast(theme.linkColor, theme.centerChannelBg)).toBeGreaterThanOrEqual(4.5);
+        // Huly palette, accepted below WCAG AA 4.5 (ADR-019)
+        test.each(presets)('%s linkColor on centerChannelBg >= 4.1 (light) / 4.3 (dark)', (name, theme) => {
+            const min = name.endsWith('_dark') ? 4.3 : 4.1;
+            expect(contrast(theme.linkColor, theme.centerChannelBg)).toBeGreaterThanOrEqual(min);
         });
 
         test.each(presets)('%s mentionHighlightLink on mentionHighlightBg >= 4.5', (_, theme) => {
             expect(contrast(theme.mentionHighlightLink, theme.mentionHighlightBg)).toBeGreaterThanOrEqual(4.5);
         });
 
-        test.each(presets)('%s errorTextColor on centerChannelBg >= 4.5', (_, theme) => {
-            expect(contrast(theme.errorTextColor, theme.centerChannelBg)).toBeGreaterThanOrEqual(4.5);
+        // Dark: Huly palette, accepted below WCAG AA 4.5 (ADR-019)
+        test.each(presets)('%s errorTextColor on centerChannelBg >= 4.5 (light) / 3.9 (dark)', (name, theme) => {
+            const min = name.endsWith('_dark') ? 3.9 : 4.5;
+            expect(contrast(theme.errorTextColor, theme.centerChannelBg)).toBeGreaterThanOrEqual(min);
         });
 
         test.each(presets)('%s buttonColor is the contrasting simple colour of buttonBg', (_, theme) => {
