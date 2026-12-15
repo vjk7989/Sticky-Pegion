@@ -111,7 +111,7 @@ describe('workbench plugin entry: initialize', () => {
         const registerProduct = jest.fn();
         const args = initializeWith(registerProduct);
 
-        expect(registerProduct).toHaveBeenCalledTimes(2);
+        expect(registerProduct).toHaveBeenCalledTimes(3);
         expect(args.baseURL).toBe('/tracker');
         expect(args.switcherText).toBe('Tracker');
         expect(args.switcherLinkURL).toBe('/tracker');
@@ -131,7 +131,7 @@ describe('workbench plugin entry: initialize', () => {
 
         (plugin.initialize as (...a: unknown[]) => void).call(plugin, {registerProduct}, store);
 
-        expect(registerProduct).toHaveBeenCalledTimes(2);
+        expect(registerProduct).toHaveBeenCalledTimes(3);
         expect(store.getState).not.toHaveBeenCalled();
         expect(store.dispatch).not.toHaveBeenCalled();
     });
@@ -207,7 +207,7 @@ describe('workbench plugin entry: initialize', () => {
         expect(new Plugin().initialize({registerProduct})).toBeUndefined();
     });
 
-    test('called twice on one instance registers both products twice (no guard)', () => {
+    test('called twice on one instance registers all products twice (no guard)', () => {
         // Characterization: the host calls initialize once per load; a second call would add a second rail item.
         const registerProduct = jest.fn();
         const {Plugin} = loadIndex();
@@ -216,8 +216,8 @@ describe('workbench plugin entry: initialize', () => {
         plugin.initialize({registerProduct});
         plugin.initialize({registerProduct});
 
-        expect(registerProduct).toHaveBeenCalledTimes(4);
-        expect(registerProduct.mock.calls[2]).toEqual(registerProduct.mock.calls[0].map((a: unknown, i: number) => (i === 1 ? expect.anything() : a)));
+        expect(registerProduct).toHaveBeenCalledTimes(6);
+        expect(registerProduct.mock.calls[3]).toEqual(registerProduct.mock.calls[0].map((a: unknown, i: number) => (i === 1 ? expect.anything() : a)));
     });
 });
 
@@ -298,6 +298,6 @@ describe('workbench plugin entry: uninitialize', () => {
         plugin.initialize({registerProduct});
         plugin.uninitialize();
 
-        expect(registerProduct).toHaveBeenCalledTimes(2);
+        expect(registerProduct).toHaveBeenCalledTimes(3);
     });
 });

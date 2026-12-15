@@ -21,11 +21,11 @@ describe('workbench plugin', () => {
         expect(registerPlugin.mock.calls[0][1]).toBeInstanceOf(Plugin);
     });
 
-    test('initialize registers the Tracker and Inbox products, Tracker first', () => {
+    test('initialize registers the Tracker, Documents and Inbox products, in that order', () => {
         const registerProduct = jest.fn();
         new Plugin().initialize({registerProduct});
 
-        expect(registerProduct).toHaveBeenCalledTimes(2);
+        expect(registerProduct).toHaveBeenCalledTimes(3);
         const args = registerProduct.mock.calls[0];
         expect(args[0]).toBe('/tracker');
         expect(args[2]).toBe('Tracker');
@@ -34,6 +34,12 @@ describe('workbench plugin', () => {
         expect(args[10]).toBeUndefined();
         expect(args[11]).toBe(true);
         expect(args.slice(5)).toEqual([null, null, true, false, true, undefined, true]);
+        const docs = registerProduct.mock.calls[1];
+        expect(docs[0]).toBe('/docs');
+        expect(docs[2]).toBe('Documents');
+        expect(docs[3]).toBe('/docs');
+        expect(registerProduct.mock.calls[2][0]).toBe('/inbox');
+        expect(docs.slice(5)).toEqual([null, null, true, false, true, undefined, true]);
     });
 
     test('uninitialize is safe', () => {

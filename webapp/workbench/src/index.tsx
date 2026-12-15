@@ -4,6 +4,7 @@
 import React from 'react';
 
 import {listProjects} from './client';
+import DocsMain from './components/docs_main';
 import InboxMain from './components/inbox_main';
 import TrackerMain, {setHostStore} from './components/tracker_main';
 import {docsWsHandlers, reloadDocsIfLoaded} from './docs_store';
@@ -29,6 +30,7 @@ type Registry = {
 };
 
 const TrackerIcon = () => <i className='icon icon-checkbox-multiple-marked-outline'/>;
+const DocsIcon = () => <i className='icon icon-file-document-outline'/>;
 const InboxIcon = () => <i className='icon icon-email-outline'/>;
 
 export class Plugin {
@@ -47,6 +49,20 @@ export class Plugin {
             true, // wrapped
             undefined, // publicComponent
             true, // isTeamScoped: host prefixes /:team to baseURL and switcherLinkURL
+        );
+        registry.registerProduct?.(
+            '/docs', // baseURL
+            <DocsIcon/>, // switcherIcon
+            'Documents', // switcherText
+            '/docs', // switcherLinkURL
+            DocsMain, // mainComponent
+            null, // headerCentreComponent
+            null, // headerRightComponent
+            true, // showTeamSidebar
+            false, // showAppBar
+            true, // wrapped
+            undefined, // publicComponent
+            true, // isTeamScoped
         );
         registry.registerProduct?.(
             '/inbox', // baseURL

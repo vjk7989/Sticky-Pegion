@@ -535,9 +535,9 @@ describe('registration', () => {
         const reg: Reg = {registerProduct: jest.fn()};
         new Plugin().initialize(reg);
         const calls = reg.registerProduct.mock.calls;
-        expect(calls).toHaveLength(2);
-        expect(calls.map((c) => c[2])).toEqual(['Tracker', 'Inbox']);
-        const inbox = calls[1];
+        expect(calls).toHaveLength(3);
+        expect(calls.map((c) => c[2])).toEqual(['Tracker', 'Documents', 'Inbox']);
+        const inbox = calls[2];
         expect(inbox[0]).toBe('/inbox');
         expect(inbox[3]).toBe('/inbox');
         expect(inbox[4]).toBe(inboxMain);
