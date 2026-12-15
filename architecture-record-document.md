@@ -446,3 +446,18 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - Screen and video recording joins H12.
   - Smaller items join existing waves: approvals in H8, public share and print in H5b, message templates, PR diffs in H13.
   - Each wave gets its own plan section when it starts.
+
+## ADR-052: Working method: GSD phase loop with fixed model roles (2026-12-16)
+- **Status:** Accepted (user request: follow open-gsd/gsd-core for structure).
+- **Decision:** every phase runs the GSD loop, used as a method only (the tool isn't installed).
+  - **Discuss:** user decisions go into `docs/phases/<phase>/CONTEXT.md`, which states the goal, decisions and requirement ids.
+  - **Plan:** Opus does the research and the plan (`docs/plans/<phase>.md`). A second, independent Opus agent checks the plan before execution. At most 2 Opus planning or orchestration agents run besides the main session.
+  - **Execute:** waves of parallel Sonnet `lean-developer` agents. Each one gets a fresh context and a complete brief, follows YAGNI, touches at most 5 files and has one verify command. Developers are always Sonnet.
+  - **Verify:**
+    - Opus `lean-test-writer` writes the edge tests for each sub-task.
+    - Haiku `lean-test-runner` runs them and reports.
+    - At the end of a phase, an Opus verifier checks goal, decision and requirement coverage, and writes `docs/phases/<phase>/VERIFICATION.md` with fix plans.
+    - Fixes go back to the developer who wrote the code, and Haiku re-runs.
+  - **Ship:** commit green work, push, and update `todo.md`, the ADRs and `hand-off.md`.
+  - **Exception:** Fable (CLAUDE.md R3.9) is kept for visual judgement only, such as the pigeon art and screenshot reviews.
+- **Why:** fresh-context subagents avoid context rot. Recorded decisions and requirements let the verifier check that what was built matches what was decided.

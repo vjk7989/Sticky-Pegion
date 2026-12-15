@@ -15,6 +15,7 @@ import 'katex/dist/katex.min.css';
 
 import '@mattermost/compass-icons/css/compass-icons.css';
 import '@mattermost/compass-ui/styles';
+import './sass/tokens/_compass_bridge.scss';
 import '@mattermost/components/dist/index.esm.css';
 
 declare global {

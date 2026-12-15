@@ -112,31 +112,31 @@
 - User decisions D1-D8 (text .8, IBM Plex, Huly colours, ring <24px, © Sticky Pigeon, drop texture, add H15-H19, stroke 1.5) [x]
 
 ### 3b.1 Branding + pigeon loader
-- 3b.1.1 noscript text [ ]
-- 3b.1.2a footer source (en.json + desktop page) [ ]
-- 3b.1.2b footer locales via rebrand_text.py [ ]
-- 3b.1.3 pigeon design (Fable) [ ]
-- 3b.1.4 PigeonLoader component [ ]
+- 3b.1.1 noscript text [.] edge tests green
+- 3b.1.2a footer source (en.json + desktop page) [.] edge tests green locally; Go tests need CI
+- 3b.1.2b footer locales via rebrand_text.py [.] done; 7 base-comparison pytest failures to fix
+- 3b.1.3 pigeon design (Fable) [x]
+- 3b.1.4 PigeonLoader component [.] done; edge tests being written
 - 3b.1.5 first-load screen [ ]
-- 3b.1.6 LoadingScreen / LoadingSpinner [ ]
+- 3b.1.6 LoadingScreen / LoadingSpinner [.] dev working
 - 3b.1.7 apng removal [ ]
 - 3b.1.8a host export PigeonLoader [ ]
 - 3b.1.8b workbench loading [ ]
 - 3b.1.9 onboarding media + notification/PWA icon check [ ]
 
 ### 3b.2 Tokens + font
-- 3b.2.1 token source + generator [ ]
+- 3b.2.1 token source + generator [x]
 - 3b.2.2 data-sp-theme in applyThemeStyles [ ]
 - 3b.2.3 theme values (ADR-044) [ ]
-- 3b.2.5 compass-ui bridge [ ]
+- 3b.2.5 compass-ui bridge [x]
 - 3b.2.6 design-system doc [ ]
-- 3b.2.7 IBM Plex fonts [ ]
+- 3b.2.7 IBM Plex fonts [.] done (275 KB woff2); edge tests next
 - 3b.2.8 font literal sweep [ ]
 
 ### 3b.3 Icons
-- 3b.3.0 recon [ ]
-- 3b.3.1 map A-L [ ]
-- 3b.3.2 map M-Z [ ]
+- 3b.3.0 recon (plan §17) [x]
+- 3b.3.1 map A-L [.] done (lucide 200, tabler 18, compass 2); review with 3b.3.6
+- 3b.3.2 map M-Z [.] dev working
 - 3b.3.3 generator [ ]
 - 3b.3.4 wire-in [ ]
 - 3b.3.5 compass codepoint fixes [ ]

@@ -158,3 +158,21 @@ Lane names are now L1-L4 (L1 loader, L2 branding/theme, L3 tokens/font, L4 icons
     - The label colours get our own names.
     - 3b.4 developers work from `docs/design-system.md` and screenshots, never Huly SCSS.
     - The `en.json:5483` description changes with the footer.
+
+## 17. Icon recon results (3b.3.0, 2026-12-15)
+Scratch lists are in `C:\Users\vijay\AppData\Local\Temp\claude\s\375934947838\scratchpad\icons\`: `compass-glyphs.txt`, `compass-components.txt`, `subpaths.txt`, `fill-scss.txt`, `fa-names.txt`, `fa-counts.txt`.
+- **Compass glyphs:** 355 glyphs, which equal `IconGlyphs` and the 355 `components/<kebab>.js` files.
+  - Each component is `React.FC<{size?, color?, title?, className?}>`, with `size || '1em'`, `fill = color || 'currentColor'`, viewBox 24, and `...rest` spread onto the svg.
+  - `components/index.js` also has a **default export `glyphMap`**, used by `product_rail.tsx:12-13,318`. The generated package must provide named exports, `glyphMap`, `props`, `IconGlyphs` and the 355 `.js` subpaths.
+- **Subpath imports:**
+  - **channels:** 16 distinct names, including `props` (type-only). The bare index is imported in 339 files.
+  - **platform/components:** bundled from dist in webpack, and the compass import is kept external, so the alias still catches it. In jest it's mapped to src.
+  - **compass-ui dist:** 69 distinct `components/<name>.js` subpaths, in both ESM and CJS forms (including `mattermost.js` ×8).
+- **Compass codepoints (3b.3.5):** 2 files, `admin_console/access_control/modals/policy_test/test_modal.scss:40-41` and `select_text_input.tsx:60` (`fontFamily: 'compass-icons'`).
+- **Font Awesome codepoints (3b.3.8):** `_settings.scss:345`, `_post.scss:1479,1483`, `_signup.scss:313`, `_select.scss:16`, and the `%font-awesome` placeholder at `_functions.scss:23`.
+- **Font Awesome classes:** 50 distinct `fa-*` names in 76 files. About 42 are glyphs. The modifiers are spin, pulse, 2x, 1x and fw, plus a custom `fa-wrapper`. There's one dynamic name at `team_channel_settings/errors.tsx:40`. Font Awesome comes from `font-awesome@4.7.0` via `sass/styles.scss:5`.
+- **`fill:` rules (3b.3.7):**
+  - **SCSS:** about 130 icon rules in about 47 files. Leave the 11 non-icon rules alone (charts, logos, illustration, tooltip arrow). That's about 12 groups of up to 5 files; `_post.scss` (18 rules) and `call_button.scss` (6) each get their own group.
+  - **TSX:** about 17 icon rules in 3 files (`utils.tsx` changeCss, `post_priority_picker_item.tsx`, `remote_user_hour.tsx`), which fits 1 sub-task. Leave `theme_thumbnail.tsx` and `background_pill_symbol.tsx` alone.
+- **`::before` rules:** none set background, content or size on `.icon-*::before`. `_icons.scss:1-25` sizes icons with font-size, so the masks must size in `em`.
+- **Tests:** there are no snapshots and nothing asserts `fill` or `::before`. 47 tests use `icon-*` class names, which stay valid. The tests at risk are product_rail and `compass_icon_resolver`, through `glyphMap`/`IconGlyphs`.

@@ -1,0 +1,16 @@
+// Re-points compass-ui root variables at the Sticky Pegion design tokens.
+// Imported from entry.tsx after '@mattermost/compass-ui/styles' so these
+// :root declarations win on source order at equal specificity.
+:root {
+    --radius-xs: var(--sp-radius-2);
+    --radius-s: var(--sp-radius-4);
+    --radius-m: var(--sp-radius-8);
+    --font-family-body: var(--sp-font-sans);
+    --font-family-heading: var(--sp-font-sans);
+    --elevation-2: var(--sp-shadow-popup);
+    --elevation-3: var(--sp-shadow-popover);
+    --elevation-4: var(--sp-shadow-modal);
+    --duration-quick: var(--sp-duration);
+    --ease-transition: var(--sp-ease);
+    --focus-ring-color: var(--sp-focus);
+}
