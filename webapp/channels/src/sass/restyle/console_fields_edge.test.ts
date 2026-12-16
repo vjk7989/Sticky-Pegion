@@ -200,7 +200,7 @@ function hits(el: Element, prop: string): Hit[] {
         const spec = matching.map(specificity).sort(cmpSpec).pop() as Spec;
         rule.each((d) => {
             if (d.type === 'decl' && props.includes(d.prop)) {
-                out.push({prop: d.prop, value: d.value.replace(/\s*!important$/, ''), selector: rule.selector, spec, order, important: d.important});
+                out.push({prop: d.prop, value: d.value.replace(/\s*!important$/, ''), selector: rule.selector, spec, order, important: Boolean(d.important)});
             }
         });
     });
