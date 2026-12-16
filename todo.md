@@ -159,7 +159,7 @@
 - 3b.4.1 token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) [x]
 - 3b.4.2 app bar 68px [ ]
 - 3b.4.3 team sidebar + global header [x]
-- 3b.4.4 left sidebar [.] built (1349 pass); edge tests running
+- 3b.4.4 left sidebar [x]
 - 3b.4.5 shell surfaces + cards [ ]
 - 3b.4.6 channel header [x]
 - 3b.4.7 channel intro + mobile navbar [x]

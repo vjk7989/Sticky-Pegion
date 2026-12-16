@@ -14,7 +14,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
     height: 100%;
     min-height: 0;
     flex-direction: column;
-    background-color: var(--sidebar-bg);
+    background-color: var(--sp-nav-bg);
     overflow-x: visible;
 
     @media screen and (min-width: 769px) {
@@ -557,9 +557,9 @@ $sidebarOpacityAnimationDuration: 0.15s;
         height: 32px;
         align-items: center;
         border: none;
-        background-color: var(--sidebar-bg);
+        background-color: var(--sp-nav-bg);
         box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.33);
-        color: rgba(var(--sidebar-text-rgb), 0.64);
+        color: rgba(var(--sp-nav-text-rgb), 0.5);
         font-family: var(--sp-font-sans);
         text-align: left;
         text-overflow: ellipsis;
@@ -653,10 +653,10 @@ $sidebarOpacityAnimationDuration: 0.15s;
         border: none;
         background-color: transparent;
         box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.33);
-        color: rgba(var(--sidebar-text-rgb), 0.64);
+        color: rgba(var(--sp-nav-text-rgb), 0.5);
         font-family: var(--sp-font-sans);
-        font-size: 12px;
-        font-weight: 600;
+        font-size: var(--sp-font-size-12);
+        font-weight: var(--sp-font-weight-600);
         letter-spacing: 0.05em;
         text-align: left;
         text-transform: uppercase;
@@ -677,6 +677,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
 
         i.icon-chevron-down {
             max-width: 16px;
+            transition: transform var(--sp-duration-transform) var(--sp-ease-spring);
 
             &.hide-arrow {
                 visibility: hidden;
@@ -1018,12 +1019,14 @@ $sidebarOpacityAnimationDuration: 0.15s;
         height: 32px;
         align-items: center;
         padding: 7px 16px 7px 19px;
+        border-radius: var(--sp-radius-6);
         border-top: 0;
         border-bottom: 0;
         margin-right: 0;
-        color: rgba(var(--sidebar-text-rgb), 0.64);
-        font-size: 14px;
+        color: rgba(var(--sp-nav-text-rgb), 0.8);
+        font-size: var(--sp-font-size-14);
         text-decoration: none;
+        transition: background-color var(--sp-duration) var(--sp-ease);
 
         .emoji {
             color: var(--sidebar-text);
@@ -1064,6 +1067,17 @@ $sidebarOpacityAnimationDuration: 0.15s;
         }
     }
 
+    .SidebarChannel .SidebarLink .badge {
+        border-radius: var(--sp-radius-16);
+        font-size: var(--sp-font-size-11);
+        font-weight: var(--sp-font-weight-600);
+
+        &:not(.urgent) {
+            background: var(--mention-bg);
+            color: var(--mention-color);
+        }
+    }
+
     .SidebarChannel .SidebarLink:focus {
         /* box-shadow: inset 0 0 0 2px orange; */
         outline-style: none;
@@ -1072,9 +1086,9 @@ $sidebarOpacityAnimationDuration: 0.15s;
     .SidebarChannel .SidebarLink:hover,
     .SidebarChannel .SidebarLink.menuOpen {
         padding-right: 5px;
-        --status-badge-bg: var(--sidebar-text-hover-bg);
+        --status-badge-bg: color-mix(in srgb, rgb(var(--sp-nav-text-rgb)) 4%, var(--sp-nav-bg));
 
-        background-color: var(--sidebar-text-hover-bg);
+        background-color: var(--sp-nav-hover);
 
         .SidebarMenu_menuButton {
             margin-right: 11px;
@@ -1103,9 +1117,9 @@ $sidebarOpacityAnimationDuration: 0.15s;
     .SidebarChannel > .active.SidebarLink,
     .SidebarChannel__dragHandle > .active.SidebarLink,
     .SidebarChannel.active .SidebarLink {
-        --status-badge-bg: color-mix(in srgb, var(--sidebar-text) 8%, var(--sidebar-bg));
+        --status-badge-bg: color-mix(in srgb, rgb(var(--sp-nav-text-rgb)) 8%, var(--sp-nav-bg));
 
-        background: rgba(var(--sidebar-text-rgb), 0.08);
+        background: var(--sp-nav-selected);
 
         .SidebarChannelLinkLabel {
             color: var(--sidebar-text);
@@ -1151,7 +1165,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
     .SidebarChannel.unread .SidebarChannelLinkLabel,
     .SidebarChannel.unread .SidebarLink:hover .SidebarChannelLinkLabel {
         color: var(--sidebar-unread-text);
-        font-weight: 630;
+        font-weight: var(--sp-font-weight-600);
     }
 
     .SidebarChannel.unread .SidebarLink > i {
@@ -1208,7 +1222,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
         -webkit-transform: rotate(-90deg);
         -ms-transform: rotate(-90deg);
         transform: rotate(-90deg);
-        transition: transform 0.15s ease-out;
+        transition: transform var(--sp-duration-transform) var(--sp-ease-spring);
 
         /* should match collapse animation speed */
     }
