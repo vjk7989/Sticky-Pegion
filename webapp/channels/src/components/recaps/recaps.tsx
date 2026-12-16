@@ -162,7 +162,7 @@ const Recaps = () => {
             <div className='recaps-header'>
                 <div className='recaps-header-left'>
                     <div className='recaps-title-container'>
-                        <i className='icon icon-robot-outline'/>
+                        <i className='icon icon-robot-happy'/>
                         <h1 className='recaps-title'>
                             {formatMessage({id: 'recaps.title', defaultMessage: 'Recaps'})}
                         </h1>

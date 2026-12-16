@@ -168,7 +168,7 @@ const RecapUsageBadge = () => {
 
                             {cooldown.is_active && (
                                 <div className='RecapUsageBadge__popover-cooldown'>
-                                    <i className='icon icon-timer-outline'/>
+                                    <i className='icon icon-clock-outline'/>
                                     <FormattedMessage
                                         id='recaps.usageBadge.popover.cooldown'
                                         defaultMessage='Available again in {relative} ({time})'

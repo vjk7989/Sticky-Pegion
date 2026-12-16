@@ -497,7 +497,7 @@ export default function PlainLogList({
                             disabled={!hasPrevious}
                             aria-label={intl.formatMessage({id: 'admin.logs.firstPage', defaultMessage: 'First page'})}
                         >
-                            <i className='icon icon-page-first'/>
+                            <i className='icon icon-arrow-left'/>
                         </button>
                         <button
                             type='button'

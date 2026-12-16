@@ -26,7 +26,7 @@ const ProfilePopoverUrl = ({attribute, userProfile}: Props) => {
             className='user-profile-popover__url'
         >
             <i
-                className='icon icon-url-outline'
+                className='icon icon-link-variant'
                 aria-hidden='true'
                 data-testid='url-icon'
             />

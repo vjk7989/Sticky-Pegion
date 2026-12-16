@@ -33,7 +33,7 @@ type Registry = {
 };
 
 const TrackerIcon = () => <i className='icon icon-checkbox-multiple-marked-outline'/>;
-const DocsIcon = () => <i className='icon icon-file-document-outline'/>;
+const DocsIcon = () => <i className='icon icon-file-text-outline'/>;
 const CalendarIcon = () => <i className='icon icon-calendar-outline'/>;
 const PlannerIcon = () => <i className='icon icon-clipboard-check-outline'/>;
 const InboxIcon = () => <i className='icon icon-email-outline'/>;
