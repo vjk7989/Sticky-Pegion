@@ -1,6 +1,6 @@
 # hand-off
 
-_Last updated: 2026-12-16. Phase 1 done; Phase 3 H0-H6 done; **Phase 3b (Huly design system) in progress**: 3b.1-3b.3 done except visual review 3b.3.6; 3b.4/3b.5 being planned. Plans: `docs/plans/phase-3-huly.md`, `docs/plans/phase-3b-design-system.md`, context `docs/phases/3b/CONTEXT.md`. ADR-016..052._
+_Last updated: 2026-12-16 evening. Phase 3b restyle (3b.4) nearly done; see Session state._
 
 ## State
 - Repos (fresh history, public):
@@ -22,17 +22,15 @@ _Last updated: 2026-12-16. Phase 1 done; Phase 3 H0-H6 done; **Phase 3b (Huly de
   - 326 branding tests pass.
   - The fork-verify branch job is green for the server packages app, app/email, app/platform, web, api4, healthcheck and public/model.
 
-## Stopped by user (2026-12-16)
-- All agents stopped. Uncommitted work in the tree (do not commit wholesale; stage per sub-task):
-  - 3b.4.2 app bar 68px: built (product_rail.scss); edge tests not started; product_rail_huly.test.tsx assertions need update.
-  - 3b.4.11 threads: built + fix round 1 (indicator); tester stopped mid-run (threads.test.ts may be partial).
-  - 3b.4.17 settings modals: fix round 1 in; 4 settings_modals.test.ts assertions need update.
-  - 3b.4.20 console variables: built; tester stopped (console_variables.test.ts partial; check that --away-indicator-dark and --denim-button-bg exist).
-  - 3b.4.22 console body: dev stopped mid-edit (list_table.scss partly done).
-  - 3b.4.28 toasts: built; edge tests not started; toast_wrapper date-wording test failed (likely date-dependent, check vs master).
-- G: scan stopped; nothing deleted. Logs: G:/saas-run/logs/scan_g/.
-- Master is green in CI up to fe2ef973 (two runs were still in progress at stop).
-- Resume: read todo.md board, restart testers (2 Opus max), Haiku marks [x] (ADR-059).
+## Session state (2026-12-16 evening)
+- **Restyle 3b.4 almost done.** Committed today: 4.2 app bar, 4.9b separators, 4.13 composer extras, 4.22 console body, 4.24 auth pages, 4.25 auth chrome, 4.26 emoji, 4.27 search+files (real header box is NewSearch), 4.28 toasts, 4.29 banners, 4.29b token generator fix, 4.30 loader, 4.35 switcher, 4.36 profile/members. Last commit 91e410cb.
+- **In flight:** 3b.4.37 settings/marketplace/drafts, fix round 1 (dev a517982e): settings dividers :not(#_), disabled title/describe. Then Opus tester updates settings_market_drafts.test.ts, Haiku marks, commit with threads.test.ts.
+- **Uncommitted, not ours to commit:** _post.scss shows M but it is a CRLF-only diff (content identical).
+- **ADR-061 (user):** --sp-text-secondary 0.6 -> 0.72 for AA; tertiary 0.5 only for small meta. _sp_tokens.scss is GENERATED from src/sass/tokens/sp_tokens.ts (node scripts/build_sp_tokens.mjs); never hand-edit it.
+- **CI:** Web App CI was red 8dc37b57..91e410cb parent on sp_tokens drift; fix e95bedc5 (watcher running). Server CI red on every commit since repo start: exec bits fixed (a835d554), now blocked at setup-buildenv needing upstream DOCKERHUB secrets -> Phase 4 P4.4.2/E3.
+- **V3 visual-audit notes:** active nav text --sp-primary on --sp-nav-selected is 2.13:1 in dark (settings tab; sidebars likely same); switcher selected row invisible on custom themes with dark sidebar; emoji desktop surface + send-options :has surface need browser check; marketplace tab CSS is dead; tertiary text < 4.5 by design.
+- **Next:** finish 3b.4.37; remaining restyle backlog check (3b.4.14b-16 leftovers?), 3b.5.x workbench, V1-VF audits (disk-blocked), phase-end verifier; then Phase 4 Stage 1. G: cleanup scan still pending (list to user before deleting).
+- **Brief lessons:** read the plan row before briefing (3b.4.30 was mis-scoped); check which component really renders (NewSearch vs search_bar; compass rows are buttons in a div); developers must not hand-edit generated files.
 
 ## Phase 3b status (2026-12-16)
 - **Method (ADR-052, GSD):** discuss (CONTEXT.md) -> plan (Opus planner + Opus review) -> execute (Sonnet lean-developer, <=5 files) -> Opus lean-test-writer edge tests -> Haiku lean-test-runner -> commit green only. At most 2 extra Opus agents at once. Fable only for visual judgement.
@@ -40,7 +38,7 @@ _Last updated: 2026-12-16. Phase 1 done; Phase 3 H0-H6 done; **Phase 3b (Huly de
 - **In flight:** lean-planner writing the 3b.4 restyle + 3b.5 workbench sub-task plan (to be saved as `docs/plans/phase-3b-restyle.md`, then a second Opus review); developer adding H15-H19 to `phase-3-huly.md` (3b.6).
 - **Blocked on disk:** 3b.3.6 Fable visual review (needs a fresh preview build; G: ~2 GB free). Include the channel-header favourite star (now an outline) and plugin screens.
 - **Open user decisions:** dark mention badge contrast 3.21:1, light secondary text 4.17:1, unread favicon badge indigo vs Huly blue, PWA theme_color; H6 single-occurrence cancel notices and moving events between calendars.
-- **Gotchas:** tests must not read git history (CI clones shallow; use committed fixtures). `changeCss` selectors must use the browser-serialised form (`[fill="none"]`). Masked hand-written `::before` need forced-colors + print rules and `display`. Plain declarations go above nested `@media` (Sass mixed-decls). Known local-only failures: floating_timestamp / post_list (IST), check_icu EACCES (Windows chmod).
+- **Gotchas:** tests must not read git history (CI clones shallow; use committed fixtures). `changeCss` selectors must use the browser-serialised form (`[fill="none"]`). Masked hand-written `::before` need forced-colors + print rules and `display`. Plain declarations go above nested `@media` (Sass mixed-decls). Known local-only failures: floating_timestamp / post_list (IST), toast_wrapper "since" wording (IST), check_icu EACCES (Windows chmod).
 
 ## Phase 3 status (2026-12-15 night: H0-H6 done)
 - **Done waves:** H0 restyle (Huly palettes, app-bar shell), H1 plugin scaffold, H2 Tracker MVP, H3 Inbox + MetaBrain, H4 Tracker v2, H5 Documents MVP (ADR-027..034), **H6 Calendar + Planner** (ADR-035..042).

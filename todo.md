@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.4.14b–16 overlays leftovers · 3b.4.24–25 auth · 3b.4.35–37 switcher, profile, settings, drafts · 3b.5.x workbench · V1–VF audits · Phase 4 Stage 1 | — | — | — | 3b.4.0 · 4.1 · 4.2 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 · 4.8 · 4.9 · 4.9b · 4.10 · 4.11 · 4.12 · 4.13 · 4.14 · 4.14b · 4.15 · 4.16 · 4.17 · 4.18 · 4.19 · 4.20 · 4.21 · 4.22 · 4.27 · 4.23 · 4.26 · 4.28 · 4.29 · 4.30 · 4.31–34 (and all of 3b.1–3b.3) |
+| 3b.4.14b–16 leftovers check · 3b.5.x workbench · V1–VF audits · phase-end verifier · Phase 4 Stage 1 | 3b.4.37 settings, marketplace, drafts (fix round 1) | — | — | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–36 (and all of 3b.1–3b.3) |
 
 Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
