@@ -6,18 +6,18 @@
     --icon-opacity-hover: 0.8;
     --away-indicator: #ffbc42;
     --away-indicator-dark: #c79e3f;
-    --button-bg: #166de0;
+    --button-bg: #205dc2; // ADR-053
     --button-color: #fff;
     --center-channel-bg: #fff;
     --center-channel-color: #3d3c40;
     --dnd-indicator: #d24b4e;
     --error-text: #d24b4e;
     --warning-text: #cc8f00;
-    --link-color: #2389d7;
+    --link-color: #205dc2; // ADR-053
     --mention-bg: #fff;
     --mention-color: #145dbf;
     --mention-highlight-bg: #ffe577;
-    --mention-highlight-link: #166de0;
+    --mention-highlight-link: #000000; // ADR-053
     --new-message-separator: #f80;
     --online-indicator: #06d6a0;
     --sidebar-bg: #145dbf;
@@ -31,23 +31,23 @@
     --sidebar-unread-text: #fff;
     --sidebar-team-background: #0b428c;
     --secondary-blue: #22406d;
-    --denim-button-bg: #1c58d9;
-    --title-color-indigo-500: #1e325c;
+    --denim-button-bg: var(--sp-link); // ADR-053
+    --title-color-indigo-500: var(--sp-text-caption); // ADR-053
 
     // Default RGB values to be replaced by applyTheme() (do not add opacity mutations here)
     // these are define to prevent flashes of unstyled content
     --away-indicator-rgb: 255, 188, 66;
-    --button-bg-rgb: 22, 109, 224;
+    --button-bg-rgb: 32, 93, 194; // ADR-053
     --button-color-rgb: 255, 255, 255;
     --center-channel-bg-rgb: 255, 255, 255;
     --center-channel-color-rgb: 61, 60, 64;
     --dnd-indicator-rgb: 247, 67, 67;
     --error-text-color-rgb: 253, 89, 96;
-    --link-color-rgb: 35, 137, 215;
+    --link-color-rgb: 32, 93, 194; // ADR-053
     --mention-bg-rgb: 255, 255, 255;
     --mention-color-rgb: 20, 93, 191;
     --mention-highlight-bg-rgb: 255, 229, 119;
-    --mention-highlight-link-rgb: 22, 109, 224;
+    --mention-highlight-link-rgb: 0, 0, 0; // ADR-053
     --new-message-separator-rgb: 255, 136, 0;
     --online-indicator-rgb: 6, 214, 160;
     --sidebar-bg-rgb: 20, 93, 191;
@@ -62,8 +62,8 @@
     --error-box-background: 197, 67, 72;
     --sidebar-team-background-rgb: 11, 66, 140;
     --secondary-blue-rgb: 34, 64, 109;
-    --denim-button-bg-rgb: 28, 88, 217;
-    --title-color-indigo-500-rgb: 30, 50, 92;
+    --denim-button-bg-rgb: 32, 93, 194; // ADR-053
+    --title-color-indigo-500-rgb: 61, 60, 64; // ADR-053
 
     // offline indicator color stays the same in all themes, that's why it is separated from the other variables
     // the color specified here is the new hard-coded color from the compass design system

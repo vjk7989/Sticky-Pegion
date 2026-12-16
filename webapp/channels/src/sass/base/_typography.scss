@@ -16,14 +16,14 @@ th {
 }
 
 a {
-    color: variables.$primary-color;
+    color: var(--sp-link); // ADR-053
     cursor: pointer;
     text-decoration: none;
     word-break: break-word;
 
     &:focus,
     &:hover {
-        color: variables.$primary-color--hover;
+        color: color-mix(in srgb, var(--sp-link), black 10%); // ADR-053
     }
 }
 
