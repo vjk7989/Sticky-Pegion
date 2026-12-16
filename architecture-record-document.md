@@ -461,3 +461,30 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - **Ship:** commit green work, push, and update `todo.md`, the ADRs and `hand-off.md`.
   - **Exception:** Fable (CLAUDE.md R3.9) is kept for visual judgement only, such as the pigeon art and screenshot reviews.
 - **Why:** fresh-context subagents avoid context rot. Recorded decisions and requirements let the verifier check that what was built matches what was decided.
+
+## ADR-053: Restyle token-use rule (2026-12-16)
+- **Status:** Accepted. Plan: `docs/plans/phase-3b-restyle.md` §1 and §8.9.
+- **Decision:** Every declaration a 3b.4 sub-task adds or changes uses a `--sp-*` token. Theme variables that have a theme-following token are banned. Those without one stay allowed: active border/colour, unread, sidebar header, mention, new-message separator, `--error-text`, `--sidebar-text-hover-bg` and their `-rgb` forms. No hex or `rgb()` literals. The 3b.4.0 helper enforces this in tests. Email HTML keeps literal hex.
+- **Custom themes:** `--sp-focus` follows `--button-bg` in `custom-*`. Danger uses `--error-text`. Alias tokens `--sp-error-text`, `--sp-mention-bg` and `--sp-nav-active` point at the theme slots.
+
+## ADR-054: Frozen-diff fixtures move with the code (2026-12-16)
+- **Status:** Accepted.
+- **Decision:** When a 3b.4 sub-task changes a line pinned by `__fixtures__/icon_fill_to_color_{a_h,i_n}.json`, the same sub-task updates that file's fixture entries. The invariant checks never loosen: no unguarded svg fill, no unresolved `v()`, compile.
+
+## ADR-055: Email template colours (2026-12-16)
+- **Status:** Accepted.
+- **Decision:** Emails stay light. They use literal hex, because mail clients don't support CSS variables. Mapping:
+  - #1C58D9, #2389D7, #1C6FBC, #2962FF, #1E53E6 → #205DC2
+  - #145DBF, #1E325C → #1C52AB
+  - #6DA4EB → #5190EC
+  - #3F4350, #3D3C40 → #333333
+- **Sources:** the `.mjml` sources and `partials/` are the source of truth. Each built `.html` is edited identically.
+
+## ADR-056: Restyle layout and theming choices (2026-12-16, user)
+- **Status:** Accepted.
+- **Decisions:**
+  - App bar 68px, Huly's width (`--sp-appbar-width`).
+  - The System Console follows the user's theme: `--sys-*` point at tokens.
+  - The 24 tracker label colours are restated from Huly's palette under our own names. They are declared as literal `#rrggbb` in one theme-independent block, and the picker stores the resolved hex, so the server contract is unchanged.
+  - Derived button states use fixed hexes for built-in themes and `color-mix` only for custom ones, because the browser targets predate `color-mix`.
+  - Unthemed pages follow `prefers-color-scheme`.
