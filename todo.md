@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.5.3–5.8 workbench · V1–VF audits · phase-end verifier · Phase 4 Stage 1 | 3b.5.1 label palette (research) · 3b.5.2 style_tokens | — | — | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–37 (and all of 3b.1–3b.3) |
+| 3b.5.8 tracker labels · V1–VF audits · phase-end verifier · Phase 4 Stage 1 | 3b.5.3 calendar · 3b.5.4 docs · 3b.5.5 misc · 3b.5.6 tracker list · 3b.5.7 board+aside | — | — | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–37 (and all of 3b.1–3b.3) |
 
 Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -366,11 +366,11 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 |---|---|---|---|
 | 3b.5.1 | label palette tokens (24, captured from Huly) | `[x]` | Haiku green: 3863 tests, generator/stylelint/eslint/tsc clean |
 | 3b.5.2 | style_tokens.ts | `[x]` | Haiku green: channels 3511 + workbench 3110 tests, generator/stylelint/eslint/tsc clean (first workbench run: 5 load timeouts, green with -w 2) |
-| 3b.5.3 | calendar inline styles | `[ ]` |  |
-| 3b.5.4 | docs inline styles | `[ ]` |  |
-| 3b.5.5 | misc inline styles | `[ ]` |  |
-| 3b.5.6 | tracker list rows | `[ ]` |  |
-| 3b.5.7 | tracker board + aside | `[ ]` |  |
+| 3b.5.3 | calendar inline styles | `[.]` | fix round 1 in; edge tests running |
+| 3b.5.4 | docs inline styles | `[.]` | edge 442 green; fix round 1 (banner button border onWarning, navSelected key, keyed literals) |
+| 3b.5.5 | misc inline styles | `[.]` | fix round 1 in; edge tests running |
+| 3b.5.6 | tracker list rows | `[.]` | fix round 1 in (grep clean, 178 green); edge tests next free Opus slot |
+| 3b.5.7 | tracker board + aside | `[x]` | Haiku green: 141/141 focused (8 suites), 3203/3203 full workbench, tsc/eslint/grep clean |
 | 3b.5.8 | tracker labels on palette | `[ ]` |  |
 
 ### 3b.6 Roadmap: add H15-H19 to phase-3-huly.md `[x]`

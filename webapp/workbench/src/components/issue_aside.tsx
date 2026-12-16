@@ -8,6 +8,7 @@ import {LabelPicker, MetaSelect} from './meta_pickers';
 
 import {ApiError, deleteIssue, getProject, patchIssue} from '../client';
 import {dispatch, getState, useTrackerState} from '../store';
+import {sp} from '../style_tokens';
 import type {IssuePatch, Project, Status} from '../types';
 
 type Props = {
@@ -51,19 +52,19 @@ function relativeTime(ms: number): string {
 }
 
 const styles = {
-    aside: {width: 480, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 12, padding: 16, overflowY: 'auto', borderLeft: '1px solid rgba(var(--center-channel-color-rgb), 0.12)', background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)'},
+    aside: {width: 480, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: sp.space12, padding: sp.space16, overflowY: 'auto', borderLeft: `1px solid ${sp.divider}`, background: sp.panelBg, color: sp.text},
     top: {display: 'flex', alignItems: 'center', justifyContent: 'space-between'},
     key: {fontWeight: 700, opacity: 0.7},
-    close: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: 18},
-    title: {fontSize: 20, fontWeight: 600, margin: 0},
+    close: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: sp.fontSize18},
+    title: {fontSize: sp.fontSize20, fontWeight: 600, margin: 0},
     titleButton: {border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', padding: 0, textAlign: 'left', cursor: 'text'},
-    titleInput: {fontSize: 20, fontWeight: 600, padding: '2px 6px', borderRadius: 4, border: '1px solid var(--center-channel-color)', background: 'transparent', color: 'inherit'},
-    textarea: {minHeight: 120, padding: 8, borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', font: 'inherit'},
-    field: {display: 'flex', alignItems: 'center', gap: 8},
-    label: {width: 90, opacity: 0.7},
-    button: {padding: '4px 10px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', cursor: 'pointer'},
-    error: {color: 'var(--error-text)', fontSize: 12},
-    muted: {opacity: 0.7, fontSize: 12},
+    titleInput: {fontSize: sp.fontSize20, fontWeight: 600, padding: `${sp.space2} ${sp.space6}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},
+    textarea: {minHeight: 120, padding: sp.space8, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', font: 'inherit'},
+    field: {display: 'flex', alignItems: 'center', gap: sp.space8},
+    label: {width: 90, color: sp.textSecondary},
+    button: {padding: `${sp.space4} 10px`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    error: {color: sp.errorText, fontSize: sp.fontSize12},
+    muted: {opacity: 0.7, fontSize: sp.fontSize12},
 } satisfies Record<string, React.CSSProperties>;
 
 const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onClose}: Props) => {
@@ -419,7 +420,7 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
                     <span>{'Delete this issue?'}</span>
                     <button
                         type='button'
-                        style={{...styles.button, color: 'var(--error-text)'}}
+                        style={{...styles.button, color: sp.errorText}}
                         onClick={remove}
                     >
                         {'Confirm delete'}
@@ -436,7 +437,7 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
                 <div>
                     <button
                         type='button'
-                        style={{...styles.button, color: 'var(--error-text)'}}
+                        style={{...styles.button, color: sp.errorText}}
                         onClick={() => setConfirming(true)}
                     >
                         {'Delete'}

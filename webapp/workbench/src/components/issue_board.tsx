@@ -9,6 +9,7 @@ import {getProject, listIssues, patchIssue} from '../client';
 import {applyFilters} from '../filters';
 import type {Filters} from '../filters';
 import {dispatch, useTrackerState} from '../store';
+import {sp} from '../style_tokens';
 import type {Issue, Project, ProjectDetail, Status} from '../types';
 
 type Props = {
@@ -26,18 +27,20 @@ const DRAG_TYPE = 'application/x-wb-issue';
 
 // Keyboard path for changing status: open the card (Enter) and use the status select in the aside.
 const styles = {
-    board: {display: 'flex', gap: 12, alignItems: 'flex-start', overflowX: 'auto', paddingBottom: 12},
-    column: {width: 280, flexShrink: 0, borderRadius: 4, padding: 4, background: 'rgba(var(--center-channel-color-rgb), 0.04)'},
-    over: {outline: '2px dashed var(--button-bg)'},
-    header: {display: 'flex', alignItems: 'center', gap: 8, height: 32, padding: '0 6px', fontWeight: 600},
+    board: {display: 'flex', gap: sp.space8, alignItems: 'flex-start', overflowX: 'auto', paddingBottom: sp.space12},
+    column: {width: 280, flexShrink: 0, borderRadius: sp.radius4, padding: sp.space4, background: sp.hover},
+    over: {outline: `2px dashed ${sp.primary}`},
+    header: {display: 'flex', alignItems: 'center', gap: sp.space8, height: sp.controlHeight32, padding: `0 ${sp.space6}`, fontSize: sp.fontSize14, fontWeight: 600, color: sp.text},
     dot: {width: 10, height: 10, borderRadius: '50%'},
     add: {marginLeft: 'auto', border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', opacity: 0.8},
-    card: {display: 'flex', flexDirection: 'column', gap: 4, width: '100%', margin: '4px 0', padding: '8px 10px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.12)', background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)', font: 'inherit', textAlign: 'left', cursor: 'pointer'},
-    selected: {borderColor: 'var(--button-bg)'},
-    meta: {display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, opacity: 0.8},
+    card: {display: 'flex', flexDirection: 'column', gap: sp.space4, width: '100%', margin: `${sp.space4} 0`, padding: sp.space12, borderRadius: sp.radius8, border: `1px solid ${sp.border}`, background: sp.panelBg, color: sp.text, font: 'inherit', textAlign: 'left', cursor: 'pointer'},
+    hovered: {border: `1px solid ${sp.textTertiary}`},
+    selected: {border: `1px solid ${sp.primary}`},
+    count: {fontSize: sp.fontSize12, color: sp.textTertiary},
+    meta: {display: 'flex', alignItems: 'center', gap: sp.space8, fontSize: sp.fontSize12, opacity: 0.8},
     title: {display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'},
-    avatar: {marginLeft: 'auto', width: 22, height: 22, lineHeight: '22px', borderRadius: '50%', textAlign: 'center', fontSize: 10, background: 'var(--button-bg)', color: 'var(--button-color)'},
-    error: {color: 'var(--error-text)', fontSize: 12, padding: '4px 8px'},
+    avatar: {marginLeft: 'auto', width: 22, height: 22, lineHeight: '22px', borderRadius: '50%', textAlign: 'center', fontSize: 10, background: sp.primary, color: sp.primaryText},
+    error: {color: sp.errorText, fontSize: sp.fontSize12, padding: `${sp.space4} ${sp.space8}`},
 } satisfies Record<string, React.CSSProperties>;
 
 const IssueBoard = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTERS, onDetail}: Props) => {
@@ -49,6 +52,7 @@ const IssueBoard = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
     const [adding, setAdding] = useState<string | null>(null);
     const [dragId, setDragId] = useState<string | null>(null);
     const [overId, setOverId] = useState<string | null>(null);
+    const [hoverId, setHoverId] = useState<string | null>(null);
     const [loaded, setLoaded] = useState(false);
     const [truncated, setTruncated] = useState(false);
 
@@ -167,7 +171,7 @@ const IssueBoard = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                                 style={{...styles.dot, background: col.color}}
                             />
                             <span>{col.name}</span>
-                            <span style={{opacity: 0.7}}>{col.items.length}</span>
+                            <span style={styles.count}>{col.items.length}</span>
                             {col.id !== OTHER_COLUMN && (
                                 <button
                                     type='button'
@@ -194,7 +198,9 @@ const IssueBoard = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                                     key={issue.id}
                                     draggable={true}
                                     aria-pressed={issue.id === selectedIssueId}
-                                    style={{...styles.card, ...(issue.id === selectedIssueId ? styles.selected : {})}}
+                                    style={{...styles.card, ...(issue.id === hoverId ? styles.hovered : {}), ...(issue.id === selectedIssueId ? styles.selected : {})}}
+                                    onMouseEnter={() => setHoverId(issue.id)}
+                                    onMouseLeave={() => setHoverId(null)}
                                     onDragStart={(e) => {
                                         setDragId(issue.id);
                                         e.dataTransfer?.setData(DRAG_TYPE, issue.id);
