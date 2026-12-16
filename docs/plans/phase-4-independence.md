@@ -269,3 +269,14 @@ Licences: keep LICENSE and NOTICE (AGPL for the server, Apache for the rest). Ev
 - **Gate (user):** don't push to or transfer into the org until the app is completely built, working and verified. Stage 5 (5.2-5.5) and any fork import into the org move to the **end of the product**, after the final verification and the user's explicit OK.
   - Stages 1, 3, 4 and 6 run on the current repos.
   - Stage 2 forks are staged under the user's personal account or kept local until then. Decide when Stage 2 is briefed.
+
+## 12. Explorer answers (E1-E4, 2026-12-16)
+- **E1:** prepackaged plugins **always** need a valid signature (`server/channels/app/plugin.go:1222-1225,1238`), whatever `RequirePluginSignature` says. The trust set is the bundled Mattermost/MFI keys plus any keys an admin adds (`plugin_signature.go:100,111,134`). Consequence for P4.4.4: shipping the workbench as a prepackaged plugin needs our own signing key, bundled in the trust set. New task **P4.4.6**:
+  - generate an org plugin-signing key (USER keeps the private key; CI holds it as a secret)
+  - add the public key to the bundled set
+  - sign the workbench tarball in release
+  - drop the Mattermost/MFI keys from the trust set: we ship no Mattermost-signed plugins (ADR-060), and this answers Q4
+  - record it as an ADR
+- **E2:** an empty Giphy key leaves an empty GIF tab, because the webapp gates on `EnableGifPicker` only (`use_editor_emoji_picker.tsx:38`, `emoji_picker_tabs.tsx:35`). P4.1.4 also sets the `EnableGifPicker` default to **false** (`config.go:917`) and removes the Mattermost key fallback (`client.go:463-475`, `config.go:145,543`).
+- **E3:** no `uses: mattermost/…` actions are left in the kept workflows. The real dependency is `.github/actions/load-buildenv/action.yml:63,65`, which pulls the `mattermost/mattermost-build-server(-fips)` images. Those images are used by `server-test-template`, `mmctl-test-template` and i18n (DOCKERHUB secrets, Zephyr key). P4.4.2 replaces `load-buildenv` with `actions/setup-go` plus the official Go image, and drops the DOCKERHUB, Zephyr and Codecov steps or makes them optional. `claude.yml` needs `ANTHROPIC_API_KEY` (Q6).
+- **E4:** the cloud preview modal renders only when `license.Cloud === 'true'` and the subscription is a cloud preview (`cloud_preview_modal_controller.tsx:44-45,108-109`), so a self-hosted server can't reach it. P4.1.6 deletes the asset URLs together with the controller mount (`logged_in_route/index.tsx:9,28`), which is dead code here.
