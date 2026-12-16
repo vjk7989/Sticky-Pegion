@@ -209,7 +209,7 @@
                 overflow: auto;
                 width: 232px;
                 padding: 16px;
-                background: rgba(var(--center-channel-color-rgb), 0.04);
+                background: var(--sp-popup);
 
                 .nav {
                     margin: 0;
@@ -644,7 +644,7 @@
 
         .nav-pills {
             &__tab {
-                color: rgba(var(--center-channel-color-rgb), 0.75);
+                color: var(--sp-text-caption);
             }
         }
     }
@@ -654,17 +654,19 @@
             overflow: hidden;
             width: 100%;
             padding: 6px 15px;
-            border-radius: 4px;
-            margin-bottom: 8px;
-            color: variables.$gray;
-            font-weight: 600;
+            border-radius: var(--sp-radius-6);
+            margin-bottom: var(--sp-space-8);
+            color: var(--sp-text-caption);
+            font-size: var(--sp-font-size-14);
+            font-weight: var(--sp-font-weight-600);
             text-align: left;
             text-overflow: ellipsis;
+            transition: background-color var(--sp-duration) var(--sp-ease);
             white-space: nowrap;
 
             &:hover {
-                background-color: rgba(var(--center-channel-color-rgb), 0.04);
-                color: rgba(var(--center-channel-color-rgb), 0.8);
+                background-color: var(--sp-hover);
+                color: var(--sp-text-caption);
             }
 
             img {
@@ -686,8 +688,8 @@
 
             &.active {
                 position: relative;
-                background: rgba(var(--button-bg-rgb), 0.08);
-                color: functions.v(button-bg);
+                background: var(--sp-selected);
+                color: var(--sp-text-caption);
 
                 div {
                     background-color: #e1e1e1;
@@ -707,7 +709,7 @@
 
             // Remove this when MM-62778 is completed
             &:focus-visible {
-                border-radius: 4px;
+                border-radius: var(--sp-radius-6);
                 box-shadow: 0 0 1px 3px rgba(var(--link-color-rgb), 0.5), 0 0 0 1px var(--link-color);
             }
         }
@@ -822,13 +824,15 @@
 .section-min {
     position: relative;
     padding: 1em;
-    border-radius: 4px;
+    border-radius: var(--sp-radius-6);
+    border-bottom: 1px solid var(--sp-divider);
     cursor: pointer;
+    transition: background-color var(--sp-duration) var(--sp-ease);
 
     @include mixins.clearfix;
 
     &:hover {
-        background: #f9f9f9;
+        background: var(--sp-hover);
     }
 
     &:hover .fa {
@@ -886,13 +890,14 @@
     flex-direction: row;
     padding-right: 50px;
     margin: 0 0 5px;
-    font-size: 14px;
-    font-weight: 600;
+    color: var(--sp-text-caption);
+    font-size: var(--sp-font-size-14);
+    font-weight: var(--sp-font-weight-600);
     gap: 8px;
     line-height: 20px;
 
     &.isDisabled {
-        color: rgba(var(--center-channel-color-rgb), 0.64);
+        color: var(--sp-text-secondary);
     }
 }
 
@@ -904,12 +909,13 @@
 .section-min__describe {
     @include mixins.clearfix;
 
-    opacity: 0.75;
+    color: var(--sp-text-secondary);
+    font-size: var(--sp-font-size-12);
     text-overflow: ellipsis;
     white-space: pre;
 
     &.isDisabled {
-        color: rgba(var(--center-channel-color-rgb), 0.4);
+        color: var(--sp-text-tertiary);
     }
 }
 

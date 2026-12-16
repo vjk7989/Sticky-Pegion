@@ -28,27 +28,30 @@
                 align-items: center;
                 justify-content: start;
                 padding: 0 12px;
-                border-radius: 4px;
-                margin-bottom: 8px;
-                color: rgba(var(--center-channel-color-rgb), 0.75);
-                font-weight: 600;
+                border-radius: var(--sp-radius-6);
+                margin-bottom: var(--sp-space-8);
+                color: var(--sp-text-caption);
+                font-size: var(--sp-font-size-14);
+                font-weight: var(--sp-font-weight-600);
+                transition: background-color var(--sp-duration) var(--sp-ease);
 
                 i {
-                    color: rgba(var(--center-channel-color-rgb), 0.64);
+                    color: var(--sp-text-secondary);
                 }
 
                 &:hover {
-                    border-radius: 4px;
-                    background-color: rgba(var(--center-channel-color-rgb), 0.04);
-                    color: rgba(var(--center-channel-color-rgb), 0.8);
+                    border-radius: var(--sp-radius-6);
+                    background-color: var(--sp-hover);
+                    color: var(--sp-text-caption);
                 }
 
-                &.active {
-                    background: rgba(var(--button-bg-rgb), 0.08);
-                    color: functions.v(button-bg);
+                &.active,
+                &.active:hover {
+                    background: var(--sp-selected);
+                    color: var(--sp-text-caption);
 
                     i {
-                        color: functions.v(button-bg);
+                        color: var(--sp-text-caption);
                     }
                 }
             }
@@ -72,8 +75,8 @@
             .settings-links {
                 width: 232px;
                 padding: 16px;
-                border-right: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
-                background: rgba(var(--center-channel-color-rgb), 0.04);
+                border-right: 1px solid var(--sp-divider);
+                background: var(--sp-popup);
             }
 
             .settings-content {
