@@ -121,6 +121,12 @@
         .modal-content {
             max-height: 90vh;
 
+            .modal-footer button {
+                height: var(--sp-control-height-32); // ADR-053
+                padding-top: var(--sp-space-6); // ADR-053
+                padding-bottom: var(--sp-space-6); // ADR-053
+            }
+
             .modal-body {
                 .GenericModal__body {
                     padding: 0;

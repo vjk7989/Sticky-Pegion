@@ -43,7 +43,7 @@ button {
 .btn {
     // Important is given to override bootstrap styles on different states
     display: inline-flex;
-    height: var(--sp-control-height-40);
+    height: var(--sp-control-height-32); // ADR-053
     align-items: center;
     justify-content: center;
     padding: 0 20px;
@@ -60,8 +60,8 @@ button {
     }
 
     &.btn-icon {
-        width: 40px;
-        min-width: 40px;
+        width: var(--sp-control-height-32); // ADR-053
+        min-width: var(--sp-control-height-32); // ADR-053
         padding: 0;
         background-color: transparent;
         color: rgba(var(--center-channel-color-rgb), var(--icon-opacity));
@@ -446,7 +446,7 @@ button {
     }
 
     &.btn-transparent {
-        padding: 7px 12px;
+        padding: 0 var(--sp-space-12); // ADR-053
         border: none;
         background: transparent;
 

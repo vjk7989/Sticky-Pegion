@@ -83,9 +83,9 @@ function isImportant(css: string, selector: string, prop: string): boolean {
 // ---- 1. exact compiled tokens per AC selector -------------------------------------------------
 
 describe('3b.4.18 compiled values: sizes and type', () => {
-    test('.btn (large, default): height 40 token, radius 4, 14/500, token transition, outline none !important', () => {
+    test('.btn (large, default): height 32 token, radius 4, 14/500, token transition, outline none !important', () => {
         const r = resolved(buttonsCss, '.btn');
-        expect(r.height).toBe('var(--sp-control-height-40)');
+        expect(r.height).toBe('var(--sp-control-height-32)');
         expect(r['border-radius']).toBe('var(--sp-radius-4)');
         expect(r['font-size']).toBe('14px');
         expect(r['font-weight']).toBe('500');
@@ -232,7 +232,7 @@ describe('3b.4.18 danger is unchanged (§8.9: no --sp-negative)', () => {
 describe('3b.4.18 out-of-scope classes keep their values', () => {
     test('.btn.btn-icon', () => {
         const r = resolved(buttonsCss, '.btn.btn-icon');
-        expect(r.width).toBe('40px');
+        expect(r.width).toBe('var(--sp-control-height-32)');
         expect(r['background-color']).toBe('transparent');
         expect(r.color).toBe('rgba(var(--center-channel-color-rgb), var(--icon-opacity))');
         expect(resolved(buttonsCss, '.btn.btn-icon:hover')['background-color']).toBe('rgba(var(--center-channel-color-rgb), 0.08)');
@@ -258,7 +258,7 @@ describe('3b.4.18 out-of-scope classes keep their values', () => {
 
     test('.btn.btn-transparent', () => {
         const r = resolved(buttonsCss, '.btn.btn-transparent');
-        expect(r.padding).toBe('7px 12px');
+        expect(r.padding).toBe('0 var(--sp-space-12)');
         expect(r.border).toBe('none');
         expect(resolved(buttonsCss, '.btn.btn-transparent:hover').background).toBe('var(--button-bg)');
         expect(resolved(buttonsCss, '.btn.btn-transparent:hover').color).toBe('var(--button-color)');
@@ -523,7 +523,7 @@ function btn(cls: string, state = '', opts: {attr?: string; fieldset?: boolean; 
 
 describe('3b.4.18 cascade: sizes and type win over Bootstrap 3', () => {
     test.each([
-        ['', 'var(--sp-control-height-40)', '14px'],
+        ['', 'var(--sp-control-height-32)', '14px'],
         ['btn-xs', 'var(--sp-control-height-24)', '12px'],
         ['btn-sm', 'var(--sp-control-height-32)', '14px'],
         ['btn-lg', '48px', '16px'],
@@ -767,9 +767,9 @@ describe('3b.4.18 cascade: out-of-scope classes', () => {
         expect(color(btn('btn-link', '', {attr: 'disabled'}))).toBe('var(--sp-text-disabled)');
     });
 
-    test('.btn-icon keeps 40px square and its icon colour', () => {
+    test('.btn-icon is a square of the 32px control height and its icon colour', () => {
         const el = btn('btn-icon');
-        expect(winner(el, ['width'])).toBe('40px');
+        expect(winner(el, ['width'])).toBe('var(--sp-control-height-32)');
         expect(color(el)).toBe('rgba(var(--center-channel-color-rgb), var(--icon-opacity))');
     });
 
