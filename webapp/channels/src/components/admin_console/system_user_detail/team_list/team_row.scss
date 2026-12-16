@@ -1,8 +1,6 @@
-@use 'utils/variables';
-
 .TeamRow {
     &:nth-child(odd) {
-        background: alpha-color(variables.$white, 0.5);
+        background: transparent; // ADR-053
     }
 }
 
@@ -11,7 +9,7 @@
     height: 80px;
     flex-direction: row;
     align-items: center;
-    border: 2px solid variables.$transparent;
+    border: 2px solid transparent; // ADR-053
 }
 
 .TeamRow__row .TeamRow__team-name {
@@ -52,16 +50,16 @@
 
     > a {
         padding: 3px 5px;
-        color: variables.$black;
+        color: var(--sp-text-caption); // ADR-053
         text-decoration: none;
 
         &:hover {
             border-radius: 3px;
-            background-color: variables.$light-gray;
+            background-color: var(--sp-hover); // ADR-053
         }
 
         &.warning {
-            color: variables.$red;
+            color: var(--sp-danger-text); // ADR-053
         }
     }
 }
