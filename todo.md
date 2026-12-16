@@ -379,45 +379,45 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 
 | ID | Task | Status | Note |
 |---|---|---|---|
-| 3b.7.6 | Tokens --sp-color-scheme, --sp-danger-text, placeholder 0.67 (ADR-068/072) | `[.]` | batch 1 dev |
+| 3b.7.6 | Tokens --sp-color-scheme, --sp-danger-text, placeholder 0.67 (ADR-068/072) | `[x]` | Haiku green: 4050; dark danger 5.6 accepted; 3 contrast todos (placeholder on app-bg 4.28, popover-title danger 4.18) |
 | 3b.7.1 | Input widget transparent surface (auth/console) | `[x]` | Haiku green: 487 |
 | 3b.7.2 | Console fields themed, 32px | `[x]` | Haiku green: 460; fix rounds 3 (data grid leftovers, lint) |
 | 3b.7.11 | Icon ::before flex-shrink 0 | `[x]` | Haiku green: 487; 8.8px→18px measured on preview |
 | 3b.7.7 | Workbench shared controls (issue aside, filter bar) | `[x]` | Haiku green: 3497; Milestone/Component selects in 3b.7.8 |
-| 3b.7.3 | Auth text colours | `[ ]` | after 3b.7.1 |
-| 3b.7.19 | Console section headers 0.72 | `[ ]` | after 3b.7.2 |
-| 3b.7.9 | Theme link/separator colours (ADR-067) | `[ ]` | batch 2 |
-| 3b.7.10 | Legacy vars + base anchors | `[ ]` | batch 2 |
-| 3b.7.4 | Reset page dark + copyright | `[ ]` | batch 2 |
-| 3b.7.5 | Auth header logo + edition badge | `[ ]` | batch 2 |
-| 3b.7.14 | Remove edition menu item/badge | `[ ]` | batch 2 |
-| 3b.7.15 | Console upsell + user links | `[ ]` | batch 2 |
-| 3b.7.16 | Marketplace banner | `[ ]` | batch 2 |
-| 3b.7.12 | Knock-out icons | `[ ]` | batch 2 |
-| 3b.7.8 | Workbench dialogs | `[ ]` | batch 2 |
+| 3b.7.3 | Auth text colours | `[x]` | Haiku green: 9 |
+| 3b.7.19 | Console section headers 0.72 | `[x]` | Haiku green: 584; revoke colour moved to 3b.7.15; pre-existing undefined --sys-color-sidebar-text-rgb noted |
+| 3b.7.9 | Theme link/separator colours (ADR-067) | `[x]` | Haiku green: 30 |
+| 3b.7.10 | Legacy vars + base anchors | `[x]` | Haiku green: 4829 tests / 72 suites; .color--link/$primary-color left for 3b.7.29 |
+| 3b.7.4 | Reset page dark + copyright | `[x]` | Haiku green: 5019; dark panel==app-bg and .signup-team-dir:hover left as todos |
+| 3b.7.5 | Auth header logo + edition badge | `[x]` | Haiku green: 9 |
+| 3b.7.14 | Remove edition menu item/badge | `[x]` | Haiku green: 3755; i18n-extract:check red on master pre-existing (formatjs exif2css.d.ts), locale catalogs keep 4 orphan ids |
+| 3b.7.15 | Console upsell + user links | `[x]` | Haiku green: 8211 |
+| 3b.7.16 | Marketplace banner | `[x]` | Haiku green: 347; locale catalogs keep orphan ids |
+| 3b.7.12 | Knock-out icons | `[x]` | Haiku green: 306; latent non-zero viewBox origin todo |
+| 3b.7.8 | Workbench dialogs | `[x]` | Haiku green: 3550/3550 workbench jest, eslint 0 err, tsc clean |
 | 3b.7.28 | Sweep Metropolis → IBM Plex (ADR-071) | `[ ]` | batch 3 |
-| 3b.7.23 | Buttons 32px | `[ ]` | batch 3 |
+| 3b.7.23 | Buttons 32px | `[x]` | Haiku green: 3716 passed (50 suites restyle+login+signup), generic_modal 14 passed, stylelint and eslint clean |
 | 3b.7.30 | Floating-label notch | `[ ]` | batch 3 |
-| 3b.7.17 | Footer copyright + community copy | `[ ]` | batch 3 |
-| 3b.7.18 | Error page copy | `[ ]` | batch 3 |
-| 3b.7.13 | Icon map guard + Documents icon | `[ ]` | batch 3 |
-| 3b.7.20 | Sidebar text contrast | `[ ]` | batch 3 |
-| 3b.7.21 | Labels to secondary | `[ ]` | batch 3 |
-| 3b.7.22 | Menu rows 32px + danger text | `[ ]` | batch 3 |
-| 3b.7.24 | Workbench navigator width | `[ ]` | batch 3 |
-| 3b.7.25 | Workbench accent + ID text | `[ ]` | batch 3 |
-| 3b.7.26 | Calendar default colour | `[ ]` | batch 3 |
+| 3b.7.17 | Footer copyright + community copy | `[x]` | Haiku green: 347; locale catalogs keep orphan ids |
+| 3b.7.18 | Error page copy | `[x]` | Haiku green: 347; locale catalogs keep orphan ids |
+| 3b.7.13 | Icon map guard + Documents icon | `[x]` | Haiku green: 3550/3550 workbench jest + 640/640 channels jest, eslint 0 err both sides |
+| 3b.7.20 | Sidebar text contrast | `[x]` | Haiku green: 21 |
+| 3b.7.21 | Labels to secondary | `[x]` | Haiku green: 21 |
+| 3b.7.22 | Menu rows 32px + danger text | `[x]` | Haiku green: 8211 |
+| 3b.7.24 | Workbench navigator width | `[x]` | Haiku green: 3550/3550 workbench jest, eslint 0 err, tsc clean |
+| 3b.7.25 | Workbench accent + ID text | `[x]` | Haiku green: 3629 |
+| 3b.7.26 | Calendar default colour | `[x]` | Haiku green: 26 |
 | 3b.7.29 | Sweep primary-as-text → --sp-link (ADR-067/071) | `[ ]` | batch 4 |
-| 3b.7.27 | Workbench page titles | `[ ]` | batch 4 |
-| 3b.7.31 | Docs tree icons | `[ ]` | batch 4 |
+| 3b.7.27 | Workbench page titles | `[x]` | Haiku green: 3629 |
+| 3b.7.31 | Docs tree icons | `[x]` | Haiku green: 3629 |
 | 3b.7.T | Trace: green dot, drafts badge, code block, browse footer, dropdown clip, tooltip #000, shield icon, 8px gap, 403 URLs, calendar time | `[.]` | explorer trace delivered (plan "Traced follow-ups"); Haiku closes it with 3b.7.R |
-| 3b.7.32 | Tour pulsating dot on tokens | `[ ]` | batch 3 |
-| 3b.7.33 | Drafts badge selector | `[ ]` | batch 3 |
-| 3b.7.34 | Code block single surface + Windows webpack regex | `[ ]` | batch 2 |
-| 3b.7.35 | Browse channels footer + dividers | `[ ]` | batch 3 |
-| 3b.7.36 | Category selector clip | `[ ]` | batch 3 |
+| 3b.7.32 | Tour pulsating dot on tokens | `[x]` | Haiku green: 34; dot offset over "+" checked at recapture |
+| 3b.7.33 | Drafts badge selector | `[x]` | Haiku green: 21 |
+| 3b.7.34 | Code block single surface + Windows webpack regex | `[x]` | Haiku green: 30 |
+| 3b.7.35 | Browse channels footer + dividers | `[x]` | Haiku green: 21 |
+| 3b.7.36 | Category selector clip | `[x]` | Haiku green: 34 |
 | 3b.7.37 | Rebuild platform dists before recapture (stale #000 tooltip) | `[ ]` | recapture |
-| 3b.7.38 | Calendar 24h formatters | `[ ]` | batch 3 |
+| 3b.7.38 | Calendar 24h formatters | `[x]` | Haiku green: 3629; doc_aside 12h times out of scope (todo) |
 | 3b.7.R | Recapture: members RHS, search-files-query, VE samples; re-audit | `[ ]` | after batches |
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
 

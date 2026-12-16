@@ -1,6 +1,14 @@
 # hand-off
 
-_Last updated: 2026-12-16 night. 3b.4 + 3b.5 done; visual audits next. See Session state._
+_Last updated: 2026-12-17. 3b.7 visual-fix wave mostly done; see "3b.7 fix wave (2026-12-17)" below first._
+
+## 3b.7 fix wave (2026-12-17) — read this first
+- **Plan:** `docs/plans/phase-3b7-visual-fixes.md` (audit: `docs/phases/3b/VISUAL-AUDIT.md`). ADR-067..072. todo.md section "3b.7".
+- **Committed + pushed (all Opus edge tests + Haiku green):** V1.1, 3b.7.1, .2, .3, .5, .6, .7, .8, .9, .10, .11, .12, .13, .14, .15, .16-18, .19, .20/21/33/35, .22, .23, .24, .25/27/31/38, .26, .32/36, .34. master head 04124cab.
+- **In flight:** 3b.7.30 notch (dev). 3b.7.4 committed 6e66515c.
+- **Not started:** 3b.7.30 notch (shares `input.scss`/`auth_pages.test.ts`), then the solo sweeps 3b.7.28 (Metropolis -> IBM Plex) and 3b.7.29 (primary-as-text -> --sp-link + guard; also `.color--link`, `$primary-color`/`$link-color` in `utils/_variables.scss`), then 3b.7.37 (rebuild platform dists + webapp dev build + workbench plugin) and 3b.7.R recapture (`fix:false`), VF audit, phase-end VERIFICATION.md.
+- **Open findings (todo, not blocking):** dark `--sp-panel-bg` == `--sp-app-bg` (1:1); `.signup-team-dir:hover` white; tour-dot offset over "+" (check at recapture; prop in `composer_plus_tour_tip.tsx`); `doc_aside.tsx:58` 12h times; dead `UpgradeExportDataModal`; locale catalogs keep removed ids; `--dnd-indicator` hex/rgb twin mismatch; build_sp_icons knockout assumes viewBox origin 0 0; console sidebar `shouldDisplay` throw unguarded.
+- **Gotchas (new):** jest needs `TZ=UTC` (Git Bash drops `TZ=Etc/UTC`); Haiku pre-commit runs cover all `src/sass/restyle`; tests must not read git HEAD (shallow CI) — pin a commit and register only when `git cat-file -e` finds it, `test.skip` is lint-banned; en.json shared across sub-tasks: stage per task by writing a blob (`git hash-object -w` + `update-index --cacheinfo`), `git add -p` is unavailable.
 
 ## State
 - Repos (fresh history, public):
