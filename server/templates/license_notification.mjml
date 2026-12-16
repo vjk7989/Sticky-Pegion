@@ -21,7 +21,7 @@
           <mj-text padding="0px" padding-bottom="24px" font-size="16px" line-height="24px" align="center" color="#000000" font-family="Arial">
             {{.Props.SubTitleTwo}}
           </mj-text>
-          <mj-button href="{{.Props.ButtonURL}}" padding="0px" border-top="16px" css-class="button" line-height="24px" align="center" font-family="Arial" font-size="16px" background-color="#1C58D9">
+          <mj-button href="{{.Props.ButtonURL}}" padding="0px" border-top="16px" css-class="button" line-height="24px" align="center" font-family="Arial" font-size="16px" background-color="#205DC2">
             {{.Props.Button}}
           </mj-button>
         </mj-column>
@@ -38,7 +38,7 @@
           <mj-text css-class="footerTitle" padding="24px 0px 0px 0px" align="left" font-family="Arial" color="#000000">
             {{.Props.NeedHelpTitle}}
           </mj-text>
-          <mj-text font-size="14px" line-height="20px" color="#3D3C40" padding="0px 0px" align="left" font-family="Arial">
+          <mj-text font-size="14px" line-height="20px" color="#333333" padding="0px 0px" align="left" font-family="Arial">
             {{.HTML.NeedHelpInfo}}
           </mj-text>
         </mj-column>

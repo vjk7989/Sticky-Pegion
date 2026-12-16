@@ -188,7 +188,7 @@
 - 3b.4.28 toasts [ ]
 - 3b.4.29 banners [ ]
 - 3b.4.30 loader colours [ ]
-- 3b.4.31-34 email templates, 4 groups [.] recoloured (18 files, grep clean, templates pkg go test ok); edge tests running
+- 3b.4.31-34 email templates, 4 groups [x]
 - 3b.4.35 channel switcher + browse channels [ ]
 - 3b.4.36 profile popover + channel members RHS [ ]
 - 3b.4.37 user settings modal + marketplace + drafts [ ]
