@@ -48,7 +48,7 @@ function loadGlyphs(root, files = MAPS) {
             if (name in glyphs) {
                 throw new IconError(`glyph ${name} is mapped twice`);
             }
-            const entry = typeof value === 'string' ? {src: value, fill: false} : {src: value.src, fill: value.fill === true};
+            const entry = typeof value === 'string' ? {src: value, fill: false} : {src: value.src, fill: value.fill === 'knockout' ? 'knockout' : value.fill === true};
             const match = (/^(lucide|tabler):([a-z0-9-]+)$/).exec(entry.src);
             if (match) {
                 entry.kind = match[1];
@@ -110,7 +110,26 @@ function paint(entry) {
     return entry.kind === 'compass' || entry.kind === 'pigeon' ? 'fill' : 'stroke';
 }
 
-function maskSvg(entry, svg) {
+const attrString = (a) => Object.entries(a).map(([k, v]) => `${k}='${v}'`).join(' ');
+const STROKE_ATTRS = `stroke-width='${STROKE_WIDTH}' stroke-linecap='round' stroke-linejoin='round'`;
+
+// "fill": "knockout": the first shape is filled, every later shape is cut out of it
+// through a mask (white keeps, black removes), so the inner shapes are transparent.
+function knockoutParts(name, svg) {
+    if (svg.children.length < 2) {
+        throw new IconError(`${name}: knockout needs more than one shape`);
+    }
+    const [base, ...cuts] = svg.children;
+    const [, , w, h] = svg.viewBox.split(/\s+/);
+    return {base, cuts, w, h};
+}
+
+function maskSvg(entry, svg, name) {
+    if (entry.fill === 'knockout') {
+        const {base, cuts, w, h} = knockoutParts(name, svg);
+        const cutShapes = cuts.map(({tag, attrs: a}) => `<${tag} ${attrString(a)}/>`).join('');
+        return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${svg.viewBox}'><defs><mask id='ko' maskUnits='userSpaceOnUse' x='0' y='0' width='${w}' height='${h}'><rect x='0' y='0' width='${w}' height='${h}' fill='white'/><g fill='none' stroke='black' ${STROKE_ATTRS}>${cutShapes}</g></mask></defs><g mask='url(#ko)' fill='black' stroke='black' ${STROKE_ATTRS}><${base.tag} ${attrString(base.attrs)}/></g></svg>`;
+    }
     const attrs = ['xmlns=\'http://www.w3.org/2000/svg\'', `viewBox='${svg.viewBox}'`];
     if (paint(entry) === 'fill') {
         attrs.push('fill=\'black\'');
@@ -174,12 +193,12 @@ ${nested} {
 
 function renderCss(glyphs, svgs, fa, faSvgs) {
     const rules = Object.keys(glyphs).sort().map((name) => {
-        const uri = dataUri(maskSvg(glyphs[name], svgs[name]));
+        const uri = dataUri(maskSvg(glyphs[name], svgs[name], name));
         return `.icon-${name}::before {\n    -webkit-mask-image: ${uri};\n    mask-image: ${uri};\n}\n`;
     });
     const faNames = Object.keys(fa).sort();
     const faRules = faNames.map((name) => {
-        const uri = dataUri(maskSvg(fa[name], faSvgs[name]));
+        const uri = dataUri(maskSvg(fa[name], faSvgs[name], name));
         return `.fa.fa-${name}::before {\n    -webkit-mask-image: ${uri};\n    mask-image: ${uri};\n}\n`;
     });
     return `${HEADER_CSS}\n${baseCss(faNames)}\n${[...rules, ...faRules].join('\n')}`;
@@ -192,7 +211,50 @@ function renderChildren(svg) {
     }).join(',\n    ');
 }
 
+// Knockout components need a mask id that is unique per instance because they share
+// one document; React.useId() does that (colons stripped so url(#id) stays valid).
+function renderKnockoutComponent(name, svg) {
+    const {base, cuts} = knockoutParts(name, svg);
+    const toEl = ({tag, attrs}) => `React.createElement(${q(tag)}, ${JSON.stringify(Object.fromEntries(Object.entries(attrs).map(([k, v]) => [camel(k), v])))})`;
+    return `${HEADER_JS}
+import React from 'react';
+
+const ${pascal(name)} = ({size, color, style, ...rest}) => {
+    const id = 'sp-ko-' + React.useId().replace(/:/g, '');
+    return React.createElement(
+        'svg',
+        {
+            xmlns: 'http://www.w3.org/2000/svg',
+            width: size || '1em',
+            height: size || '1em',
+            viewBox: ${q(svg.viewBox)},
+            fill: 'none',
+            strokeWidth: ${STROKE_WIDTH},
+            strokeLinecap: 'round',
+            strokeLinejoin: 'round',
+            style,
+            ...rest,
+        },
+        React.createElement('defs', null, React.createElement(
+            'mask',
+            {id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: ${svg.viewBox.split(/\s+/)[2]}, height: ${svg.viewBox.split(/\s+/)[3]}},
+            React.createElement('rect', {x: 0, y: 0, width: ${svg.viewBox.split(/\s+/)[2]}, height: ${svg.viewBox.split(/\s+/)[3]}, fill: 'white'}),
+            React.createElement('g', {fill: 'none', stroke: 'black'},
+                ${cuts.map(toEl).join(',\n                ')}),
+        )),
+        React.createElement('g', {mask: 'url(#' + id + ')', fill: color || 'currentColor', stroke: color || 'currentColor'},
+            ${toEl(base)}),
+    );
+};
+
+export default ${pascal(name)};
+`;
+}
+
 function renderComponent(name, entry, svg) {
+    if (entry.fill === 'knockout') {
+        return renderKnockoutComponent(name, svg);
+    }
     const isFill = paint(entry) === 'fill';
     const strokeProps = isFill ? '' : `
         stroke: color || 'currentColor',

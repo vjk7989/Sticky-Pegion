@@ -5,23 +5,32 @@
 
 import React from 'react';
 
-const CheckboxMarkedIcon = ({size, color, style, ...rest}) => React.createElement(
-    'svg',
-    {
-        xmlns: 'http://www.w3.org/2000/svg',
-        width: size || '1em',
-        height: size || '1em',
-        viewBox: "0 0 24 24",
-        fill: color || 'currentColor',
-        stroke: color || 'currentColor',
-        strokeWidth: 1.5,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-        style: {fill: color || 'currentColor', ...style},
-        ...rest,
-    },
-    React.createElement("rect", {"width":"18","height":"18","x":"3","y":"3","rx":"2"}),
-    React.createElement("path", {"d":"m16 9-5.5 5.5L8 12"}),
-);
+const CheckboxMarkedIcon = ({size, color, style, ...rest}) => {
+    const id = 'sp-ko-' + React.useId().replace(/:/g, '');
+    return React.createElement(
+        'svg',
+        {
+            xmlns: 'http://www.w3.org/2000/svg',
+            width: size || '1em',
+            height: size || '1em',
+            viewBox: "0 0 24 24",
+            fill: 'none',
+            strokeWidth: 1.5,
+            strokeLinecap: 'round',
+            strokeLinejoin: 'round',
+            style,
+            ...rest,
+        },
+        React.createElement('defs', null, React.createElement(
+            'mask',
+            {id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 24, height: 24},
+            React.createElement('rect', {x: 0, y: 0, width: 24, height: 24, fill: 'white'}),
+            React.createElement('g', {fill: 'none', stroke: 'black'},
+                React.createElement("path", {"d":"m16 9-5.5 5.5L8 12"})),
+        )),
+        React.createElement('g', {mask: 'url(#' + id + ')', fill: color || 'currentColor', stroke: color || 'currentColor'},
+            React.createElement("rect", {"width":"18","height":"18","x":"3","y":"3","rx":"2"})),
+    );
+};
 
 export default CheckboxMarkedIcon;

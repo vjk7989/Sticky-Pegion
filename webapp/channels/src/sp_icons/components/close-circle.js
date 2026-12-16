@@ -5,24 +5,33 @@
 
 import React from 'react';
 
-const CloseCircleIcon = ({size, color, style, ...rest}) => React.createElement(
-    'svg',
-    {
-        xmlns: 'http://www.w3.org/2000/svg',
-        width: size || '1em',
-        height: size || '1em',
-        viewBox: "0 0 24 24",
-        fill: color || 'currentColor',
-        stroke: color || 'currentColor',
-        strokeWidth: 1.5,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-        style: {fill: color || 'currentColor', ...style},
-        ...rest,
-    },
-    React.createElement("circle", {"cx":"12","cy":"12","r":"10"}),
-    React.createElement("path", {"d":"m15 9-6 6"}),
-    React.createElement("path", {"d":"m9 9 6 6"}),
-);
+const CloseCircleIcon = ({size, color, style, ...rest}) => {
+    const id = 'sp-ko-' + React.useId().replace(/:/g, '');
+    return React.createElement(
+        'svg',
+        {
+            xmlns: 'http://www.w3.org/2000/svg',
+            width: size || '1em',
+            height: size || '1em',
+            viewBox: "0 0 24 24",
+            fill: 'none',
+            strokeWidth: 1.5,
+            strokeLinecap: 'round',
+            strokeLinejoin: 'round',
+            style,
+            ...rest,
+        },
+        React.createElement('defs', null, React.createElement(
+            'mask',
+            {id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 24, height: 24},
+            React.createElement('rect', {x: 0, y: 0, width: 24, height: 24, fill: 'white'}),
+            React.createElement('g', {fill: 'none', stroke: 'black'},
+                React.createElement("path", {"d":"m15 9-6 6"}),
+                React.createElement("path", {"d":"m9 9 6 6"})),
+        )),
+        React.createElement('g', {mask: 'url(#' + id + ')', fill: color || 'currentColor', stroke: color || 'currentColor'},
+            React.createElement("circle", {"cx":"12","cy":"12","r":"10"})),
+    );
+};
 
 export default CloseCircleIcon;

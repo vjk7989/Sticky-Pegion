@@ -15,7 +15,7 @@
   "message-arrow-right-outline": "lucide:message-square-share",
   "message-check": {
     "src": "lucide:message-square-check",
-    "fill": true
+    "fill": "knockout"
   },
   "message-check-outline": "lucide:message-square-check",
   "message-minus-outline": "lucide:message-square-dashed",
@@ -98,7 +98,7 @@
   "shield-alert-outline": "lucide:shield-alert",
   "shield-check": {
     "src": "lucide:shield-check",
-    "fill": true
+    "fill": "knockout"
   },
   "shield-check-outline": "lucide:shield-check",
   "shield-lock-outline": "lucide:shield",

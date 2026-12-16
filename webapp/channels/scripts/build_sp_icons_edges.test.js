@@ -505,3 +505,27 @@ describe('build_sp_icons edges: line endings and licensing', () => {
         expect(hits).toEqual([]);
     });
 });
+
+// 3b.7.12 (V6-1, ADR-070): "fill": "knockout" cuts the later shapes out of the first.
+const STAR_URI = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'black\' stroke=\'black\' stroke-width=\'1.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\'/%3E%3C/svg%3E")';
+describe('knockout icons', () => {
+    const css = fs.readFileSync(path.join(REPO_ROOT, 'icons.css'), 'utf8');
+    const uriOf = (n) => (new RegExp(`\\.icon-${n}::before \\{\\n    -webkit-mask-image: (url\\("[^\\n]*"\\));`)).exec(css)[1];
+    const decode = (n) => decodeURIComponent((/,(.*)"\)$/).exec(uriOf(n))[1]);
+    const KNOCKOUT = ['close-circle', 'check-circle', 'checkbox-marked', 'clock', 'message-check', 'shield-check'];
+
+    test.each(KNOCKOUT)('%s: filled base, later shapes cut out through a mask', (n) => {
+        const svg = decode(n);
+        expect(svg).toContain('<mask id=\'ko\'');
+        expect(svg).toContain('<rect x=\'0\' y=\'0\' width=\'24\' height=\'24\' fill=\'white\'/>');
+        const mask = (/<mask[^>]*>(.*)<\/mask>/).exec(svg)[1];
+        expect(mask).toContain('<g fill=\'none\' stroke=\'black\'');
+        const base = (/<\/defs>(.*)<\/svg>/).exec(svg)[1];
+        expect(base).toContain('<g mask=\'url(#ko)\' fill=\'black\' stroke=\'black\'');
+        expect(base.match(/<(circle|path|rect)\b/g)).toHaveLength(1);
+    });
+
+    test('a non-knockout fill:true icon (star) is unchanged', () => {
+        expect(uriOf('star')).toBe(STAR_URI);
+    });
+});
