@@ -395,9 +395,9 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.7.16 | Marketplace banner | `[x]` | Haiku green: 347; locale catalogs keep orphan ids |
 | 3b.7.12 | Knock-out icons | `[x]` | Haiku green: 306; latent non-zero viewBox origin todo |
 | 3b.7.8 | Workbench dialogs | `[x]` | Haiku green: 3550/3550 workbench jest, eslint 0 err, tsc clean |
-| 3b.7.28 | Sweep Metropolis → IBM Plex (ADR-071) | `[ ]` | batch 3 |
+| 3b.7.28 | Sweep Metropolis → IBM Plex (ADR-071) | `[x]` | Haiku green: sass 76 suites/5121 tests; components 55 suites/614 tests; server template synthesised 600 (todo) |
 | 3b.7.23 | Buttons 32px | `[x]` | Haiku green: 3716 passed (50 suites restyle+login+signup), generic_modal 14 passed, stylelint and eslint clean |
-| 3b.7.30 | Floating-label notch | `[ ]` | batch 3 |
+| 3b.7.30 | Floating-label notch | `[.]` | no CSS cause found (input.scss, input.tsx, login.scss checked; headless render opens notch); re-check on live login at 3b.7.R; regression test input_notch.test.ts uncommitted |
 | 3b.7.17 | Footer copyright + community copy | `[x]` | Haiku green: 347; locale catalogs keep orphan ids |
 | 3b.7.18 | Error page copy | `[x]` | Haiku green: 347; locale catalogs keep orphan ids |
 | 3b.7.13 | Icon map guard + Documents icon | `[x]` | Haiku green: 3550/3550 workbench jest + 640/640 channels jest, eslint 0 err both sides |
