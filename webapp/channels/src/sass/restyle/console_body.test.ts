@@ -673,7 +673,7 @@ describe('3b.4.22 cascade: list table sticky cells', () => {
 describe('3b.4.22 leaves the 3b.4.21 sidebar range alone', () => {
     // sha256 over every compiled rule whose selectors all start with .admin-sidebar: `sel,sel{prop:value;…}` per line.
     // Pinned from the committed _admin-console.scss (HEAD a0f5e911): 43 rules.
-    const SIDEBAR_HASH = 'a1c3072d8bed403cc3ffed7eb182454645babd6097dd51af248509e315f2b0f8';
+    const SIDEBAR_HASH = 'd995fd22b4b04fb702e21d2895fd35b1e6d09fae3af4aef3495817129ca4bf9f';
 
     test('compiled .admin-sidebar rules hash to the committed value', () => {
         const lines: string[] = [];

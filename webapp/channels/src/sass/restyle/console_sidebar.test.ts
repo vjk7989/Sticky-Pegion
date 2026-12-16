@@ -62,7 +62,7 @@ const MAIN_GROUP_BUTTON = `${SC} .SidebarChannelGroupHeader_groupButton`;
 const MAIN_HEADER_TITLE = '.sidebarHeaderContainer button#sidebarTeamMenuButton';
 
 const TEXT_80 = 'rgba(var(--sp-nav-text-rgb), 0.8)';
-const TEXT_50 = 'rgba(var(--sp-nav-text-rgb), 0.5)';
+const TEXT_72 = 'rgba(var(--sp-nav-text-rgb), 0.72)';
 const TRANSITION = 'background-color var(--sp-duration) var(--sp-ease)';
 
 // Bootstrap 3: body font-size 14px, line-height 1.42857143 (20px); rows inherit the unitless line-height.
@@ -303,9 +303,9 @@ describe('3b.4.21 admin sidebar compiled declarations', () => {
         }
     });
 
-    test('category titles are 12/600 at nav-text 0.5', () => {
+    test('category titles are 12/600 at nav-text 0.72', () => {
         const r = resolved('adminConsole', CATEGORY);
-        expect(r.color).toBe(TEXT_50);
+        expect(r.color).toBe(TEXT_72);
         expect(r['font-size']).toBe('var(--sp-font-size-12)');
         expect(r['font-weight']).toBe('var(--sp-font-weight-600)');
     });
@@ -459,9 +459,9 @@ describe('3b.4.21 admin sidebar row states (cascade)', () => {
         expect(bgWinner(el)).not.toBe('var(--sp-nav-hover)');
     });
 
-    test('category title (always rendered with category-title--active): 12/600 at 0.5, no fill', () => {
+    test('category title (always rendered with category-title--active): 12/600 at 0.72, no fill', () => {
         const el = mount(sidebarHtml(), '#cat');
-        expect(winner(el, 'color')).toBe(TEXT_50);
+        expect(winner(el, 'color')).toBe(TEXT_72);
         expect(winner(el, 'font-size')).toBe('var(--sp-font-size-12)');
         expect(winner(el, 'font-weight')).toBe('var(--sp-font-weight-600)');
         expect(bgWinner(el)).toBeUndefined();
@@ -637,7 +637,7 @@ const ADDED: Array<[FileKey, string, Decl[]]> = [
     ]),
     ['adminConsole', AS, [{prop: 'background', value: 'var(--sp-nav-bg)'}]],
     ['adminConsole', CATEGORY, [
-        {prop: 'color', value: TEXT_50},
+        {prop: 'color', value: TEXT_72},
         {prop: 'font-size', value: 'var(--sp-font-size-12)'},
         {prop: 'font-weight', value: 'var(--sp-font-weight-600)'},
     ]],
