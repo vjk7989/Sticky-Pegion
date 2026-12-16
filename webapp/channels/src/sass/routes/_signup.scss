@@ -16,6 +16,7 @@ body {
     display: flex;
     height: 100vh;
     flex-direction: column;
+    background-color: var(--sp-app-bg); // ADR-053
 }
 
 .signup-header {

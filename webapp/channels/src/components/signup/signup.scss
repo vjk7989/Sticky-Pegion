@@ -56,8 +56,8 @@
 
         .signup-body-message-subtitle {
             padding-right: 170px;
-            color: rgba(var(--center-channel-color-rgb), 0.75);
-            font-size: 18px;
+            color: var(--sp-text-secondary); // ADR-053
+            font-size: var(--sp-font-size-14); // ADR-053
             font-weight: 400;
             line-height: 28px;
         }
@@ -123,11 +123,11 @@
         .signup-body-card {
             width: 540px;
             box-sizing: border-box;
-            border: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
-            border-radius: 8px;
+            border: 1px solid var(--sp-divider); // ADR-053
+            border-radius: var(--sp-radius-8); // ADR-053
             margin-left: 60px;
-            background-color: var(--center-channel-bg);
-            box-shadow: var(--elevation-5);
+            background-color: var(--sp-panel-bg); // ADR-053
+            box-shadow: var(--sp-shadow-popup); // ADR-053
 
             &.with-error {
                 @include mixins.shake-horizontally;
@@ -137,24 +137,24 @@
                 display: flex;
                 flex: 1;
                 flex-flow: column;
-                padding: 48px 56px;
+                padding: var(--sp-space-32); // ADR-053
                 border: none;
                 box-shadow: none;
 
                 .signup-body-card-title {
                     margin: 0;
-                    color: var(--center-channel-color);
+                    color: var(--sp-text-content); // ADR-053
                     font-family: 'Metropolis';
-                    font-size: 22px;
+                    font-size: var(--sp-font-size-20); // ADR-053
                     font-style: normal;
-                    font-weight: 600;
+                    font-weight: var(--sp-font-weight-600); // ADR-053
                     line-height: 28px;
                 }
 
                 .signup-body-card-preset-name {
                     margin: 8px 0 0;
-                    color: rgba(var(--center-channel-color-rgb), 0.75);
-                    font-size: 14px;
+                    color: var(--sp-text-secondary); // ADR-053
+                    font-size: var(--sp-font-size-14); // ADR-053
                     line-height: 20px;
                 }
 
@@ -178,7 +178,10 @@
                         @include mixins.primary-button;
                         @include mixins.button-large;
 
-                        width: 100%;                    
+                        width: 100%;
+                        height: var(--sp-control-height-40); // ADR-053
+                        border-radius: var(--sp-radius-4); // ADR-053
+                        font-size: var(--sp-font-size-14); // ADR-053                    
                     }
                 }
 
@@ -187,13 +190,13 @@
                     height: 1px;
                     justify-content: center;
                     margin: 40px 0;
-                    background: rgba(var(--center-channel-color-rgb), 0.08);
+                    background: var(--sp-divider); // ADR-053
                     text-align: center;
 
                     .signup-body-card-form-divider-label {
                         padding: 0 10px;
-                        background-color: var(--center-channel-bg);
-                        color: rgba(var(--center-channel-color-rgb), 0.75);
+                        background-color: var(--sp-panel-bg); // ADR-053
+                        color: var(--sp-text-secondary); // ADR-053
                         font-size: 12px;
                         line-height: 0;
                     }

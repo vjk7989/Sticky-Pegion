@@ -9,21 +9,24 @@
 
     .login-mfa-form-input {
         flex: 1;
-        background-color: var(--center-channel-bg);
+        background-color: var(--sp-panel-bg); // ADR-053
     }
 
     .login-mfa-form-button-container {
         display: flex;
         width: 170px;
         margin-left: 8px;
-        background-color: var(--center-channel-bg);
+        background-color: var(--sp-panel-bg); // ADR-053
 
         .login-mfa-form-button-submit {
             @include mixins.primary-button;
             @include mixins.button-large;
 
+            height: var(--sp-control-height-40); // ADR-053
             flex: 1;
+            border-radius: var(--sp-radius-4); // ADR-053
             margin: 0;
+            font-size: var(--sp-font-size-14); // ADR-053
         }
     }
 }
