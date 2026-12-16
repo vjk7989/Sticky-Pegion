@@ -3,6 +3,10 @@
 #browseChannelsModal {
     .modal-content {
         width: 100%;
+        border: 1px solid var(--sp-divider); // ADR-053
+        border-radius: var(--sp-radius-8); // ADR-053
+        background: var(--sp-popup); // ADR-053
+        box-shadow: var(--sp-shadow-modal); // ADR-053
     }
 
     .modal-dialog {
@@ -24,24 +28,28 @@
         padding: 0 32px;
 
         .input-clear {
-            top: 16px;
+            top: var(--sp-space-12); // ADR-053
             right: 14px;
         }
 
         #searchIcon {
             position: absolute;
             z-index: 2;
-            top: 16px;
+            top: var(--sp-space-12); // ADR-053
             left: 42px;
+            width: 16px; // ADR-053
+            height: 16px; // ADR-053
             color: rgba(var(--center-channel-color-rgb), 0.64);
             pointer-events: none;
         }
 
         #searchChannelsTextbox {
-            height: 48px;
-            border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+            height: var(--sp-control-height-40); // ADR-053
+            border: 1px solid var(--sp-border); // ADR-053
+            border-radius: var(--sp-radius-4); // ADR-053
+            background: transparent; // ADR-053
             box-shadow: none;
-            font-size: 16px;
+            font-size: var(--sp-font-size-14); // ADR-053
             padding-inline: 40px;
 
             &::placeholder {
@@ -49,7 +57,7 @@
             }
 
             &:focus {
-                border: 2px solid var(--button-bg);
+                border: 1px solid var(--sp-focus); // ADR-053
             }
         }
     }
@@ -146,7 +154,11 @@
 
         .more-modal__row {
             padding: 0 32px; // todo check
-            border-bottom: none;
+            border-bottom: 1px solid var(--sp-divider); // ADR-053
+
+            &:last-child {
+                border-bottom: none; // ADR-053
+            }
 
             .more-modal__details {
                 overflow: hidden;
@@ -163,8 +175,9 @@
                     margin-top: 0;
 
                     span {
-                        color: var(--center-channel-color);
-                        font-weight: 500;
+                        color: var(--sp-text-caption); // ADR-053
+                        font-size: var(--sp-font-size-14); // ADR-053
+                        font-weight: var(--sp-font-weight-600); // ADR-053
                     }
                 }
 
@@ -184,6 +197,8 @@
                     .more-modal__description {
                         overflow: hidden;
                         margin-left: 4px;
+                        color: var(--sp-text-tertiary); // ADR-053
+                        font-size: var(--sp-font-size-12); // ADR-053
                         font-weight: 400;
                         text-overflow: ellipsis;
                         white-space: nowrap;
@@ -192,6 +207,9 @@
                     #membershipIndicatorContainer {
                         display: flex;
                         align-items: center;
+                        padding: 2px 4px; // ADR-053
+                        border-radius: var(--sp-radius-4); // ADR-053
+                        background: var(--sp-selected); // ADR-053
 
                         span,
                         svg {
@@ -254,7 +272,7 @@
         .more-modal__row:hover,
         .more-modal__row:focus,
         .more-modal__row:focus-within {
-            background-color: rgba(var(--center-channel-color-rgb), 0.08);
+            background-color: var(--sp-hover); // ADR-053
             cursor: pointer;
 
             .more-modal__actions {
