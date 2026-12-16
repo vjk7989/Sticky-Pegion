@@ -5,7 +5,7 @@
     width: 65px;
     flex-direction: column;
     justify-content: space-between;
-    background-color: var(--sidebar-header-bg);
+    background-color: var(--sp-appbar-bg);
     text-align: center;
 
     .fa {
@@ -163,7 +163,30 @@
         }
 
         .team-container .add-team-button {
-            border-radius: var(--radius-m);
+            border-radius: var(--sp-radius-8);
+        }
+
+        .team-container .TeamIcon {
+            width: var(--sp-control-height-40);
+            height: var(--sp-control-height-40);
+            box-sizing: border-box;
+            border: none;
+            border-radius: var(--sp-radius-8);
+            background-color: transparent;
+            box-shadow: none;
+            transition: background-color var(--sp-duration) var(--sp-ease);
+
+            &:not(.no-hover):hover {
+                background-color: var(--sp-nav-hover);
+                box-shadow: none;
+            }
+
+            &:not(.no-hover):active,
+            &.active,
+            &.active:hover {
+                background-color: var(--sp-nav-selected);
+                box-shadow: none;
+            }
         }
     }
 }

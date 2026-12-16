@@ -156,8 +156,8 @@
 - 3b.4.0 SCSS test helper [x]
 - 3b.4.1 token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) [x]
 - 3b.4.2 app bar 68px [ ]
-- 3b.4.3 team sidebar + global header [.] fix round 2 green (1312 pass); Haiku running
-- 3b.4.4 left sidebar [ ]
+- 3b.4.3 team sidebar + global header [x]
+- 3b.4.4 left sidebar [.] dev
 - 3b.4.5 shell surfaces + cards [ ]
 - 3b.4.6 channel header [.] fix round 1 in; test being updated
 - 3b.4.7 channel intro + mobile navbar [ ]
@@ -169,7 +169,7 @@
 - 3b.4.13 composer extras [ ]
 - 3b.4.14 menus + autocomplete [x]
 - 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
-- 3b.4.15 popovers + tooltips [ ]
+- 3b.4.15 popovers + tooltips [.] dev
 - 3b.4.16 base modals [ ]
 - 3b.4.17 settings + confirm modals [ ]
 - 3b.4.18 buttons [ ]
@@ -177,7 +177,7 @@
 - 3b.4.20 console variables (follow theme) [ ]
 - 3b.4.21 console sidebar [ ]
 - 3b.4.22 console body [ ]
-- 3b.4.23 unthemed pages follow OS scheme [ ]
+- 3b.4.23 unthemed pages follow OS scheme [.] dev
 - 3b.4.24 login, signup, MFA [ ]
 - 3b.4.25 auth chrome + error page [ ]
 - 3b.4.26 emoji picker [ ]

@@ -3,13 +3,14 @@
 .HeaderIconButton {
     display: flex;
     overflow: visible;
-    width: auto;
+    width: var(--sp-control-height-32);
+    height: var(--sp-control-height-32);
     align-items: center;
     justify-content: center;
 
-    padding: 6px;
+    padding: 0;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--sp-radius-4);
     margin: 0;
 
     background: rgba(var(--bg-color), var(--bg-opacity));
@@ -17,6 +18,7 @@
     font: inherit;
     outline: none;
     text-align: inherit;
+    transition: background-color var(--sp-duration) var(--sp-ease);
 
     --bg-color: var(--sidebar-header-text-color-rgb);
     --text-color: var(--sidebar-header-text-color-rgb);
@@ -46,6 +48,16 @@
         &.HeaderIconButton--active, &:active, &[aria-expanded="true"][aria-haspopup="true"] {
             --bg-opacity: 0.16;
             --text-opacity: 1;
+        }
+
+        &:not(.HeaderIconButton--toggled):hover {
+            background: rgba(var(--sidebar-header-text-color-rgb), 0.08);
+        }
+
+        &:not(.HeaderIconButton--toggled).HeaderIconButton--active,
+        &:not(.HeaderIconButton--toggled):active,
+        &:not(.HeaderIconButton--toggled)[aria-expanded="true"][aria-haspopup="true"] {
+            background: rgba(var(--sidebar-header-text-color-rgb), 0.16);
         }
     }
     &:disabled {
