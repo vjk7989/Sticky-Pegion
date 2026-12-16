@@ -380,9 +380,9 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | ID | Task | Status | Note |
 |---|---|---|---|
 | 3b.7.6 | Tokens --sp-color-scheme, --sp-danger-text, placeholder 0.67 (ADR-068/072) | `[.]` | batch 1 dev |
-| 3b.7.1 | Input widget transparent surface (auth/console) | `[.]` | batch 1 dev |
-| 3b.7.2 | Console fields themed, 32px | `[.]` | batch 1 dev |
-| 3b.7.11 | Icon ::before flex-shrink 0 | `[.]` | batch 1 dev |
+| 3b.7.1 | Input widget transparent surface (auth/console) | `[x]` | Haiku green: 487 |
+| 3b.7.2 | Console fields themed, 32px | `[x]` | Haiku green: 460; fix rounds 3 (data grid leftovers, lint) |
+| 3b.7.11 | Icon ::before flex-shrink 0 | `[x]` | Haiku green: 487; 8.8px→18px measured on preview |
 | 3b.7.7 | Workbench shared controls (issue aside, filter bar) | `[x]` | Haiku green: 3497; Milestone/Component selects in 3b.7.8 |
 | 3b.7.3 | Auth text colours | `[ ]` | after 3b.7.1 |
 | 3b.7.19 | Console section headers 0.72 | `[ ]` | after 3b.7.2 |

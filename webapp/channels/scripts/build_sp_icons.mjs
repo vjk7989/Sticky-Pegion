@@ -143,6 +143,7 @@ const baseCss = (fa) => {
     display: inline-block;
     width: 1em;
     height: 1em;
+    flex-shrink: 0;
     margin: 0 .2em;
     vertical-align: -0.125em;
     speak: never;

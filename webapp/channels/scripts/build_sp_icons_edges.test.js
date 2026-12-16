@@ -165,6 +165,12 @@ describe('build_sp_icons edges: components', () => {
 describe('build_sp_icons edges: css', () => {
     const rules = new Map([...css.matchAll(/^\.icon-([a-z0-9-]+)::before \{\n {4}-webkit-mask-image: (url\("[^"]*"\));\n {4}mask-image: (url\("[^"]*"\));\n\}$/gm)].map((m) => [m[1], m]));
 
+    test('base ::before rule keeps icons from shrinking in flex parents', () => {
+        const base = (/\[class\^="icon-"\]::before,[^{]*\{([^}]*)\}/).exec(css);
+        expect(base).not.toBeNull();
+        expect(base[1]).toMatch(/^ {4}flex-shrink: 0;$/m);
+    });
+
     test('every icon-* class in compass css has a mask rule', () => {
         const compassClasses = [...new Set([...compassCss.matchAll(/\.icon-([a-z0-9-]+):before/g)].map((m) => m[1]))].sort();
         expect(compassClasses).toHaveLength(355);
