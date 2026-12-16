@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.4.14b–16 overlays leftovers · 3b.4.24–25 auth · 3b.4.35–37 switcher, profile, settings, drafts · 3b.5.x workbench · V1–VF audits · Phase 4 Stage 1 | — | 3b.4.26 emoji · 3b.4.13 composer extras | — | 3b.4.0 · 4.1 · 4.2 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 · 4.8 · 4.9 · 4.9b · 4.10 · 4.11 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.17 · 4.18 · 4.19 · 4.20 · 4.21 · 4.22 · 4.27 · 4.23 · 4.28 · 4.29 · 4.30 · 4.31–34 (and all of 3b.1–3b.3) |
+| 3b.4.14b–16 overlays leftovers · 3b.4.24–25 auth · 3b.4.35–37 switcher, profile, settings, drafts · 3b.5.x workbench · V1–VF audits · Phase 4 Stage 1 | — | — | — | 3b.4.0 · 4.1 · 4.2 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 · 4.8 · 4.9 · 4.9b · 4.10 · 4.11 · 4.12 · 4.13 · 4.14 · 4.14b · 4.15 · 4.16 · 4.17 · 4.18 · 4.19 · 4.20 · 4.21 · 4.22 · 4.27 · 4.23 · 4.26 · 4.28 · 4.29 · 4.30 · 4.31–34 (and all of 3b.1–3b.3) |
 
 Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -334,7 +334,7 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.10 | RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) | `[x]` |  |
 | 3b.4.11 | threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) | `[x]` | Haiku green: 256 tests, stylelint/eslint/tsc clean |
 | 3b.4.12 | composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) | `[x]` |  |
-| 3b.4.13 | composer extras | `[.]` | tests green (emoji 82, composer 97); Haiku run (marks done on green) |
+| 3b.4.13 | composer extras | `[x]` | Haiku green: 822 tests, stylelint/eslint/tsc clean |
 | 3b.4.14 | menus + autocomplete | `[x]` |  |
 | 3b.4.14b | menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled | `[x]` |  |
 | 3b.4.15 | popovers + tooltips | `[x]` |  |
@@ -346,15 +346,15 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.21 | console sidebar | `[x]` | Haiku green: 777 tests, stylelint/eslint/tsc clean |
 | 3b.4.22 | console body | `[x]` | Haiku green: 632 tests, stylelint/eslint/tsc clean |
 | 3b.4.23 | unthemed pages follow OS scheme | `[x]` |  |
-| 3b.4.24 | login, signup, MFA  (+ inputs on pages without .app__body still Bootstrap-styled: login, signup, error) | `[ ]` |  |
-| 3b.4.25 | auth chrome + error page | `[ ]` |  |
-| 3b.4.26 | emoji picker | `[.]` | tests green (emoji 82, composer 97); Haiku run (marks done on green) |
+| 3b.4.24 | login, signup, MFA  (+ inputs on pages without .app__body still Bootstrap-styled: login, signup, error) | `[.]` | dev |
+| 3b.4.25 | auth chrome + error page | `[.]` | dev |
+| 3b.4.26 | emoji picker | `[x]` | Haiku green: 482 tests, stylelint/eslint/tsc clean |
 | 3b.4.27 | search + files (+ global header search box: 32, radius 4, 14px) | `[x]` | Haiku green: 918 tests, stylelint/eslint/tsc clean |
 | 3b.4.28 | toasts | `[x]` | Haiku green: 470 tests (toast_wrapper IST baseline ignored), stylelint/eslint/tsc clean |
 | 3b.4.29 | banners | `[x]` | Haiku green: 797 tests, stylelint/eslint/tsc clean |
 | 3b.4.30 | loader colours | `[x]` | Haiku green: 502 tests, stylelint/eslint/tsc clean |
 | 3b.4.31-34 | email templates, 4 groups | `[x]` |  |
-| 3b.4.35 | channel switcher + browse channels | `[ ]` |  |
+| 3b.4.35 | channel switcher + browse channels | `[.]` | dev |
 | 3b.4.36 | profile popover + channel members RHS | `[ ]` |  |
 | 3b.4.37 | user settings modal + marketplace + drafts  (+ drafts header: drafts_and_schedule_posts.scss:16 border-default beats .Header divider; 56px literals at :13,27,31) | `[ ]` |  |
 | 3b.4.V1-V7 | , VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) | `[ ]` |  |
@@ -380,4 +380,5 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 |  | Plan: inventory of runtime service deps, build deps, fork set, repo layout, org migration, verification (lean-planner) | `[.]` | draft + user decisions (ADR-057); second Opus review running |
 |  | REMINDER for user: mobile push notifications (own push proxy, Firebase/APNs) deferred from v1 at user request; raise again when mobile ML1 lands or before v1 release | `[ ]` |  |
 |  | User step: create GitHub org (done: github.com/stickypigeon, user is admin) | `[x]` |  |
-|  | Move repos into the org: ONLY after the app is completely built, working and verified, with the user's explicit go-ahead | `[ ]` |  |
+|  |  | Server CI on GitHub: exec bits restored (a835d554); now blocked at setup-buildenv (needs upstream DOCKERHUB secrets to pull mattermost build images). Fix = P4.4.2 / E3 (own build image) | `[ ]` | Server CI red on every commit since repo start; Web App CI is the live gate |
+| Move repos into the org: ONLY after the app is completely built, working and verified, with the user's explicit go-ahead | `[ ]` |  |

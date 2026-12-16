@@ -28,7 +28,7 @@
         a {
             width: max-content;
             padding-top: 7px !important;
-            border-bottom-color: var(--button-bg) !important;
+            border-bottom-color: var(--sp-primary) !important;
 
             svg,
             div {
@@ -56,11 +56,16 @@
 // popover's own padding (`.popover-menu` in compass-ui's popover-menu/PopoverMenu.module.scss), which would
 // otherwise add space above and below the picker. PopoverMenu has no prop to remove that padding, so
 // recheck this when bumping compass-ui.
-.emoji-picker-popover.emoji-picker-popover {
+// The class sits on the compass surface itself, so :not(#_) outranks its generated radius and elevation.
+.emoji-picker-popover.emoji-picker-popover:not(#_) {
     overflow: hidden;
     min-width: 0;
     max-width: none;
     padding: 0;
+    border: 1px solid var(--sp-divider); // ADR-053
+    border-radius: var(--sp-radius-8); // ADR-053
+    background: var(--sp-popup); // ADR-053
+    box-shadow: var(--sp-shadow-popup); // ADR-053
 
     .emoji-picker {
         border: 0;
