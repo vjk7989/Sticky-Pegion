@@ -36,12 +36,14 @@
     --sp-positive: #05A05C;
     --sp-positive-hover: #05AD63;
     --sp-positive-pressed: #019253;
+    --sp-positive-solid: #037A47; // ADR-053: darker --sp-positive, white text 5.41:1 (AA) for solid bars
     --sp-negative: #CB4B42;
     --sp-negative-hover: #DC5148;
     --sp-negative-pressed: #B34139;
     --sp-error: #EB5757;
     --sp-urgent: #F5694A;
     --sp-warning: #F2994A;
+    --sp-on-warning: #1E1F21; // ADR-053: near-black text on --sp-warning, 7.41:1 (AA)
     --sp-won: #34DB80;
     --sp-inbox-dot: #F47758;
     --sp-font-size-11: 11px;

@@ -208,7 +208,7 @@
     .app__body {
         &.announcement-bar--fixed {
             .new-channel-modal .modal-content .GenericModal__wrapper {
-                height: calc(100vh - 40px);
+                height: calc(100vh - 32px); // ADR-053
             }
         }
     }

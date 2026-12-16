@@ -4,11 +4,11 @@
     display: flex;
     overflow: hidden;
     width: 100vw;
-    min-height: variables.$announcement-bar-height;
-    max-height: variables.$announcement-bar-height;
+    min-height: var(--sp-control-height-32); // ADR-053
+    max-height: var(--sp-control-height-32); // ADR-053
     align-items: center;
     justify-content: center;
-    background-color: #579eff;
+    background-color: var(--sp-primary); // ADR-053
     color: variables.$white;
     text-align: center;
 
@@ -24,9 +24,9 @@
         > span {
             overflow: hidden;
             padding: 0 8px;
-            font-size: 14px;
+            font-size: var(--sp-font-size-14); // ADR-053
             font-style: normal;
-            font-weight: 600;
+            font-weight: var(--sp-font-weight-500); // ADR-053
             line-height: 20px;
             text-overflow: ellipsis;
 
@@ -106,19 +106,19 @@
 }
 
 .announcement-bar-critical {
-    background-color: #f74343;
+    background-color: var(--error-text); // ADR-053
 }
 
 .announcement-bar-success {
-    background-color: #06d6a0;
+    background-color: var(--sp-positive-solid); // ADR-053
 }
 
 .announcement-bar-advisor {
-    background-color: #579eff;
+    background-color: var(--sp-primary); // ADR-053
 }
 
 .announcement-bar-advisor-ack {
-    background-color: #06d6a0;
+    background-color: var(--sp-positive-solid); // ADR-053
 }
 
 .announcement-bar-general {
@@ -126,15 +126,15 @@
 }
 
 .announcement-bar-warning {
-    background-color: var(--yellow-400);
-    color: var(--neutral-900);
+    background-color: var(--sp-warning); // ADR-053
+    color: var(--sp-on-warning); // ADR-053
     // Dark text on the gold bar -- the inverted appearance would otherwise
     // give white, which is what --sidebar-text resolves to on Denim.
     .announcement-bar__text {
         .announcement-bar__cta {
-            --button-fg: var(--neutral-900);
+            --button-fg: var(--sp-on-warning); // ADR-053
 
-            border-color: var(--neutral-900);
+            border-color: var(--sp-on-warning); // ADR-053
         }
     }
 }
