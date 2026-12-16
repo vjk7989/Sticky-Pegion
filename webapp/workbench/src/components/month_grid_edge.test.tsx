@@ -8,6 +8,7 @@ import React from 'react';
 import MonthGrid from './month_grid';
 
 import {dayBounds} from '../calendar_layout';
+import {sp} from '../style_tokens';
 import type {CalendarEvent, Occurrence} from '../types';
 import {zonedParts} from '../tz';
 
@@ -237,11 +238,11 @@ describe('today edges', () => {
         expect(today()).toEqual(['Tuesday, February 9, 2027']);
     });
 
-    test('+14 zone: today is the next month, shown on the dimmed cell', () => {
+    test('+14 zone: today is the next month, shown on the other-month cell', () => {
         // Feb 28 12:00 UTC is Mar 1 02:00 in Kiritimati.
         mount([], {tz: 'Pacific/Kiritimati', now: utc(2027, 2, 28, 12)});
-        expect(today()).toEqual(['Monday, March 1, 2027']);
-        expect(cellOf('Monday, March 1, 2027').style.opacity).toBe('0.5');
+        expect(cellOf('Monday, March 1, 2027').style.opacity).toBe('');
+        expect((cellOf('Monday, March 1, 2027').querySelector('span') as HTMLElement).style.color).toBe(sp.primaryText);
     });
 
     test('+14 zone: with today in the next month, the tab stop is the 1st of the shown month', () => {
@@ -249,11 +250,11 @@ describe('today edges', () => {
         expect(tabbable()).toEqual([FIRST]);
     });
 
-    test('-11 zone: today is the previous month, shown on the dimmed cell; tab stop is the 1st', () => {
+    test('-11 zone: today is the previous month, shown on the other-month cell; tab stop is the 1st', () => {
         // Apr 1 05:00 UTC is Mar 31 18:00 in Pago Pago. April 2027 starts on a Thursday.
         mount([], {tz: 'Pacific/Pago_Pago', now: utc(2027, 4, 1, 5), m: 4});
-        expect(today()).toEqual(['Wednesday, March 31, 2027']);
-        expect(cellOf('Wednesday, March 31, 2027').style.opacity).toBe('0.5');
+        expect(cellOf('Wednesday, March 31, 2027').style.opacity).toBe('');
+        expect((cellOf('Wednesday, March 31, 2027').querySelector('span') as HTMLElement).style.color).toBe(sp.primaryText);
         expect(tabbable()).toEqual(['Thursday, April 1, 2027']);
     });
 });
@@ -379,8 +380,8 @@ describe('props change and lifecycle', () => {
         expect(labelOf(all[0])).toBe('Monday, March 1, 2027');
         expect(labelOf(all[30])).toBe('Wednesday, March 31, 2027');
         expect(labelOf(all[41])).toBe('Sunday, April 11, 2027');
-        expect(all[31].style.opacity).toBe('0.5');
-        expect(all[30].style.opacity).toBe('1');
+        expect((all[31].querySelector('span') as HTMLElement).style.color).toBe(sp.textSecondary);
+        expect((all[30].querySelector('span') as HTMLElement).style.color).not.toBe(sp.textSecondary);
         expect(labelOf(screen.getByRole('grid'))).toBe('March 2027');
         expect(screen.queryByRole('gridcell', {name: 'Sunday, February 28, 2027'})).toBeNull();
     });

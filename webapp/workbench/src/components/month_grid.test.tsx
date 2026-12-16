@@ -6,6 +6,7 @@ import React from 'react';
 
 import MonthGrid from './month_grid';
 
+import {sp} from '../style_tokens';
 import type {CalendarEvent} from '../types';
 
 const utc = (y: number, m: number, d: number, h = 0, mi = 0) => Date.UTC(y, m - 1, d, h, mi);
@@ -69,14 +70,14 @@ describe('structure', () => {
         const all = cells();
         expect(all[0].getAttribute('aria-label')).toBe('Monday, July 26, 2027');
         expect(all[36].getAttribute('aria-label')).toBe('Tuesday, August 31, 2027');
-        expect(all[36].style.opacity).toBe('1');
+        expect((all[36].querySelector('span') as HTMLElement).style.color).not.toBe(sp.textSecondary);
     });
 
-    test('cells outside the month are dimmed', () => {
+    test('day numbers outside the month use textSecondary', () => {
         mount([]);
         const all = cells();
-        expect(all.slice(0, 28).every((c) => c.style.opacity === '1')).toBe(true);
-        expect(all.slice(28).every((c) => c.style.opacity === '0.5')).toBe(true);
+        expect(all.slice(0, 28).every((c) => (c.querySelector('span') as HTMLElement).style.color !== sp.textSecondary)).toBe(true);
+        expect(all.slice(28).every((c) => (c.querySelector('span') as HTMLElement).style.color === sp.textSecondary)).toBe(true);
     });
 
     test('today is marked, using the zone and not the browser day', () => {

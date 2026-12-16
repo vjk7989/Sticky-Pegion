@@ -67,11 +67,12 @@ describe('surface', () => {
         expect(headRow.style.borderBottom).toBe(`1px solid ${sp.border}`);
     });
 
-    test('out-of-month cells still dim to 0.5 and in-month to 1 (behaviour unchanged)', () => {
+    test('out-of-month day numbers use textSecondary and no cell dims', () => {
         render(<MonthGrid {...props([])}/>);
         const all = screen.getAllByRole('gridcell');
-        expect(all[0].style.opacity).toBe('1'); // Feb 1
-        expect(all[41].style.opacity).toBe('0.5'); // Mar 14
+        expect(dayNumber('Monday, February 1, 2027').style.color).not.toBe(sp.textSecondary);
+        expect(all[41].style.opacity).toBe('');
+        expect(dayNumber('Sunday, March 14, 2027').style.color).toBe(sp.textSecondary);
     });
 });
 
@@ -142,5 +143,22 @@ describe('chips (user colours unchanged)', () => {
         fireEvent.keyDown(document.activeElement as Element, {key: 'ArrowDown'});
         fireEvent.keyDown(document.activeElement as Element, {key: 'ArrowLeft'});
         expect(collisions(consoleError)).toEqual([]);
+    });
+});
+
+describe('other-month dates (3b.8.15)', () => {
+    test('no cell has opacity; only other-month day numbers use textSecondary; today keeps its style', () => {
+        render(<MonthGrid {...props([ev('a', utc(2027, 3, 29, 9), utc(2027, 3, 29, 10))], {m: 4, now: utc(2027, 4, 10, 12)})}/>);
+        const cells = screen.getAllByRole('gridcell');
+        expect(cells).toHaveLength(42);
+        cells.forEach((c) => expect(c.style.opacity).toBe(''));
+        expect(dayNumber('Monday, March 29, 2027').style.color).toBe(sp.textSecondary);
+        expect(dayNumber('Sunday, May 9, 2027').style.color).toBe(sp.textSecondary);
+        expect(dayNumber('Thursday, April 15, 2027').style.color).not.toBe(sp.textSecondary);
+        const today = dayNumber('Saturday, April 10, 2027');
+        expect(today.style.background).toBe(sp.primary);
+        expect(today.style.color).toBe(sp.primaryText);
+        const chip = screen.getByRole('gridcell', {name: 'Monday, March 29, 2027'}).querySelector('button') as HTMLElement;
+        expect(chip.style.opacity).toBe('');
     });
 });

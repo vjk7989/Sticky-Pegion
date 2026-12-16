@@ -142,6 +142,16 @@ describe('editor surface', () => {
         await open();
         expect(screen.getByRole('status').style.fontSize).toBe(sp.fontSize12);
     });
+
+    test('the title is fontSize20 / 600 and the crumbs use textSecondary with no opacity', async () => {
+        await open();
+        const title = screen.getByLabelText('Title');
+        expect(title.style.fontSize).toBe(sp.fontSize20);
+        expect(title.style.fontWeight).toBe('600');
+        const crumbs = screen.getByRole('navigation', {name: 'Breadcrumb'});
+        expect(crumbs.style.opacity).toBe('');
+        expect(crumbs.style.color).toBe(sp.textSecondary);
+    });
 });
 
 describe('EDITOR_CSS', () => {

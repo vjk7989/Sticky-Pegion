@@ -31,6 +31,7 @@ const styles = {
     head: {textAlign: 'center', padding: `${sp.space4} 0`, fontWeight: 600},
     cell: {minHeight: 96, minWidth: 0, padding: sp.space2, boxSizing: 'border-box', overflow: 'hidden', borderLeft: `1px solid ${sp.border}`, borderTop: `1px solid ${sp.border}`},
     dayNumber: {fontSize: sp.fontSize12, padding: `0 ${sp.space4}`},
+    otherMonth: {color: sp.textSecondary},
     today: {background: sp.primary, color: sp.primaryText, borderRadius: 10},
     chip: {display: 'flex', gap: sp.space4, width: '100%', overflow: 'hidden', whiteSpace: 'nowrap', textAlign: 'left', border: 'none', borderRadius: 3, padding: `0 ${sp.space4}`, marginTop: 1, color: sp.chipText, fontSize: sp.fontSize12, cursor: 'pointer'},
     title: {overflow: 'hidden', textOverflow: 'ellipsis'},
@@ -132,7 +133,7 @@ const MonthGrid = ({y, m, tz, occurrences, eventsById, colorOf, onOpen, onCreate
                                 tabIndex={i === tabCell ? 0 : -1}
                                 aria-label={dateFmt.format(Date.UTC(c.y, c.m - 1, c.d))}
                                 aria-current={isToday ? 'date' : undefined}
-                                style={{...styles.cell, opacity: c.inMonth ? 1 : 0.5}}
+                                style={styles.cell}
                                 onFocus={(e) => {
                                     if (e.target === e.currentTarget) {
                                         setFocus(i);
@@ -145,7 +146,7 @@ const MonthGrid = ({y, m, tz, occurrences, eventsById, colorOf, onOpen, onCreate
                                     }
                                 }}
                             >
-                                <span style={{...styles.dayNumber, ...(isToday ? styles.today : {})}}>{c.d}</span>
+                                <span style={{...styles.dayNumber, ...(c.inMonth ? {} : styles.otherMonth), ...(isToday ? styles.today : {})}}>{c.d}</span>
                                 {chips[i].chips.map((chip) => {
                                     const e = own(eventsById, chip.eventId);
                                     if (!e) {

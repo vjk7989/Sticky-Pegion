@@ -436,8 +436,8 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.8.11 | Remove locked Manage User Settings (V4-6) | `[ ]` | after 3b.8.10 |
 | 3b.8.12 | Error page follows theme logged out (N2) | `[ ]` | batch 3 |
 | 3b.8.13 | Marketplace description contrast (V3-6) | `[ ]` | batch 2 |
-| 3b.8.14 | Docs title and breadcrumbs (V7-8/9) | `[ ]` | after 3b.8.8 |
-| 3b.8.15 | Other-month dates (V7-9) | `[ ]` | after 3b.8.14 |
+| 3b.8.14 | Docs title and breadcrumbs (V7-8/9) | `[x]` | Haiku green: 3746; todo: doc_editor status/muted opacity 0.7 |
+| 3b.8.15 | Other-month dates (V7-9) | `[x]` | Haiku green: 3746 |
 | 3b.8.16 | 32px controls: console + settings footer (V4-8) | `[ ]` | after 3b.8.6 |
 | 3b.8.17 | VE rendered email capture (Inbucket; defer if Docker fails) | `[ ]` | batch 3 |
 | 3b.8.R | Rebuild, recapture screens/3b8, probe, Opus re-audit | `[ ]` | after all |
