@@ -1,11 +1,7 @@
-@use 'sass:color';
-
-@use 'utils/variables';
-
 .DataGrid {
     width: 100%;
     padding: 2rem 2rem 2rem 2rem;
-    background: variables.$bg--gray;
+    background: var(--sp-panel-bg); // ADR-053
     color: var(--sys-center-channel-color);
 
     .DataGrid_search {
@@ -15,8 +11,8 @@
         align-items: center;
         justify-content: space-between;
         padding: 0.5em 0;
-        border-bottom: solid 1px rgba(0, 0, 0, 0.1);
-        background: variables.$white;
+        border-bottom: solid 1px var(--sp-divider); // ADR-053
+        background: var(--sp-panel-bg); // ADR-053
         font-weight: 600;
         gap: 8px;
 
@@ -54,7 +50,7 @@
                 position: absolute;
                 top: 5px;
                 left: 10px;
-                color: variables.$dark-gray;
+                color: var(--sp-text-secondary); // ADR-053
                 pointer-events: none;
             }
 
@@ -70,8 +66,8 @@
         display: flex;
         flex-direction: row;
         padding: 0.5em 0;
-        border-bottom: solid 1px rgba(0, 0, 0, 0.1);
-        color: rgba(0, 0, 0, 0.87);
+        border-bottom: solid 1px var(--sp-divider); // ADR-053
+        color: var(--sp-text-caption); // ADR-053
         font-size: 1.1em;
         font-weight: 600;
     }
@@ -85,7 +81,7 @@
             padding-top: 20px;
             padding-bottom: 20px;
             margin: auto;
-            color: rgba(0, 0, 0, 0.3);
+            color: var(--sp-text-secondary); // ADR-053
             font-size: 1.6rem;
         }
 
@@ -93,7 +89,7 @@
             width: 100%;
             padding-top: 20px;
             padding-bottom: 20px;
-            color: rgba(0, 0, 0, 0.3);
+            color: var(--sp-text-secondary); // ADR-053
             font-size: 1.6rem;
             text-align: center;
         }
@@ -102,12 +98,12 @@
             border-left: 2px solid transparent;
 
             &:nth-child(odd) {
-                background-color: variables.$bg--gray;
+                background-color: var(--sp-panel-bg); // ADR-053
             }
 
             &:hover {
-                border-left: 2px solid variables.$primary-color;
-                background-color: color.adjust(variables.$primary-color, $lightness: 45%);
+                border-left: 2px solid var(--sp-border); // ADR-053
+                background-color: var(--sp-hover); // ADR-053
             }
 
             .DataGrid_cell {
@@ -117,7 +113,7 @@
                 white-space: nowrap;
 
                 .more-modal__shared-actions {
-                    color: rgba(61, 60, 64, 0.75);
+                    color: var(--sp-text-secondary); // ADR-053
 
                     .shared-user-icon {
                         width: 16px;
@@ -152,10 +148,10 @@
         height: auto;
         flex-direction: row;
         padding: 8px;
-        border-top: solid 1px rgba(0, 0, 0, 0.1);
-        border-bottom: solid 1px rgba(0, 0, 0, 0.1);
-        background: variables.$white;
-        color: rgba(0, 0, 0, 0.5);
+        border-top: solid 1px var(--sp-divider); // ADR-053
+        border-bottom: solid 1px var(--sp-divider); // ADR-053
+        background: var(--sp-panel-bg); // ADR-053
+        color: var(--sp-text-secondary); // ADR-053
         font-size: 1.1em;
         text-align: right;
 
@@ -167,7 +163,7 @@
 
     &.customTable {
         padding: 0;
-        background: #fff;
+        background: var(--sp-panel-bg); // ADR-053
 
         .DataGrid_header {
             padding: 8px 0;
@@ -194,7 +190,7 @@
             border-left: none;
 
             &:nth-child(odd) {
-                background: #fff;
+                background: var(--sp-panel-bg); // ADR-053
             }
 
             &:nth-child(even) {
