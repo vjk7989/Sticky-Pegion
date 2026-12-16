@@ -125,7 +125,7 @@
         align-items: center;
         padding: 0 1.6rem;
         color: var(--sp-text-caption);
-        font-family: Metropolis, sans-serif;
+        font-family: var(--sp-font-sans); // ADR-053
         font-size: var(--sp-font-size-16);
         font-weight: 600;
         line-height: 1;

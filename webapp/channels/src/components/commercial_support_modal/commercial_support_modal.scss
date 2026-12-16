@@ -63,7 +63,7 @@
 }
 
 .modal-header .modal-title {
-    font-family: Metropolis, sans-serif;
+    font-family: var(--sp-font-sans); // ADR-053
     font-weight: 600 !important;
 }
 

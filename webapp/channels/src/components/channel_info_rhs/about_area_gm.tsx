@@ -18,7 +18,7 @@ import EditableArea from './components/editable_area';
 import LineLimiter from './components/linelimiter';
 
 const Usernames = styled.p`
-    font-family: Metropolis, sans-serif;
+    font-family: var(--sp-font-sans);
     font-size: 18px;
     line-height: 24px;
     color: rgb(var(--center-channel-color-rgb));

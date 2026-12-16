@@ -15,7 +15,7 @@ h3.markdown__heading {
 }
 
 h4.markdown__heading {
-    font-family: Metropolis, sans-serif;
+    font-family: var(--sp-font-sans); // ADR-053
     font-size: 19px;
 }
 

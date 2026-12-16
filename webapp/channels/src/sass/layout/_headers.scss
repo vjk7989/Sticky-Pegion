@@ -221,7 +221,7 @@
         align-self: center;
         margin: 0 0 0 2px;
         color: var(--sp-text-caption);
-        font-family: Metropolis, sans-serif;
+        font-family: var(--sp-font-sans); // ADR-053
         font-size: var(--sp-font-size-16);
         font-weight: var(--sp-font-weight-600);
         line-height: 16px;
@@ -885,7 +885,7 @@
 
         .team__name {
             margin: 0;
-            font-family: Metropolis, sans-serif;
+            font-family: var(--sp-font-sans); // ADR-053
             line-height: 22px;
         }
 

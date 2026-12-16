@@ -196,7 +196,6 @@ var config = {
                 {from: 'src/images/cloud-upgrade-person-hand-to-face.png', to: 'images'},
                 {from: 'src/images/payment_processing.png', to: 'images'},
                 {from: 'src/images/purchase_alert.png', to: 'images'},
-                {from: 'src/fonts/Metropolis-SemiBold.woff', to: 'fonts'},
                 {from: 'src/fonts/IBMPlexSans-Regular-Latin1.woff2', to: 'fonts'},
                 {from: path.join(path.dirname(require.resolve('pdfjs-dist/package.json')), 'cmaps'), to: 'cmaps'},
             ],

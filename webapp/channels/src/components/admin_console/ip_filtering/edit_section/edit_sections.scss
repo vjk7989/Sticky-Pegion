@@ -137,7 +137,7 @@
         .Title {
             margin-bottom: 8px;
             color: var(--center-channel-color, #3f4350);
-            font-family: Metropolis;
+            font-family: var(--sp-font-sans); // ADR-053
             font-size: 20px;
             font-style: normal;
             font-weight: 600;

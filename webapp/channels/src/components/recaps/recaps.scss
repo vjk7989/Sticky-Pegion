@@ -37,7 +37,7 @@
             .recaps-title {
                 margin: 0;
                 color: var(--center-channel-color);
-                font-family: 'Metropolis', sans-serif;
+                font-family: var(--sp-font-sans); // ADR-053
                 font-size: 16px;
                 font-weight: 600;
                 line-height: 24px;
@@ -138,7 +138,7 @@
                 .recap-item-title {
                     margin: 0 0 8px;
                     color: var(--center-channel-color);
-                    font-family: 'Metropolis', sans-serif;
+                    font-family: var(--sp-font-sans); // ADR-053
                     font-size: 22px;
                     font-weight: 600;
                     line-height: 28px;
@@ -248,7 +248,7 @@
         padding: 8px;
         margin-top: 12px;
         color: var(--center-channel-color);
-        font-family: 'Metropolis', sans-serif;
+        font-family: var(--sp-font-sans); // ADR-053
         font-size: 20px;
         font-weight: 600;
         gap: 12px;
@@ -416,7 +416,7 @@
             .recap-processing-title {
                 margin: 0 0 8px;
                 color: var(--center-channel-color);
-                font-family: 'Metropolis', sans-serif;
+                font-family: var(--sp-font-sans); // ADR-053
                 font-size: 22px;
                 font-weight: 600;
                 line-height: 28px;

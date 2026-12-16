@@ -395,7 +395,7 @@
                     border: none;
                     margin-bottom: 10px;
                     color: inherit;
-                    font-family: Metropolis, sans-serif;
+                    font-family: var(--sp-font-sans); // ADR-053
                     font-size: 18px;
                     font-weight: 600;
                     line-height: 24px;

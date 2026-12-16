@@ -16,7 +16,7 @@
 }
 
 .TeamIcon__initials {
-    font-family: Metropolis, sans-serif;
+    font-family: var(--sp-font-sans); // ADR-053
     letter-spacing: 0.02em;
     user-select: none;
 

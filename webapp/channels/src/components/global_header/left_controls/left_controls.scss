@@ -46,7 +46,7 @@ $menuWidth: 240px;
             gap: 6px;
 
             &-heading {
-                font-family: "Metropolis";
+                font-family: var(--sp-font-sans); // ADR-053
                 font-size: 16px;
                 font-weight: 600;
             }
@@ -60,7 +60,7 @@ $menuWidth: 240px;
             .globalHeader-leftControls-productBranding-licensedEdition-heading {
                 position: relative;
 
-                // Metropolis sits its capitals about 1px above the middle of its line box, so
+                // The old heading font sat its capitals about 1px above the middle of its line box, so
                 // nudge it down to line them up with the centre of the grid icon beside it.
                 top: 1px;
                 overflow: hidden;

@@ -225,9 +225,9 @@ describe('3b.7.3 edge: declared colours, every variant including @media', () => 
         ['signup', '.signup-body .signup-body-content .signup-body-message .signup-body-message-title'],
         ['signup', '.signup-body .signup-body-content .signup-body-no-login .signup-body-no-login-title'],
         ['column', '.content-layout-column .content-layout-column-title'],
-    ])('%s: %s keeps font-family Metropolis (font untouched)', (file, selector) => {
+    ])('%s: %s uses font-family var(--sp-font-sans)', (file, selector) => {
         const fonts = declsFor(compiled[file], selector, true).filter((d) => d.prop === 'font-family').map((d) => d.value);
-        expect(fonts).toEqual(['Metropolis']);
+        expect(fonts).toEqual(['var(--sp-font-sans)']);
     });
 
     test('.alternate-link__message declares no font-family (font untouched)', () => {

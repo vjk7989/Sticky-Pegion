@@ -615,18 +615,18 @@ describe('3b.4.7 range guard', () => {
         expect(navEnd).toBeGreaterThan(navStart);
     });
 
-    test('source before .channel-intro is byte-identical to before (13332 chars, LF)', () => {
+    test('source before .channel-intro is byte-identical to before (13340 chars, LF)', () => {
         const head = src.slice(0, introStart);
-        expect(head.length).toBe(13332);
-        expect(sha(head)).toBe('ca2db903739c88594d9c8a0428415896d203abf94628332fdf73d7eb55533f57');
+        expect(head.length).toBe(13340);
+        expect(sha(head)).toBe('e48e9bba679f5afedae28bcd0d4b49fc08599b8e42db38b4516846f387f63577');
     });
 
     // Updated for 3b.4.21 (shared team-header block, ADR-054 / §8.2): was 5209 chars, ea32c84b...; the hash now pins
     // the post-3b.4.21 state so 3b.4.7 still cannot move anything in this range.
-    test('source from the Team Header comment to #navbar_wrapper is byte-identical to the 3b.4.21 state (5258 chars, LF)', () => {
+    test('source from the Team Header comment to #navbar_wrapper is byte-identical to the 3b.4.21 state (5266 chars, LF)', () => {
         const mid = src.slice(teamStart, navStart);
-        expect(mid.length).toBe(5258);
-        expect(sha(mid)).toBe('dc8b406435b2d37e28282af5f3610e4666c1ed0c2133d71fc89ca13ac3e15569');
+        expect(mid.length).toBe(5266);
+        expect(sha(mid)).toBe('2ccfa95d41308113c1da4adc5db3b676b0e01d51bb2488ff0582de7e376d408d');
     });
 
     test('source from .channel-header__navbar to EOF is byte-identical to before (449 chars, LF)', () => {

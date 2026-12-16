@@ -24,7 +24,7 @@
 
         .rdp-caption_label {
             color: var(--center-channel-color);
-            font-family: 'Metropolis';
+            font-family: var(--sp-font-sans); // ADR-053
             font-size: 16px;
             font-style: normal;
             font-weight: 600;

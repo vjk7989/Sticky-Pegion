@@ -11,7 +11,7 @@
 
             &__title {
                 color: var(--center-channel-color);
-                font-family: 'Metropolis', serif;
+                font-family: var(--sp-font-sans); // ADR-053
                 font-size: 22px;
                 font-weight: 600;
                 line-height: 28px;

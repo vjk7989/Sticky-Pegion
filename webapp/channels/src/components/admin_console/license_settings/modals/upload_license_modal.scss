@@ -40,7 +40,7 @@
         .title {
             margin: 0 0 10px 0;
             color: #3f4350;
-            font-family: Metropolis;
+            font-family: var(--sp-font-sans); // ADR-053
             font-size: 22px;
             font-weight: 600;
             line-height: 28px;

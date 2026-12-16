@@ -116,7 +116,7 @@ $profilePopoverBorderWidth: 1px;
             >p {
                 margin: 0;
                 color: var(--sp-text-content); // ADR-053
-                font-family: Metropolis, sans-serif;
+                font-family: var(--sp-font-sans); // ADR-053
                 font-size: var(--sp-font-size-16); // ADR-053
                 font-weight: var(--sp-font-weight-600); // ADR-053
                 line-height: 24px; // ADR-053

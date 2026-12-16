@@ -15,7 +15,7 @@
 
     .content-layout-column-title {
         color: var(--sp-text-caption); // ADR-053
-        font-family: Metropolis;
+        font-family: var(--sp-font-sans); // ADR-053
         font-size: 40px;
         font-weight: 600;
         letter-spacing: -0.02em;

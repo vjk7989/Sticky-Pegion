@@ -238,7 +238,7 @@ describe('3b.4.24 theme: tokens defined for both built-in themes', () => {
         expect(new Set(usedTokens)).toEqual(new Set([
             '--sp-text-secondary', '--sp-font-size-14', '--sp-divider', '--sp-radius-8', '--sp-panel-bg', '--sp-shadow-popup',
             '--sp-space-32', '--sp-text-content', '--sp-font-size-20', '--sp-font-weight-600', '--sp-link',
-            '--sp-control-height-40', '--sp-radius-4', '--sp-app-bg', '--sp-text-caption', '--sp-danger-text',
+            '--sp-control-height-40', '--sp-radius-4', '--sp-app-bg', '--sp-text-caption', '--sp-danger-text', '--sp-font-sans',
         ]));
     });
 
@@ -277,9 +277,9 @@ describe('3b.4.24 token rule (ADR-053)', () => {
 
     test('marker counts per file (pins the diff size)', () => {
         expect(Object.fromEntries(CHANGED.map((k) => [k, markerLines(k).length]))).toEqual({
-            login: 18,
+            login: 20,
             mfa: 5,
-            signup: 20,
+            signup: 23,
             route: 6,
         });
     });
@@ -312,7 +312,7 @@ describe('3b.4.24 token rule (ADR-053)', () => {
             return props.map((p) => `${p}: ${r[p]}`);
         };
         expect(pick('login', SEL.login.card, ['width', 'margin-left'])).toEqual(['width: 540px', 'margin-left: 60px']);
-        expect(pick('login', SEL.login.title, ['line-height', 'font-family'])).toEqual(['line-height: 28px', 'font-family: "Metropolis"']);
+        expect(pick('login', SEL.login.title, ['line-height', 'font-family'])).toEqual(['line-height: 28px', 'font-family: var(--sp-font-sans)']);
         expect(pick('login', SEL.login.subtitle, ['font-weight', 'line-height'])).toEqual(['font-weight: 400', 'line-height: 28px']);
         expect(pick('login', SEL.login.submit, ['margin-top', 'padding', 'line-height'])).toEqual(['margin-top: 30px', 'padding: 0 24px', 'line-height: 18px']);
         expect(pick('login', SEL.login.divider, ['margin'])).toEqual(['margin: 40px 0']);

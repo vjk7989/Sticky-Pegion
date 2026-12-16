@@ -10,7 +10,7 @@
     .upgrade-title {
         margin-bottom: 12px;
         color: #3f4350;
-        font-family: Metropolis, sans-serif;
+        font-family: var(--sp-font-sans); // ADR-053
         font-size: 16px;
         font-weight: 600;
         line-height: 24px;
@@ -69,7 +69,7 @@
         display: flex;
         align-items: center;
         color: var(--center-channel-color);
-        font-family: 'Metropolis', sans-serif;
+        font-family: var(--sp-font-sans); // ADR-053
         font-size: 18px;
         font-weight: 600;
         gap: 8px;
@@ -114,7 +114,7 @@
         &__Title {
             display: inline-block;
             color: #3f4350;
-            font-family: 'Metropolis', sans-serif;
+            font-family: var(--sp-font-sans); // ADR-053
             font-size: 16px;
             font-weight: 600;
         }
@@ -191,7 +191,7 @@
 
         .have-license-title {
             margin: 0 0 4px 0;
-            font-family: 'Metropolis', sans-serif;
+            font-family: var(--sp-font-sans); // ADR-053
             font-size: 16px;
             line-height: 24px;
         }

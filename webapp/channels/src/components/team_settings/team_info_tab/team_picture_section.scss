@@ -31,7 +31,7 @@
 
         &__team-name {
             color: var(--sidebar-header-text-color);
-            font-family: Metropolis;
+            font-family: var(--sp-font-sans); // ADR-053
             font-size: 56px;
             font-style: normal;
             font-weight: 600;

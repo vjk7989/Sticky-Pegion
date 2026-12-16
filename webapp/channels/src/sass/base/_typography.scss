@@ -46,7 +46,7 @@ body {
 h1,
 h2,
 h3 {
-    font-family: Metropolis, sans-serif;
+    font-family: var(--sp-font-sans); // ADR-053
 }
 
 h1 {
@@ -115,49 +115,6 @@ ol {
 
 .cursor--pointer {
     cursor: pointer;
-}
-
-// Metropolis font definitions
-@font-face {
-    font-family: 'Metropolis';
-    font-style: normal;
-    font-weight: 600;
-    src: url('../fonts/Metropolis-SemiBold.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Metropolis';
-    font-style: italic;
-    font-weight: 600;
-    src: url('../fonts/Metropolis-SemiBoldItalic.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Metropolis';
-    font-style: normal;
-    font-weight: 400;
-    src: url('../fonts/Metropolis-Regular.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Metropolis';
-    font-style: italic;
-    font-weight: 400;
-    src: url('../fonts/Metropolis-RegularItalic.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Metropolis';
-    font-style: normal;
-    font-weight: 300;
-    src: url('../fonts/Metropolis-Light.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Metropolis';
-    font-style: italic;
-    font-weight: 300;
-    src: url('../fonts/Metropolis-LightItalic.woff') format('woff');
 }
 
 /* IBM Plex Sans (400-700, 400 italic) and IBM Plex Mono (400-600), latin and latin-ext subsets. */
@@ -313,7 +270,7 @@ ol {
     h1,
     h2,
     h3 {
-        font-family: Metropolis, sans-serif;
+        font-family: var(--sp-font-sans); // ADR-053
     }
 }
 

@@ -24,15 +24,6 @@ const SANS_FILES = ['Regular', 'Medium', 'SemiBold', 'Bold', 'Italic'].flatMap((
 const MONO_FILES = ['Regular', 'Medium', 'SemiBold'].flatMap((w) => ['Latin1', 'Latin2'].map((l) => `IBMPlexMono-${w}-${l}.woff2`));
 const EXPECTED_FONT_FILES = [...SANS_FILES, ...MONO_FILES];
 
-const METROPOLIS_FILES = [
-    'Metropolis-SemiBold.woff',
-    'Metropolis-SemiBoldItalic.woff',
-    'Metropolis-Regular.woff',
-    'Metropolis-RegularItalic.woff',
-    'Metropolis-Light.woff',
-    'Metropolis-LightItalic.woff',
-];
-
 type FontFace = {
     raw: string;
     props: Record<string, string>;
@@ -118,7 +109,6 @@ const typography = fs.readFileSync(typographyPath, 'utf8');
 const faces = parseFontFaces(typography);
 const plexSansFaces = faces.filter((f) => unquote(f.props['font-family'] ?? '') === 'IBM Plex Sans');
 const plexMonoFaces = faces.filter((f) => unquote(f.props['font-family'] ?? '') === 'IBM Plex Mono');
-const metropolisFaces = faces.filter((f) => unquote(f.props['font-family'] ?? '') === 'Metropolis');
 
 describe('font files in src/fonts', () => {
     test.each(EXPECTED_FONT_FILES)('%s exists, is woff2 and larger than 10 KB', (file) => {
@@ -149,12 +139,6 @@ describe('font files in src/fonts', () => {
     test('no Open Sans file remains', () => {
         const leftovers = fs.readdirSync(fontsDir).filter((f) => (/open-?sans/i).test(f));
         expect(leftovers).toEqual([]);
-    });
-
-    test('Metropolis files are still present', () => {
-        for (const file of METROPOLIS_FILES) {
-            expect(fs.existsSync(path.join(fontsDir, file))).toBe(true);
-        }
     });
 
     test('every woff2 in src/fonts has the woff2 signature', () => {
@@ -256,14 +240,6 @@ describe('_typography.scss', () => {
     test('every IBM Plex @font-face sets font-display', () => {
         for (const face of [...plexSansFaces, ...plexMonoFaces]) {
             expect(face.props['font-display']).toMatch(/^(swap|fallback|optional|block|auto)$/);
-        }
-    });
-
-    test('Metropolis @font-face rules are unchanged', () => {
-        expect(metropolisFaces).toHaveLength(6);
-        expect(metropolisFaces.map((f) => f.urls[0]).sort()).toEqual(METROPOLIS_FILES.map((f) => `../fonts/${f}`).sort());
-        for (const face of metropolisFaces) {
-            expect(face.props.src).toMatch(/format\(\s*['"]woff['"]\s*\)/);
         }
     });
 

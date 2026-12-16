@@ -24,7 +24,7 @@ const TriggerLabel = styled.span`
 
 const HeadingSample = styled.span<{$level: number}>`
     font-weight: 600;
-    font-family: ${({$level}) => ($level <= 3 ? 'Metropolis, sans-serif' : 'inherit')};
+    font-family: var(--sp-font-sans);
     font-size: ${({$level}) => {
         switch ($level) {
         case 1: return '20px';

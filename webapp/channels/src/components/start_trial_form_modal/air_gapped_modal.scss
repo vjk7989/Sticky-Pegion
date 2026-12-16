@@ -48,7 +48,7 @@
         }
 
         .title {
-            font-family: Metropolis, sans-serif;
+            font-family: var(--sp-font-sans); // ADR-053
             font-size: 22px;
             font-style: normal;
             font-weight: 600;
