@@ -218,9 +218,9 @@ describe('3b.4.35 browse channels: exact tokens', () => {
         });
     });
 
-    test('description: 12 tertiary', () => {
+    test('description: 12 secondary', () => {
         expect(resolved(css.browse, BC_DESC)).toMatchObject({
-            color: 'var(--sp-text-tertiary)',
+            color: 'var(--sp-text-secondary)',
             'font-size': 'var(--sp-font-size-12)',
         });
     });
@@ -895,12 +895,12 @@ describe('3b.4.35 cascade: rendered BrowseChannels', () => {
         expect(computed(name, ['font-weight'])).toBe('var(--sp-font-weight-600)');
     });
 
-    test('description: 12 tertiary beat the generic #channelPurposeContainer span rule (12px/600)', async () => {
+    test('description: 12 secondary beat the generic #channelPurposeContainer span rule (12px/600)', async () => {
         const desc = q(await renderBrowse(), '.more-modal__description');
         const hits = cascade(desc, ['font-size']);
         expect(hits.some((h) => h.value === '12px')).toBe(true);
         expect(win(desc, ['font-size'])).toBe('var(--sp-font-size-12)');
-        expect(computed(desc, ['color'])).toBe('var(--sp-text-tertiary)');
+        expect(computed(desc, ['color'])).toBe('var(--sp-text-secondary)');
         expect(win(desc, ['font-weight'])).toBe('400');
     });
 

@@ -16,9 +16,12 @@
             }
         }
 
-        .badge {
-            background: transparent;
-            color: var(--sidebar-text);
+        .badge.badge:not(.urgent) { // doubled class: (1,5,0) beats _sidebar-left's (1,4,0) whatever the load order
+            display: inline-flex;
+            align-items: center;
+            background: transparent; // ADR-053
+            color: rgba(var(--sp-nav-text-rgb), 0.72); // ADR-053
+            gap: var(--sp-space-4); // ADR-053
 
             .icon.icon-draft-indicator {
                 font-size: 14px !important;
@@ -35,7 +38,7 @@
         }
 
         #unreadMentions {
-            color: rgba(var(--sidebar-text-rgb), 0.64);
+            color: rgba(var(--sp-nav-text-rgb), 0.72); // ADR-053
             margin-inline: 0;
 
             &:not(.urgent) {

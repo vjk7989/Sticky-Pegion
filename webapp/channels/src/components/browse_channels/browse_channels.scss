@@ -154,6 +154,7 @@
 
         .more-modal__row {
             padding: 0 32px; // todo check
+            border-top: none; // ADR-053
             border-bottom: 1px solid var(--sp-divider); // ADR-053
 
             &:last-child {
@@ -197,7 +198,7 @@
                     .more-modal__description {
                         overflow: hidden;
                         margin-left: 4px;
-                        color: var(--sp-text-tertiary); // ADR-053
+                        color: var(--sp-text-secondary); // ADR-053
                         font-size: var(--sp-font-size-12); // ADR-053
                         font-weight: 400;
                         text-overflow: ellipsis;
@@ -211,7 +212,10 @@
                         border-radius: var(--sp-radius-4); // ADR-053
                         background: var(--sp-selected); // ADR-053
 
-                        span,
+                        span {
+                            color: var(--sp-text-secondary); // ADR-053
+                        }
+
                         svg {
                             color: var(--online-indicator);
                         }
@@ -311,6 +315,10 @@
 
     .filter-controls {
         padding-top: 24px;
+    }
+
+    .filter-controls:empty {
+        display: none; // ADR-053
     }
 }
 

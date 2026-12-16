@@ -305,10 +305,10 @@ describe('3b.4.37 drafts: exact tokens', () => {
         expect(resolved(css.panel, '.Panel.draftError')['border-color']).toBe('var(--error-text)');
     });
 
-    test('.PanelHeader: card-border bottom, meta 12 tertiary', () => {
+    test('.PanelHeader: card-border bottom, meta 12 secondary', () => {
         expect(resolved(css.panelHeader, '.PanelHeader')).toMatchObject({
             'border-bottom': '1px solid var(--sp-card-border)',
-            color: 'var(--sp-text-tertiary)',
+            color: 'var(--sp-text-secondary)',
             'font-size': 'var(--sp-font-size-12)',
         });
         expect(resolved(css.panelHeader, '.PanelHeader__timestamp').color).toBe('var(--sp-text-tertiary)');
@@ -1131,11 +1131,11 @@ describe('3b.4.37 cascade: rendered DraftRow (draft) and scheduled-post Panel', 
         });
     });
 
-    test.each([false, true])('scheduled=%s: .PanelHeader card-border bottom, 12 tertiary meta, tertiary timestamp', async (scheduled) => {
+    test.each([false, true])('scheduled=%s: .PanelHeader card-border bottom, 12 secondary meta, tertiary timestamp', async (scheduled) => {
         const c = await renderRow(scheduled ? scheduledItem : draftItem, scheduled);
         const header = q(c, '.PanelHeader');
         expect(win(DRAFT_SHEETS, header, ['border-bottom'])).toBe('1px solid var(--sp-card-border)');
-        expect(win(DRAFT_SHEETS, header, ['color'])).toBe('var(--sp-text-tertiary)');
+        expect(win(DRAFT_SHEETS, header, ['color'])).toBe('var(--sp-text-secondary)');
         expect(win(DRAFT_SHEETS, header, ['font-size'])).toBe('var(--sp-font-size-12)');
         const ts = c.querySelector('.PanelHeader__timestamp');
         if (ts) {
@@ -1173,7 +1173,8 @@ describe('3b.4.37 ADR-054: pinned drafts icon files are untouched', () => {
     const ACTION = path.join(compDir, 'drafts', 'draft_actions', 'action.scss');
     const LINK = path.join(compDir, 'drafts', 'drafts_link', 'drafts_link.scss');
 
-    test.each([[ACTION], [LINK]])('%s carries no ADR-053 line and no --sp-* token', (file) => {
+    // 3b.7.33: drafts_link.scss now carries ADR-053 lines for the badge (coordinator AC); only action.scss stays free of them.
+    test.each([[ACTION]])('%s carries no ADR-053 line and no --sp-* token', (file) => {
         const src = fs.readFileSync(file, 'utf8');
         expect(src).not.toContain('ADR-053');
         expect(src).not.toMatch(/--sp-/);
@@ -1326,5 +1327,12 @@ describe('3b.4.37 contrast', () => {
             }
             expect(nav).toBeGreaterThanOrEqual(1);
         }
+    });
+});
+
+describe('3b.7.33: drafts_link.scss icon colour stays pinned', () => {
+    test('.icon svg keeps the pinned 0.75 sidebar-text colour', () => {
+        const src = fs.readFileSync(path.join(compDir, 'drafts', 'drafts_link', 'drafts_link.scss'), 'utf8');
+        expect(src).toContain('color: rgba(var(--sidebar-text-rgb), 0.75);');
     });
 });

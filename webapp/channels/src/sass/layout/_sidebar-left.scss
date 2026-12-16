@@ -170,7 +170,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
             padding-right: 0px;
             padding-bottom: 6px;
             padding-left: 15px;
-            color: rgba(var(--sidebar-text-rgb), 0.64);
+            color: rgba(var(--sidebar-text-rgb), 0.72); // ADR-053
             line-height: 20px;
             list-style: none;
 
@@ -559,7 +559,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
         border: none;
         background-color: var(--sp-nav-bg);
         box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.33);
-        color: rgba(var(--sp-nav-text-rgb), 0.5);
+        color: rgba(var(--sp-nav-text-rgb), 0.72); // ADR-053
         font-family: var(--sp-font-sans);
         text-align: left;
         text-overflow: ellipsis;
@@ -653,7 +653,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
         border: none;
         background-color: transparent;
         box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.33);
-        color: rgba(var(--sp-nav-text-rgb), 0.5);
+        color: rgba(var(--sp-nav-text-rgb), 0.72); // ADR-053
         font-family: var(--sp-font-sans);
         font-size: var(--sp-font-size-12);
         font-weight: var(--sp-font-weight-600);
@@ -862,7 +862,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
         align-items: center;
 
         /* border: solid 2px transparent; */
-        color: rgba(var(--sidebar-text-rgb), 0.64);
+        color: rgba(var(--sidebar-text-rgb), 0.72); // ADR-053
         list-style-type: none;
         opacity: 1;
         transition-duration: $sidebarHeightTransitionDuration;

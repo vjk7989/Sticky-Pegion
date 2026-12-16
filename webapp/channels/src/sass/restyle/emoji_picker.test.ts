@@ -139,9 +139,9 @@ describe('3b.4.26 exact tokens per AC selector', () => {
         expect(resolved(emoticonsCss, ITEM).transition).toBe('background-color var(--sp-duration) var(--sp-ease)');
     });
 
-    test('category header: 12/600 --sp-text-tertiary', () => {
+    test('category header: 12/600 --sp-text-secondary', () => {
         expect(resolved(emoticonsCss, HEADER)).toMatchObject({
-            color: 'var(--sp-text-tertiary)',
+            color: 'var(--sp-text-secondary)',
             'font-size': 'var(--sp-font-size-12)',
             'font-weight': 'var(--sp-font-weight-600)',
         });
@@ -575,10 +575,10 @@ describe('3b.4.26 cascade on the rendered emoji picker', () => {
     });
 
     describe('EmojiPickerCategoryRow', () => {
-        test('header renders 12/600 --sp-text-tertiary', () => {
+        test('header renders 12/600 --sp-text-secondary', () => {
             const root = inPicker(React.createElement(EmojiPickerCategoryRow, {categoryName: 'smileys-emotion', style: {}}));
             const h = q(root, '.emoji-picker__category-header');
-            expect(computed(h, 'color')).toBe('var(--sp-text-tertiary)');
+            expect(computed(h, 'color')).toBe('var(--sp-text-secondary)');
             expect(computed(h, 'font-size')).toBe('var(--sp-font-size-12)');
             expect(own(h, 'font-weight')).toBe('var(--sp-font-weight-600)');
         });
@@ -736,7 +736,7 @@ const ADDED: Array<[string, string, Decl]> = [
     ['emoticons', INPUT, {prop: 'padding', value: '0 0 0 31px'}],
     ['emoticons', INPUT, {prop: 'background', value: 'transparent'}],
     ['emoticons', INPUT, {prop: 'font-size', value: 'var(--sp-font-size-14)'}],
-    ['emoticons', HEADER, {prop: 'color', value: 'var(--sp-text-tertiary)'}],
+    ['emoticons', HEADER, {prop: 'color', value: 'var(--sp-text-secondary)'}],
     ['emoticons', HEADER, {prop: 'font-size', value: 'var(--sp-font-size-12)'}],
     ['emoticons', HEADER, {prop: 'font-weight', value: 'var(--sp-font-weight-600)'}],
     ['emoticons', ITEM, {prop: 'width', value: 'var(--sp-control-height-32)'}],

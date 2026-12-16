@@ -55,7 +55,7 @@ const HEADER_TITLE = '.sidebarHeaderContainer button#sidebarTeamMenuButton';
 const UNREAD_PILL = '.nav-pills__unread-indicator';
 
 const TEXT_80 = 'rgba(var(--sp-nav-text-rgb), 0.8)';
-const TEXT_50 = 'rgba(var(--sp-nav-text-rgb), 0.5)';
+const TEXT_72 = 'rgba(var(--sp-nav-text-rgb), 0.72)';
 const ROW_TRANSITION = 'background-color var(--sp-duration) var(--sp-ease)';
 const SPRING = 'transform var(--sp-duration-transform) var(--sp-ease-spring)';
 const STATUS_HOVER = 'color-mix(in srgb, rgb(var(--sp-nav-text-rgb)) 4%, var(--sp-nav-bg))';
@@ -281,13 +281,13 @@ describe('3b.4.4 compiled declarations', () => {
         }
     });
 
-    test('category header: 12/600 at nav-text 0.5; header strip on --sp-nav-bg', () => {
+    test('category header: 12/600 at nav-text 0.72; header strip on --sp-nav-bg', () => {
         const b = resolved('sidebarLeft', GROUP_BUTTON);
         expect(b['font-size']).toBe('var(--sp-font-size-12)');
         expect(b['font-weight']).toBe('var(--sp-font-weight-600)');
-        expect(b.color).toBe(TEXT_50);
+        expect(b.color).toBe(TEXT_72);
         const h = resolved('sidebarLeft', GROUP_HEADER);
-        expect(h.color).toBe(TEXT_50);
+        expect(h.color).toBe(TEXT_72);
         expect(h['background-color']).toBe('var(--sp-nav-bg)');
     });
 
@@ -526,11 +526,11 @@ describe('3b.4.4 chevron', () => {
         expect(winner(mount(headerHtml('', 'muted'), '#text'), 'opacity')).toBe('0.4');
     });
 
-    test('category header button resolves 12/600 at nav-text 0.5', () => {
+    test('category header button resolves 12/600 at nav-text 0.72', () => {
         const el = mount(headerHtml(''), '#btn');
         expect(winner(el, 'font-size')).toBe('var(--sp-font-size-12)');
         expect(winner(el, 'font-weight')).toBe('var(--sp-font-weight-600)');
-        expect(winner(el, 'color')).toBe(TEXT_50);
+        expect(winner(el, 'color')).toBe(TEXT_72);
     });
 
     test('rotate class on an icon outside a category header also springs (shared helper)', () => {
@@ -569,9 +569,9 @@ describe('3b.4.4 desktop media', () => {
 
 const ADDED: Array<[FileKey, string, Decl[]]> = [
     ['sidebarLeft', SC, [{prop: 'background-color', value: 'var(--sp-nav-bg)'}]],
-    ['sidebarLeft', GROUP_HEADER, [{prop: 'background-color', value: 'var(--sp-nav-bg)'}, {prop: 'color', value: TEXT_50}]],
+    ['sidebarLeft', GROUP_HEADER, [{prop: 'background-color', value: 'var(--sp-nav-bg)'}, {prop: 'color', value: TEXT_72}]],
     ['sidebarLeft', GROUP_BUTTON, [
-        {prop: 'color', value: TEXT_50},
+        {prop: 'color', value: TEXT_72},
         {prop: 'font-size', value: 'var(--sp-font-size-12)'},
         {prop: 'font-weight', value: 'var(--sp-font-weight-600)'},
     ]],
