@@ -346,17 +346,18 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.21 | console sidebar | `[x]` | Haiku green: 777 tests, stylelint/eslint/tsc clean |
 | 3b.4.22 | console body | `[x]` | Haiku green: 632 tests, stylelint/eslint/tsc clean |
 | 3b.4.23 | unthemed pages follow OS scheme | `[x]` |  |
-| 3b.4.24 | login, signup, MFA  (+ inputs on pages without .app__body still Bootstrap-styled: login, signup, error) | `[.]` | dev |
-| 3b.4.25 | auth chrome + error page | `[.]` | dev |
+| 3b.4.24 | login, signup, MFA  (+ inputs on pages without .app__body still Bootstrap-styled: login, signup, error) | `[.]` | built (inputs already tokenised via shared widget); edge tests running |
+| 3b.4.25 | auth chrome + error page | `[.]` | edge 67/68: error p --sp-text-secondary 3.71:1 light (systemic token question raised to user) |
 | 3b.4.26 | emoji picker | `[x]` | Haiku green: 482 tests, stylelint/eslint/tsc clean |
 | 3b.4.27 | search + files (+ global header search box: 32, radius 4, 14px) | `[x]` | Haiku green: 918 tests, stylelint/eslint/tsc clean |
 | 3b.4.28 | toasts | `[x]` | Haiku green: 470 tests (toast_wrapper IST baseline ignored), stylelint/eslint/tsc clean |
 | 3b.4.29 | banners | `[x]` | Haiku green: 797 tests, stylelint/eslint/tsc clean |
+| 3b.4.29b | CI fix: move --sp-positive-solid / --sp-on-warning into sp_tokens.ts generator (Web App CI red since 8dc37b57) + ADR-061 secondary text 0.6 -> 0.72 | `[x]` | Haiku green: 3581 tests, generator check/stylelint/eslint/tsc clean |
 | 3b.4.30 | loader colours | `[x]` | Haiku green: 502 tests, stylelint/eslint/tsc clean |
 | 3b.4.31-34 | email templates, 4 groups | `[x]` |  |
-| 3b.4.35 | channel switcher + browse channels | `[.]` | dev |
-| 3b.4.36 | profile popover + channel members RHS | `[ ]` |  |
-| 3b.4.37 | user settings modal + marketplace + drafts  (+ drafts header: drafts_and_schedule_posts.scss:16 border-default beats .Header divider; 56px literals at :13,27,31) | `[ ]` |  |
+| 3b.4.35 | channel switcher + browse channels | `[.]` | tests 696 green; Haiku after 3b.4.29b |
+| 3b.4.36 | profile popover + channel members RHS | `[.]` | fix round 1 in (token height, bottom-row hr); tests green; Haiku after 3b.4.29b CI fix lands |
+| 3b.4.37 | user settings modal + marketplace + drafts  (+ drafts header: drafts_and_schedule_posts.scss:16 border-default beats .Header divider; 56px literals at :13,27,31) | `[.]` | edge tests running (+ threads.test drafts pins) |
 | 3b.4.V1-V7 | , VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) | `[ ]` |  |
 
 ### 3b.5 Workbench alignment `[ ]`

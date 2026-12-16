@@ -526,3 +526,10 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - The test pins the exact list.
   - We add no new `--sp-*-rgb` tokens until a styling task needs them (YAGNI).
 - **Note:** `--sys-away-indicator-dark` now follows `--away-indicator-dark` (#c79e3f), where it used to be a fixed #997113. Its unused `-rgb` literal stays at the old value. Nothing reads it, and a test pins that.
+
+## ADR-061: Text contrast and AA-only tokens (2026-12-16, user)
+- **Status:** Accepted. Amends ADR-053.
+- **Context:** Edge tests measured Huly's `--sp-text-secondary` (base text at 0.6 alpha) at 3.7:1 on white in the light theme, below WCAG AA 4.5:1. It is used in about 55 places (subtitles, descriptions, hints). Tertiary (0.5) measures about 2.8:1.
+- **Decision (user, 2026-12-16, "Darken secondary only"):** `--sp-text-secondary` alpha goes from 0.6 to 0.72 in `src/sass/tokens/sp_tokens.ts`, giving about 5:1 on white. `--sp-text-tertiary` stays at 0.5 and is used only for small meta text (timestamps, footers, counts). Body or descriptive text must not use tertiary.
+- **Also:** two `:root` AA tokens for solid bars, `--sp-positive-solid` (#037A47) and `--sp-on-warning` (#1E1F21), are added to the generator, not hand-edited into `_sp_tokens.scss`.
+- **Rule:** `_sp_tokens.scss` is generated. Edit `sp_tokens.ts` and run `node scripts/build_sp_tokens.mjs`. `sp_tokens.test.ts` fails on drift.

@@ -418,7 +418,7 @@ describe('3b.4.27 every AC token is defined with the expected value', () => {
         ['--sp-hover', 'rgba(var(--sp-text-base-rgb), 0.04)'],
         ['--sp-selected', 'rgba(var(--sp-text-base-rgb), 0.08)'],
         ['--sp-border', 'rgba(var(--sp-text-base-rgb), 0.09)'],
-        ['--sp-text-secondary', 'rgba(var(--sp-text-base-rgb), 0.6)'],
+        ['--sp-text-secondary', 'rgba(var(--sp-text-base-rgb), 0.72)'],
         ['--sp-text-tertiary', 'rgba(var(--sp-text-base-rgb), 0.5)'],
         ['--sp-text-caption', 'rgb(var(--sp-text-base-rgb))'],
         ['--sp-primary', 'var(--button-bg)'],

@@ -14,7 +14,7 @@
     --sp-nav-text-rgb: var(--sidebar-text-rgb);
     --sp-text-caption: rgb(var(--sp-text-base-rgb));
     --sp-text-content: rgba(var(--sp-text-base-rgb), 0.8);
-    --sp-text-secondary: rgba(var(--sp-text-base-rgb), 0.6);
+    --sp-text-secondary: rgba(var(--sp-text-base-rgb), 0.72);
     --sp-text-tertiary: rgba(var(--sp-text-base-rgb), 0.5);
     --sp-text-placeholder: rgba(var(--sp-text-base-rgb), 0.4);
     --sp-text-disabled: rgba(var(--sp-text-base-rgb), 0.3);
@@ -34,16 +34,16 @@
     --sp-secondary-hover: #BDD2F5;
     --sp-secondary-pressed: #A7C3F1;
     --sp-positive: #05A05C;
+    --sp-positive-solid: #037A47;
     --sp-positive-hover: #05AD63;
     --sp-positive-pressed: #019253;
-    --sp-positive-solid: #037A47; // ADR-053: darker --sp-positive, white text 5.41:1 (AA) for solid bars
     --sp-negative: #CB4B42;
     --sp-negative-hover: #DC5148;
     --sp-negative-pressed: #B34139;
     --sp-error: #EB5757;
     --sp-urgent: #F5694A;
     --sp-warning: #F2994A;
-    --sp-on-warning: #1E1F21; // ADR-053: near-black text on --sp-warning, 7.41:1 (AA)
+    --sp-on-warning: #1E1F21;
     --sp-won: #34DB80;
     --sp-inbox-dot: #F47758;
     --sp-font-size-11: 11px;

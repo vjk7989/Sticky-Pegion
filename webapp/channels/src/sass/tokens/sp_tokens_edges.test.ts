@@ -293,7 +293,7 @@ describe('kind 2 derived ramp (AC)', () => {
 
     test.each([
         ['--sp-text-content', 0.8],
-        ['--sp-text-secondary', 0.6],
+        ['--sp-text-secondary', 0.72],
         ['--sp-text-tertiary', 0.5],
         ['--sp-text-placeholder', 0.4],
         ['--sp-text-disabled', 0.3],
