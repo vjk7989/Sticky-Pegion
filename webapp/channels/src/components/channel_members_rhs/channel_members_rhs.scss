@@ -7,9 +7,9 @@
     &__member-list-separator {
         padding: 0px 12px;
         margin-top: 16px;
-        color: rgba(var(--center-channel-color-rgb), 0.75);
-        font-size: 12px;
-        font-weight: 600;
+        color: var(--sp-text-tertiary); // ADR-053
+        font-size: var(--sp-font-size-12); // ADR-053
+        font-weight: var(--sp-font-weight-600); // ADR-053
         letter-spacing: 0.02em;
         line-height: 28px;
         text-transform: uppercase;
@@ -45,16 +45,17 @@
 
     &__member {
         display: flex;
+        height: var(--sp-control-height-40); // ADR-053
         flex-direction: row;
         align-items: center;
-        padding: 8px 16px;
-        border-radius: 4px;
+        padding: 0 16px; // ADR-053
+        border-radius: var(--sp-radius-4); // ADR-053
 
         &:hover {
             --status-badge-bg: color-mix(in srgb, var(--center-channel-color) 8%, var(--center-channel-bg));
 
-            background: rgba(var(--center-channel-color-rgb), 0.08);
-            color: rgba(var(--center-channel-color-rgb), 0.75);
+            background: var(--sp-hover); // ADR-053
+            color: var(--sp-text-secondary); // ADR-053
 
             button.channel-members-rhs__send-message {
                 display: inline-flex;
@@ -94,8 +95,9 @@
         display: inline;
         overflow: hidden;
         margin-left: 8px;
-        color: var(--center-channel-color);
-        font-size: 14px;
+        color: var(--sp-text-caption); // ADR-053
+        font-size: var(--sp-font-size-14); // ADR-053
+        font-weight: var(--sp-font-weight-500); // ADR-053
         gap: 8px;
         line-height: 20px;
         text-overflow: ellipsis;
@@ -103,8 +105,8 @@
 
     &__username {
         margin-left: 4px;
-        color: rgba(var(--center-channel-color-rgb), 0.75);
-        font-size: 12px;
+        color: var(--sp-text-tertiary); // ADR-053
+        font-size: var(--sp-font-size-12); // ADR-053
         line-height: 18px;
     }
 
@@ -124,13 +126,14 @@
         }
 
         .MenuWrapper {
+            height: 28px; // ADR-053
             padding: 6px 10px;
-            border-radius: 4px;
+            border-radius: var(--sp-radius-4); // ADR-053
             &.MenuWrapper--open {
                 background: rgba(var(--button-bg-rgb), 0.16);
             }
             &:not(.MenuWrapper--open):hover {
-                background: rgba(var(--center-channel-color-rgb), 0.08);
+                background: var(--sp-ghost-hover); // ADR-053
             }
         }
     }

@@ -11,10 +11,10 @@ $profilePopoverBorderWidth: 1px;
 .user-profile-popover {
     width: $profilePopoverWidth;
     max-height: calc(100vh - $profilePopoverWidth);
-    border: $profilePopoverBorderWidth solid rgba(var(--center-channel-color-rgb), 0.16);
-    border-radius: 4px;
-    background: var(--center-channel-bg);
-    box-shadow: var(--elevation-4);
+    border: $profilePopoverBorderWidth solid var(--sp-divider); // ADR-053
+    border-radius: var(--sp-radius-8); // ADR-053
+    background: var(--sp-popup); // ADR-053
+    box-shadow: var(--sp-shadow-popup); // ADR-053
     overflow-x: hidden;
     overflow-y: auto;
 
@@ -35,7 +35,7 @@ $profilePopoverBorderWidth: 1px;
         justify-content: end;
         justify-content: space-between;
         padding: 12px 8px 12px 8px;
-        background: var(--center-channel-bg);
+        background: var(--sp-popup); // ADR-053
 
         .user-popover__role {
             max-width: calc($profilePopoverWidth - 40px);
@@ -86,15 +86,15 @@ $profilePopoverBorderWidth: 1px;
                 bottom: 7px;
                 width: var(--icon-size-20);
                 height: var(--icon-size-20);
-                box-shadow: 0 0 0 2px var(--status-badge-bg, var(--center-channel-bg));
+                box-shadow: 0 0 0 2px var(--status-badge-bg, var(--sp-popup)); // ADR-053
             }
         }
 
         .user-popover-last-active {
             display: block;
-            color: rgba(var(--center-channel-color-rgb), 0.75);
+            color: var(--sp-text-secondary); // ADR-053
             font-family: var(--sp-font-sans);
-            font-size: 11px;
+            font-size: var(--sp-font-size-12); // ADR-053
             font-weight: 400;
             letter-spacing: 0.02em;
             line-height: 16px;
@@ -115,22 +115,24 @@ $profilePopoverBorderWidth: 1px;
 
             >p {
                 margin: 0;
+                color: var(--sp-text-content); // ADR-053
                 font-family: Metropolis, sans-serif;
-                font-size: 20px;
-                font-weight: 600;
-                line-height: 28px;
+                font-size: var(--sp-font-size-16); // ADR-053
+                font-weight: var(--sp-font-weight-600); // ADR-053
+                line-height: 24px; // ADR-053
                 @include mixins.textEllipsis;
             }
 
             i.shared-user-icon {
-                color: rgba(var(--center-channel-color-rgb), 0.75);
+                color: var(--sp-text-tertiary); // ADR-053
                 font-size: 16px;
             }
         }
 
         .user-profile-popover__non-heading {
+            color: var(--sp-text-secondary); // ADR-053
             font-family: var(--sp-font-sans);
-            font-size: 14px;
+            font-size: var(--sp-font-size-14); // ADR-053
             font-style: normal;
             font-weight: 400;
             line-height: 20px;
@@ -143,7 +145,7 @@ $profilePopoverBorderWidth: 1px;
         }
 
         hr {
-            border-color: rgba(var(--center-channel-color-rgb), 0.08);
+            border-color: var(--sp-divider); // ADR-053
             margin-block-end: 16px;
             margin-block-start: 16px;
 
@@ -160,6 +162,7 @@ $profilePopoverBorderWidth: 1px;
             justify-self: start;
 
             i.icon-email-outline {
+                color: var(--sp-text-tertiary); // ADR-053
                 margin-inline-end: 8px;
 
                 &::before {
@@ -188,8 +191,9 @@ $profilePopoverBorderWidth: 1px;
         .user-popover__custom-status {
             display: flex;
             align-items: center;
+            color: var(--sp-text-caption); // ADR-053
             font-family: var(--sp-font-sans);
-            font-size: 14px;
+            font-size: var(--sp-font-size-14); // ADR-053
 
             span.emoticon {
                 font-size: 16px;
@@ -203,8 +207,9 @@ $profilePopoverBorderWidth: 1px;
 
             .user-popover__subtitle {
                 margin-bottom: 4px;
-                font-size: 11px;
-                font-weight: 600;
+                color: var(--sp-text-tertiary); // ADR-053
+                font-size: var(--sp-font-size-12); // ADR-053
+                font-weight: var(--sp-font-weight-600); // ADR-053
                 gap: 4px;
                 line-height: 16px;
                 @include mixins.textEllipsis;
@@ -226,8 +231,9 @@ $profilePopoverBorderWidth: 1px;
             .user-popover__subtitle {
                 display: flex;
                 margin-bottom: 4px;
-                font-size: 11px;
-                font-weight: 600;
+                color: var(--sp-text-tertiary); // ADR-053
+                font-size: var(--sp-font-size-12); // ADR-053
+                font-weight: var(--sp-font-weight-600); // ADR-053
                 gap: 4px;
                 line-height: 16px;
                 @include mixins.textEllipsis;
@@ -235,6 +241,8 @@ $profilePopoverBorderWidth: 1px;
 
             .user-popover__subtitle-text {
                 margin: 0;
+                color: var(--sp-text-caption); // ADR-053
+                font-size: var(--sp-font-size-14); // ADR-053
             }
 
             .user-popover__set-status {
@@ -250,7 +258,11 @@ $profilePopoverBorderWidth: 1px;
     .user-profile-popover-bottom-row {
         position: sticky;
         bottom: 0;
-        background: var(--center-channel-bg);
+        background: var(--sp-popup); // ADR-053
+
+        hr.user-popover__bottom-row-hr {
+            border-top-color: var(--sp-divider); // ADR-053
+        }
 
         .user-popover__bottom-row-container {
             display: flex;
