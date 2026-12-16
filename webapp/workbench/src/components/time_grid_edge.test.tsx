@@ -440,8 +440,8 @@ describe('daylight saving and odd offsets', () => {
         ], [day.start], {}, NY);
         expect(block('edt').style.top).toBe(`${yAt(90)}px`);
         expect(block('est').style.top).toBe(`${yAt(90)}px`);
-        expect(block('edt').getAttribute('aria-label')).toMatch(/1:30\sAM to 1:00\sAM$/);
-        expect(block('est').getAttribute('aria-label')).toMatch(/1:30\sAM to 2:00\sAM$/);
+        expect(block('edt').getAttribute('aria-label')).toMatch(/01:30 to 01:00$/);
+        expect(block('est').getAttribute('aria-label')).toMatch(/01:30 to 02:00$/);
     });
 
     test('2027-11-07 New York: moving the 01:30 EST event by +15 wall minutes takes the earlier 01:45 (ADR-037)', () => {
@@ -613,7 +613,7 @@ describe('accessibility and robustness', () => {
     test('the aria-label has the title and the time range in the user zone', () => {
         const day = dayBounds(2027, 2, 3, NY);
         mount([ev('Standup', utc(2027, 2, 3, 14), utc(2027, 2, 3, 15, 30))], [day.start], {}, NY);
-        expect(block('Standup').getAttribute('aria-label')).toMatch(/^Standup, 9:00\sAM to 10:30\sAM$/);
+        expect(block('Standup').getAttribute('aria-label')).toMatch(/^Standup, 09:00 to 10:30$/);
     });
 
     test('a title with an <img onerror> renders as text', () => {

@@ -169,7 +169,7 @@ describe('focus edges', () => {
         await user.tab();
         expect(active()).toBe('Wednesday, February 10, 2027');
         await user.tab();
-        expect(norm(active())).toBe('a, 9:00 AM');
+        expect(norm(active())).toBe('a, 09:00');
     });
 });
 
@@ -263,14 +263,14 @@ describe('chip edges', () => {
         mount([ev('a', utc(2027, 2, 1, 9), utc(2027, 3, 14, 23))]);
         const all = cells();
         expect(all.every((c) => within(c).queryByRole('button', {name: /^a, /}) !== null)).toBe(true);
-        expect(screen.getAllByText('9:00 AM')).toHaveLength(1);
-        expect(within(all[0]).getByText('9:00 AM')).toBeTruthy();
+        expect(screen.getAllByText('09:00')).toHaveLength(1);
+        expect(within(all[0]).getByText('09:00')).toBeTruthy();
     });
 
     test('an event that started before the grid shows no time on any cell (finding)', () => {
         mount([ev('a', utc(2027, 1, 20, 9), utc(2027, 3, 20, 9))]);
         expect(screen.getAllByRole('button', {name: /^a, /})).toHaveLength(42);
-        expect(screen.queryAllByText('9:00 AM')).toHaveLength(0);
+        expect(screen.queryAllByText('09:00')).toHaveLength(0);
     });
 
     test('continuation-day chips say "continues" in the aria-label', () => {
@@ -335,7 +335,7 @@ describe('chip edges', () => {
 
     test('an empty title is shown and labelled "(no title)"', () => {
         mount([ev('a', utc(2027, 2, 10, 9), utc(2027, 2, 10, 10), {title: ''}), ev('b', utc(2027, 2, 11), utc(2027, 2, 12), {title: '', all_day: true})]);
-        expect(norm(labelOf(within(cellOf('Wednesday, February 10, 2027')).getByRole('button')))).toBe('(no title), 9:00 AM');
+        expect(norm(labelOf(within(cellOf('Wednesday, February 10, 2027')).getByRole('button')))).toBe('(no title), 09:00');
         expect(labelOf(within(cellOf('Thursday, February 11, 2027')).getByRole('button'))).toBe('(no title), all day');
         expect(within(cellOf('Thursday, February 11, 2027')).getByRole('button').textContent).toBe('(no title)');
     });
@@ -366,7 +366,7 @@ describe('security', () => {
         const {container} = mount([ev('a', utc(2027, 2, 10, 9), utc(2027, 2, 10, 10), {title})]);
         expect(container.querySelector('img')).toBeNull();
         expect(screen.getByText(title)).toBeTruthy();
-        expect(norm(labelOf(screen.getByRole('button', {name: /onerror/})))).toBe(`${title}, 9:00 AM`);
+        expect(norm(labelOf(screen.getByRole('button', {name: /onerror/})))).toBe(`${title}, 09:00`);
     });
 });
 

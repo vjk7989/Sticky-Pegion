@@ -55,7 +55,7 @@ function relativeTime(ms: number): string {
 const styles = {
     aside: {width: 480, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: sp.space12, padding: sp.space16, overflowY: 'auto', borderLeft: `1px solid ${sp.divider}`, background: sp.panelBg, color: sp.text},
     top: {display: 'flex', alignItems: 'center', justifyContent: 'space-between'},
-    key: {fontWeight: 700, opacity: 0.7},
+    key: {fontWeight: 700, color: sp.textSecondary},
     close: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: sp.fontSize18},
     title: {fontSize: sp.fontSize20, fontWeight: 600, margin: 0},
     titleButton: {border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', padding: 0, textAlign: 'left', cursor: 'text'},

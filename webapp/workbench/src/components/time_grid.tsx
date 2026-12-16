@@ -44,7 +44,7 @@ const styles = {
     headerRow: {display: 'flex', borderBottom: `1px solid ${sp.border}`},
     gutter: {width: GUTTER, flexShrink: 0},
     headerCell: {flex: 1, textAlign: 'center', padding: `${sp.space4} 0`, fontWeight: 600},
-    today: {color: sp.primary},
+    today: {color: sp.link},
     allDayRow: {display: 'flex', borderBottom: `1px solid ${sp.border}`},
     allDayGrid: {flex: 1, display: 'grid', gap: sp.space2, padding: sp.space2},
     chip: {overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left', border: 'none', borderRadius: 3, padding: `1px ${sp.space6}`, color: sp.chipText, cursor: 'pointer'},
@@ -131,7 +131,7 @@ const TimeGrid = (props: Props) => {
         return {di, minutes, colW};
     };
 
-    const timeFmt = new Intl.DateTimeFormat(undefined, {timeZone: tz, hour: 'numeric', minute: '2-digit'});
+    const timeFmt = new Intl.DateTimeFormat(undefined, {timeZone: tz, hour: 'numeric', minute: '2-digit', hourCycle: 'h23'});
     const dayFmt = new Intl.DateTimeFormat(undefined, {timeZone: tz, weekday: 'short', month: 'short', day: 'numeric'});
     const nowMs = props.now ?? Date.now();
 

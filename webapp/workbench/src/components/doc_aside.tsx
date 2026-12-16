@@ -27,6 +27,13 @@ const MAX_COMMENT = 4000;
 const NEAR_LIMIT = 3800;
 const TABS: Array<[AsideTab, string]> = [['comments', 'Comments'], ['history', 'History'], ['links', 'Links']];
 
+const ICON_CLOSE = (
+    <i
+        className='icon icon-close'
+        style={{fontSize: 16}}
+    />
+);
+
 const styles = {
     aside: {width: 360, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: sp.space12, padding: sp.space16, overflowY: 'auto', borderLeft: `1px solid ${sp.divider}`, background: sp.panelBg, color: sp.text},
     top: {display: 'flex', alignItems: 'center', justifyContent: 'space-between'},
@@ -135,7 +142,7 @@ const DocAside = ({docId, teamName, currentUserId, tab, onTab, onClose, onRestor
                     style={styles.close}
                     onClick={onClose}
                 >
-                    {'×'}
+                    {ICON_CLOSE}
                 </button>
             </div>
             <div

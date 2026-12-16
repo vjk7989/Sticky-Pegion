@@ -161,7 +161,7 @@ describe('layout', () => {
 
     test('the aria-label has the title and the time range in the zone', () => {
         mount([ev('Standup', utc(2027, 2, 3, 14), utc(2027, 2, 3, 15, 30))], [dayBounds(2027, 2, 3, 'America/New_York').start], {}, 'America/New_York');
-        expect(screen.getByRole('button', {name: 'Standup, 9:00 AM to 10:30 AM'})).toBeTruthy();
+        expect(screen.getByRole('button', {name: 'Standup, 09:00 to 10:30'})).toBeTruthy();
     });
 });
 

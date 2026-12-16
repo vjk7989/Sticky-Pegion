@@ -541,7 +541,7 @@ describe('races', () => {
         await flush();
         expect(screen.getByRole('status').textContent).toContain('conflict');
         expect(getCalendar().events.e1.start_at).toBe(utc(2027, 2, 10, 11));
-        expect(screen.getByRole('button', {name: 'Standup, 11:00 AM to 12:00 PM'})).toBeTruthy();
+        expect(screen.getByRole('button', {name: 'Standup, 11:00 to 12:00'})).toBeTruthy();
     });
 
     test('a move that rejects with a non-Error shows the fallback notice', async () => {

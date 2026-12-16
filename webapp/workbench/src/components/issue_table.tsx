@@ -49,7 +49,7 @@ const styles = {
     row: {cursor: 'pointer', height: sp.controlHeight40, borderBottom: `1px solid ${sp.divider}`},
     selected: {background: sp.selected},
     td: {padding: `0 ${sp.space12}`},
-    idCell: {padding: `0 ${sp.space12}`, fontSize: sp.fontSize12, color: sp.textTertiary},
+    idCell: {padding: `0 ${sp.space12}`, fontSize: sp.fontSize12, color: sp.textSecondary},
     link: {display: 'block', maxWidth: 360, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', border: 'none', background: 'transparent', color: sp.text, font: 'inherit', fontSize: sp.fontSize14, textAlign: 'left', cursor: 'pointer', padding: 0, textDecoration: 'underline'},
     chip: {display: 'inline-flex', alignItems: 'center', gap: sp.space4, marginRight: sp.space8},
     swatch: {width: 10, height: 10, borderRadius: '50%', display: 'inline-block'},

@@ -133,7 +133,7 @@ const styles = {
     dot: {width: 10, height: 10, borderRadius: '50%', flexShrink: 0},
     main: {flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', padding: sp.space12, overflow: 'hidden', background: sp.panelBg, border: `1px solid ${sp.border}`, borderRadius: sp.radius8},
     toolbar: {display: 'flex', alignItems: 'center', gap: sp.space8, marginBottom: sp.space8, flexWrap: 'wrap'},
-    label: {margin: `0 ${sp.space8}`, fontSize: sp.fontSize18, flex: 1},
+    label: {margin: `0 ${sp.space8}`, fontSize: sp.fontSize20, fontWeight: 600, flex: 1},
     button: {padding: `${sp.space4} ${sp.space12}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
     active: {background: sp.navHover, fontWeight: 600},
     input: {padding: `${sp.space4} ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit'},

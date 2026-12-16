@@ -57,7 +57,7 @@ const MonthGrid = ({y, m, tz, occurrences, eventsById, colorOf, onOpen, onCreate
     const todayTab = todayIndex >= 0 && cells[todayIndex].inMonth ? todayIndex : firstOfMonth;
     const tabCell = focus >= 0 ? focus : todayTab;
 
-    const timeFmt = new Intl.DateTimeFormat(undefined, {timeZone: tz, hour: 'numeric', minute: '2-digit'});
+    const timeFmt = new Intl.DateTimeFormat(undefined, {timeZone: tz, hour: 'numeric', minute: '2-digit', hourCycle: 'h23'});
     const dateFmt = new Intl.DateTimeFormat(undefined, {timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'});
     const monthFmt = new Intl.DateTimeFormat(undefined, {timeZone: 'UTC', year: 'numeric', month: 'long'});
     const weekdayFmt = new Intl.DateTimeFormat(undefined, {timeZone: 'UTC', weekday: 'short'});

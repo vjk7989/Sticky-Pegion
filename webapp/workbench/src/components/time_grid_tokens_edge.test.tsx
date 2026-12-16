@@ -140,18 +140,18 @@ describe('event colours (user data unchanged)', () => {
 });
 
 describe('today and now', () => {
-    test('the header of today is primary; other days are not', () => {
+    test('the header of today is link; other days are not', () => {
         render(<TimeGrid {...props([], WEEK, {now: utc(2027, 2, 3, 10, 30)})}/>);
-        expect(screen.getByText('Wed, Feb 3').style.color).toBe(sp.primary);
+        expect(screen.getByText('Wed, Feb 3').style.color).toBe(sp.link);
         expect(screen.getByText('Tue, Feb 2').style.color).toBe('');
         expect(screen.getByText('Thu, Feb 4').style.color).toBe('');
     });
 
     test('the first and last instant of today mark it; the instant after does not (both sides)', () => {
         const view = render(<TimeGrid {...props([], DAY, {now: utc(2027, 2, 3)})}/>);
-        expect(screen.getByText('Wed, Feb 3').style.color).toBe(sp.primary);
+        expect(screen.getByText('Wed, Feb 3').style.color).toBe(sp.link);
         view.rerender(<TimeGrid {...props([], DAY, {now: utc(2027, 2, 4) - 1})}/>);
-        expect(screen.getByText('Wed, Feb 3').style.color).toBe(sp.primary);
+        expect(screen.getByText('Wed, Feb 3').style.color).toBe(sp.link);
         view.rerender(<TimeGrid {...props([], DAY, {now: utc(2027, 2, 4)})}/>);
         expect(screen.getByText('Wed, Feb 3').style.color).toBe('');
         view.rerender(<TimeGrid {...props([], DAY, {now: utc(2027, 2, 3) - 1})}/>);

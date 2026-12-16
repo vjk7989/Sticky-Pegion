@@ -27,7 +27,7 @@ jest.mock('../client', () => ({
 const mocked = client as jest.Mocked<typeof client>;
 
 const START = Date.UTC(2027, 1, 10, 14, 0); // Wed 2027-02-10 14:00Z
-const whenIn = (tz: string, ms = START) => new RealDateTimeFormat('en-US', {timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}).format(ms);
+const whenIn = (tz: string, ms = START) => new RealDateTimeFormat('en-US', {timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hourCycle: 'h23'}).format(ms);
 
 const mk = (id: string, extra: Partial<InboxItem> = {}): InboxItem => ({id, user_id: 'me', kind: 'mention', team_id: 't', channel_id: 'c', post_id: `post-${id}`, root_id: '', activity_id: 'a', actor_id: 'u1', snippet: `snippet ${id}`, create_at: Date.now() - 120000, read_at: 0, ...extra});
 const eventItem = (id: string, extra: Partial<InboxItem> = {}) => mk(id, {kind: 'event', channel_id: '', post_id: '', event_id: `ev-${id}`, event_title: 'Standup', event_start_at: START, activity_kind: 'invited', ...extra});
@@ -88,8 +88,8 @@ describe('event start', () => {
     test('the start is formatted in the user zone, en-US, with the exact layout <actor>: <title>, <start> (<label>)', async () => {
         useHost(hostWith({tz: 'Asia/Kolkata'}));
         await load([eventItem('a')]);
-        expect(whenIn('Asia/Kolkata')).toBe('Wed, Feb 10, 7:30 PM');
-        expect(screen.getByRole('link').textContent).toContain('Annie: Standup, Wed, Feb 10, 7:30 PM (invited you)');
+        expect(whenIn('Asia/Kolkata')).toBe('Wed, Feb 10, 19:30');
+        expect(screen.getByRole('link').textContent).toContain('Annie: Standup, Wed, Feb 10, 19:30 (invited you)');
     });
 
     test('an automatic timezone given as the string "true" is used', async () => {

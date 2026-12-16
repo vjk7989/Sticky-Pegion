@@ -24,7 +24,7 @@ const styles = {
     list: {listStyle: 'none', margin: 0, padding: 0},
     option: {display: 'flex', gap: sp.space8, padding: `${sp.space4} ${sp.space8}`, cursor: 'pointer', borderRadius: sp.radius4},
     active: {background: sp.selected},
-    key: {width: 72, flexShrink: 0, opacity: 0.7},
+    key: {width: 72, flexShrink: 0, color: sp.textSecondary},
     title: {flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
     meta: {opacity: 0.7, fontSize: sp.fontSize12},
     note: {padding: `${sp.space4} ${sp.space8}`, opacity: 0.7},

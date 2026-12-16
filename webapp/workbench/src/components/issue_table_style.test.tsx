@@ -139,12 +139,12 @@ describe('rows', () => {
         }
     });
 
-    test('id cell: fontSize12, textTertiary, no opacity', async () => {
+    test('id cell: fontSize12, textSecondary, no opacity', async () => {
         await renderTable();
         const id = within(tr(1)).getAllByRole('cell')[0];
         expect(id.textContent).toBe('TSK-1');
         expect(id.style.fontSize).toBe(sp.fontSize12);
-        expect(id.style.color).toBe(sp.textTertiary);
+        expect(id.style.color).toBe(sp.textSecondary);
         expect(id.style.opacity).toBe('');
     });
 

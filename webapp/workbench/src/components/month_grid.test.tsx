@@ -106,9 +106,9 @@ describe('chips', () => {
             ev('holiday', utc(2027, 2, 10), utc(2027, 2, 11), {all_day: true}),
         ]);
         const buttons = within(cellOf('Wednesday, February 10, 2027')).getAllByRole('button');
-        expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual(['holiday, all day', 'early, 9:00 AM', 'late, 3:00 PM']);
+        expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual(['holiday, all day', 'early, 09:00', 'late, 15:00']);
         expect(buttons[0].textContent).toBe('holiday');
-        expect(buttons[1].textContent).toBe('9:00 AMearly');
+        expect(buttons[1].textContent).toBe('09:00early');
         expect(buttons[0].style.background).toBe('rgb(18, 52, 86)');
     });
 
@@ -131,14 +131,14 @@ describe('chips', () => {
     test('a click opens the event with the occurrence start', () => {
         const e = ev('a', utc(2027, 1, 1, 9), utc(2027, 1, 1, 10), {rrule: 'FREQ=DAILY'});
         const m = mount([e], {occurrences: [{event_id: 'a', start_at: day(9), end_at: day(10)}]});
-        fireEvent.click(screen.getByRole('button', {name: 'a, 9:00 AM'}));
+        fireEvent.click(screen.getByRole('button', {name: 'a, 09:00'}));
         expect(m.onOpen).toHaveBeenCalledWith('a', day(9));
         expect(m.onCreateDay).not.toHaveBeenCalled();
     });
 
     test('a multi-day event shows on each day, with the time only on its first day', () => {
         mount([ev('trip', day(22), utc(2027, 2, 12, 2))]);
-        expect(within(cellOf('Wednesday, February 10, 2027')).getByRole('button').textContent).toBe('10:00 PMtrip');
+        expect(within(cellOf('Wednesday, February 10, 2027')).getByRole('button').textContent).toBe('22:00trip');
         expect(within(cellOf('Thursday, February 11, 2027')).getByRole('button').textContent).toBe('trip');
         expect(within(cellOf('Friday, February 12, 2027')).getByRole('button').textContent).toBe('trip');
         expect(within(cellOf('Saturday, February 13, 2027')).queryByRole('button')).toBeNull();
@@ -146,7 +146,7 @@ describe('chips', () => {
 
     test('the time is shown in the zone', () => {
         mount([ev('a', day(14), day(15))], {tz: 'America/New_York'});
-        expect(screen.getByRole('button', {name: 'a, 9:00 AM'})).toBeTruthy();
+        expect(screen.getByRole('button', {name: 'a, 09:00'})).toBeTruthy();
     });
 
     test('an all-day event is not shifted by the zone', () => {
@@ -177,7 +177,7 @@ describe('creating a day event', () => {
 
     test('a double-click on a chip or a "more" link does not create', () => {
         const m = mount([ev('a', utc(2027, 2, 10, 9), utc(2027, 2, 10, 10))]);
-        fireEvent.doubleClick(screen.getByRole('button', {name: 'a, 9:00 AM'}));
+        fireEvent.doubleClick(screen.getByRole('button', {name: 'a, 09:00'}));
         expect(m.onCreateDay).not.toHaveBeenCalled();
     });
 
@@ -186,7 +186,7 @@ describe('creating a day event', () => {
         fireEvent.keyDown(cellOf('Wednesday, February 10, 2027'), {key: 'Enter'});
         expect(m.onCreateDay).toHaveBeenCalledWith(utc(2027, 2, 10));
         m.onCreateDay.mockClear();
-        fireEvent.keyDown(screen.getByRole('button', {name: 'a, 9:00 AM'}), {key: 'Enter'});
+        fireEvent.keyDown(screen.getByRole('button', {name: 'a, 09:00'}), {key: 'Enter'});
         expect(m.onCreateDay).not.toHaveBeenCalled();
     });
 });
@@ -254,7 +254,7 @@ describe('keyboard navigation', () => {
 
     test('arrows pressed on a chip do not move cell focus', () => {
         mount([ev('a', utc(2027, 2, 10, 9), utc(2027, 2, 10, 10))]);
-        fireEvent.keyDown(screen.getByRole('button', {name: 'a, 9:00 AM'}), {key: 'ArrowRight'});
+        fireEvent.keyDown(screen.getByRole('button', {name: 'a, 09:00'}), {key: 'ArrowRight'});
         expect(document.activeElement).toBe(document.body);
     });
 });

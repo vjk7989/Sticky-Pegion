@@ -135,9 +135,11 @@ describe('toolbar', () => {
         expect(day.style.padding).toBe(`${sp.space4} ${sp.space12}`);
     });
 
-    test('the range label is fontSize18', async () => {
+    test('the range label is fontSize20 and weight 600', async () => {
         await mount();
-        expect(screen.getByRole('heading', {level: 2}).style.fontSize).toBe(sp.fontSize18);
+        const h = screen.getByRole('heading', {level: 2});
+        expect(h.style.fontSize).toBe(sp.fontSize20);
+        expect(h.style.fontWeight).toBe('600');
     });
 
     test('switching Week -> Month -> Day -> Week raises no style-collision warning', async () => {

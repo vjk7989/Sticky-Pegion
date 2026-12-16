@@ -37,7 +37,8 @@ const styles = {
     hovered: {border: `1px solid ${sp.textTertiary}`},
     selected: {border: `1px solid ${sp.primary}`},
     count: {fontSize: sp.fontSize12, color: sp.textTertiary},
-    meta: {display: 'flex', alignItems: 'center', gap: sp.space8, fontSize: sp.fontSize12, opacity: 0.8},
+    meta: {display: 'flex', alignItems: 'center', gap: sp.space8, fontSize: sp.fontSize12},
+    key: {color: sp.textSecondary},
     title: {display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'},
     avatar: {marginLeft: 'auto', width: 22, height: 22, lineHeight: '22px', borderRadius: '50%', textAlign: 'center', fontSize: 10, background: sp.primary, color: sp.primaryText},
     error: {color: sp.errorText, fontSize: sp.fontSize12, padding: `${sp.space4} ${sp.space8}`},
@@ -213,7 +214,7 @@ const IssueBoard = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                                     onClick={() => onSelectIssue?.(issue.id)}
                                 >
                                     <span style={styles.meta}>
-                                        <span>{`${project.identifier}-${issue.number}`}</span>
+                                        <span style={styles.key}>{`${project.identifier}-${issue.number}`}</span>
                                         <span
                                             title={prio.label}
                                             aria-label={`Priority: ${prio.label}`}

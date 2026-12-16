@@ -273,7 +273,7 @@ describe('history', () => {
         fireEvent.click(await screen.findByText('T v1'));
         await screen.findByRole('region', {name: 'Version preview'});
         expect(screen.getByTestId('version-preview').textContent).toBe('<u>x</u>');
-        expect(document.querySelector('u, i')).toBeNull();
+        expect(document.querySelector('u, i:not(.icon)')).toBeNull();
     });
 
     test('docText handles odd input', () => {

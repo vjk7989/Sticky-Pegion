@@ -139,7 +139,7 @@ describe('tree', () => {
         expect(screen.getByText('<i>Space</i>')).toBeTruthy();
         expect(document.querySelector('img')).toBeNull();
         expect(document.querySelector('b')).toBeNull();
-        expect(document.querySelector('i')).toBeNull();
+        expect(document.querySelector('i:not(.icon)')).toBeNull();
     });
 
     test('an untitled doc shows a placeholder name', async () => {

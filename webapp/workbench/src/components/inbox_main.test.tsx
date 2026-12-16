@@ -211,7 +211,7 @@ describe('activity_kind summary', () => {
 
 describe('event items', () => {
     const START = Date.UTC(2027, 1, 10, 14, 0); // 2027-02-10 14:00Z
-    const whenIn = (tz: string) => new Intl.DateTimeFormat(undefined, {timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}).format(START);
+    const whenIn = (tz: string) => new Intl.DateTimeFormat(undefined, {timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hourCycle: 'h23'}).format(START);
     const hostIn = (tz: string) => ({
         entities: {
             teams: host.entities.teams,

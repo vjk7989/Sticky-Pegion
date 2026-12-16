@@ -65,6 +65,7 @@ export function useCurrentTeamId(): string {
 }
 
 const styles = {
+    title: {fontSize: sp.fontSize20, fontWeight: 600},
     root: {display: 'flex', gap: sp.space8, height: '100%', background: 'transparent', color: sp.text},
     main: {flex: 1, padding: sp.space24, overflowY: 'auto', background: sp.panelBg, border: `1px solid ${sp.border}`, borderRadius: sp.radius8},
     navCard: {display: 'flex', flexShrink: 0, overflow: 'hidden', background: sp.navBg, border: `1px solid ${sp.border}`, borderRadius: sp.radius8},
@@ -356,7 +357,7 @@ const TrackerMain = () => {
                 )}
                 {selected ? (
                     <>
-                        <h2>
+                        <h2 style={styles.title}>
                             <span style={styles.badge}>{selected.identifier}</span>
                             {selected.name}
                         </h2>
@@ -432,7 +433,7 @@ const TrackerMain = () => {
                     </>
                 ) : !linkPending && (
                     <>
-                        <h2>{'Create your first project'}</h2>
+                        <h2 style={styles.title}>{'Create your first project'}</h2>
                         <p style={styles.muted}>{'Projects hold the issues your team tracks.'}</p>
                         {teamId && (
                             <button

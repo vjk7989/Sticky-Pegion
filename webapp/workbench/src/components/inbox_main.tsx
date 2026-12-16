@@ -49,7 +49,7 @@ const EVENT_ACTIVITY: Record<string, string> = {invited: 'invited you', updated:
 
 // The event's start as the user's zone shows it, or '' when the item carries none.
 function eventWhen(ms: number | undefined, tz: string): string {
-    return ms ? new Intl.DateTimeFormat(undefined, {timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}).format(ms) : '';
+    return ms ? new Intl.DateTimeFormat(undefined, {timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hourCycle: 'h23'}).format(ms) : '';
 }
 
 type Teams = Record<string, {name?: string}>;
@@ -60,7 +60,7 @@ const NONE = {};
 const styles = {
     root: {height: '100%', overflowY: 'auto', padding: sp.space24, background: sp.panelBg, color: sp.text},
     header: {display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: sp.space12},
-    title: {margin: 0},
+    title: {margin: 0, fontSize: sp.fontSize20, fontWeight: 600},
     button: {padding: `${sp.space4} ${sp.space12}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
     list: {listStyle: 'none', margin: 0, padding: 0},
     row: {display: 'flex', alignItems: 'baseline', gap: 10, padding: `${sp.space8} ${sp.space4}`, borderBottom: `1px solid ${sp.divider}`, color: 'inherit', textDecoration: 'none'},

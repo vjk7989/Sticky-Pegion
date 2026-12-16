@@ -27,7 +27,7 @@ export const PRIORITIES = [
     {label: 'Urgent', glyph: '!!!', color: sp.errorText},
     {label: 'High', glyph: '▲', color: sp.errorText},
     {label: 'Medium', glyph: '■', color: sp.warning},
-    {label: 'Low', glyph: '▼', color: sp.primary},
+    {label: 'Low', glyph: '▼', color: sp.link},
 ];
 
 const styles = {
@@ -36,7 +36,7 @@ const styles = {
     row: {display: 'flex', alignItems: 'center', gap: sp.space12, width: '100%', minHeight: sp.controlHeight40, padding: `0 ${sp.space12}`, border: 'none', borderBottom: `1px solid ${sp.divider}`, background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer'},
     selected: {background: sp.selected},
     priority: {width: 28, textAlign: 'center', fontSize: sp.fontSize11, fontWeight: 700},
-    key: {width: 72, fontSize: sp.fontSize12, color: sp.textTertiary},
+    key: {width: 72, fontSize: sp.fontSize12, color: sp.textSecondary},
     title: {flex: 1, fontSize: sp.fontSize14, color: sp.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
     avatar: {width: 22, height: 22, lineHeight: '22px', borderRadius: '50%', textAlign: 'center', fontSize: 10, background: sp.primary, color: sp.primaryText},
     input: {flex: 1, height: 28, padding: `0 ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},

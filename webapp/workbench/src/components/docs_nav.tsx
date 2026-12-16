@@ -20,6 +20,49 @@ const SEARCH_DEBOUNCE_MS = 250;
 const MAX_RECENT_SHOWN = 8;
 const UNTITLED = 'Untitled';
 
+const ICON_DOWN = (
+    <i
+        className='icon icon-chevron-down'
+        style={{fontSize: 16}}
+    />
+);
+const ICON_RIGHT = (
+    <i
+        className='icon icon-chevron-right'
+        style={{fontSize: 16}}
+    />
+);
+const ICON_COPY = (
+    <i
+        className='icon icon-content-copy'
+        style={{fontSize: 16}}
+    />
+);
+const ICON_TRASH = (
+    <i
+        className='icon icon-trash-can-outline'
+        style={{fontSize: 16}}
+    />
+);
+const ICON_EDIT = (
+    <i
+        className='icon icon-pencil-outline'
+        style={{fontSize: 16}}
+    />
+);
+const ICON_PLUS = (
+    <i
+        className='icon icon-plus'
+        style={{fontSize: 16}}
+    />
+);
+const ICON_CLOSE = (
+    <i
+        className='icon icon-close'
+        style={{fontSize: 16}}
+    />
+);
+
 const styles = {
     nav: {width: sp.navigatorWidth, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: sp.space8, background: sp.navBg, color: sp.navText, padding: sp.space12, overflowY: 'auto'},
     heading: {display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 600},
@@ -334,7 +377,7 @@ const DocsNav = ({teamId, userId, selectedId, onSelect, newTeamspaceSignal = 0}:
                             aria-label={`${expanded ? 'Collapse' : 'Expand'} ${t}`}
                             onClick={() => setNode(d.id, !expanded)}
                         >
-                            {expanded ? '▾' : '▸'}
+                            {expanded ? ICON_DOWN : ICON_RIGHT}
                         </button>
                     ) : <span style={{width: 20}}/>}
                     <button
@@ -352,7 +395,7 @@ const DocsNav = ({teamId, userId, selectedId, onSelect, newTeamspaceSignal = 0}:
                         aria-label={`Add sub-page to ${t}`}
                         onClick={() => newDoc(d.teamspace_id, d.id)}
                     >
-                        {'+'}
+                        {ICON_PLUS}
                     </button>
                     <button
                         type='button'
@@ -364,7 +407,7 @@ const DocsNav = ({teamId, userId, selectedId, onSelect, newTeamspaceSignal = 0}:
                             await patchDocMeta(d.id, {is_template: !d.is_template});
                         })}
                     >
-                        {'⧉'}
+                        {ICON_COPY}
                     </button>
                     <button
                         type='button'
@@ -373,7 +416,7 @@ const DocsNav = ({teamId, userId, selectedId, onSelect, newTeamspaceSignal = 0}:
                         aria-label={`Delete ${t}`}
                         onClick={() => removeDoc(d)}
                     >
-                        {'🗑'}
+                        {ICON_TRASH}
                     </button>
                 </div>
                 {sub.length > 0 && expanded && (
@@ -437,7 +480,7 @@ const DocsNav = ({teamId, userId, selectedId, onSelect, newTeamspaceSignal = 0}:
                         aria-label={`${expanded ? 'Collapse' : 'Expand'} ${ts.name}`}
                         onClick={() => setNode(ts.id, !expanded)}
                     >
-                        {expanded ? '▾' : '▸'}
+                        {expanded ? ICON_DOWN : ICON_RIGHT}
                     </button>
                     {renaming?.id === ts.id ? (
                         <input
@@ -463,7 +506,7 @@ const DocsNav = ({teamId, userId, selectedId, onSelect, newTeamspaceSignal = 0}:
                         aria-label={`New doc in ${ts.name}`}
                         onClick={() => newDoc(ts.id)}
                     >
-                        {'+'}
+                        {ICON_PLUS}
                     </button>
                     <button
                         type='button'
@@ -473,7 +516,7 @@ const DocsNav = ({teamId, userId, selectedId, onSelect, newTeamspaceSignal = 0}:
                         aria-expanded={picker === ts.id}
                         onClick={() => setPicker(picker === ts.id ? '' : ts.id)}
                     >
-                        {'⧉'}
+                        {ICON_COPY}
                     </button>
                     <button
                         type='button'
@@ -482,7 +525,7 @@ const DocsNav = ({teamId, userId, selectedId, onSelect, newTeamspaceSignal = 0}:
                         aria-label={`Rename ${ts.name}`}
                         onClick={() => setRenaming({id: ts.id, name: ts.name})}
                     >
-                        {'✎'}
+                        {ICON_EDIT}
                     </button>
                     <button
                         type='button'
@@ -491,7 +534,7 @@ const DocsNav = ({teamId, userId, selectedId, onSelect, newTeamspaceSignal = 0}:
                         aria-label={`Delete teamspace ${ts.name}`}
                         onClick={() => removeTeamspace(ts.id, ts.name)}
                     >
-                        {'🗑'}
+                        {ICON_TRASH}
                     </button>
                 </div>
                 {picker === ts.id && (
@@ -565,7 +608,7 @@ const DocsNav = ({teamId, userId, selectedId, onSelect, newTeamspaceSignal = 0}:
                         aria-label='Dismiss'
                         onClick={() => setError('')}
                     >
-                        {'×'}
+                        {ICON_CLOSE}
                     </button>
                 </div>
             )}

@@ -97,13 +97,13 @@ describe('static scan of issue_list.tsx', () => {
 });
 
 describe('priority colours', () => {
-    test('the PRIORITIES table maps Urgent/High to errorText, Medium to warning, Low to primary, None to inherit', () => {
+    test('the PRIORITIES table maps Urgent/High to errorText, Medium to warning, Low to link, None to inherit', () => {
         expect(PRIORITIES.map((p) => [p.label, p.color])).toEqual([
             ['No priority', 'inherit'],
             ['Urgent', sp.errorText],
             ['High', sp.errorText],
             ['Medium', sp.warning],
-            ['Low', sp.primary],
+            ['Low', sp.link],
         ]);
     });
 
@@ -112,7 +112,7 @@ describe('priority colours', () => {
         ['b', 'Urgent', sp.errorText],
         ['c', 'High', sp.errorText],
         ['d', 'Medium', sp.warning],
-        ['e', 'Low', sp.primary],
+        ['e', 'Low', sp.link],
     ])('row %s renders priority %s with colour %s', async (id, label, color) => {
         await renderList();
         const glyph = within(row(id)).getByLabelText(`Priority: ${label}`);
@@ -140,11 +140,11 @@ describe('row at rest', () => {
         expect(a.getAttribute('aria-pressed')).toBe('false');
     });
 
-    test('id is fontSize12 + textTertiary with no opacity; title is fontSize14 + text', async () => {
+    test('id is fontSize12 + textSecondary with no opacity; title is fontSize14 + text', async () => {
         await renderList();
         const id = within(row('a')).getByText('TSK-1');
         expect(id.style.fontSize).toBe(sp.fontSize12);
-        expect(id.style.color).toBe(sp.textTertiary);
+        expect(id.style.color).toBe(sp.textSecondary);
         expect(id.style.opacity).toBe('');
         const title = within(row('a')).getByText('Issue a');
         expect(title.style.fontSize).toBe(sp.fontSize14);

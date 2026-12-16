@@ -578,6 +578,6 @@ describe('time zone', () => {
         };
         await mount({now: NOW});
         expect(lastRange()).toEqual({team: 't', from: utc(2027, 2, 8, 5), to: utc(2027, 2, 15, 5)});
-        expect(screen.getByRole('button', {name: 'Standup, 4:00 AM to 5:00 AM'})).toBeTruthy();
+        expect(screen.getByRole('button', {name: 'Standup, 04:00 to 05:00'})).toBeTruthy();
     });
 });
