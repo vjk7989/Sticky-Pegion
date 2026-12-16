@@ -2,15 +2,16 @@
     position: relative;
     display: flex;
     width: 100%;
+    height: var(--sp-header-height);
     flex-shrink: 0;
     align-items: center;
-    padding: 14px 18px;
+    padding: 0 18px;
     border: none;
     background: transparent;
     cursor: pointer;
     gap: 8px;
     text-align: left;
-    transition: background-color 0.2s ease-in-out;
+    transition: background-color var(--sp-duration) var(--sp-ease);
 
     > img {
         flex-shrink: 0;
@@ -28,8 +29,8 @@
             overflow: hidden;
             max-width: 100%;
             font-family: Metropolis, sans-serif;
-            font-size: 16px;
-            font-weight: 600;
+            font-size: var(--sp-font-size-16);
+            font-weight: var(--sp-font-weight-600);
             line-height: 20px;
             text-decoration: none;
             text-overflow: ellipsis;
@@ -44,11 +45,11 @@
     }
 
     &:hover {
-        background-color: rgba(var(--sys-sidebar-text-rgb), 0.04);
+        background-color: var(--sp-nav-hover);
     }
 
     &:active {
-        background-color: rgba(var(--sys-sidebar-text-rgb), 0.08);
+        background-color: var(--sp-nav-selected);
     }
 
     &:focus-visible {

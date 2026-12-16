@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.4.2 app bar 68px · 3b.4.9b separators · 3b.4.11 threads list · 3b.4.13 composer extras · 3b.4.14b–17 overlays · 3b.4.20 console vars · 3b.4.22 console body · 3b.4.24–30 auth, emoji, search, toasts, banners, loader · 3b.4.35–37 switcher, profile, settings · 3b.5.x workbench · Phase 4 Stage 1 | — | 3b.4.19 inputs + forms · 3b.4.21 console sidebar · 3b.4.5 shell cards (queued) | — | 3b.4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.7 · 4.8 · 4.9 · 4.10 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.18 · 4.23 · 4.19 · 4.31–34 (and all of 3b.1–3b.3) |
+| 3b.4.2 app bar 68px · 3b.4.9b separators · 3b.4.11 threads list · 3b.4.13 composer extras · 3b.4.14b–17 overlays · 3b.4.20 console vars · 3b.4.22 console body · 3b.4.24–30 auth, emoji, search, toasts, banners, loader · 3b.4.35–37 switcher, profile, settings · 3b.5.x workbench · Phase 4 Stage 1 | 3b.4.11 threads · 3b.4.17 settings modals · 3b.4.20 console vars | 3b.4.21 console sidebar · 3b.4.5 shell cards (queued) | — | 3b.4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.7 · 4.8 · 4.9 · 4.10 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.18 · 4.23 · 4.19 · 4.21 · 4.31–34 (and all of 3b.1–3b.3) |
 
 Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -332,18 +332,18 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.9 | post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) | `[x]` |  |
 | 3b.4.9b | date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator | `[ ]` |  |
 | 3b.4.10 | RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) | `[x]` |  |
-| 3b.4.11 | threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) | `[ ]` |  |
+| 3b.4.11 | threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) | `[.]` | dev |
 | 3b.4.12 | composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) | `[x]` |  |
 | 3b.4.13 | composer extras | `[ ]` |  |
 | 3b.4.14 | menus + autocomplete | `[x]` |  |
 | 3b.4.14b | menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled | `[x]` |  |
 | 3b.4.15 | popovers + tooltips | `[x]` |  |
 | 3b.4.16 | base modals | `[x]` |  |
-| 3b.4.17 | settings + confirm modals | `[ ]` |  |
+| 3b.4.17 | settings + confirm modals | `[.]` | dev |
 | 3b.4.18 | buttons | `[x]` |  |
 | 3b.4.19 | inputs + forms | `[x]` | Haiku green: 450 tests, stylelint/eslint/tsc clean |
-| 3b.4.20 | console variables (follow theme)  (next: also fixes white hover/active text and filter shadow left on --sys-*) | `[ ]` |  |
-| 3b.4.21 | console sidebar | `[.]` | fix round 1 in; test update running |
+| 3b.4.20 | console variables (follow theme)  (next: also fixes white hover/active text and filter shadow left on --sys-*) | `[.]` | dev |
+| 3b.4.21 | console sidebar | `[x]` | Haiku green: 777 tests, stylelint/eslint/tsc clean |
 | 3b.4.22 | console body | `[ ]` |  |
 | 3b.4.23 | unthemed pages follow OS scheme | `[x]` |  |
 | 3b.4.24 | login, signup, MFA  (+ inputs on pages without .app__body still Bootstrap-styled: login, signup, error) | `[ ]` |  |

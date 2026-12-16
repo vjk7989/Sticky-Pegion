@@ -621,10 +621,12 @@ describe('3b.4.7 range guard', () => {
         expect(sha(head)).toBe('ca2db903739c88594d9c8a0428415896d203abf94628332fdf73d7eb55533f57');
     });
 
-    test('source from the Team Header comment to #navbar_wrapper is byte-identical to before (5209 chars, LF)', () => {
+    // Updated for 3b.4.21 (shared team-header block, ADR-054 / §8.2): was 5209 chars, ea32c84b...; the hash now pins
+    // the post-3b.4.21 state so 3b.4.7 still cannot move anything in this range.
+    test('source from the Team Header comment to #navbar_wrapper is byte-identical to the 3b.4.21 state (5258 chars, LF)', () => {
         const mid = src.slice(teamStart, navStart);
-        expect(mid.length).toBe(5209);
-        expect(sha(mid)).toBe('ea32c84bf216a8535cc45e303f302d216714816ea45b545bde01aff626c3bd60');
+        expect(mid.length).toBe(5258);
+        expect(sha(mid)).toBe('dc8b406435b2d37e28282af5f3610e4666c1ed0c2133d71fc89ca13ac3e15569');
     });
 
     test('source from .channel-header__navbar to EOF is byte-identical to before (449 chars, LF)', () => {
@@ -643,8 +645,8 @@ describe('3b.4.7 range guard', () => {
     const TEAM_ROOTS = ['.sidebar--left', '#SidebarContainer', '.admin-sidebar'];
     test.each(TEAM_ROOTS.flatMap((root) => [
         [`${root} .team__header`, 'position: relative; display: flex; max-height: 63px; flex: 0 0 63px; flex-direction: row-reverse; align-items: center; padding: 10px'],
-        [`${root} .team__header::before`, 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: none; content: ""; transition: all 0.12s ease-in-out'],
-        [`${root} .team__header:hover::before`, 'background: rgba(var(--sidebar-text-rgb), 0.08)'],
+        [`${root} .team__header::before`, 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: none; content: ""; transition: background-color var(--sp-duration) var(--sp-ease)'],
+        [`${root} .team__header:hover::before`, 'background: var(--sp-nav-hover)'],
         [`${root} .team__header:hover .user__name`, 'color: var(--sidebar-header-text-color)'],
         [`${root} .divider`, 'border-top: 1px solid transparent'],
         [`${root} .divider + .divider`, 'display: none'],

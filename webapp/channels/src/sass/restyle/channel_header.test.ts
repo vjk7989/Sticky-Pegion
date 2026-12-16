@@ -606,12 +606,14 @@ describe('3b.4.6 favourites button', () => {
 describe('3b.4.6 range guard', () => {
     const TEAM = '.sidebar--left .team__header';
 
+    // ::before, :hover::before and .user__name were restyled by 3b.4.21 (shared team-header block); those three values
+    // are the post-3b.4.21 state, also asserted in console_sidebar.test.ts.
     test.each([
         [TEAM, 'position: relative; display: flex; max-height: 63px; flex: 0 0 63px; flex-direction: row-reverse; align-items: center; padding: 10px'],
-        [`${TEAM}::before`, 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: none; content: ""; transition: all 0.12s ease-in-out'],
-        [`${TEAM}:hover::before`, 'background: rgba(var(--sidebar-text-rgb), 0.08)'],
+        [`${TEAM}::before`, 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: none; content: ""; transition: background-color var(--sp-duration) var(--sp-ease)'],
+        [`${TEAM}:hover::before`, 'background: var(--sp-nav-hover)'],
         [`${TEAM}:hover .user__name`, 'color: var(--sidebar-header-text-color)'],
-        [`${TEAM} .user__name`, 'display: block; overflow: hidden; font-size: 16px; font-weight: 600; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; position: relative; top: -3px; padding-right: 4px; color: rgba(var(--sidebar-header-text-color-rgb), 0.8); font-size: 14px; font-weight: 400; transition: all 0.12s ease-in-out'],
+        [`${TEAM} .user__name`, 'display: block; overflow: hidden; font-size: var(--sp-font-size-16); font-weight: var(--sp-font-weight-600); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; position: relative; top: -3px; padding-right: 4px; color: rgba(var(--sidebar-header-text-color-rgb), 0.8); font-size: var(--sp-font-size-14); font-weight: 400; transition: all 0.12s ease-in-out'],
         ['.channel-header-archived-icon', 'position: relative; top: -1px; margin-right: 5px; color: var(--center-channel-color)'],
         ['.search-channel__archived .channel-header-archived-icon', 'top: 2px; margin-left: 4px'],
         ['.channel-header__info .channel-header__title .channel-header-archived-icon', 'opacity: 0.64'],

@@ -732,12 +732,12 @@
             height: 100%;
             background: none;
             content: "";
-            transition: all variables.$transition-quick ease-in-out;
+            transition: background-color var(--sp-duration) var(--sp-ease);
         }
 
         &:hover {
             &::before {
-                background: rgba(var(--sidebar-text-rgb), 0.08);
+                background: var(--sp-nav-hover);
             }
 
             .user__name {
@@ -876,8 +876,8 @@
         .user__name {
             display: block;
             overflow: hidden;
-            font-size: 16px;
-            font-weight: 600;
+            font-size: var(--sp-font-size-16);
+            font-weight: var(--sp-font-weight-600);
             text-decoration: none;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -894,7 +894,7 @@
             top: -3px;
             padding-right: 4px;
             color: rgba(var(--sidebar-header-text-color-rgb), 0.8);
-            font-size: 14px;
+            font-size: var(--sp-font-size-14);
             font-weight: 400;
             transition: all variables.$transition-quick ease-in-out;
         }
