@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.7 batches 2–4 · phase-end verifier · Phase 4 Stage 1 | 3b.7 batch 1 (3b.7.6, 7.1, 7.2, 7.11, 7.7) | — | — | — | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–37 · 3b.5.1–5.8 (and all of 3b.1–3b.3) |
+| 3b.8 batches 2–4 · 3b.8.R · phase-end verifier · Phase 4 Stage 1 | 3b.8 batch 1 (3b.8.1, 8.3, 8.4, 8.8, 8.9) | — | — | 3b.7 (all but 3b.7.37/7.R marks) | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–37 · 3b.5.1–5.8 (and all of 3b.1–3b.3) |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -419,6 +419,29 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.7.37 | Rebuild platform dists before recapture (stale #000 tooltip) | `[.]` | rebuilt at 31499906 (platform dists, dev webpack, workbench plugin); smoke OK; awaiting Haiku mark |
 | 3b.7.38 | Calendar 24h formatters | `[x]` | Haiku green: 3629; doc_aside 12h times out of scope (todo) |
 | 3b.7.R | Recapture: members RHS, search-files-query, VE samples; re-audit | `[.]` | recaptured 137 shots to screens/3b7 (fix:false); VF audit docs/phases/3b/VF-AUDIT.md: not done, 2 P0 + 7 P1 -> 3b.8 |
+### 3b.8 VF fix wave (plan docs/plans/phase-3b8-vf-fixes.md, audit docs/phases/3b/VF-AUDIT.md) `[.]`
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| 3b.8.1 | Columns/Duration boxes not white (V4-1, P0) | `[.]` | dev (Sonnet), batch 1 lane B |
+| 3b.8.2 | Team Membership list on tokens (V4-2, P0) | `[ ]` | after 3b.8.1 |
+| 3b.8.3 | Sweep: rgb-form primary text → --sp-link + guard (N1) | `[.]` | dev (Sonnet), batch 1 lane A |
+| 3b.8.4 | Accent text: Following, Manage, Messages tab (N1) | `[.]` | dev (Sonnet), batch 1 lane D |
+| 3b.8.5 | Sweep: TSX primary text + TSX guard | `[ ]` | after 3b.8.4 |
+| 3b.8.6 | Danger text: compass destructive + Tag (N4) | `[ ]` | after 3b.8.3 |
+| 3b.8.7 | Input widget error text + focus label (N4, N7) | `[ ]` | after 3b.8.5 |
+| 3b.8.8 | Workbench danger token (N4) | `[.]` | dev (Sonnet), batch 1 lane E |
+| 3b.8.9 | Licence page: drop the upsell (N3) | `[.]` | dev (Sonnet), batch 1 lane C |
+| 3b.8.10 | No route for unlicensed discovery pages (V4-6) | `[ ]` | after 3b.8.9 |
+| 3b.8.11 | Remove locked Manage User Settings (V4-6) | `[ ]` | after 3b.8.10 |
+| 3b.8.12 | Error page follows theme logged out (N2) | `[ ]` | batch 3 |
+| 3b.8.13 | Marketplace description contrast (V3-6) | `[ ]` | batch 2 |
+| 3b.8.14 | Docs title and breadcrumbs (V7-8/9) | `[ ]` | after 3b.8.8 |
+| 3b.8.15 | Other-month dates (V7-9) | `[ ]` | after 3b.8.14 |
+| 3b.8.16 | 32px controls: console + settings footer (V4-8) | `[ ]` | after 3b.8.6 |
+| 3b.8.17 | VE rendered email capture (Inbucket; defer if Docker fails) | `[ ]` | batch 3 |
+| 3b.8.R | Rebuild, recapture screens/3b8, probe, Opus re-audit | `[ ]` | after all |
+
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
 
 | ID | Task | Status | Note |
