@@ -138,7 +138,7 @@ body.app__body #root {
             "announcement announcement announcement announcement" min-content
             "admin-announcement admin-announcement admin-announcement admin-announcement" min-content
             "team-sidebar product-rail header header" min-content
-            "team-sidebar product-rail main app-sidebar"
+            "team-sidebar product-rail main app-sidebar" minmax(0, 1fr)
             "classification-banner-bottom classification-banner-bottom classification-banner-bottom classification-banner-bottom" min-content
             "footer footer footer footer" min-content / var(--columns);
     }

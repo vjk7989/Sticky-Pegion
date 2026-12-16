@@ -344,6 +344,19 @@ describe('_structure.scss shell grid with the product rail', () => {
         });
     });
 
+    test('rail template main row is sized minmax(0, 1fr) so the rail does not stretch the header row', () => {
+        const mainRows: string[] = [];
+        postcss.parse(currentCss).walkRules((rule) => {
+            if (rule.selectors.includes('#root:has(> .ProductRail)')) {
+                rule.walkDecls('grid-template', (d) => {
+                    mainRows.push(...d.value.split(/\r?\n/).filter((l) => l.includes('product-rail main app-sidebar')).map((l) => l.trim()));
+                });
+            }
+        });
+        expect(mainRows.length).toBeGreaterThan(0);
+        mainRows.forEach((l) => expect(l).toMatch(/"team-sidebar product-rail main app-sidebar" minmax\(0, 1fr\)/));
+    });
+
     test.each([
         ['body.app__body', 'app__body'],
         ['body without app__body', ''],
