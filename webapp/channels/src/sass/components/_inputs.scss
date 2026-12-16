@@ -1,4 +1,3 @@
-@use "utils/mixins";
 @use "utils/variables";
 
 .help-text {
@@ -31,8 +30,13 @@
 }
 
 .form-control {
-    border-radius: var(--radius-xs);
+    height: var(--sp-control-height-32);
+    border-radius: var(--sp-radius-4);
     text-align: left;
+
+    &.form-control--lg {
+        height: var(--sp-control-height-40);
+    }
 
     &:focus {
         box-shadow: none;
@@ -48,20 +52,22 @@
     }
 
     &[disabled],
-    [readonly] {
-        @include mixins.alpha-property(background, variables.$white, 0.1);
-
+    &[readonly] {
+        background: transparent;
         color: inherit;
         cursor: auto;
+    }
+
+    &[disabled] {
+        color: var(--sp-text-disabled);
     }
 }
 
 fieldset {
     &[disabled] {
         .form-control {
-            @include mixins.alpha-property(background, variables.$white, 0.1);
-
-            color: inherit;
+            background: transparent;
+            color: var(--sp-text-disabled);
             cursor: auto;
         }
     }
@@ -90,23 +96,23 @@ input::-webkit-file-upload-button {
 }
 
 ::-webkit-input-placeholder { /* Chrome/Opera/Safari */
-    color: inherit;
-    opacity: 0.5;
+    color: var(--sp-text-placeholder);
+    opacity: 1;
 }
 
 ::-moz-placeholder { /* Firefox 19+ */
-    color: inherit;
-    opacity: 0.5;
+    color: var(--sp-text-placeholder);
+    opacity: 1;
 }
 
 :-ms-input-placeholder { /* IE 10+ */
-    color: inherit;
-    opacity: 0.5;
+    color: var(--sp-text-placeholder);
+    opacity: 1;
 }
 
 :-moz-placeholder { /* Firefox 18- */
-    color: inherit;
-    opacity: 0.5;
+    color: var(--sp-text-placeholder);
+    opacity: 1;
 }
 
 .input-group-addon {

@@ -1,4 +1,3 @@
-@use "utils/functions";
 @use "utils/variables";
 
 @use 'sass:color';
@@ -147,6 +146,9 @@
     .control-label {
         overflow: hidden;
         padding-right: 5px;
+        color: var(--sp-text-secondary);
+        font-size: var(--sp-font-size-12);
+        font-weight: 500;
         text-overflow: ellipsis;
     }
 
@@ -166,8 +168,8 @@
 }
 
 .form-control {
-    ::placeholder {
-        color: inherit;
+    &::placeholder {
+        color: var(--sp-text-placeholder);
     }
 
     &.form-sm {
@@ -286,22 +288,46 @@
 
 .app__body {
     .form-control {
-        border-color: rgba(var(--center-channel-color-rgb), 0.16);
-        border-radius: 4px;
-        background: functions.v(center-channel-bg);
+        border-color: var(--sp-border);
+        border-radius: var(--sp-radius-4);
+        background: transparent;
         box-shadow: none;
-        color: functions.v(center-channel-color);
+        color: var(--sp-text-caption);
+        font-size: var(--sp-font-size-14);
+        transition: border-color var(--sp-duration) var(--sp-ease);
+
+        &:hover {
+            border-color: rgba(var(--sp-text-base-rgb), 0.16);
+        }
 
         &:focus {
-            border-color: rgba(var(--button-bg-rgb), 1);
-            box-shadow: 0 0 0 1px var(--button-bg);
+            border-color: var(--sp-focus);
+            box-shadow: none;
         }
 
-        &[disabled],
+        &[disabled] {
+            color: var(--sp-text-disabled);
+        }
+
         &[readonly] {
-            color: var(--center-channel-color);
+            color: var(--sp-text-caption);
         }
 
+    }
+
+    .has-error .form-control {
+        border-color: var(--error-text);
+
+        &:hover {
+            border-color: var(--error-text);
+        }
+
+        &:focus {
+            border-color: var(--sp-focus);
+        }
+    }
+
+    .form-control {
         &.inline {
             display: inline-block;
             width: auto;
@@ -309,8 +335,8 @@
 
         &::-moz-placeholder,
         &:-moz-placeholder {
-            color: inherit !important;
-            opacity: 0.73;
+            color: var(--sp-text-placeholder);
+            opacity: 1;
         }
     }
 }
@@ -318,16 +344,27 @@
 .form-control[disabled],
 .form-control[readonly],
 fieldset[disabled] .form-control {
-    background-color: #f9f9f9;
+    background-color: transparent;
 }
 
 .backstage-form .form-control[disabled] {
-    background-color: rgba(var(--center-channel-color-rgb), 0.08);
-    color: var(--center-channel-color);
+    background-color: transparent;
+    color: var(--sp-text-disabled);
 }
 
 input[type="file"]:focus,
 input[type="radio"]:focus,
 input[type="checkbox"]:focus {
     outline: none;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--sp-primary);
+}
+
+input[type="radio"]:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--sp-focus);
+    outline-offset: 2px;
 }

@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.4.2 app bar 68px · 3b.4.9b separators · 3b.4.11 threads list · 3b.4.13 composer extras · 3b.4.14b–17 overlays · 3b.4.20 console vars · 3b.4.22 console body · 3b.4.24–30 auth, emoji, search, toasts, banners, loader · 3b.4.35–37 switcher, profile, settings · 3b.5.x workbench · Phase 4 Stage 1 | — | 3b.4.19 inputs + forms · 3b.4.21 console sidebar · 3b.4.5 shell cards (queued) | — | 3b.4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.7 · 4.8 · 4.9 · 4.10 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.18 · 4.23 · 4.31–34 (and all of 3b.1–3b.3) |
+| 3b.4.2 app bar 68px · 3b.4.9b separators · 3b.4.11 threads list · 3b.4.13 composer extras · 3b.4.14b–17 overlays · 3b.4.20 console vars · 3b.4.22 console body · 3b.4.24–30 auth, emoji, search, toasts, banners, loader · 3b.4.35–37 switcher, profile, settings · 3b.5.x workbench · Phase 4 Stage 1 | — | 3b.4.19 inputs + forms · 3b.4.21 console sidebar · 3b.4.5 shell cards (queued) | — | 3b.4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.7 · 4.8 · 4.9 · 4.10 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.18 · 4.23 · 4.19 · 4.31–34 (and all of 3b.1–3b.3) |
 
 Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -325,7 +325,7 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.2 | app bar 68px | `[ ]` |  |
 | 3b.4.3 | team sidebar + global header | `[x]` |  |
 | 3b.4.4 | left sidebar | `[x]` |  |
-| 3b.4.5 | shell surfaces + cards | `[.]` | built (body bg kept, app-bg on rail #root); structure_panels assertions to re-baseline; edge tests queued (Opus cap) |
+| 3b.4.5 | shell surfaces + cards | `[.]` | edge tests running (incl. structure_panels re-baseline) |
 | 3b.4.6 | channel header | `[x]` |  |
 | 3b.4.7 | channel intro + mobile navbar | `[x]` |  |
 | 3b.4.8 | post rows | `[x]` |  |
@@ -341,12 +341,12 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.16 | base modals | `[x]` |  |
 | 3b.4.17 | settings + confirm modals | `[ ]` |  |
 | 3b.4.18 | buttons | `[x]` |  |
-| 3b.4.19 | inputs + forms | `[.]` | built; edge tests restarted after session restart |
-| 3b.4.20 | console variables (follow theme) | `[ ]` |  |
-| 3b.4.21 | console sidebar | `[.]` | built; edge tests restarted after session restart |
+| 3b.4.19 | inputs + forms | `[x]` | Haiku green: 450 tests, stylelint/eslint/tsc clean |
+| 3b.4.20 | console variables (follow theme)  (next: also fixes white hover/active text and filter shadow left on --sys-*) | `[ ]` |  |
+| 3b.4.21 | console sidebar | `[.]` | fix round 1 in; test update running |
 | 3b.4.22 | console body | `[ ]` |  |
 | 3b.4.23 | unthemed pages follow OS scheme | `[x]` |  |
-| 3b.4.24 | login, signup, MFA | `[ ]` |  |
+| 3b.4.24 | login, signup, MFA  (+ inputs on pages without .app__body still Bootstrap-styled: login, signup, error) | `[ ]` |  |
 | 3b.4.25 | auth chrome + error page | `[ ]` |  |
 | 3b.4.26 | emoji picker | `[ ]` |  |
 | 3b.4.27 | search + files (+ global header search box: 32, radius 4, 14px) | `[ ]` |  |
