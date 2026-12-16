@@ -8,9 +8,9 @@
         overflow: hidden;
         max-height: 90vh;
         flex-direction: column;
-        border: var(--border-default);
-        border-radius: var(--radius-l);
-        box-shadow: var(--elevation-6);
+        border: 1px solid var(--sp-divider); // ADR-053
+        border-radius: var(--sp-radius-8); // ADR-053
+        box-shadow: var(--sp-shadow-modal); // ADR-053
 
         .modal-body {
             display: flex;
@@ -46,20 +46,64 @@
             min-width: 86px;
             height: 22px;
             align-items: center;
-            border-radius: 4px;
+            border-radius: var(--sp-radius-4); // ADR-053
             margin-top: 10px;
             margin-bottom: auto;
             margin-left: 24px;
             background: var(--error-text);
             color: white;
-            font-size: 12px;
-            font-weight: 600;
+            font-size: var(--sp-font-size-12); // ADR-053
+            font-weight: var(--sp-font-weight-600); // ADR-053
             gap: 6px;
 
             span {
                 margin: 0 auto;
             }
         }
+    }
+
+    .nav-pills .nav-pills__tab:not(#_) {
+        height: var(--sp-control-height-32); // ADR-053
+        border-radius: var(--sp-radius-4); // ADR-053
+
+        &:hover {
+            border-radius: var(--sp-radius-4); // ADR-053
+            background-color: var(--sp-nav-hover); // ADR-053
+        }
+
+        &.active,
+        &.active:hover {
+            background: var(--sp-nav-selected); // ADR-053
+            color: var(--sp-primary); // ADR-053
+
+            i {
+                color: var(--sp-primary); // ADR-053
+            }
+        }
+    }
+
+    .section-min__title {
+        color: var(--sp-text-content); // ADR-053
+        font-size: var(--sp-font-size-16); // ADR-053
+        font-weight: var(--sp-font-weight-600); // ADR-053
+    }
+
+    .section-min__title.isDisabled {
+        color: var(--sp-text-secondary); // ADR-053
+    }
+
+    .section-min__describe {
+        color: var(--sp-text-secondary); // ADR-053
+        font-size: var(--sp-font-size-14); // ADR-053
+    }
+
+    .section-min__describe.isDisabled {
+        color: var(--sp-text-tertiary); // ADR-053
+    }
+
+    .settings-content .divider-dark:not(#_),
+    .settings-content .divider-light:not(#_) {
+        border-color: var(--sp-divider); // ADR-053
     }
 
     @media screen and (max-width: 768px) {

@@ -617,12 +617,15 @@ describe('3b.4.11 drafts page header (shared widget header)', () => {
         expect(winner(src, c.querySelector('.Drafts__header p') as Element, 'color')).toBe('var(--sp-text-secondary)');
     });
 
-    test('layout holds: the drafts grid row and __main offset (56px literals) equal the header token', () => {
+    // Regression for 3b.4.37: the grid row, __main top and __main height were 56px literals; they now use the header token.
+    test('layout holds: the drafts grid row and __main offset use the header token (no 56px literal comes back)', () => {
         const token = px('var(--sp-header-height)');
         const rows = splitSpaces(resolved(draftsCss, '.Drafts')['grid-template-rows']);
+        expect(rows[0]).toBe('var(--sp-header-height)');
         expect(px(rows[0])).toBe(token);
-        expect(px(resolved(draftsCss, '.Drafts__main').top)).toBe(token);
-        expect(resolved(draftsCss, '.Drafts__main').height).toBe(`calc(100% - ${token}px)`);
+        expect(resolved(draftsCss, '.Drafts__main').top).toBe('var(--sp-header-height)');
+        expect(resolved(draftsCss, '.Drafts__main').height).toBe('calc(100% - var(--sp-header-height))');
+        expect(draftsCss).not.toMatch(/\b56px\b/);
     });
 
     test('layout holds: the header is still a flex row in the header grid area', () => {
@@ -632,11 +635,14 @@ describe('3b.4.11 drafts page header (shared widget header)', () => {
         expect(winner(src, el, 'align-items')).toBe('center');
     });
 
-    test('FINDING: the drafts header border stays var(--border-default); .Drafts__header wins over .Header by source order', () => {
+    // Regression for 3b.4.37: .Drafts__header still wins over .Header by source order, but it now sets the same divider
+    // token, so var(--border-default) can no longer override the shared header border.
+    test('regression: the drafts header border is the divider token on both rules; .Drafts__header wins by source order', () => {
         const el = renderDrafts().querySelector('.Drafts__header') as Element;
         const hits = cascade(src, el, 'border-bottom');
-        expect(hits.map((h) => h.value)).toEqual(['1px solid var(--sp-divider)', 'var(--border-default)']);
-        expect(cascade(src, el, 'border-bottom').pop()?.selector).toBe('.Drafts__header');
+        expect(hits.map((h) => h.value)).toEqual(['1px solid var(--sp-divider)', '1px solid var(--sp-divider)']);
+        expect(hits.pop()?.selector).toBe('.Drafts__header');
+        expect(declsFor(draftsCss, '.Drafts__header', true).map((d) => d.value)).not.toContain('var(--border-default)');
     });
 });
 

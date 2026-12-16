@@ -10,10 +10,10 @@
 
     // 2-column
     grid-template-columns: var(--list);
-    grid-template-rows: 56px 1fr;
+    grid-template-rows: var(--sp-header-height) 1fr; // ADR-053
 
     &__header {
-        border-bottom: var(--border-default);
+        border-bottom: 1px solid var(--sp-divider); // ADR-053
         grid-area: header;
     }
 
@@ -24,11 +24,11 @@
 
     &__main {
         position: absolute;
-        top: 56px;
+        top: var(--sp-header-height); // ADR-053
         display: flex;
         overflow: auto;
         width: 100%;
-        height: calc(100% - 56px);
+        height: calc(100% - var(--sp-header-height)); // ADR-053
         flex-flow: column nowrap;
     }
 

@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.4.14b–16 leftovers check · 3b.5.x workbench · V1–VF audits · phase-end verifier · Phase 4 Stage 1 | 3b.4.37 settings, marketplace, drafts (fix round 1) | — | — | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–36 (and all of 3b.1–3b.3) |
+| 3b.4.14b–16 leftovers check · 3b.5.x workbench · V1–VF audits · phase-end verifier · Phase 4 Stage 1 | — | — | — | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–37 (and all of 3b.1–3b.3) |
 
 Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -357,7 +357,7 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.31-34 | email templates, 4 groups | `[x]` |  |
 | 3b.4.35 | channel switcher + browse channels | `[x]` | Haiku green: 444 tests, stylelint/eslint/tsc clean |
 | 3b.4.36 | profile popover + channel members RHS | `[x]` | Haiku green: 204 tests, stylelint/eslint/tsc clean |
-| 3b.4.37 | user settings modal + marketplace + drafts  (+ drafts header: drafts_and_schedule_posts.scss:16 border-default beats .Header divider; 56px literals at :13,27,31) | `[.]` | edge 1040/1044 (threads pins fixed); fix round 1: settings dividers + disabled title/describe; V3 note: active tab primary on nav-selected 2.13:1 dark |
+| 3b.4.37 | user settings modal + marketplace + drafts  (+ drafts header: drafts_and_schedule_posts.scss:16 border-default beats .Header divider; 56px literals at :13,27,31) | `[x]` | Haiku green: 1226 tests, stylelint/eslint/tsc clean |
 | 3b.4.V1-V7 | , VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) | `[ ]` |  |
 
 ### 3b.5 Workbench alignment `[ ]`

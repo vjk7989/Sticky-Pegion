@@ -2,21 +2,18 @@
 // See LICENSE.txt for license information.
 
 .Panel {
-    border: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
-    border-radius: 4px;
-    background-color: var(--center-channel-bg);
-    box-shadow: var(--elevation-1);
+    border: 1px solid var(--sp-card-border); // ADR-053
+    border-radius: var(--sp-radius-8); // ADR-053
+    background-color: var(--sp-card-bg); // ADR-053
     cursor: pointer;
-    transition: box-shadow 0.3s ease-in-out;
+    transition: background-color var(--sp-duration) var(--sp-ease); // ADR-053
 
     & + .Panel {
         margin-top: 16px;
     }
 
     &:hover {
-        border-color: rgba(var(--center-channel-color-rgb), 0.16);
-        box-shadow: var(--elevation-2);
-        transition-duration: 0.15s;
+        background-color: var(--sp-hover); // ADR-053
     }
 
     &:hover, &:focus-within {
