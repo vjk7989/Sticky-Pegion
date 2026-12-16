@@ -77,19 +77,21 @@ const NewSearchContainer = styled.div`
     display: flex;
     position: relative;
     align-items: center;
-    height: 28px;
+    height: var(--sp-control-height-32); /* ADR-053 */
     width: 100%;
-    background-color: rgba(var(--sidebar-text-rgb), 0.08);
-    color: rgba(var(--sidebar-text-rgb), 0.64);
-    font-size: 12px;
+    background-color: rgba(var(--global-header-text-rgb), 0.08); /* ADR-053 */
+    color: rgba(var(--global-header-text-rgb), 0.64); /* ADR-053 */
+    font-size: var(--sp-font-size-14); /* ADR-053 */
     font-weight: 500;
-    border-radius: var(--radius-s);
-    border: none;
+    border-radius: var(--sp-radius-4); /* ADR-053 */
+    border: 1px solid rgba(var(--global-header-text-rgb), 0.16); /* ADR-053 */
     padding: 4px;
     cursor: pointer;
+    transition: background-color var(--sp-duration) var(--sp-ease); /* ADR-053 */
     &:hover {
-        background-color: rgba(var(--sidebar-text-rgb), 0.16);
-        color: rgba(var(--sidebar-text-rgb), 0.88);
+        background-color: rgba(var(--global-header-text-rgb), 0.16); /* ADR-053 */
+        border-color: rgba(var(--global-header-text-rgb), 0.32); /* ADR-053 */
+        color: rgba(var(--global-header-text-rgb), 0.88); /* ADR-053 */
     }
 `;
 

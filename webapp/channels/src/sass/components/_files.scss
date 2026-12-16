@@ -30,8 +30,10 @@
     height: 100px;
     flex-shrink: 0;
     flex-wrap: nowrap;
-    border: 1px solid variables.$light-gray;
+    border: 1px solid var(--sp-card-border); // ADR-053
+    border-radius: var(--sp-radius-8); // ADR-053
     margin-right: 10px;
+    background: var(--sp-card-bg); // ADR-053
 
     .spinner {
         position: absolute;
@@ -344,10 +346,10 @@
     max-width: 100%;
     height: 6.4rem;
     align-items: center;
-    border: 1px solid rgba(functions.v(center-channel-color-rgb), 0.16);
-    border-radius: 4px;
+    border: 1px solid var(--sp-card-border); // ADR-053
+    border-radius: var(--sp-radius-8); // ADR-053
     margin: 4px 12px 4px 0;
-    background: functions.v(center-channel-bg);
+    background: var(--sp-card-bg); // ADR-053
     color: functions.v(center-channel-color);
     cursor: pointer;
     transition: box-shadow 0.15s ease;
@@ -493,7 +495,7 @@
     padding-right: 12px;
     background: transparent;
     color: functions.v(center-channel-color);
-    font-size: 12px;
+    font-size: var(--sp-font-size-12); // ADR-053
     text-align: left;
 
     &.compact {
@@ -534,7 +536,8 @@
                 overflow: hidden;
                 max-width: 151px;
                 margin-bottom: 3px;
-                font-weight: 600;
+                font-size: var(--sp-font-size-14); // ADR-053
+                font-weight: var(--sp-font-weight-500); // ADR-053
                 outline: none;
                 text-decoration: none;
                 text-overflow: ellipsis;
@@ -550,8 +553,9 @@
                 display: inline-block;
                 overflow: hidden;
                 max-width: 134px;
+                color: var(--sp-text-tertiary); // ADR-053
                 float: left;
-                opacity: 0.73;
+                opacity: 1; // ADR-053
                 text-overflow: ellipsis;
                 white-space: nowrap;
             }
@@ -559,7 +563,8 @@
             .post-image__size {
                 overflow: hidden;
                 margin-left: 4px;
-                opacity: 0.73;
+                color: var(--sp-text-tertiary); // ADR-053
+                opacity: 1; // ADR-053
                 text-overflow: ellipsis;
             }
         }
