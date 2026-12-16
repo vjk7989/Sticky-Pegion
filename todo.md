@@ -166,16 +166,16 @@
 - 3b.4.8 post rows [x]
 - 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) [x]
 - 3b.4.9b date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator [ ]
-- 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [.] built (dev also wrote rhs.test.ts); edge tests queued (Opus cap)
-- 3b.4.11 threads list [ ]
-- 3b.4.12 composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) [.] built; edge tests running (incl. send_button fixture update)
+- 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [x]
+- 3b.4.11 threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) [ ]
+- 3b.4.12 composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) [.] fix round 1 in; test update running
 - 3b.4.13 composer extras [ ]
 - 3b.4.14 menus + autocomplete [x]
 - 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
 - 3b.4.15 popovers + tooltips [x]
 - 3b.4.16 base modals [x]
 - 3b.4.17 settings + confirm modals [ ]
-- 3b.4.18 buttons [.] built; edge tests queued (Opus cap)
+- 3b.4.18 buttons [.] fix round 1 in (140 pass); tester adding .app__body danger cases
 - 3b.4.19 inputs + forms [ ]
 - 3b.4.20 console variables (follow theme) [ ]
 - 3b.4.21 console sidebar [ ]
@@ -192,7 +192,7 @@
 - 3b.4.35 channel switcher + browse channels [ ]
 - 3b.4.36 profile popover + channel members RHS [ ]
 - 3b.4.37 user settings modal + marketplace + drafts [ ]
-- 3b.4.V1-V7, VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands) [ ]
+- 3b.4.V1-V7, VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) [ ]
 ### 3b.5 Workbench alignment [ ]
 - 3b.5.1 label palette tokens (24, captured from Huly) [ ]
 - 3b.5.2 style_tokens.ts [ ]

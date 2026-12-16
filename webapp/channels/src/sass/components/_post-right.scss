@@ -49,8 +49,8 @@
             z-index: 1;
             padding: 0 12px;
             margin-left: 34px;
-            background: rgba(functions.v(center-channel-bg-rgb), 1);
-            color: rgba(functions.v(center-channel-color-rgb), 0.72);
+            background: var(--sp-panel-bg);
+            color: var(--sp-link);
             font-size: 12px;
             font-weight: 600;
         }
@@ -61,7 +61,7 @@
             left: 0;
             display: block;
             width: 100%;
-            border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.12);
+            border-top: 1px solid var(--sp-divider);
             content: "";
         }
     }
@@ -133,7 +133,7 @@
                         float: none;
 
                         .post__time {
-                            opacity: 0.73;
+                            opacity: 1;
                         }
                     }
 
