@@ -36,26 +36,6 @@ $menuWidth: 240px;
     }
 
     &-productBranding {
-        &-freeEdition {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-
-            &-badge {
-                display: flex;
-                align-self: center;
-                padding: 2px 6px;
-                border-radius: var(--radius-s);
-                background: rgba(var(--sidebar-text-rgb), 0.08);
-                color: rgba(var(--sidebar-text-rgb), 0.75);
-                font-family: var(--sp-font-sans);
-                font-size: 10px;
-                font-weight: 600;
-                letter-spacing: 0.025em;
-                line-height: 16px;
-            }
-        }
-
         &-licensedEdition {
             display: flex;
             align-items: center;
@@ -173,25 +153,6 @@ $menuWidth: 240px;
         .leading-element {
             svg {
                 color: var(--button-bg);
-            }
-        }
-    }
-
-    &-editionMenuItem[role="menuitem"] {
-        @include wrapLongTextForMenuItem();
-
-        > div.label-elements {
-            > span.badgeLabel {
-                padding: 2px 6px;
-                border-radius: var(--radius-s);
-                background: rgba(var(--center-channel-color-rgb), 0.08);
-                color: rgba(var(--center-channel-color-rgb), 0.75);
-                font-family: var(--sp-font-sans);
-                font-size: 10px;
-                font-weight: 600;
-                letter-spacing: 0.025em;
-                line-height: 16px;
-                text-transform: uppercase;
             }
         }
     }
