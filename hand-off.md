@@ -1,6 +1,6 @@
 # hand-off
 
-_Last updated: 2026-12-16 evening. Phase 3b restyle (3b.4) nearly done; see Session state._
+_Last updated: 2026-12-16 night. 3b.4 + 3b.5 done; visual audits next. See Session state._
 
 ## State
 - Repos (fresh history, public):
@@ -22,15 +22,13 @@ _Last updated: 2026-12-16 evening. Phase 3b restyle (3b.4) nearly done; see Sess
   - 326 branding tests pass.
   - The fork-verify branch job is green for the server packages app, app/email, app/platform, web, api4, healthcheck and public/model.
 
-## Session state (2026-12-16 evening)
-- **Restyle 3b.4 almost done.** Committed today: 4.2 app bar, 4.9b separators, 4.13 composer extras, 4.22 console body, 4.24 auth pages, 4.25 auth chrome, 4.26 emoji, 4.27 search+files (real header box is NewSearch), 4.28 toasts, 4.29 banners, 4.29b token generator fix, 4.30 loader, 4.35 switcher, 4.36 profile/members. Last commit 91e410cb.
-- **In flight:** 3b.4.37 settings/marketplace/drafts, fix round 1 (dev a517982e): settings dividers :not(#_), disabled title/describe. Then Opus tester updates settings_market_drafts.test.ts, Haiku marks, commit with threads.test.ts.
-- **Uncommitted, not ours to commit:** _post.scss shows M but it is a CRLF-only diff (content identical).
-- **ADR-061 (user):** --sp-text-secondary 0.6 -> 0.72 for AA; tertiary 0.5 only for small meta. _sp_tokens.scss is GENERATED from src/sass/tokens/sp_tokens.ts (node scripts/build_sp_tokens.mjs); never hand-edit it.
-- **CI:** Web App CI was red 8dc37b57..91e410cb parent on sp_tokens drift; fix e95bedc5 (watcher running). Server CI red on every commit since repo start: exec bits fixed (a835d554), now blocked at setup-buildenv needing upstream DOCKERHUB secrets -> Phase 4 P4.4.2/E3.
-- **V3 visual-audit notes:** active nav text --sp-primary on --sp-nav-selected is 2.13:1 in dark (settings tab; sidebars likely same); switcher selected row invisible on custom themes with dark sidebar; emoji desktop surface + send-options :has surface need browser check; marketplace tab CSS is dead; tertiary text < 4.5 by design.
-- **Next:** finish 3b.4.37; remaining restyle backlog check (3b.4.14b-16 leftovers?), 3b.5.x workbench, V1-VF audits (disk-blocked), phase-end verifier; then Phase 4 Stage 1. G: cleanup scan still pending (list to user before deleting).
-- **Brief lessons:** read the plan row before briefing (3b.4.30 was mis-scoped); check which component really renders (NewSearch vs search_bar; compass rows are buttons in a div); developers must not hand-edit generated files.
+## Session state (2026-12-16 night)
+- **3b.4 restyle and 3b.5 workbench alignment are DONE** (all rows [x], committed; last 929a57f8). 3b.5: 24 --sp-label-* tokens (Huly palette restated, own names, grey default #A1A1A1), workbench/src/style_tokens.ts (sp map + labels list; keys incl. navText->--sp-nav-text, navSelected, shadowPopup/Modal, overlay, warning/onWarning, labelDefault), every workbench component on sp (no var(--/hex/rgba left except meta_manager '#a1a1a1' fallback).
+- **Next:** visual audits V1-V7, VE, VF (rebuild preview webapp + workbench plugin, screenshots light+dark, Fable reviews), then phase-end VERIFICATION.md, then Phase 4 Stage 1.
+- **G: cleanup (user-approved, done 2026-12-16):** deleted pavii-ade/.cache/target, 13 .next dirs, enzi .turbo, 6 node_modules (field-assist x4, first-sto, equinox-22), 2 flutter zips, android-studio exe, ollama-setup, llvm tar.xz. G: 2.7 MB -> 24 GB free. User declined deleting the 26 GB enzi stub node_modules. Personal media, wallets, Chrome, GnuPG untouched.
+- **CI:** Web App CI green again from e95bedc5 (generator fix). Server CI still blocked on DOCKERHUB secrets (Phase 4 P4.4.2).
+- **Visual-audit notes (V3):** dark active nav text --sp-primary on nav-selected 2.13:1; medium priority #F2994A glyph 2.23:1 on light (shape differs); switcher selected row invisible on dark-sidebar custom themes; marketplace tab CSS dead; tertiary < 4.5 by design; emoji desktop surface + send-options :has need browser check.
+- **Gotchas learned:** in React inline styles never mix a shorthand (border) with a longhand (borderColor) across merged states; Haiku eslint globs must list files (other testers' WIP files match globs); run jest -w 1 when several agents test; use --cacheDirectory on C: if G: is tight.
 
 ## Phase 3b status (2026-12-16)
 - **Method (ADR-052, GSD):** discuss (CONTEXT.md) -> plan (Opus planner + Opus review) -> execute (Sonnet lean-developer, <=5 files) -> Opus lean-test-writer edge tests -> Haiku lean-test-runner -> commit green only. At most 2 extra Opus agents at once. Fable only for visual judgement.
