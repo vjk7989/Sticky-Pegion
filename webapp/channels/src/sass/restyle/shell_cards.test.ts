@@ -593,9 +593,9 @@ describe('3b.4.5 shell cards: rail vs no-rail cascade', () => {
         expect(leaks).toEqual([]);
     });
 
-    test('no rule anywhere in the bundle gives body the --sp-app-bg backdrop', () => {
+    test('only the bare body rule in _structure.scss gives body the --sp-app-bg backdrop (3b.7.4, bare routes)', () => {
         const bodyRules = bundle.filter((e) => e.selectors.some((s) => (/^body\b[^ ]*$/).test(s.text)) && e.decls.some((d) => d.value.includes('--sp-app-bg')));
 
-        expect(bodyRules).toEqual([]);
+        expect(bodyRules.map((e) => e.selectors.map((s) => s.text))).toEqual([['body']]);
     });
 });

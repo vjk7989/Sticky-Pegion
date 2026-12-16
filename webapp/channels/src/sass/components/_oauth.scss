@@ -5,9 +5,9 @@
     width: 600px;
     max-width: 90%;
     padding: 1em 2em 0;
-    border: 1px solid variables.$light-gray;
+    border: 1px solid var(--sp-border); // ADR-053
     margin: 50px auto;
-    background: variables.$white;
+    background: var(--sp-panel-bg); // ADR-053
 
     .prompt__heading {
         display: table;

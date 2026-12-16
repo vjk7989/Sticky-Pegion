@@ -169,6 +169,14 @@ describe('3b.4.24 exact tokens per AC line', () => {
         expect(resolved(css.route, '.signup-page-container')['background-color']).toBe('var(--sp-app-bg)');
     });
 
+    test('3b.7.4: reset-page surfaces and footer follow the theme tokens', () => {
+        expect(resolved(css.route, '.signup-header').background).toBe('var(--sp-panel-bg)');
+        expect(resolved(css.route, '.signup-team__container .terms-of-service__markdown')['background-color']).toBe('var(--sp-panel-bg)');
+        const footer = fs.readFileSync(path.join(srcDir, 'sass', 'layout', '_footer.scss'), 'utf8');
+        expect(footer).toContain('background: var(--sp-panel-bg); // ADR-053');
+        expect(footer).toContain('color: var(--sp-text-secondary); // ADR-053');
+    });
+
     test('MFA input container and button container are the panel fill', () => {
         expect(resolved(css.mfa, '.login-mfa-form .login-mfa-form-input')['background-color']).toBe('var(--sp-panel-bg)');
         expect(resolved(css.mfa, '.login-mfa-form .login-mfa-form-button-container')['background-color']).toBe('var(--sp-panel-bg)');
@@ -230,7 +238,7 @@ describe('3b.4.24 theme: tokens defined for both built-in themes', () => {
         expect(new Set(usedTokens)).toEqual(new Set([
             '--sp-text-secondary', '--sp-font-size-14', '--sp-divider', '--sp-radius-8', '--sp-panel-bg', '--sp-shadow-popup',
             '--sp-space-32', '--sp-text-content', '--sp-font-size-20', '--sp-font-weight-600', '--sp-link',
-            '--sp-control-height-40', '--sp-radius-4', '--sp-app-bg', '--sp-text-caption',
+            '--sp-control-height-40', '--sp-radius-4', '--sp-app-bg', '--sp-text-caption', '--sp-danger-text',
         ]));
     });
 
@@ -272,7 +280,7 @@ describe('3b.4.24 token rule (ADR-053)', () => {
             login: 18,
             mfa: 5,
             signup: 20,
-            route: 1,
+            route: 6,
         });
     });
 

@@ -2,14 +2,14 @@
 
 .footer-pane {
     padding-bottom: 1em;
-    background: variables.$bg--gray;
+    background: var(--sp-panel-bg); // ADR-053
 
     .footer-link {
         padding: 0 1.5em;
 
         &.copyright {
             padding-right: 0;
-            color: variables.$dark-gray;
+            color: var(--sp-text-secondary); // ADR-053
         }
     }
 

@@ -33,14 +33,14 @@ describe('components/HeaderFooterTemplate rebrand', () => {
         expect(container.querySelector('#company_name')!.textContent).toBe('Sticky Pigeon');
     });
 
-    test('legal copyright line is unchanged and keeps Mattermost, Inc.', () => {
+    test('copyright line reads the current year and Sticky Pigeon', () => {
         const {container} = renderWithContext(<HeaderFooterNotLoggedIn/>, makeState({}));
-        expect(container.querySelector('#copyright')!.textContent).toBe(`© 2015-${new Date().getFullYear()} Mattermost, Inc.`);
+        expect(container.querySelector('#copyright')!.textContent).toBe(`© ${new Date().getFullYear()} Sticky Pigeon`);
     });
 
-    test('copyright line does not use the Sticky Pigeon name', () => {
+    test('no Mattermost text is rendered', () => {
         const {container} = renderWithContext(<HeaderFooterNotLoggedIn/>, makeState({}));
-        expect(container.querySelector('#copyright')!.textContent).not.toContain('Sticky Pigeon');
+        expect(container.textContent).not.toContain('Mattermost');
     });
 
     test('company name and copyright both render alongside footer links', () => {
@@ -49,7 +49,7 @@ describe('components/HeaderFooterTemplate rebrand', () => {
             makeState({HelpLink: 'http://help', AboutLink: 'http://about'}),
         );
         expect(container.querySelector('#company_name')!.textContent).toBe('Sticky Pigeon');
-        expect(container.querySelector('#copyright')!.textContent).toContain('Mattermost, Inc.');
+        expect(container.querySelector('#copyright')!.textContent).toContain('Sticky Pigeon');
         expect(container.querySelector('#help_link')).not.toBeNull();
         expect(container.querySelector('#about_link')).not.toBeNull();
     });

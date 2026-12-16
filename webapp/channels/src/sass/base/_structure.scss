@@ -9,7 +9,8 @@ body {
 body {
     position: relative;
     width: 100%;
-    background: variables.$bg--gray;
+    background: var(--sp-app-bg); // ADR-053
+    color: var(--sp-text-caption); // ADR-053
 
     &.sticky {
         .container-fluid {
@@ -30,7 +31,7 @@ body {
 }
 
 .sticky {
-    background: variables.$white;
+    background: var(--sp-app-bg); // ADR-053
 
     > .channel-view {
         overflow: auto;

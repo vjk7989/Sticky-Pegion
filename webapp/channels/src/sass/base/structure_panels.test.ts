@@ -154,7 +154,20 @@ describe('structure: Huly panels with the product rail', () => {
         // 3b.4.5 (plan §8.8) restyles `#channel_view.channel-view` for every layout: radius 8 and the panel surface.
         const card = '#channel_view.channel-view';
         const withoutRail = (rules: FlatRule[]) => rules.filter((rule) => !railOnly(rule)).map((rule) => JSON.stringify(rule));
-        const expected = flatten(rootCommitCss).map((rule) => (rule.selector === card && rule.media === '' ? {...rule, decls: {...rule.decls, 'border-radius': 'var(--sp-radius-8)', background: 'var(--sp-panel-bg)'}} : rule));
+
+        // 3b.7.4: the bare `body` backdrop follows the theme (--sp-app-bg) so the reset page is not light-only.
+        const expected = flatten(rootCommitCss).map((rule) => {
+            if (rule.selector === card && rule.media === '') {
+                return {...rule, decls: {...rule.decls, 'border-radius': 'var(--sp-radius-8)', background: 'var(--sp-panel-bg)'}};
+            }
+
+            // 3b.7.4 fix round 1: bare body text is --sp-text-caption and `.sticky` (header_footer_template, mfa) no
+            // longer paints white over the backdrop.
+            if (rule.selector === 'body' && rule.media === '') {
+                return {...rule, decls: {...rule.decls, background: 'var(--sp-app-bg)', color: 'var(--sp-text-caption)'}};
+            }
+            return rule.selector === '.sticky' && rule.media === '' ? {...rule, decls: {...rule.decls, background: 'var(--sp-app-bg)'}} : rule;
+        });
 
         expect(expected.some((rule) => rule.selector === card)).toBe(true);
         expect(withoutRail(current)).toEqual(withoutRail(expected));
