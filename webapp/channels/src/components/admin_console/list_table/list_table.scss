@@ -9,27 +9,25 @@
 }
 
 table.adminConsoleListTable {
-    // This is rgba(var(--sys-center-channel-color-rgb), 0.08) but since we cannot use opacity
-    // due to sticky row which shows the background thus a defined color is used
-    $sysCenterChannelColorWith8Alpha: #f0f0f0;
 
     width: 100%;
 
     thead {
-        border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
+        border-top: 1px solid var(--sp-divider);
 
         tr {
-            color: rgba(var(--sys-center-channel-color-rgb), 0.64);
-            font-size: 12px;
-            font-weight: 600;
+            height: var(--sp-control-height-32);
+            color: var(--sp-text-secondary);
+            font-size: var(--sp-font-size-12);
+            font-weight: var(--sp-font-weight-500);
             line-height: 16px;
             text-wrap: nowrap;
             white-space: nowrap;
 
             th {
-                background-color: var(--sys-center-channel-bg);
-                padding-block-end: 12px;
-                padding-block-start: 12px;
+                background-color: var(--sp-table-header);
+                padding-block-end: var(--sp-space-8);
+                padding-block-start: var(--sp-space-8);
                 vertical-align: middle;
 
                 &:first-child {
@@ -52,7 +50,7 @@ table.adminConsoleListTable {
                     z-index: 1;
                     right: 0;
                     left: 0;
-                    background-color: var(--sys-center-channel-bg);
+                    background-color: var(--sp-table-header);
 
                     &:first-child {
                         left: 0;
@@ -63,7 +61,7 @@ table.adminConsoleListTable {
                             right: 0;
                             bottom: 0;
                             width: 1px;
-                            background-color: rgba(var(--center-channel-color-rgb), 0.08);
+                            background-color: var(--sp-divider);
                             content: "";
                         }
                     }
@@ -77,7 +75,7 @@ table.adminConsoleListTable {
                             bottom: 0;
                             left: 0;
                             width: 1px;
-                            background-color: rgba(var(--center-channel-color-rgb), 0.08);
+                            background-color: var(--sp-divider);
                             content: "";
                         }
                     }
@@ -91,7 +89,7 @@ table.adminConsoleListTable {
 
                 &.sortable {
                     &:hover {
-                        background-color: $sysCenterChannelColorWith8Alpha;
+                        background-image: linear-gradient(var(--sp-hover), var(--sp-hover));
                         cursor: pointer;
 
                         & > span.hoverSortingIcon {
@@ -105,7 +103,7 @@ table.adminConsoleListTable {
                         line-height: 14px;
 
                         &.hoverSortingIcon {
-                            color: rgba(var(--sys-center-channel-color-rgb), 0.32);
+                            color: var(--sp-text-disabled);
                             visibility: hidden;
                         }
                     }
@@ -116,33 +114,35 @@ table.adminConsoleListTable {
 
     tbody {
         tr {
-            border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
-            background-color: var(--sys-center-channel-bg);
-            color: var(--sys-center-channel-color);
-            font-size: 14px;
-            font-weight: 400;
+            height: var(--sp-control-height-40);
+            border-bottom: 1px solid var(--sp-divider);
+            background-color: var(--sp-panel-bg);
+            color: var(--sp-text-content);
+            font-size: var(--sp-font-size-14);
+            font-weight: var(--sp-font-weight-400);
             line-height: 20px;
+            transition: background-color var(--sp-duration) var(--sp-ease);
 
             &.clickable:hover {
-                background-color: $sysCenterChannelColorWith8Alpha;
+                background-color: var(--sp-hover);
                 cursor: pointer;
 
                 // Since the sticky element creates a new stacking context and doesnt automatically inherit the background color
                 // set the background color of the sticky element to the same as the on hover
                 td.pinned {
-                    background-color: $sysCenterChannelColorWith8Alpha;
+                    background-image: linear-gradient(var(--sp-hover), var(--sp-hover));
                 }
 
                 td.noRows {
-                    background-color: var(--sys-center-channel-bg);
+                    background-color: var(--sp-panel-bg);
                     cursor: default;
                 }
             }
 
             td {
                 overflow: hidden;
-                padding-block-end: 16px;
-                padding-block-start: 16px;
+                padding-block-end: var(--sp-space-10);
+                padding-block-start: var(--sp-space-10);
                 text-overflow: ellipsis;
                 white-space: nowrap;
 
@@ -166,7 +166,7 @@ table.adminConsoleListTable {
                     position: sticky;
                     z-index: 1;
                     overflow: visible;
-                    background-color: var(--sys-center-channel-bg);
+                    background-color: var(--sp-panel-bg);
 
                     &:first-child {
                         left: 0;
@@ -177,7 +177,7 @@ table.adminConsoleListTable {
                             right: 0;
                             bottom: 0;
                             width: 1px;
-                            background-color: rgba(var(--center-channel-color-rgb), 0.08);
+                            background-color: var(--sp-divider);
                             content: "";
                         }
                     }
@@ -191,7 +191,7 @@ table.adminConsoleListTable {
                             bottom: 0;
                             left: 0;
                             width: 1px;
-                            background-color: rgba(var(--center-channel-color-rgb), 0.08);
+                            background-color: var(--sp-divider);
                             content: "";
                         }
                     }
@@ -205,7 +205,7 @@ table.adminConsoleListTable {
     }
 
     tfoot {
-        border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
+        border-top: 1px solid var(--sp-divider);
     }
 
     .dragHandle {

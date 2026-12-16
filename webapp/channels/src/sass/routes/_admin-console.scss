@@ -50,6 +50,7 @@
 .admin-console {
     overflow: auto;
     height: 100%;
+    background: var(--sp-app-bg);
     color: functions.v(center-channel-color);
     grid-area: center;
     scroll-behavior: smooth;
@@ -85,8 +86,7 @@
         }
 
         .admin-console__container {
-            background-color: var(--sys-center-channel-bg);
-            box-shadow: 0 2px 3px 0 functions.alpha-color(variables.$black, 0.08);
+            background-color: var(--sp-panel-bg);
         }
     }
 
@@ -146,8 +146,41 @@
         }
     }
 
+    section.AdminPanel {
+        border: 1px solid var(--sp-divider);
+        border-radius: var(--sp-radius-8);
+        background-color: var(--sp-panel-bg);
+    }
+
     .table {
         margin-bottom: 0;
+
+        > thead > tr > th {
+            height: var(--sp-control-height-32);
+            border-bottom: 1px solid var(--sp-divider);
+            background-color: var(--sp-table-header);
+            color: var(--sp-text-secondary);
+            font-size: var(--sp-font-size-12);
+            font-weight: var(--sp-font-weight-500);
+            line-height: var(--sp-line-height-ui);
+            padding-block: var(--sp-space-8);
+        }
+
+        > tbody > tr {
+            height: var(--sp-control-height-40);
+            transition: background-color var(--sp-duration) var(--sp-ease);
+
+            &:hover {
+                background-color: var(--sp-hover);
+            }
+
+            > td {
+                border-top: 0;
+                border-bottom: 1px solid var(--sp-divider);
+                padding-block: var(--sp-space-10);
+                vertical-align: middle;
+            }
+        }
     }
 
     .color-picker__popover {
@@ -236,7 +269,7 @@
         height: 100%;
         min-height: 600px;
         padding: 0 40px 20px;
-        background-color: #f1f1f1;
+        background-color: var(--sp-app-bg);
     }
 
     // Align SettingSet legend with radio controls.
@@ -261,6 +294,8 @@
         }
 
         .help-text {
+            color: var(--sp-text-secondary);
+            font-size: var(--sp-font-size-12);
             white-space: pre-line;
 
             .help-text-warning {
@@ -396,7 +431,9 @@
     }
 
     .panel-title {
-        font-size: 24px;
+        color: var(--sp-text-caption);
+        font-size: var(--sp-font-size-16);
+        font-weight: var(--sp-font-weight-600);
         line-height: 1.5;
 
         a {
@@ -470,8 +507,8 @@
         align-items: center;
         justify-content: space-between;
         padding: 12px 20px;
-        border-bottom: 1px solid functions.alpha-color(variables.$black, 0.1);
-        background: white;
+        border-bottom: 1px solid var(--sp-divider);
+        background: var(--sp-panel-bg);
         font-family: Metropolis, sans-serif;
         font-size: 22px;
         font-weight: 600;
@@ -532,8 +569,8 @@
         flex: 0 0 60px;
         align-items: center;
         padding: 0 10px;
-        border-top: 1px solid functions.alpha-color(variables.$black, 0.1);
-        background: white;
+        border-top: 1px solid var(--sp-divider);
+        background: var(--sp-panel-bg);
         gap: 8px;
 
         .error-message {
