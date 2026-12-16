@@ -552,6 +552,8 @@ describe('3b.4.24 inputs: shared Input widget outside .app__body', () => {
             expect(input.classList.contains('large')).toBe(true);
             expect(computed(input, 'height')).toBe('calc(var(--sp-control-height-40) - 2px)');
             expect(computed(input, 'font-size')).toBe('var(--sp-font-size-14)');
+            expect(computed(input, 'background-color')).toBe('transparent');
+            expect(computed(input, 'color')).toBe('var(--sp-text-caption)');
 
             const fieldset = input.closest('.Input_fieldset')!;
             expect(fieldset).not.toBeNull();

@@ -28,6 +28,7 @@
         padding: 0;
         border: 0;
         border-radius: 4px;
+        background-color: transparent; // ADR-053 beats Bootstrap .form-control white on pages without .app__body
         box-shadow: none;
         color: var(--sp-text-caption);
         font-size: var(--sp-font-size-14);
