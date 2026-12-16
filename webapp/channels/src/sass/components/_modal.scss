@@ -5,8 +5,10 @@
 @use 'sass:color';
 
 .modal-backdrop {
+    background: var(--sp-modal-overlay);
+
     &.in {
-        opacity: 0.64;
+        opacity: 1;
     }
 }
 
@@ -14,6 +16,8 @@
     overflow: auto;
     max-height: calc(90vh - 80px);
     padding: 4px 32px;
+    color: var(--sp-text-content);
+    font-size: var(--sp-font-size-14);
 
     &.overflow--visible {
         overflow: visible;
@@ -41,9 +45,10 @@
         color: rgb(var(--center-channel-color-rgb));
 
         .modal-content {
-            border: var(--border-default);
-            border-radius: var(--radius-l);
-            background: var(--center-channel-bg);
+            border: 1px solid var(--sp-divider);
+            border-radius: var(--sp-radius-8);
+            background: var(--sp-popup);
+            box-shadow: var(--sp-shadow-modal);
         }
     }
 
@@ -168,7 +173,7 @@
         justify-content: end;
         padding: 24px 32px;
         border: none;
-        gap: 8px;
+        gap: var(--sp-space-8);
 
         // Bootstrap 3 clearfix pseudos become flex items and add extra gap.
         &::before,
@@ -298,7 +303,8 @@
         display: flex;
         min-height: 76px;
         justify-content: space-between;
-        padding: 16px 64px 16px 32px;
+        padding: var(--sp-space-20) var(--sp-space-24);
+        padding-right: calc(var(--sp-space-24) + var(--sp-control-height-32) + var(--sp-space-8));
         border: none;
         background: transparent;
 
@@ -327,23 +333,35 @@
             right: 18px;
         }
 
+        .GenericModal__close {
+            width: var(--sp-control-height-32);
+            height: var(--sp-control-height-32);
+            border-radius: var(--sp-radius-4);
+            transition: background-color var(--sp-duration) var(--sp-ease);
+
+            &:hover {
+                background: var(--sp-ghost-hover);
+            }
+        }
+
         .close {
-            width: 40px;
-            height: 40px;
-            border-radius: var(--radius-s);
-            color: rgba(var(--center-channel-color-rgb), 0.64);
+            width: var(--sp-control-height-32);
+            height: var(--sp-control-height-32);
+            border-radius: var(--sp-radius-4);
+            color: var(--sp-text-secondary);
             font-size: 30px;
             font-weight: 400;
             opacity: 1;
             text-shadow: none;
+            transition: background-color var(--sp-duration) var(--sp-ease);
 
             &.icon-close {
                 font-size: 24px;
             }
 
             &:hover {
-                background: rgba(var(--center-channel-color-rgb), 0.08);
-                color: rgba(var(--center-channel-color-rgb), 0.8);
+                background: var(--sp-ghost-hover);
+                color: var(--sp-text-caption);
             }
 
             &:active {
@@ -363,9 +381,9 @@
         .modal-title {
             width: 100%;
             background: transparent;
-            color: functions.v(center-channel-color);
-            font-size: 22px;
-            font-weight: 600;
+            color: var(--sp-text-caption);
+            font-size: var(--sp-font-size-18);
+            font-weight: var(--sp-font-weight-600);
             line-height: 28px;
             word-break: break-word;
         }
@@ -382,9 +400,10 @@
     }
 
     .modal-content {
-        border: var(--border-default);
-        border-radius: var(--radius-l);
-        background: var(--sys-center-channel-bg);
+        border: 1px solid var(--sp-divider);
+        border-radius: var(--sp-radius-8);
+        background: var(--sp-popup);
+        box-shadow: var(--sp-shadow-modal);
     }
 
     .modal-chevron-icon {
