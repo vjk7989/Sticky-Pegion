@@ -160,7 +160,7 @@
 - 3b.4.2 app bar 68px [ ]
 - 3b.4.3 team sidebar + global header [x]
 - 3b.4.4 left sidebar [x]
-- 3b.4.5 shell surfaces + cards [ ]
+- 3b.4.5 shell surfaces + cards [.] built (body bg kept, app-bg on rail #root); structure_panels assertions to re-baseline; edge tests queued (Opus cap)
 - 3b.4.6 channel header [x]
 - 3b.4.7 channel intro + mobile navbar [x]
 - 3b.4.8 post rows [x]
@@ -168,7 +168,7 @@
 - 3b.4.9b date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator [ ]
 - 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [x]
 - 3b.4.11 threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) [ ]
-- 3b.4.12 composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) [.] fix round 1 in; test update running
+- 3b.4.12 composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) [x]
 - 3b.4.13 composer extras [ ]
 - 3b.4.14 menus + autocomplete [x]
 - 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
@@ -176,9 +176,9 @@
 - 3b.4.16 base modals [x]
 - 3b.4.17 settings + confirm modals [ ]
 - 3b.4.18 buttons [x]
-- 3b.4.19 inputs + forms [ ]
+- 3b.4.19 inputs + forms [.] built (dev wrote inputs_forms.test.ts); edge tests running
 - 3b.4.20 console variables (follow theme) [ ]
-- 3b.4.21 console sidebar [ ]
+- 3b.4.21 console sidebar [.] built; edge tests running (incl. channel_intro/channel_header guard updates)
 - 3b.4.22 console body [ ]
 - 3b.4.23 unthemed pages follow OS scheme [x]
 - 3b.4.24 login, signup, MFA [ ]

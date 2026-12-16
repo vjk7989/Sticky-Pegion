@@ -4,12 +4,12 @@
     display: flex;
     overflow: hidden;
     width: 48px;
-    height: 32px;
+    height: var(--sp-control-height-32);
     flex-direction: row;
     justify-content: center;
-    border-radius: var(--radius-s);
-    background: var(--button-bg);
-    color: var(--button-color);
+    border-radius: var(--sp-radius-4);
+    background: var(--sp-primary);
+    color: var(--sp-primary-text);
 
     &.scheduledPost {
         // 32px arrow segment plus the 21px schedule chevron.
@@ -17,14 +17,14 @@
     }
 
     &.disabled {
-        background: rgba(var(--center-channel-color-rgb), 0.08);
+        background: var(--sp-selected);
 
         svg {
-            color: rgba(var(--center-channel-color-rgb), 0.32);
+            color: var(--sp-text-disabled);
         }
 
         .button_send_post_options::before {
-            background: rgba(var(--center-channel-color-rgb), 0.16);
+            background: rgba(var(--sp-text-base-rgb), 0.16);
         }
     }
 
@@ -42,18 +42,18 @@
 
     .SendMessageButton {
         flex: 1;
-        border-radius: var(--radius-s) 0 0 var(--radius-s);
+        border-radius: var(--sp-radius-4) 0 0 var(--sp-radius-4);
         cursor: pointer;
         padding-inline: 7px;
         place-content: center;
         place-items: center;
-        transition: color 150ms;
+        transition: background-color var(--sp-duration) var(--sp-ease);
 
         // The segmented arrow is a 32px target. The old right padding made
         // this side wider than the icon.
         &:not(.singleAction) {
-            width: 32px;
-            flex: 0 0 32px;
+            width: var(--sp-control-height-32);
+            flex: 0 0 var(--sp-control-height-32);
             padding-right: 0;
             padding-left: 0;
         }
@@ -64,11 +64,11 @@
         }
 
         &.singleAction {
-            border-radius: var(--radius-s);
+            border-radius: var(--sp-radius-4);
         }
 
         &:not(.disabled):hover {
-            background: color-mix(in srgb, var(--button-bg) 90%, #000);
+            background: var(--sp-button-hover);
         }
     }
 
@@ -84,7 +84,7 @@
     .button_send_post_options {
         position: relative;
         width: 21px;
-        border-radius: 0 var(--radius-s) var(--radius-s) 0;
+        border-radius: 0 var(--sp-radius-4) var(--sp-radius-4) 0;
         border-left: none;
         padding-inline: 2px;
 
@@ -100,26 +100,26 @@
         }
 
         &:not(.disabled):hover {
-            background: color-mix(in srgb, var(--button-bg) 90%, #000);
+            background: var(--sp-button-hover);
         }
     }
 }
 
 .splitSendButton--agent {
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-s);
+    width: var(--sp-control-height-32);
+    height: var(--sp-control-height-32);
+    border-radius: var(--sp-radius-4);
 
     &.disabled {
         background: none;
     }
 
     .SendMessageButton {
-        border-radius: var(--radius-s);
+        border-radius: var(--sp-radius-4);
         padding-inline: 0;
 
         &.singleAction {
-            border-radius: var(--radius-s);
+            border-radius: var(--sp-radius-4);
         }
     }
 }

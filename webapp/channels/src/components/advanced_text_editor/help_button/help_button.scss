@@ -10,13 +10,13 @@
         padding: 0;
         border: none;
         background: none;
-        color: rgba(var(--center-channel-color-rgb), 0.75);
+        color: var(--sp-text-secondary);
         cursor: pointer;
-        font-size: 12px;
+        font-size: var(--sp-font-size-12);
         text-decoration: none;
 
         &:hover {
-            color: var(--button-bg);
+            color: var(--sp-primary);
             text-decoration: underline;
         }
 
@@ -26,7 +26,7 @@
 
         &:focus-visible {
             border-radius: 2px;
-            outline: 2px solid var(--button-bg);
+            outline: 2px solid var(--sp-focus);
             outline-offset: 2px;
         }
     }

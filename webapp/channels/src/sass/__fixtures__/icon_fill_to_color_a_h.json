@@ -178,10 +178,12 @@
             ],
             "oldLine": 23,
             "oldFill": "rgba(var(--center-channel-color-rgb), 0.32)",
+            "correctedValue": "var(--sp-text-disabled)",
+            "correctionNote": "deliberate restyle, not a broken old value: 3b.4.12 (docs/plans/phase-3b-restyle.md section 2, composer box) sets the disabled send icon to the --sp-text-disabled token in place of the 0.32 center-channel tint",
             "blockRemoved": false,
             "newDecl": {
                 "prop": "color",
-                "value": "rgba(var(--center-channel-color-rgb), 0.32)"
+                "value": "var(--sp-text-disabled)"
             }
         },
         {
