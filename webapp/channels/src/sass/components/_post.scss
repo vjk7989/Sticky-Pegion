@@ -486,14 +486,14 @@
     position: relative;
     overflow: hidden;
     max-width: 100%;
-    padding: 8px 0.5em 0 1.5em; // If this needs to be changed then .post-row__padding needs to be adjusted accordingly
-    transition: height 200ms, background-color 200ms;
+    padding: var(--sp-space-8) var(--sp-space-20); // If this needs to be changed then .post-row__padding needs to be adjusted accordingly
+    transition: height 200ms, background-color var(--sp-duration) var(--sp-ease);
     word-wrap: break-word;
 
     &:not(.post--editing):not(.post--editing):hover {
-        --status-badge-bg: color-mix(in srgb, var(--center-channel-color) 4%, var(--center-channel-bg));
+        --status-badge-bg: color-mix(in srgb, var(--sp-text-caption) 4%, var(--sp-panel-bg));
 
-        background-color: rgba(functions.v(center-channel-color-rgb), 0.04);
+        background-color: var(--sp-hover);
 
         .PostAttachmentOpenGraph .remove-button {
             display: flex;
@@ -504,11 +504,11 @@
     // (post--hovered, 8%) or the post has keyboard focus (a11y--active, 4%). Plain pointer hover also adds
     // post--hovered, but the :hover rule above is more specific and sets both the background and badge to 4%.
     &.post--hovered {
-        --status-badge-bg: color-mix(in srgb, var(--center-channel-color) 8%, var(--center-channel-bg));
+        --status-badge-bg: color-mix(in srgb, var(--sp-text-caption) 8%, var(--sp-panel-bg));
     }
 
     &.a11y--active {
-        --status-badge-bg: color-mix(in srgb, var(--center-channel-color) 4%, var(--center-channel-bg));
+        --status-badge-bg: color-mix(in srgb, var(--sp-text-caption) 4%, var(--sp-panel-bg));
     }
 
     .hide-element {
@@ -524,7 +524,7 @@
         // While editing, post--hovered is also set and the themed `.app__body .post.post--hovered` rule
         // (utils.tsx) paints the row grey (8%) over the tint above, so the badge must follow the grey
         &.post--hovered {
-            --status-badge-bg: color-mix(in srgb, var(--center-channel-color) 8%, var(--center-channel-bg));
+            --status-badge-bg: color-mix(in srgb, var(--sp-text-caption) 8%, var(--sp-panel-bg));
         }
 
         .post--editing__wrapper {
@@ -999,13 +999,13 @@
 
     &.same--root {
         &.same--user {
-            padding: 2px 0.5em 2px 1.5em;
+            padding: 2px var(--sp-space-20);
 
             &:hover,
             &.post--hovered,
             &.a11y--active {
                 .post__time {
-                    opacity: 0.5;
+                    opacity: 1;
                 }
             }
 
@@ -1071,10 +1071,6 @@
                         top: auto;
                         left: auto;
                         width: auto;
-                    }
-
-                    .post__time {
-                        opacity: 0.73;
                     }
 
                     .post__img {
@@ -1190,7 +1186,9 @@
             min-width: 0;
             flex: 0 auto;
             margin-right: 8px;
-            font-weight: 630;
+            color: var(--sp-text-caption);
+            font-size: var(--sp-font-size-14);
+            font-weight: var(--sp-font-weight-600);
             gap: 8px;
             text-overflow: ellipsis;
 
@@ -1360,6 +1358,9 @@
     .post__body {
         width: 100%;
         padding: 0 0 0.2em;
+        color: var(--sp-text-caption);
+        font-size: var(--sp-font-size-14);
+        line-height: 1.5;
         word-wrap: break-word;
 
         &-reactions-acks {
@@ -1594,8 +1595,8 @@
 
     .post__time,
     .post-preview__time {
-        font-size: 0.9em;
-        opacity: 0.73;
+        color: var(--sp-text-tertiary);
+        font-size: var(--sp-font-size-12);
     }
 
     .ai-generated-indicator {
