@@ -107,15 +107,69 @@ describe('ThemeProvider', () => {
         expect(getSystemDarkMode(store.getState())).toBe(true);
     });
 
-    it('keeps fixed routes Sticky Pigeon Light while Desktop follows the synced account palette', () => {
-        const changeAppearance = mockSystemAppearance(true);
-        const desktop = jest.spyOn(DesktopApp, 'updateTheme');
-        renderWithContext(<ThemeProvider>{null}</ThemeProvider>, syncEnabled);
-        expect(desktop.mock.calls).toEqual([[{...Preferences.THEMES.sticky_pigeon_dark, isUsingSystemTheme: true}]]);
-        expect(cssVars).toHaveBeenLastCalledWith({variables: expect.objectContaining({'center-channel-bg': Preferences.THEMES.sticky_pigeon_light.centerChannelBg})});
-        act(() => changeAppearance(false));
-        expect(desktop).toHaveBeenLastCalledWith({...Preferences.THEMES.sticky_pigeon_light, isUsingSystemTheme: true});
-        expect(cssVars).toHaveBeenCalledTimes(1);
+    describe('unthemed pages', () => {
+        const unthemed = <ThemeProvider>{null}</ThemeProvider>;
+        const {sticky_pigeon_dark: darkTheme, sticky_pigeon_light: lightTheme} = Preferences.THEMES;
+        const bg = (theme: typeof darkTheme) => ({variables: expect.objectContaining({'center-channel-bg': theme.centerChannelBg})});
+
+        afterEach(() => {
+            delete document.documentElement.dataset.spTheme;
+        });
+
+        it('follows OS dark while Desktop follows the synced account palette', () => {
+            const changeAppearance = mockSystemAppearance(true);
+            const desktop = jest.spyOn(DesktopApp, 'updateTheme');
+            renderWithContext(unthemed, syncEnabled);
+            expect(desktop.mock.calls).toEqual([[{...darkTheme, isUsingSystemTheme: true}]]);
+            expect(cssVars).toHaveBeenLastCalledWith(bg(darkTheme));
+            expect(document.documentElement.dataset.spTheme).toBe('dark');
+            act(() => changeAppearance(false));
+            expect(desktop).toHaveBeenLastCalledWith({...lightTheme, isUsingSystemTheme: true});
+            expect(cssVars).toHaveBeenCalledTimes(2);
+        });
+
+        it('follows OS light', () => {
+            mockSystemAppearance(false);
+            renderWithContext(unthemed);
+            expect(cssVars).toHaveBeenLastCalledWith(bg(lightTheme));
+            expect(document.documentElement.dataset.spTheme).toBe('light');
+        });
+
+        it('switches live from light to dark', () => {
+            const changeAppearance = mockSystemAppearance(false);
+            renderWithContext(unthemed);
+            expect(document.documentElement.dataset.spTheme).toBe('light');
+            act(() => changeAppearance(true));
+            expect(cssVars).toHaveBeenLastCalledWith(bg(darkTheme));
+            expect(document.documentElement.dataset.spTheme).toBe('dark');
+        });
+
+        it('removes the media query listener on unmount', () => {
+            mockSystemAppearance(true);
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            const remove = jest.spyOn(query, 'removeEventListener');
+            const {unmount} = renderWithContext(unthemed);
+            unmount();
+            expect(remove).toHaveBeenCalledWith('change', expect.any(Function));
+        });
+
+        it('ignores the OS on themed pages', () => {
+            const changeAppearance = mockSystemAppearance(true);
+            renderWithContext(app, {entities: {general: {config: {DefaultTheme: 'sticky_pigeon_light'}}}});
+            expect(cssVars).toHaveBeenLastCalledWith(bg(lightTheme));
+            expect(document.documentElement.dataset.spTheme).toBe('light');
+            act(() => changeAppearance(false));
+            act(() => changeAppearance(true));
+            expect(cssVars).toHaveBeenLastCalledWith(bg(lightTheme));
+            expect(document.documentElement.dataset.spTheme).toBe('light');
+        });
+
+        it('falls back to light when matchMedia is undefined', () => {
+            Object.defineProperty(window, 'matchMedia', {configurable: true, writable: true, value: undefined});
+            expect(() => renderWithContext(unthemed)).not.toThrow();
+            expect(cssVars).toHaveBeenLastCalledWith(bg(lightTheme));
+            expect(document.documentElement.dataset.spTheme).toBe('light');
+        });
     });
 
     it('does not publish an intermediate Sticky Pigeon Light on a themed manual-mode mount', () => {

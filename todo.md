@@ -157,19 +157,19 @@
 - 3b.4.1 token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) [x]
 - 3b.4.2 app bar 68px [ ]
 - 3b.4.3 team sidebar + global header [x]
-- 3b.4.4 left sidebar [.] dev
+- 3b.4.4 left sidebar [.] built (1349 pass); edge tests queued (Opus cap)
 - 3b.4.5 shell surfaces + cards [ ]
-- 3b.4.6 channel header [.] fix round 1 in; test being updated
+- 3b.4.6 channel header [.] fix round 2 in; test being updated (id=channel-header, specificity)
 - 3b.4.7 channel intro + mobile navbar [ ]
-- 3b.4.8 post rows [.] built (1191 pass, IST baseline only); edge tests running; highlight, pinned tint and code blocks moved to 3b.4.9
-- 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20) [ ]
-- 3b.4.10 RHS + thread viewer [ ]
+- 3b.4.8 post rows [.] fix round 1 in; post_rows test needs same-user padding + opacity assertions updated (queued, Opus cap)
+- 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) [ ]
+- 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [ ]
 - 3b.4.11 threads list [ ]
 - 3b.4.12 composer box [ ]
 - 3b.4.13 composer extras [ ]
 - 3b.4.14 menus + autocomplete [x]
 - 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
-- 3b.4.15 popovers + tooltips [.] dev
+- 3b.4.15 popovers + tooltips [.] fixes in; edge tests running
 - 3b.4.16 base modals [ ]
 - 3b.4.17 settings + confirm modals [ ]
 - 3b.4.18 buttons [ ]
@@ -177,7 +177,7 @@
 - 3b.4.20 console variables (follow theme) [ ]
 - 3b.4.21 console sidebar [ ]
 - 3b.4.22 console body [ ]
-- 3b.4.23 unthemed pages follow OS scheme [.] dev
+- 3b.4.23 unthemed pages follow OS scheme [x]
 - 3b.4.24 login, signup, MFA [ ]
 - 3b.4.25 auth chrome + error page [ ]
 - 3b.4.26 emoji picker [ ]

@@ -5,6 +5,7 @@ import React, {useLayoutEffect, useMemo, useState} from 'react';
 import {shallowEqual, useDispatch, useSelector} from 'react-redux';
 
 import {Preferences} from 'mattermost-redux/constants';
+import {getSystemDarkMode} from 'mattermost-redux/selectors/entities/general';
 import {getIsSystemThemeEnabled, getTheme} from 'mattermost-redux/selectors/entities/preferences';
 
 import {getSystemColorSchemeQuery, setSystemDarkMode} from 'actions/views/theme';
@@ -39,7 +40,11 @@ export default function ThemeProvider({children}: {children: React.ReactNode}) {
     // The light and manual selectors can resolve the same custom palette to separate objects.
     const accountTheme = useSelector(getTheme, shallowEqual);
     const syncWithOS = useSelector(getIsSystemThemeEnabled);
-    const pageTheme = usingUserTheme > 0 ? accountTheme : Preferences.THEMES.sticky_pigeon_light;
+    const systemDark = useSelector(getSystemDarkMode);
+
+    // Unthemed pages follow the OS colour scheme; the media query listener above keeps systemDark live.
+    const unthemed = systemDark ? Preferences.THEMES.sticky_pigeon_dark : Preferences.THEMES.sticky_pigeon_light;
+    const pageTheme = usingUserTheme > 0 ? accountTheme : unthemed;
     const desktopTheme = syncWithOS ? accountTheme : pageTheme;
 
     useLayoutEffect(() => {

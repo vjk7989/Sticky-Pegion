@@ -196,10 +196,10 @@ describe('data-sp-theme edge cases', () => {
             expect(spTheme()).toBe('light');
         });
 
-        test('an unthemed page gets "light" even when the OS is dark', () => {
+        test('an unthemed page gets "dark" when the OS is dark', () => {
             window.matchMedia = jest.fn().mockReturnValue(Object.assign(new EventTarget(), {matches: true}));
             renderWithContext(<ThemeProvider>{null}</ThemeProvider>);
-            expect(spTheme()).toBe('light');
+            expect(spTheme()).toBe('dark');
         });
     });
 });
