@@ -428,14 +428,14 @@ describe('3b.3.7 a-h: compiled `... svg` rules in changed files carry no fill', 
         expect(size('.ProductRail__menuIcon svg')?.decls).toEqual(expect.arrayContaining([['width', '18px'], ['height', '18px']]));
     });
 
-    test('product_rail guards sit at source lines 96-100 and 378-380 (AC)', () => {
+    test('product_rail guards sit at source lines 96-100 and 385-389 (AC; moved by 3b.4.2, ADR-054)', () => {
         const lines = fs.readFileSync(path.join(srcDir, 'components/product_rail/product_rail.scss'), 'utf8').split(/\r?\n/);
         const guardLines = lines.map((l, i) => (l.includes('svg:not([fill=\'none\'])') ? i + 1 : 0)).filter(Boolean);
         expect(guardLines).toHaveLength(2);
         expect(guardLines[0]).toBeGreaterThanOrEqual(96);
         expect(guardLines[0]).toBeLessThanOrEqual(100);
-        expect(guardLines[1]).toBeGreaterThanOrEqual(376);
-        expect(guardLines[1]).toBeLessThanOrEqual(380);
+        expect(guardLines[1]).toBeGreaterThanOrEqual(385);
+        expect(guardLines[1]).toBeLessThanOrEqual(389);
     });
 });
 

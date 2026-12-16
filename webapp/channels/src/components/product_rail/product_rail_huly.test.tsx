@@ -187,8 +187,8 @@ describe('ProductRail as an icon app-bar', () => {
             return value;
         };
 
-        test('should make the rail 56px wide', () => {
-            expect(finalValue('.ProductRail', 'width')).toBe('56px');
+        test('should make the rail the app bar width (68px)', () => {
+            expect(finalValue('.ProductRail', 'width')).toBe('var(--sp-appbar-width)');
         });
 
         test('should make each item a 40x40 target', () => {
@@ -196,25 +196,25 @@ describe('ProductRail as an icon app-bar', () => {
             expect(finalValue('.ProductRail__item', 'height')).toBe('40px');
         });
 
-        test('should give each item a 36x36 tile around a 20px glyph', () => {
-            expect(finalValue('.ProductRail__icon', 'width')).toBe('36px');
-            expect(finalValue('.ProductRail__icon', 'height')).toBe('36px');
+        test('should give each item a 40x40 tile around a 20px glyph', () => {
+            expect(finalValue('.ProductRail__icon', 'width')).toBe('var(--sp-control-height-40)');
+            expect(finalValue('.ProductRail__icon', 'height')).toBe('var(--sp-control-height-40)');
             expect(finalValue('.ProductRail__icon svg', 'width')).toBe('20px');
             expect(finalValue('.ProductRail__icon svg', 'height')).toBe('20px');
         });
 
-        test('should tint the tile on hover with the sidebar hover background', () => {
-            expect(finalValue('.ProductRail__item:hover .ProductRail__icon', 'background')).toBe('var(--sidebar-text-hover-bg)');
+        test('should tint the tile on hover with the nav hover token', () => {
+            expect(finalValue('.ProductRail__item:hover .ProductRail__icon', 'background')).toBe('var(--sp-nav-hover)');
         });
 
-        test('should tint the active tile and color its icon with the active border color', () => {
-            expect(finalValue('.ProductRail__item--active .ProductRail__icon', 'background')).toMatch(/^rgba\(var\(--sidebar-text-active-border-rgb\),\s*0\.16\)$/);
-            expect(finalValue('.ProductRail__item--active:hover .ProductRail__icon', 'background')).toMatch(/^rgba\(var\(--sidebar-text-active-border-rgb\),\s*0\.16\)$/);
+        test('should tint the active tile with the nav selected token and color its icon primary', () => {
+            expect(finalValue('.ProductRail__item--active .ProductRail__icon', 'background')).toBe('var(--sp-nav-selected)');
+            expect(finalValue('.ProductRail__item--active:hover .ProductRail__icon', 'background')).toBe('var(--sp-nav-selected)');
 
-            // Two rules set the active item's color; the later one must be the active border color.
-            expect(finalValue('.app__body .ProductRail__item--active', 'color')).toBe('var(--sidebar-text-active-border)');
-            expect(finalValue('.app__body .ProductRail__item--active:hover', 'color')).toBe('var(--sidebar-text-active-border)');
-            expect(finalValue('.app__body .ProductRail__item--active:focus', 'color')).toBe('var(--sidebar-text-active-border)');
+            // Two rules set the active item's color; the later one must be the primary token.
+            expect(finalValue('.app__body .ProductRail__item--active', 'color')).toBe('var(--sp-primary)');
+            expect(finalValue('.app__body .ProductRail__item--active:hover', 'color')).toBe('var(--sp-primary)');
+            expect(finalValue('.app__body .ProductRail__item--active:focus', 'color')).toBe('var(--sp-primary)');
         });
 
         test('should keep no label rules', () => {
