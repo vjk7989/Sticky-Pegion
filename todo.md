@@ -365,7 +365,7 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | ID | Task | Status | Note |
 |---|---|---|---|
 | 3b.5.1 | label palette tokens (24, captured from Huly) | `[x]` | Haiku green: 3863 tests, generator/stylelint/eslint/tsc clean |
-| 3b.5.2 | style_tokens.ts | `[.]` | edge 47/47; fix round 2 queued after 3b.5.1 commit: navText -> new --sp-nav-text (sidebar text, not centre text; custom dark sidebars) |
+| 3b.5.2 | style_tokens.ts | `[x]` | Haiku green: channels 3511 + workbench 3110 tests, generator/stylelint/eslint/tsc clean (first workbench run: 5 load timeouts, green with -w 2) |
 | 3b.5.3 | calendar inline styles | `[ ]` |  |
 | 3b.5.4 | docs inline styles | `[ ]` |  |
 | 3b.5.5 | misc inline styles | `[ ]` |  |

@@ -41,6 +41,7 @@ export const rampTokens: Entry[] = [
     alpha('--sp-ghost-pressed', '--sp-text-base-rgb', 0.11),
     alpha('--sp-nav-hover', '--sp-nav-text-rgb', 0.04),
     alpha('--sp-nav-selected', '--sp-nav-text-rgb', 0.08),
+    ['--sp-nav-text', 'rgb(var(--sp-nav-text-rgb))'],
 ];
 
 export const surfaceKeys = [
