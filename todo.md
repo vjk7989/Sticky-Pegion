@@ -10,9 +10,9 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| V1–VF audits · phase-end verifier · Phase 4 Stage 1 | — | — | — | — | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–37 · 3b.5.1–5.8 (and all of 3b.1–3b.3) |
+| 3b.7 batches 2–4 · phase-end verifier · Phase 4 Stage 1 | 3b.7 batch 1 (3b.7.6, 7.1, 7.2, 7.11, 7.7) | — | — | — | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–37 · 3b.5.1–5.8 (and all of 3b.1–3b.3) |
 
-Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
+Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
 
 | ID | Task | Status | Note |
@@ -358,7 +358,8 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.35 | channel switcher + browse channels | `[x]` | Haiku green: 444 tests, stylelint/eslint/tsc clean |
 | 3b.4.36 | profile popover + channel members RHS | `[x]` | Haiku green: 204 tests, stylelint/eslint/tsc clean |
 | 3b.4.37 | user settings modal + marketplace + drafts  (+ drafts header: drafts_and_schedule_posts.scss:16 border-default beats .Header divider; 56px literals at :13,27,31) | `[x]` | Haiku green: 1226 tests, stylelint/eslint/tsc clean |
-| 3b.4.V1-V7 | , VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) | `[ ]` |  |
+| 3b.4.V1-V7 | , VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) | `[.]` | Fable review done: V4/V5/V7 fail, others pass-with-fixes (docs/phases/3b/VISUAL-AUDIT.md); 3b.6 fix wave being planned; P0 3b.V1.1 shell grid in dev |
+| 3b.V1.1 | P0 shell grid: ProductRail main row minmax(0, 1fr) (header band ~420px) | `[x]` | Haiku green: 3972 jest (src/sass, 54 suites), stylelint/eslint clean |
 
 ### 3b.5 Workbench alignment `[x]`
 
@@ -374,6 +375,43 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.5.8 | tracker labels on palette | `[x]` | Haiku green: 481/481 targeted (14 suites), 3464/3464 full workbench (108 suites), tsc/eslint clean, grep only #a1a1a1 fallback |
 
 ### 3b.6 Roadmap: add H15-H19 to phase-3-huly.md `[x]`
+### 3b.7 Visual-audit fix wave (plan docs/plans/phase-3b7-visual-fixes.md, audit docs/phases/3b/VISUAL-AUDIT.md, ADR-067..072) `[.]`
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| 3b.7.6 | Tokens --sp-color-scheme, --sp-danger-text, placeholder 0.67 (ADR-068/072) | `[.]` | batch 1 dev |
+| 3b.7.1 | Input widget transparent surface (auth/console) | `[.]` | batch 1 dev |
+| 3b.7.2 | Console fields themed, 32px | `[.]` | batch 1 dev |
+| 3b.7.11 | Icon ::before flex-shrink 0 | `[.]` | batch 1 dev |
+| 3b.7.7 | Workbench shared controls (issue aside, filter bar) | `[.]` | batch 1 dev |
+| 3b.7.3 | Auth text colours | `[ ]` | after 3b.7.1 |
+| 3b.7.19 | Console section headers 0.72 | `[ ]` | after 3b.7.2 |
+| 3b.7.9 | Theme link/separator colours (ADR-067) | `[ ]` | batch 2 |
+| 3b.7.10 | Legacy vars + base anchors | `[ ]` | batch 2 |
+| 3b.7.4 | Reset page dark + copyright | `[ ]` | batch 2 |
+| 3b.7.5 | Auth header logo + edition badge | `[ ]` | batch 2 |
+| 3b.7.14 | Remove edition menu item/badge | `[ ]` | batch 2 |
+| 3b.7.15 | Console upsell + user links | `[ ]` | batch 2 |
+| 3b.7.16 | Marketplace banner | `[ ]` | batch 2 |
+| 3b.7.12 | Knock-out icons | `[ ]` | batch 2 |
+| 3b.7.8 | Workbench dialogs | `[ ]` | batch 2 |
+| 3b.7.28 | Sweep Metropolis → IBM Plex (ADR-071) | `[ ]` | batch 3 |
+| 3b.7.23 | Buttons 32px | `[ ]` | batch 3 |
+| 3b.7.30 | Floating-label notch | `[ ]` | batch 3 |
+| 3b.7.17 | Footer copyright + community copy | `[ ]` | batch 3 |
+| 3b.7.18 | Error page copy | `[ ]` | batch 3 |
+| 3b.7.13 | Icon map guard + Documents icon | `[ ]` | batch 3 |
+| 3b.7.20 | Sidebar text contrast | `[ ]` | batch 3 |
+| 3b.7.21 | Labels to secondary | `[ ]` | batch 3 |
+| 3b.7.22 | Menu rows 32px + danger text | `[ ]` | batch 3 |
+| 3b.7.24 | Workbench navigator width | `[ ]` | batch 3 |
+| 3b.7.25 | Workbench accent + ID text | `[ ]` | batch 3 |
+| 3b.7.26 | Calendar default colour | `[ ]` | batch 3 |
+| 3b.7.29 | Sweep primary-as-text → --sp-link (ADR-067/071) | `[ ]` | batch 4 |
+| 3b.7.27 | Workbench page titles | `[ ]` | batch 4 |
+| 3b.7.31 | Docs tree icons | `[ ]` | batch 4 |
+| 3b.7.T | Trace: green dot, drafts badge, code block, browse footer, dropdown clip, tooltip #000, shield icon, 8px gap, 403 URLs | `[ ]` | explorer |
+| 3b.7.R | Recapture: members RHS, search-files-query, VE samples; re-audit | `[ ]` | after batches |
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
 
 | ID | Task | Status | Note |

@@ -533,3 +533,32 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 - **Decision (user, 2026-12-16, "Darken secondary only"):** `--sp-text-secondary` alpha goes from 0.6 to 0.72 in `src/sass/tokens/sp_tokens.ts`, giving about 5:1 on white. `--sp-text-tertiary` stays at 0.5 and is used only for small meta text (timestamps, footers, counts). Body or descriptive text must not use tertiary.
 - **Also:** two `:root` AA tokens for solid bars, `--sp-positive-solid` (#037A47) and `--sp-on-warning` (#1E1F21), are added to the generator, not hand-edited into `_sp_tokens.scss`.
 - **Rule:** `_sp_tokens.scss` is generated. Edit `sp_tokens.ts` and run `node scripts/build_sp_tokens.mjs`. `sp_tokens.test.ts` fails on drift.
+
+## ADR-067: Text blue is `--sp-link`; primary is for fills (2026-12-17)
+- **Status:** Accepted. Amends ADR-053. Source: visual audit R1 (`docs/phases/3b/VISUAL-AUDIT.md`).
+- **Context:** `#205DC2` (`--sp-primary`/`--button-bg`) measures 2.1-2.9:1 as text on dark surfaces. Built-in `linkColor` `#377ae6` is 4.13:1 on white.
+- **Decision:** Built-in `linkColor` becomes light `#205dc2` and dark `#6aa0f0` (≥4.9:1 on every built-in surface, including popup hover `#2C3139`). `#5190EC` was rejected (4.08 on `#2C3139`). `--sp-link` is the accent for text and icons. `--button-bg` and `--sp-primary` are for fills only. A guard test (3b.7.29) fails on `color: var(--button-bg|--sp-primary)` in SCSS. Light `newMessageSeparator` becomes `#c43e26` (5.2:1). Custom themes are unchanged.
+
+## ADR-068: Tokens `--sp-color-scheme` and `--sp-danger-text` (2026-12-17)
+- **Status:** Accepted.
+- **Decision:** `--sp-color-scheme` (light/dark) is applied as `:root { color-scheme: var(--sp-color-scheme) }`, so native controls, including workbench date pickers, follow the theme with no per-input override. `--sp-danger-text` is light `#B34139`, dark `#F47171`, custom `var(--error-text)`, and is used for destructive text. The theme's `errorTextColor` stays, because `--error-text` is also used as a fill under white text. Both are generated from `sp_tokens.ts`.
+
+## ADR-069: Enterprise upsell and Mattermost branding removed from the UI (2026-12-17)
+- **Status:** Accepted. Follows the user's rebrand direction and ADR-057 (independence).
+- **Decision:** Remove licence-gated console upsell (key icons, "Contact sales" items, the unlicensed Export button), the edition badges and the product-menu edition item, the external marketplace banner, the "© Mattermost" footer and template lines, and the Mattermost community and forum copy. **Kept:** the About modal's `about.copyright` legal notice, as AGPL §5(d) requires.
+
+## ADR-070: sp_icons generator rules (2026-12-17)
+- **Status:** Accepted. Amends ADR-054.
+- **Context:** Audit R3: icons drawn as solid discs or squares, or collapsed to 4-8px. The 3b.3.7 fill-to-color change is not the cause.
+- **Decision:**
+  - `"fill": "knockout"` icons cut their inner shapes out with an SVG mask.
+  - The base `::before` gets `flex-shrink: 0`.
+  - Every `icon-*` class used in channels or workbench TSX must exist in `map_a_l` or `map_m_z`, enforced by a guard test.
+
+## ADR-071: One-regex sweeps may exceed 5 files (2026-12-17)
+- **Status:** Accepted. Exception to CLAUDE.md rule 2.
+- **Decision:** A sweep that applies one regex in place (the same line, so pinned fixture line numbers do not move) and adds a guard test may touch more than 5 files. Examples: 3b.7.28 (Metropolis to `var(--sp-font-sans)`) and 3b.7.29 (primary as text to `--sp-link`). A sweep runs alone among channels-SCSS work.
+
+## ADR-072: Placeholder text reaches about 4.5:1 (2026-12-17, user)
+- **Status:** Accepted. Amends ADR-061.
+- **Decision (user, "Raise to ~4.5:1"):** `--sp-text-placeholder` alpha goes from 0.4 to about 0.67, enough to reach ≥4.5:1 on the light panel and on dark surfaces. Secondary stays 0.72, so placeholders remain slightly lighter than secondary text. Tertiary stays 0.5 for meta text only.
