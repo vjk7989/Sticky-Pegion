@@ -15,8 +15,8 @@
 
     &.shortcut-key--tooltip {
         padding: 2px 5px;
-        background-color: rgba(255, 255, 255, 0.08);
-        color: rgba(255, 255, 255, 0.75);
+        background-color: var(--sp-tooltip-chip); /* ADR-053 */
+        color: var(--sp-tooltip-text); /* ADR-053 */
         font-family: inherit;
         font-size: 12px;
         font-weight: 600;

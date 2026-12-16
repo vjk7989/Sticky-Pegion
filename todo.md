@@ -160,7 +160,7 @@
 - 3b.4.4 left sidebar [.] built (1349 pass); edge tests running
 - 3b.4.5 shell surfaces + cards [ ]
 - 3b.4.6 channel header [x]
-- 3b.4.7 channel intro + mobile navbar [.] dev
+- 3b.4.7 channel intro + mobile navbar [.] built; fix round 1 (ghost hover only on non-primary intro buttons)
 - 3b.4.8 post rows [x]
 - 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) [ ]
 - 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [ ]
@@ -169,7 +169,7 @@
 - 3b.4.13 composer extras [ ]
 - 3b.4.14 menus + autocomplete [x]
 - 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
-- 3b.4.15 popovers + tooltips [.] tests 46 green; Haiku running
+- 3b.4.15 popovers + tooltips [x]
 - 3b.4.16 base modals [.] built; fix round 1 (header right padding reserve for close button)
 - 3b.4.17 settings + confirm modals [ ]
 - 3b.4.18 buttons [ ]

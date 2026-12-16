@@ -1,14 +1,19 @@
 .tooltipContainer {
     z-index: var(--z-index-tooltip);
     max-width: 220px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 1);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    padding: var(--sp-space-4) var(--sp-space-8); /* ADR-053 */
+    border-radius: var(--sp-radius-4); /* ADR-053 */
+    background: var(--sp-tooltip-bg); /* ADR-053 */
+    box-shadow: var(--sp-shadow-popup); /* ADR-053 */
+    color: var(--sp-tooltip-text); /* ADR-053 */
     line-height: 18px;
     pointer-events: none;
     text-align: center;
     word-break: break-word;
+
+    > svg {
+        fill: var(--sp-tooltip-bg); /* ADR-053 */
+    }
 
     > .tooltipContent {
         display: flex;
@@ -40,9 +45,9 @@
             }
 
             > .tooltipContentTitle {
-                color: #ffffff;
-                font-size: 12px;
-                font-weight: 600;
+                color: var(--sp-tooltip-text); /* ADR-053 */
+                font-size: var(--sp-font-size-12); /* ADR-053 */
+                font-weight: var(--sp-font-weight-500); /* ADR-053 */
                 line-height: 15px;
             }
         }

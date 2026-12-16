@@ -12,11 +12,13 @@
 
     .tooltip-inner {
         max-width: 100%;
-        padding: 4px 8px;
-        background: rgba(0, 0, 0, 0.9);
-        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-        font-size: 12px;
-        font-weight: 600;
+        padding: var(--sp-space-4) var(--sp-space-8); // ADR-053
+        border-radius: var(--sp-radius-4); // ADR-053
+        background: var(--sp-tooltip-bg); // ADR-053
+        box-shadow: var(--sp-shadow-popup); // ADR-053
+        color: var(--sp-tooltip-text); // ADR-053
+        font-size: var(--sp-font-size-12); // ADR-053
+        font-weight: var(--sp-font-weight-500); // ADR-053
         line-height: 18px;
         text-align: center;
         word-break: break-word;
@@ -24,14 +26,24 @@
 
     &.top {
         .tooltip-arrow {
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+            border-top-color: var(--sp-tooltip-bg); // ADR-053
+            box-shadow: var(--sp-shadow-popup); // ADR-053
         }
     }
 
     &.bottom {
         .tooltip-arrow {
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+            border-bottom-color: var(--sp-tooltip-bg); // ADR-053
+            box-shadow: var(--sp-shadow-popup); // ADR-053
         }
+    }
+
+    &.left .tooltip-arrow {
+        border-left-color: var(--sp-tooltip-bg); // ADR-053
+    }
+
+    &.right .tooltip-arrow {
+        border-right-color: var(--sp-tooltip-bg); // ADR-053
     }
 
 
@@ -44,7 +56,7 @@
     }
 
     .tooltip-title {
-        font-weight: 600;
+        font-weight: var(--sp-font-weight-500); // ADR-053
         line-height: 15px;
 
         .emoticon {

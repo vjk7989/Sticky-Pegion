@@ -2,15 +2,15 @@
 
 .popover {
     padding: 0;
-    border-radius: var(--radius-s);
-    background: var(--center-channel-bg);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-radius: var(--sp-radius-8); // ADR-053
+    background: var(--sp-popup); // ADR-053
+    box-shadow: var(--sp-shadow-popover); // ADR-053
     color: var(--center-channel-color);
     font-family: inherit;
 
     .app__body & {
         border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        box-shadow: var(--sp-shadow-popover); // ADR-053
     }
 
     &.bottom,
@@ -31,7 +31,7 @@
 
         > .arrow {
             &::after {
-                border-bottom-color: var(--center-channel-bg);
+                border-bottom-color: var(--sp-popup); // ADR-053
             }
         }
     }
@@ -39,7 +39,7 @@
     &.left {
         > .arrow {
             &::after {
-                border-left-color: var(--center-channel-bg);
+                border-left-color: var(--sp-popup); // ADR-053
             }
         }
     }
@@ -47,7 +47,7 @@
     &.right {
         > .arrow {
             &::after {
-                border-right-color: var(--center-channel-bg);
+                border-right-color: var(--sp-popup); // ADR-053
             }
         }
     }
@@ -55,7 +55,7 @@
     &.top {
         > .arrow {
             &::after {
-                border-top-color: var(--center-channel-bg);
+                border-top-color: var(--sp-popup); // ADR-053
             }
         }
     }
@@ -87,8 +87,8 @@
         overflow: hidden;
         max-width: 100%;
         padding: 12px 12px 0;
-        border-color: var(--center-channel-bg);
-        background: none;
+        border-color: var(--sp-popup-header); // ADR-053
+        background: var(--sp-popup-header); // ADR-053
         text-overflow: ellipsis;
 
         > span {

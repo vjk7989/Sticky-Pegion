@@ -13,12 +13,12 @@
 // as it will be a breaking change for the plugin's implemented
 //link tooltips with styling
 .plugin-link-tooltip-container {
-    border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
-    border-radius: 4px;
-    background: var(--center-channel-bg);
-    box-shadow: var(--elevation-4);
+    border: 1px solid var(--sp-border); // ADR-053
+    border-radius: var(--sp-radius-8); // ADR-053
+    background: var(--sp-popup); // ADR-053
+    box-shadow: var(--sp-shadow-popup); // ADR-053
 
     .plugin-link-tooltip-arrow {
-        fill: var(--center-channel-bg);
+        fill: var(--sp-popup); // ADR-053
     }
 }
