@@ -22,6 +22,18 @@ _Last updated: 2026-12-16. Phase 1 done; Phase 3 H0-H6 done; **Phase 3b (Huly de
   - 326 branding tests pass.
   - The fork-verify branch job is green for the server packages app, app/email, app/platform, web, api4, healthcheck and public/model.
 
+## Stopped by user (2026-12-16)
+- All agents stopped. Uncommitted work in the tree (do not commit wholesale; stage per sub-task):
+  - 3b.4.2 app bar 68px: built (product_rail.scss); edge tests not started; product_rail_huly.test.tsx assertions need update.
+  - 3b.4.11 threads: built + fix round 1 (indicator); tester stopped mid-run (threads.test.ts may be partial).
+  - 3b.4.17 settings modals: fix round 1 in; 4 settings_modals.test.ts assertions need update.
+  - 3b.4.20 console variables: built; tester stopped (console_variables.test.ts partial; check that --away-indicator-dark and --denim-button-bg exist).
+  - 3b.4.22 console body: dev stopped mid-edit (list_table.scss partly done).
+  - 3b.4.28 toasts: built; edge tests not started; toast_wrapper date-wording test failed (likely date-dependent, check vs master).
+- G: scan stopped; nothing deleted. Logs: G:/saas-run/logs/scan_g/.
+- Master is green in CI up to fe2ef973 (two runs were still in progress at stop).
+- Resume: read todo.md board, restart testers (2 Opus max), Haiku marks [x] (ADR-059).
+
 ## Phase 3b status (2026-12-16)
 - **Method (ADR-052, GSD):** discuss (CONTEXT.md) -> plan (Opus planner + Opus review) -> execute (Sonnet lean-developer, <=5 files) -> Opus lean-test-writer edge tests -> Haiku lean-test-runner -> commit green only. At most 2 extra Opus agents at once. Fable only for visual judgement.
 - **Done and pushed:** branding leftovers + legal line "(c) {year} Sticky Pigeon" (3b.1.1-1.2, 1.9), pigeon loader everywhere (3b.1.4-1.8), tokens `--sp-*` + `data-sp-theme` + Huly palettes (3b.2.x), IBM Plex fonts + sweep (3b.2.7-2.8), Lucide icon set + generator (3b.3.1-3.3), wire-in (3b.3.4, e794a80b), no compass codepoints (3b.3.5), icon colour via `color` not `fill` + changeCss guard/lookup fix + two unresolved `v()` colours (3b.3.7, e794a80b), Font Awesome as masks (3b.3.8, 2699bb4a).

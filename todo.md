@@ -322,7 +322,7 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 |---|---|---|---|
 | 3b.4.0 | SCSS test helper | `[x]` |  |
 | 3b.4.1 | token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) | `[x]` |  |
-| 3b.4.2 | app bar 68px | `[ ]` |  |
+| 3b.4.2 | app bar 68px | `[.]` | built (rail 68px, 40px tiles, nav tokens); product_rail_huly assertions to update; edge tests queued (Opus cap) |
 | 3b.4.3 | team sidebar + global header | `[x]` |  |
 | 3b.4.4 | left sidebar | `[x]` |  |
 | 3b.4.5 | shell surfaces + cards | `[x]` | Haiku green: 304 tests, stylelint/eslint/tsc clean |
@@ -332,25 +332,25 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.9 | post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) | `[x]` |  |
 | 3b.4.9b | date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator | `[ ]` |  |
 | 3b.4.10 | RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) | `[x]` |  |
-| 3b.4.11 | threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) | `[.]` | fix round 1 in; edge tests running |
+| 3b.4.11 | threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) | `[.]` | STOPPED by user mid edge tests (threads.test.ts may be partial); fix round 1 in |
 | 3b.4.12 | composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) | `[x]` |  |
 | 3b.4.13 | composer extras | `[ ]` |  |
 | 3b.4.14 | menus + autocomplete | `[x]` |  |
 | 3b.4.14b | menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled | `[x]` |  |
 | 3b.4.15 | popovers + tooltips | `[x]` |  |
 | 3b.4.16 | base modals | `[x]` |  |
-| 3b.4.17 | settings + confirm modals | `[.]` | built (2698 pass); edge tests running |
+| 3b.4.17 | settings + confirm modals | `[.]` | fix round 1 in; 4 test assertions to update (queued, Opus cap) |
 | 3b.4.18 | buttons | `[x]` |  |
 | 3b.4.19 | inputs + forms | `[x]` | Haiku green: 450 tests, stylelint/eslint/tsc clean |
-| 3b.4.20 | console variables (follow theme)  (next: also fixes white hover/active text and filter shadow left on --sys-*) | `[.]` | built (6743 pass; dev wrote console_variables.test.ts); edge tests queued (Opus cap); check --away-indicator-dark and --denim-button-bg exist |
+| 3b.4.20 | console variables (follow theme)  (next: also fixes white hover/active text and filter shadow left on --sys-*) | `[.]` | STOPPED by user mid edge tests (console_variables.test.ts may be partial) |
 | 3b.4.21 | console sidebar | `[x]` | Haiku green: 777 tests, stylelint/eslint/tsc clean |
-| 3b.4.22 | console body | `[ ]` |  |
+| 3b.4.22 | console body | `[.]` | STOPPED by user mid dev (list_table.scss partly edited; _admin-console.scss not started) |
 | 3b.4.23 | unthemed pages follow OS scheme | `[x]` |  |
 | 3b.4.24 | login, signup, MFA  (+ inputs on pages without .app__body still Bootstrap-styled: login, signup, error) | `[ ]` |  |
 | 3b.4.25 | auth chrome + error page | `[ ]` |  |
 | 3b.4.26 | emoji picker | `[ ]` |  |
 | 3b.4.27 | search + files (+ global header search box: 32, radius 4, 14px) | `[ ]` |  |
-| 3b.4.28 | toasts | `[ ]` |  |
+| 3b.4.28 | toasts | `[.]` | built (stopped right after; 5 files; toast_wrapper date test fails, check vs master); edge tests not started |
 | 3b.4.29 | banners | `[ ]` |  |
 | 3b.4.30 | loader colours | `[ ]` |  |
 | 3b.4.31-34 | email templates, 4 groups | `[x]` |  |
