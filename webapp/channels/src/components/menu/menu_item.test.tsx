@@ -128,4 +128,12 @@ describe('MenuItem — onClick deduplication and invocation', () => {
 
         expect(onClick).not.toHaveBeenCalled();
     });
+    it('rows are 32px high (V3-10) and destructive text uses the contrast-safe token (V3-8)', () => {
+        const {unmount} = renderMenuItem({labels: <span>{'Item'}</span>});
+        expect(window.getComputedStyle(screen.getByRole('menuitem')).minHeight).toBe('var(--sp-control-height-32)');
+        unmount();
+
+        renderMenuItem({labels: <span>{'Delete'}</span>, isDestructive: true});
+        expect(window.getComputedStyle(screen.getByRole('menuitem')).color).toBe('var(--sp-danger-text)');
+    });
 });

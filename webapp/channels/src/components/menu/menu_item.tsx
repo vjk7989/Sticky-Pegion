@@ -294,18 +294,18 @@ export const MenuItemStyled = styled(MuiMenuItem, {
         return ({
             '&.MuiMenuItem-root': {
                 fontFamily: 'var(--sp-font-sans)',
-                color: isRegular ? 'var(--center-channel-color)' : 'var(--error-text)',
+                color: isRegular ? 'var(--center-channel-color)' : 'var(--sp-danger-text)',
                 padding: '6px 20px',
                 display: 'flex',
                 flexDirection: 'row',
                 flexWrap: 'nowrap',
                 justifyContent: 'flex-start',
                 alignItems: hasOnlyPrimaryLabel || isLabelsRowLayout ? 'center' : 'flex-start',
-                minHeight: '36px',
+                minHeight: 'var(--sp-control-height-32)',
 
                 // aria expanded to add the active styling on parent sub menu item
                 '&.Mui-active, &[aria-expanded="true"]': {
-                    'background-color': isRegular ? 'rgba(var(--button-bg-rgb), 0.08)' : 'background-color: rgba(var(--error-text-color-rgb), 0.16)',
+                    'background-color': isRegular ? 'rgba(var(--button-bg-rgb), 0.08)' : 'rgba(var(--error-text-color-rgb), 0.16)',
                 },
 
                 '&:hover': {
@@ -333,7 +333,7 @@ export const MenuItemStyled = styled(MuiMenuItem, {
                     width: '18px',
                     height: '18px',
                     marginInlineEnd: '10px',
-                    color: isRegular ? 'rgba(var(--center-channel-color-rgb), 0.64)' : 'var(--error-text)',
+                    color: isRegular ? 'rgba(var(--center-channel-color-rgb), 0.64)' : 'var(--sp-danger-text)',
                 },
                 '&:hover .leading-element': {
                     color: isRegular ? 'rgba(var(--center-channel-color-rgb), 0.8)' : 'var(--button-color)',
@@ -355,7 +355,7 @@ export const MenuItemStyled = styled(MuiMenuItem, {
 
                 '&>.label-elements>:last-child': {
                     fontSize: '12px',
-                    color: isRegular ? 'rgba(var(--center-channel-color-rgb), 0.75)' : 'var(--error-text)',
+                    color: isRegular ? 'rgba(var(--center-channel-color-rgb), 0.75)' : 'var(--sp-danger-text)',
                 },
                 '&:hover .label-elements>:last-child': {
                     color: isDestructive && 'var(--button-color)',
@@ -363,7 +363,7 @@ export const MenuItemStyled = styled(MuiMenuItem, {
 
                 '&>.label-elements>:first-child, &>.label-elements>:only-child': {
                     fontSize: '14px',
-                    color: isRegular ? 'var(--center-channel-color)' : 'var(--error-text)',
+                    color: isRegular ? 'var(--center-channel-color)' : 'var(--sp-danger-text)',
                 },
                 '&:hover .label-elements>:first-child, &:hover .label-elements>:only-child': {
                     color: isDestructive && 'var(--button-color)',
@@ -374,7 +374,7 @@ export const MenuItemStyled = styled(MuiMenuItem, {
                     flexDirection: 'row',
                     flexWrap: 'nowrap',
                     justifyContent: 'flex-end',
-                    color: isRegular ? 'rgba(var(--center-channel-color-rgb), 0.75)' : 'var(--error-text)',
+                    color: isRegular ? 'rgba(var(--center-channel-color-rgb), 0.75)' : 'var(--sp-danger-text)',
                     marginInlineStart: '24px',
                     gap: '4px',
                     fontSize: '12px',
