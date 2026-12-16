@@ -31,7 +31,7 @@ export const rampTokens: Entry[] = [
     alpha('--sp-text-content', '--sp-text-base-rgb', 0.8),
     alpha('--sp-text-secondary', '--sp-text-base-rgb', 0.72),
     alpha('--sp-text-tertiary', '--sp-text-base-rgb', 0.5),
-    alpha('--sp-text-placeholder', '--sp-text-base-rgb', 0.4),
+    alpha('--sp-text-placeholder', '--sp-text-base-rgb', 0.67),
     alpha('--sp-text-disabled', '--sp-text-base-rgb', 0.3),
     alpha('--sp-divider', '--sp-text-base-rgb', 0.06),
     alpha('--sp-border', '--sp-text-base-rgb', 0.09),
@@ -61,6 +61,8 @@ export const surfaceKeys = [
     '--sp-modal-overlay',
     '--sp-button-hover',
     '--sp-button-pressed',
+    '--sp-color-scheme',
+    '--sp-danger-text',
 ];
 
 // Mixes #rrggbb towards white (to=255) or black (to=0) by pct, rounded per channel.
@@ -72,8 +74,8 @@ const mixHex = (hex: string, to: number, pct: number) => '#' + [1, 3, 5].map((i)
 const FOCUS = '#5190EC';
 
 const surfaceValues = {
-    dark: ['#161719', '#0E0F10', '#1E2024', '#1F2328', '#2C3139', '#323842', '#2C3139', '#1D1F23', '#1A1C20', 'rgba(222, 222, 240, .055)', 'rgba(255, 255, 255, .06)', '#262F40', FOCUS, 'rgba(0, 0, 0, .6)', mixHex(FOCUS, 255, 12), mixHex(FOCUS, 0, 12)],
-    light: ['#F1F1F4', '#D9D9DD', '#FBFBFC', '#FFFFFF', '#EBEBEB', '#EBEBEB', '#444248', '#F7F7F8', '#EFEFF2', 'rgba(0, 0, 0, .03)', 'rgba(0, 0, 0, .04)', 'rgba(0, 0, 0, .05)', FOCUS, 'rgba(0, 0, 0, .4)', '#3575DE', '#1C52AB'],
+    dark: ['#161719', '#0E0F10', '#1E2024', '#1F2328', '#2C3139', '#323842', '#2C3139', '#1D1F23', '#1A1C20', 'rgba(222, 222, 240, .055)', 'rgba(255, 255, 255, .06)', '#262F40', FOCUS, 'rgba(0, 0, 0, .6)', mixHex(FOCUS, 255, 12), mixHex(FOCUS, 0, 12), 'dark', '#F47171'],
+    light: ['#F1F1F4', '#D9D9DD', '#FBFBFC', '#FFFFFF', '#EBEBEB', '#EBEBEB', '#444248', '#F7F7F8', '#EFEFF2', 'rgba(0, 0, 0, .03)', 'rgba(0, 0, 0, .04)', 'rgba(0, 0, 0, .05)', FOCUS, 'rgba(0, 0, 0, .4)', '#3575DE', '#1C52AB', 'light', '#B34139'],
 };
 
 const mix = (pct: number) => `color-mix(in srgb, var(--center-channel-bg), rgb(var(--sp-text-base-rgb)) ${pct}%)`;
@@ -96,16 +98,21 @@ const surfaceCustom = [
     'rgba(0, 0, 0, .4)',
     'color-mix(in srgb, var(--sp-primary), white 12%)',
     'color-mix(in srgb, var(--sp-primary), black 12%)',
+    'light',
+    'var(--error-text)',
 ];
 
 const TOOLTIP_INDEX = surfaceKeys.indexOf('--sp-tooltip-bg');
 const OVERLAY_INDEX = surfaceKeys.indexOf('--sp-modal-overlay');
+const SCHEME_INDEX = surfaceKeys.indexOf('--sp-color-scheme');
+
+const darkOverrides: Record<number, string> = {[OVERLAY_INDEX]: 'rgba(0, 0, 0, .6)', [SCHEME_INDEX]: 'dark'};
 
 export const surfaceBlocks: Array<{selector: string; values: string[]}> = [
     {selector: ':root,\nhtml[data-sp-theme="light"]', values: surfaceValues.light},
     {selector: 'html[data-sp-theme="dark"]', values: surfaceValues.dark},
     {selector: 'html[data-sp-theme="custom-light"]', values: surfaceCustom.map((v, i) => (i === TOOLTIP_INDEX ? '#444248' : v))},
-    {selector: 'html[data-sp-theme="custom-dark"]', values: surfaceCustom.map((v, i) => (i === OVERLAY_INDEX ? 'rgba(0, 0, 0, .6)' : v))},
+    {selector: 'html[data-sp-theme="custom-dark"]', values: surfaceCustom.map((v, i) => darkOverrides[i] ?? v)},
 ];
 
 const px = (n: number) => `${n}px`;

@@ -16,7 +16,7 @@
     --sp-text-content: rgba(var(--sp-text-base-rgb), 0.8);
     --sp-text-secondary: rgba(var(--sp-text-base-rgb), 0.72);
     --sp-text-tertiary: rgba(var(--sp-text-base-rgb), 0.5);
-    --sp-text-placeholder: rgba(var(--sp-text-base-rgb), 0.4);
+    --sp-text-placeholder: rgba(var(--sp-text-base-rgb), 0.67);
     --sp-text-disabled: rgba(var(--sp-text-base-rgb), 0.3);
     --sp-divider: rgba(var(--sp-text-base-rgb), 0.06);
     --sp-border: rgba(var(--sp-text-base-rgb), 0.09);
@@ -151,6 +151,8 @@ html[data-sp-theme="light"] {
     --sp-modal-overlay: rgba(0, 0, 0, .4);
     --sp-button-hover: #3575DE;
     --sp-button-pressed: #1C52AB;
+    --sp-color-scheme: light;
+    --sp-danger-text: #B34139;
 }
 
 html[data-sp-theme="dark"] {
@@ -170,6 +172,8 @@ html[data-sp-theme="dark"] {
     --sp-modal-overlay: rgba(0, 0, 0, .6);
     --sp-button-hover: #669DEE;
     --sp-button-pressed: #477FD0;
+    --sp-color-scheme: dark;
+    --sp-danger-text: #F47171;
 }
 
 html[data-sp-theme="custom-light"] {
@@ -189,6 +193,8 @@ html[data-sp-theme="custom-light"] {
     --sp-modal-overlay: rgba(0, 0, 0, .4);
     --sp-button-hover: color-mix(in srgb, var(--sp-primary), white 12%);
     --sp-button-pressed: color-mix(in srgb, var(--sp-primary), black 12%);
+    --sp-color-scheme: light;
+    --sp-danger-text: var(--error-text);
 }
 
 html[data-sp-theme="custom-dark"] {
@@ -208,4 +214,6 @@ html[data-sp-theme="custom-dark"] {
     --sp-modal-overlay: rgba(0, 0, 0, .6);
     --sp-button-hover: color-mix(in srgb, var(--sp-primary), white 12%);
     --sp-button-pressed: color-mix(in srgb, var(--sp-primary), black 12%);
+    --sp-color-scheme: dark;
+    --sp-danger-text: var(--error-text);
 }

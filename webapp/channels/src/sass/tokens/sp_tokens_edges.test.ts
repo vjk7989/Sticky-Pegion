@@ -295,7 +295,7 @@ describe('kind 2 derived ramp (AC)', () => {
         ['--sp-text-content', 0.8],
         ['--sp-text-secondary', 0.72],
         ['--sp-text-tertiary', 0.5],
-        ['--sp-text-placeholder', 0.4],
+        ['--sp-text-placeholder', 0.67],
         ['--sp-text-disabled', 0.3],
         ['--sp-divider', 0.06],
         ['--sp-border', 0.09],
@@ -369,8 +369,8 @@ describe('built-in and custom surfaces (AC, parsed from output)', () => {
         for (const t of ['custom-light', 'custom-dark']) {
             const derived = [...themeMap(t)].filter(([, v]) => v.includes('var('));
 
-            // All but two fixed values (the tooltip and the modal overlay) must be derived.
-            expect(derived.length).toBeGreaterThanOrEqual(themeMap(t).size - 2);
+            // All but three fixed values (the tooltip or modal overlay, and the colour-scheme) must be derived.
+            expect(derived.length).toBeGreaterThanOrEqual(themeMap(t).size - 3);
             expect(themeMap(t).get('--sp-app-bg')).toContain('--center-channel-bg');
             expect([...themeMap(t)].filter(([k, v]) => v === light.get(k) && v === dark.get(k)).length).toBeLessThanOrEqual(1);
         }

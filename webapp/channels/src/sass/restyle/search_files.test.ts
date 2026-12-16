@@ -233,12 +233,12 @@ describe('3b.4.27 legacy RHS box (.search__form): centre tokens', () => {
         }
     });
 
-    test('state order: rest --sp-hover (0.04) <= hover/active --sp-selected (0.08); border --sp-border (0.09) < --sp-text-placeholder (0.4)', () => {
+    test('state order: rest --sp-hover (0.04) <= hover/active --sp-selected (0.08); border --sp-border (0.09) < --sp-text-placeholder (0.67)', () => {
         const root = resolved(tokensCss, ':root');
         const a = (name: string) => Number((/,\s*([\d.]+)\)$/).exec(root[name])?.[1]);
         expect(a('--sp-hover')).toBeLessThan(a('--sp-selected'));
         expect(a('--sp-border')).toBeLessThan(a('--sp-text-placeholder'));
-        expect(root['--sp-text-placeholder']).toBe('rgba(var(--sp-text-base-rgb), 0.4)');
+        expect(root['--sp-text-placeholder']).toBe('rgba(var(--sp-text-base-rgb), 0.67)');
     });
 });
 
