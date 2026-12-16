@@ -157,11 +157,11 @@
 - 3b.4.1 token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) [x]
 - 3b.4.2 app bar 68px [ ]
 - 3b.4.3 team sidebar + global header [x]
-- 3b.4.4 left sidebar [.] built (1349 pass); edge tests queued (Opus cap)
+- 3b.4.4 left sidebar [.] built (1349 pass); edge tests running
 - 3b.4.5 shell surfaces + cards [ ]
-- 3b.4.6 channel header [.] fix round 2 in; test being updated (id=channel-header, specificity)
+- 3b.4.6 channel header [x]
 - 3b.4.7 channel intro + mobile navbar [ ]
-- 3b.4.8 post rows [.] fix round 1 in; post_rows test needs same-user padding + opacity assertions updated (queued, Opus cap)
+- 3b.4.8 post rows [.] fix round 1 in; post_rows test being updated
 - 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) [ ]
 - 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [ ]
 - 3b.4.11 threads list [ ]
@@ -169,7 +169,7 @@
 - 3b.4.13 composer extras [ ]
 - 3b.4.14 menus + autocomplete [x]
 - 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
-- 3b.4.15 popovers + tooltips [.] fixes in; edge tests running
+- 3b.4.15 popovers + tooltips [.] fix round 2 in; marker-count assertion update queued (Opus cap)
 - 3b.4.16 base modals [ ]
 - 3b.4.17 settings + confirm modals [ ]
 - 3b.4.18 buttons [ ]
@@ -189,7 +189,7 @@
 - 3b.4.35 channel switcher + browse channels [ ]
 - 3b.4.36 profile popover + channel members RHS [ ]
 - 3b.4.37 user settings modal + marketplace + drafts [ ]
-- 3b.4.V1-V7, VE, VF visual audits (blocked on disk except VE) [ ]
+- 3b.4.V1-V7, VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50) [ ]
 ### 3b.5 Workbench alignment [ ]
 - 3b.5.1 label palette tokens (24, captured from Huly) [ ]
 - 3b.5.2 style_tokens.ts [ ]

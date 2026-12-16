@@ -9,11 +9,11 @@
     max-width: calc(100vw - 10px);
     max-height: calc(100vh - 200px);
     padding: 6px 8px;
-    border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
-    border-radius: var(--radius-s);
-    background: var(--center-channel-bg);
-    box-shadow: var(--elevation-4);
-    font-size: 12px;
+    border: 1px solid var(--sp-border);
+    border-radius: var(--sp-radius-8);
+    background: var(--sp-popup);
+    box-shadow: var(--sp-shadow-popover);
+    font-size: var(--sp-font-size-12);
     overflow-y: auto;
     word-break: break-word;
 

@@ -6,11 +6,11 @@
     position: relative;
     z-index: variables.$z-index-channel-header;
     width: 100%;
-    max-height: 56px;
+    height: var(--sp-header-height);
     padding: 12px;
     border-radius: 12px 12px 0 0;
-    border-bottom: var(--border-default);
-    background: functions.v(center-channel-bg);
+    border-bottom: 1px solid var(--sp-divider);
+    background: var(--sp-panel-bg);
     font-size: 14px;
 
     #channelHeaderDropdownButton {
@@ -24,19 +24,19 @@
         flex: 1 1 0;
         align-items: center;
         padding: 4px 2px 4px 4px;
-        border-radius: 4px;
+        border-radius: var(--sp-radius-4);
         margin-right: 2px;
 
         &:hover {
-            background: rgba(functions.v(center-channel-color-rgb), 0.08);
+            background: var(--sp-hover);
         }
 
         &.active {
-            background: rgba(functions.v(button-bg-rgb), 0.08);
+            background: var(--sp-selected);
 
             .heading,
             .header-dropdown-chevron-icon {
-                color: functions.v(button-bg);
+                color: var(--sp-primary);
             }
         }
 
@@ -59,14 +59,14 @@
         width: 24px;
         min-width: 24px;
         height: 24px;
-        color: rgba(var(--center-channel-color-rgb), 0.64);
+        color: var(--sp-text-secondary);
 
         svg {
             color: inherit;
         }
 
         &:hover:not(:disabled) {
-            color: rgba(var(--center-channel-color-rgb), 0.8);
+            color: var(--sp-text-caption);
         }
 
         &:focus:not(:focus-visible) {
@@ -81,10 +81,10 @@
         }
 
         &.active {
-            color: var(--button-bg);
+            color: var(--sp-primary);
 
             &:hover:not(:disabled) {
-                color: var(--button-bg);
+                color: var(--sp-primary);
             }
         }
     }
@@ -198,7 +198,7 @@
                 &:has(.header-placeholder) .header-status__text {
                     &::after {
                         height: 20px;
-                        border-left: solid 1px rgba(var(--center-channel-color-rgb), 0.12);
+                        border-left: solid 1px var(--sp-divider);
                         margin-left: 8px;
                         content: "";
                     }
@@ -207,7 +207,7 @@
                 &:has(.header-placeholder) .autotranslation-header {
                     &::after {
                         height: 20px;
-                        border-left: solid 1px rgba(var(--center-channel-color-rgb), 0.12);
+                        border-left: solid 1px var(--sp-divider);
                         margin-left: 8px;
                         content: "";
                     }
@@ -220,10 +220,10 @@
         overflow: hidden;
         align-self: center;
         margin: 0 0 0 2px;
-        color: var(--center-channel-color);
+        color: var(--sp-text-caption);
         font-family: Metropolis, sans-serif;
-        font-size: 16px;
-        font-weight: 600;
+        font-size: var(--sp-font-size-16);
+        font-weight: var(--sp-font-weight-600);
         line-height: 16px;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -377,7 +377,8 @@
         flex: 1 1 100px;
         align-items: center;
         margin: 0;
-        font-size: 12px;
+        color: var(--sp-text-secondary);
+        font-size: var(--sp-font-size-12);
         gap: 8px;
         line-height: 24px;
         text-overflow: ellipsis;
@@ -394,7 +395,7 @@
             display: none;
             overflow: hidden;
             align-items: center;
-            color: rgba(var(--center-channel-color-rgb), 0.75);
+            color: var(--sp-text-secondary);
             line-height: 16px;
 
             span {
@@ -412,7 +413,7 @@
             .has-guest-header {
                 &::after {
                     height: 20px;
-                    border-left: solid 1px rgba(var(--center-channel-color-rgb), 0.12);
+                    border-left: solid 1px var(--sp-divider);
                     margin-left: 8px;
                     content: "";
                 }
@@ -421,7 +422,7 @@
             .header-status__text {
                 &::after {
                     height: 20px;
-                    border-left: solid 1px rgba(var(--center-channel-color-rgb), 0.12);
+                    border-left: solid 1px var(--sp-divider);
                     margin-left: 8px;
                     content: "";
                 }
@@ -430,7 +431,7 @@
             .autotranslation-header {
                 &::after {
                     height: 20px;
-                    border-left: solid 1px rgba(var(--center-channel-color-rgb), 0.12);
+                    border-left: solid 1px var(--sp-divider);
                     margin-left: 8px;
                     content: "";
                 }
@@ -523,7 +524,7 @@
 
     .has-guest-header {
         height: 16px;
-        color: rgba(var(--center-channel-color-rgb), 0.75);
+        color: var(--sp-text-secondary);
         line-height: 16px;
     }
 
@@ -540,7 +541,7 @@
         }
 
         span.last-active__text {
-            color: rgba(var(--center-channel-color-rgb), 0.75);
+            color: var(--sp-text-secondary);
 
             ~ .custom-emoji__wrapper {
                 margin-left: 8px;

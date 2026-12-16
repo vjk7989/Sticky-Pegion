@@ -4,18 +4,19 @@
     position: relative;
     z-index: 5;
     display: flex;
-    min-width: 32px;
-    height: 32px;
+    min-width: var(--sp-control-height-32);
+    height: var(--sp-control-height-32);
     align-items: center;
     justify-content: center;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--sp-radius-4);
     margin: 0 0 0 4px;
     background: transparent;
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--sp-text-secondary);
     cursor: pointer;
     fill: rgba(var(--center-channel-color-rgb), 0.64);
     text-align: center;
+    transition: background-color var(--sp-duration) var(--sp-ease);
 
     // Wide IconButtons (icon + count) get their padding from Compass --has-count.
     &:not(.channel-header__icon--wide) {
@@ -23,8 +24,8 @@
     }
 
     &:hover {
-        background: rgba(var(--center-channel-color-rgb), 0.08);
-        color: rgba(var(--center-channel-color-rgb), 0.8);
+        background: var(--sp-ghost-hover);
+        color: var(--sp-text-caption);
         fill: rgba(var(--center-channel-color-rgb), 0.8);
     }
 
@@ -49,17 +50,23 @@
     &--active,
     &--active.btn.btn-icon,
     &--active:hover {
-        background: rgba(var(--button-bg-rgb), 0.08);
-        color: functions.v(button-bg);
+        background: var(--sp-selected);
+        color: var(--sp-primary);
         fill: functions.v(button-bg);
 
         .icon__text {
-            color: functions.v(button-bg);
+            color: var(--sp-primary);
         }
 
         .icon {
-            color: functions.v(button-bg);
+            color: var(--sp-primary);
         }
+    }
+
+    &[data-active='true'],
+    &[data-active='true']:hover {
+        background: var(--sp-selected);
+        color: var(--sp-primary);
     }
 
     .icon__text {
@@ -107,15 +114,15 @@
     margin: 0;
 
     &:not(.channel-header__icon--wide, .channel-header__icon--small) {
-        width: 24px;
-        min-width: 24px;
-        height: 24px;
+        width: var(--sp-control-height-32);
+        min-width: var(--sp-control-height-32);
+        height: var(--sp-control-height-32);
     }
 }
 
 .channel-header__info .channel-header__icons .channel-header__icon {
-    min-width: 24px;
-    height: 24px;
+    min-width: var(--sp-control-height-32);
+    height: var(--sp-control-height-32);
 }
 
 // Wide IconButtons use Compass --has-count for gap + count typography; only unlock width here.
@@ -132,4 +139,30 @@
 
 .userGuideHelp {
     display: inline-table;
+}
+
+// Compass IconButton.css hover/toggled selectors out-specify class-only rules; the id wins whatever the load order.
+#channel-header .channel-header__icon {
+    border-radius: var(--sp-radius-4);
+    color: var(--sp-text-secondary);
+    transition: background-color var(--sp-duration) var(--sp-ease);
+
+    &:not(.channel-header__icon--wide, .channel-header__icon--small) {
+        width: var(--sp-control-height-32);
+        min-width: var(--sp-control-height-32);
+        height: var(--sp-control-height-32);
+    }
+
+    &:hover {
+        background: var(--sp-ghost-hover);
+        color: var(--sp-text-caption);
+    }
+
+    &--active,
+    &--active:hover,
+    &[data-active='true'],
+    &[data-active='true']:hover {
+        background: var(--sp-selected);
+        color: var(--sp-primary);
+    }
 }
