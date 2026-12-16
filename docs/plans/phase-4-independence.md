@@ -261,3 +261,8 @@ Licences: keep LICENSE and NOTICE (AGPL for the server, Apache for the rest). Ev
     - Making the GHCR package public is a USER step, since no API is confirmed.
     - P4.5.6 adds the Apple and Azure signing accounts.
     - Mobile Firebase is covered by mobile W1, which P4.2.2 and P4.4.5 now depend on.
+
+## 11. Later user decisions (ADR-058)
+- The org is `stickypigeon` (it already exists). Read `<org>` as `stickypigeon` everywhere in this plan.
+- Stage 3 (Go module rename) will happen after the 3b restyle.
+- Rename the Mattermost mark in shipped artifacts now. This is new task P4.1.14: binary, dist and tarball names, CLI help text and the desktop publisher. P4.6.1 adds a check that fails if "Mattermost" appears in a built artifact, with an allowlist for legal and attribution text (NOTICE, LICENSE, About credit).

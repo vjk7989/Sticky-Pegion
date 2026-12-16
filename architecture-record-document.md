@@ -503,3 +503,9 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 - **Mobile push:** not in v1. Revisit with our own push proxy later; the user wants a reminder.
 - **Enterprise code:** `server/enterprise/` is deleted in the org repo and never linked.
 - **Detailed decisions** (`server/public` path kept with a replace, npm scope rename deferred, no Mattermost prepackaged plugins, no FIPS): recorded in plan §2 and §9.
+
+## ADR-058: Org name, code rename and trademark rename (2026-12-16, user)
+- **Status:** Accepted. This amends ADR-057.
+- **Org name:** the user created the org as **`stickypigeon`** (no hyphen; https://github.com/stickypigeon). The repos will be `stickypigeon/sticky-pigeon`, `stickypigeon/sticky-pigeon-desktop` and `stickypigeon/sticky-pigeon-mobile`.
+- **Go module path:** rename to `github.com/stickypigeon/sticky-pigeon/server` **after the 3b restyle** (Stage 3). `server/public` keeps its import path, with an in-repo `replace`. The npm scope rename is deferred.
+- **Trademark:** rename the Mattermost mark in shipped artifacts **now**. This covers the server binary, dist and tarball names, CLI help, and the desktop publisher. A built-artifact branding check is added to the independence gate.

@@ -166,16 +166,16 @@
 - 3b.4.8 post rows [x]
 - 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) [x]
 - 3b.4.9b date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator [ ]
-- 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [.] dev
+- 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [.] built (dev also wrote rhs.test.ts); edge tests queued (Opus cap)
 - 3b.4.11 threads list [ ]
-- 3b.4.12 composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) [.] dev
+- 3b.4.12 composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) [.] built; edge tests running (incl. send_button fixture update)
 - 3b.4.13 composer extras [ ]
 - 3b.4.14 menus + autocomplete [x]
 - 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
 - 3b.4.15 popovers + tooltips [x]
 - 3b.4.16 base modals [x]
 - 3b.4.17 settings + confirm modals [ ]
-- 3b.4.18 buttons [.] dev
+- 3b.4.18 buttons [.] built; edge tests queued (Opus cap)
 - 3b.4.19 inputs + forms [ ]
 - 3b.4.20 console variables (follow theme) [ ]
 - 3b.4.21 console sidebar [ ]
@@ -207,4 +207,4 @@
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
 - Plan: inventory of runtime service deps, build deps, fork set, repo layout, org migration, verification (lean-planner) [.] draft + user decisions (ADR-057); second Opus review running
 - REMINDER for user: mobile push notifications (own push proxy, Firebase/APNs) deferred from v1 at user request; raise again when mobile ML1 lands or before v1 release [ ]
-- User step: create GitHub org "sticky-pigeon" in the web UI, then tell the orchestrator [ ]
+- User step: create GitHub org (done: github.com/stickypigeon, user is admin) [x]
