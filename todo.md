@@ -95,6 +95,7 @@
 - H1 foundation [x]: H1.1 server scaffold [x] · H1.2a webapp workspace [x] · H1.2b webapp entry (62 tests, team-scoped) [x] · H1.3 bundle/deploy (31 tests, 1 fix round) [x] · H1.4 CI workflow (green, proven red on failure) [x] · H1.5 migration runner (1 fix round) [x] · H1.6 API base (124 server tests) [x]
 - H2 Tracker MVP: H2.1 schema+projects [x] · H2.2 issues store [x] · H2.3 project REST [x] · H2.4 issue REST [x] · H2.5 webapp client+state [x] · H2.6 navigator+project create [x] · H2.7 issue list [x] · H2.8 issue aside [x] · H2.9 board [x] · H2.10 reconnect resync [x]
 - H3 Inbox+MetaBrain [x] · H4 Tracker v2 (plan §7, ADR-024..026) [x] · H5 Documents (ADR-027..034) [x] · H6 Calendar+Planner (plan §9, ADR-035..042) [x] · H7 Drive [ ] · H8 Contacts+HR [ ] · H9 CRM [ ] · H10 Recruiting [ ] · H11 Inventory [ ] · H12 Video office (Calls fork) [ ] · H13 Integrations [ ] · H14 AI (Agents fork) [ ]
+- H14 note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning [ ]
 - H15 Time reports (ADR-051) [ ]
 - H16 Test management [ ]
 - H17 Controlled documents / QMS [ ]
@@ -152,7 +153,7 @@
 - 3b.3.8 Font Awesome masks [x]
 - check_icu.test.js "cannot read: EACCES" fails on Windows only (chmod ignored); pre-existing, not Phase 3b [ ]
 
-- CI-RED fix: Web App CI red since the icon commits (check-lint: generated sp_icons components; check-types: 8 new test files). No new commits of features until green [.] local tsc 0, eslint 0 errors; pushed, watching CI
+- CI-RED fix: Web App CI red since the icon commits (check-lint: generated sp_icons components; check-types: 8 new test files). No new commits of features until green [x]
 ### 3b.4 Restyle (plan docs/plans/phase-3b-restyle.md, ADR-053..056) [.] plan approved with changes; wave 1 running
 - 3b.4.0 SCSS test helper [x]
 - 3b.4.1 token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) [x]
@@ -161,18 +162,18 @@
 - 3b.4.4 left sidebar [.] built (1349 pass); edge tests running
 - 3b.4.5 shell surfaces + cards [ ]
 - 3b.4.6 channel header [x]
-- 3b.4.7 channel intro + mobile navbar [.] fix round 2 in (tile rule); edge tests running
+- 3b.4.7 channel intro + mobile navbar [x]
 - 3b.4.8 post rows [x]
-- 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) [.] built (1649 pass); edge tests running
+- 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) [x]
 - 3b.4.9b date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator [ ]
 - 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [ ]
 - 3b.4.11 threads list [ ]
-- 3b.4.12 composer box [ ]
+- 3b.4.12 composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) [ ]
 - 3b.4.13 composer extras [ ]
 - 3b.4.14 menus + autocomplete [x]
 - 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
 - 3b.4.15 popovers + tooltips [x]
-- 3b.4.16 base modals [.] fix round 2 in (overlay on base .modal-backdrop); 5 old-structure test assertions to update (queued, Opus cap)
+- 3b.4.16 base modals [x]
 - 3b.4.17 settings + confirm modals [ ]
 - 3b.4.18 buttons [ ]
 - 3b.4.19 inputs + forms [ ]
@@ -187,11 +188,11 @@
 - 3b.4.28 toasts [ ]
 - 3b.4.29 banners [ ]
 - 3b.4.30 loader colours [ ]
-- 3b.4.31-34 email templates, 4 groups [.] blocked: bulk replace denied by auto-mode check; waiting for user approval (counts in hand)
+- 3b.4.31-34 email templates, 4 groups [.] recoloured (18 files, grep clean, templates pkg go test ok); edge tests running
 - 3b.4.35 channel switcher + browse channels [ ]
 - 3b.4.36 profile popover + channel members RHS [ ]
 - 3b.4.37 user settings modal + marketplace + drafts [ ]
-- 3b.4.V1-V7, VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50) [ ]
+- 3b.4.V1-V7, VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands) [ ]
 ### 3b.5 Workbench alignment [ ]
 - 3b.5.1 label palette tokens (24, captured from Huly) [ ]
 - 3b.5.2 style_tokens.ts [ ]
@@ -202,3 +203,6 @@
 - 3b.5.7 tracker board + aside [ ]
 - 3b.5.8 tracker labels on palette [ ]
 ### 3b.6 Roadmap: add H15-H19 to phase-3-huly.md [x]
+
+## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
+- Plan: inventory of runtime service deps, build deps, fork set, repo layout, org migration, verification (lean-planner) [.] planner researching

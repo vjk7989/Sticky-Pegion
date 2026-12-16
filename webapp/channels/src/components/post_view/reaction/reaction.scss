@@ -14,16 +14,16 @@
 
     display: inline-flex;
     min-width: 28px;
-    height: 24px;
+    height: var(--sp-control-height-24);
     align-items: center;
     padding: 0 5px;
-    border: 1px solid transparent;
-    border-radius: 4px;
+    border: 1px solid var(--sp-border);
+    border-radius: var(--sp-radius-6);
     margin: 0 4px 4px 0;
-    background: rgba(var(--center-channel-color-rgb), 0.08);
+    background: var(--sp-card-bg);
     color: rgba(var(--center-channel-color-rgb), 0.75);
     cursor: pointer;
-    font-size: 11px;
+    font-size: var(--sp-font-size-12);
     font-weight: 600;
     transition:
         border-color 100ms linear,
@@ -94,12 +94,12 @@
 
     &.Reaction--reacted,
     &.Reaction--reacting {
-        border-color: functions.v(button-bg);
+        border-color: var(--sp-primary);
         background-color: rgba(var(--button-bg-rgb), 0.08);
         color: functions.v(button-bg);
 
         &:hover {
-            border-color: functions.v(button-bg);
+            border-color: var(--sp-primary);
             background: functions.v(center-channel-bg);
         }
 

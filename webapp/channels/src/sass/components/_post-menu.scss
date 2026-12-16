@@ -1,5 +1,4 @@
 @use "utils/functions";
-@use "utils/variables";
 
 .post-menu {
     position: absolute;
@@ -10,7 +9,7 @@
     justify-content: flex-end;
     padding: 4px;
     border: 1px solid transparent;
-    border-radius: 4px;
+    border-radius: var(--sp-radius-6);
 
     // Counteract the margins added to ul in _typography.scss
     margin-top: 0;
@@ -25,6 +24,22 @@
 .post-menu__item {
     border: none;
     background: transparent;
+}
+
+// :not(#_) adds id weight so these outrank the compass IconButton size and hover rules, without a real id.
+// --wide (which includes the reply button with a count) keeps compass width: auto.
+.post-menu .post-menu__item:not(#_) {
+    &:not(.post-menu__item--wide) {
+        width: var(--sp-control-height-24);
+    }
+
+    height: var(--sp-control-height-24);
+    border-radius: var(--sp-radius-4);
+    transition: background-color var(--sp-duration) var(--sp-ease);
+
+    &:hover:not(:disabled) {
+        background: var(--sp-ghost-hover);
+    }
 }
 
 .post-menu__item--show {
@@ -53,9 +68,9 @@
         &.post--hovered,
         &.a11y--active {
             .post-menu {
-                border-color: rgba(var(--center-channel-color-rgb), 0.2);
-                background-color: functions.v(center-channel-bg);
-                box-shadow: variables.$elevation-1;
+                border-color: var(--sp-border);
+                background-color: var(--sp-popup);
+                box-shadow: var(--sp-shadow-popup);
             }
 
             .search-item__jump {
