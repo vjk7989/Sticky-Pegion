@@ -68,8 +68,8 @@ const PLAN_COLORS: Record<ThemeKey, Record<string, string>> = {
         mentionColor: '#ffffff',
         centerChannelBg: '#ffffff',
         centerChannelColor: '#333333',
-        newMessageSeparator: '#f47758',
-        linkColor: '#377ae6',
+        newMessageSeparator: '#c43e26',
+        linkColor: '#205dc2',
         buttonBg: '#205dc2',
         buttonColor: '#ffffff',
         mentionHighlightBg: '#f59e0b',
@@ -97,7 +97,7 @@ const PLAN_COLORS: Record<ThemeKey, Record<string, string>> = {
         centerChannelBg: '#161719',
         centerChannelColor: '#d0d1d1',
         newMessageSeparator: '#f47758',
-        linkColor: '#377ae6',
+        linkColor: '#6aa0f0',
         buttonBg: '#205dc2',
         buttonColor: '#ffffff',
         mentionHighlightBg: '#333333',
@@ -535,10 +535,22 @@ describe('Sticky Pigeon theme rebrand', () => {
             expect(contrast(theme.sidebarText, theme.sidebarBg)).toBeGreaterThanOrEqual(4.5);
         });
 
-        // Huly palette, accepted below WCAG AA 4.5 (ADR-019)
-        test.each(presets)('%s linkColor on centerChannelBg >= 4.1 (light) / 4.3 (dark)', (name, theme) => {
-            const min = name.endsWith('_dark') ? 4.3 : 4.1;
-            expect(contrast(theme.linkColor, theme.centerChannelBg)).toBeGreaterThanOrEqual(min);
+        // ADR-067: link and separator colours meet WCAG AA 4.5
+        test.each(presets)('%s linkColor on centerChannelBg >= 4.5', (_, theme) => {
+            expect(contrast(theme.linkColor, theme.centerChannelBg)).toBeGreaterThanOrEqual(4.5);
+        });
+
+        test('light link #205dc2 on white >= 6.0 and on #F1F1F4 >= 4.5', () => {
+            expect(contrast('#205dc2', '#FFFFFF')).toBeGreaterThanOrEqual(6.0);
+            expect(contrast('#205dc2', '#F1F1F4')).toBeGreaterThanOrEqual(4.5);
+        });
+
+        test.each(['#161719', '#1F2328', '#2C3139'])('dark link #6aa0f0 on %s >= 4.5', (bg) => {
+            expect(contrast('#6aa0f0', bg)).toBeGreaterThanOrEqual(4.5);
+        });
+
+        test('light newMessageSeparator #c43e26 on white >= 4.5', () => {
+            expect(contrast('#c43e26', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
         });
 
         test.each(presets)('%s mentionHighlightLink on mentionHighlightBg >= 4.5', (_, theme) => {

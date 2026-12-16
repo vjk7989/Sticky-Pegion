@@ -106,9 +106,9 @@ describe('Sticky Pigeon theme values (ADR-044)', () => {
             expect(LIGHT.mentionBj).toBe('#205dc2');
         });
 
-        test.each([['light', LIGHT], ['dark', DARK]])('%s buttons stay #205dc2 and link is #377ae6', (_, theme) => {
+        test.each([['light', LIGHT, '#205dc2'], ['dark', DARK, '#6aa0f0']])('%s buttons stay #205dc2 and link is %s', (_, theme, link) => {
             expect(theme.buttonBg).toBe('#205dc2');
-            expect(theme.linkColor).toBe('#377ae6');
+            expect(theme.linkColor).toBe(link);
         });
 
         test('dark accent differs from dark button colour (accent is per theme, buttons are not)', () => {
@@ -117,9 +117,9 @@ describe('Sticky Pigeon theme values (ADR-044)', () => {
     });
 
     describe('AC: away, separator, team bar, centre', () => {
-        test.each([['light', LIGHT], ['dark', DARK]])('%s away #9099a2 and new-message separator #f47758', (_, theme) => {
+        test.each([['light', LIGHT, '#c43e26'], ['dark', DARK, '#f47758']])('%s away #9099a2 and new-message separator %s', (_, theme, sep) => {
             expect(theme.awayIndicator).toBe('#9099a2');
-            expect(theme.newMessageSeparator).toBe('#f47758');
+            expect(theme.newMessageSeparator).toBe(sep);
         });
 
         test('light team bar #fbfbfc and light centre stays #ffffff', () => {
@@ -295,7 +295,7 @@ describe('Sticky Pigeon theme values (ADR-044)', () => {
         test('custom theme missing a key falls back to the new light value, not the old one', () => {
             const theme = setThemeDefaults({type: 'custom', sidebarBg: '#123456'});
             expect(theme.centerChannelColor).toBe('#333333');
-            expect(theme.newMessageSeparator).toBe('#f47758');
+            expect(theme.newMessageSeparator).toBe('#c43e26');
             expect(theme.awayIndicator).toBe('#9099a2');
         });
 
