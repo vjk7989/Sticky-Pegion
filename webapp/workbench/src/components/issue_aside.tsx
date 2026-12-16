@@ -4,6 +4,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 
 import Backlinks from './backlinks';
+import {control} from './controls';
 import {LabelPicker, MetaSelect} from './meta_pickers';
 
 import {ApiError, deleteIssue, getProject, patchIssue} from '../client';
@@ -58,11 +59,12 @@ const styles = {
     close: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: sp.fontSize18},
     title: {fontSize: sp.fontSize20, fontWeight: 600, margin: 0},
     titleButton: {border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', padding: 0, textAlign: 'left', cursor: 'text'},
-    titleInput: {fontSize: sp.fontSize20, fontWeight: 600, padding: `${sp.space2} ${sp.space6}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},
+    titleInput: {...control.input, fontSize: sp.fontSize20, fontWeight: 600, border: `1px solid ${sp.text}`},
     textarea: {minHeight: 120, padding: sp.space8, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', font: 'inherit'},
     field: {display: 'flex', alignItems: 'center', gap: sp.space8},
     label: {width: 90, color: sp.textSecondary},
-    button: {padding: `${sp.space4} 10px`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    button: {...control.button},
+    select: {...control.select},
     error: {color: sp.errorText, fontSize: sp.fontSize12},
     muted: {opacity: 0.7, fontSize: sp.fontSize12},
 } satisfies Record<string, React.CSSProperties>;
@@ -317,6 +319,7 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
             <label style={styles.field}>
                 <span style={styles.label}>{'Status'}</span>
                 <select
+                    style={styles.select}
                     value={issue.status_id}
                     disabled={Boolean(loadError)}
                     onChange={(e) => save({status_id: e.target.value})}
@@ -342,6 +345,7 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
             <label style={styles.field}>
                 <span style={styles.label}>{'Priority'}</span>
                 <select
+                    style={styles.select}
                     value={issue.priority}
                     onChange={(e) => save({priority: Number(e.target.value)})}
                 >

@@ -38,7 +38,7 @@ test('every select (6) has a 1px solid sp.border border and radius4, even with e
     for (const s of selects) {
         expect(s.style.border).toBe(`1px solid ${sp.border}`);
         expect(s.style.borderRadius).toBe(sp.radius4);
-        expect(s.style.color).toBe('inherit');
+        expect(s.style.color).toBe(sp.text);
     }
 });
 
@@ -48,9 +48,9 @@ test('an unknown filter value still renders the same border', () => {
     expect(s.style.border).toBe(`1px solid ${sp.border}`);
 });
 
-test('Clear button keeps no border and inherits colour', () => {
+test('Clear button uses the shared control button style', () => {
     setup({status: 's1'});
     const clear = screen.getByRole('button', {name: 'Clear'});
-    expect(clear.style.color).toBe('inherit');
-    expect(clear.style.background).toBe('transparent');
+    expect(clear.style.color).toBe(sp.text);
+    expect(clear.style.background).toBe(sp.panelBg);
 });

@@ -383,7 +383,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.7.1 | Input widget transparent surface (auth/console) | `[.]` | batch 1 dev |
 | 3b.7.2 | Console fields themed, 32px | `[.]` | batch 1 dev |
 | 3b.7.11 | Icon ::before flex-shrink 0 | `[.]` | batch 1 dev |
-| 3b.7.7 | Workbench shared controls (issue aside, filter bar) | `[.]` | batch 1 dev |
+| 3b.7.7 | Workbench shared controls (issue aside, filter bar) | `[x]` | Haiku green: 3497; Milestone/Component selects in 3b.7.8 |
 | 3b.7.3 | Auth text colours | `[ ]` | after 3b.7.1 |
 | 3b.7.19 | Console section headers 0.72 | `[ ]` | after 3b.7.2 |
 | 3b.7.9 | Theme link/separator colours (ADR-067) | `[ ]` | batch 2 |
@@ -410,7 +410,14 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.7.29 | Sweep primary-as-text → --sp-link (ADR-067/071) | `[ ]` | batch 4 |
 | 3b.7.27 | Workbench page titles | `[ ]` | batch 4 |
 | 3b.7.31 | Docs tree icons | `[ ]` | batch 4 |
-| 3b.7.T | Trace: green dot, drafts badge, code block, browse footer, dropdown clip, tooltip #000, shield icon, 8px gap, 403 URLs | `[ ]` | explorer |
+| 3b.7.T | Trace: green dot, drafts badge, code block, browse footer, dropdown clip, tooltip #000, shield icon, 8px gap, 403 URLs, calendar time | `[.]` | explorer trace delivered (plan "Traced follow-ups"); Haiku closes it with 3b.7.R |
+| 3b.7.32 | Tour pulsating dot on tokens | `[ ]` | batch 3 |
+| 3b.7.33 | Drafts badge selector | `[ ]` | batch 3 |
+| 3b.7.34 | Code block single surface + Windows webpack regex | `[ ]` | batch 2 |
+| 3b.7.35 | Browse channels footer + dividers | `[ ]` | batch 3 |
+| 3b.7.36 | Category selector clip | `[ ]` | batch 3 |
+| 3b.7.37 | Rebuild platform dists before recapture (stale #000 tooltip) | `[ ]` | recapture |
+| 3b.7.38 | Calendar 24h formatters | `[ ]` | batch 3 |
 | 3b.7.R | Recapture: members RHS, search-files-query, VE samples; re-audit | `[ ]` | after batches |
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
 

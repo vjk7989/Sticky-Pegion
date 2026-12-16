@@ -101,3 +101,19 @@
 - **Not yet traced** (an explorer traces these before sizing): V2-1 green dot, V1-3 drafts badge, V2-2 code block theme, V3-2 browse footer and dividers, V3-3 dropdown clip, V3-4 #000 tooltip (likely Bootstrap `.tooltip-inner`), V4-2 shield icon, V7-7 8px gap, and the 403 URLs.
 - **P2 batch, later:** V1-7, V1-8, V1-9, V2-8, V2-9, V3-12, V6-3, V7-10 underline, V7-11, V7-12, V7-13.
 - **Recapture:** members RHS, `search-files-query`, and VE with rendered samples.
+
+## Traced follow-ups (3b.7.T explorer, 2026-12-17)
+| ID | Title | Findings | Files | AC (summary) | Batch |
+|---|---|---|---|---|---|
+| 3b.7.32 | Tour pulsating dot on tokens | V2-1 | `platform/components/src/pulsating_dot/pulsating_dot.scss` (L15-20) | The dot is the composer-plus tour tip (not a status dot); keep the tip. Colour `var(--sp-primary)`, offset so it doesn't cover "+". Seed sets `composer_plus_tour_tip=1` for screenshots. | 3 |
+| 3b.7.33 | Drafts badge | V1-3 | `components/drafts/drafts_link/drafts_link.scss` (L19-21) | Selector `.badge:not(.urgent)` beats `_sidebar-left.scss:1070` (1,4,0). Transparent background, `--sp-nav-text`, `inline-flex` with gap `--sp-space-4`. | 3 |
+| 3b.7.34 | Code block single surface + Windows webpack regex | V2-2 | `sass/layout/_markdown.scss` (L232-245), `channels/webpack.config.js` (L86, L116) | `.post-code .hljs`: transparent background, margin 0, no border, radius inherit. The highlight.js rules use `[\\/]highlight\.js[\\/]` so the per-theme CSS is a swapped URL, not 4 injected styles. | 2 |
+| 3b.7.35 | Browse channels footer + dividers | V3-2 | `components/browse_channels/browse_channels.scss` (L155, L312) | `.filter-controls:empty{display:none}`. `.more-modal__row` has `border-top:none`, so dividers are 1px. | 3 (with 3b.7.21, same file, same developer) |
+| 3b.7.36 | Category selector clip | V3-3 | `components/category_selector/category_selector.scss` (~L27) | The control has a transparent background and matches the wrapper height, so the fieldset border shows. | 3 |
+| 3b.7.37 | Rebuild `platform/*/dist` before recapture | V3-4 | none (build step) | The `platform/shared` dist is stale (`#000` tooltip). Rebuild every `platform/*` package before the preview rebuild. | recapture |
+| 3b.7.38 | Calendar 24h | V7 known | `workbench/src/components/month_grid.tsx:60`, `time_grid.tsx:134`, `inbox_main.tsx:52` | `hourCycle: 'h23'` on the Intl formatters, matching the 24h axis. | 3 |
+
+**Folded into existing sub-tasks:**
+- **V4-2 shield icon:** goes into 3b.7.19. It adds `system_user_detail.scss` (~L71-90): `svg { fill: currentColor }` and colour `rgba(var(--sp-text-base-rgb), .6)`.
+- **The `/api/v4/trial-license/prev` 403s:** go into 3b.7.14. `switch_product_menu.tsx:89` only dispatches when the server is licensed. `onboarding_tasklist.tsx:140` is noted. These are upstream, licence-gated (`api4/license.go:261-263`) and harmless.
+- **V7-7 8px gap:** goes into 3b.7.24. The page roots `tracker_main:68`, `docs_main:25`, `calendar_main:129` and `planner_main:75` get `gap: sp.space8` and a transparent background, and the main pane gets `panelBg` and `radius8`.
