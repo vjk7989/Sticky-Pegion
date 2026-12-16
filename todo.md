@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.4.2 app bar 68px · 3b.4.9b separators list · 3b.4.13 composer extras · 3b.4.14b–17 overlays · 3b.4.20 console vars · 3b.4.22 console body · 3b.4.24–30 auth, emoji, search, toasts, banners, loader · 3b.4.35–37 switcher, profile, settings · 3b.5.x workbench · Phase 4 Stage 1 | 3b.4.11 threads · 3b.4.20 console vars | 3b.4.21 console sidebar (queued) | — | 3b.4.0 · 4.1 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 · 4.8 · 4.9 · 4.10 · 4.11 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.17 · 4.18 · 4.23 · 4.19 · 4.21 · 4.31–34 (and all of 3b.1–3b.3) |
+| 3b.4.2 app bar 68px · 3b.4.9b separators list · 3b.4.13 composer extras · 3b.4.14b–17 overlays · 3b.4.22 console body · 3b.4.24–30 auth, emoji, search, toasts, banners, loader · 3b.4.35–37 switcher, profile, settings · 3b.5.x workbench · Phase 4 Stage 1 | 3b.4.11 threads · 3b.4.20 console vars | 3b.4.21 console sidebar (queued) | — | 3b.4.0 · 4.1 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 · 4.8 · 4.9 · 4.10 · 4.11 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.17 · 4.18 · 4.23 · 4.19 · 4.20 · 4.21 · 4.31–34 (and all of 3b.1–3b.3) |
 
 Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -322,7 +322,7 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 |---|---|---|---|
 | 3b.4.0 | SCSS test helper | `[x]` |  |
 | 3b.4.1 | token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) | `[x]` |  |
-| 3b.4.2 | app bar 68px | `[.]` | built (rail 68px, 40px tiles, nav tokens); product_rail_huly assertions to update; edge tests queued (Opus cap) |
+| 3b.4.2 | app bar 68px | `[.]` | edge tests running (incl. product_rail_huly update) |
 | 3b.4.3 | team sidebar + global header | `[x]` |  |
 | 3b.4.4 | left sidebar | `[x]` |  |
 | 3b.4.5 | shell surfaces + cards | `[x]` | Haiku green: 304 tests, stylelint/eslint/tsc clean |
@@ -342,7 +342,7 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.17 | settings + confirm modals | `[x]` | Haiku green: 505 tests, stylelint/eslint/tsc clean |
 | 3b.4.18 | buttons | `[x]` |  |
 | 3b.4.19 | inputs + forms | `[x]` | Haiku green: 450 tests, stylelint/eslint/tsc clean |
-| 3b.4.20 | console variables (follow theme)  (next: also fixes white hover/active text and filter shadow left on --sys-*) | `[.]` | edge tests running |
+| 3b.4.20 | console variables (follow theme)  (next: also fixes white hover/active text and filter shadow left on --sys-*) | `[x]` | Haiku green: 436 tests, stylelint/eslint/tsc clean |
 | 3b.4.21 | console sidebar | `[x]` | Haiku green: 777 tests, stylelint/eslint/tsc clean |
 | 3b.4.22 | console body | `[.]` | edge tests running |
 | 3b.4.23 | unthemed pages follow OS scheme | `[x]` |  |
@@ -351,7 +351,7 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.26 | emoji picker | `[ ]` |  |
 | 3b.4.27 | search + files (+ global header search box: 32, radius 4, 14px) | `[ ]` |  |
 | 3b.4.28 | toasts | `[.]` | built; edge tests queued. toast_wrapper failure is IST-only, also on master (baseline, like floating_timestamp) |
-| 3b.4.29 | banners | `[.]` | built; fix round 1: $announcement-bar-height 40 -> 32 so layout offsets match |
+| 3b.4.29 | banners | `[.]` | fix round 1 in (bar height var 32; offsets aligned); edge tests queued |
 | 3b.4.30 | loader colours | `[ ]` |  |
 | 3b.4.31-34 | email templates, 4 groups | `[x]` |  |
 | 3b.4.35 | channel switcher + browse channels | `[ ]` |  |
