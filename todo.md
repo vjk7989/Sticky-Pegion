@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.4.2 app bar 68px · 3b.4.9b separators · 3b.4.11 threads list · 3b.4.13 composer extras · 3b.4.14b–17 overlays · 3b.4.20 console vars · 3b.4.22 console body · 3b.4.24–30 auth, emoji, search, toasts, banners, loader · 3b.4.35–37 switcher, profile, settings · 3b.5.x workbench · Phase 4 Stage 1 | 3b.4.11 threads · 3b.4.20 console vars | 3b.4.21 console sidebar (queued) | — | 3b.4.0 · 4.1 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 · 4.8 · 4.9 · 4.10 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.17 · 4.18 · 4.23 · 4.19 · 4.21 · 4.31–34 (and all of 3b.1–3b.3) |
+| 3b.4.2 app bar 68px · 3b.4.9b separators list · 3b.4.13 composer extras · 3b.4.14b–17 overlays · 3b.4.20 console vars · 3b.4.22 console body · 3b.4.24–30 auth, emoji, search, toasts, banners, loader · 3b.4.35–37 switcher, profile, settings · 3b.5.x workbench · Phase 4 Stage 1 | 3b.4.11 threads · 3b.4.20 console vars | 3b.4.21 console sidebar (queued) | — | 3b.4.0 · 4.1 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 · 4.8 · 4.9 · 4.10 · 4.11 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.17 · 4.18 · 4.23 · 4.19 · 4.21 · 4.31–34 (and all of 3b.1–3b.3) |
 
 Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -330,9 +330,9 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.7 | channel intro + mobile navbar | `[x]` |  |
 | 3b.4.8 | post rows | `[x]` |  |
 | 3b.4.9 | post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) | `[x]` |  |
-| 3b.4.9b | date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator | `[ ]` |  |
+| 3b.4.9b | date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator | `[.]` | built (separator.scss only; notification line already on its var); edge tests queued |
 | 3b.4.10 | RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) | `[x]` |  |
-| 3b.4.11 | threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) | `[.]` | edge tests resumed |
+| 3b.4.11 | threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) | `[x]` | Haiku green: 256 tests, stylelint/eslint/tsc clean |
 | 3b.4.12 | composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) | `[x]` |  |
 | 3b.4.13 | composer extras | `[ ]` |  |
 | 3b.4.14 | menus + autocomplete | `[x]` |  |
@@ -344,19 +344,19 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.19 | inputs + forms | `[x]` | Haiku green: 450 tests, stylelint/eslint/tsc clean |
 | 3b.4.20 | console variables (follow theme)  (next: also fixes white hover/active text and filter shadow left on --sys-*) | `[.]` | edge tests running |
 | 3b.4.21 | console sidebar | `[x]` | Haiku green: 777 tests, stylelint/eslint/tsc clean |
-| 3b.4.22 | console body | `[.]` | built (514 pass); edge tests queued (Opus cap) |
+| 3b.4.22 | console body | `[.]` | edge tests running |
 | 3b.4.23 | unthemed pages follow OS scheme | `[x]` |  |
 | 3b.4.24 | login, signup, MFA  (+ inputs on pages without .app__body still Bootstrap-styled: login, signup, error) | `[ ]` |  |
 | 3b.4.25 | auth chrome + error page | `[ ]` |  |
 | 3b.4.26 | emoji picker | `[ ]` |  |
 | 3b.4.27 | search + files (+ global header search box: 32, radius 4, 14px) | `[ ]` |  |
 | 3b.4.28 | toasts | `[.]` | built; edge tests queued. toast_wrapper failure is IST-only, also on master (baseline, like floating_timestamp) |
-| 3b.4.29 | banners | `[ ]` |  |
+| 3b.4.29 | banners | `[.]` | built; fix round 1: $announcement-bar-height 40 -> 32 so layout offsets match |
 | 3b.4.30 | loader colours | `[ ]` |  |
 | 3b.4.31-34 | email templates, 4 groups | `[x]` |  |
 | 3b.4.35 | channel switcher + browse channels | `[ ]` |  |
 | 3b.4.36 | profile popover + channel members RHS | `[ ]` |  |
-| 3b.4.37 | user settings modal + marketplace + drafts | `[ ]` |  |
+| 3b.4.37 | user settings modal + marketplace + drafts  (+ drafts header: drafts_and_schedule_posts.scss:16 border-default beats .Header divider; 56px literals at :13,27,31) | `[ ]` |  |
 | 3b.4.V1-V7 | , VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) | `[ ]` |  |
 
 ### 3b.5 Workbench alignment `[ ]`

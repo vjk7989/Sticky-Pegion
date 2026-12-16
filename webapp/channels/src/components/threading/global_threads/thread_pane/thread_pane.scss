@@ -4,15 +4,16 @@
     grid-template-areas:
         'header'
         'pane';
-    grid-template-rows: 56px 1fr;
+    grid-template-rows: var(--sp-header-height) 1fr; // ADR-053
 
     .Header {
         display: flex;
-        height: 56px;
+        height: var(--sp-header-height); // ADR-053
         align-items: center;
         justify-content: space-between;
         padding: 12px 16px;
-        border-bottom: var(--border-default);
+        border-bottom: 1px solid var(--sp-divider); // ADR-053
+        background: var(--sp-panel-bg); // ADR-053
         gap: var(--spacing-xxxs, 4px);
         grid-area: header;
 
@@ -58,20 +59,20 @@
             min-width: 0;
             align-items: center;
             margin: 0 10px 0 0;
-            color: rgba(var(--center-channel-color-rgb), 1);
+            color: var(--sp-text-caption); // ADR-053
             grid-template-columns: max-content 1fr;
 
             > span {
                 padding-right: 8px;
                 padding-left: 4px;
-                font-size: 16px;
-                font-weight: 600;
+                font-size: var(--sp-font-size-16); // ADR-053
+                font-weight: var(--sp-font-weight-600); // ADR-053
                 line-height: 32px;
                 vertical-align: top;
             }
 
             .Button {
-                color: rgba(var(--center-channel-color-rgb), 0.75);
+                color: var(--sp-text-secondary); // ADR-053
                 font-weight: 400;
             }
         }

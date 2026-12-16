@@ -4,13 +4,14 @@
     grid-template-areas:
         'header'
         'list';
-    grid-template-rows: 56px 1fr;
+    grid-template-rows: var(--sp-header-height) 1fr; // ADR-053
 
     .Header {
         padding-right: 12px;
         padding-left: 12px;
-        border-bottom: var(--border-default);
-        color: rgba(var(--center-channel-color-rgb), 0.75);
+        border-bottom: 1px solid var(--sp-divider); // ADR-053
+        background: var(--sp-panel-bg); // ADR-053
+        color: var(--sp-text-secondary); // ADR-053
         grid-area: header;
 
         .tab-buttons-list {
@@ -72,10 +73,6 @@
                 }
             }
         }
-    }
-
-    .ThreadItem {
-        border-bottom: var(--border-default);
     }
 
     .virtualized-thread-list {
