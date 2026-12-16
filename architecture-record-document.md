@@ -517,3 +517,12 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 - **Who marks done:** a row reaches `[x]` only when the Haiku test runner's final run is green and the orchestrator has accepted the result. The runner writes the marker and the test counts; developers and test writers never set it.
 - **Process change:** every Haiku commit-check brief names the row to mark on green.
 - **Also updated:** CLAUDE.md rule 7.
+
+## ADR-060: Theme `-rgb` slots allowed in the console variable bridge (2026-12-16)
+- **Status:** Accepted. Amends ADR-053.
+- **Context:** In `_sys_css_variables.scss` (3b.4.20), the `--sys-*-rgb` variables must point at the theme's own `-rgb` slots. No `--sp-*-rgb` token exists for these seven: `--away-indicator-rgb`, `--button-color-rgb`, `--center-channel-bg-rgb`, `--dnd-indicator-rgb`, `--link-color-rgb`, `--online-indicator-rgb`, `--sidebar-bg-rgb`. ADR-053 bans some of these.
+- **Decision:**
+  - These `-rgb` slots are allowed in `_sys_css_variables.scss` only. It is a bridge file, not a styling rule.
+  - The test pins the exact list.
+  - We add no new `--sp-*-rgb` tokens until a styling task needs them (YAGNI).
+- **Note:** `--sys-away-indicator-dark` now follows `--away-indicator-dark` (#c79e3f), where it used to be a fixed #997113. Its unused `-rgb` literal stays at the old value. Nothing reads it, and a test pins that.
