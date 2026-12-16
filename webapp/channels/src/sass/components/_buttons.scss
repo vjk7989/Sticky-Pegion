@@ -43,17 +43,17 @@ button {
 .btn {
     // Important is given to override bootstrap styles on different states
     display: inline-flex;
-    height: 40px;
+    height: var(--sp-control-height-40);
     align-items: center;
     justify-content: center;
     padding: 0 20px;
     border: none;
-    border-radius: var(--radius-s);
+    border-radius: var(--sp-radius-4);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     gap: 8px;
     outline: none !important;
-    transition: all 0.15s ease;
+    transition: background-color var(--sp-duration) var(--sp-ease);
 
     &.btn-round {
         border-radius: 50%;
@@ -143,6 +143,10 @@ button {
         box-shadow: none;
     }
 
+    &:focus-visible {
+        box-shadow: 0 0 0 2px var(--sp-focus);
+    }
+
     & + .btn {
         margin-left: 8px;
     }
@@ -162,7 +166,7 @@ button {
     }
 
     &.btn-xs {
-        height: 24px;
+        height: var(--sp-control-height-24);
         padding: 0 10px;
         font-size: 12px;
         gap: 6px;
@@ -175,9 +179,9 @@ button {
     }
 
     &.btn-sm {
-        height: 32px;
+        height: var(--sp-control-height-32);
         padding: 0 16px;
-        font-size: 12px;
+        font-size: 14px;
         gap: 6px;
 
         i {
@@ -234,7 +238,7 @@ button {
         &:disabled:hover,
         &:disabled:active {
             background: transparent;
-            color: rgba(var(--center-channel-color-rgb), 0.32);
+            color: var(--sp-text-disabled);
             text-decoration: none;
         }
 
@@ -262,23 +266,23 @@ button {
     &.btn-primary {
         position: relative;
         border-color: transparent;
-        background-color: rgb(var(--button-bg-rgb));
-        color: rgb(var(--button-color-rgb)) !important;
+        background-color: var(--sp-primary);
+        color: var(--sp-primary-text) !important;
 
         &:hover, &.btn-force-hover {
-            background-color: color-mix(in srgb, var(--button-bg) 90%, #000);
+            background-color: var(--sp-button-hover);
         }
 
         &:active, &.btn-force-active,
         &:focus, &.btn-force-focus {
-            background-color: color-mix(in srgb, var(--button-bg) 80%, #000);
+            background-color: var(--sp-button-pressed);
         }
 
         &:disabled, &.btn-force-disabled,
         &:disabled:hover,
         &:disabled:active {
             background: rgba(var(--center-channel-color-rgb), 0.08);
-            color: rgba(var(--center-channel-color-rgb), 0.32) !important;
+            color: var(--sp-text-disabled) !important;
             opacity: 1;
         }
 
@@ -297,9 +301,9 @@ button {
     }
 
     &.btn-secondary {
-        border: 1px solid rgb(var(--button-bg-rgb));
+        border: 1px solid var(--sp-border);
         background: transparent;
-        color: rgb(var(--button-bg-rgb));
+        color: var(--sp-primary);
 
         &.btn-danger {
             border-color: currentColor;
@@ -323,23 +327,23 @@ button {
         &:disabled, &.btn-force-disabled,
         &:disabled:hover,
         &:disabled:active {
-            border-color: rgba(var(--center-channel-color-rgb), 0.32);
+            border-color: var(--sp-border);
             background: transparent;
-            color: rgba(var(--center-channel-color-rgb), 0.32) !important;
+            color: var(--sp-text-disabled) !important;
         }
 
         &:hover, &.btn-force-hover {
-            background-color: rgb(var(--button-bg-rgb), 0.08);
+            background-color: var(--sp-ghost-hover);
         }
 
         &:active, &.btn-force-active {
-            background-color: rgb(var(--button-bg-rgb), 0.16);
+            background-color: var(--sp-ghost-hover);
         }
     }
 
     &.btn-tertiary {
         background: rgba(var(--button-bg-rgb), 0.08);
-        color: rgb(var(--button-bg-rgb));
+        color: var(--sp-primary);
 
         &:hover, &.btn-force-hover {
             background-color: rgb(var(--button-bg-rgb), 0.12);
@@ -354,7 +358,7 @@ button {
         &:disabled:hover,
         &:disabled:active {
             background: rgba(var(--center-channel-color-rgb), 0.08);
-            color: rgba(var(--center-channel-color-rgb), 0.32);
+            color: var(--sp-text-disabled);
             opacity: 1;
         }
 
@@ -419,7 +423,7 @@ button {
         background: var(--error-text);
         color: variables.$white;
 
-        .app__body & {
+        .app__body &:not(.btn-secondary):not(.btn-tertiary) {
             color: variables.$white;
 
             &:hover, &.btn-force-hover,

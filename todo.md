@@ -175,7 +175,7 @@
 - 3b.4.15 popovers + tooltips [x]
 - 3b.4.16 base modals [x]
 - 3b.4.17 settings + confirm modals [ ]
-- 3b.4.18 buttons [.] fix round 1 in (140 pass); tester adding .app__body danger cases
+- 3b.4.18 buttons [x]
 - 3b.4.19 inputs + forms [ ]
 - 3b.4.20 console variables (follow theme) [ ]
 - 3b.4.21 console sidebar [ ]

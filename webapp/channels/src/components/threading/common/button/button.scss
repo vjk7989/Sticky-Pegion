@@ -46,21 +46,22 @@
 .Button {
     position: relative;
     padding: 4px 10px;
-    border-radius: 4px;
+    border-radius: var(--sp-radius-4);
     color: rgba(var(--center-channel-color-rgb), 0.75);
     font-family: var(--sp-font-sans);
     font-style: normal;
-    font-weight: 600;
+    font-weight: 500;
+    transition: background-color var(--sp-duration) var(--sp-ease);
 
     &.ReplyButton {
         overflow:visible;
-        height: 24px;
+        height: var(--sp-control-height-24);
         padding-left: 8px;
     }
 
     &.FollowButton {
         overflow:visible;
-        height: 24px;
+        height: var(--sp-control-height-24);
     }
 
     &.allowTextOverflow {
@@ -78,7 +79,8 @@
     }
 
     &:disabled {
-        opacity: 32%;
+        color: var(--sp-text-disabled);
+        opacity: 1;
     }
 
     &.Button___transparent {
@@ -99,8 +101,8 @@
         font-size: 14px;
 
         &.Button___icon {
-            width: 32px;
-            height: 32px;
+            width: var(--sp-control-height-32);
+            height: var(--sp-control-height-32);
             padding: 7px 0;
             font-size: 18px;
             line-height: 18px;
