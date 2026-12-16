@@ -68,9 +68,9 @@ body {
 
 .LoadingAnimation .sp-pigeon__bird,
 .LoadingAnimation .sp-pigeon__wing {
+    animation-direction: alternate;
     animation-duration: 0.3s;
     animation-iteration-count: infinite;
-    animation-direction: alternate;
     animation-timing-function: ease-in-out;
     transform-box: view-box;
 }
@@ -88,8 +88,8 @@ body {
 }
 
 .LoadingAnimation .sp-pigeon__wing--far {
-    transform-origin: 26px 24px;
     animation-delay: -0.06s;
+    transform-origin: 26px 24px;
 }
 
 .LoadingAnimation--loaded {

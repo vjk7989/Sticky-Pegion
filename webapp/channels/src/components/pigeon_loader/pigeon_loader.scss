@@ -10,11 +10,11 @@
 
 .sp-pigeon__bird,
 .sp-pigeon__wing {
-    transform-box: view-box;
-    animation-duration: 0.3s; /* half cycle; one full flap = 0.6s */
-    animation-timing-function: ease-in-out;
     animation-direction: alternate;
+    animation-duration: 0.3s; /* half cycle; one full flap = 0.6s */
     animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    transform-box: view-box;
 }
 
 .sp-pigeon__bird {
@@ -30,8 +30,8 @@
 }
 
 .sp-pigeon__wing--far {
-    transform-origin: 26px 24px;
     animation-delay: -0.06s;
+    transform-origin: 26px 24px;
 }
 
 @keyframes sp-pigeon-flap {
