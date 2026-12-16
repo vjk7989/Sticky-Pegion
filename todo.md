@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.4.14b–16 overlays leftovers · 3b.4.24–25 auth · 3b.4.30 loader · 3b.4.35–37 switcher, profile, settings, drafts · 3b.5.x workbench · V1–VF audits · Phase 4 Stage 1 | 3b.4.27 search+files (built, fix 1 in) | 3b.4.9b separators · 3b.4.29 banners · 3b.4.26 emoji · 3b.4.13 composer extras | — | 3b.4.0 · 4.1 · 4.2 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 · 4.8 · 4.9 · 4.10 · 4.11 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.17 · 4.18 · 4.19 · 4.20 · 4.21 · 4.22 · 4.23 · 4.28 · 4.31–34 (and all of 3b.1–3b.3) |
+| 3b.4.14b–16 overlays leftovers · 3b.4.24–25 auth · 3b.4.30 loader · 3b.4.35–37 switcher, profile, settings, drafts · 3b.5.x workbench · V1–VF audits · Phase 4 Stage 1 | 3b.4.27 search+files (built, fix 1 in) | 3b.4.29 banners · 3b.4.26 emoji · 3b.4.13 composer extras | — | 3b.4.0 · 4.1 · 4.2 · 4.3 · 4.4 · 4.5 · 4.6 · 4.7 · 4.8 · 4.9 · 4.9b · 4.10 · 4.11 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.17 · 4.18 · 4.19 · 4.20 · 4.21 · 4.22 · 4.23 · 4.28 · 4.31–34 (and all of 3b.1–3b.3) |
 
 Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -330,7 +330,7 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.7 | channel intro + mobile navbar | `[x]` |  |
 | 3b.4.8 | post rows | `[x]` |  |
 | 3b.4.9 | post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) | `[x]` |  |
-| 3b.4.9b | date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator | `[.]` | edge 27 green; Haiku run (marks done on green) |
+| 3b.4.9b | date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator | `[x]` | Haiku green: 387 tests, stylelint/eslint/tsc clean |
 | 3b.4.10 | RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) | `[x]` |  |
 | 3b.4.11 | threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) | `[x]` | Haiku green: 256 tests, stylelint/eslint/tsc clean |
 | 3b.4.12 | composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) | `[x]` |  |
@@ -349,10 +349,10 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.4.24 | login, signup, MFA  (+ inputs on pages without .app__body still Bootstrap-styled: login, signup, error) | `[ ]` |  |
 | 3b.4.25 | auth chrome + error page | `[ ]` |  |
 | 3b.4.26 | emoji picker | `[.]` | edge tests running |
-| 3b.4.27 | search + files (+ global header search box: 32, radius 4, 14px) | `[.]` | fix round 1 in (header search on header-text family; dead .messages-or-files rule removed); edge tests queued |
+| 3b.4.27 | search + files (+ global header search box: 32, radius 4, 14px) | `[.]` | fix round 1 in; edge tests running |
 | 3b.4.28 | toasts | `[x]` | Haiku green: 470 tests (toast_wrapper IST baseline ignored), stylelint/eslint/tsc clean |
 | 3b.4.29 | banners | `[.]` | edge 74; fix round 2: AA contrast (warning text, success fill tokens), new_channel_modal 40px offset |
-| 3b.4.30 | loader colours | `[ ]` |  |
+| 3b.4.30 | loader colours | `[.]` | dev |
 | 3b.4.31-34 | email templates, 4 groups | `[x]` |  |
 | 3b.4.35 | channel switcher + browse channels | `[ ]` |  |
 | 3b.4.36 | profile popover + channel members RHS | `[ ]` |  |
