@@ -488,3 +488,18 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - The 24 tracker label colours are restated from Huly's palette under our own names. They are declared as literal `#rrggbb` in one theme-independent block, and the picker stores the resolved hex, so the server contract is unchanged.
   - Derived button states use fixed hexes for built-in themes and `color-mix` only for custom ones, because the browser targets predate `color-mix`.
   - Unthemed pages follow `prefers-color-scheme`.
+
+## ADR-057: Independence from Mattermost and Huly (2026-12-16, user)
+- **Status:** Accepted. Plan: `docs/plans/phase-4-independence.md`.
+- **Decision:**
+  - The shipped product makes no runtime calls to Mattermost-run or Huly-run services.
+  - Pinned open-source libraries from public registries are allowed.
+  - We fork only:
+    - git-sourced dependencies
+    - code we modify
+    - services we must run ourselves
+- **Organization:** the GitHub org is `sticky-pigeon` (user creates it in the web UI). Repos are `sticky-pigeon`, `sticky-pigeon-desktop` and `sticky-pigeon-mobile`. Library forks are fresh imports, with no "mattermost" in their names.
+- **Domain:** none yet; GitHub URLs stand in.
+- **Mobile push:** not in v1. Revisit with our own push proxy later; the user wants a reminder.
+- **Enterprise code:** `server/enterprise/` is deleted in the org repo and never linked.
+- **Detailed decisions** (`server/public` path kept with a replace, npm scope rename deferred, no Mattermost prepackaged plugins, no FIPS): recorded in plan §2 and §9.
