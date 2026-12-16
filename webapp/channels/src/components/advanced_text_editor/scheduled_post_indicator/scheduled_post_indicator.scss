@@ -6,8 +6,8 @@
     flex-wrap: wrap;
     align-items: end;
     padding: 8px 24px;
-    color: rgba(var(--center-channel-color-rgb), 0.75);
-    font-size: 12px;
+    color: var(--sp-text-secondary); // ADR-053
+    font-size: var(--sp-font-size-12); // ADR-053
     gap: 5px;
 
     i.icon {

@@ -11,12 +11,12 @@
         justify-content: center;
         padding: 4px;
         border: none;
-        border-radius: 4px;
+        border-radius: var(--sp-radius-4); // ADR-053
         background: transparent;
-        color: rgba(var(--center-channel-color-rgb), 0.56);
+        color: var(--sp-text-tertiary); // ADR-053
         cursor: pointer;
         opacity: 0;
-        transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        transition: opacity var(--sp-duration) var(--sp-ease), background-color var(--sp-duration) var(--sp-ease), color var(--sp-duration) var(--sp-ease); // ADR-053
 
         svg {
             display: block;
@@ -29,11 +29,11 @@
     }
 
     &__close:hover {
-        background: rgba(var(--center-channel-color-rgb), 0.08);
-        color: rgba(var(--center-channel-color-rgb), 0.72);
+        background: var(--sp-ghost-hover); // ADR-053
+        color: var(--sp-text-secondary); // ADR-053
     }
 
     &__close:active {
-        background: rgba(var(--center-channel-color-rgb), 0.16);
+        background: rgba(var(--sp-text-base-rgb), 0.16); // ADR-053
     }
 }

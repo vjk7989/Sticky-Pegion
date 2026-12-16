@@ -13,9 +13,10 @@
     .priorityLabelsAcknowledgements {
         display: flex;
         align-items: center;
-        color: var(--online-indicator);
-        font-size: 11px;
-        font-weight: 600;
+        border-radius: var(--sp-radius-4); // ADR-053
+        color: var(--sp-online); // ADR-053
+        font-size: var(--sp-font-size-11); // ADR-053
+        font-weight: var(--sp-font-weight-600); // ADR-053
         line-height: 16px;
     }
 
@@ -24,7 +25,7 @@
         align-items: center;
         justify-content: center;
         margin-top: -1px;
-        color: rgb(var(--center-channel-color));
+        color: rgb(var(--sp-text-base-rgb)); // ADR-053
         font-size: 17px;
         opacity: 0.73;
         visibility: hidden;
@@ -34,21 +35,22 @@
         font-size: 14px;
 
         &.icon-bell-ring-outline {
-            color: var(--dnd-indicator);
+            color: var(--sp-dnd); // ADR-053
         }
 
         &.icon-check-circle-outline {
-            color: var(--online-indicator);
+            color: var(--sp-online); // ADR-053
 
             &.hasError {
-                color: var(--dnd-indicator);
+                color: var(--sp-dnd); // ADR-053
             }
         }
     }
 
     .priorityLabelsError {
-        color: var(--dnd-indicator);
-        font-size: 11px;
-        font-weight: 600;
+        border-radius: var(--sp-radius-4); // ADR-053
+        color: var(--sp-dnd); // ADR-053
+        font-size: var(--sp-font-size-11); // ADR-053
+        font-weight: var(--sp-font-weight-600); // ADR-053
     }
 }
