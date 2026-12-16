@@ -24,7 +24,7 @@ import {applyTheme, applyThemeStyles} from './utils';
 
 const LINK = '#123456';
 const CENTER = '#abcdef';
-const theme = {...Preferences.THEMES.sticky_pigeon_light, type: 'custom', linkColor: LINK, centerChannelColor: CENTER};
+const theme = {...Preferences.THEMES.sticky_pigeon_light, type: 'custom' as const, linkColor: LINK, centerChannelColor: CENTER};
 
 // Whitespace and case are normalised; quotes are not, so the attribute-quote style is checked exactly.
 const squash = (v: string) => v.replace(/\s+/g, '').toLowerCase();

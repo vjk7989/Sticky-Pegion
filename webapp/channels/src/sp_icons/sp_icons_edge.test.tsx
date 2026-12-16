@@ -19,7 +19,7 @@ const FILLED = ['mattermost', 'element-of'];
 const SAMPLE = [...STROKE, ...FILLED];
 
 function renderGlyph(glyph: string, props: Record<string, unknown> = {}) {
-    const Icon = (glyphMap as Record<string, IconComponent>)[glyph];
+    const Icon = (glyphMap as unknown as Record<string, IconComponent>)[glyph];
     const {container} = render(<Icon {...props}/>);
     return container.firstElementChild as SVGSVGElement;
 }

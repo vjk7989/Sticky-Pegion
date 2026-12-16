@@ -4,7 +4,7 @@
 import path from 'node:path';
 
 import postcss from 'postcss';
-import type {AtRule, Rule} from 'postcss';
+import type {AtRule, Node, Rule} from 'postcss';
 
 import {compileScss, declsFor, tokenViolations} from './sp_scss_test_utils';
 import type {Decl} from './sp_scss_test_utils';
@@ -222,7 +222,7 @@ function safeMatches(el: Element, sel: string): boolean {
 // Rules outside at-rules always apply; rules inside @media apply only when every enclosing at-rule is an
 // @media whose params are in `media`.
 function applies(rule: Rule, media: string[]): boolean {
-    for (let p = rule.parent; p; p = p.parent) {
+    for (let p: Node | undefined = rule.parent; p; p = p.parent) {
         const at = p as AtRule;
         if (at.type === 'atrule' && !(at.name === 'media' && media.includes(at.params))) {
             return false;

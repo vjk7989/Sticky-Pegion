@@ -9,7 +9,7 @@ import eslintPlugin from '@mattermost/eslint-plugin';
 
 export default defineConfig([
     ...eslintPlugin.configs.react,
-    globalIgnores(['./dist']),
+    globalIgnores(['./dist', './src/sp_icons/components']),
     {
         plugins: {
             formatjs: formatjsPlugin,

@@ -4,6 +4,7 @@
 import type React from 'react';
 
 import {Preferences} from 'mattermost-redux/constants';
+import type {Theme} from 'mattermost-redux/selectors/entities/preferences';
 
 import Constants, {FileTypes} from './constants';
 import {applyTheme, applyThemeStyles, copyToClipboard, getFileType, getSuggestionBoxAlgn, makeIsEligibleForClick} from './utils';
@@ -525,8 +526,8 @@ describe('Utils.applyTheme code theme', () => {
 
 describe('Utils.applyThemeStyles data-sp-theme', () => {
     const spTheme = () => document.documentElement.dataset.spTheme;
-    const customLight = {...Preferences.THEMES.sticky_pigeon_light, type: 'custom'};
-    const customDark = {...Preferences.THEMES.sticky_pigeon_dark, type: 'custom'};
+    const customLight = {...Preferences.THEMES.sticky_pigeon_light, type: 'custom' as const};
+    const customDark = {...Preferences.THEMES.sticky_pigeon_dark, type: 'custom' as const};
 
     test('built-in themes', () => {
         applyThemeStyles(Preferences.THEMES.sticky_pigeon_dark);
@@ -536,7 +537,7 @@ describe('Utils.applyThemeStyles data-sp-theme', () => {
     });
 
     test('legacy built-in type names map to the preset', () => {
-        applyThemeStyles({...Preferences.THEMES.sticky_pigeon_dark, type: 'Onyx'});
+        applyThemeStyles({...Preferences.THEMES.sticky_pigeon_dark, type: 'Onyx' as Theme['type']});
         expect(spTheme()).toBe('dark');
     });
 

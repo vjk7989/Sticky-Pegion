@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import postcss from 'postcss';
-import type {AtRule, Rule} from 'postcss';
+import type {AtRule, Node, Rule} from 'postcss';
 
 import {compileScss, declsFor, tokenViolations} from './sp_scss_test_utils';
 
@@ -169,7 +169,7 @@ describe('3b.4.14 compiled values per selector', () => {
             expect([p, content[p]]).toEqual([p, paper[p]]);
         }
 
-        const menuItem = {...resolved('menuItem', '.Menu .MenuItem > button'), 'font-size': resolved('menuItem', '.Menu .MenuItem')['font-size']};
+        const menuItem: Record<string, string> = {...resolved('menuItem', '.Menu .MenuItem > button'), 'font-size': resolved('menuItem', '.Menu .MenuItem')['font-size']};
         const sugItem = resolved('suggestion', '.suggestion-list__item');
         for (const p of ['min-height', 'padding', 'border-radius', 'color', 'font-size', 'transition']) {
             expect([p, sugItem[p]]).toEqual([p, menuItem[p]]);
@@ -286,7 +286,7 @@ function safeMatches(el: Element, sel: string): boolean {
 }
 
 function insideAtRule(rule: Rule): boolean {
-    for (let p = rule.parent; p; p = p.parent) {
+    for (let p: Node | undefined = rule.parent; p; p = p.parent) {
         if ((p as AtRule).type === 'atrule') {
             return true;
         }

@@ -152,6 +152,7 @@
 - 3b.3.8 Font Awesome masks [x]
 - check_icu.test.js "cannot read: EACCES" fails on Windows only (chmod ignored); pre-existing, not Phase 3b [ ]
 
+- CI-RED fix: Web App CI red since the icon commits (check-lint: generated sp_icons components; check-types: 8 new test files). No new commits of features until green [.] local tsc 0, eslint 0 errors; pushed, watching CI
 ### 3b.4 Restyle (plan docs/plans/phase-3b-restyle.md, ADR-053..056) [.] plan approved with changes; wave 1 running
 - 3b.4.0 SCSS test helper [x]
 - 3b.4.1 token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) [x]
@@ -160,9 +161,10 @@
 - 3b.4.4 left sidebar [.] built (1349 pass); edge tests running
 - 3b.4.5 shell surfaces + cards [ ]
 - 3b.4.6 channel header [x]
-- 3b.4.7 channel intro + mobile navbar [.] built; fix round 1 (ghost hover only on non-primary intro buttons)
+- 3b.4.7 channel intro + mobile navbar [.] fix round 2 in (tile rule); edge tests running
 - 3b.4.8 post rows [x]
-- 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) [ ]
+- 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) [.] built (1649 pass); edge tests running
+- 3b.4.9b date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator [ ]
 - 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [ ]
 - 3b.4.11 threads list [ ]
 - 3b.4.12 composer box [ ]
@@ -170,7 +172,7 @@
 - 3b.4.14 menus + autocomplete [x]
 - 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
 - 3b.4.15 popovers + tooltips [x]
-- 3b.4.16 base modals [.] built; fix round 1 (header right padding reserve for close button)
+- 3b.4.16 base modals [.] fix round 2 in (overlay on base .modal-backdrop); 5 old-structure test assertions to update (queued, Opus cap)
 - 3b.4.17 settings + confirm modals [ ]
 - 3b.4.18 buttons [ ]
 - 3b.4.19 inputs + forms [ ]

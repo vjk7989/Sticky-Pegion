@@ -83,12 +83,12 @@ describe('data-sp-theme edge cases', () => {
         });
 
         test('empty type on dark preset colours is custom-dark', () => {
-            applyThemeStyles({...darkPreset, type: ''});
+            applyThemeStyles({...darkPreset, type: '' as unknown as Theme['type']});
             expect(spTheme()).toBe('custom-dark');
         });
 
         test('exact display name "Sticky Pigeon Dark" is built-in', () => {
-            applyThemeStyles({...darkPreset, type: 'Sticky Pigeon Dark'});
+            applyThemeStyles({...darkPreset, type: 'Sticky Pigeon Dark' as Theme['type']});
             expect(spTheme()).toBe('dark');
         });
 
@@ -99,22 +99,22 @@ describe('data-sp-theme edge cases', () => {
             'Sticky Pigeon Dark ',
             'sticky_pigeon_dark',
         ])('type %p (case, spaces or key form) is not matched and is custom-dark', (type) => {
-            applyThemeStyles({...darkPreset, type});
+            applyThemeStyles({...darkPreset, type: type as Theme['type']});
             expect(spTheme()).toBe('custom-dark');
         });
 
         test.each(['Mattermost', 'Organization', 'Denim', 'Sapphire', 'Quartz'])('legacy light name %p is built-in light', (type) => {
-            applyThemeStyles({...lightPreset, type});
+            applyThemeStyles({...lightPreset, type: type as Theme['type']});
             expect(spTheme()).toBe('light');
         });
 
         test.each(['Mattermost Dark', 'Windows Dark', 'Indigo', 'Onyx'])('legacy dark name %p is built-in dark', (type) => {
-            applyThemeStyles({...darkPreset, type});
+            applyThemeStyles({...darkPreset, type: type as Theme['type']});
             expect(spTheme()).toBe('dark');
         });
 
         test.each(['Solarized', 'Slack', 'Github', 'onyx'])('unknown legacy name %p is custom', (type) => {
-            applyThemeStyles({...darkPreset, type});
+            applyThemeStyles({...darkPreset, type: type as Theme['type']});
             expect(spTheme()).toBe('custom-dark');
         });
     });

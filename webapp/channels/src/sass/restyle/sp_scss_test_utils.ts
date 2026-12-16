@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import postcss from 'postcss';
-import type {AtRule, Rule} from 'postcss';
+import type {AtRule, Node, Rule} from 'postcss';
 
 // Helpers for the 3b.4 restyle tests: compile an scss file, pick the declarations of one selector and check
 // them against the token-use rule (ADR-053, docs/plans/phase-3b-restyle.md §1 as amended by §8.9).
@@ -33,7 +33,7 @@ export function compileScss(file: string): string {
 }
 
 function insideAtRule(rule: Rule): boolean {
-    for (let p = rule.parent; p; p = p.parent) {
+    for (let p: Node | undefined = rule.parent; p; p = p.parent) {
         if ((p as AtRule).type === 'atrule') {
             return true;
         }
