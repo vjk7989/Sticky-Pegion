@@ -17,10 +17,15 @@
     .footer-link {
         @include mixins.link;
 
-        color: rgba(var(--center-channel-color-rgb), 0.75);
-        font-size: 11px;
+        color: var(--sp-text-tertiary); // ADR-053
+        font-size: var(--sp-font-size-12); // ADR-053
         font-weight: 400;
         line-height: 16px;
+        transition: color var(--sp-duration) var(--sp-ease); // ADR-053
+
+        &:hover {
+            color: var(--sp-text-secondary); // ADR-053
+        }
 
         &:not(:last-child) {
             margin-right: 24px;
@@ -29,8 +34,8 @@
 
     .footer-copyright {
         margin-right: 24px;
-        color: rgba(var(--center-channel-color-rgb), 0.75);
-        font-size: 11px;
+        color: var(--sp-text-tertiary); // ADR-053
+        font-size: var(--sp-font-size-12); // ADR-053
         line-height: 16px;
     }
 }

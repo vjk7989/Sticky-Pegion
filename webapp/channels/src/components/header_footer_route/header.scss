@@ -11,6 +11,7 @@
     min-height: 100px;
     align-self: center;
     padding: 0 40px;
+    background: transparent; // ADR-053
 
     .header-main {
         display: flex;
@@ -24,7 +25,7 @@
             @include mixins.link;
 
             display: flex;
-            color: rgba(var(--center-channel-color-rgb), 0.75);
+            color: var(--sp-text-secondary); // ADR-053
             font-family: 'Metropolis';
             font-size: 20px;
             font-weight: 500;
@@ -43,7 +44,7 @@
 
             svg {
                 width: 170px;
-                fill: var(--center-channel-color);
+                fill: var(--sp-text-caption); // ADR-053
             }
 
             img {
@@ -57,10 +58,10 @@
                 display: flex;
                 align-self: center;
                 padding: 2px 6px;
-                border-radius: var(--radius-s);
+                border-radius: var(--sp-radius-4); // ADR-053
                 margin-left: 12px;
-                background: rgba(var(--center-channel-color-rgb), 0.08);
-                color: rgba(var(--center-channel-color-rgb), 0.75);
+                background: var(--sp-hover); // ADR-053
+                color: var(--sp-text-secondary); // ADR-053
                 font-family: var(--sp-font-sans);
                 font-size: 10px;
                 font-weight: 600;

@@ -8,10 +8,17 @@
     @include mixins.button-medium;
 
     min-width: 136px;
+    height: var(--sp-control-height-40); // ADR-053
     flex: 1 1 0%;
-    border-color: rgba(var(--center-channel-color-rgb), 0.16);
-    color: rgba(var(--center-channel-color-rgb), 0.75);
+    border: 1px solid var(--sp-border); // ADR-053
+    border-radius: var(--sp-radius-4); // ADR-053
+    color: var(--sp-text-caption); // ADR-053
     text-decoration: none;
+    transition: background-color var(--sp-duration) var(--sp-ease); // ADR-053
+
+    &:hover {
+        background: var(--sp-hover); // ADR-053
+    }
 
     &.direction-column {
         flex: 1 0 auto;
