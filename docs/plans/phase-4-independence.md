@@ -199,3 +199,65 @@ Licences: keep LICENSE and NOTICE (AGPL for the server, Apache for the rest). Ev
 - **D7:** **no mobile push in v1.** The user asked to be reminded to add it later. P4.2.3 (`sp-push-proxy`) is deferred and tracked in `todo.md`.
 - **Q5/D8:** delete `server/enterprise/` in the org repo, and keep a CI gate that it is never linked.
 - **Recommendations accepted by default** (no objection raised): D3, D4, D5, D6, D9, D11.
+
+## 10. Review changes (independent Opus review, 2026-12-16; these override everything above)
+1. **ADR-057 already settles D1, D2, D7 and D8.**
+   - Dropped: P4.2.3, the push-proxy ADR, and Q1, Q2 and Q5.
+   - ADR candidates are renumbered from ADR-058.
+2. **D8 (delete `server/enterprise`) becomes task P4.1.10.** It must remove or replace every place that links to it:
+   - `server/cmd/mattermost/main.go:16` (an untagged import)
+   - `cmd/mmctl/commands/enterprise.go:21`
+   - `channels/app/metrics_test.go:12`
+   - `compliance_export_e2e_test.go:20`
+   - `release.mk:222`
+   - `LICENSE.enterprise`
+
+   Then delete the directory.
+3. **Source-available code is linked by default today.** When `BUILD_NUMBER` is unset, `server/Makefile:31-33,97-98` defaults it to `dev` and adds the `sourceavailable` tag. P4.1.7 removes that default. Every `go list -deps` check also runs with `-tags 'sourceavailable production'`.
+4. **Fix the P4.1.1 verify command.** It must ignore `.md` text links. It also covers:
+   - `docker-compose-generator/main.go:55`
+   - `docker-preview/Dockerfile:22`
+   - `local-test-env.sh:35`
+   - `scripts/diff-config.sh:19`
+   - `server/Makefile:262`
+
+   Removing wait-for-dep affects three workflows: `fork-verify.yml:46`, `mmctl-test-template.yml:89` and `server-test-template.yml:165`. P4.1.1 therefore moves to Dev A, after 4.1. `podman build` has to be spelled out in full: tarball step, context and `-f`.
+5. **Verify commands use failing forms.**
+   - "Finds nothing" checks use `! grep -q …` or `test -z "$(…)"`.
+   - Each names its working directory and the Node or Go PATH prefix.
+   - P4.6.3 requires `gh run list -w independence.yml -L1 --json conclusion -q '.[0].conclusion'` to return `success`.
+6. **Stage 3 scope is larger than first counted.** It is ~1,259 files (the earlier figures were line counts). It also covers:
+   - `apperror_baseline.txt`
+   - 9 `.mockery.yaml` files
+   - the layer-generator templates
+   - `server/Makefile:52,457`
+   - `server-test-template.yml`
+   - `shard-split.js`, its test and its testdata
+   - `.cursor/scripts/super-env.sh`
+   - `tools/mattermost-govet`: `util.go:14`, `appErrorReturn.go:45`, the rawSql test, and **moving the testdata directory**
+
+   The acceptance criteria add `gofmt -w` on changed files, then empty `gofmt -l` and `make vet`.
+7. **Whether Stage 3 happens is a user decision.** `server/v8` is the main module and is never fetched, so renaming it removes no service dependency. `server/public` and `@mattermost/*` names stay either way. Ask the user whether to rename (ADR) or defer it together with D5.
+8. **Egress and git dependencies the first pass missed:**
+   - Desktop:
+     - `constants.ts:46` (community.mattermost.com ping)
+     - Sentry is on by default (the DSN comes from a build env var), so the gate must keep the DSN empty
+     - `buildConfig.ts:39-42` (store IDs, releases, docs)
+     - `electron-builder.ts:205-208` (Mattermost's Azure signing profile and publisher)
+
+     These go into P4.1.8 and P4.5.6.
+   - The main repo has a `.gitmodules` submodule, `docs/vendor/mattermost-plugin-agents`. Remove it (P4.1.11).
+   - `api/playbooks/extract.js:30` fetches from mattermost GitHub. Fix or drop it in P4.4.1.
+   - The E2E default images are Mattermost's enterprise edition: `default_images.ts:6`, `.e2erc:88`, `server.generate.sh`, `resolve_upgrade_matrix.mjs:18`, plus fixtures from `raw.githubusercontent.com/mattermost`. New task P4.1.12 points them at our image, or drops what the kept workflows don't use.
+   - The MHPNS constants in `push_notification.go:34-41` and `server/i18n/en.json`: remove them in P4.1.3 or allowlist them with reasons.
+   - P4.2.1 covers both `package.json` files that pull react-bootstrap from git, and switches the lockfile from `git+ssh` to https.
+9. **Licence obligations (new task P4.1.13):**
+   - Ship `LICENSE.txt` instead of `MIT-COMPILED-LICENSE.md` (`release.mk:225`). The MIT grant applies only to Mattermost-built binaries.
+   - Add an AGPL §13 source offer in About: a link to the exact release tag.
+   - Keep the Mattermost attribution in `NOTICE.txt`.
+10. **Trademark remnants in built artifacts** need a user decision: binary, dist and tarball names, CLI help, and the desktop publisher. The `LICENSE.txt` trademark section requires approval to use "Mattermost". Either add a built-artifact branding check, or defer it in an ADR.
+11. **Server CI.** Keep a minimal server workflow on master: build, vet, and the test subset. It becomes a required check alongside webapp-ci and independence (P4.5.5).
+12. **User-only steps.**
+    - Making the GHCR package public is a USER step, since no API is confirmed.
+    - P4.5.6 adds the Apple and Azure signing accounts.
+    - Mobile Firebase is covered by mobile W1, which P4.2.2 and P4.4.5 now depend on.
