@@ -510,3 +510,10 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 - **Go module path:** rename to `github.com/stickypigeon/sticky-pigeon/server` **after the 3b restyle** (Stage 3). `server/public` keeps its import path, with an in-repo `replace`. The npm scope rename is deferred.
 - **Trademark:** rename the Mattermost mark in shipped artifacts **now**. This covers the server binary, dist and tarball names, CLI help, and the desktop publisher. A built-artifact branding check is added to the independence gate.
 - **Gate (user, 2026-12-16):** nothing is pushed or transferred to the `stickypigeon` org until the application is completely built, working and verified. Work continues on the current `vjk7989/*` repos. Stage 5 (transfer, forks, rulesets) runs only after the final verification and the user's go-ahead.
+
+## ADR-059: todo.md as a GSD board; only the test runner marks done (2026-12-16, user)
+- **Status:** Accepted.
+- **Decision:** `todo.md` becomes a GSD-style board: a kanban summary on top, then one table per phase (ID | Task | Status | Note). The `[ ]`/`[.]`/`[x]` markers stay in the Status column.
+- **Who marks done:** a row reaches `[x]` only when the Haiku test runner's final run is green and the orchestrator has accepted the result. The runner writes the marker and the test counts; developers and test writers never set it.
+- **Process change:** every Haiku commit-check brief names the row to mark on green.
+- **Also updated:** CLAUDE.md rule 7.

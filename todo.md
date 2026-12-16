@@ -1,211 +1,383 @@
-# todo
+# todo — GSD board
 
+How this file works (ADR-052 GSD loop):
+- Each row is one task or sub-task, and moves through **Discuss → Plan → Execute (Sonnet dev) → Test (Opus writer, Haiku runner) → Ship**.
+- **Status** column: `[ ]` backlog · `[.]` in progress (the Note says the stage, for example "dev", "edge tests", "fix round 1", "Haiku run") · `[x]` done.
+- **Only the Haiku test runner sets `[x]`**, and only after the final run is green and the orchestrator has accepted it (no open findings). Developers and test writers never set `[x]`. The orchestrator moves rows to `[.]`, writes the stage note, and commits.
+- Markers stay inside the Status column so the session hook still finds them.
+
+## Board (kanban)
+
+| Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
+|---|---|---|---|---|
+| 3b.4.2 app bar 68px · 3b.4.9b separators · 3b.4.11 threads list · 3b.4.13 composer extras · 3b.4.14b–17 overlays · 3b.4.20 console vars · 3b.4.22 console body · 3b.4.24–30 auth, emoji, search, toasts, banners, loader · 3b.4.35–37 switcher, profile, settings · 3b.5.x workbench · Phase 4 Stage 1 | — | 3b.4.19 inputs + forms · 3b.4.21 console sidebar · 3b.4.5 shell cards (queued) | — | 3b.4.0 · 4.1 · 4.3 · 4.4 · 4.6 · 4.7 · 4.8 · 4.9 · 4.10 · 4.12 · 4.14 · 4.14b · 4.15 · 4.16 · 4.18 · 4.23 · 4.31–34 (and all of 3b.1–3b.3) |
+
+Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
-- Index codebase in code graph (project `G-saas-run-mattermost`) [x]
-- Write codebase map `docs/codebase-map/` (README, server, webapp, tooling) [x]
-- Write deterministic work rules in `CLAUDE.md` [x]
-- Create todo / ADR / hand-off docs [x]
-- Wipe git history, init fresh repo, single initial commit [x]
-- Create public GitHub repo `vjk7989/Sticky-Pegion` and push `master` [x]
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+|  | Index codebase in code graph (project `G-saas-run-mattermost`) | `[x]` |  |
+|  | Write codebase map `docs/codebase-map/` (README, server, webapp, tooling) | `[x]` |  |
+|  | Write deterministic work rules in `CLAUDE.md` | `[x]` |  |
+|  | Create todo / ADR / hand-off docs | `[x]` |  |
+|  | Wipe git history, init fresh repo, single initial commit | `[x]` |  |
+|  | Create public GitHub repo `vjk7989/Sticky-Pegion` and push `master` | `[x]` |  |
 
 ## Phase 1: surface rebrand to "Sticky Pigeon" (plan: docs/plans/phase-1-surface-rebrand.md)
-- Record brand/theme/links/i18n decisions (ADR-004..008) [x]
-- Copy logo source art into `branding/source/` [x]
-- Install toolchain: Go 1.27.5, make 4.4.1, Node 24.11.1 + npm 11.6.2 (nvm path) [x]
-- Containers: Podman 6.2.1 machine instead of Docker Desktop (Kiri distro present but stopped) [x]
-- Plan Phase 1 tasks/sub-tasks (lean-planner) [x]
-- Wave 0
-  - T0 setup + baselines (go build -p=2 green 233s, tsc 0 errors, theme jest 98/98) [x]
-    - T0.1 Fix Windows path bug in `platform/shared/build/parcel-namer-shared.ts` [x]
-    - T0.2 Edge-case tests for the namer: 23 cases, mutation-checked [x]
-    - T0.3 Run tests + full postinstall: green [x]
-  - I0a Remove non-English-catalog rule from 5 AGENTS files [x]
-  - A1 `branding/build_assets.py` + favicons/logos (35 tests green) [x]
-- Wave 1
-  - I1 `branding/rebrand_text.py` + locale/server catalogs + glossary (73 tests, 1 fix round, 0 new i18n errors) [x]
-  - S1 Server phone-home defaults off, SiteName, `model.ProductLinkBase` (CI green vs master, 3 fix rounds) [x]
-  - L0 `branding/rebrand_links.py` (257 selftests + 99 tests, 1 fix round) [x]
-  - TH1 Theme core (2 Sticky Pigeon themes, legacy map) [x]
-- Wave 2
-  - I2 defaultMessage sweep + en.json extract (115 py + 664 jest tests, tsc 0, 1 fix round) [x]
-  - LGO Go link sweep (20 files; CI branch job green) [x]
-  - F1 Fonts DM Sans + Space Mono (31 tests, 1 fix round: template fonts) [x]
-  - TH2a Theme consumers [x]
-- Wave 3
-  - WLIT Non-i18n brand literals (explorer map: KEEP UA detection, legacy theme types, plugin/legal names, dev log text) [x]
-    - WLIT-1 about_build_modal(+cloud), enterprise/team/starter edition panels (127 tests) [x]
-    - WLIT-2 SiteName fallbacks: switch_product_about, product_branding, admin_navbar_dropdown, signup, create_team (183 tests, 1 fix round: empty SiteName) [x]
-    - WLIT-3 password_reset_send_link, password_reset_form, site_name_and_description, admin_definition_ldap_wizard, help/formatting (40 tests, 1 fix round) [x]
-    - WLIT-4 browser_info.ts, report_a_problem.ts, header_footer_template.tsx (+ tests) (74 tests) [x]
-  - S2 Go product-name strings (from S3: channels/app/email/service.go:226-251 getLicenseSkuName/getPrefixedLicenseSkuName/getConfigSiteName 'Mattermost' fallbacks + TrimPrefix; email_test.go:53-90) + mfa issuer (CI green, 1 fix round) [x]
-  - A2 Logo React components [x]
-    - A2-a widgets/icons/mattermost_logo.tsx → img of square mark (+6 scss rules svg→svg,img) (158 tests, 1 fix round: scss) [x]
-    - A2-b logo_dark_blue_svg.tsx → img of wordmark (theme-aware on global header) + header_footer_route/header.tsx (141 tests, 1 fix round) [x]
-    - A2-c linking_landing_page.tsx: logo.svg → png + ' Mattermost' app sentence + SiteName fallback (40 tests) [x]
-  - TH2b Theme picker [x]
-- Wave 4
-  - LTS TS link sweep + `PRODUCT_LINK_BASE` + catalogs (86 files, 57 catalogs; 2 fix rounds) [x]
-  - S3 Email/static templates (5 templates; 14 tests; 1 fix round) [x]
-  - P1 Page title + PWA manifest (19 tests) [x]
-  - TH2c Remaining theme tests; lane: 395 tests green, tsc 0, 1 fix round (contrast) [x]
-- Wave 5
-  - THadm Admin default-theme options + locale strings (356 tests, 1 fix round) [x]
-  - TH3 Server allowed-theme validation (config/themes.go accepts sticky_pigeon_* keys; en.json error text) (CI green, 1 fix round) [x]
-  - I0b Remaining docs + drop i18n CI locale guard [x]
-    - I0b-1 CI guard: check_changes.mjs + tests + workflow comment + tooling.md (90 tests; 1 Windows-only EPERM baseline) [x]
-    - I0b-2 Docs (6 files + 21-test doc check, 2 fix rounds) [x]
-- Wave 6
-  - F2 Font-family sweep (77 files, 98 tests) [x]
-  - TH5 Playwright + Cypress theme names (static review; not browser-run) [x]
-- Cross-repo (from desktop/mobile plans)
-  - X1 Webapp SSO hand-off scheme → `stickypigeon:` (`desktop_auth_token.tsx:84-86`) (CI green) [x]
-  - SV1 Server default `AppCustomURLSchemes` adds `stickypigeonauth://` first (`config.go:349-350`) (CI green) [x]
-  - SV2 Webapp open-in-app scheme `linking_landing_page.tsx:77` → `stickypigeon` (CI green) [x]
-  - Note: I1's `rebrand_text.py` must accept explicit paths + flat `{id: string}` catalogs (mobile reuses it) [x]
-- Upstream bug noticed (not ours): `server/channels/utils/api.go:138` RenderMobileError looks up `u.Scheme` in a list whose entries end in `://`, so it never matches (mobile error page always links to SiteURL) [ ]
-- Final gate (webapp check-types/lint/test, i18n verify, server build/tests, glossary): Web App CI green on master; i18n icu/glossary/server verify 0 new errors vs afd460b1; branding 326 tests; fork-verify branch job green [x]
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+|  | Record brand/theme/links/i18n decisions (ADR-004..008) | `[x]` |  |
+|  | Copy logo source art into `branding/source/` | `[x]` |  |
+|  | Install toolchain: Go 1.27.5, make 4.4.1, Node 24.11.1 + npm 11.6.2 (nvm path) | `[x]` |  |
+|  | Containers: Podman 6.2.1 machine instead of Docker Desktop (Kiri distro present but stopped) | `[x]` |  |
+|  | Plan Phase 1 tasks/sub-tasks (lean-planner) | `[x]` |  |
+|  | Wave 0 | `—` |  |
+| T0 | setup + baselines (go build -p=2 green 233s, tsc 0 errors, theme jest 98/98) | `[x]` |  |
+| T0.1 | Fix Windows path bug in `platform/shared/build/parcel-namer-shared.ts` | `[x]` |  |
+| T0.2 | Edge-case tests for the namer: 23 cases, mutation-checked | `[x]` |  |
+| T0.3 | Run tests + full postinstall: green | `[x]` |  |
+| I0a | Remove non-English-catalog rule from 5 AGENTS files | `[x]` |  |
+| A1 | `branding/build_assets.py` + favicons/logos (35 tests green) | `[x]` |  |
+|  | Wave 1 | `—` |  |
+| I1 | `branding/rebrand_text.py` + locale/server catalogs + glossary (73 tests, 1 fix round, 0 new i18n errors) | `[x]` |  |
+| S1 | Server phone-home defaults off, SiteName, `model.ProductLinkBase` (CI green vs master, 3 fix rounds) | `[x]` |  |
+| L0 | `branding/rebrand_links.py` (257 selftests + 99 tests, 1 fix round) | `[x]` |  |
+| TH1 | Theme core (2 Sticky Pigeon themes, legacy map) | `[x]` |  |
+|  | Wave 2 | `—` |  |
+| I2 | defaultMessage sweep + en.json extract (115 py + 664 jest tests, tsc 0, 1 fix round) | `[x]` |  |
+|  | LGO Go link sweep (20 files; CI branch job green) | `[x]` |  |
+| F1 | Fonts DM Sans + Space Mono (31 tests, 1 fix round: template fonts) | `[x]` |  |
+| TH2a | Theme consumers | `[x]` |  |
+|  | Wave 3 | `—` |  |
+|  | WLIT Non-i18n brand literals (explorer map: KEEP UA detection, legacy theme types, plugin/legal names, dev log text) | `[x]` |  |
+|  | WLIT-1 about_build_modal(+cloud), enterprise/team/starter edition panels (127 tests) | `[x]` |  |
+|  | WLIT-2 SiteName fallbacks: switch_product_about, product_branding, admin_navbar_dropdown, signup, create_team (183 tests, 1 fix round: empty SiteName) | `[x]` |  |
+|  | WLIT-3 password_reset_send_link, password_reset_form, site_name_and_description, admin_definition_ldap_wizard, help/formatting (40 tests, 1 fix round) | `[x]` |  |
+|  | WLIT-4 browser_info.ts, report_a_problem.ts, header_footer_template.tsx (+ tests) (74 tests) | `[x]` |  |
+| S2 | Go product-name strings (from S3: channels/app/email/service.go:226-251 getLicenseSkuName/getPrefixedLicenseSkuName/getConfigSiteName 'Mattermost' fallbacks + TrimPrefix; email_test.go:53-90) + mfa issuer (CI green, 1 fix round) | `[x]` |  |
+| A2 | Logo React components | `[x]` |  |
+| A2-a | widgets/icons/mattermost_logo.tsx → img of square mark (+6 scss rules svg→svg,img) (158 tests, 1 fix round: scss) | `[x]` |  |
+| A2-b | logo_dark_blue_svg.tsx → img of wordmark (theme-aware on global header) + header_footer_route/header.tsx (141 tests, 1 fix round) | `[x]` |  |
+| A2-c | linking_landing_page.tsx: logo.svg → png + ' Mattermost' app sentence + SiteName fallback (40 tests) | `[x]` |  |
+| TH2b | Theme picker | `[x]` |  |
+|  | Wave 4 | `—` |  |
+|  | LTS TS link sweep + `PRODUCT_LINK_BASE` + catalogs (86 files, 57 catalogs; 2 fix rounds) | `[x]` |  |
+| S3 | Email/static templates (5 templates; 14 tests; 1 fix round) | `[x]` |  |
+| P1 | Page title + PWA manifest (19 tests) | `[x]` |  |
+| TH2c | Remaining theme tests; lane: 395 tests green, tsc 0, 1 fix round (contrast) | `[x]` |  |
+|  | Wave 5 | `—` |  |
+|  | THadm Admin default-theme options + locale strings (356 tests, 1 fix round) | `[x]` |  |
+| TH3 | Server allowed-theme validation (config/themes.go accepts sticky_pigeon_* keys; en.json error text) (CI green, 1 fix round) | `[x]` |  |
+| I0b | Remaining docs + drop i18n CI locale guard | `[x]` |  |
+| I0b-1 | CI guard: check_changes.mjs + tests + workflow comment + tooling.md (90 tests; 1 Windows-only EPERM baseline) | `[x]` |  |
+| I0b-2 | Docs (6 files + 21-test doc check, 2 fix rounds) | `[x]` |  |
+|  | Wave 6 | `—` |  |
+| F2 | Font-family sweep (77 files, 98 tests) | `[x]` |  |
+| TH5 | Playwright + Cypress theme names (static review; not browser-run) | `[x]` |  |
+|  | Cross-repo (from desktop/mobile plans) | `—` |  |
+| X1 | Webapp SSO hand-off scheme → `stickypigeon:` (`desktop_auth_token.tsx:84-86`) (CI green) | `[x]` |  |
+| SV1 | Server default `AppCustomURLSchemes` adds `stickypigeonauth://` first (`config.go:349-350`) (CI green) | `[x]` |  |
+| SV2 | Webapp open-in-app scheme `linking_landing_page.tsx:77` → `stickypigeon` (CI green) | `[x]` |  |
+|  | Note: I1's `rebrand_text.py` must accept explicit paths + flat `{id: string}` catalogs (mobile reuses it) | `[x]` |  |
+|  | Upstream bug noticed (not ours): `server/channels/utils/api.go:138` RenderMobileError looks up `u.Scheme` in a list whose entries end in `://`, so it never matches (mobile error page always links to SiteURL) | `[ ]` |  |
+|  | Final gate (webapp check-types/lint/test, i18n verify, server build/tests, glossary): Web App CI green on master; i18n icu/glossary/server verify 0 new errors vs afd460b1; branding 326 tests; fork-verify branch job green | `[x]` |  |
 
 ## Desktop: Rust/Tauri rewrite (repo `G:\saas-run\desktop` → vjk7989/Sticky-Pegion-Desktop)
-- Clone, fresh history, push (ADR-010) [x]
-- Feature inventory of Electron app → `docs/port-inventory.md` [x]
-- Plan Rust port → `docs/plans/rust-port.md`, ADR-011 [x]
-- W0 scaffolding: W0.1 toolchain [ ] · W0.2 move Electron → legacy-electron/ [ ] · W0.3 icons [ ] · W0.4 workspace [ ] · C6 dto [ ] · W0.5 Leptos shell [ ] · W0.6 Tauri shell [ ]
-- W1 spikes + core: SP1 multi-webview [ ] · SP2 remote IPC [ ] · SP3 toast [ ] · C1 config [ ] · C2 server [ ] · C5 unread/ua/downloads [ ] · C3 deeplink/nav [ ] · C4 desktop_api [ ] · U0 UI skeleton [ ]
-- W2: S1 shim + contract test [ ] · T0 app skeleton/state [ ]
-- W3: T1 views [ ] · T2 commands/probe [ ] · T3 ipc [ ] · T4 notify [ ] · T5 tray [ ] · T6 deeplink [ ] · T7 downloads [ ] · U1 tabbar [ ] · U2 server form [ ] · U3 status [ ] · U4 downloads UI [ ] · U5 settings [ ]
-- W4: P1 NSIS installer [ ] · P2 smoke script [ ] · L1 delete legacy (after user MVP sign-off) [ ]
-- Blocked on: disk space (needs ~5-7 GB on G:), RAM (server/webapp jobs first)
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+|  | Clone, fresh history, push (ADR-010) | `[x]` |  |
+|  | Feature inventory of Electron app → `docs/port-inventory.md` | `[x]` |  |
+|  | Plan Rust port → `docs/plans/rust-port.md`, ADR-011 | `[x]` |  |
+| W0.1 | toolchain | `[ ]` | W0 scaffolding |
+| W0.2 | move Electron → legacy-electron/ | `[ ]` | W0 scaffolding |
+| W0.3 | icons | `[ ]` | W0 scaffolding |
+| W0.4 | workspace | `[ ]` | W0 scaffolding |
+| C6 | dto | `[ ]` | W0 scaffolding |
+| W0.5 | Leptos shell | `[ ]` | W0 scaffolding |
+| W0.6 | Tauri shell | `[ ]` | W0 scaffolding |
+| SP1 | multi-webview | `[ ]` | W1 spikes + core |
+| SP2 | remote IPC | `[ ]` | W1 spikes + core |
+| SP3 | toast | `[ ]` | W1 spikes + core |
+| C1 | config | `[ ]` | W1 spikes + core |
+| C2 | server | `[ ]` | W1 spikes + core |
+| C5 | unread/ua/downloads | `[ ]` | W1 spikes + core |
+| C3 | deeplink/nav | `[ ]` | W1 spikes + core |
+| C4 | desktop_api | `[ ]` | W1 spikes + core |
+| U0 | UI skeleton | `[ ]` | W1 spikes + core |
+| S1 | shim + contract test | `[ ]` | W2 |
+| T0 | app skeleton/state | `[ ]` | W2 |
+| T1 | views | `[ ]` | W3 |
+| T2 | commands/probe | `[ ]` | W3 |
+| T3 | ipc | `[ ]` | W3 |
+| T4 | notify | `[ ]` | W3 |
+| T5 | tray | `[ ]` | W3 |
+| T6 | deeplink | `[ ]` | W3 |
+| T7 | downloads | `[ ]` | W3 |
+| U1 | tabbar | `[ ]` | W3 |
+| U2 | server form | `[ ]` | W3 |
+| U3 | status | `[ ]` | W3 |
+| U4 | downloads UI | `[ ]` | W3 |
+| U5 | settings | `[ ]` | W3 |
+| P1 | NSIS installer | `[ ]` | W4 |
+| P2 | smoke script | `[ ]` | W4 |
+| L1 | delete legacy (after user MVP sign-off) | `[ ]` | W4 |
+|  | Blocked on: disk space (needs ~5-7 GB on G:), RAM (server/webapp jobs first) | `—` |  |
 
 ## Mobile: rebrand + Android build (repo `G:\saas-run\mobile` → vjk7989/Sticky-Pegion-Mobile)
-- Clone, fresh history, push (ADR-010) [x]
-- Rebrand map + Android build prerequisites → `docs/rebrand-map.md` [x]
-- Plan → `docs/plans/rebrand-android.md`, ADR-012 [x]
-- W0: W0.1 LF + longpaths + G: dirs [ ] · W0.2 npm ci [ ] · W0.3 JS baselines [ ] · W0.4 Gradle baseline [ ]
-- W1: MTH1 themes [ ] · MID app id + Firebase placeholder [ ] · MA1 Android art [ ] · MN1 name [ ] · MSCH schemes [ ]
-- W2: MTH2 theme tests [ ] · MI1 catalogs [ ] · MIOS1 iOS ids [ ] · ML1 links [ ]
-- W3: MF1 fonts (optional) [ ] · MI2 defaultMessages [ ] · MLIT literals [ ] · MIOS2 iOS art [ ]
-- W4: MB1 gate + release APK [ ]
-- Blocked on: ≥15 GB free on G:
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+|  | Clone, fresh history, push (ADR-010) | `[x]` |  |
+|  | Rebrand map + Android build prerequisites → `docs/rebrand-map.md` | `[x]` |  |
+|  | Plan → `docs/plans/rebrand-android.md`, ADR-012 | `[x]` |  |
+| W0.1 | LF + longpaths + G: dirs | `[ ]` | W0 |
+| W0.2 | npm ci | `[ ]` | W0 |
+| W0.3 | JS baselines | `[ ]` | W0 |
+| W0.4 | Gradle baseline | `[ ]` | W0 |
+| MTH1 | themes | `[ ]` | W1 |
+|  | MID app id + Firebase placeholder | `[ ]` | W1 |
+| MA1 | Android art | `[ ]` | W1 |
+| MN1 | name | `[ ]` | W1 |
+|  | MSCH schemes | `[ ]` | W1 |
+| MTH2 | theme tests | `[ ]` | W2 |
+| MI1 | catalogs | `[ ]` | W2 |
+| MIOS1 | iOS ids | `[ ]` | W2 |
+| ML1 | links | `[ ]` | W2 |
+| MF1 | fonts (optional) | `[ ]` | W3 |
+| MI2 | defaultMessages | `[ ]` | W3 |
+|  | MLIT literals | `[ ]` | W3 |
+| MIOS2 | iOS art | `[ ]` | W3 |
+| W4 | MB1 gate + release APK | `[ ]` |  |
+|  | Blocked on: ≥15 GB free on G: | `—` |  |
 
 ## Phase 3: Huly-style Sticky Pigeon (ADR-016; plan: docs/plans/phase-3-huly.md)
-- Research Huly (license EPL-2.0, frozen upstream, stack, palette, feature list) [x]
-- User decision: restyle + re-implement all features in this codebase, no Huly code copied [x]
-- Roadmap + architecture plan → docs/plans/phase-3-huly.md, ADR-017..020; user decisions: keep fonts, Huly grey text, planned order, fork+rebrand Calls/Agents [x]
-- H0 restyle: H0.1 palettes (339 tests) [x] · H0.2 rail default on [x] · H0.3 rail look [x] · H0.4 full-height shell [x] · H0.5 panels/density [x] · H0.6 user menu + switcher menu at rail bottom [x]
-- H1 foundation [x]: H1.1 server scaffold [x] · H1.2a webapp workspace [x] · H1.2b webapp entry (62 tests, team-scoped) [x] · H1.3 bundle/deploy (31 tests, 1 fix round) [x] · H1.4 CI workflow (green, proven red on failure) [x] · H1.5 migration runner (1 fix round) [x] · H1.6 API base (124 server tests) [x]
-- H2 Tracker MVP: H2.1 schema+projects [x] · H2.2 issues store [x] · H2.3 project REST [x] · H2.4 issue REST [x] · H2.5 webapp client+state [x] · H2.6 navigator+project create [x] · H2.7 issue list [x] · H2.8 issue aside [x] · H2.9 board [x] · H2.10 reconnect resync [x]
-- H3 Inbox+MetaBrain [x] · H4 Tracker v2 (plan §7, ADR-024..026) [x] · H5 Documents (ADR-027..034) [x] · H6 Calendar+Planner (plan §9, ADR-035..042) [x] · H7 Drive [ ] · H8 Contacts+HR [ ] · H9 CRM [ ] · H10 Recruiting [ ] · H11 Inventory [ ] · H12 Video office (Calls fork) [ ] · H13 Integrations [ ] · H14 AI (Agents fork) [ ]
-- H14 note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning [ ]
-- H15 Time reports (ADR-051) [ ]
-- H16 Test management [ ]
-- H17 Controlled documents / QMS [ ]
-- H18 Custom cards + processes [ ]
-- H19 Surveys/polls + screen recorder (recorder with H12) [ ]
-- H3 Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store [x] · H3.2 inbox/activity store [x] · H3.3 post hooks + publishToUser [x] · H3.4 inbox/backlinks API [x] · H3.5 tracker activity + description refs [x] · H3.6 client+types [x] · H3.7 inbox store+ws [x] · H3.8 inbox UI+product [x] · H3.9 tracker deep link [x] · H3.10 chat linkify [x] · H3.11 aside backlinks [x] · H3.12 activity kind on inbox items [x]
-- H4 Tracker v2 (ADR-024..026; plan §7): H4.1 migration 000003 + meta store [x] · H4.2 issue fields + labels store [x] · H4.3 search store [x] · H4.4 meta REST + events [x] · H4.5 issue REST fields + search route [x] · H4.6 types + client [x] · H4.7 store meta + ws [x] · H4.8 filters [x] · H4.9 table view [x] · H4.12 search box [x] · H4.10 aside pickers [x] · H4.11 meta manager [x]
-- H5 Documents MVP (ADR-027..034; plan §8): H5.1 ProseMirror validation + text extraction [x] · H5.2 migration 000004 + teamspace/doc store [x] · H5.3 comments/stars/backlinks/search store [x] · H5.4 refs + inbox accept docs [x] · H5.5 teamspace + doc REST + events [x] · H5.6 comment/star/version/backlink/search routes [x] · H5.7 doc refs + mentions [x] · H5.8 types + client [x] · H5.13 doc items in inbox + backlinks [x] · H5.9 docs_store + ws [x] · H5.10 editor [x] · H5.11 aside [x] · H5.12 DocsMain + navigator + product [x]
-- H4 follow-up: H4f.1 tracker patch handlers detect no-ops by stale update_at; return a store changed flag like H5.6 (issues, labels, milestones, components) [ ]
-- H0 follow-up: H0.4f structure_* SCSS tests read the root commit via git show; CI shallow clone fails them (Web App CI red since 25af74a3); use a fixture [x]
-- H5f.1 inbox list drops doc items (api_inbox.go checks channel for every non-issue kind) [x]
-- H6 Calendar + Planner (ADR-035..042; plan §9): H6.9 tz helpers [x] · H6.1 RRULE subset [x] · H6.2 migration 000005 + calendars store [x] · H6.3 events store [x] · H6.4 inbox event items [x] · H6.5 calendar/event REST + audience events [x] · H6.6 participant invitations [x] · H6.7 assigned-issues route [x] · H6.8 types + client [x] · H6.11 calendar_store + ws [x] · H6.10 layout [x] · H6.12 time grid [x] · H6.13 month grid [x] · H6.14 event dialog [x] · H6.17 inbox event items [x] · H6.15 CalendarMain + /calendar [x] · H6.16 Planner + /planner [x]
-- Phase 3 plan: H6 wave plan + ADR-035..042 [x]
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+|  | Research Huly (license EPL-2.0, frozen upstream, stack, palette, feature list) | `[x]` |  |
+|  | User decision: restyle + re-implement all features in this codebase, no Huly code copied | `[x]` |  |
+|  | Roadmap + architecture plan → docs/plans/phase-3-huly.md, ADR-017..020; user decisions: keep fonts, Huly grey text, planned order, fork+rebrand Calls/Agents | `[x]` |  |
+| H0.1 | palettes (339 tests) | `[x]` | H0 restyle |
+| H0.2 | rail default on | `[x]` | H0 restyle |
+| H0.3 | rail look | `[x]` | H0 restyle |
+| H0.4 | full-height shell | `[x]` | H0 restyle |
+| H0.5 | panels/density | `[x]` | H0 restyle |
+| H0.6 | user menu + switcher menu at rail bottom | `[x]` | H0 restyle |
+| H1 | foundation | `[x]` | : H1.1 server scaffold [x] |
+| H1.2a | webapp workspace | `[x]` |  |
+| H1.2b | webapp entry (62 tests, team-scoped) | `[x]` |  |
+| H1.3 | bundle/deploy (31 tests, 1 fix round) | `[x]` |  |
+| H1.4 | CI workflow (green, proven red on failure) | `[x]` |  |
+| H1.5 | migration runner (1 fix round) | `[x]` |  |
+| H1.6 | API base (124 server tests) | `[x]` |  |
+| H2.1 | schema+projects | `[x]` | H2 Tracker MVP |
+| H2.2 | issues store | `[x]` | H2 Tracker MVP |
+| H2.3 | project REST | `[x]` | H2 Tracker MVP |
+| H2.4 | issue REST | `[x]` | H2 Tracker MVP |
+| H2.5 | webapp client+state | `[x]` | H2 Tracker MVP |
+| H2.6 | navigator+project create | `[x]` | H2 Tracker MVP |
+| H2.7 | issue list | `[x]` | H2 Tracker MVP |
+| H2.8 | issue aside | `[x]` | H2 Tracker MVP |
+| H2.9 | board | `[x]` | H2 Tracker MVP |
+| H2.10 | reconnect resync | `[x]` | H2 Tracker MVP |
+| H3 | Inbox+MetaBrain | `[x]` |  |
+| H4 | Tracker v2 (plan §7, ADR-024..026) | `[x]` |  |
+| H5 | Documents (ADR-027..034) | `[x]` |  |
+| H6 | Calendar+Planner (plan §9, ADR-035..042) | `[x]` |  |
+| H7 | Drive | `[ ]` |  |
+| H8 | Contacts+HR | `[ ]` |  |
+| H9 | CRM | `[ ]` |  |
+| H10 | Recruiting | `[ ]` |  |
+| H11 | Inventory | `[ ]` |  |
+| H12 | Video office (Calls fork) | `[ ]` |  |
+| H13 | Integrations | `[ ]` |  |
+| H14 | AI (Agents fork) | `[ ]` |  |
+| H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
+| H15 | Time reports (ADR-051) | `[ ]` |  |
+| H16 | Test management | `[ ]` |  |
+| H17 | Controlled documents / QMS | `[ ]` |  |
+| H18 | Custom cards + processes | `[ ]` |  |
+| H19 | Surveys/polls + screen recorder (recorder with H12) | `[ ]` |  |
+| H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
+| H3.2 | inbox/activity store | `[x]` |  |
+| H3.3 | post hooks + publishToUser | `[x]` |  |
+| H3.4 | inbox/backlinks API | `[x]` |  |
+| H3.5 | tracker activity + description refs | `[x]` |  |
+| H3.6 | client+types | `[x]` |  |
+| H3.7 | inbox store+ws | `[x]` |  |
+| H3.8 | inbox UI+product | `[x]` |  |
+| H3.9 | tracker deep link | `[x]` |  |
+| H3.10 | chat linkify | `[x]` |  |
+| H3.11 | aside backlinks | `[x]` |  |
+| H3.12 | activity kind on inbox items | `[x]` |  |
+| H4.1 | migration 000003 + meta store | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.2 | issue fields + labels store | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.3 | search store | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.4 | meta REST + events | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.5 | issue REST fields + search route | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.6 | types + client | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.7 | store meta + ws | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.8 | filters | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.9 | table view | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.12 | search box | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.10 | aside pickers | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H4.11 | meta manager | `[x]` | H4 Tracker v2 (ADR-024..026; plan §7) |
+| H5.1 | ProseMirror validation + text extraction | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.2 | migration 000004 + teamspace/doc store | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.3 | comments/stars/backlinks/search store | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.4 | refs + inbox accept docs | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.5 | teamspace + doc REST + events | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.6 | comment/star/version/backlink/search routes | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.7 | doc refs + mentions | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.8 | types + client | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.13 | doc items in inbox + backlinks | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.9 | docs_store + ws | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.10 | editor | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.11 | aside | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H5.12 | DocsMain + navigator + product | `[x]` | H5 Documents MVP (ADR-027..034; plan §8) |
+| H4 | follow-up: H4f.1 tracker patch handlers detect no-ops by stale update_at; return a store changed flag like H5.6 (issues, labels, milestones, components) | `[ ]` |  |
+| H0 | follow-up: H0.4f structure_* SCSS tests read the root commit via git show; CI shallow clone fails them (Web App CI red since 25af74a3); use a fixture | `[x]` |  |
+| H5f.1 | inbox list drops doc items (api_inbox.go checks channel for every non-issue kind) | `[x]` |  |
+| H6 | Calendar + Planner (ADR-035..042; plan §9): H6.9 tz helpers | `[x]` |  |
+| H6.1 | RRULE subset | `[x]` |  |
+| H6.2 | migration 000005 + calendars store | `[x]` |  |
+| H6.3 | events store | `[x]` |  |
+| H6.4 | inbox event items | `[x]` |  |
+| H6.5 | calendar/event REST + audience events | `[x]` |  |
+| H6.6 | participant invitations | `[x]` |  |
+| H6.7 | assigned-issues route | `[x]` |  |
+| H6.8 | types + client | `[x]` |  |
+| H6.11 | calendar_store + ws | `[x]` |  |
+| H6.10 | layout | `[x]` |  |
+| H6.12 | time grid | `[x]` |  |
+| H6.13 | month grid | `[x]` |  |
+| H6.14 | event dialog | `[x]` |  |
+| H6.17 | inbox event items | `[x]` |  |
+| H6.15 | CalendarMain + /calendar | `[x]` |  |
+| H6.16 | Planner + /planner | `[x]` |  |
+|  | Phase 3 plan: H6 wave plan + ADR-035..042 | `[x]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
-- Audit leftover Mattermost branding (loading, logos, pages) [x]
-- Research Huly design tokens, components and icons (+ icon licence) [x]
-- Plan (lean-planner) docs/plans/phase-3b-design-system.md [x]
-- Independent plan review (Fable): approve with changes, applied in plan §16 [x]
-- User decisions D1-D8 (text .8, IBM Plex, Huly colours, ring <24px, © Sticky Pigeon, drop texture, add H15-H19, stroke 1.5) [x]
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+|  | Audit leftover Mattermost branding (loading, logos, pages) | `[x]` |  |
+|  | Research Huly design tokens, components and icons (+ icon licence) | `[x]` |  |
+|  | Plan (lean-planner) docs/plans/phase-3b-design-system.md | `[x]` |  |
+|  | Independent plan review (Fable): approve with changes, applied in plan §16 | `[x]` |  |
+|  | User decisions D1-D8 (text .8, IBM Plex, Huly colours, ring <24px, © Sticky Pigeon, drop texture, add H15-H19, stroke 1.5) | `[x]` |  |
 
 ### 3b.1 Branding + pigeon loader
-- 3b.1.1 noscript text [x]
-- 3b.1.2a footer source (en.json + desktop page) [x]
-- 3b.1.2b footer locales via rebrand_text.py [x]
-- 3b.1.3 pigeon design (Fable) [x]
-- 3b.1.4 PigeonLoader component [x]
-- 3b.1.5 first-load screen [x]
-- 3b.1.6 LoadingScreen / LoadingSpinner [x]
-- 3b.1.7 apng removal [x]
-- 3b.1.8a host export PigeonLoader [x]
-- 3b.1.8b workbench loading [x]
-- 3b.1.9 onboarding media + notification/PWA icon check [x]
-- 3b.1.9f TourTip step-dot key fix [x]
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| 3b.1.1 | noscript text | `[x]` |  |
+| 3b.1.2a | footer source (en.json + desktop page) | `[x]` |  |
+| 3b.1.2b | footer locales via rebrand_text.py | `[x]` |  |
+| 3b.1.3 | pigeon design (Fable) | `[x]` |  |
+| 3b.1.4 | PigeonLoader component | `[x]` |  |
+| 3b.1.5 | first-load screen | `[x]` |  |
+| 3b.1.6 | LoadingScreen / LoadingSpinner | `[x]` |  |
+| 3b.1.7 | apng removal | `[x]` |  |
+| 3b.1.8a | host export PigeonLoader | `[x]` |  |
+| 3b.1.8b | workbench loading | `[x]` |  |
+| 3b.1.9 | onboarding media + notification/PWA icon check | `[x]` |  |
+| 3b.1.9f | TourTip step-dot key fix | `[x]` |  |
 
 ### 3b.2 Tokens + font
-- 3b.2.1 token source + generator [x]
-- 3b.2.2 data-sp-theme in applyThemeStyles [x]
-- 3b.2.3 theme values (ADR-044) [x] (dark mention badge 3.21:1 open for user)
-- 3b.2.5 compass-ui bridge [x]
-- 3b.2.6 design-system doc [x]
-- 3b.2.7 IBM Plex fonts [x]
-- 3b.2.8 font literal sweep [x]
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| 3b.2.1 | token source + generator | `[x]` |  |
+| 3b.2.2 | data-sp-theme in applyThemeStyles | `[x]` |  |
+| 3b.2.3 | theme values (ADR-044) | `[x]` | (dark mention badge 3.21:1 open for user) |
+| 3b.2.5 | compass-ui bridge | `[x]` |  |
+| 3b.2.6 | design-system doc | `[x]` |  |
+| 3b.2.7 | IBM Plex fonts | `[x]` |  |
+| 3b.2.8 | font literal sweep | `[x]` |  |
 
 ### 3b.3 Icons
-- 3b.3.0 recon (plan §17) [x]
-- 3b.3.1 map A-L [x]
-- 3b.3.2 map M-Z [x]
-- 3b.3.3 generator [x]
-- 3b.3.4 wire-in [x]
-- 3b.3.5 compass codepoint fixes [x]
-- 3b.3.6 visual review (include: favourite star filled vs outline, plugin screens) [ ]
-- 3b.3.7 fill to color (groups a-n + TSX; list G:/saas-run/logs/fill-groups.txt) [x]
-- 3b.3.7f pre-existing unresolved v() in custom_status.scss:177 (color: v(button-bg) dropped by browsers; fix to var(--button-bg)) [x]
-- 3b.3.8 Font Awesome masks [x]
-- check_icu.test.js "cannot read: EACCES" fails on Windows only (chmod ignored); pre-existing, not Phase 3b [ ]
 
-- CI-RED fix: Web App CI red since the icon commits (check-lint: generated sp_icons components; check-types: 8 new test files). No new commits of features until green [x]
-### 3b.4 Restyle (plan docs/plans/phase-3b-restyle.md, ADR-053..056) [.] plan approved with changes; wave 1 running
-- 3b.4.0 SCSS test helper [x]
-- 3b.4.1 token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) [x]
-- 3b.4.2 app bar 68px [ ]
-- 3b.4.3 team sidebar + global header [x]
-- 3b.4.4 left sidebar [x]
-- 3b.4.5 shell surfaces + cards [.] built (body bg kept, app-bg on rail #root); structure_panels assertions to re-baseline; edge tests queued (Opus cap)
-- 3b.4.6 channel header [x]
-- 3b.4.7 channel intro + mobile navbar [x]
-- 3b.4.8 post rows [x]
-- 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) [x]
-- 3b.4.9b date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator [ ]
-- 3b.4.10 RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) [x]
-- 3b.4.11 threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) [ ]
-- 3b.4.12 composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) [x]
-- 3b.4.13 composer extras [ ]
-- 3b.4.14 menus + autocomplete [x]
-- 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
-- 3b.4.15 popovers + tooltips [x]
-- 3b.4.16 base modals [x]
-- 3b.4.17 settings + confirm modals [ ]
-- 3b.4.18 buttons [x]
-- 3b.4.19 inputs + forms [.] built (dev wrote inputs_forms.test.ts); edge tests running
-- 3b.4.20 console variables (follow theme) [ ]
-- 3b.4.21 console sidebar [.] built; edge tests running (incl. channel_intro/channel_header guard updates)
-- 3b.4.22 console body [ ]
-- 3b.4.23 unthemed pages follow OS scheme [x]
-- 3b.4.24 login, signup, MFA [ ]
-- 3b.4.25 auth chrome + error page [ ]
-- 3b.4.26 emoji picker [ ]
-- 3b.4.27 search + files (+ global header search box: 32, radius 4, 14px) [ ]
-- 3b.4.28 toasts [ ]
-- 3b.4.29 banners [ ]
-- 3b.4.30 loader colours [ ]
-- 3b.4.31-34 email templates, 4 groups [x]
-- 3b.4.35 channel switcher + browse channels [ ]
-- 3b.4.36 profile popover + channel members RHS [ ]
-- 3b.4.37 user settings modal + marketplace + drafts [ ]
-- 3b.4.V1-V7, VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) [ ]
-### 3b.5 Workbench alignment [ ]
-- 3b.5.1 label palette tokens (24, captured from Huly) [ ]
-- 3b.5.2 style_tokens.ts [ ]
-- 3b.5.3 calendar inline styles [ ]
-- 3b.5.4 docs inline styles [ ]
-- 3b.5.5 misc inline styles [ ]
-- 3b.5.6 tracker list rows [ ]
-- 3b.5.7 tracker board + aside [ ]
-- 3b.5.8 tracker labels on palette [ ]
-### 3b.6 Roadmap: add H15-H19 to phase-3-huly.md [x]
+| ID | Task | Status | Note |
+|---|---|---|---|
+| 3b.3.0 | recon (plan §17) | `[x]` |  |
+| 3b.3.1 | map A-L | `[x]` |  |
+| 3b.3.2 | map M-Z | `[x]` |  |
+| 3b.3.3 | generator | `[x]` |  |
+| 3b.3.4 | wire-in | `[x]` |  |
+| 3b.3.5 | compass codepoint fixes | `[x]` |  |
+| 3b.3.6 | visual review (include: favourite star filled vs outline, plugin screens) | `[ ]` |  |
+| 3b.3.7 | fill to color (groups a-n + TSX; list G:/saas-run/logs/fill-groups.txt) | `[x]` |  |
+| 3b.3.7f | pre-existing unresolved v() in custom_status.scss:177 (color: v(button-bg) dropped by browsers; fix to var(--button-bg)) | `[x]` |  |
+| 3b.3.8 | Font Awesome masks | `[x]` |  |
+|  | check_icu.test.js "cannot read: EACCES" fails on Windows only (chmod ignored); pre-existing, not Phase 3b | `[ ]` |  |
+|  | CI-RED fix: Web App CI red since the icon commits (check-lint: generated sp_icons components; check-types: 8 new test files). No new commits of features until green | `[x]` |  |
 
+### 3b.4 Restyle (plan docs/plans/phase-3b-restyle.md, ADR-053..056) `[.]` — plan approved with changes; wave 1 running
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| 3b.4.0 | SCSS test helper | `[x]` |  |
+| 3b.4.1 | token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) | `[x]` |  |
+| 3b.4.2 | app bar 68px | `[ ]` |  |
+| 3b.4.3 | team sidebar + global header | `[x]` |  |
+| 3b.4.4 | left sidebar | `[x]` |  |
+| 3b.4.5 | shell surfaces + cards | `[.]` | built (body bg kept, app-bg on rail #root); structure_panels assertions to re-baseline; edge tests queued (Opus cap) |
+| 3b.4.6 | channel header | `[x]` |  |
+| 3b.4.7 | channel intro + mobile navbar | `[x]` |  |
+| 3b.4.8 | post rows | `[x]` |  |
+| 3b.4.9 | post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20; .post-row__padding.bottom 1em should add to the 8px row bottom) | `[x]` |  |
+| 3b.4.9b | date separator + new-messages line (components/widgets/separator/separator.scss, notification-separator.scss): 12/500 secondary, --sp-divider line, --new-message-separator | `[ ]` |  |
+| 3b.4.10 | RHS + thread viewer (+ _post-right.scss:135 compact comment time: drop opacity .73, colour is already tertiary) | `[x]` |  |
+| 3b.4.11 | threads list (+ global threads header: thread_pane.scss, thread_list.scss, widgets/header/header.scss still 56px literals, border-default, center-channel-bg; thread_viewer.scss:16 --center-channel-color-32) | `[ ]` |  |
+| 3b.4.12 | composer box (box lives on .AdvancedTextEditor__body; .textarea-wrapper stays unboxed) | `[x]` |  |
+| 3b.4.13 | composer extras | `[ ]` |  |
+| 3b.4.14 | menus + autocomplete | `[x]` |  |
+| 3b.4.14b | menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled | `[x]` |  |
+| 3b.4.15 | popovers + tooltips | `[x]` |  |
+| 3b.4.16 | base modals | `[x]` |  |
+| 3b.4.17 | settings + confirm modals | `[ ]` |  |
+| 3b.4.18 | buttons | `[x]` |  |
+| 3b.4.19 | inputs + forms | `[.]` | built; edge tests restarted after session restart |
+| 3b.4.20 | console variables (follow theme) | `[ ]` |  |
+| 3b.4.21 | console sidebar | `[.]` | built; edge tests restarted after session restart |
+| 3b.4.22 | console body | `[ ]` |  |
+| 3b.4.23 | unthemed pages follow OS scheme | `[x]` |  |
+| 3b.4.24 | login, signup, MFA | `[ ]` |  |
+| 3b.4.25 | auth chrome + error page | `[ ]` |  |
+| 3b.4.26 | emoji picker | `[ ]` |  |
+| 3b.4.27 | search + files (+ global header search box: 32, radius 4, 14px) | `[ ]` |  |
+| 3b.4.28 | toasts | `[ ]` |  |
+| 3b.4.29 | banners | `[ ]` |  |
+| 3b.4.30 | loader colours | `[ ]` |  |
+| 3b.4.31-34 | email templates, 4 groups | `[x]` |  |
+| 3b.4.35 | channel switcher + browse channels | `[ ]` |  |
+| 3b.4.36 | profile popover + channel members RHS | `[ ]` |  |
+| 3b.4.37 | user settings modal + marketplace + drafts | `[ ]` |  |
+| 3b.4.V1-V7 | , VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) | `[ ]` |  |
+
+### 3b.5 Workbench alignment `[ ]`
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| 3b.5.1 | label palette tokens (24, captured from Huly) | `[ ]` |  |
+| 3b.5.2 | style_tokens.ts | `[ ]` |  |
+| 3b.5.3 | calendar inline styles | `[ ]` |  |
+| 3b.5.4 | docs inline styles | `[ ]` |  |
+| 3b.5.5 | misc inline styles | `[ ]` |  |
+| 3b.5.6 | tracker list rows | `[ ]` |  |
+| 3b.5.7 | tracker board + aside | `[ ]` |  |
+| 3b.5.8 | tracker labels on palette | `[ ]` |  |
+
+### 3b.6 Roadmap: add H15-H19 to phase-3-huly.md `[x]`
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
-- Plan: inventory of runtime service deps, build deps, fork set, repo layout, org migration, verification (lean-planner) [.] draft + user decisions (ADR-057); second Opus review running
-- REMINDER for user: mobile push notifications (own push proxy, Firebase/APNs) deferred from v1 at user request; raise again when mobile ML1 lands or before v1 release [ ]
-- User step: create GitHub org (done: github.com/stickypigeon, user is admin) [x]
-- Move repos into the org: ONLY after the app is completely built, working and verified, with the user's explicit go-ahead [ ]
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+|  | Plan: inventory of runtime service deps, build deps, fork set, repo layout, org migration, verification (lean-planner) | `[.]` | draft + user decisions (ADR-057); second Opus review running |
+|  | REMINDER for user: mobile push notifications (own push proxy, Firebase/APNs) deferred from v1 at user request; raise again when mobile ML1 lands or before v1 release | `[ ]` |  |
+|  | User step: create GitHub org (done: github.com/stickypigeon, user is admin) | `[x]` |  |
+|  | Move repos into the org: ONLY after the app is completely built, working and verified, with the user's explicit go-ahead | `[ ]` |  |

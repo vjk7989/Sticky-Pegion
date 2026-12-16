@@ -32,8 +32,13 @@ in the same commit.
    sub-task starts until it is green. Two failed fix rounds on one problem: ask
    the user.
 7. **Docs Opus keeps current** (repo root):
-   - `todo.md`: every task/sub-task, marker at the end of the line:
-     `[ ]` pending · `[.]` ongoing (with a short note) · `[x]` done.
+   - `todo.md`: a GSD board. At the top is a kanban table (Backlog / Execute /
+     Test / Fix round / Done). Below it, each phase has a table of every task
+     and sub-task (ID | Task | Status | Note). Status is one of:
+     `[ ]` pending · `[.]` ongoing (the Note gives the stage) · `[x]` done.
+     **Only the Haiku test runner sets `[x]`**, and only after its final run is
+     green and the orchestrator has accepted it. Developers and test writers
+     never set `[x]`.
    - `architecture-record-document.md`: append-only ADRs.
    - `hand-off.md`: state, in flight, next step, gotchas, commands. Rewritten
      at each phase end, session end and before context runs out.
