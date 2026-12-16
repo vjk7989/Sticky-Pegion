@@ -165,7 +165,6 @@ describe('style_tokens edges: token existence', () => {
 
 describe('style_tokens edges: required mappings', () => {
     it.each([
-        ['errorText', '--sp-error-text', 'var(--error-text)'],
         ['away', '--sp-away', 'var(--away-indicator)'],
         ['mentionBg', '--sp-mention-bg', 'var(--mention-bg)'],
         ['navActive', '--sp-nav-active', 'var(--sidebar-text-active-border)'],
@@ -176,7 +175,9 @@ describe('style_tokens edges: required mappings', () => {
         expect(parsed.shared.get(token)).toBe(legacy);
     });
 
-    it('errorText is --sp-error-text, not the plan row\'s --sp-error (note 9)', () => {
+    it('errorText is --sp-danger-text, not --sp-error-text or --sp-error (3b.8.8)', () => {
+        expect(sp.errorText).toBe('var(--sp-danger-text)');
+        expect(sp.errorText).not.toBe('var(--sp-error-text)');
         expect(sp.errorText).not.toBe('var(--sp-error)');
     });
 

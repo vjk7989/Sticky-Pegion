@@ -8,7 +8,7 @@
 // the matching sp-* tokens are solid and would hurt text contrast as a fill.
 // The 0.12/0.16/0.24 center-channel alpha tints move to divider/border on purpose
 // (Huly look, ADR-053 rule 1), so the result is lighter.
-// --error-text maps to --sp-error-text (plan note 9), not the plan row's --sp-error.
+// --error-text maps to --sp-danger-text (3b.8.8), the text-safe red; --sp-error-text is ~3.4-3.9:1 on dark.
 // Each group comment names the legacy var it replaces, so migrations map mechanically.
 export const sp = {
 
@@ -31,7 +31,7 @@ export const sp = {
     primaryText: 'var(--sp-primary-text)',
 
     // legacy --error-text, --away-indicator, --mention-bg, --link-color
-    errorText: 'var(--sp-error-text)',
+    errorText: 'var(--sp-danger-text)',
     away: 'var(--sp-away)',
     mentionBg: 'var(--sp-mention-bg)',
     link: 'var(--sp-link)',
