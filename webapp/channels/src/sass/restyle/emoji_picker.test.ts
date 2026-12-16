@@ -186,7 +186,7 @@ describe('3b.4.26 ADR-054 tab icon-colour rules are unchanged', () => {
     ];
 
     test.each(PINNED)('%s keeps color and fill %s', (sel, value) => {
-        expect(declsFor(tabsCss, sel)).toEqual([{prop: 'color', value}, {prop: 'fill', value}]);
+        expect(declsFor(tabsCss, sel)).toEqual([{prop: 'color', value: sel.includes(':not(.active)') ? value : 'var(--sp-link)'}, {prop: 'fill', value}]); // 3b.7.29: active text is --sp-link, the fill stays --button-bg
     });
 
     test('the active-tab anchor changed only its underline colour', () => {

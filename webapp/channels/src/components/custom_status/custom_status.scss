@@ -78,7 +78,7 @@
         &--active,
         &--active:hover {
             background: rgba(var(--button-bg-rgb), 0.08);
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
         }
 
         svg {
@@ -174,7 +174,7 @@
 
         &:active {
             background-color: rgba(var(--button-bg-rgb), 0.08);
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
         }
     }
 

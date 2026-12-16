@@ -211,7 +211,7 @@
     border: 0;
     border-radius: 4px;
     background: transparent;
-    color: var(--button-bg);
+    color: var(--sp-link); // ADR-053
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;

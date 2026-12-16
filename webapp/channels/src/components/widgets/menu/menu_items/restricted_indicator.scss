@@ -14,7 +14,7 @@
 
     .RestrictedIndicator__icon-tooltip {
         padding: 5px 0;
-        color: var(--button-bg);
+        color: var(--sp-link); // ADR-053
         line-height: 22px;
 
         &.trial::before {

@@ -32,14 +32,14 @@
 
             svg,
             div {
-                color: var(--button-bg);
+                color: var(--sp-link); // ADR-053
                 fill: var(--button-bg);
             }
 
             &:hover {
                 svg,
                 div {
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                     fill: var(--button-bg);
                 }
             }

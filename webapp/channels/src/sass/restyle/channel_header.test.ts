@@ -250,13 +250,13 @@ describe('3b.4.6 compiled tokens', () => {
         [iconCss, `${ICON}--active`, 'background', 'var(--sp-selected)'],
         [iconCss, `${ICON}--active.btn.btn-icon`, 'background', 'var(--sp-selected)'],
         [iconCss, `${ICON}--active:hover`, 'background', 'var(--sp-selected)'],
-        [iconCss, `${ICON}--active`, 'color', 'var(--sp-primary)'],
-        [iconCss, `${ICON}--active .icon__text`, 'color', 'var(--sp-primary)'],
-        [iconCss, `${ICON}--active .icon`, 'color', 'var(--sp-primary)'],
+        [iconCss, `${ICON}--active`, 'color', 'var(--sp-link)'],
+        [iconCss, `${ICON}--active .icon__text`, 'color', 'var(--sp-link)'],
+        [iconCss, `${ICON}--active .icon`, 'color', 'var(--sp-link)'],
         [iconCss, `${ICON}[data-active=true]`, 'background', 'var(--sp-selected)'],
-        [iconCss, `${ICON}[data-active=true]`, 'color', 'var(--sp-primary)'],
+        [iconCss, `${ICON}[data-active=true]`, 'color', 'var(--sp-link)'],
         [iconCss, `${ICON}[data-active=true]:hover`, 'background', 'var(--sp-selected)'],
-        [iconCss, `${ICON}[data-active=true]:hover`, 'color', 'var(--sp-primary)'],
+        [iconCss, `${ICON}[data-active=true]:hover`, 'color', 'var(--sp-link)'],
         [iconCss, IN_HEADER, 'width', 'var(--sp-control-height-32)'],
         [iconCss, IN_HEADER, 'min-width', 'var(--sp-control-height-32)'],
         [iconCss, IN_HEADER, 'height', 'var(--sp-control-height-32)'],
@@ -271,13 +271,13 @@ describe('3b.4.6 compiled tokens', () => {
         [iconCss, `${SCOPED}:hover`, 'background', 'var(--sp-ghost-hover)'],
         [iconCss, `${SCOPED}:hover`, 'color', 'var(--sp-text-caption)'],
         [iconCss, `${SCOPED}--active`, 'background', 'var(--sp-selected)'],
-        [iconCss, `${SCOPED}--active`, 'color', 'var(--sp-primary)'],
+        [iconCss, `${SCOPED}--active`, 'color', 'var(--sp-link)'],
         [iconCss, `${SCOPED}--active:hover`, 'background', 'var(--sp-selected)'],
-        [iconCss, `${SCOPED}--active:hover`, 'color', 'var(--sp-primary)'],
+        [iconCss, `${SCOPED}--active:hover`, 'color', 'var(--sp-link)'],
         [iconCss, `${SCOPED}[data-active=true]`, 'background', 'var(--sp-selected)'],
-        [iconCss, `${SCOPED}[data-active=true]`, 'color', 'var(--sp-primary)'],
+        [iconCss, `${SCOPED}[data-active=true]`, 'color', 'var(--sp-link)'],
         [iconCss, `${SCOPED}[data-active=true]:hover`, 'background', 'var(--sp-selected)'],
-        [iconCss, `${SCOPED}[data-active=true]:hover`, 'color', 'var(--sp-primary)'],
+        [iconCss, `${SCOPED}[data-active=true]:hover`, 'color', 'var(--sp-link)'],
     ])('%#: %s { %s: %s }', (css, selector, prop, expected) => {
         expect(value(css, selector, prop)).toBe(expected);
     });
@@ -369,8 +369,8 @@ describe('3b.4.6 icon-button cascade against compass IconButton.css', () => {
     });
 
     test.each([
-        ['toggled, at rest', true, false, 'var(--sp-selected)', 'var(--sp-primary)'],
-        ['toggled, hovered', true, true, 'var(--sp-selected)', 'var(--sp-primary)'],
+        ['toggled, at rest', true, false, 'var(--sp-selected)', 'var(--sp-link)'],
+        ['toggled, hovered', true, true, 'var(--sp-selected)', 'var(--sp-link)'],
         ['untoggled, hovered', false, true, 'var(--sp-ghost-hover)', 'var(--sp-text-caption)'],
     ])('%s: background and color come from #channel-header rules with compass loaded last', (_label, active, hovered, bg, fg) => {
         const button = renderHeaderButton(active as boolean);
@@ -426,8 +426,8 @@ describe('3b.4.6 .channel-header__icon outside #channel-header keeps the unscope
     const COLOR = new Set(['color']);
 
     test.each([
-        ['toggled, at rest', true, false, 'var(--sp-selected)', 'var(--sp-primary)', '.channel-header__icon[data-active=true]'],
-        ['toggled, hovered', true, true, 'var(--sp-selected)', 'var(--sp-primary)', '.channel-header__icon[data-active=true]:hover'],
+        ['toggled, at rest', true, false, 'var(--sp-selected)', 'var(--sp-link)', '.channel-header__icon[data-active=true]'],
+        ['toggled, hovered', true, true, 'var(--sp-selected)', 'var(--sp-link)', '.channel-header__icon[data-active=true]:hover'],
         ['untoggled, hovered', false, true, 'var(--sp-ghost-hover)', 'var(--sp-text-caption)', '.channel-header__icon:hover'],
         ['untoggled, at rest', false, false, 'transparent', 'var(--sp-text-secondary)', '.channel-header__icon'],
     ])('%s in a mock RHS', (_label, active, hovered, bg, fg, selector) => {
@@ -588,8 +588,8 @@ describe('3b.4.6 favourites button', () => {
     test('colours: secondary, caption on hover, primary when active', () => {
         expect(value(headersCss, FAV, 'color')).toBe('var(--sp-text-secondary)');
         expect(value(headersCss, `${FAV}:hover:not(:disabled)`, 'color')).toBe('var(--sp-text-caption)');
-        expect(value(headersCss, `${FAV}.active`, 'color')).toBe('var(--sp-primary)');
-        expect(value(headersCss, `${FAV}.active:hover:not(:disabled)`, 'color')).toBe('var(--sp-primary)');
+        expect(value(headersCss, `${FAV}.active`, 'color')).toBe('var(--sp-link)');
+        expect(value(headersCss, `${FAV}.active:hover:not(:disabled)`, 'color')).toBe('var(--sp-link)');
     });
 
     test('svg keeps color: inherit and has no fill', () => {

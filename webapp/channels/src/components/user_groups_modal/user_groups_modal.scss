@@ -145,7 +145,7 @@
                     border: none;
                     border-radius: 4px;
                     background: rgba(28, 88, 217, 0.08);
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                     font-size: 12px;
                     font-weight: 600;
                     line-height: 10px;
@@ -153,7 +153,7 @@
 
                 .learn-more {
                     background: rgba(var(--button-bg-rgb), 0.08);
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                 }
 
                 .continue {
@@ -237,7 +237,7 @@
                 }
 
                 span {
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                     font-size: 12px;
                     line-height: 12px;
                     white-space: nowrap;
@@ -251,7 +251,7 @@
                     display: flex;
                     align-items: center;
                     margin-left: auto;
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                 }
             }
         }

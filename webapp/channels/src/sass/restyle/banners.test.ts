@@ -75,7 +75,7 @@ const BAR_STATES: Array<[string, string]> = [
 ];
 
 const APP_MODES: Array<[ModeType, string, string]> = [
-    ['info', 'rgba(var(--button-bg-rgb), 0.08)', 'var(--sp-primary)'],
+    ['info', 'rgba(var(--button-bg-rgb), 0.08)', 'var(--sp-link)'],
     ['danger', 'rgba(var(--error-text-color-rgb), 0.08)', 'var(--error-text)'],
     ['success', 'var(--sp-card-bg)', 'var(--sp-positive)'],
     ['warning', 'var(--sp-card-bg)', 'var(--sp-warning)'],

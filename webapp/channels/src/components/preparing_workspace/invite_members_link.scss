@@ -43,7 +43,7 @@
         border: 1px solid var(--button-bg);
         border-radius: 0 4px 4px 0;
         background: var(--center-channel-bg);
-        color: var(--button-bg);
+        color: var(--sp-link); // ADR-053
 
         &:hover {
             background: rgba(var(--button-bg-rgb), 0.08);

@@ -74,10 +74,10 @@
         &.active,
         &.active:hover {
             background: var(--sp-nav-selected); // ADR-053
-            color: var(--sp-primary); // ADR-053
+            color: var(--sp-link); // ADR-053
 
             i {
-                color: var(--sp-primary); // ADR-053
+                color: var(--sp-link); // ADR-053
             }
         }
     }

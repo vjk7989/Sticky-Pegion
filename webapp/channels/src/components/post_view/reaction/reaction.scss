@@ -45,7 +45,7 @@
 
         &:active {
             background-color: rgba(var(--button-bg-rgb), 0.08);
-            color: functions.v(button-bg);
+            color: var(--sp-link); // ADR-053
         }
     }
 
@@ -61,7 +61,7 @@
 
         &.Reaction__add--open {
             background-color: rgba(var(--button-bg-rgb), 0.08);
-            color: functions.v(button-bg);
+            color: var(--sp-link); // ADR-053
             opacity: 1;
             visibility: visible;
         }
@@ -96,7 +96,7 @@
     &.Reaction--reacting {
         border-color: var(--sp-primary);
         background-color: rgba(var(--button-bg-rgb), 0.08);
-        color: functions.v(button-bg);
+        color: var(--sp-link); // ADR-053
 
         &:hover {
             border-color: var(--sp-primary);
@@ -105,7 +105,7 @@
 
         &:active {
             background-color: rgba(var(--button-bg-rgb), 0.08);
-            color: functions.v(button-bg);
+            color: var(--sp-link); // ADR-053
         }
     }
 

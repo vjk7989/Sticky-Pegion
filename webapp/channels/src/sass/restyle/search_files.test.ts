@@ -257,10 +257,10 @@ describe('3b.4.27 ADR-054: icon and clear colour rules unchanged', () => {
         expect(resolved(css.search, sel)[prop]).toBe(value);
     });
 
-    test('the only ADR-053 colour lines in _search.scss are the .search-bar text and placeholder (no icon line)', () => {
+    test('the only ADR-053 colour lines in _search.scss are the .search-bar text and placeholder and two --sp-link text lines (searchTypeBadge and L478), no icon line', () => {
         const src = fs.readFileSync(FILES.search, 'utf8').split('\n');
         const marked = src.filter((l) => l.includes('// ADR-053') && (/^\s*(fill|color):/).test(l)).map((l) => l.trim());
-        expect(marked).toEqual(['color: var(--sp-text-caption); // ADR-053', 'color: var(--sp-text-caption); // ADR-053']);
+        expect(marked).toEqual(['color: var(--sp-text-caption); // ADR-053', 'color: var(--sp-text-caption); // ADR-053', 'color: var(--sp-link); // ADR-053', 'color: var(--sp-link); // ADR-053']);
     });
 });
 

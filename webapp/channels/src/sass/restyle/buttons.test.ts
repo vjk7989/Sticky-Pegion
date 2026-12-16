@@ -164,7 +164,7 @@ describe('3b.4.18 compiled values: variants', () => {
         const r = resolved(buttonsCss, '.btn.btn-secondary');
         expect(r.background).toBe('transparent');
         expect(r.border).toBe('1px solid var(--sp-border)');
-        expect(r.color).toBe('var(--sp-primary)');
+        expect(r.color).toBe('var(--sp-link)');
     });
 
     test.each(['.btn.btn-secondary:hover', '.btn.btn-secondary.btn-force-hover', '.btn.btn-secondary:active'])('%s: --sp-ghost-hover', (sel) => {
@@ -182,7 +182,7 @@ describe('3b.4.18 compiled values: variants', () => {
     test('.btn.btn-tertiary: rgba(var(--button-bg-rgb), 0.08) / --sp-primary', () => {
         const r = resolved(buttonsCss, '.btn.btn-tertiary');
         expect(r.background).toBe('rgba(var(--button-bg-rgb), 0.08)');
-        expect(r.color).toBe('var(--sp-primary)');
+        expect(r.color).toBe('var(--sp-link)');
     });
 
     test('.btn.btn-tertiary:disabled: --sp-text-disabled, opacity 1', () => {
@@ -621,14 +621,14 @@ describe('3b.4.18 cascade: secondary in every state', () => {
         const el = btn('btn-secondary', state);
         expect(background(el)).toBe(bg);
         expect(borderColor(el)).toBe('var(--sp-border)');
-        expect(color(el)).toBe('var(--sp-primary)');
+        expect(color(el)).toBe('var(--sp-link)');
     });
 
     test('focus: text stays --sp-primary (Bootstrap .btn:focus #333 loses)', () => {
         const el = btn('btn-secondary', 'is-focus');
         const hits = cascade(ALL, el, ['color']);
         expect(hits.some((h) => h.sheet === 'bootstrap')).toBe(true);
-        expect(color(el)).toBe('var(--sp-primary)');
+        expect(color(el)).toBe('var(--sp-link)');
     });
 
     test.each([
@@ -654,7 +654,7 @@ describe('3b.4.18 cascade: tertiary in every state', () => {
     ])('%s: background %s, text --sp-primary', (_name, state, bg) => {
         const el = btn('btn-tertiary', state);
         expect(background(el)).toBe(bg);
-        expect(color(el)).toBe('var(--sp-primary)');
+        expect(color(el)).toBe('var(--sp-link)');
     });
 
     test.each([

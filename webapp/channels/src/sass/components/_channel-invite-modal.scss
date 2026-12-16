@@ -108,7 +108,7 @@
                 display: none;
                 min-width: 110px;
                 margin-left: auto;
-                color: var(--button-bg);
+                color: var(--sp-link); // ADR-053
                 font-family: var(--sp-font-sans);
                 font-size: 14px;
                 font-style: normal;
@@ -147,7 +147,7 @@
     }
 
     .add-others-link {
-        color: var(--button-bg);
+        color: var(--sp-link); // ADR-053
     }
 }
 

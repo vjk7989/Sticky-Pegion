@@ -25,7 +25,7 @@
         line-height: 18px;
 
         i {
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
             font-size: 18px;
         }
     }
@@ -77,7 +77,7 @@
         gap: 6px;
 
         i {
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
             font-size: 16px;
         }
     }
@@ -344,7 +344,7 @@
         border: 1px solid var(--button-bg);
         border-radius: 4px;
         background: transparent;
-        color: var(--button-bg);
+        color: var(--sp-link); // ADR-053
         cursor: pointer;
         font-size: 14px;
         font-weight: 600;

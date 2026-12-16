@@ -90,7 +90,7 @@ $menuWidth: 240px;
             height: 24px;
             align-items: center;
             justify-content: center;
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
 
             // Adjustment to accomodate larger product icons
             margin-inline-end: 6px;
@@ -98,12 +98,12 @@ $menuWidth: 240px;
             > svg {
                 width: 24px;
                 height: 24px;
-                color: var(--button-bg);
+                color: var(--sp-link); // ADR-053
             }
         }
 
         &[role="menuitem"]:hover > .leading-element {
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
         }
 
         .label-elements {
@@ -114,7 +114,7 @@ $menuWidth: 240px;
 
         .trailing-elements {
             svg {
-                color: var(--button-bg);
+                color: var(--sp-link); // ADR-053
             }
         }
 
@@ -152,7 +152,7 @@ $menuWidth: 240px;
 
         .leading-element {
             svg {
-                color: var(--button-bg);
+                color: var(--sp-link); // ADR-053
             }
         }
     }

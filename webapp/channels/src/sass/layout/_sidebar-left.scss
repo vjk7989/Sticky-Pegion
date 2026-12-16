@@ -414,7 +414,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
                 padding-right: 30px;
 
                 i {
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                 }
             }
 

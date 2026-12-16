@@ -217,7 +217,7 @@
                 padding: 0;
                 padding-left: 2px;
                 background: none;
-                color: var(--button-bg, rgba(28, 88, 217, 1));
+                color: var(--sp-link); // ADR-053
                 font-size: 14px;
                 font-weight: 600;
                 line-height: 20px;

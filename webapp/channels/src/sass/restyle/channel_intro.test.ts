@@ -615,10 +615,10 @@ describe('3b.4.7 range guard', () => {
         expect(navEnd).toBeGreaterThan(navStart);
     });
 
-    test('source before .channel-intro is byte-identical to before (13340 chars, LF)', () => {
+    test('source before .channel-intro is byte-identical to before (13364 chars, LF)', () => {
         const head = src.slice(0, introStart);
-        expect(head.length).toBe(13340);
-        expect(sha(head)).toBe('e48e9bba679f5afedae28bcd0d4b49fc08599b8e42db38b4516846f387f63577');
+        expect(head.length).toBe(13364);
+        expect(sha(head)).toBe('bb47dad67778a0c126ead5123709c4be6467e98c0d92718d0f20afe22a87ebf7');
     });
 
     // Updated for 3b.4.21 (shared team-header block, ADR-054 / §8.2): was 5209 chars, ea32c84b...; the hash now pins
@@ -638,7 +638,7 @@ describe('3b.4.7 range guard', () => {
     test('channel header favourites hover selectors are unchanged (no aria-pressed clause)', () => {
         const fav = '.channel-header button.channel-header__favorites';
         expect(show(declsFor(headersCss, `${fav}:hover:not(:disabled)`))).toBe('color: var(--sp-text-caption)');
-        expect(show(declsFor(headersCss, `${fav}.active:hover:not(:disabled)`))).toBe('color: var(--sp-primary)');
+        expect(show(declsFor(headersCss, `${fav}.active:hover:not(:disabled)`))).toBe('color: var(--sp-link)');
         expect(flatRules(headersCss).filter((r) => r.selector.startsWith(fav) && r.selector.includes('aria-pressed')).map((r) => r.selector)).toEqual([]);
     });
 

@@ -139,12 +139,12 @@ describe('3b.4.37 user settings modal: exact tokens', () => {
         expect(r['background-color']).toBe('var(--sp-nav-hover)');
     });
 
-    test.each(['.active', '.active:hover'])('left-nav tab %s: --sp-nav-selected with --sp-primary text and icon', (state) => {
+    test.each(['.active', '.active:hover'])('left-nav tab %s: --sp-nav-selected with --sp-link text and icon', (state) => {
         expect(resolved(css.settings, `${US_TAB}${state}`)).toMatchObject({
             background: 'var(--sp-nav-selected)',
-            color: 'var(--sp-primary)',
+            color: 'var(--sp-link)',
         });
-        expect(resolved(css.settings, `${US_TAB}${state} i`).color).toBe('var(--sp-primary)');
+        expect(resolved(css.settings, `${US_TAB}${state} i`).color).toBe('var(--sp-link)');
     });
 
     test('section title: 16/600 content', () => {
@@ -207,7 +207,7 @@ describe('3b.4.37 marketplace: exact tokens', () => {
 
     test('active tab: --sp-primary underline and text', () => {
         expect(resolved(css.market, `${MM} .nav-tabs li.active`)['border-bottom']).toBe('2px solid var(--sp-primary)');
-        expect(resolved(css.market, `${MM} .nav-tabs li.active a`).color).toBe('var(--sp-primary)');
+        expect(resolved(css.market, `${MM} .nav-tabs li.active a`).color).toBe('var(--sp-link)');
     });
 
     test('plugin row: 1px card border, radius 8, card bg, --sp-space-8 bottom margin', () => {
@@ -425,7 +425,7 @@ describe('3b.4.37 token rule (ADR-053) on the added lines', () => {
     test.each([
         ['settings', 21],
         ['market', 20],
-        ['drafts', 4],
+        ['drafts', 5],
         ['panel', 5],
         ['panelHeader', 4],
     ] as const)('%s carries %i ADR-053 lines', (k, n) => {
@@ -824,16 +824,16 @@ describe('3b.4.37 cascade: rendered settings sidebar inside UserSettingsModal', 
         const tab = q(renderSettings(), '#notificationsButton');
         expect(tab.classList.contains('active')).toBe(true);
         expect(win(SETTINGS_SHEETS, tab, BG)).toBe('var(--sp-nav-selected)');
-        expect(win(SETTINGS_SHEETS, tab, ['color'])).toBe('var(--sp-primary)');
-        expect(computed(SETTINGS_SHEETS, q(tab, 'i'), ['color'])).toBe('var(--sp-primary)');
+        expect(win(SETTINGS_SHEETS, tab, ['color'])).toBe('var(--sp-link)');
+        expect(computed(SETTINGS_SHEETS, q(tab, 'i'), ['color'])).toBe('var(--sp-link)');
     });
 
     test('active tab hovered: stays --sp-nav-selected / --sp-primary (does not fall back to nav-hover)', () => {
         const tab = q(renderSettings(), '#notificationsButton');
         withState(tab, 'is-hover', () => {
             expect(win(SETTINGS_SHEETS, tab, BG)).toBe('var(--sp-nav-selected)');
-            expect(win(SETTINGS_SHEETS, tab, ['color'])).toBe('var(--sp-primary)');
-            expect(computed(SETTINGS_SHEETS, q(tab, 'i'), ['color'])).toBe('var(--sp-primary)');
+            expect(win(SETTINGS_SHEETS, tab, ['color'])).toBe('var(--sp-link)');
+            expect(computed(SETTINGS_SHEETS, q(tab, 'i'), ['color'])).toBe('var(--sp-link)');
         });
     });
 
@@ -1016,14 +1016,14 @@ describe('3b.4.37 cascade: rendered MarketplaceList item and tabs', () => {
         withState(inactive, 'is-hover', () => {
             expect(win(MARKET_SHEETS, inactive, ['color'])).toBe('var(--sp-text-caption)');
         });
-        expect(win(MARKET_SHEETS, active, ['color'])).toBe('var(--sp-primary)');
+        expect(win(MARKET_SHEETS, active, ['color'])).toBe('var(--sp-link)');
         expect(win(MARKET_SHEETS, q(root, '.nav-tabs li.active'), ['border-bottom'])).toBe('2px solid var(--sp-primary)');
     });
 
     test('boundary: the active tab hovered keeps --sp-primary (active rule follows the hover rule, same specificity)', () => {
         const active = q(renderMarket(), '#tabAll');
         withState(active, 'is-hover', () => {
-            expect(win(MARKET_SHEETS, active, ['color'])).toBe('var(--sp-primary)');
+            expect(win(MARKET_SHEETS, active, ['color'])).toBe('var(--sp-link)');
         });
     });
 

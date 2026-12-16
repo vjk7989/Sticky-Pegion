@@ -348,7 +348,7 @@
         &--active,
         &--active:hover {
             background: rgba(var(--button-bg-rgb), 0.08);
-            color: functions.v(button-bg);
+            color: var(--sp-link); // ADR-053
         }
 
         & + input {
@@ -408,7 +408,7 @@
 
         &.cancel {
             background: rgba(var(--button-bg-rgb), 0.08);
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
             font-weight: 600;
 
             &:hover {
@@ -1551,7 +1551,7 @@
                 background: rgba(var(--button-bg-rgb), 0.08);
 
                 svg {
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                 }
             }
         }
@@ -1678,7 +1678,7 @@
 
     .permalink-icon {
         display: inline-block;
-        color: variables.$primary-color;
+        color: var(--sp-link); // ADR-053
         visibility: hidden;
     }
 
@@ -2292,7 +2292,7 @@
                 }
 
                 &-text {
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                 }
             }
         }

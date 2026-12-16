@@ -249,7 +249,7 @@ describe('3b.4.12 compiled values per AC selector', () => {
         const r = resolved(helpCss, '.HelpButton__link');
         expect(r.color).toBe('var(--sp-text-secondary)');
         expect(r['font-size']).toBe('var(--sp-font-size-12)');
-        expect(resolved(helpCss, '.HelpButton__link:hover').color).toBe('var(--sp-primary)');
+        expect(resolved(helpCss, '.HelpButton__link:hover').color).toBe('var(--sp-link)');
         expect(resolved(helpCss, '.HelpButton__link:focus-visible').outline).toBe('2px solid var(--sp-focus)');
     });
 
@@ -996,7 +996,7 @@ const ADDED: Array<[string, string, Decl]> = [
     ['ate', HID_ACTIVE, {prop: 'background', value: 'var(--sp-ghost-pressed)'}],
     ['help', '.HelpButton__link', {prop: 'color', value: 'var(--sp-text-secondary)'}],
     ['help', '.HelpButton__link', {prop: 'font-size', value: 'var(--sp-font-size-12)'}],
-    ['help', '.HelpButton__link:hover', {prop: 'color', value: 'var(--sp-primary)'}],
+    ['help', '.HelpButton__link:hover', {prop: 'color', value: 'var(--sp-link)'}],
     ['help', '.HelpButton__link:focus-visible', {prop: 'outline', value: '2px solid var(--sp-focus)'}],
     ['send', '.splitSendButton', {prop: 'height', value: 'var(--sp-control-height-32)'}],
     ['send', '.splitSendButton', {prop: 'border-radius', value: 'var(--sp-radius-4)'}],

@@ -303,7 +303,7 @@ button {
     &.btn-secondary {
         border: 1px solid var(--sp-border);
         background: transparent;
-        color: var(--sp-primary);
+        color: var(--sp-link); // ADR-053
 
         &.btn-danger {
             border-color: currentColor;
@@ -343,7 +343,7 @@ button {
 
     &.btn-tertiary {
         background: rgba(var(--button-bg-rgb), 0.08);
-        color: var(--sp-primary);
+        color: var(--sp-link); // ADR-053
 
         &:hover, &.btn-force-hover {
             background-color: rgb(var(--button-bg-rgb), 0.12);

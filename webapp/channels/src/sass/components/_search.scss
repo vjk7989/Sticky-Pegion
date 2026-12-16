@@ -210,7 +210,7 @@
 
         .searchTypeBadge {
             background: rgba(var(--button-bg-rgb), 0.08);
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
         }
 
         .search-bar {
@@ -475,7 +475,7 @@
         border-radius: 4px;
         margin: 18px 8px 16px 0;
         background: functions.v(center-channel-bg);
-        color: functions.v(button-bg);
+        color: var(--sp-link); // ADR-053
         font-size: 12px;
         line-height: 1;
 

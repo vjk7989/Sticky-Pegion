@@ -235,7 +235,10 @@ type Fixture = {base: string; generatedFrom: string; changedFiles: string[]; ent
 const FIXTURE: Fixture = JSON.parse(fs.readFileSync(path.join(__dirname, '__fixtures__', 'icon_fill_to_color_a_h.json'), 'utf8'));
 const CHANGED_FILES = FIXTURE.changedFiles;
 const ENTRIES = FIXTURE.entries;
-const expectedColor = (e: FixtureEntry) => normVal(e.correctedValue ?? e.oldFill);
+
+// ADR-071 (3b.7.29): a fill recorded as var(--button-bg) now lives on as text colour var(--sp-link).
+const asText = (v: string) => (v === 'var(--button-bg)' || v === 'functions.v(button-bg)' ? 'var(--sp-link)' : v);
+const expectedColor = (e: FixtureEntry) => asText(normVal(e.correctedValue ?? e.oldFill));
 
 const treeCache = new Map<string, SrcTree>();
 function newTree(file: string): SrcTree {
@@ -323,11 +326,11 @@ describe('3b.3.7 a-h: replacements add no colour change and no new unguarded fil
 
     test.each(replaced)('$name replaces the fill with the same value (or its recorded correction)', (e) => {
         expect(e.newDecl!.prop).toBe('color');
-        expect(normVal(e.newDecl!.value)).toBe(expectedColor(e));
+        expect(asText(normVal(e.newDecl!.value))).toBe(expectedColor(e));
 
         // The working tree has that color on the same selector path.
         const colors = newTree(e.file).decls.filter((d) => keyOf(d.path) === keyOf(e.selectorPath) && d.prop === 'color').map((d) => d.value);
-        expect(colors).toContain(normVal(e.newDecl!.value));
+        expect(colors).toContain(asText(normVal(e.newDecl!.value)));
     });
 
     test.each(CHANGED_FILES)('%s: no fill declaration at a fixture selector path outside a svg:not([fill=\'none\']) guard', (file) => {
@@ -374,11 +377,11 @@ describe('3b.3.7f: no unresolved sass v() reaches the compiled CSS of a changed 
         expect(leaked).toEqual([]);
     });
 
-    test('custom_status: compiled .statusSuggestion__row:active has color: var(--button-bg)', () => {
+    test('custom_status: compiled .statusSuggestion__row:active has color: var(--sp-link)', () => {
         const rules = compile('components/custom_status/custom_status.scss').rules.filter((r) => r.selectors.includes('.statusSuggestion__row:active'));
         expect(rules.length).toBeGreaterThan(0);
         const colors = rules.flatMap((r) => r.decls).filter(([p]) => p === 'color').map(([, v]) => v);
-        expect(colors[colors.length - 1]).toBe('var(--button-bg)');
+        expect(colors[colors.length - 1]).toBe('var(--sp-link)');
     });
 });
 

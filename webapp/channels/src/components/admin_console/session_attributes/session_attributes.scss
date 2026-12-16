@@ -171,13 +171,13 @@
         background: var(--button-bg-08, rgba(var(--button-bg-rgb), 0.08));
 
         svg {
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
         }
     }
 }
 
 .SessionAttributes__menu-check {
-    color: var(--button-bg, #1c58d9);
+    color: var(--sp-link); // ADR-053
 }
 
 .SessionAttributes__status-chip {

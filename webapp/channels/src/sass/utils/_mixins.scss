@@ -120,7 +120,7 @@
     border: 0;
     border-radius: 4px;
     background: rgba(var(--button-bg-rgb), 0.08);
-    color: var(--button-bg);
+    color: var(--sp-link); // ADR-053
     font-weight: 600;
     transition: all 0.15s ease-out;
 
@@ -197,7 +197,7 @@
     border: 1px solid var(--button-bg);
     border-radius: 4px;
     background: var(--center-channel-bg);
-    color: var(--button-bg);
+    color: var(--sp-link); // ADR-053
     font-weight: 600;
     transition: all 0.15s ease-out;
 
@@ -319,7 +319,7 @@
     &:active {
         border: 0;
         background: rgba(var(--button-bg-rgb), 0.08);
-        color: var(--button-bg);
+        color: var(--sp-link); // ADR-053
     }
 
     &:disabled {

@@ -68,7 +68,7 @@
 
             &--active {
                 background-color: rgba(var(--button-bg-rgb), 0.04);
-                color: var(--button-bg);
+                color: var(--sp-link); // ADR-053
             }
         }
     }
@@ -107,7 +107,7 @@
             padding: 4px 0;
             border: none;
             background: none;
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
             font-weight: 600;
 
             &:hover {
@@ -117,7 +117,7 @@
         }
 
         .ldap-expandable-arrow {
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
             transition: transform 0.2s ease;
             
             &.open {
@@ -145,7 +145,7 @@
         padding: 0;
         border: none;
         background: none;
-        color: var(--button-bg);
+        color: var(--sp-link); // ADR-053
         cursor: pointer;
         text-decoration: underline;
 

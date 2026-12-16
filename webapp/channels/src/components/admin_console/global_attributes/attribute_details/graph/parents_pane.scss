@@ -210,6 +210,6 @@
 }
 
 .attribute-graph-parents-pane__suggestion--create {
-    color: var(--button-bg);
+    color: var(--sp-link); // ADR-053
     font-weight: 600;
 }

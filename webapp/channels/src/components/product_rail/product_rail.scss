@@ -73,7 +73,7 @@
     .app__body &__item--active,
     .app__body &__item--active:hover,
     .app__body &__item--active:focus {
-        color: var(--sp-primary); // ADR-053
+        color: var(--sp-link); // ADR-053
     }
 
     &__item--active .ProductRail__icon,

@@ -12,7 +12,7 @@
         span.icon {
             position: absolute;
             right: 13px;
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
         }
     }
 }

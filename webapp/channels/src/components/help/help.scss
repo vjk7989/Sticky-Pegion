@@ -79,7 +79,7 @@
         }
 
         a {
-            color: var(--button-bg, #166de0);
+            color: var(--sp-link); // ADR-053
             text-decoration: none;
 
             &:hover {
@@ -115,7 +115,7 @@
             }
 
             a {
-                color: var(--button-bg, #166de0);
+                color: var(--sp-link); // ADR-053
                 text-decoration: none;
 
                 &:hover {
@@ -277,7 +277,7 @@
                 margin-bottom: 8px;
 
                 a {
-                    color: var(--button-bg, #166de0);
+                    color: var(--sp-link); // ADR-053
                     text-decoration: none;
 
                     &:hover {
@@ -322,7 +322,7 @@
             color: var(--center-channel-color, #3d3c40);
 
             a {
-                color: var(--button-bg, #166de0);
+                color: var(--sp-link); // ADR-053
                 font-weight: 500;
                 text-decoration: none;
 

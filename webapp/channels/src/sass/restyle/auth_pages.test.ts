@@ -280,7 +280,7 @@ describe('3b.4.24 token rule (ADR-053)', () => {
             login: 20,
             mfa: 5,
             signup: 23,
-            route: 6,
+            route: 7,
         });
     });
 

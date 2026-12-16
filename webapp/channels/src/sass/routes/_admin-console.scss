@@ -1136,7 +1136,7 @@
     .btn-default:focus {
         border: none;
         background-color: transparent;
-        color: variables.$primary-color;
+        color: var(--sp-link); // ADR-053
     }
 }
 

@@ -69,7 +69,7 @@
         }
 
         .DayPicker-Day--today {
-            color: var(--button-bg) !important;
+            color: var(--sp-link) !important; // ADR-053
 
             &::before {
                 background: rgba(var(--button-bg-rgb), 0.12) !important;

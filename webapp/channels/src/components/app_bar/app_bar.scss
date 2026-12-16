@@ -84,8 +84,8 @@ $app-bar-width: 44px;
 
             span:not(.pulsating_dot) {
                 padding: 2px;
-                background-color: white;
-                color: var(--button-bg);
+                background-color: var(--sp-panel-bg); // ADR-053
+                color: var(--sp-link); // ADR-053
                 font-size: 14px;
                 line-height: 20px;
                 vertical-align: middle;
@@ -124,7 +124,7 @@ $app-bar-width: 44px;
 
         .app-bar__icon.channel-header__icon--active {
             background: rgba(var(--button-bg-rgb), 0.08);
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
         }
     }
 

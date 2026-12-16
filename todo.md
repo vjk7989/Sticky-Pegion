@@ -407,7 +407,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.7.24 | Workbench navigator width | `[x]` | Haiku green: 3550/3550 workbench jest, eslint 0 err, tsc clean |
 | 3b.7.25 | Workbench accent + ID text | `[x]` | Haiku green: 3629 |
 | 3b.7.26 | Calendar default colour | `[x]` | Haiku green: 26 |
-| 3b.7.29 | Sweep primary-as-text → --sp-link (ADR-067/071) | `[ ]` | batch 4 |
+| 3b.7.29 | Sweep primary-as-text → --sp-link (ADR-067/071) | `[x]` | Haiku green: 5572; todos alert_banner:76 hex, _modal:1132 invalid colour, 7 TSX hits |
 | 3b.7.27 | Workbench page titles | `[x]` | Haiku green: 3629 |
 | 3b.7.31 | Docs tree icons | `[x]` | Haiku green: 3629 |
 | 3b.7.T | Trace: green dot, drafts badge, code block, browse footer, dropdown clip, tooltip #000, shield icon, 8px gap, 403 URLs, calendar time | `[.]` | explorer trace delivered (plan "Traced follow-ups"); Haiku closes it with 3b.7.R |

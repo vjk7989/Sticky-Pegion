@@ -221,19 +221,19 @@
 
                 &__icon-section {
                     margin-top: -2px;
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                     font-size: 18px;
                 }
             }
         }
 
         .upgradeLink {
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
             font-style: normal;
             font-weight: 600;
 
             &:hover {
-                color: var(--button-bg);
+                color: var(--sp-link); // ADR-053
                 font-style: normal;
                 font-weight: 600;
                 text-decoration: none;
@@ -245,13 +245,13 @@
             min-width: fit-content;
             border: none;
             background: none;
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
             font-weight: 600;
 
             &:hover:not(.disabled) {
                 border: none;
                 background: none;
-                color: var(--button-bg);
+                color: var(--sp-link); // ADR-053
                 text-decoration: underline;
             }
         }

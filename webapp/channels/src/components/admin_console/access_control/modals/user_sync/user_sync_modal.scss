@@ -23,7 +23,7 @@
     
         &.active {
             border-bottom: 2px solid var(--button-bg);
-            color: var(--button-bg);
+            color: var(--sp-link); // ADR-053
         }
     
         &:hover:not(.active) {

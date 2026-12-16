@@ -35,7 +35,7 @@
         }
 
         &--focused {
-            color: var(--button-bg); // Change color to match the border when focused
+            color: var(--sp-link); // ADR-053 Change color to match the border when focused
         }
 
         &--error {

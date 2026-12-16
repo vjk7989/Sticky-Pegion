@@ -4,7 +4,7 @@
 
 #systemUsersColumnTogglerMenu {
     i.icon.icon-checkbox-marked {
-        color: var(--button-bg);
+        color: var(--sp-link); // ADR-053
     }
 
     i.icon.icon-checkbox-blank-outline {

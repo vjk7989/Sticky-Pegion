@@ -145,14 +145,17 @@ function removedPairs(f: FixtureFile): Decl[] {
 function resolve(f: FixtureFile, b: Decl): string | undefined {
     const rules = compile(f.file).rules;
     const val = norm(b.value);
-    if (has(rules, b.selector, 'color', val)) {
+
+    // ADR-071 (3b.7.29): a fill of var(--button-bg) lives on as text colour var(--sp-link).
+    const textVal = val === 'var(--button-bg)' ? 'var(--sp-link)' : val;
+    if (has(rules, b.selector, 'color', textVal) || has(rules, b.selector, 'color', val)) {
         return f.baseColors.some((c) => c.selector === b.selector && norm(c.value) === val) ? 'dropped (same color already set)' : 'converted to color';
     }
     if (has(rules, b.selector + GUARD, 'fill', val) || has(rules, b.selector + ' svg' + GUARD, 'fill', val)) {
         return 'guarded';
     }
     const parent = b.selector.replace(/\s*>?\s*svg$/, '');
-    if (parent !== b.selector && has(rules, parent, 'color', val)) {
+    if (parent !== b.selector && (has(rules, parent, 'color', textVal) || has(rules, parent, 'color', val))) {
         return 'dropped (parent element sets the same color, svg inherits it)';
     }
     if ((/ img$/).test(b.selector) && has(rules, b.selector.replace(/ img$/, ' svg') + GUARD, 'fill', val)) {
@@ -277,7 +280,7 @@ describe('3b.3.7 i-n diff-driven fill checks', () => {
     test('_post.scss: converted rules keep their exact colour (svg-check, :active svg, card-icon svg)', () => {
         const rules = compile('sass/components/_post.scss').rules;
         expect(has(rules, '.post .image-preview-utility-buttons-container button.size-aware-image__copy_link .svg-check', 'color', 'var(--online-indicator)')).toBe(true);
-        expect(has(rules, '.post .image-preview-utility-buttons-container a.size-aware-image__download:active svg', 'color', 'var(--button-bg)')).toBe(true);
+        expect(has(rules, '.post .image-preview-utility-buttons-container a.size-aware-image__download:active svg', 'color', 'var(--sp-link)')).toBe(true);
         expect(has(rules, '.post .card-icon__container svg', 'color', 'var(--center-channel-color)')).toBe(true);
     });
 

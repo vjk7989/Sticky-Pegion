@@ -116,13 +116,13 @@
     border: 1px solid rgba(var(--button-bg-rgb), 0.32);
     border-radius: 4px;
     background: transparent;
-    color: var(--button-bg);
+    color: var(--sp-link); // ADR-053
     cursor: pointer;
     vertical-align: middle;
 
     &:hover {
         background: rgba(var(--button-bg-rgb), 0.08);
-        color: var(--button-bg);
+        color: var(--sp-link); // ADR-053
     }
 
     i {

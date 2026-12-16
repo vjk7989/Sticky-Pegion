@@ -16,7 +16,7 @@
     }
 
     &__link {
-        color: var(--button-bg);
+        color: var(--sp-link); // ADR-053
         font-size: 12px;
         font-weight: 600;
 

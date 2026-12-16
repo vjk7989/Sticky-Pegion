@@ -97,9 +97,9 @@ describe('3b.4.2 app bar: exact tokens per AC selector', () => {
         '.app__body .ProductRail__item--active',
         '.app__body .ProductRail__item--active:hover',
         '.app__body .ProductRail__item--active:focus',
-    ])('%s ends with color --sp-primary (the later of its two color rules)', (selector) => {
+    ])('%s ends with color --sp-link (the later of its two color rules)', (selector) => {
         const colors = declsFor(railCss, selector).filter((d) => d.prop === 'color').map((d) => d.value);
-        expect(colors[colors.length - 1]).toBe('var(--sp-primary)');
+        expect(colors[colors.length - 1]).toBe('var(--sp-link)');
     });
 
     test('the tile transitions its background with the §1 motion tokens', () => {
@@ -417,9 +417,9 @@ describe('3b.4.2 app bar: cascade on the real product_rail classes', () => {
         ['rest', false, 'rest', 'transparent', 'rgba(var(--sidebar-text-rgb), 0.75)'],
         ['hover', false, 'hover', 'var(--sp-nav-hover)', 'var(--sidebar-text)'],
         ['focus-visible', false, 'focus-visible', 'transparent', 'rgba(var(--sidebar-text-rgb), 0.75)'],
-        ['active', true, 'rest', 'var(--sp-nav-selected)', 'var(--sp-primary)'],
-        ['active + hover (selected wins)', true, 'hover', 'var(--sp-nav-selected)', 'var(--sp-primary)'],
-        ['active + focus-visible (selected wins)', true, 'focus-visible', 'var(--sp-nav-selected)', 'var(--sp-primary)'],
+        ['active', true, 'rest', 'var(--sp-nav-selected)', 'var(--sp-link)'],
+        ['active + hover (selected wins)', true, 'hover', 'var(--sp-nav-selected)', 'var(--sp-link)'],
+        ['active + focus-visible (selected wins)', true, 'focus-visible', 'var(--sp-nav-selected)', 'var(--sp-link)'],
     ])('%s: tile %s, icon color %s', (_name, active, state, tileBg, color) => {
         const {get} = mountRail({active});
         setState(get('item'), state);
@@ -428,11 +428,11 @@ describe('3b.4.2 app bar: cascade on the real product_rail classes', () => {
         expect(applied(get('item')).color).toBe(color);
     });
 
-    test('active: the guarded svg rule paints the glyph currentColor, so it takes --sp-primary', () => {
+    test('active: the guarded svg rule paints the glyph currentColor, so it takes --sp-link', () => {
         const {get} = mountRail({active: true});
 
         expect(applied(get('svg')).fill).toBe('currentColor');
-        expect(applied(get('item')).color).toBe('var(--sp-primary)');
+        expect(applied(get('item')).color).toBe('var(--sp-link)');
     });
 
     test('an svg with fill="none" keeps its own fill (ADR-054 guard)', () => {

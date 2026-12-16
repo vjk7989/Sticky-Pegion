@@ -351,7 +351,7 @@
         &--active,
         &--active:hover {
             background: rgba(var(--button-bg-rgb), 0.08);
-            color: functions.v(button-bg);
+            color: var(--sp-link); // ADR-053
             fill: functions.v(button-bg);
         }
     }
@@ -562,7 +562,7 @@ $emoji-footer-height:  $emoji-footer-border-width + $emoji-half-height + $emoji-
     a:hover {
         border-radius: 4px;
         background: rgba(var(--button-bg-rgb), 0.08);
-        color: var(--button-bg) !important; // it gets overriden by link color
+        color: var(--sp-link) !important; // ADR-053 it gets overriden by link color
         fill: var(--button-bg);
         font-size: 12px;
         font-weight: 600;

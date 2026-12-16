@@ -67,7 +67,7 @@
 
                 &.active {
                     border-bottom-color: var(--button-bg);
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                 }
             }
         }
@@ -182,7 +182,7 @@
                     border: none;
                     border-radius: var(--radius-s);
                     background-color: transparent;
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                     cursor: pointer;
                     font-size: 12px;
                     font-weight: 600;
@@ -298,7 +298,7 @@
 
                 &:hover:not(:disabled) {
                     background-color: rgba(var(--center-channel-color-rgb), 0.16);
-                    color: var(--button-bg);
+                    color: var(--sp-link); // ADR-053
                 }
 
                 &:disabled {
@@ -363,7 +363,7 @@
 
                             // Style @mentions
                             .mention {
-                                color: var(--button-bg);
+                                color: var(--sp-link); // ADR-053
                                 font-weight: 600;
                             }
                         }
@@ -374,7 +374,7 @@
                             border-radius: var(--radius-s);
                             margin-top: 2px;
                             background-color: rgba(var(--button-bg-rgb), 0.08);
-                            color: var(--button-bg);
+                            color: var(--sp-link); // ADR-053
                             font-size: 10px;
                             font-weight: 600;
                             letter-spacing: 0.1px;

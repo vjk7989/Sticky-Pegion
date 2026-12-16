@@ -366,7 +366,7 @@
 
             &:active {
                 background: rgba(var(--button-bg-rgb), 0.08);
-                color: functions.v(button-bg);
+                color: var(--sp-link); // ADR-053
             }
 
             .modal-title {
@@ -1139,7 +1139,7 @@
     .filter-control {
         border: none;
         background: none;
-        color: variables.$primary-color;
+        color: var(--sp-link); // ADR-053
 
         &:hover,
         &:focus,
@@ -1147,7 +1147,7 @@
             border: none;
             background: none;
             box-shadow: none;
-            color: variables.$primary-color;
+            color: var(--sp-link); // ADR-053
         }
     }
 }

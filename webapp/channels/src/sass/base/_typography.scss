@@ -28,7 +28,7 @@ a {
 }
 
 .color--link {
-    color: variables.$link-color;
+    color: var(--sp-link); // ADR-053
     cursor: pointer;
 
     &:hover,
