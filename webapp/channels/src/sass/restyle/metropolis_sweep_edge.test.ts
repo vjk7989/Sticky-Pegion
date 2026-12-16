@@ -437,8 +437,7 @@ const SAME_LINE: Array<[string, number, 'F' | 'C', number]> = [
     ['components/admin_console/license_settings/starter_edition/starter_edition.scss', 16, 'F', 126],
     ['components/admin_console/license_settings/starter_edition/starter_edition.scss', 85, 'F', 126],
     ['components/admin_console/license_settings/starter_edition/starter_edition.scss', 108, 'F', 126],
-    ['components/admin_console/license_settings/team_edition/team_edition.scss', 13, 'F', 66],
-    ['components/admin_console/license_settings/team_edition/team_edition.scss', 57, 'F', 66],
+    ['components/admin_console/license_settings/team_edition/team_edition.scss', 13, 'F', 22], // 3b.8.9 removed the team edition right-panel block (L57 row dropped; file now 22 lines)
     ['components/boards_empty_state/boards_empty_state.scss', 31, 'F', 43],
     ['components/channel_attributes/channel_attributes_form.scss', 12, 'F', 94],
     ['components/channel_settings_modal/channel_settings_access_rules_tab.scss', 50, 'F', 137],
@@ -495,10 +494,10 @@ const linesOf = (rel: string) => read(path.join(srcDir, rel)).split(/\r?\n/);
 const newlineCount = (rel: string) => (read(path.join(srcDir, rel)).match(/\n/g) || []).length;
 
 describe('3b.7.28 edge: same-line rule (SCSS, except _typography.scss)', () => {
-    test('the fixture has 72 changed lines in 55 files, 68 font-family and 4 comment', () => {
-        expect(SAME_LINE).toHaveLength(72);
+    test('the fixture has 71 changed lines in 55 files, 67 font-family and 4 comment', () => {
+        expect(SAME_LINE).toHaveLength(71);
         expect(new Set(SAME_LINE.map(([f]) => f)).size).toBe(55);
-        expect(SAME_LINE.filter(([, , k]) => k === 'F')).toHaveLength(68);
+        expect(SAME_LINE.filter(([, , k]) => k === 'F')).toHaveLength(67);
     });
 
     test.each([...new Map(SAME_LINE.map(([f, , , n]) => [f, n])).entries()])('%s keeps its line count (%i)', (rel, count) => {
