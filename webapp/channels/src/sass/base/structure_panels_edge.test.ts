@@ -465,8 +465,8 @@ const card = (a: Applied) => ({
 
 const CARD = {
     overflow: ['hidden', 'hidden'],
-    border: SIDES.map(() => '1px solid rgba(var(--center-channel-color-rgb), 0.08)'),
-    radius: CORNERS.map(() => 'var(--radius-m)'),
+    border: SIDES.map(() => '1px solid var(--sp-divider)'),
+    radius: CORNERS.map(() => 'var(--sp-radius-8)'),
 };
 
 const DESKTOP_WIDTHS = [1440, 1000, 769];
@@ -490,8 +490,11 @@ describe('structure panels (applied values on a realistic page)', () => {
         expect(bundle.some((e) => e.panel)).toBe(true);
     });
 
-    test('--radius-m resolves to 8px', () => {
-        expect(fs.readFileSync(path.join(sassDir, 'base', '_css_variables.scss'), 'utf8')).toMatch(/--radius-m:\s*8px;/);
+    test('--sp-radius-8 resolves to 8px and --sp-space-4 to 4px', () => {
+        const tokens = fs.readFileSync(path.join(sassDir, 'base', '_sp_tokens.scss'), 'utf8');
+
+        expect(tokens).toMatch(/--sp-radius-8:\s*8px;/);
+        expect(tokens).toMatch(/--sp-space-4:\s*4px;/);
     });
 
     describe.each(DESKTOP_WIDTHS)('rail shown, %ipx', (width) => {
@@ -525,25 +528,31 @@ describe('structure panels (applied values on a realistic page)', () => {
             expect(card(a)).toEqual({...CARD, overflow});
         });
 
-        test('#SidebarContainer has an 8px right margin', () => {
+        test('#SidebarContainer has a --sp-space-4 right margin', () => {
             mountPage();
 
-            expect(value(applied(bundle, el('SidebarContainer'), width), 'margin-right')).toBe('8px');
+            expect(value(applied(bundle, el('SidebarContainer'), width), 'margin-right')).toBe('var(--sp-space-4)');
         });
 
-        test('the width holder gets an 8px left margin only while the RHS is open', () => {
+        test('the width holder gets a --sp-space-4 left margin only while the RHS is open', () => {
             mountPage({rhs: 'open'});
-            expect(value(applied(bundle, el('holder'), width), 'margin-left')).toBe('8px');
+            expect(value(applied(bundle, el('holder'), width), 'margin-left')).toBe('var(--sp-space-4)');
 
             mountPage({rhs: 'closed'});
             const closed = applied(bundle, el('holder'), width);
             expect(closed['margin-left']?.panel ?? false).toBe(false);
         });
 
-        test.each(['channel_view', 'product-wrapper'])('%s uses the center channel background', (k) => {
-            mountPage({product: k === 'product-wrapper'});
+        test.each(['channel_view', 'product-wrapper', 'sidebar-right'])('%s uses the panel surface', (k) => {
+            mountPage({product: k === 'product-wrapper', rhs: k === 'sidebar-right' ? 'open' : 'closed'});
 
-            expect(value(applied(bundle, panelEl(k), width), 'background-color')).toBe('var(--center-channel-bg)');
+            expect(value(applied(bundle, panelEl(k), width), 'background-color')).toBe('var(--sp-panel-bg)');
+        });
+
+        test('#SidebarContainer uses the nav surface', () => {
+            mountPage();
+
+            expect(value(applied(bundle, el('SidebarContainer'), width), 'background-color')).toBe('var(--sp-nav-bg)');
         });
 
         test('channel links are 28px with 13px text, beating `#SidebarContainer .SidebarChannel .SidebarLink` (32px/14px)', () => {
@@ -624,10 +633,22 @@ describe('structure panels (applied values on a realistic page)', () => {
             return [k, Object.fromEntries(PROPS.map((p) => [p, value(a, p) ?? null]))];
         }));
 
-        test.each(ALL_WIDTHS.flatMap((w) => (['closed', 'open', 'expanded'] as const).map((rhs) => [w, rhs] as const)))('no rail at %ipx, RHS %s: _structure.scss gives the root-commit values', (width, rhs) => {
+        // 3b.4.5 (plan §8.8) restyles the global `#channel_view.channel-view` card for every layout: radius 8 and the
+        // panel surface. Every other value must still match the root commit. At 768px the mobile rule keeps radius 0.
+        const withChannelViewCard = (snap: ReturnType<typeof snapshot>, width: number) => {
+            const cv: Record<string, string | null> = {...snap.channel_view, 'background-color': 'var(--sp-panel-bg)'};
+            if (width > 768) {
+                for (const c of CORNERS) {
+                    cv[`border-${c}-radius`] = 'var(--sp-radius-8)';
+                }
+            }
+            return {...snap, channel_view: cv};
+        };
+
+        test.each(ALL_WIDTHS.flatMap((w) => (['closed', 'open', 'expanded'] as const).map((rhs) => [w, rhs] as const)))('no rail at %ipx, RHS %s: _structure.scss gives the root-commit values, plus the 3b.4.5 #channel_view card', (width, rhs) => {
             mountPage({rail: 'none', rhs});
 
-            expect(snapshot(structure, width)).toEqual(snapshot(rootStructure, width));
+            expect(snapshot(structure, width)).toEqual(withChannelViewCard(snapshot(rootStructure, width), width));
         });
 
         test.each(['closed', 'open', 'expanded'] as const)('rail at 768px, RHS %s: no panel declaration wins anywhere', (rhs) => {

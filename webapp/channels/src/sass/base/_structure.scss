@@ -337,6 +337,8 @@ body.app__body #root {
     // also sit on. Last in #root so it wins ties with the rules above. Mobile keeps its single panel and
     // the System Console keeps its own layout.
     &:has(> .ProductRail):not(.console__root) {
+        background-color: var(--sp-app-bg);
+
         @media screen and (min-width: 769px) {
             .main-wrapper {
                 border: none;
@@ -349,8 +351,8 @@ body.app__body #root {
             #channel_view,
             .product-wrapper,
             #sidebar-right {
-                border: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
-                border-radius: var(--radius-m);
+                border: 1px solid var(--sp-divider);
+                border-radius: var(--sp-radius-8);
             }
 
             #channel_view,
@@ -359,16 +361,18 @@ body.app__body #root {
             }
 
             #SidebarContainer {
-                margin-right: 8px;
+                margin-right: var(--sp-space-4);
+                background-color: var(--sp-nav-bg);
             }
 
             #channel_view,
-            .product-wrapper {
-                background-color: var(--center-channel-bg);
+            .product-wrapper,
+            #sidebar-right {
+                background-color: var(--sp-panel-bg);
             }
 
             &.rhs-open .sidebar--right--width-holder {
-                margin-left: 8px;
+                margin-left: var(--sp-space-4);
             }
 
             // Denser sidebar: 28px rows of 13px text, and 28px section headers of 11px capitals.
@@ -392,7 +396,7 @@ body.app__body #root {
 
         @media screen and (min-width: 769px) and (max-width: 1200px) {
             &.rhs-open-expanded #sidebar-right {
-                border-radius: var(--radius-m);
+                border-radius: var(--sp-radius-8);
             }
         }
     }
@@ -402,8 +406,8 @@ body.app__body #root {
 
 #channel_view.channel-view {
     overflow: hidden;
-    border-radius: var(--radius-l);
-    background: var(--center-channel-bg);
+    border-radius: var(--sp-radius-8);
+    background: var(--sp-panel-bg);
     box-shadow: var(--elevation-1);
 }
 

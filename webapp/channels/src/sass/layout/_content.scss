@@ -52,8 +52,8 @@
     height: 100%;
     flex-direction: column;
     padding-top: 50px;
-    border-radius: 12px;
-    background: var(--center-channel-bg);
+    border-radius: var(--sp-radius-8);
+    background: var(--sp-panel-bg);
     color: var(--center-channel-text);
 
     .channel__wrap & {

@@ -85,8 +85,8 @@ describe('structure: Huly panels with the product rail', () => {
     test.each(['#SidebarContainer', '#channel_view', '.product-wrapper', '#sidebar-right'])('%s is an 8px-radius card with a 1px border', (target) => {
         const decls = railDecls(target);
 
-        expect(decls['border-radius']).toBe('var(--radius-m)');
-        expect(decls.border).toBe('1px solid rgba(var(--center-channel-color-rgb), 0.08)');
+        expect(decls['border-radius']).toBe('var(--sp-radius-8)');
+        expect(decls.border).toBe('1px solid var(--sp-divider)');
     });
 
     test.each(['#channel_view', '#sidebar-right'])('%s clips its content', (target) => {
@@ -97,10 +97,11 @@ describe('structure: Huly panels with the product rail', () => {
         expect(railDecls(target).overflow).toBeUndefined();
     });
 
-    test('--radius-m is 8px', () => {
-        const variables = fs.readFileSync(path.join(sassDir, 'base', '_css_variables.scss'), 'utf8');
+    test('--sp-radius-8 is 8px and --sp-space-4 is 4px', () => {
+        const tokens = fs.readFileSync(path.join(sassDir, 'base', '_sp_tokens.scss'), 'utf8');
 
-        expect(variables).toMatch(/--radius-m:\s*8px;/);
+        expect(tokens).toMatch(/--sp-radius-8:\s*8px;/);
+        expect(tokens).toMatch(/--sp-space-4:\s*4px;/);
     });
 
     test('the main wrapper no longer draws a panel, and keeps an 8px inset', () => {
@@ -112,14 +113,16 @@ describe('structure: Huly panels with the product rail', () => {
         expect(decls.margin).toBe('0 8px 8px 0');
     });
 
-    test('the sidebar is 8px from the center, and the right-hand side 8px from it while open', () => {
-        expect(railDecls('#SidebarContainer')['margin-right']).toBe('8px');
-        expect(railDecls('.sidebar--right--width-holder', '.rhs-open')['margin-left']).toBe('8px');
+    test('the sidebar is --sp-space-4 from the center, and the right-hand side --sp-space-4 from it while open', () => {
+        expect(railDecls('#SidebarContainer')['margin-right']).toBe('var(--sp-space-4)');
+        expect(railDecls('.sidebar--right--width-holder', '.rhs-open')['margin-left']).toBe('var(--sp-space-4)');
     });
 
-    test('the center panels use the center channel background', () => {
-        expect(railDecls('#channel_view')['background-color']).toBe('var(--center-channel-bg)');
-        expect(railDecls('.product-wrapper')['background-color']).toBe('var(--center-channel-bg)');
+    test('the center and right-hand panels use the panel surface, the sidebar the nav surface', () => {
+        expect(railDecls('#channel_view')['background-color']).toBe('var(--sp-panel-bg)');
+        expect(railDecls('.product-wrapper')['background-color']).toBe('var(--sp-panel-bg)');
+        expect(railDecls('#sidebar-right')['background-color']).toBe('var(--sp-panel-bg)');
+        expect(railDecls('#SidebarContainer')['background-color']).toBe('var(--sp-nav-bg)');
     });
 
     test('sidebar rows are 28px high with 13px text', () => {
@@ -135,19 +138,26 @@ describe('structure: Huly panels with the product rail', () => {
     });
 
     test('the panel rules are for desktop only, so mobile keeps its single panel', () => {
+        // 3b.4.5: the one rule outside the media query is the rail #root backdrop, which has no card props.
         const panelProps = ['border', 'border-radius', 'background-color', 'height', 'font-size'];
         const panelRules = current.filter((rule) => rule.selector.includes(':has(> .ProductRail)') && panelProps.some((prop) => prop in rule.decls));
+        const backdrop = panelRules.filter((rule) => rule.media === '');
 
-        expect(panelRules.length).toBeGreaterThan(0);
-        for (const rule of panelRules) {
+        expect(backdrop).toEqual([{media: '', selector: '#root:has(> .ProductRail):not(.console__root), body.app__body #root:has(> .ProductRail):not(.console__root)', decls: {'background-color': 'var(--sp-app-bg)'}}]);
+        expect(panelRules.length).toBeGreaterThan(1);
+        for (const rule of panelRules.filter((r) => r !== backdrop[0])) {
             expect(rule.media).toContain('(min-width: 769px)');
         }
     });
 
-    test('every rule that does not name the rail is as it was in the root commit', () => {
+    test('every rule that does not name the rail is as it was in the root commit, except the #channel_view card', () => {
+        // 3b.4.5 (plan §8.8) restyles `#channel_view.channel-view` for every layout: radius 8 and the panel surface.
+        const card = '#channel_view.channel-view';
         const withoutRail = (rules: FlatRule[]) => rules.filter((rule) => !railOnly(rule)).map((rule) => JSON.stringify(rule));
+        const expected = flatten(rootCommitCss).map((rule) => (rule.selector === card && rule.media === '' ? {...rule, decls: {...rule.decls, 'border-radius': 'var(--sp-radius-8)', background: 'var(--sp-panel-bg)'}} : rule));
 
-        expect(withoutRail(current)).toEqual(withoutRail(flatten(rootCommitCss)));
+        expect(expected.some((rule) => rule.selector === card)).toBe(true);
+        expect(withoutRail(current)).toEqual(withoutRail(expected));
     });
 
     test('the admin console grid is unchanged', () => {
