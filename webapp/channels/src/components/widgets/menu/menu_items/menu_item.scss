@@ -1,11 +1,9 @@
-@use 'utils/variables';
-
 .Menu {
     .MenuItem {
         display: flex;
         width: 100%;
         align-items: center;
-        font-size: 14px;
+        font-size: var(--sp-font-size-14);
 
         &.MenuItem--with-icon {
             .MenuItem__help-text {
@@ -87,16 +85,23 @@
             display: block;
             overflow: hidden;
             width: 100%;
+            min-height: var(--sp-control-height-32);
             align-items: center;
-            padding: 1px 16px;
+            padding: 0 var(--sp-space-8);
+            border-radius: var(--sp-radius-4);
             clear: both;
-            color: inherit;
+            color: var(--sp-text-caption);
             cursor: pointer;
             font-weight: normal;
-            line-height: 28px;
+            line-height: var(--sp-control-height-32);
             text-align: left;
             text-overflow: ellipsis;
+            transition: background-color var(--sp-duration) var(--sp-ease);
             white-space: nowrap;
+
+            &:hover:not(.disabled) {
+                background-color: var(--sp-popup-hover);
+            }
 
             i.icon {
                 padding: 0 3px;
@@ -171,18 +176,18 @@
             }
 
             &.MenuItem__dangerous {
-                color: var(--dnd-indicator);
+                color: var(--error-text);
 
                 i {
-                    color: var(--dnd-indicator) !important;
+                    color: var(--error-text) !important;
                 }
 
-                &:is(:hover, :active, :focus) {
-                    background-color: var(--dnd-indicator) !important;
-                    color: var(--button-color);
+                &:is(:hover, :active, :focus):not(.disabled) {
+                    background-color: var(--sp-popup-hover) !important;
+                    color: var(--error-text);
 
                     i {
-                        color: var(--button-color) !important;
+                        color: var(--error-text) !important;
                     }
                 }
             }
@@ -339,6 +344,6 @@
 }
 
 .MenuItem__divider {
-    border-top: variables.$border-gray;
+    border-top: 1px solid var(--sp-divider);
     margin: 8px 0;
 }

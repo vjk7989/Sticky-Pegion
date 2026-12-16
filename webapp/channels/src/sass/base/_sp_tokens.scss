@@ -26,7 +26,6 @@
     --sp-ghost-pressed: rgba(var(--sp-text-base-rgb), 0.11);
     --sp-nav-hover: rgba(var(--sp-nav-text-rgb), 0.04);
     --sp-nav-selected: rgba(var(--sp-nav-text-rgb), 0.08);
-    --sp-focus: #5190EC;
     --sp-primary-base: #205DC2;
     --sp-primary-hover: #3575DE;
     --sp-primary-pressed: #1C52AB;
@@ -100,6 +99,11 @@
     --sp-aside-width: 400px;
     --sp-header-height: 56px;
     --sp-statusbar-height: 36px;
+    --sp-tooltip-text: #FFFFFF;
+    --sp-tooltip-chip: rgba(255, 255, 255, .1);
+    --sp-error-text: var(--error-text);
+    --sp-mention-bg: var(--mention-bg);
+    --sp-nav-active: var(--sidebar-text-active-border);
 }
 
 :root,
@@ -116,6 +120,10 @@ html[data-sp-theme="light"] {
     --sp-card-bg: rgba(0, 0, 0, .03);
     --sp-card-border: rgba(0, 0, 0, .04);
     --sp-code-bg: rgba(0, 0, 0, .05);
+    --sp-focus: #5190EC;
+    --sp-modal-overlay: rgba(0, 0, 0, .4);
+    --sp-button-hover: #3575DE;
+    --sp-button-pressed: #1C52AB;
 }
 
 html[data-sp-theme="dark"] {
@@ -131,6 +139,10 @@ html[data-sp-theme="dark"] {
     --sp-card-bg: rgba(222, 222, 240, .055);
     --sp-card-border: rgba(255, 255, 255, .06);
     --sp-code-bg: #262F40;
+    --sp-focus: #5190EC;
+    --sp-modal-overlay: rgba(0, 0, 0, .6);
+    --sp-button-hover: #669DEE;
+    --sp-button-pressed: #477FD0;
 }
 
 html[data-sp-theme="custom-light"] {
@@ -146,6 +158,10 @@ html[data-sp-theme="custom-light"] {
     --sp-card-bg: rgba(var(--sp-text-base-rgb), .04);
     --sp-card-border: rgba(var(--sp-text-base-rgb), .08);
     --sp-code-bg: color-mix(in srgb, var(--center-channel-bg), rgb(var(--sp-text-base-rgb)) 8%);
+    --sp-focus: var(--button-bg);
+    --sp-modal-overlay: rgba(0, 0, 0, .4);
+    --sp-button-hover: color-mix(in srgb, var(--sp-primary), white 12%);
+    --sp-button-pressed: color-mix(in srgb, var(--sp-primary), black 12%);
 }
 
 html[data-sp-theme="custom-dark"] {
@@ -161,4 +177,8 @@ html[data-sp-theme="custom-dark"] {
     --sp-card-bg: rgba(var(--sp-text-base-rgb), .04);
     --sp-card-border: rgba(var(--sp-text-base-rgb), .08);
     --sp-code-bg: color-mix(in srgb, var(--center-channel-bg), rgb(var(--sp-text-base-rgb)) 8%);
+    --sp-focus: var(--button-bg);
+    --sp-modal-overlay: rgba(0, 0, 0, .6);
+    --sp-button-hover: color-mix(in srgb, var(--sp-primary), white 12%);
+    --sp-button-pressed: color-mix(in srgb, var(--sp-primary), black 12%);
 }

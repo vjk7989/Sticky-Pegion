@@ -310,8 +310,12 @@ describe('kind 2 derived ramp (AC)', () => {
         expectAlpha('--sp-nav-selected', '--sidebar-text-rgb', 0.08);
     });
 
-    test('focus is #5190EC', () => {
-        expect(rootMap.get('--sp-focus')?.toUpperCase()).toBe('#5190EC');
+    test('focus is #5190EC in the built-in themes and the button colour in custom ones', () => {
+        expect(themeMap('light').get('--sp-focus')?.toUpperCase()).toBe('#5190EC');
+        expect(themeMap('dark').get('--sp-focus')?.toUpperCase()).toBe('#5190EC');
+        expect(themeMap('custom-light').get('--sp-focus')).toBe('var(--button-bg)');
+        expect(themeMap('custom-dark').get('--sp-focus')).toBe('var(--button-bg)');
+        expect(rootMap.has('--sp-focus')).toBe(false);
     });
 });
 
@@ -365,11 +369,63 @@ describe('built-in and custom surfaces (AC, parsed from output)', () => {
         for (const t of ['custom-light', 'custom-dark']) {
             const derived = [...themeMap(t)].filter(([, v]) => v.includes('var('));
 
-            // All but at most one fixed value (the tooltip) must be derived.
-            expect(derived.length).toBeGreaterThanOrEqual(themeMap(t).size - 1);
+            // All but two fixed values (the tooltip and the modal overlay) must be derived.
+            expect(derived.length).toBeGreaterThanOrEqual(themeMap(t).size - 2);
             expect(themeMap(t).get('--sp-app-bg')).toContain('--center-channel-bg');
             expect([...themeMap(t)].filter(([k, v]) => v === light.get(k) && v === dark.get(k)).length).toBeLessThanOrEqual(1);
         }
+    });
+});
+
+describe('3b.4.1 token additions', () => {
+    const PER_THEME = ['--sp-focus', '--sp-modal-overlay', '--sp-button-hover', '--sp-button-pressed'];
+
+    test.each(THEMES)('%s block declares every per-theme key', (t) => {
+        PER_THEME.forEach((k) => expect(themeMap(t).has(k)).toBe(true));
+    });
+
+    test('per-theme keys are not in the main :root block', () => {
+        PER_THEME.forEach((k) => expect(rootMap.has(k)).toBe(false));
+    });
+
+    test('built-in blocks use literal values and no color-mix', () => {
+        for (const t of ['light', 'dark']) {
+            PER_THEME.forEach((k) => expect(themeMap(t).get(k)).not.toContain('color-mix'));
+        }
+    });
+
+    test('light button hover/pressed reuse the primary ramp; dark is the 12% mix of #5190EC', () => {
+        expect(themeMap('light').get('--sp-button-hover')).toBe(rootMap.get('--sp-primary-hover'));
+        expect(themeMap('light').get('--sp-button-pressed')).toBe(rootMap.get('--sp-primary-pressed'));
+        expect(themeMap('dark').get('--sp-button-hover')).toBe('#669DEE');
+        expect(themeMap('dark').get('--sp-button-pressed')).toBe('#477FD0');
+    });
+
+    test('custom blocks derive button hover/pressed with color-mix and no literal hex', () => {
+        for (const t of ['custom-light', 'custom-dark']) {
+            const m = themeMap(t);
+            expect(m.get('--sp-button-hover')).toBe('color-mix(in srgb, var(--sp-primary), white 12%)');
+            expect(m.get('--sp-button-pressed')).toBe('color-mix(in srgb, var(--sp-primary), black 12%)');
+            for (const k of ['--sp-focus', '--sp-button-hover', '--sp-button-pressed']) {
+                expect(m.get(k)).not.toMatch(/#[0-9A-Fa-f]{3,6}\b/);
+            }
+        }
+    });
+
+    test('modal overlay is black at .4 (light) and .6 (dark), custom blocks follow their base', () => {
+        expect(themeMap('light').get('--sp-modal-overlay')).toBe('rgba(0, 0, 0, .4)');
+        expect(themeMap('dark').get('--sp-modal-overlay')).toBe('rgba(0, 0, 0, .6)');
+        expect(themeMap('custom-light').get('--sp-modal-overlay')).toBe('rgba(0, 0, 0, .4)');
+        expect(themeMap('custom-dark').get('--sp-modal-overlay')).toBe('rgba(0, 0, 0, .6)');
+    });
+
+    test('shared tooltip tokens and aliases live in :root and point at the right slots', () => {
+        expect(rootMap.get('--sp-tooltip-text')).toBe('#FFFFFF');
+        expect(rootMap.get('--sp-tooltip-chip')).toBe('rgba(255, 255, 255, .1)');
+        expect(rootMap.get('--sp-error-text')).toBe('var(--error-text)');
+        expect(rootMap.get('--sp-mention-bg')).toBe('var(--mention-bg)');
+        expect(rootMap.get('--sp-nav-active')).toBe('var(--sidebar-text-active-border)');
+        ['--sp-tooltip-text', '--sp-tooltip-chip'].forEach((k) => expect(themeMap('dark').has(k)).toBe(false));
     });
 });
 

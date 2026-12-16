@@ -41,7 +41,6 @@ export const rampTokens: Entry[] = [
     alpha('--sp-ghost-pressed', '--sp-text-base-rgb', 0.11),
     alpha('--sp-nav-hover', '--sp-nav-text-rgb', 0.04),
     alpha('--sp-nav-selected', '--sp-nav-text-rgb', 0.08),
-    ['--sp-focus', '#5190EC'],
 ];
 
 export const surfaceKeys = [
@@ -57,11 +56,23 @@ export const surfaceKeys = [
     '--sp-card-bg',
     '--sp-card-border',
     '--sp-code-bg',
+    '--sp-focus',
+    '--sp-modal-overlay',
+    '--sp-button-hover',
+    '--sp-button-pressed',
 ];
 
+// Mixes #rrggbb towards white (to=255) or black (to=0) by pct, rounded per channel.
+const mixHex = (hex: string, to: number, pct: number) => '#' + [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16);
+    return Math.round(c + (((to - c) * pct) / 100)).toString(16).padStart(2, '0').toUpperCase();
+}).join('');
+
+const FOCUS = '#5190EC';
+
 const surfaceValues = {
-    dark: ['#161719', '#0E0F10', '#1E2024', '#1F2328', '#2C3139', '#323842', '#2C3139', '#1D1F23', '#1A1C20', 'rgba(222, 222, 240, .055)', 'rgba(255, 255, 255, .06)', '#262F40'],
-    light: ['#F1F1F4', '#D9D9DD', '#FBFBFC', '#FFFFFF', '#EBEBEB', '#EBEBEB', '#444248', '#F7F7F8', '#EFEFF2', 'rgba(0, 0, 0, .03)', 'rgba(0, 0, 0, .04)', 'rgba(0, 0, 0, .05)'],
+    dark: ['#161719', '#0E0F10', '#1E2024', '#1F2328', '#2C3139', '#323842', '#2C3139', '#1D1F23', '#1A1C20', 'rgba(222, 222, 240, .055)', 'rgba(255, 255, 255, .06)', '#262F40', FOCUS, 'rgba(0, 0, 0, .6)', mixHex(FOCUS, 255, 12), mixHex(FOCUS, 0, 12)],
+    light: ['#F1F1F4', '#D9D9DD', '#FBFBFC', '#FFFFFF', '#EBEBEB', '#EBEBEB', '#444248', '#F7F7F8', '#EFEFF2', 'rgba(0, 0, 0, .03)', 'rgba(0, 0, 0, .04)', 'rgba(0, 0, 0, .05)', FOCUS, 'rgba(0, 0, 0, .4)', '#3575DE', '#1C52AB'],
 };
 
 const mix = (pct: number) => `color-mix(in srgb, var(--center-channel-bg), rgb(var(--sp-text-base-rgb)) ${pct}%)`;
@@ -80,15 +91,20 @@ const surfaceCustom = [
     'rgba(var(--sp-text-base-rgb), .04)',
     'rgba(var(--sp-text-base-rgb), .08)',
     mix(8),
+    'var(--button-bg)',
+    'rgba(0, 0, 0, .4)',
+    'color-mix(in srgb, var(--sp-primary), white 12%)',
+    'color-mix(in srgb, var(--sp-primary), black 12%)',
 ];
 
 const TOOLTIP_INDEX = surfaceKeys.indexOf('--sp-tooltip-bg');
+const OVERLAY_INDEX = surfaceKeys.indexOf('--sp-modal-overlay');
 
 export const surfaceBlocks: Array<{selector: string; values: string[]}> = [
     {selector: ':root,\nhtml[data-sp-theme="light"]', values: surfaceValues.light},
     {selector: 'html[data-sp-theme="dark"]', values: surfaceValues.dark},
     {selector: 'html[data-sp-theme="custom-light"]', values: surfaceCustom.map((v, i) => (i === TOOLTIP_INDEX ? '#444248' : v))},
-    {selector: 'html[data-sp-theme="custom-dark"]', values: surfaceCustom},
+    {selector: 'html[data-sp-theme="custom-dark"]', values: surfaceCustom.map((v, i) => (i === OVERLAY_INDEX ? 'rgba(0, 0, 0, .6)' : v))},
 ];
 
 const px = (n: number) => `${n}px`;
@@ -138,6 +154,11 @@ export const sharedTokens: Entry[] = [
     ['--sp-aside-width', '400px'],
     ['--sp-header-height', '56px'],
     ['--sp-statusbar-height', '36px'],
+    ['--sp-tooltip-text', '#FFFFFF'],
+    ['--sp-tooltip-chip', 'rgba(255, 255, 255, .1)'],
+    alias('--sp-error-text', '--error-text'),
+    alias('--sp-mention-bg', '--mention-bg'),
+    alias('--sp-nav-active', '--sidebar-text-active-border'),
 ];
 
 const decls = (entries: Entry[]) => entries.map(([k, v]) => `    ${k}: ${v};`).join('\n');

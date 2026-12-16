@@ -206,7 +206,10 @@ describe('compass bridge edge cases', () => {
 
         test('bridged tokens are theme invariant (defined in a :root-only block, so the bridge never flips by theme)', () => {
             const rootOnly = new Set(spBlocks.filter((b) => b.selectors.length === 1 && b.selectors[0] === ':root').flatMap((b) => b.decls.map(([n]) => n)));
-            const themed = bridgeDecls.flatMap(([, v]) => varRefs(v)).filter((r) => !rootOnly.has(r));
+
+            // --sp-focus is per-theme since 3b.4.1 (--button-bg in custom themes). The bridge sits on the <html> element
+            // that carries data-sp-theme, so the var() still resolves there.
+            const themed = bridgeDecls.flatMap(([, v]) => varRefs(v)).filter((r) => !rootOnly.has(r) && r !== '--sp-focus');
             expect(themed).toEqual([]);
         });
     });

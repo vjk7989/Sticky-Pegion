@@ -11,8 +11,11 @@ a.MuiMenuItem-root {
         min-width: 114px;
         max-width: 496px;
         max-height: 80vh;
-        background-color: var(--center-channel-bg);
-        box-shadow: var(--elevation-4), 0 0 0 1px rgba(var(--center-channel-color-rgb), 0.12) inset;
+        padding: var(--sp-space-4);
+        border: 1px solid var(--sp-divider);
+        border-radius: var(--sp-radius-8);
+        background-color: var(--sp-popup);
+        box-shadow: var(--sp-shadow-popup);
 
         // MUI sets top on the paper's margin edge and measures the border box,
         // so this margin shifts a menu that opens below its trigger down by 4px.
@@ -28,7 +31,7 @@ a.MuiMenuItem-root {
     &.AsSubMenu {
         pointer-events: none;
         & .MuiPaper-root {
-            box-shadow: var(--elevation-5), 0 0 0 1px rgba(var(--center-channel-color-rgb), 0.12) inset;
+            box-shadow: var(--sp-shadow-popup);
             // Scrollbar lives on the paper; without this, hover passes through and closes the submenu.
             pointer-events: auto;
         }
@@ -43,6 +46,8 @@ a.MuiMenuItem-root {
         min-width: 0;
         max-width: none;
         max-height: none;
+        padding: 0;
+        border: none;
         background-color: transparent;
         box-shadow: none;
     }

@@ -153,21 +153,22 @@
 - check_icu.test.js "cannot read: EACCES" fails on Windows only (chmod ignored); pre-existing, not Phase 3b [ ]
 
 ### 3b.4 Restyle (plan docs/plans/phase-3b-restyle.md, ADR-053..056) [.] plan approved with changes; wave 1 running
-- 3b.4.0 SCSS test helper [ ]
-- 3b.4.1 token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) [ ]
+- 3b.4.0 SCSS test helper [x]
+- 3b.4.1 token additions (overlay, button states, focus per theme, aliases, tooltip text/chip) [x]
 - 3b.4.2 app bar 68px [ ]
-- 3b.4.3 team sidebar + global header [ ]
+- 3b.4.3 team sidebar + global header [.] fix round 2 green (1312 pass); Haiku running
 - 3b.4.4 left sidebar [ ]
 - 3b.4.5 shell surfaces + cards [ ]
-- 3b.4.6 channel header [ ]
+- 3b.4.6 channel header [.] fix round 1 in; test being updated
 - 3b.4.7 channel intro + mobile navbar [ ]
-- 3b.4.8 post rows [ ]
-- 3b.4.9 post chrome, hover menu, reactions, composer container [ ]
+- 3b.4.8 post rows [.] built (1191 pass, IST baseline only); edge tests running; highlight, pinned tint and code blocks moved to 3b.4.9
+- 3b.4.9 post chrome, hover menu, reactions, composer container (+ from 3b.4.8: post--highlight --sp-selected, pinned/flagged tint, post-code --sp-code-bg radius 4; check .post-row__padding matches 8/20) [ ]
 - 3b.4.10 RHS + thread viewer [ ]
 - 3b.4.11 threads list [ ]
 - 3b.4.12 composer box [ ]
 - 3b.4.13 composer extras [ ]
-- 3b.4.14 menus + autocomplete [ ]
+- 3b.4.14 menus + autocomplete [x]
+- 3b.4.14b menu group header (menu_header.scss: 12/600 tertiary) + group divider (menu_group.scss: --sp-divider) + dangerous hover excludes .disabled [x]
 - 3b.4.15 popovers + tooltips [ ]
 - 3b.4.16 base modals [ ]
 - 3b.4.17 settings + confirm modals [ ]
@@ -180,11 +181,11 @@
 - 3b.4.24 login, signup, MFA [ ]
 - 3b.4.25 auth chrome + error page [ ]
 - 3b.4.26 emoji picker [ ]
-- 3b.4.27 search + files [ ]
+- 3b.4.27 search + files (+ global header search box: 32, radius 4, 14px) [ ]
 - 3b.4.28 toasts [ ]
 - 3b.4.29 banners [ ]
 - 3b.4.30 loader colours [ ]
-- 3b.4.31-34 email templates, 4 groups [ ]
+- 3b.4.31-34 email templates, 4 groups [.] blocked: bulk replace denied by auto-mode check; waiting for user approval (counts in hand)
 - 3b.4.35 channel switcher + browse channels [ ]
 - 3b.4.36 profile popover + channel members RHS [ ]
 - 3b.4.37 user settings modal + marketplace + drafts [ ]

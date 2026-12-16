@@ -6,14 +6,14 @@
         min-width: 225px;
         max-width: 270px;
         max-height: 80vh;
-        padding: 8px 0;
-        border: solid 1px rgba(var(--center-channel-color-rgb), 0.12);
-        border-radius: var(--radius-s);
-        background-color: var(--center-channel-bg);
-        box-shadow: var(--elevation-4);
+        padding: var(--sp-space-4);
+        border: solid 1px var(--sp-divider);
+        border-radius: var(--sp-radius-8);
+        background-color: var(--sp-popup);
+        box-shadow: var(--sp-shadow-popup);
 
         ul {
-            padding: 8px 0;
+            padding: 0;
             margin: 0;
         }
 
@@ -85,7 +85,7 @@
         height: 1px;
         padding: 0;
         margin: 8px 0;
-        background: rgba(var(--center-channel-color-rgb), 0.08);
+        background: var(--sp-divider);
         pointer-events: none;
 
         span {

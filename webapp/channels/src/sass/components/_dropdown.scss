@@ -1,7 +1,10 @@
 .dropdown-menu {
-    border-radius: 4px;
-    background: var(--center-channel-bg);
-    color: var(--center-channel-color);
+    padding: var(--sp-space-4);
+    border: 1px solid var(--sp-divider);
+    border-radius: var(--sp-radius-8);
+    background: var(--sp-popup);
+    box-shadow: var(--sp-shadow-popup);
+    color: var(--sp-text-caption);
 
     &.colorpicker {
         z-index: 2500;
