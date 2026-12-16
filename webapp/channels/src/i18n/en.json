@@ -16116,7 +16116,7 @@
     "description": "Admin console label for the text input holding the URL of the 'About' link shown on login/signup pages; ends with a colon."
   },
   "admin.support.enableAskCommunityDesc": {
-    "defaultMessage": "When true, \"Ask the community\" link appears on the Sticky Pigeon user interface and Help Menu, which allows users to join the Mattermost Community to ask questions and help others troubleshoot issues. When false, the link is hidden from users.",
+    "defaultMessage": "When true, \"Ask the community\" link appears on the Sticky Pigeon user interface and Help Menu, which allows users to join the community to ask questions and help others troubleshoot issues. When false, the link is hidden from users.",
     "description": "Admin console help text for the 'Enable Ask Community Link' toggle; 'Ask the community' is the label of the end-user help menu link it controls."
   },
   "admin.support.enableAskCommunityTitle": {
@@ -24235,28 +24235,12 @@
     "defaultMessage": "The service provider {service} did not provide an authorization code in the redirect URL.",
     "description": "Used as both title and body of the error page when the OAuth provider's redirect lacked an authorization code; {service} is the provider name."
   },
-  "error.oauth_missing_code.forum": {
-    "defaultMessage": "If you reviewed the above and are still having trouble with configuration, you may post in our {link} where we'll be happy to help with issues during setup.",
-    "description": "Paragraph on the error page shown when an OAuth login response is missing the authorization code; {link} is replaced with the 'Troubleshooting forum' link text."
-  },
-  "error.oauth_missing_code.forum.link": {
-    "defaultMessage": "Troubleshooting forum",
-    "description": "Link text inserted into the OAuth error page paragraph; links to the Mattermost troubleshooting forum."
-  },
   "error.oauth_missing_code.gitlab": {
     "defaultMessage": "For {link} please make sure you followed the setup instructions.",
     "description": "Line on the OAuth missing-code error page; {link} is replaced with the linked product name 'GitLab'; audience is an admin configuring SSO."
   },
   "error.oauth_missing_code.gitlab.link": {
     "defaultMessage": "GitLab",
-    "description": "Product name used as link text on the OAuth error page; usually left untranslated."
-  },
-  "error.oauth_missing_code.google": {
-    "defaultMessage": "For {link} make sure your administrator enabled the Google+ API.",
-    "description": "Line on the OAuth missing-code error page; {link} is replaced with the linked product name 'Google Apps'."
-  },
-  "error.oauth_missing_code.google.link": {
-    "defaultMessage": "Google Apps",
     "description": "Product name used as link text on the OAuth error page; usually left untranslated."
   },
   "error.oauth_missing_code.office365": {
@@ -27602,14 +27586,6 @@
   "marketplace_modal.title": {
     "defaultMessage": "App Marketplace",
     "description": "Title of the dialog where admins browse and install plugins and apps."
-  },
-  "marketplace_modal.web_marketplace_link.desc": {
-    "defaultMessage": "Connect the tools you use most to Sticky Pigeon",
-    "description": "Description line in the App Marketplace banner linking to the public web marketplace; 'Mattermost' is the product name."
-  },
-  "marketplace_modal.web_marketplace_link.title": {
-    "defaultMessage": "Discover community integrations",
-    "description": "Title of the App Marketplace banner linking to the public web marketplace of community integrations."
   },
   "media_gallery.count_label": {
     "defaultMessage": "{count, plural, one {# item} other {# items}}",

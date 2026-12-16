@@ -62,4 +62,19 @@ describe('ErrorPage', () => {
         expect(document.body.classList.contains('sticky')).toBe(false);
         expect(document.body.classList.contains('app__body')).toBe(false);
     });
+
+    it('oauth missing code lists GitLab and Entra ID without Google+ or forum copy', () => {
+        renderWithContext(
+            <ErrorPage
+                location={{
+                    search: `?type=${ErrorPageTypes.OAUTH_MISSING_CODE}&service=GitLab`,
+                }}
+            />,
+        );
+
+        expect(screen.getByText('GitLab')).toBeInTheDocument();
+        expect(screen.getByText('Entra ID')).toBeInTheDocument();
+        expect(screen.queryByText(/Google/)).not.toBeInTheDocument();
+        expect(screen.queryByText(/forum/i)).not.toBeInTheDocument();
+    });
 });

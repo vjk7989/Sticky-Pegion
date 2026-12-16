@@ -119,23 +119,6 @@ const ErrorMessage: React.FC<Props> = ({type, message, service, isGuest}: Props)
                     </p>
                     <p>
                         <FormattedMessage
-                            id='error.oauth_missing_code.google'
-                            defaultMessage='For {link} make sure your administrator enabled the Google+ API.'
-                            values={{
-                                link: (
-                                    <ErrorLink
-                                        url={`${PRODUCT_LINK_BASE}/docs/deployment/sso-google.html`}
-                                        message={defineMessage({
-                                            id: 'error.oauth_missing_code.google.link',
-                                            defaultMessage: 'Google Apps',
-                                        })}
-                                    />
-                                ),
-                            }}
-                        />
-                    </p>
-                    <p>
-                        <FormattedMessage
                             id='error.oauth_missing_code.office365'
                             defaultMessage='For {link} make sure the administrator of your Microsoft organization has enabled the Sticky Pigeon app.'
                             values={{
@@ -162,23 +145,6 @@ const ErrorMessage: React.FC<Props> = ({type, message, service, isGuest}: Props)
                                         message={defineMessage({
                                             id: 'error.oauth_missing_code.gitlab.link',
                                             defaultMessage: 'GitLab',
-                                        })}
-                                    />
-                                ),
-                            }}
-                        />
-                    </p>
-                    <p>
-                        <FormattedMessage
-                            id='error.oauth_missing_code.forum'
-                            defaultMessage="If you reviewed the above and are still having trouble with configuration, you may post in our {link} where we'll be happy to help with issues during setup."
-                            values={{
-                                link: (
-                                    <ErrorLink
-                                        url={`${PRODUCT_LINK_BASE}/forum/c/trouble-shoot`}
-                                        message={defineMessage({
-                                            id: 'error.oauth_missing_code.forum.link',
-                                            defaultMessage: 'Troubleshooting forum',
                                         })}
                                     />
                                 ),
