@@ -17,7 +17,7 @@ type Props = {
 
 const styles = {
     nav: {
-        width: 240,
+        width: sp.navigatorWidth,
         flexShrink: 0,
         display: 'flex',
         flexDirection: 'column',

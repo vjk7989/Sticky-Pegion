@@ -86,6 +86,9 @@ export const sp = {
     controlHeight32: 'var(--sp-control-height-32)',
     controlHeight40: 'var(--sp-control-height-40)',
 
+    // the navigator column width shared by tracker, docs, calendar and planner
+    navigatorWidth: 'var(--sp-navigator-width)',
+
     // neutral default for labels and calendars (plan note 13), one of the 24 label tokens
     labelDefault: 'var(--sp-label-grey)',
 } as const;

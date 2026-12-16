@@ -126,12 +126,12 @@ const noonOf = (ms: number, tz: string) => {
 type Dialog = {kind: 'create'; start: number; end: number; allDay: boolean} | {kind: 'edit'; event: CalendarEvent; occStart: number};
 
 const styles = {
-    root: {display: 'flex', height: '100%', background: sp.panelBg, color: sp.text},
-    side: {width: 220, flexShrink: 0, padding: sp.space12, overflowY: 'auto', background: sp.navBg, color: sp.navText, display: 'flex', flexDirection: 'column', gap: sp.space8},
+    root: {display: 'flex', gap: sp.space8, height: '100%', background: 'transparent', color: sp.text},
+    side: {width: sp.navigatorWidth, flexShrink: 0, padding: sp.space12, overflowY: 'auto', background: sp.navBg, border: `1px solid ${sp.border}`, borderRadius: sp.radius8, color: sp.navText, display: 'flex', flexDirection: 'column', gap: sp.space8},
     sideHeading: {fontWeight: 600},
     calRow: {display: 'flex', alignItems: 'center', gap: sp.space6},
     dot: {width: 10, height: 10, borderRadius: '50%', flexShrink: 0},
-    main: {flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', padding: sp.space12},
+    main: {flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', padding: sp.space12, overflow: 'hidden', background: sp.panelBg, border: `1px solid ${sp.border}`, borderRadius: sp.radius8},
     toolbar: {display: 'flex', alignItems: 'center', gap: sp.space8, marginBottom: sp.space8, flexWrap: 'wrap'},
     label: {margin: `0 ${sp.space8}`, fontSize: sp.fontSize18, flex: 1},
     button: {padding: `${sp.space4} ${sp.space12}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},

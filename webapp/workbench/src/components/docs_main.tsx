@@ -22,8 +22,9 @@ const hostHistory = () => (window as unknown as {WebappUtils?: {browserHistory?:
 const NO_TEAMS: Record<string, {name?: string}> = {};
 
 const styles = {
-    root: {display: 'flex', height: '100%', background: sp.panelBg, color: sp.text},
-    main: {flex: 1, minWidth: 0, padding: sp.space24, overflowY: 'auto'},
+    root: {display: 'flex', gap: sp.space8, height: '100%', background: 'transparent', color: sp.text},
+    main: {flex: 1, minWidth: 0, padding: sp.space24, overflowY: 'auto', background: sp.panelBg, border: `1px solid ${sp.border}`, borderRadius: sp.radius8},
+    navCard: {display: 'flex', flexShrink: 0, overflow: 'hidden', background: sp.navBg, border: `1px solid ${sp.border}`, borderRadius: sp.radius8},
     primary: {marginTop: sp.space12, padding: `${sp.space8} 14px`, border: 'none', borderRadius: sp.radius4, background: sp.primary, color: sp.primaryText, cursor: 'pointer'},
     muted: {opacity: 0.7},
 } satisfies Record<string, React.CSSProperties>;
@@ -149,13 +150,15 @@ const DocsMain = () => {
 
     return (
         <div style={styles.root}>
-            <DocsNav
-                teamId={teamId}
-                userId={userId}
-                selectedId={docId}
-                onSelect={select}
-                newTeamspaceSignal={newTsSignal}
-            />
+            <div style={styles.navCard}>
+                <DocsNav
+                    teamId={teamId}
+                    userId={userId}
+                    selectedId={docId}
+                    onSelect={select}
+                    newTeamspaceSignal={newTsSignal}
+                />
+            </div>
             <main style={styles.main}>
                 {loadError && <div role='alert'>{loadError}</div>}
                 {restoreError && <div role='alert'>{restoreError}</div>}

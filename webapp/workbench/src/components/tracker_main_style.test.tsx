@@ -87,10 +87,11 @@ describe('static scan of tracker_main.tsx', () => {
 });
 
 describe('root', () => {
-    test('root background is panelBg and colour is text', async () => {
+    test('root is transparent with an 8px gap and colour is text', async () => {
         const {container} = await renderWithProject();
         const root = container.firstElementChild as HTMLElement;
-        expect(root.style.background).toBe(sp.panelBg);
+        expect(root.style.background).toBe('transparent');
+        expect(root.style.gap).toBe(sp.space8);
         expect(root.style.color).toBe(sp.text);
     });
 });

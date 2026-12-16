@@ -65,8 +65,9 @@ export function useCurrentTeamId(): string {
 }
 
 const styles = {
-    root: {display: 'flex', height: '100%', background: sp.panelBg, color: sp.text},
-    main: {flex: 1, padding: sp.space24, overflowY: 'auto'},
+    root: {display: 'flex', gap: sp.space8, height: '100%', background: 'transparent', color: sp.text},
+    main: {flex: 1, padding: sp.space24, overflowY: 'auto', background: sp.panelBg, border: `1px solid ${sp.border}`, borderRadius: sp.radius8},
+    navCard: {display: 'flex', flexShrink: 0, overflow: 'hidden', background: sp.navBg, border: `1px solid ${sp.border}`, borderRadius: sp.radius8},
     muted: {opacity: 0.7},
     badge: {fontWeight: 700, marginRight: sp.space8},
     views: {display: 'flex', gap: sp.space4, margin: `${sp.space8} 0`},
@@ -321,12 +322,14 @@ const TrackerMain = () => {
 
     return (
         <div style={styles.root}>
-            <ProjectNav
-                projects={projects}
-                selectedId={selected?.id ?? null}
-                onSelect={selectProject}
-                onNew={teamId ? openCreate : undefined}
-            />
+            <div style={styles.navCard}>
+                <ProjectNav
+                    projects={projects}
+                    selectedId={selected?.id ?? null}
+                    onSelect={selectProject}
+                    onNew={teamId ? openCreate : undefined}
+                />
+            </div>
             <main style={styles.main}>
                 {teamId && (
                     <IssueSearch

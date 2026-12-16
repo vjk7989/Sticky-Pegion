@@ -118,10 +118,11 @@ describe('DocsMain rendered styles', () => {
         return r;
     }
 
-    test('the root uses the centre panel bg and content text', async () => {
+    test('the root is transparent with an 8px gap and content text', async () => {
         const {container} = await mount();
         const root = container.firstElementChild as HTMLElement;
-        expect(root.style.background).toBe(sp.panelBg);
+        expect(root.style.background).toBe('transparent');
+        expect(root.style.gap).toBe(sp.space8);
         expect(root.style.color).toBe(sp.text);
     });
 

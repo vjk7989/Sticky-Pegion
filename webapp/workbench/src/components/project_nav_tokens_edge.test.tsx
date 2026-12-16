@@ -42,7 +42,7 @@ describe('nav container', () => {
         expect(n.style.background).toBe(sp.navBg);
         expect(n.style.color).toBe(sp.navText);
         expect(n.style.padding).toBe(`${sp.space12} 0`);
-        expect(n.style.width).toBe('240px');
+        expect(n.style.width).toBe(sp.navigatorWidth);
     });
 
     test('heading padding uses space16 and space8', () => {

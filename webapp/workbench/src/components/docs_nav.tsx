@@ -21,7 +21,7 @@ const MAX_RECENT_SHOWN = 8;
 const UNTITLED = 'Untitled';
 
 const styles = {
-    nav: {width: 260, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: sp.space8, background: sp.navBg, color: sp.navText, padding: sp.space12, overflowY: 'auto'},
+    nav: {width: sp.navigatorWidth, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: sp.space8, background: sp.navBg, color: sp.navText, padding: sp.space12, overflowY: 'auto'},
     heading: {display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 600},
     section: {fontSize: sp.fontSize12, textTransform: 'uppercase', opacity: 0.7, margin: `${sp.space8} 0 ${sp.space2}`},
     list: {listStyle: 'none', margin: 0, padding: 0},

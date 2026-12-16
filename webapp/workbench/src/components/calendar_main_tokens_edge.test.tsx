@@ -93,20 +93,21 @@ afterEach(() => {
 });
 
 describe('nav and centre panels', () => {
-    test('the calendars sidebar pairs navBg with navText, never centre text', async () => {
+    test('the calendars sidebar is a navBg card with navText', async () => {
         await mount();
         const side = screen.getByRole('region', {name: 'Calendars'});
         expect(side.style.background).toBe(sp.navBg);
+        expect(side.style.borderRadius).toBe(sp.radius8);
         expect(side.style.color).toBe(sp.navText);
-        expect(side.style.color).not.toBe(sp.text);
         expect(side.style.padding).toBe(sp.space12);
         expect(side.style.gap).toBe(sp.space8);
     });
 
-    test('the root is panelBg with centre text', async () => {
+    test('the root is transparent with an 8px gap and centre text', async () => {
         await mount();
         const root = screen.getByRole('region', {name: 'Calendars'}).parentElement as HTMLElement;
-        expect(root.style.background).toBe(sp.panelBg);
+        expect(root.style.background).toBe('transparent');
+        expect(root.style.gap).toBe(sp.space8);
         expect(root.style.color).toBe(sp.text);
     });
 
