@@ -6,6 +6,7 @@ import React, {useEffect, useId, useRef, useState} from 'react';
 import {autocompleteUsers} from '../client';
 import {buildRrule, builtRrule, diff, makeModel, parseDate, parseRrule, readRange, validate, weekdayOf} from '../event_form';
 import type {Form, FormInput} from '../event_form';
+import {sp} from '../style_tokens';
 import type {AutocompleteUser, EventPatch, NewEvent} from '../types';
 
 export {buildRrule, parseRrule};
@@ -29,17 +30,17 @@ const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 // ---- component ----
 
 const styles = {
-    overlay: {position: 'fixed', inset: 0, zIndex: 1050, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0, 0, 0, 0.5)'},
-    dialog: {width: 520, maxHeight: '90vh', overflowY: 'auto', padding: 24, borderRadius: 8, background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)', boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)'},
-    field: {display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 12},
-    row: {display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 12},
-    input: {padding: '6px 8px', borderRadius: 4, border: '1px solid var(--center-channel-color)', background: 'transparent', color: 'inherit'},
-    error: {color: 'var(--error-text)', fontSize: 12},
-    note: {fontSize: 12, opacity: 0.8, marginBottom: 12},
-    chips: {display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 4},
-    chip: {display: 'inline-flex', gap: 4, alignItems: 'center', padding: '0 6px', borderRadius: 10, background: 'rgba(var(--center-channel-color-rgb), 0.12)'},
+    overlay: {position: 'fixed', inset: 0, zIndex: 1050, display: 'flex', alignItems: 'center', justifyContent: 'center', background: sp.overlay},
+    dialog: {width: 520, maxHeight: '90vh', overflowY: 'auto', padding: sp.space24, borderRadius: sp.radius8, background: sp.panelBg, color: sp.text, boxShadow: sp.shadowModal},
+    field: {display: 'flex', flexDirection: 'column', gap: sp.space4, marginBottom: sp.space12},
+    row: {display: 'flex', gap: sp.space8, alignItems: 'center', flexWrap: 'wrap', marginBottom: sp.space12},
+    input: {padding: `${sp.space6} ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},
+    error: {color: sp.errorText, fontSize: sp.fontSize12},
+    note: {fontSize: sp.fontSize12, opacity: 0.8, marginBottom: sp.space12},
+    chips: {display: 'flex', gap: sp.space4, flexWrap: 'wrap', marginBottom: sp.space4},
+    chip: {display: 'inline-flex', gap: sp.space4, alignItems: 'center', padding: `0 ${sp.space6}`, borderRadius: 10, background: sp.divider},
     list: {listStyle: 'none', margin: 0, padding: 0},
-    actions: {display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 16, flexWrap: 'wrap'},
+    actions: {display: 'flex', justifyContent: 'flex-end', gap: sp.space8, marginTop: sp.space16, flexWrap: 'wrap'},
 } satisfies Record<string, React.CSSProperties>;
 
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -326,7 +327,7 @@ const EventDialog = (props: Props) => {
                         />
                     )}
                 </div>
-                {errors.time && <div style={{...styles.error, marginBottom: 12}}>{errors.time}</div>}
+                {errors.time && <div style={{...styles.error, marginBottom: sp.space12}}>{errors.time}</div>}
                 {model.unsupported === undefined ? (
                     <>
                         <div style={styles.row}>
@@ -420,7 +421,7 @@ const EventDialog = (props: Props) => {
                                 )}
                             </div>
                         )}
-                        {errors.repeat && <div style={{...styles.error, marginBottom: 12}}>{errors.repeat}</div>}
+                        {errors.repeat && <div style={{...styles.error, marginBottom: sp.space12}}>{errors.repeat}</div>}
                     </>
                 ) : (
                     <div style={styles.note}>{`Repeats: ${model.unsupported} (this rule cannot be edited here and is kept as it is)`}</div>

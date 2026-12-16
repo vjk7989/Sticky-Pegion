@@ -5,6 +5,7 @@ import React, {useEffect, useRef, useState} from 'react';
 
 import {daySegments, snap} from '../calendar_layout';
 import type {AllDayItem, Placed, Segment} from '../calendar_layout';
+import {sp} from '../style_tokens';
 import type {CalendarEvent} from '../types';
 import {addCivilDays, zonedParts, zonedTime} from '../tz';
 
@@ -39,23 +40,23 @@ const RESIZE_HANDLE = 6;
 const ISSUE_TYPE = 'application/x-wb-issue';
 
 const styles = {
-    root: {display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, color: 'var(--center-channel-color)', background: 'var(--center-channel-bg)'},
-    headerRow: {display: 'flex', borderBottom: '1px solid rgba(var(--center-channel-color-rgb), 0.16)'},
+    root: {display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, color: sp.text, background: sp.panelBg},
+    headerRow: {display: 'flex', borderBottom: `1px solid ${sp.border}`},
     gutter: {width: GUTTER, flexShrink: 0},
-    headerCell: {flex: 1, textAlign: 'center', padding: '4px 0', fontWeight: 600},
-    today: {color: 'var(--button-bg)'},
-    allDayRow: {display: 'flex', borderBottom: '1px solid rgba(var(--center-channel-color-rgb), 0.16)'},
-    allDayGrid: {flex: 1, display: 'grid', gap: 2, padding: 2},
-    chip: {overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left', border: 'none', borderRadius: 3, padding: '1px 6px', color: '#fff', cursor: 'pointer'},
+    headerCell: {flex: 1, textAlign: 'center', padding: `${sp.space4} 0`, fontWeight: 600},
+    today: {color: sp.primary},
+    allDayRow: {display: 'flex', borderBottom: `1px solid ${sp.border}`},
+    allDayGrid: {flex: 1, display: 'grid', gap: sp.space2, padding: sp.space2},
+    chip: {overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left', border: 'none', borderRadius: 3, padding: `1px ${sp.space6}`, color: sp.chipText, cursor: 'pointer'},
     scroller: {flex: 1, overflowY: 'auto', position: 'relative'},
     body: {display: 'flex', height: 24 * HOUR_HEIGHT},
-    hourLabel: {height: HOUR_HEIGHT, fontSize: 11, opacity: 0.7, textAlign: 'right', paddingRight: 4, boxSizing: 'border-box'},
+    hourLabel: {height: HOUR_HEIGHT, fontSize: sp.fontSize11, opacity: 0.7, textAlign: 'right', paddingRight: sp.space4, boxSizing: 'border-box'},
     columns: {flex: 1, display: 'flex', position: 'relative'},
-    column: {flex: 1, position: 'relative', borderLeft: '1px solid rgba(var(--center-channel-color-rgb), 0.16)', backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${HOUR_HEIGHT - 1}px, rgba(var(--center-channel-color-rgb), 0.08) ${HOUR_HEIGHT - 1}px, rgba(var(--center-channel-color-rgb), 0.08) ${HOUR_HEIGHT}px)`, touchAction: 'none'},
-    block: {position: 'absolute', boxSizing: 'border-box', overflow: 'hidden', textAlign: 'left', border: '1px solid var(--center-channel-bg)', borderRadius: 4, padding: '1px 4px', color: '#fff', fontSize: 12, cursor: 'pointer'},
-    ghost: {position: 'absolute', boxSizing: 'border-box', left: 0, right: 0, border: '2px dashed var(--button-bg)', borderRadius: 4, background: 'rgba(var(--button-bg-rgb), 0.16)', pointerEvents: 'none'},
+    column: {flex: 1, position: 'relative', borderLeft: `1px solid ${sp.border}`, backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${HOUR_HEIGHT - 1}px, ${sp.selected} ${HOUR_HEIGHT - 1}px, ${sp.selected} ${HOUR_HEIGHT}px)`, touchAction: 'none'},
+    block: {position: 'absolute', boxSizing: 'border-box', overflow: 'hidden', textAlign: 'left', border: `1px solid ${sp.panelBg}`, borderRadius: sp.radius4, padding: `1px ${sp.space4}`, color: sp.chipText, fontSize: sp.fontSize12, cursor: 'pointer'},
+    ghost: {position: 'absolute', boxSizing: 'border-box', left: 0, right: 0, border: `2px dashed ${sp.primary}`, borderRadius: sp.radius4, background: sp.selected, pointerEvents: 'none'},
     handle: {position: 'absolute', left: 0, right: 0, bottom: 0, height: RESIZE_HANDLE, cursor: 'ns-resize'},
-    nowLine: {position: 'absolute', left: 0, right: 0, height: 0, borderTop: '2px solid var(--error-text)', pointerEvents: 'none'},
+    nowLine: {position: 'absolute', left: 0, right: 0, height: 0, borderTop: `2px solid ${sp.errorText}`, pointerEvents: 'none'},
 } satisfies Record<string, React.CSSProperties>;
 
 type Ghost = {kind: 'create'; di: number; start: number; end: number} | {kind: 'move'; eventId: string; start: number; end: number};
@@ -223,7 +224,7 @@ const TimeGrid = (props: Props) => {
         }
         e.currentTarget.setPointerCapture?.(e.pointerId);
         const colW = columnsRef.current!.getBoundingClientRect().width / days.length;
-        const sp = zonedParts(ev0.start_at, tz);
+        const zp = zonedParts(ev0.start_at, tz);
         const ep = zonedParts(ev0.end_at, tz);
         startDrag((ev) => {
             const dy = Math.round((ev.clientY - e.clientY) / PX_PER_MIN);
@@ -231,8 +232,8 @@ const TimeGrid = (props: Props) => {
                 const end = snap(zonedTime(ep.y, ep.m, ep.d, 0, (ep.h * 60) + ep.mi + dy, tz), STEP_MS, tz);
                 return {kind: 'move', eventId: ev0.id, start: ev0.start_at, end: Math.max(end, ev0.start_at + STEP_MS)};
             }
-            const c = addCivilDays(sp.y, sp.m, sp.d, Math.round((ev.clientX - e.clientX) / colW));
-            const start = snap(zonedTime(c.y, c.m, c.d, 0, (sp.h * 60) + sp.mi + dy, tz), STEP_MS, tz);
+            const c = addCivilDays(zp.y, zp.m, zp.d, Math.round((ev.clientX - e.clientX) / colW));
+            const start = snap(zonedTime(c.y, c.m, c.d, 0, (zp.h * 60) + zp.mi + dy, tz), STEP_MS, tz);
             return {kind: 'move', eventId: ev0.id, start, end: start + (ev0.end_at - ev0.start_at)};
         }, (g) => {
             if (g && (g.start !== ev0.start_at || g.end !== ev0.end_at)) {

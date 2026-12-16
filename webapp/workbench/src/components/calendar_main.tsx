@@ -10,6 +10,7 @@ import {useCurrentTeamId, useCurrentUserId, useHostSelector} from './tracker_mai
 
 import {dayBounds, daySegments, layoutColumns, monthGrid, weekDays} from '../calendar_layout';
 import {createCalendar, createEvent, deleteEvent, getCalendar, loadCalendars, loadRange, patchEvent, toggleHidden, useCalendar} from '../calendar_store';
+import {sp} from '../style_tokens';
 import type {Calendar, CalendarEvent, NewEvent, Occurrence} from '../types';
 import {addCivilDays, startOfZonedDay, userTimezone, zonedParts, zonedTime} from '../tz';
 
@@ -125,18 +126,18 @@ const noonOf = (ms: number, tz: string) => {
 type Dialog = {kind: 'create'; start: number; end: number; allDay: boolean} | {kind: 'edit'; event: CalendarEvent; occStart: number};
 
 const styles = {
-    root: {display: 'flex', height: '100%', background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)'},
-    side: {width: 220, flexShrink: 0, padding: 12, overflowY: 'auto', background: 'var(--sidebar-bg)', color: 'var(--sidebar-text)', display: 'flex', flexDirection: 'column', gap: 8},
+    root: {display: 'flex', height: '100%', background: sp.panelBg, color: sp.text},
+    side: {width: 220, flexShrink: 0, padding: sp.space12, overflowY: 'auto', background: sp.navBg, color: sp.navText, display: 'flex', flexDirection: 'column', gap: sp.space8},
     sideHeading: {fontWeight: 600},
-    calRow: {display: 'flex', alignItems: 'center', gap: 6},
+    calRow: {display: 'flex', alignItems: 'center', gap: sp.space6},
     dot: {width: 10, height: 10, borderRadius: '50%', flexShrink: 0},
-    main: {flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', padding: 12},
-    toolbar: {display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap'},
-    label: {margin: '0 8px', fontSize: 18, flex: 1},
-    button: {padding: '4px 12px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', cursor: 'pointer'},
-    active: {background: 'var(--sidebar-text-hover-bg)', fontWeight: 600},
-    input: {padding: '4px 8px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit'},
-    error: {color: 'var(--error-text)', margin: '4px 0'},
+    main: {flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', padding: sp.space12},
+    toolbar: {display: 'flex', alignItems: 'center', gap: sp.space8, marginBottom: sp.space8, flexWrap: 'wrap'},
+    label: {margin: `0 ${sp.space8}`, fontSize: sp.fontSize18, flex: 1},
+    button: {padding: `${sp.space4} ${sp.space12}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    active: {background: sp.navHover, fontWeight: 600},
+    input: {padding: `${sp.space4} ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit'},
+    error: {color: sp.errorText, margin: `${sp.space4} 0`},
     muted: {opacity: 0.7},
     grid: {flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column'},
 } satisfies Record<string, React.CSSProperties>;
@@ -308,7 +309,7 @@ const CalendarMain = ({now}: {now?: number}) => {
     };
 
     if (!teamId) {
-        return <div style={{...styles.root, padding: 24}}><span style={styles.muted}>{'Select a team to see its calendar.'}</span></div>;
+        return <div style={{...styles.root, padding: sp.space24}}><span style={styles.muted}>{'Select a team to see its calendar.'}</span></div>;
     }
 
     const dialogEvent = dialog?.kind === 'edit' ? dialog.event : undefined;
@@ -423,7 +424,7 @@ const CalendarMain = ({now}: {now?: number}) => {
                         {cal.error}
                         <button
                             type='button'
-                            style={{...styles.button, marginLeft: 8}}
+                            style={{...styles.button, marginLeft: sp.space8}}
                             onClick={retry}
                         >
                             {'Retry'}
@@ -439,7 +440,7 @@ const CalendarMain = ({now}: {now?: number}) => {
                         <button
                             type='button'
                             aria-label='Dismiss'
-                            style={{...styles.button, marginLeft: 8, border: 'none'}}
+                            style={{...styles.button, marginLeft: sp.space8, border: 'none'}}
                             onClick={() => setNotice('')}
                         >
                             {'×'}

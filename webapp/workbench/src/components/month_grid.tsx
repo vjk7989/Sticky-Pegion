@@ -4,6 +4,7 @@
 import React, {useRef, useState} from 'react';
 
 import {monthChips, monthGrid} from '../calendar_layout';
+import {sp} from '../style_tokens';
 import type {CalendarEvent, Occurrence} from '../types';
 import {zonedParts} from '../tz';
 
@@ -24,16 +25,16 @@ const COLUMNS = 7;
 const CELLS = 42;
 
 const styles = {
-    root: {flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', color: 'var(--center-channel-color)', background: 'var(--center-channel-bg)'},
+    root: {flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', color: sp.text, background: sp.panelBg},
     row: {display: 'grid', gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`, flex: 1},
-    headRow: {display: 'grid', gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`, borderBottom: '1px solid rgba(var(--center-channel-color-rgb), 0.16)'},
-    head: {textAlign: 'center', padding: '4px 0', fontWeight: 600},
-    cell: {minHeight: 96, minWidth: 0, padding: 2, boxSizing: 'border-box', overflow: 'hidden', borderLeft: '1px solid rgba(var(--center-channel-color-rgb), 0.16)', borderTop: '1px solid rgba(var(--center-channel-color-rgb), 0.16)'},
-    dayNumber: {fontSize: 12, padding: '0 4px'},
-    today: {background: 'var(--button-bg)', color: 'var(--button-color)', borderRadius: 10},
-    chip: {display: 'flex', gap: 4, width: '100%', overflow: 'hidden', whiteSpace: 'nowrap', textAlign: 'left', border: 'none', borderRadius: 3, padding: '0 4px', marginTop: 1, color: '#fff', fontSize: 12, cursor: 'pointer'},
+    headRow: {display: 'grid', gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`, borderBottom: `1px solid ${sp.border}`},
+    head: {textAlign: 'center', padding: `${sp.space4} 0`, fontWeight: 600},
+    cell: {minHeight: 96, minWidth: 0, padding: sp.space2, boxSizing: 'border-box', overflow: 'hidden', borderLeft: `1px solid ${sp.border}`, borderTop: `1px solid ${sp.border}`},
+    dayNumber: {fontSize: sp.fontSize12, padding: `0 ${sp.space4}`},
+    today: {background: sp.primary, color: sp.primaryText, borderRadius: 10},
+    chip: {display: 'flex', gap: sp.space4, width: '100%', overflow: 'hidden', whiteSpace: 'nowrap', textAlign: 'left', border: 'none', borderRadius: 3, padding: `0 ${sp.space4}`, marginTop: 1, color: sp.chipText, fontSize: sp.fontSize12, cursor: 'pointer'},
     title: {overflow: 'hidden', textOverflow: 'ellipsis'},
-    more: {border: 'none', background: 'transparent', color: 'inherit', padding: '0 4px', fontSize: 12, cursor: 'pointer', textDecoration: 'underline'},
+    more: {border: 'none', background: 'transparent', color: 'inherit', padding: `0 ${sp.space4}`, fontSize: sp.fontSize12, cursor: 'pointer', textDecoration: 'underline'},
 } satisfies Record<string, React.CSSProperties>;
 
 const own = (map: Record<string, CalendarEvent>, id: string): CalendarEvent | undefined => (Object.hasOwn(map, id) ? map[id] : undefined);

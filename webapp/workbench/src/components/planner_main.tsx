@@ -12,6 +12,7 @@ import {useCurrentTeamId, useCurrentUserId, useHostSelector} from './tracker_mai
 import {daySegments, layoutColumns} from '../calendar_layout';
 import {createEvent, deleteEvent, loadCalendars, loadRange, patchEvent, useCalendar} from '../calendar_store';
 import {getProject, listAssignedIssues} from '../client';
+import {sp} from '../style_tokens';
 import type {AssignedIssue, Calendar, CalendarEvent, NewEvent, Occurrence} from '../types';
 import {addCivilDays, userTimezone, zonedParts, zonedTime} from '../tz';
 
@@ -71,20 +72,20 @@ type Dialog = {kind: 'create'; start: number; end: number} | {kind: 'edit'; even
 type Backlog = {team: string; loading: boolean; issues: AssignedIssue[]; error: string};
 
 const styles = {
-    root: {display: 'flex', height: '100%', background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)'},
-    side: {width: 320, flexShrink: 0, padding: 12, overflowY: 'auto', background: 'var(--sidebar-bg)', color: 'var(--sidebar-text)'},
-    heading: {fontWeight: 600, marginBottom: 8},
+    root: {display: 'flex', height: '100%', background: sp.panelBg, color: sp.text},
+    side: {width: 320, flexShrink: 0, padding: sp.space12, overflowY: 'auto', background: sp.navBg, color: sp.navText},
+    heading: {fontWeight: 600, marginBottom: sp.space8},
     list: {listStyle: 'none', margin: 0, padding: 0},
-    item: {display: 'flex', alignItems: 'center', gap: 6, padding: '4px 0', flexWrap: 'wrap'},
+    item: {display: 'flex', alignItems: 'center', gap: sp.space6, padding: `${sp.space4} 0`, flexWrap: 'wrap'},
     drag: {flex: 1, minWidth: 0, cursor: 'grab'},
-    key: {fontWeight: 600, marginRight: 4},
-    status: {fontSize: 12, opacity: 0.7},
-    badge: {fontSize: 11, padding: '0 6px', borderRadius: 8, background: 'rgba(var(--center-channel-color-rgb), 0.16)'},
-    main: {flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', padding: 12},
-    toolbar: {display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8},
-    label: {margin: '0 8px', fontSize: 18, flex: 1},
-    button: {padding: '4px 12px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', cursor: 'pointer'},
-    error: {color: 'var(--error-text)', margin: '4px 0'},
+    key: {fontWeight: 600, marginRight: sp.space4},
+    status: {fontSize: sp.fontSize12, opacity: 0.7},
+    badge: {fontSize: sp.fontSize11, padding: `0 ${sp.space6}`, borderRadius: sp.radius8, background: sp.border},
+    main: {flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', padding: sp.space12},
+    toolbar: {display: 'flex', alignItems: 'center', gap: sp.space8, marginBottom: sp.space8},
+    label: {margin: `0 ${sp.space8}`, fontSize: sp.fontSize18, flex: 1},
+    button: {padding: `${sp.space4} ${sp.space12}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    error: {color: sp.errorText, margin: `${sp.space4} 0`},
     muted: {opacity: 0.7},
     grid: {flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column'},
 } satisfies Record<string, React.CSSProperties>;
@@ -239,7 +240,7 @@ const PlannerMain = ({now}: {now?: number}) => {
     };
 
     if (!teamId) {
-        return <div style={{...styles.root, padding: 24}}><span style={styles.muted}>{'Select a team to plan your day.'}</span></div>;
+        return <div style={{...styles.root, padding: sp.space24}}><span style={styles.muted}>{'Select a team to plan your day.'}</span></div>;
     }
 
     const backlogHere = backlog.team === teamId ? backlog : {team: teamId, loading: true, issues: [] as AssignedIssue[], error: ''};
@@ -262,7 +263,7 @@ const PlannerMain = ({now}: {now?: number}) => {
                         {backlogHere.error}
                         <button
                             type='button'
-                            style={{...styles.button, marginLeft: 8}}
+                            style={{...styles.button, marginLeft: sp.space8}}
                             onClick={() => fetchBacklog(teamId)}
                         >
                             {'Retry'}
@@ -289,7 +290,7 @@ const PlannerMain = ({now}: {now?: number}) => {
                             >
                                 <span style={styles.key}>{issue.key}</span>
                                 <span>{issue.title}</span>
-                                {statusNames[issue.status_id] && <span style={{...styles.status, marginLeft: 6}}>{statusNames[issue.status_id]}</span>}
+                                {statusNames[issue.status_id] && <span style={{...styles.status, marginLeft: sp.space6}}>{statusNames[issue.status_id]}</span>}
                             </span>
                             {scheduled.has(issue.id) && <span style={styles.badge}>{'scheduled'}</span>}
                             <button
@@ -339,7 +340,7 @@ const PlannerMain = ({now}: {now?: number}) => {
                         {cal.error}
                         <button
                             type='button'
-                            style={{...styles.button, marginLeft: 8}}
+                            style={{...styles.button, marginLeft: sp.space8}}
                             onClick={() => {
                                 loadCalendars(teamId, userId);
                                 loadRange(teamId, range.from, range.to);
@@ -358,7 +359,7 @@ const PlannerMain = ({now}: {now?: number}) => {
                         <button
                             type='button'
                             aria-label='Dismiss'
-                            style={{...styles.button, marginLeft: 8, border: 'none'}}
+                            style={{...styles.button, marginLeft: sp.space8, border: 'none'}}
                             onClick={() => setNotice('')}
                         >
                             {'×'}
