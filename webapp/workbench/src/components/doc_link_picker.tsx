@@ -5,6 +5,7 @@ import React, {useEffect, useRef, useState} from 'react';
 
 import {listProjects, searchIssues} from '../client';
 import {dispatch, useTrackerState} from '../store';
+import {sp} from '../style_tokens';
 import type {DocMeta, Issue} from '../types';
 
 export type LinkChoice = {href: string; text: string};
@@ -22,11 +23,11 @@ const DEBOUNCE_MS = 250;
 const URL_RE = /^https?:\/\/\S+$/i;
 
 const styles = {
-    box: {position: 'absolute', zIndex: 20, width: 360, padding: 8, borderRadius: 4, background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)', border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)'},
-    input: {width: '100%', height: 28, padding: '0 8px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit'},
-    heading: {margin: '8px 0 2px', fontSize: 11, textTransform: 'uppercase', opacity: 0.7},
-    item: {display: 'block', width: '100%', padding: '4px 8px', border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer', borderRadius: 4},
-    muted: {opacity: 0.7, fontSize: 12, padding: '4px 8px'},
+    box: {position: 'absolute', zIndex: 20, width: 360, padding: sp.space8, borderRadius: sp.radius4, background: sp.panelBg, color: sp.text, border: `1px solid ${sp.border}`, boxShadow: sp.shadowPopup},
+    input: {width: '100%', height: 28, padding: `0 ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit'},
+    heading: {margin: `${sp.space8} 0 ${sp.space2}`, fontSize: sp.fontSize11, textTransform: 'uppercase', opacity: 0.7},
+    item: {display: 'block', width: '100%', padding: `${sp.space4} ${sp.space8}`, border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer', borderRadius: sp.radius4},
+    muted: {opacity: 0.7, fontSize: sp.fontSize12, padding: `${sp.space4} ${sp.space8}`},
 } satisfies Record<string, React.CSSProperties>;
 
 const DocLinkPicker = ({teamId, teamName, docs, onPick, onClose}: Props) => {

@@ -7,6 +7,7 @@ import {PRIORITIES} from './issue_list';
 
 import {hasFilters, NONE} from '../filters';
 import type {Filters} from '../filters';
+import {sp} from '../style_tokens';
 import type {Component, Label, Milestone, Status} from '../types';
 
 type Props = {
@@ -23,8 +24,8 @@ type Props = {
 type Option = {value: string; text: string};
 
 const styles = {
-    bar: {display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', margin: '8px 0'},
-    select: {height: 28, borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit'},
+    bar: {display: 'flex', flexWrap: 'wrap', gap: sp.space8, alignItems: 'center', margin: `${sp.space8} 0`},
+    select: {height: 28, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit'},
     clear: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', textDecoration: 'underline'},
 } satisfies Record<string, React.CSSProperties>;
 

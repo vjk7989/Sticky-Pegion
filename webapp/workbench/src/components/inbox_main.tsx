@@ -8,6 +8,7 @@ import Loading from './loading';
 import {useCurrentTeamId, useHostSelector} from './tracker_main';
 
 import {loadInbox, loadMoreInbox, markAllRead, markRead, useInbox} from '../inbox_store';
+import {sp} from '../style_tokens';
 import type {InboxItem} from '../types';
 import {userTimezone} from '../tz';
 
@@ -57,19 +58,19 @@ type HostState = {entities?: {teams?: {teams?: Teams}; users?: {profiles?: Profi
 const NONE = {};
 
 const styles = {
-    root: {height: '100%', overflowY: 'auto', padding: 24, background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)'},
-    header: {display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12},
+    root: {height: '100%', overflowY: 'auto', padding: sp.space24, background: sp.panelBg, color: sp.text},
+    header: {display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: sp.space12},
     title: {margin: 0},
-    button: {padding: '4px 12px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    button: {padding: `${sp.space4} ${sp.space12}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
     list: {listStyle: 'none', margin: 0, padding: 0},
-    row: {display: 'flex', alignItems: 'baseline', gap: 10, padding: '8px 4px', borderBottom: '1px solid rgba(var(--center-channel-color-rgb), 0.08)', color: 'inherit', textDecoration: 'none'},
-    dot: {width: 8, height: 8, borderRadius: '50%', flexShrink: 0, background: 'var(--button-bg)'},
+    row: {display: 'flex', alignItems: 'baseline', gap: 10, padding: `${sp.space8} ${sp.space4}`, borderBottom: `1px solid ${sp.divider}`, color: 'inherit', textDecoration: 'none'},
+    dot: {width: 8, height: 8, borderRadius: '50%', flexShrink: 0, background: sp.primary},
     noDot: {width: 8, flexShrink: 0},
-    kind: {width: 64, flexShrink: 0, fontSize: 12, opacity: 0.7},
+    kind: {width: 64, flexShrink: 0, fontSize: sp.fontSize12, opacity: 0.7},
     text: {flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
-    time: {fontSize: 12, opacity: 0.7, flexShrink: 0},
+    time: {fontSize: sp.fontSize12, opacity: 0.7, flexShrink: 0},
     muted: {opacity: 0.7},
-    error: {color: 'var(--error-text)', margin: '8px 0'},
+    error: {color: sp.errorText, margin: `${sp.space8} 0`},
 } satisfies Record<string, React.CSSProperties>;
 
 const InboxMain = () => {
@@ -128,7 +129,7 @@ const InboxMain = () => {
                     {inbox.error}
                     <button
                         type='button'
-                        style={{...styles.button, marginLeft: 8}}
+                        style={{...styles.button, marginLeft: sp.space8}}
                         onClick={() => (inbox.loaded && inbox.hasMore ? loadMoreInbox() : loadInbox(0))}
                     >
                         {'Retry'}
@@ -197,7 +198,7 @@ const InboxMain = () => {
             {inbox.hasMore && !inbox.loading && (
                 <button
                     type='button'
-                    style={{...styles.button, marginTop: 12}}
+                    style={{...styles.button, marginTop: sp.space12}}
                     onClick={() => loadMoreInbox()}
                 >
                     {'Load more'}

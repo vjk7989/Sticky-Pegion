@@ -5,6 +5,7 @@ import React, {useRef, useState} from 'react';
 
 import MetaManager from './meta_manager';
 
+import {sp} from '../style_tokens';
 import type {Project} from '../types';
 
 type Props = {
@@ -20,18 +21,18 @@ const styles = {
         flexShrink: 0,
         display: 'flex',
         flexDirection: 'column',
-        background: 'var(--sidebar-bg)',
-        color: 'var(--sidebar-text)',
-        padding: '12px 0',
+        background: sp.navBg,
+        color: sp.navText,
+        padding: `${sp.space12} 0`,
         overflowY: 'auto',
     },
-    heading: {display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 16px 8px', fontWeight: 600},
+    heading: {display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: `0 ${sp.space16} ${sp.space8}`, fontWeight: 600},
     item: {
         display: 'flex',
         alignItems: 'center',
-        gap: 8,
+        gap: sp.space8,
         width: '100%',
-        padding: '6px 16px',
+        padding: `${sp.space6} ${sp.space16}`,
         border: 'none',
         borderLeft: '3px solid transparent',
         background: 'transparent',
@@ -40,19 +41,19 @@ const styles = {
         cursor: 'pointer',
     },
     badge: {
-        fontSize: 11,
+        fontSize: sp.fontSize11,
         fontWeight: 700,
-        padding: '1px 6px',
-        borderRadius: 4,
-        background: 'var(--sidebar-text-hover-bg)',
+        padding: `1px ${sp.space6}`,
+        borderRadius: sp.radius4,
+        background: sp.navHover,
     },
     row: {display: 'flex', alignItems: 'center'},
-    manage: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', padding: '4px 12px', opacity: 0.7},
+    manage: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', padding: `${sp.space4} ${sp.space12}`, opacity: 0.7},
     newButton: {
-        margin: '8px 16px 0',
-        padding: '6px 10px',
-        border: '1px solid var(--sidebar-text-hover-bg)',
-        borderRadius: 4,
+        margin: `${sp.space8} ${sp.space16} 0`,
+        padding: `${sp.space6} 10px`,
+        border: `1px solid ${sp.navHover}`,
+        borderRadius: sp.radius4,
         background: 'transparent',
         color: 'inherit',
         cursor: 'pointer',
@@ -89,8 +90,8 @@ const ProjectNav = ({projects, selectedId, onSelect, onNew}: Props) => {
                                 ...styles.item,
                                 flex: 1,
                                 width: 'auto',
-                                background: active ? 'var(--sidebar-text-hover-bg)' : 'transparent',
-                                borderLeftColor: active ? 'var(--sidebar-text-active-border)' : 'transparent',
+                                background: active ? sp.navSelected : 'transparent',
+                                borderLeftColor: active ? sp.navActive : 'transparent',
                             }}
                         >
                             <span style={styles.badge}>{p.identifier}</span>

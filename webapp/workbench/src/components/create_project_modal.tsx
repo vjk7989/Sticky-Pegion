@@ -4,6 +4,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 
 import {createProject} from '../client';
+import {sp} from '../style_tokens';
 import type {Project} from '../types';
 
 type Props = {
@@ -13,12 +14,12 @@ type Props = {
 };
 
 const styles = {
-    overlay: {position: 'fixed', inset: 0, zIndex: 1050, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0, 0, 0, 0.5)'},
-    dialog: {width: 420, padding: 24, borderRadius: 8, background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)', boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)'},
-    field: {display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 12},
-    input: {padding: '6px 8px', borderRadius: 4, border: '1px solid var(--center-channel-color)', background: 'transparent', color: 'inherit'},
-    error: {color: 'var(--error-text)', fontSize: 12},
-    actions: {display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 16},
+    overlay: {position: 'fixed', inset: 0, zIndex: 1050, display: 'flex', alignItems: 'center', justifyContent: 'center', background: sp.overlay},
+    dialog: {width: 420, padding: sp.space24, borderRadius: sp.radius8, background: sp.panelBg, color: sp.text, boxShadow: sp.shadowModal},
+    field: {display: 'flex', flexDirection: 'column', gap: sp.space4, marginBottom: sp.space12},
+    input: {padding: `${sp.space6} ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},
+    error: {color: sp.errorText, fontSize: sp.fontSize12},
+    actions: {display: 'flex', justifyContent: 'flex-end', gap: sp.space8, marginTop: sp.space16},
 } satisfies Record<string, React.CSSProperties>;
 
 const IDENTIFIER_RE = /^[A-Z]{2,5}$/;
