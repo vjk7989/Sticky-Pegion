@@ -635,18 +635,11 @@
     .channel-intro__title {
         margin-top: 16px;
         margin-bottom: 16px;
-        font-size: 36px;
-        font-weight: 600;
+        color: var(--sp-text-caption);
+        font-size: var(--sp-font-size-20);
+        font-weight: var(--sp-font-weight-600);
         letter-spacing: -0.03em;
-        line-height: 40px;
-
-        @media screen and (max-width: 768px) and (min-width: 414px) {
-            font-size: 32px;
-        }
-
-        @media screen and (max-width: 414px) {
-            font-size: 28px;
-        }
+        line-height: 28px;
 
         span,
         button {
@@ -684,6 +677,8 @@
 
     .channel-intro__text {
         margin-bottom: 24px;
+        color: var(--sp-text-content);
+        font-size: var(--sp-font-size-14);
         text-align: center;
         word-break: break-word;
     }
@@ -692,6 +687,17 @@
         display: flex;
         justify-content: center;
         gap: var(--spacing-xs);
+    }
+}
+
+// Compass TileButtons only; the primary invite CTA keeps its own button styling.
+// The #channelIntro scope outranks compass's :not()/:hover chains at any load order.
+#channelIntro .channel-intro__actions button[class*='tile-button'] {
+    border-radius: var(--sp-radius-8);
+    transition: background-color var(--sp-duration) var(--sp-ease);
+
+    &:hover:not(:disabled):not([aria-pressed='true']) {
+        background-color: var(--sp-ghost-hover);
     }
 }
 
@@ -924,6 +930,9 @@
 
 #navbar_wrapper {
     .navbar-default {
+        border-bottom: 1px solid var(--sp-divider);
+        background-color: var(--sp-panel-bg);
+
         .navbar-toggle {
             &.menu-toggle {
                 padding: 0 1em;

@@ -619,16 +619,19 @@ describe('3b.4.6 range guard', () => {
         expect(declsFor(headersCss, selector).map((d) => `${d.prop}: ${d.value}`).join('; ')).toBe(expected);
     });
 
-    test('source from the trailing .status block of .channel-header to EOF is byte-identical to before', () => {
-        // Pre-change file: `.status {` at L580, `.navbar__popover {` at L590; this tail is 8177 chars (LF).
+    test('source from the trailing .status block of .channel-header to .channel-intro is byte-identical to before', () => {
+        // Pre-change file: `.status {` at L580, `.navbar__popover {` at L590; this slice up to `.channel-intro {` is
+        // 188 chars (LF). Later blocks (intro, navbar, tail) are guarded by channel_intro.test.ts (3b.4.7).
         // The restored `.btn-icon { margin: 0 }` sits at ~L363, before this point, so the hash is unchanged.
         const src = fs.readFileSync(headersPath, 'utf8').replace(/\r\n/g, '\n');
         const nav = src.indexOf('\n.navbar__popover {');
         expect(nav).toBeGreaterThan(0);
         const start = src.lastIndexOf('\n    .status {', nav) + 1;
         expect(start).toBeGreaterThan(0);
-        const tail = src.slice(start);
-        expect(tail.length).toBe(8177);
-        expect(crypto.createHash('sha256').update(tail).digest('hex')).toBe('622907a246bc22420775a7001aa4a4f9aa900ce01c71867bbd64cf80a18dcf15');
+        const end = src.indexOf('\n.channel-intro {') + 1;
+        expect(end).toBeGreaterThan(start);
+        const tail = src.slice(start, end);
+        expect(tail.length).toBe(188);
+        expect(crypto.createHash('sha256').update(tail).digest('hex')).toBe('45d3e4ef12f7f12d2c1bf21558426ced2d07b1f5cdda3bd7f57a6ed32c6607ae');
     });
 });
