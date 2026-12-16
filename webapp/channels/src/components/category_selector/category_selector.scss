@@ -21,8 +21,10 @@ $category_selector_index: 999999;
 
 .CategorySelector__controlContainer {
     .CategorySelector__control {
+        height: calc(var(--sp-control-height-32) - 2px); // ADR-053
+        min-height: calc(var(--sp-control-height-32) - 2px); // ADR-053
         border: none;
-        background-color: var(--center-channel-bg);
+        background-color: transparent; // ADR-053
         box-shadow: none;
 
         .CategorySelector__input {

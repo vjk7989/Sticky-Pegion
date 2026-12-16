@@ -14,8 +14,8 @@
     &::after {
         width: 12px;
         height: 12px;
-        background-color: var(--online-indicator);
         border-radius: 50%;
+        background-color: var(--sp-link); // ADR-053
     }
 
     // The pulse rings grow to 2.5x the dot and are purely decorative. Left hit-testable they
