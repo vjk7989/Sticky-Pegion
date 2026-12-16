@@ -12,9 +12,11 @@
     width: 386px;
     align-items: flex-start;
     padding: 24px;
-    border: var(--border-default);
-    border-radius: var(--radius-s);
-    background-color: var(--center-channel-bg);
+    border: 1px solid var(--sp-border);
+    border-radius: var(--sp-radius-8);
+    background-color: var(--sp-popup);
+    box-shadow: var(--sp-shadow-popover);
+    color: var(--sp-text-caption);
     gap: 12px;
 }
 
@@ -32,7 +34,7 @@
         flex-grow: 1;
         padding-top: 6px; // Align with 32px button
         margin: 0;
-        font-size: 14px;
+        font-size: var(--sp-font-size-14);
         font-weight: 600;
         line-height: 20px;
     }

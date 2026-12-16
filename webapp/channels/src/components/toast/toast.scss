@@ -1,29 +1,28 @@
-@use 'utils/variables';
-
 .toast {
     position: absolute;
     z-index: 2;
     width: calc(100% - 30px);
     height: 32px;
-    border-radius: 4px;
+    border-radius: var(--sp-radius-8);
     margin: 10px 15px 0;
-    background-color: var(--button-bg);
-    color: var(--button-color);
+    background-color: var(--sp-primary);
+    box-shadow: var(--sp-shadow-popover);
+    color: var(--sp-primary-text);
     cursor: default;
-    font-size: 13px;
+    font-size: var(--sp-font-size-14);
     font-weight: 600;
     opacity: 0;
     visibility: hidden;
 
     svg {
-        fill: var(--button-color);
+        fill: var(--sp-primary-text);
         vertical-align: middle;
     }
 
     body.enable-animations & {
-        transition-duration: 0s;
+        transition-duration: var(--sp-duration-transform);
         transition-property: opacity, visibility;
-        transition-timing-function: ease-in-out;
+        transition-timing-function: var(--sp-ease);
     }
 
     .toast__jump {
@@ -75,24 +74,25 @@
     visibility: visible;
 
     body.enable-animations & {
-        transition-duration: 0s;
+        transition-duration: var(--sp-duration-transform);
         transition-property: opacity, visibility;
-        transition-timing-function: ease-in-out;
+        transition-timing-function: var(--sp-ease);
     }
 }
 
 .toast__history {
     z-index: 1;
-    background-color: rgb(216, 216, 216);
-    color: #3d3c40;
+    border: 1px solid var(--sp-border);
+    background-color: var(--sp-popup);
+    color: var(--sp-text-caption);
 
     svg {
-        fill: rgba(61, 60, 64, 0.9);
+        fill: var(--sp-text-secondary);
     }
 }
 
 .toast__red {
-    background-color: variables.$red;
+    background-color: var(--sp-error-text);
 }
 
 @media screen and (max-width: 768px) {

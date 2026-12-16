@@ -3,13 +3,13 @@
     flex-wrap: nowrap;
     align-items: center;
     padding: 4px 4px 4px 12px;
-    border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
-    border-radius: 4px;
+    border: 1px solid var(--sp-border);
+    border-radius: var(--sp-radius-8);
     margin: 0;
-    background-color: var(--center-channel-bg);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-    color: var(--center-channel-color);
-    font-size: 14px;
+    background-color: var(--sp-popup);
+    box-shadow: var(--sp-shadow-popover);
+    color: var(--sp-text-caption);
+    font-size: var(--sp-font-size-14);
     font-weight: 600;
     gap: 16px;
 
@@ -26,15 +26,15 @@
         padding: 4px;
 
         &:hover {
-            background-color: var(--center-channel-bg);
+            background-color: var(--sp-popup);
 
             svg {
-                fill: rgba(var(--center-channel-color-rgb), 0.75);
+                fill: var(--sp-text-secondary);
             }
         }
 
         svg {
-            fill: rgba(var(--center-channel-color-rgb), 0.75);
+            fill: var(--sp-text-secondary);
             vertical-align: middle;
         }
 

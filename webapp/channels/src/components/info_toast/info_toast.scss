@@ -6,10 +6,11 @@
     min-height: 40px;
     align-items: center;
     padding: 8px;
-    border-radius: 4px;
-    background: rgb(var(--center-channel-color-rgb));
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
-    color: rgb(var(--center-channel-bg-rgb));
+    border-radius: var(--sp-radius-8);
+    background: rgb(var(--sp-text-base-rgb));
+    box-shadow: var(--sp-shadow-popover);
+    color: var(--sp-panel-bg);
+    font-size: var(--sp-font-size-14);
     font-weight: 600;
     grid-template-columns: min-content auto min-content auto;
     line-height: 20px;
@@ -29,7 +30,7 @@
         align-items: center;
 
         .Icon {
-            font-size: 16px;
+            font-size: var(--sp-font-size-16);
         }
     }
 
@@ -117,16 +118,16 @@
 
 .info-toast__undo {
     display: flex;
-    height: 24px;
+    height: var(--sp-control-height-24);
     align-items: center;
     padding: 6px 10px;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--sp-radius-4);
     margin-right: 16px;
     margin-left: 8px;
-    background: var(--button-bg);
-    color: var(--sidebar-text);
-    font-size: 11px;
+    background: var(--sp-primary);
+    color: var(--sp-primary-text);
+    font-size: var(--sp-font-size-11);
     font-weight: 600;
     line-height: 10px;
 }
@@ -138,5 +139,5 @@
 
 .toast-appear-active {
     opacity: 1;
-    transition: all 500ms ease;
+    transition: all var(--sp-duration-transform) var(--sp-ease);
 }
