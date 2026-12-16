@@ -13,7 +13,7 @@ import (
 const (
 	maxCalendarName       = 64
 	personalCalendarName  = "Personal"
-	defaultCalendarColor  = "#1c58d9"
+	defaultCalendarColor  = "#205dc2"
 	calendarColsList      = `id, team_id, owner_id, name, color, created_by, create_at, update_at`
 	calendarColorPatternS = `^#[0-9a-fA-F]{6}$`
 )
