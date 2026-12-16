@@ -91,8 +91,8 @@ const commentLines = TOKENS_SOURCE.split(/\r?\n/).filter((l) => l.includes('//')
 const commentText = commentLines.join('\n');
 
 describe('style_tokens edges: the constant', () => {
-    it('exports exactly one binding, sp, and no helper functions', () => {
-        expect(Object.keys(mod)).toEqual(['sp']);
+    it('exports exactly two bindings, sp and labels, and no helper functions', () => {
+        expect(Object.keys(mod).sort()).toEqual(['labels', 'sp']);
         expect(TOKENS_SOURCE).not.toMatch(/\bfunction\b|=>/);
     });
 
@@ -208,8 +208,8 @@ describe('style_tokens edges: absent keys', () => {
         expect(Object.prototype.hasOwnProperty.call(sp, key)).toBe(false);
     });
 
-    it('no key or value hints at a tint or label token', () => {
-        for (const [key, value] of Object.entries(sp)) {
+    it('no key or value hints at a tint or label token, except labelDefault', () => {
+        for (const [key, value] of Object.entries(sp).filter(([k]) => k !== 'labelDefault')) {
             expect({key, hit: (/tint|label/i).test(key) || (/tint|label/).test(value)}).toEqual({key, hit: false});
         }
     });
@@ -234,7 +234,7 @@ describe('style_tokens edges: coverage of legacy vars in workbench src', () => {
 
     it('the scan found workbench sources and legacy vars to check', () => {
         expect(files.length).toBeGreaterThan(0);
-        expect(plain.size + tints.size).toBeGreaterThan(0);
+        expect(plain.size + tints.size).toBe(0); // 3b.5.8 migrated the last legacy var()
     });
 
     it('every legacy -rgb var is used only inside rgba(var(--x-rgb), a)', () => {

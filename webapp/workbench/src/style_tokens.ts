@@ -85,4 +85,36 @@ export const sp = {
     controlHeight24: 'var(--sp-control-height-24)',
     controlHeight32: 'var(--sp-control-height-32)',
     controlHeight40: 'var(--sp-control-height-40)',
+
+    // neutral default for labels and calendars (plan note 13), one of the 24 label tokens
+    labelDefault: 'var(--sp-label-grey)',
 } as const;
+
+// The 24 label colours in generator order (plan note 14). The label editor shows one swatch each
+// and stores the resolved hex, never the var() reference.
+export const labels = [
+    {name: 'red', token: 'var(--sp-label-red)'},
+    {name: 'coral', token: 'var(--sp-label-coral)'},
+    {name: 'blush', token: 'var(--sp-label-blush)'},
+    {name: 'rose', token: 'var(--sp-label-rose)'},
+    {name: 'lilac', token: 'var(--sp-label-lilac)'},
+    {name: 'plum', token: 'var(--sp-label-plum)'},
+    {name: 'periwinkle', token: 'var(--sp-label-periwinkle)'},
+    {name: 'violet', token: 'var(--sp-label-violet)'},
+    {name: 'indigo', token: 'var(--sp-label-indigo)'},
+    {name: 'frost', token: 'var(--sp-label-frost)'},
+    {name: 'azure', token: 'var(--sp-label-azure)'},
+    {name: 'cobalt', token: 'var(--sp-label-cobalt)'},
+    {name: 'navy', token: 'var(--sp-label-navy)'},
+    {name: 'teal', token: 'var(--sp-label-teal)'},
+    {name: 'mint', token: 'var(--sp-label-mint)'},
+    {name: 'green', token: 'var(--sp-label-green)'},
+    {name: 'olive', token: 'var(--sp-label-olive)'},
+    {name: 'lime', token: 'var(--sp-label-lime)'},
+    {name: 'amber', token: 'var(--sp-label-amber)'},
+    {name: 'tangerine', token: 'var(--sp-label-tangerine)'},
+    {name: 'rust', token: 'var(--sp-label-rust)'},
+    {name: 'grey', token: 'var(--sp-label-grey)'},
+    {name: 'pewter', token: 'var(--sp-label-pewter)'},
+    {name: 'slate', token: 'var(--sp-label-slate)'},
+] as const;

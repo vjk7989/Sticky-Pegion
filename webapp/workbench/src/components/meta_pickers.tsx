@@ -3,15 +3,16 @@
 
 import React from 'react';
 
+import {sp} from '../style_tokens';
 import type {Component, Label, Milestone} from '../types';
 
 const styles = {
-    field: {display: 'flex', alignItems: 'center', gap: 8},
+    field: {display: 'flex', alignItems: 'center', gap: sp.space8},
     label: {width: 90, opacity: 0.7},
-    labels: {display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center'},
-    chip: {display: 'inline-flex', alignItems: 'center', gap: 4},
+    labels: {display: 'flex', flexWrap: 'wrap', gap: sp.space8, alignItems: 'center'},
+    chip: {display: 'inline-flex', alignItems: 'center', gap: sp.space4},
     swatch: {width: 10, height: 10, borderRadius: '50%', display: 'inline-block'},
-    muted: {opacity: 0.7, fontSize: 12},
+    muted: {opacity: 0.7, fontSize: sp.fontSize12},
     remove: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer'},
 } satisfies Record<string, React.CSSProperties>;
 

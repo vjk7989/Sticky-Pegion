@@ -5,6 +5,7 @@ import React, {useEffect, useRef, useState} from 'react';
 
 import {ApiError, createComponent, createLabel, createMilestone, deleteComponent, deleteLabel, deleteMilestone, patchComponent, patchLabel, patchMilestone} from '../client';
 import {dispatch, useTrackerState} from '../store';
+import {labels as palette, sp} from '../style_tokens';
 import type {Project} from '../types';
 
 type Props = {
@@ -20,22 +21,36 @@ const TABS: Array<{id: Tab; name: string}> = [
     {id: 'components', name: 'Components'},
 ];
 
-const DEFAULT_COLOR = '#377ae6';
+const HEX = /^#[0-9a-f]{6}$/;
+
+// The stored colour is a hex, so a palette token is resolved from the document root.
+// Returns '' when the property is unset or not a hex.
+const resolveLabelHex = (name: string): string => {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(`--sp-label-${name}`).trim().toLowerCase();
+    return HEX.test(v) ? v : '';
+};
+
+// Fallback only when the grey token does not resolve (tokens not loaded).
+const DEFAULT_COLOR_FALLBACK = '#a1a1a1';
+const defaultColor = () => resolveLabelHex('grey') || DEFAULT_COLOR_FALLBACK;
 
 const styles = {
-    overlay: {position: 'fixed', inset: 0, zIndex: 1050, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0, 0, 0, 0.5)'},
-    dialog: {width: 560, maxHeight: '80vh', overflowY: 'auto', padding: 24, borderRadius: 8, background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)', boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)'},
+    overlay: {position: 'fixed', inset: 0, zIndex: 1050, display: 'flex', alignItems: 'center', justifyContent: 'center', background: sp.overlay},
+    dialog: {width: 560, maxHeight: '80vh', overflowY: 'auto', padding: sp.space24, borderRadius: sp.radius8, background: sp.panelBg, color: sp.text, boxShadow: sp.shadowModal},
     top: {display: 'flex', alignItems: 'center', justifyContent: 'space-between'},
-    tabs: {display: 'flex', gap: 4, margin: '12px 0'},
-    tab: {padding: '4px 12px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', cursor: 'pointer'},
-    tabActive: {background: 'var(--sidebar-text-hover-bg)', fontWeight: 600},
-    row: {display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0'},
+    tabs: {display: 'flex', gap: sp.space4, margin: `${sp.space12} 0`},
+    tab: {padding: `${sp.space4} ${sp.space12}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    tabActive: {background: sp.navSelected, fontWeight: 600},
+    row: {display: 'flex', alignItems: 'center', gap: sp.space8, padding: `${sp.space4} 0`},
     name: {flex: 1, border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'text', padding: 0},
-    input: {padding: '4px 8px', borderRadius: 4, border: '1px solid var(--center-channel-color)', background: 'transparent', color: 'inherit'},
-    create: {display: 'flex', alignItems: 'center', gap: 8, marginTop: 12},
-    error: {color: 'var(--error-text)', fontSize: 12, marginTop: 8},
+    input: {padding: `${sp.space4} ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},
+    create: {display: 'flex', alignItems: 'center', gap: sp.space8, marginTop: sp.space12},
+    error: {color: sp.errorText, fontSize: sp.fontSize12, marginTop: sp.space8},
     list: {listStyle: 'none', margin: 0, padding: 0},
-    close: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: 18},
+    close: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: sp.fontSize18},
+    swatches: {display: 'flex', flexWrap: 'wrap', gap: sp.space4},
+    swatch: {width: 16, height: 16, padding: 0, borderRadius: '50%', border: `1px solid ${sp.border}`, cursor: 'pointer'},
+    swatchOn: {outline: `2px solid ${sp.text}`, outlineOffset: 1},
 } satisfies Record<string, React.CSSProperties>;
 
 // Date inputs hold YYYY-MM-DD; the API holds epoch ms at UTC midnight, 0 meaning unset.
@@ -165,6 +180,35 @@ const ItemRow = ({name, issueCount, onRename, onDelete, children}: RowProps) => 
     );
 };
 
+// 24 palette swatches. Picking one hands up the resolved hex; an unresolved token is ignored.
+const Swatches = ({label, value, disabled, onPick}: {label: string; value: string; disabled: boolean; onPick: (hex: string) => void}) => (
+    <span
+        role='group'
+        aria-label={label}
+        style={styles.swatches}
+    >
+        {palette.map(({name, token}) => {
+            const hex = resolveLabelHex(name);
+            return (
+                <button
+                    key={name}
+                    type='button'
+                    aria-label={name}
+                    aria-pressed={hex !== '' && hex === value.toLowerCase()}
+                    disabled={disabled || hex === ''}
+                    style={{...styles.swatch, ...(hex !== '' && hex === value.toLowerCase() ? styles.swatchOn : {}), background: token}}
+                    onClick={() => {
+                        const picked = resolveLabelHex(name);
+                        if (picked) {
+                            onPick(picked);
+                        }
+                    }}
+                />
+            );
+        })}
+    </span>
+);
+
 // A colour input that patches only after the user actually changed it.
 const ColorInput = ({name, color, onCommit}: {name: string; color: string; onCommit: (c: string) => void}) => {
     const dirty = useRef(false);
@@ -193,7 +237,7 @@ const MetaManager = ({project, onClose}: Props) => {
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
     const [name, setName] = useState('');
-    const [color, setColor] = useState(DEFAULT_COLOR);
+    const [color, setColor] = useState(defaultColor);
     const [start, setStart] = useState('');
     const [target, setTarget] = useState('');
     const firstTab = useRef<HTMLButtonElement>(null);
@@ -328,6 +372,12 @@ const MetaManager = ({project, onClose}: Props) => {
                                     color={l.color}
                                     onCommit={(c) => run(async () => dispatch({type: 'labelUpserted', label: await patchLabel(l.id, {color: c})}))}
                                 />
+                                <Swatches
+                                    label={`Color swatches of ${l.name}`}
+                                    value={l.color}
+                                    disabled={!l.id}
+                                    onPick={(c) => run(async () => dispatch({type: 'labelUpserted', label: await patchLabel(l.id, {color: c})}))}
+                                />
                             </ItemRow>
                         ))}
                         {tab === 'milestones' && byName(milestones[project.id]).map((m) => (
@@ -400,12 +450,20 @@ const MetaManager = ({project, onClose}: Props) => {
                             onChange={(e) => setName(e.target.value)}
                         />
                         {tab === 'labels' && (
-                            <input
-                                type='color'
-                                aria-label='New label color'
-                                value={color}
-                                onChange={(e) => setColor(e.target.value)}
-                            />
+                            <>
+                                <input
+                                    type='color'
+                                    aria-label='New label color'
+                                    value={color}
+                                    onChange={(e) => setColor(e.target.value)}
+                                />
+                                <Swatches
+                                    label='New label color swatches'
+                                    value={color}
+                                    disabled={false}
+                                    onPick={setColor}
+                                />
+                            </>
                         )}
                         {tab === 'milestones' && (
                             <>

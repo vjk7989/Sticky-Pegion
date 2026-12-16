@@ -104,7 +104,7 @@ describe('labels', () => {
         open();
         fireEvent.change(screen.getByLabelText('New label name'), {target: {value: '  feature '}});
         fireEvent.click(screen.getByRole('button', {name: 'Add label'}));
-        await waitFor(() => expect(mocked.createLabel).toHaveBeenCalledWith('t', {name: 'feature', color: '#377ae6'}));
+        await waitFor(() => expect(mocked.createLabel).toHaveBeenCalledWith('t', {name: 'feature', color: '#a1a1a1'}));
         await waitFor(() => expect(getState().labels.t.l2.name).toBe('feature'));
         expect((screen.getByLabelText('New label name') as HTMLInputElement).value).toBe('');
     });

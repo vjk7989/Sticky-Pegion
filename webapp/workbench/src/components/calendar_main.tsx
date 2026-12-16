@@ -18,7 +18,7 @@ type View = 'day' | 'week' | 'month';
 
 const VIEWS: Array<[View, string]> = [['day', 'Day'], ['week', 'Week'], ['month', 'Month']];
 const VIEW_KEY = 'workbench.calendarView';
-const DEFAULT_COLOR = '#8a8a8a';
+const DEFAULT_COLOR = sp.labelDefault;
 const HOUR_MS = 3600000;
 
 type BrowserHistory = {replace?: (path: string) => void};

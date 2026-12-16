@@ -110,13 +110,13 @@ describe('nav and centre panels', () => {
         expect(root.style.color).toBe(sp.text);
     });
 
-    test('the calendar dots keep data colours; an empty colour falls back to #8a8a8a', async () => {
+    test('the calendar dots keep data colours; an empty colour falls back to sp.labelDefault', async () => {
         await mount();
         const side = screen.getByRole('region', {name: 'Calendars'});
         const dot = (name: string) => (within(side).getByLabelText(`Show ${name}`).nextElementSibling as HTMLElement);
         expect(dot('Team').style.background).toBe('rgb(51, 102, 153)');
         expect(dot('Mine').style.background).toBe('rgb(153, 51, 102)');
-        expect(dot('Blank').style.background).toBe('rgb(138, 138, 138)');
+        expect(dot('Blank').style.background).toBe('var(--sp-label-grey)');
     });
 });
 
@@ -154,13 +154,13 @@ describe('toolbar', () => {
 });
 
 describe('chips through calendar_main', () => {
-    test('week blocks keep the calendar colour (unknown calendar -> #8a8a8a) with chipText', async () => {
+    test('week blocks keep the calendar colour (unknown calendar -> sp.labelDefault) with chipText', async () => {
         await mount();
         const standup = screen.getByRole('button', {name: /^Standup, /});
         expect(standup.style.background).toBe('rgb(51, 102, 153)');
         expect(standup.style.color).toBe(sp.chipText);
         const secret = screen.getByRole('button', {name: /^Secret, /});
-        expect(secret.style.background).toBe('rgb(138, 138, 138)');
+        expect(secret.style.background).toBe('var(--sp-label-grey)');
         expect(secret.style.color).toBe(sp.chipText);
     });
 
@@ -188,7 +188,7 @@ describe('chips through calendar_main', () => {
 
 const FILES = ['calendar_main', 'event_dialog', 'month_grid', 'time_grid', 'planner_main'];
 const source = (f: string) => fs.readFileSync(path.join(__dirname, `${f}.tsx`), 'utf8');
-const DEFAULT_LINE = "const DEFAULT_COLOR = '#8a8a8a';";
+const DEFAULT_LINE = 'const DEFAULT_COLOR = sp.labelDefault;';
 const styleLine = (f: string, key: string) => source(f).split('\n').find((l) => l.startsWith(`    ${key}: {`)) ?? '';
 
 describe.each(FILES)('static scan: %s', (f) => {
@@ -244,7 +244,7 @@ describe.each(FILES)('static scan: %s', (f) => {
 });
 
 describe('static scan: shared', () => {
-    test('DEFAULT_COLOR is still #8a8a8a in calendar_main and planner_main, and nowhere else', () => {
+    test('DEFAULT_COLOR is sp.labelDefault in calendar_main and planner_main, and nowhere else', () => {
         for (const f of FILES) {
             const has = source(f).split('\n').some((l) => l.trim() === DEFAULT_LINE);
             expect([f, has]).toEqual([f, f === 'calendar_main' || f === 'planner_main']);

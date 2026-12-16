@@ -145,11 +145,11 @@ describe('scheduled badge and chips', () => {
         expect(collisions(consoleError)).toEqual([]);
     });
 
-    test('an event in an unknown calendar falls back to #8a8a8a with chipText', async () => {
+    test('an event in an unknown calendar falls back to sp.labelDefault with chipText', async () => {
         events = [ev('orphan', utc(2027, 2, 10, 13), utc(2027, 2, 10, 14), {calendar_id: 'c9'})];
         await mount();
         const block = screen.getByRole('button', {name: /^orphan, /});
-        expect(block.style.background).toBe('rgb(138, 138, 138)');
+        expect(block.style.background).toBe('var(--sp-label-grey)');
         expect(block.style.color).toBe(sp.chipText);
     });
 
