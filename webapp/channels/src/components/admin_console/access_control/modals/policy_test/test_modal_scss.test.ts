@@ -77,7 +77,10 @@ describe('policy test modal: magnify ::before mask (3b.3.5)', () => {
                 owners.push((decl.parent as Rule).selector);
             }
         });
-        expect(owners).toEqual(['.icon-magnify::before']);
+
+        // Font Awesome `search` shares the magnify mask (3b.3.8); nothing else may.
+        expect(owners).toContain('.icon-magnify::before');
+        expect(owners.filter((s) => s !== '.icon-magnify::before' && s !== '.fa.fa-search::before')).toEqual([]);
     });
 
     test('content is the empty string, not a codepoint', () => {

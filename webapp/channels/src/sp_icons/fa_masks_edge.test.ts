@@ -7,6 +7,7 @@
 
 import {spawnSync} from 'child_process';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 
 import postcss from 'postcss';
@@ -498,7 +499,7 @@ describe('fa masks: compass rules unaffected by colliding FA names (AC 8)', () =
     });
 
     test('compass rules equal a build with an empty FA map', () => {
-        const tmp = fs.mkdtempSync(path.join('G:/saas-run/logs', 'fa-masks-edge-'));
+        const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fa-masks-edge-'));
         try {
             fs.cpSync(SP_ROOT, tmp, {recursive: true, filter: (src) => !(/[\\/](components|icons\.css)$/).test(src) && !(/\.test\.tsx?$/).test(src)});
             fs.writeFileSync(path.join(tmp, 'map_fa.json'), '{}');

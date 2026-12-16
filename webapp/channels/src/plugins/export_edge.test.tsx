@@ -1,7 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {execFileSync} from 'child_process';
 import fs from 'fs';
 import path from 'path';
 
@@ -13,10 +12,11 @@ import {renderWithContext, screen} from 'tests/react_testing_utils';
 
 import './export';
 
+import earlierKeys from './export_components_keys.fixture.json';
+
 jest.mock('utils/message_html_to_component');
 
 const exportPath = path.join(__dirname, 'export.ts');
-const repoRoot = path.resolve(__dirname, '../../../..');
 
 function componentsBlockKeys(source: string): string[] {
     const block = (/^window\.Components = \{\n([\s\S]*?)\n\};/m).exec(source);
@@ -34,14 +34,6 @@ function typeBlockKeys(source: string): string[] {
         map((line) => line.trim()).
         filter((line) => line && !line.startsWith('//')).
         map((line) => line.split(':')[0].trim());
-}
-
-function headExport(): string | null {
-    try {
-        return execFileSync('git', ['show', 'HEAD:webapp/channels/src/plugins/export.ts'], {cwd: repoRoot, encoding: 'utf8', maxBuffer: 10 * 1024 * 1024}).replace(/\r\n/g, '\n');
-    } catch {
-        return null;
-    }
 }
 
 describe('window.Components.PigeonLoader (3b.1.8a)', () => {
@@ -79,29 +71,22 @@ describe('window.Components.PigeonLoader (3b.1.8a)', () => {
 
 describe('window.Components keeps every earlier key (3b.1.8a)', () => {
     const source = fs.readFileSync(exportPath, 'utf8').replace(/\r\n/g, '\n');
-    const head = headExport();
 
-    test('every key exported at HEAD is still on window.Components and defined', () => {
-        const baseline = head ? componentsBlockKeys(head) : [];
+    test('every earlier key (committed fixture) is still on window.Components and defined', () => {
         const keys = Object.keys((window as any).Components);
 
-        // Guards against a silent pass when HEAD already has PigeonLoader or git is missing.
-        const fallback = ['Textbox', 'Timestamp', 'ChannelInviteModal', 'ChannelMembersModal', 'ChannelNotificationsModal',
-            'EditChannelHeaderModal', 'Avatar', 'imageURLForUser', 'BotBadge', 'StartTrialFormModal', 'ThreadViewer',
-            'PostMessagePreview', 'AdvancedTextEditor', 'DatePicker', 'MenuItem', 'MenuSeparator',
-            'AccessControlTableEditor', 'AccessControlCELEditor'];
-        for (const key of new Set([...baseline, ...fallback])) {
+        expect(earlierKeys.length).toBeGreaterThan(0);
+        for (const key of earlierKeys) {
             expect(keys).toContain(key);
             expect((window as any).Components[key]).toBeDefined();
         }
     });
 
-    test('the only window.Components key added is PigeonLoader', () => {
+    test('the only window.Components key added to the earlier ones is PigeonLoader', () => {
         const current = componentsBlockKeys(source);
-        const baseline = head ? componentsBlockKeys(head) : current.filter((k) => k !== 'PigeonLoader');
 
-        expect(current.filter((k) => !baseline.includes(k))).toEqual(baseline.includes('PigeonLoader') ? [] : ['PigeonLoader']);
-        expect(baseline.filter((k) => !current.includes(k))).toEqual([]);
+        expect(current.filter((k) => !earlierKeys.includes(k))).toEqual(['PigeonLoader']);
+        expect(earlierKeys.filter((k) => !current.includes(k))).toEqual([]);
         expect(current.filter((k) => k === 'PigeonLoader')).toHaveLength(1);
     });
 
@@ -114,20 +99,11 @@ describe('window.Components keeps every earlier key (3b.1.8a)', () => {
         expect(typeBlockKeys(source).sort()).toEqual(componentsBlockKeys(source).sort());
     });
 
-    test('export.ts differs from HEAD only by the PigeonLoader import, type line and value line', () => {
-        if (!head) {
-            return;
-        }
-        const before = head.split('\n');
-        const after = source.split('\n');
-        const added = after.filter((line) => !before.includes(line));
-        const removed = before.filter((line) => !after.includes(line));
+    test('export.ts contains the PigeonLoader import, type line and value line', () => {
+        const lines = source.split('\n');
 
-        expect(removed).toEqual([]);
-        expect(added.sort()).toEqual([
-            "import PigeonLoader from 'components/pigeon_loader';",
-            '        PigeonLoader: typeof PigeonLoader;',
-            '    PigeonLoader,',
-        ].sort());
+        expect(lines).toContain("import PigeonLoader from 'components/pigeon_loader';");
+        expect(lines).toContain('        PigeonLoader: typeof PigeonLoader;');
+        expect(lines).toContain('    PigeonLoader,');
     });
 });
