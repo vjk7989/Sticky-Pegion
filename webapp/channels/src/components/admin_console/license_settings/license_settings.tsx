@@ -29,7 +29,6 @@ import RenewLinkCard from './renew_license_card/renew_license_card';
 import StarterLeftPanel, {messages as licenseSettingsStarterEditionMessages} from './starter_edition/starter_left_panel';
 import StarterRightPanel from './starter_edition/starter_right_panel';
 import TeamEditionLeftPanel from './team_edition/team_edition_left_panel';
-import TeamEditionRightPanel from './team_edition/team_edition_right_panel';
 import TrialBanner from './trial_banner/trial_banner';
 import TrialLicenseCard from './trial_license_card/trial_license_card';
 import UserSeatAlertBanner from './user_seat_alert_banner';
@@ -210,10 +209,6 @@ export default class LicenseSettings extends React.PureComponent<Props, State> {
                     openEELicenseModal={this.openEELicenseModal}
                 />
             );
-
-            rightPanel = (
-                <TeamEditionRightPanel/>
-            );
         } else if (license.IsLicensed === 'true') {
             // Note: DO NOT LOCALISE THESE STRINGS. Legally we can not since the license is in English.
             leftPanel = (
@@ -285,14 +280,16 @@ export default class LicenseSettings extends React.PureComponent<Props, State> {
                                 <div className='panel-card'>
                                     {leftPanel}
                                 </div>
-                                {(!isTrialLicense(license)) && this.termsAndPolicy}
+                                {this.props.enterpriseReady && (!isTrialLicense(license)) && this.termsAndPolicy}
                             </div>
-                            <div className='right-panel'>
-                                <div className={classNames('panel-card', {entry: license.SkuShortName === LicenseSkus.Entry})}>
-                                    {rightPanel}
+                            {rightPanel && (
+                                <div className='right-panel'>
+                                    <div className={classNames('panel-card', {entry: license.SkuShortName === LicenseSkus.Entry})}>
+                                        {rightPanel}
+                                    </div>
+                                    {!isEnterpriseLicense(license) && this.comparePlans}
                                 </div>
-                                {!isEnterpriseLicense(license) && this.comparePlans}
-                            </div>
+                            )}
                         </div>
                     </div>
                 </div>

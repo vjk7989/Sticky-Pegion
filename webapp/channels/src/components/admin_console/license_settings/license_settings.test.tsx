@@ -58,6 +58,20 @@ describe('components/admin_console/license_settings/LicenseSettings', () => {
         expect(container.querySelectorAll('.right-panel > .panel-card')).toHaveLength(1);
     });
 
+    test('unlicensed (not enterprise ready) render has no upsell, right panel, compare plans or EE terms', () => {
+        const props = {
+            ...defaultProps,
+            enterpriseReady: false,
+            license: {IsLicensed: 'false'},
+        };
+        const {container} = renderWithContext(<LicenseSettings {...props}/>);
+        expect(container.querySelector('.right-panel')).toBeNull();
+        expect(container.querySelectorAll('.left-panel > .panel-card')).toHaveLength(1);
+        expect(container).not.toHaveTextContent('Upgrade to Enterprise');
+        expect(container).not.toHaveTextContent('Compare Plans');
+        expect(container).not.toHaveTextContent('Enterprise Edition Terms');
+    });
+
     test('banner section is empty when no seat/trial/renew banners render', () => {
         // license_settings.scss uses .admin-console__banner_section:empty
         // { display: none } so shared .admin-console__content gap does not

@@ -9395,14 +9395,6 @@
     "defaultMessage": "Users",
     "description": "Row label in the license comparison table of the upload-license modal for the number of licensed users/seats."
   },
-  "admin.license.enterprise.license_required_upgrade": {
-    "defaultMessage": "A license is required to unlock enterprise features",
-    "description": "Subtitle on the right panel of the Edition and License page for Team Edition servers, explaining a license is needed for enterprise features."
-  },
-  "admin.license.enterprise.upgrade": {
-    "defaultMessage": "Upgrade to Enterprise Edition",
-    "description": "Title and button label on the Edition and License page for Team Edition servers; the button starts an in-place upgrade of the server binary to Enterprise Edition."
-  },
   "admin.license.enterpriseEdition.add.seats": {
     "defaultMessage": "+ Add seats",
     "description": "Button in the license details panel of the Edition and License page; opens contact sales to purchase additional seats. The leading '+' is decorative."
@@ -9734,10 +9726,6 @@
   "admin.license.userSeatAlert.successTitle": {
     "defaultMessage": "Your workspace has reached 90% of your licensed seats",
     "description": "Title of the alert banner shown to system admins when 90% of the licensed user seats are in use."
-  },
-  "admin.licenseSettings.teamEdition.teamEditionRightPanel.learnMore": {
-    "defaultMessage": "Learn more",
-    "description": "Link button shown on the Edition and License page when the quick server upgrade is unsupported; opens documentation on manual upgrading."
   },
   "admin.lockTeammateNameDisplay": {
     "defaultMessage": "Lock Teammate Name Display for all users: ",

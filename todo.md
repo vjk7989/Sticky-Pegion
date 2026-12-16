@@ -430,8 +430,8 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.8.5 | Sweep: TSX primary text + TSX guard | `[ ]` | after 3b.8.4 |
 | 3b.8.6 | Danger text: compass destructive + Tag (N4) | `[ ]` | after 3b.8.3 |
 | 3b.8.7 | Input widget error text + focus label (N4, N7) | `[ ]` | after 3b.8.5 |
-| 3b.8.8 | Workbench danger token (N4) | `[.]` | dev (Sonnet), batch 1 lane E |
-| 3b.8.9 | Licence page: drop the upsell (N3) | `[.]` | dev (Sonnet), batch 1 lane C |
+| 3b.8.8 | Workbench danger token (N4) | `[.]` | Haiku red: 4 jest failures in month_grid.test.tsx and month_grid_tokens_edge.test.tsx (opacity and gridcell lookups); tsc and eslint clean |
+| 3b.8.9 | Licence page: drop the upsell (N3) | `[x]` | Haiku green: 306 jest; tsc clean on re-run (first run hit a stash race); todo: renewLicenseCard unguarded by enterpriseReady (license_settings.tsx:276, unreachable on TE) |
 | 3b.8.10 | No route for unlicensed discovery pages (V4-6) | `[ ]` | after 3b.8.9 |
 | 3b.8.11 | Remove locked Manage User Settings (V4-6) | `[ ]` | after 3b.8.10 |
 | 3b.8.12 | Error page follows theme logged out (N2) | `[ ]` | batch 3 |
