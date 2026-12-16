@@ -6,6 +6,7 @@ import React, {useEffect, useState} from 'react';
 import Loading from './loading';
 
 import {getBacklinks} from '../client';
+import {sp} from '../style_tokens';
 import type {Backlink} from '../types';
 
 type Props = {
@@ -15,12 +16,12 @@ type Props = {
 };
 
 const styles = {
-    heading: {fontSize: 14, fontWeight: 600, margin: '8px 0 4px'},
-    list: {listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 4},
-    link: {display: 'flex', gap: 8, color: 'var(--link-color)', textDecoration: 'none', minWidth: 0},
+    heading: {fontSize: sp.fontSize14, fontWeight: 600, margin: `${sp.space8} 0 ${sp.space4}`},
+    list: {listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: sp.space4},
+    link: {display: 'flex', gap: sp.space8, color: sp.link, textDecoration: 'none', minWidth: 0},
     text: {overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
-    muted: {opacity: 0.7, fontSize: 12},
-    retry: {marginLeft: 8, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', borderRadius: 4, background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    muted: {opacity: 0.7, fontSize: sp.fontSize12},
+    retry: {marginLeft: sp.space8, border: `1px solid ${sp.border}`, borderRadius: sp.radius4, background: 'transparent', color: 'inherit', cursor: 'pointer'},
 } satisfies Record<string, React.CSSProperties>;
 
 type BrowserHistory = {push?: (path: string) => void};

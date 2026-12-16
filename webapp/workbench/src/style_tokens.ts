@@ -40,6 +40,7 @@ export const sp = {
     navBg: 'var(--sp-nav-bg)',
     navText: 'var(--sp-nav-text)',
     navHover: 'var(--sp-nav-hover)',
+    navSelected: 'var(--sp-nav-selected)', // selected nav row (alpha 0.08)
     navActive: 'var(--sp-nav-active)',
 
     // solid AA banner pair (3b.4.29), replaces rgba(var(--away-indicator-rgb), 0.16)
@@ -48,6 +49,15 @@ export const sp = {
 
     // white chip text on user colours (plan note 13)
     chipText: 'var(--sp-tooltip-text)',
+
+    // literal boxShadow '0 4px 16px rgba(0, 0, 0, 0.2)' (popups) -> popup shadow
+    shadowPopup: 'var(--sp-shadow-popup)',
+
+    // literal boxShadow '0 8px 32px rgba(0, 0, 0, 0.3)' (modal dialogs) -> modal shadow
+    shadowModal: 'var(--sp-shadow-modal)',
+
+    // literal modal backdrop rgba(0, 0, 0, 0.5) -> overlay
+    overlay: 'var(--sp-modal-overlay)',
 
     // literal px padding/gap/margin -> space
     space2: 'var(--sp-space-2)',

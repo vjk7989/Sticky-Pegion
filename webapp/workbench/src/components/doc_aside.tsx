@@ -8,6 +8,7 @@ import {useHostSelector} from './tracker_main';
 
 import {getDocBacklinks, getDocVersion, listDocVersions} from '../client';
 import {addComment, editComment, loadComments, removeComment, useDocs} from '../docs_store';
+import {sp} from '../style_tokens';
 import type {DocComment, DocVersion, DocVersionMeta} from '../types';
 
 export type AsideTab = 'comments' | 'history' | 'links';
@@ -27,20 +28,20 @@ const NEAR_LIMIT = 3800;
 const TABS: Array<[AsideTab, string]> = [['comments', 'Comments'], ['history', 'History'], ['links', 'Links']];
 
 const styles = {
-    aside: {width: 360, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 12, padding: 16, overflowY: 'auto', borderLeft: '1px solid rgba(var(--center-channel-color-rgb), 0.12)', background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)'},
+    aside: {width: 360, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: sp.space12, padding: sp.space16, overflowY: 'auto', borderLeft: `1px solid ${sp.divider}`, background: sp.panelBg, color: sp.text},
     top: {display: 'flex', alignItems: 'center', justifyContent: 'space-between'},
-    tabs: {display: 'flex', gap: 4},
-    tab: {padding: '4px 10px', borderRadius: 4, border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer'},
-    close: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: 18},
-    col: {display: 'flex', flexDirection: 'column', gap: 12},
-    list: {listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8},
+    tabs: {display: 'flex', gap: sp.space4},
+    tab: {padding: `${sp.space4} 10px`, borderRadius: sp.radius4, border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    close: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: sp.fontSize18},
+    col: {display: 'flex', flexDirection: 'column', gap: sp.space12},
+    list: {listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: sp.space8},
     message: {whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'},
-    textarea: {minHeight: 60, padding: 8, borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', font: 'inherit'},
-    button: {padding: '4px 10px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', cursor: 'pointer'},
-    row: {display: 'flex', gap: 8, alignItems: 'center'},
-    link: {color: 'var(--link-color)', textDecoration: 'none'},
-    error: {color: 'var(--error-text)', fontSize: 12},
-    muted: {opacity: 0.7, fontSize: 12},
+    textarea: {minHeight: 60, padding: sp.space8, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', font: 'inherit'},
+    button: {padding: `${sp.space4} 10px`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    row: {display: 'flex', gap: sp.space8, alignItems: 'center'},
+    link: {color: sp.link, textDecoration: 'none'},
+    error: {color: sp.errorText, fontSize: sp.fontSize12},
+    muted: {opacity: 0.7, fontSize: sp.fontSize12},
 } satisfies Record<string, React.CSSProperties>;
 
 type Profiles = Record<string, {username?: string; nickname?: string}>;
@@ -121,7 +122,7 @@ const DocAside = ({docId, teamName, currentUserId, tab, onTab, onClose, onRestor
                             role='tab'
                             aria-selected={tab === id}
                             tabIndex={tab === id ? 0 : -1}
-                            style={{...styles.tab, fontWeight: tab === id ? 700 : 400, borderBottom: tab === id ? '2px solid var(--button-bg)' : '2px solid transparent'}}
+                            style={{...styles.tab, fontWeight: tab === id ? 700 : 400, borderBottom: tab === id ? `2px solid ${sp.primary}` : '2px solid transparent'}}
                             onClick={() => onTab(id)}
                         >
                             {label}
@@ -251,7 +252,7 @@ const CommentsTab = ({docId, currentUserId, name}: {docId: string; currentUserId
                     <li key={c.id}>
                         <div style={styles.muted}>{`${name(c.user_id)} · ${when(c.create_at)}${c.update_at > c.create_at ? ' (edited)' : ''}`}</div>
                         {editing?.id === c.id ? (
-                            <div style={{display: 'flex', flexDirection: 'column', gap: 4}}>
+                            <div style={{display: 'flex', flexDirection: 'column', gap: sp.space4}}>
                                 <textarea
                                     aria-label='Edit comment'
                                     style={styles.textarea}
@@ -300,7 +301,7 @@ const CommentsTab = ({docId, currentUserId, name}: {docId: string; currentUserId
                                 </button>
                                 <button
                                     type='button'
-                                    style={{...styles.button, color: 'var(--error-text)'}}
+                                    style={{...styles.button, color: sp.errorText}}
                                     disabled={busy}
                                     onClick={() => remove(c)}
                                 >
@@ -421,7 +422,7 @@ const HistoryTab = ({docId, name, onRestore}: {docId: string; name: NameFn; onRe
             </ul>
             {selected && (
                 <section aria-label='Version preview'>
-                    <h4 style={{margin: '0 0 4px'}}>{selected.title?.trim() || 'Untitled'}</h4>
+                    <h4 style={{margin: `0 0 ${sp.space4}`}}>{selected.title?.trim() || 'Untitled'}</h4>
                     <div
                         data-testid='version-preview'
                         style={styles.message}
@@ -430,7 +431,7 @@ const HistoryTab = ({docId, name, onRestore}: {docId: string; name: NameFn; onRe
                     </div>
                     <button
                         type='button'
-                        style={{...styles.button, marginTop: 8}}
+                        style={{...styles.button, marginTop: sp.space8}}
                         onClick={() => onRestore(selected)}
                     >
                         {'Restore this version'}

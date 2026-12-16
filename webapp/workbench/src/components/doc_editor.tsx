@@ -13,6 +13,7 @@ import type {LinkChoice} from './doc_link_picker';
 
 import {ApiError, getDoc, patchDoc} from '../client';
 import {applyDocSaved, getDocs, recordRecent, toggleStar, useDocs} from '../docs_store';
+import {sp} from '../style_tokens';
 import type {Doc, DocMeta} from '../types';
 
 type Props = {
@@ -34,28 +35,29 @@ const SAVE_TEXT: Record<SaveState, string> = {saved: 'Saved', saving: 'Saving…
 const EDITOR_CSS = `
 .wb-doc-editor .ProseMirror { outline: none; min-height: 320px; line-height: 1.6; }
 .wb-doc-editor .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; opacity: 0.5; }
-.wb-doc-editor .ProseMirror ul[data-type="taskList"] { list-style: none; padding-left: 4px; }
-.wb-doc-editor .ProseMirror ul[data-type="taskList"] li { display: flex; gap: 8px; align-items: flex-start; }
+.wb-doc-editor .ProseMirror ul[data-type="taskList"] { list-style: none; padding-left: ${sp.space4}; }
+.wb-doc-editor .ProseMirror ul[data-type="taskList"] li { display: flex; gap: ${sp.space8}; align-items: flex-start; }
 .wb-doc-editor .ProseMirror ul[data-type="taskList"] li > label { margin-top: 3px; }
-.wb-doc-editor .ProseMirror blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid rgba(var(--center-channel-color-rgb), 0.24); }
-.wb-doc-editor .ProseMirror pre { padding: 8px 12px; border-radius: 4px; background: rgba(var(--center-channel-color-rgb), 0.08); overflow-x: auto; }
-.wb-doc-editor .ProseMirror code { padding: 0 4px; border-radius: 3px; background: rgba(var(--center-channel-color-rgb), 0.08); }
+.wb-doc-editor .ProseMirror blockquote { margin: ${sp.space8} 0; padding-left: ${sp.space12}; border-left: 3px solid ${sp.border}; }
+.wb-doc-editor .ProseMirror pre { padding: ${sp.space8} ${sp.space12}; border-radius: ${sp.radius4}; background: ${sp.selected}; overflow-x: auto; }
+.wb-doc-editor .ProseMirror code { padding: 0 ${sp.space4}; border-radius: 3px; background: ${sp.selected}; }
 .wb-doc-editor .ProseMirror pre code { padding: 0; background: transparent; }
-.wb-doc-editor .ProseMirror a { color: var(--link-color); text-decoration: underline; cursor: pointer; }
+.wb-doc-editor .ProseMirror a { color: ${sp.link}; text-decoration: underline; cursor: pointer; }
 `;
 
 const styles = {
-    root: {position: 'relative', height: '100%', overflowY: 'auto', background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)'},
-    column: {maxWidth: 800, margin: '0 auto', padding: '24px 32px'},
-    header: {display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 12},
-    crumbs: {flex: 1, minWidth: 0, fontSize: 12, opacity: 0.7, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
-    status: {fontSize: 12, opacity: 0.7},
-    button: {padding: '2px 8px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', cursor: 'pointer'},
-    pressed: {background: 'var(--sidebar-text-hover-bg)', fontWeight: 600},
-    title: {width: '100%', fontSize: 28, fontWeight: 700, border: 'none', outline: 'none', background: 'transparent', color: 'inherit', padding: '4px 0', marginBottom: 8},
-    toolbar: {display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 12, position: 'sticky', top: 0, background: 'var(--center-channel-bg)', zIndex: 5},
-    banner: {display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', marginBottom: 12, borderRadius: 4, background: 'rgba(var(--away-indicator-rgb), 0.16)'},
-    error: {color: 'var(--error-text)', fontSize: 12},
+    root: {position: 'relative', height: '100%', overflowY: 'auto', background: sp.panelBg, color: sp.text},
+    column: {maxWidth: 800, margin: '0 auto', padding: `${sp.space24} 32px`},
+    header: {display: 'flex', alignItems: 'center', gap: sp.space8, flexWrap: 'wrap', marginBottom: sp.space12},
+    crumbs: {flex: 1, minWidth: 0, fontSize: sp.fontSize12, opacity: 0.7, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
+    status: {fontSize: sp.fontSize12, opacity: 0.7},
+    button: {padding: `${sp.space2} ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    pressed: {background: sp.navHover, fontWeight: 600},
+    title: {width: '100%', fontSize: 28, fontWeight: 700, border: 'none', outline: 'none', background: 'transparent', color: 'inherit', padding: `${sp.space4} 0`, marginBottom: sp.space8},
+    toolbar: {display: 'flex', flexWrap: 'wrap', gap: sp.space4, marginBottom: sp.space12, position: 'sticky', top: 0, background: sp.panelBg, zIndex: 5},
+    bannerButton: {border: `1px solid ${sp.onWarning}`},
+    banner: {display: 'flex', alignItems: 'center', gap: sp.space8, padding: `${sp.space8} ${sp.space12}`, marginBottom: sp.space12, borderRadius: sp.radius4, background: sp.warning, color: sp.onWarning},
+    error: {color: sp.errorText, fontSize: sp.fontSize12},
     muted: {opacity: 0.7},
 } satisfies Record<string, React.CSSProperties>;
 
@@ -459,14 +461,14 @@ const DocEditor = ({docId, teamId, teamName, userId, onToggleAside}: Props) => {
                         <span>{'This document changed elsewhere.'}</span>
                         <button
                             type='button'
-                            style={styles.button}
+                            style={{...styles.button, ...styles.bannerButton}}
                             onClick={loadLatest}
                         >
                             {'Load latest'}
                         </button>
                         <button
                             type='button'
-                            style={styles.button}
+                            style={{...styles.button, ...styles.bannerButton}}
                             onClick={keepMine}
                         >
                             {'Keep mine'}

@@ -5,6 +5,7 @@ import React, {useEffect, useRef, useState} from 'react';
 
 import {ApiError, getDoc, searchDocs} from '../client';
 import {createDoc, createTeamspace, deleteDoc, deleteTeamspace, patchDocMeta, recentIds, renameTeamspace, useDocs} from '../docs_store';
+import {sp} from '../style_tokens';
 import type {DocMeta} from '../types';
 
 type Props = {
@@ -20,18 +21,18 @@ const MAX_RECENT_SHOWN = 8;
 const UNTITLED = 'Untitled';
 
 const styles = {
-    nav: {width: 260, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 8, background: 'var(--sidebar-bg)', color: 'var(--sidebar-text)', padding: 12, overflowY: 'auto'},
+    nav: {width: 260, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: sp.space8, background: sp.navBg, color: sp.navText, padding: sp.space12, overflowY: 'auto'},
     heading: {display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 600},
-    section: {fontSize: 12, textTransform: 'uppercase', opacity: 0.7, margin: '8px 0 2px'},
+    section: {fontSize: sp.fontSize12, textTransform: 'uppercase', opacity: 0.7, margin: `${sp.space8} 0 ${sp.space2}`},
     list: {listStyle: 'none', margin: 0, padding: 0},
-    row: {display: 'flex', alignItems: 'center', gap: 2},
-    input: {width: '100%', padding: '4px 8px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit'},
-    link: {flex: 1, minWidth: 0, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', padding: '2px 4px'},
-    small: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', padding: '0 4px'},
-    selected: {background: 'var(--sidebar-text-hover-bg)', borderRadius: 4},
-    dropTarget: {outline: '2px dashed var(--button-bg)'},
-    muted: {opacity: 0.7, margin: '2px 4px'},
-    error: {color: 'var(--error-text)', display: 'flex', justifyContent: 'space-between'},
+    row: {display: 'flex', alignItems: 'center', gap: sp.space2},
+    input: {width: '100%', padding: `${sp.space4} ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit'},
+    link: {flex: 1, minWidth: 0, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', padding: `${sp.space2} ${sp.space4}`},
+    small: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', padding: `0 ${sp.space4}`},
+    selected: {background: sp.navSelected, borderRadius: sp.radius6},
+    dropTarget: {outline: `2px dashed ${sp.primary}`},
+    muted: {opacity: 0.7, margin: `${sp.space2} ${sp.space4}`},
+    error: {color: sp.errorText, display: 'flex', justifyContent: 'space-between'},
 } satisfies Record<string, React.CSSProperties>;
 
 const title = (d: DocMeta) => d.title || UNTITLED;

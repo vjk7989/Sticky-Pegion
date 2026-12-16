@@ -12,6 +12,7 @@ import {useCurrentTeamId, useCurrentUserId, useHostSelector} from './tracker_mai
 
 import {ApiError, patchDoc} from '../client';
 import {applyDocSaved, getDocs, loadDocs, useDocs} from '../docs_store';
+import {sp} from '../style_tokens';
 import type {DocVersion} from '../types';
 
 type BrowserHistory = {listen(cb: () => void): (() => void) | void; replace?: (path: string) => void};
@@ -21,9 +22,9 @@ const hostHistory = () => (window as unknown as {WebappUtils?: {browserHistory?:
 const NO_TEAMS: Record<string, {name?: string}> = {};
 
 const styles = {
-    root: {display: 'flex', height: '100%', background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)'},
-    main: {flex: 1, minWidth: 0, padding: 24, overflowY: 'auto'},
-    primary: {marginTop: 12, padding: '8px 14px', border: 'none', borderRadius: 4, background: 'var(--button-bg)', color: 'var(--button-color)', cursor: 'pointer'},
+    root: {display: 'flex', height: '100%', background: sp.panelBg, color: sp.text},
+    main: {flex: 1, minWidth: 0, padding: sp.space24, overflowY: 'auto'},
+    primary: {marginTop: sp.space12, padding: `${sp.space8} 14px`, border: 'none', borderRadius: sp.radius4, background: sp.primary, color: sp.primaryText, cursor: 'pointer'},
     muted: {opacity: 0.7},
 } satisfies Record<string, React.CSSProperties>;
 
