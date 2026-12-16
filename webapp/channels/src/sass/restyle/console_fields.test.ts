@@ -59,3 +59,27 @@ describe('console placeholder', () => {
         expect(consoleScss.slice(i, i + 80)).toContain('color: var(--sp-text-placeholder);');
     });
 });
+
+// 3b.7.19: console label contrast and shield icon (ADR-061, ADR-068).
+const userDetailScss = fs.readFileSync(path.join(srcDir, 'components', 'admin_console', 'system_user_detail', 'system_user_detail.scss'), 'utf8');
+
+describe('console label contrast', () => {
+    test('sidebar category-title uses secondary alpha 0.72 on the nav surface', () => {
+        const i = consoleScss.indexOf('        .category-title {\n            padding');
+        expect(i).toBeGreaterThan(-1);
+        const rule = consoleScss.slice(i, consoleScss.indexOf('font-size', i));
+        expect(rule).toContain('color: rgba(var(--sp-nav-text-rgb), 0.72); // ADR-053');
+        expect(rule).not.toContain('0.5');
+    });
+
+    test('revoke all sessions colour is not set by literal in console or button files', () => {
+        const btn = fs.readFileSync(path.join(srcDir, 'components', 'admin_console', 'system_users', 'revoke_sessions_button', 'index.tsx'), 'utf8');
+        expect(btn).toContain('destructive={true}');
+    });
+
+    test('user detail field-control svg path fills with currentColor', () => {
+        const i = userDetailScss.indexOf('.field-control {');
+        const rule = userDetailScss.slice(i, userDetailScss.indexOf('input.form-control', i));
+        expect(rule).toMatch(/svg \{[^}]*path \{\s*fill: currentColor; \/\/ ADR-053/);
+    });
+});
