@@ -37,7 +37,7 @@ const SearchTypeItem = styled.button<SearchTypeItemProps>`
     cursor: pointer;
     padding: 4px 10px;
     background-color: ${(props) => (props.selected ? 'rgba(var(--button-bg-rgb), 0.08)' : 'transparent')};
-    color: ${(props) => (props.selected ? 'var(--button-bg)' : 'rgba(var(--center-channel-color-rgb), 0.75)')};
+    color: ${(props) => (props.selected ? 'var(--sp-link)' : 'rgba(var(--center-channel-color-rgb), 0.75)')};
     border-radius: 4px;
     font-size: 12px;
     line-height: 16px;

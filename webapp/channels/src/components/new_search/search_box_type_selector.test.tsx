@@ -105,3 +105,32 @@ describe('components/new_search/SearchBoxTypeSelector', () => {
         expect(screen.queryByText('Keyword:')).not.toBeInTheDocument();
     });
 });
+
+describe('SearchBoxTypeSelector accent text (3b.8.4)', () => {
+    function colorsOf(el: Element): string[] {
+        const out: string[] = [];
+        for (const sheet of Array.from(document.styleSheets)) {
+            for (const rule of Array.from(sheet.cssRules) as CSSStyleRule[]) {
+                let matches = false;
+                try {
+                    matches = Boolean(rule.selectorText) && el.matches(rule.selectorText);
+                } catch {
+                    matches = false;
+                }
+                if (matches && rule.style.getPropertyValue('color')) {
+                    out.push(rule.style.getPropertyValue('color').trim());
+                }
+            }
+        }
+        return out;
+    }
+
+    const state = {entities: {general: {config: {EnableFileAttachments: 'true', EnableFileSearch: 'true'}}}};
+
+    test('selected tab text is var(--sp-link), the unselected one is not', () => {
+        const props = {setSearchType: jest.fn(), searchType: 'messages'};
+        renderWithContext(<SearchBoxTypeSelector {...props}/>, state);
+        expect(colorsOf(screen.getByText('Messages'))).toContain('var(--sp-link)');
+        expect(colorsOf(screen.getByText('Files'))).not.toContain('var(--sp-link)');
+    });
+});

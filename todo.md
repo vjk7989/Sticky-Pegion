@@ -423,10 +423,10 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 
 | ID | Task | Status | Note |
 |---|---|---|---|
-| 3b.8.1 | Columns/Duration boxes not white (V4-1, P0) | `[.]` | dev (Sonnet), batch 1 lane B |
-| 3b.8.2 | Team Membership list on tokens (V4-2, P0) | `[ ]` | after 3b.8.1 |
+| 3b.8.1 | Columns/Duration boxes not white (V4-1, P0) | `[x]` | Haiku green: 5607 |
+| 3b.8.2 | Team Membership list on tokens (V4-2, P0) | `[x]` | Haiku green: 5607; todo: TeamRow link/.warning/.btn-tertiary rules not in live markup; admin_panel.scss:52 alpha-color unimported (pre-existing) |
 | 3b.8.3 | Sweep: rgb-form primary text → --sp-link + guard (N1) | `[.]` | dev (Sonnet), batch 1 lane A |
-| 3b.8.4 | Accent text: Following, Manage, Messages tab (N1) | `[.]` | dev (Sonnet), batch 1 lane D |
+| 3b.8.4 | Accent text: Following, Manage, Messages tab (N1) | `[x]` | Haiku green: 5762; todo: light .is-active:hover:active 4.28:1 (pre-existing leveled-bg 0.24) |
 | 3b.8.5 | Sweep: TSX primary text + TSX guard | `[ ]` | after 3b.8.4 |
 | 3b.8.6 | Danger text: compass destructive + Tag (N4) | `[ ]` | after 3b.8.3 |
 | 3b.8.7 | Input widget error text + focus label (N4, N7) | `[ ]` | after 3b.8.5 |
@@ -439,7 +439,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.8.14 | Docs title and breadcrumbs (V7-8/9) | `[x]` | Haiku green: 3746; todo: doc_editor status/muted opacity 0.7 |
 | 3b.8.15 | Other-month dates (V7-9) | `[x]` | Haiku green: 3746 |
 | 3b.8.16 | 32px controls: console + settings footer (V4-8) | `[ ]` | after 3b.8.6 |
-| 3b.8.17 | VE rendered email capture (Inbucket; defer if Docker fails) | `[ ]` | batch 3 |
+| 3b.8.17 | VE rendered email capture (Inbucket; defer if Docker fails) | `[ ]` | deferred: Docker daemon I/O error (os error 5) on `docker image ls`; nothing changed; re-run after a Docker Desktop restart |
 | 3b.8.R | Rebuild, recapture screens/3b8, probe, Opus re-audit | `[ ]` | after all |
 
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)

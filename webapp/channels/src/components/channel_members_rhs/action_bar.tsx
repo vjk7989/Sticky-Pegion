@@ -41,7 +41,7 @@ const Button = styled.button`
     }
     &.manage-members {
         background: rgba(var(--button-bg-rgb),0.08);
-        color: var(--button-bg);
+        color: var(--sp-link);
         &:hover, &:focus {
             background: rgba(var(--button-bg-rgb),0.12);
         }

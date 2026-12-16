@@ -28,21 +28,6 @@
     }
 }
 
-@mixin leveled-color($hover, $active) {
-    &:hover {
-        &:not(:disabled) {
-            color: rgba($hover, 0.75);
-        }
-    }
-
-    &:active,
-    &.is-active {
-        &:not(:disabled) {
-            color: rgba($active, 1);
-        }
-    }
-}
-
 .Button {
     position: relative;
     padding: 4px 10px;
@@ -91,10 +76,15 @@
             $hover: var(--center-channel-color-rgb),
             $active: var(--button-bg-rgb),
         );
-        @include leveled-color(
-            $hover: var(--center-channel-color-rgb),
-            $active: var(--button-bg-rgb),
-        );
+
+        &:hover:not(:disabled) {
+            color: rgba(var(--center-channel-color-rgb), 0.75);
+        }
+
+        &:active:not(:disabled),
+        &.is-active:not(:disabled) {
+            color: var(--sp-link); // ADR-067
+        }
     }
 
     &.Button___large {
