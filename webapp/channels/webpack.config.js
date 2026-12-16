@@ -83,7 +83,7 @@ var config = {
             },
             {
                 test: /\.(css|scss)$/,
-                exclude: /\/highlight\.js\//,
+                exclude: /[\\/]highlight\.js[\\/]/,
                 use: [
                     DEV ? 'style-loader' : MiniCssExtractPlugin.loader,
                     {
@@ -113,7 +113,7 @@ var config = {
                 type: 'asset/resource',
             },
             {
-                test: /\/highlight\.js\/.*\.css$/,
+                test: /[\\/]highlight\.js[\\/].*\.css$/,
                 type: 'asset/resource',
             },
         ],

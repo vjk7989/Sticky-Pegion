@@ -234,9 +234,10 @@ h6.markdown__heading {
         display: flex;
         flex-direction: row;
         padding: 8.5px;
-        border: 1px solid rgba(functions.v(center-channel-color-rgb), 0.2);
-        border-radius: 0.25em;
-        margin: 5px 0;
+        border: 0; // ADR-053
+        border-radius: inherit; // ADR-053
+        margin: 0; // ADR-053
+        background: transparent; // ADR-053
         cursor: auto;
         font-size: 13px;
         overflow-x: auto;
