@@ -1,5 +1,14 @@
 @use 'utils/_mixins';
 
+// Revoke All Sessions: the compass destructive tertiary button is under 4.5:1 on both themes.
+// Compass class names are hashed, so match the stable prefix of its destructive modifier.
+.admin-console .SystemUsers button[class*='_button--destructive_'] {
+    &,
+    &:hover {
+        color: var(--sp-danger-text); // ADR-053
+    }
+}
+
 // AdminPanel now supplies surface/border/radius/elevation itself, and (being
 // non-expandable) already defaults to overflow:visible, so filter, column,
 // duration, and row-action menus keep escaping without extra work.
@@ -66,7 +75,7 @@ table.systemUsersTable {
                     display: flex;
                     align-items: center;
                     align-self: start;
-                    color: var(--sys-denim-button-bg);
+                    color: var(--sp-link); // ADR-053
                     font-weight: 600;
                     grid-area: displayName;
 

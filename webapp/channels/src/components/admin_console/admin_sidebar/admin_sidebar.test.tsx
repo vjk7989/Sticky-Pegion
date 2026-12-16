@@ -120,6 +120,32 @@ describe('components/AdminSidebar', () => {
         });
     });
 
+    describe('feature discovery items', () => {
+        const featureDiscoveryTitles = ['Groups', 'SAML 2.0', 'AD/LDAP', 'Data Retention Policy', 'Compliance Export', 'Guest Access'];
+
+        test('does not render restricted feature discovery items or key indicators when unlicensed', () => {
+            const {container} = renderWithContext(<AdminSidebar {...defaultProps}/>);
+
+            for (const title of featureDiscoveryTitles) {
+                expect(screen.queryByText(title)).not.toBeInTheDocument();
+            }
+            expect(container.querySelector('[class*="-indicator"]')).not.toBeInTheDocument();
+        });
+
+        test('keeps the real items on a licensed server', () => {
+            const props = {
+                ...defaultProps,
+                license: {IsLicensed: 'true', SAML: 'true', LDAP: 'true', DataRetention: 'true', Compliance: 'true', GuestAccountsPermissions: 'true'},
+                buildEnterpriseReady: true,
+            };
+            const {container} = renderWithContext(<AdminSidebar {...props}/>);
+
+            expect(screen.getByText('SAML 2.0')).toBeInTheDocument();
+            expect(screen.getByText('AD/LDAP')).toBeInTheDocument();
+            expect(container.querySelector('[class*="-indicator"]')).not.toBeInTheDocument();
+        });
+    });
+
     test('should not show Workspace Optimization when Cloud license feature is enabled', () => {
         const props = {
             ...defaultProps,

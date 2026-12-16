@@ -16615,14 +16615,6 @@
     "defaultMessage": "Export",
     "description": "Button above the System Console users table that exports the user report as CSV; verb. Compact space."
   },
-  "admin.system_users.exportButton.notLicensed.hint": {
-    "defaultMessage": "This feature is available on the professional plan",
-    "description": "Tooltip body on the disabled export-user-data button in the System Console Users list when the server lacks a Professional license."
-  },
-  "admin.system_users.exportButton.notLicensed.title": {
-    "defaultMessage": "Professional feature",
-    "description": "Tooltip title on the disabled export-user-data button in the System Console Users list; 'Professional' is a Mattermost plan name."
-  },
   "admin.system_users.filters.role.any": {
     "defaultMessage": "Any",
     "description": "Option in the Role filter of the System Console users page meaning no role restriction."

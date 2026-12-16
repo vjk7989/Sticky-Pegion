@@ -2,13 +2,12 @@
 // See LICENSE.txt for license information.
 
 import React from 'react';
-import {FormattedMessage, useIntl} from 'react-intl';
+import {FormattedMessage} from 'react-intl';
 import {useDispatch, useSelector} from 'react-redux';
 
 import {DownloadOutlineIcon} from '@mattermost/compass-icons/components';
 import {Button} from '@mattermost/compass-ui/components/button';
 import {Icon} from '@mattermost/compass-ui/components/icon';
-import {WithTooltip} from '@mattermost/shared/components/tooltip';
 import {ReportDuration} from '@mattermost/types/reports';
 import type {GlobalState} from '@mattermost/types/store';
 import type {UserProfile} from '@mattermost/types/users';
@@ -27,11 +26,8 @@ import {isMinimumProfessionalLicense} from 'utils/license_utils';
 
 import {ExportErrorModal} from './export_error_modal';
 import {ExportUserDataModal} from './export_user_data_modal';
-import {UpgradeExportDataModal} from './upgrade_export_data_modal';
 
 import {convertTableOptionsToUserReportOptions} from '../utils';
-
-import './system_users_export.scss';
 
 interface Props {
     currentUserId: UserProfile['id'];
@@ -39,8 +35,6 @@ interface Props {
 }
 
 export function SystemUsersExport(props: Props) {
-    const {formatMessage} = useIntl();
-
     const dispatch = useDispatch();
 
     const skipDialog = useSelector((state: GlobalState) => get(state, Preferences.CATEGORY_REPORTING, Preferences.HIDE_BATCH_EXPORT_CONFIRM_MODAL, '')) === 'true';
@@ -78,15 +72,6 @@ export function SystemUsersExport(props: Props) {
         if (!props.usersLenght) {
             return;
         }
-        if (!isLicensed) {
-            dispatch(openModal({
-                modalId: ModalIdentifiers.UPGRADE_EXPORT_DATA_MODAL,
-                dialogType: UpgradeExportDataModal,
-                dialogProps: {},
-            }));
-            return;
-        }
-
         if (skipDialog) {
             doExport();
             return;
@@ -115,19 +100,7 @@ export function SystemUsersExport(props: Props) {
     );
 
     if (!isLicensed) {
-        return (
-            <>
-                <WithTooltip
-                    title={formatMessage({id: 'admin.system_users.exportButton.notLicensed.title', defaultMessage: 'Professional feature'})}
-                    hint={formatMessage({id: 'admin.system_users.exportButton.notLicensed.hint', defaultMessage: 'This feature is available on the professional plan'})}
-                >
-                    {button}
-                </WithTooltip>
-                <div className='system-users-export__keyIndicator'>
-                    <i className='icon icon-key-variant'/>
-                </div>
-            </>
-        );
+        return null;
     }
 
     return button;

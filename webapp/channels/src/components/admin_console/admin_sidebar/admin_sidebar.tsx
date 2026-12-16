@@ -137,6 +137,10 @@ class AdminSidebar extends React.PureComponent<Props, State> {
             if (item.isHidden && item.isHidden(config, this.state, license, buildEnterpriseReady, consoleAccess, cloud, isCurrentUserSystemAdmin)) {
                 return false;
             }
+
+            if (item.restrictedIndicator?.shouldDisplay()) {
+                return false;
+            }
             return true;
         };
         const result = new Set();
@@ -182,13 +186,15 @@ class AdminSidebar extends React.PureComponent<Props, State> {
                             return;
                         }
                     }
+                    if (item.restrictedIndicator?.shouldDisplay()) {
+                        return;
+                    }
                     const subDefinitionKey = `${key}.${subKey}`;
                     sidebarItems.push((
                         <AdminSidebarSection
                             key={subDefinitionKey}
                             definitionKey={subDefinitionKey}
                             name={item.url}
-                            restrictedIndicator={item.restrictedIndicator?.shouldDisplay() ? item.restrictedIndicator.value(cloud) : undefined}
                             title={typeof item.title === 'string' ? item.title : (
                                 <FormattedMessage
                                     {...item.title}
