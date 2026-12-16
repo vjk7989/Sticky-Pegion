@@ -3,6 +3,8 @@
 
 import React, {useEffect, useRef, useState} from 'react';
 
+import {control} from './controls';
+
 import {ApiError, createComponent, createLabel, createMilestone, deleteComponent, deleteLabel, deleteMilestone, patchComponent, patchLabel, patchMilestone} from '../client';
 import {dispatch, useTrackerState} from '../store';
 import {labels as palette, sp} from '../style_tokens';
@@ -39,15 +41,21 @@ const styles = {
     dialog: {width: 560, maxHeight: '80vh', overflowY: 'auto', padding: sp.space24, borderRadius: sp.radius8, background: sp.panelBg, color: sp.text, boxShadow: sp.shadowModal},
     top: {display: 'flex', alignItems: 'center', justifyContent: 'space-between'},
     tabs: {display: 'flex', gap: sp.space4, margin: `${sp.space12} 0`},
-    tab: {padding: `${sp.space4} ${sp.space12}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    tab: {...control.button, padding: `0 ${sp.space12}`, fontWeight: 400},
     tabActive: {background: sp.navSelected, fontWeight: 600},
     row: {display: 'flex', alignItems: 'center', gap: sp.space8, padding: `${sp.space4} 0`},
-    name: {flex: 1, border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'text', padding: 0},
-    input: {padding: `${sp.space4} ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},
+    name: {...control.button, flex: 1, border: 'none', background: 'transparent', textAlign: 'left', cursor: 'text', padding: 0},
+    input: {...control.input},
+    colorInput: {...control.input, width: 40, padding: sp.space4},
+    date: {...control.input},
+    destructive: {...control.button, color: sp.errorText},
+    secondary: {...control.button},
+    primary: {...control.buttonPrimary},
+    title: {fontSize: sp.fontSize20, fontWeight: 600, margin: 0},
     create: {display: 'flex', alignItems: 'center', gap: sp.space8, marginTop: sp.space12},
     error: {color: sp.errorText, fontSize: sp.fontSize12, marginTop: sp.space8},
     list: {listStyle: 'none', margin: 0, padding: 0},
-    close: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: sp.fontSize18},
+    close: {...control.button, border: 'none', background: 'transparent', fontSize: sp.fontSize18},
     swatches: {display: 'flex', flexWrap: 'wrap', gap: sp.space4},
     swatch: {width: 16, height: 16, padding: 0, borderRadius: '50%', border: `1px solid ${sp.border}`, cursor: 'pointer'},
     swatchOn: {outline: `2px solid ${sp.text}`, outlineOffset: 1},
@@ -151,6 +159,7 @@ const ItemRow = ({name, issueCount, onRename, onDelete, children}: RowProps) => 
                     <button
                         type='button'
                         aria-label={`Confirm delete ${name}`}
+                        style={styles.destructive}
                         onClick={async () => {
                             setConfirming(false);
                             await onDelete();
@@ -161,6 +170,7 @@ const ItemRow = ({name, issueCount, onRename, onDelete, children}: RowProps) => 
                     <button
                         type='button'
                         aria-label={`Cancel delete ${name}`}
+                        style={styles.secondary}
                         ref={(el) => el?.focus()}
                         onClick={() => setConfirming(false)}
                     >
@@ -171,6 +181,7 @@ const ItemRow = ({name, issueCount, onRename, onDelete, children}: RowProps) => 
                 <button
                     type='button'
                     aria-label={`Delete ${name}`}
+                    style={styles.destructive}
                     onClick={() => setConfirming(true)}
                 >
                     {'Delete'}
@@ -216,6 +227,7 @@ const ColorInput = ({name, color, onCommit}: {name: string; color: string; onCom
         <input
             type='color'
             aria-label={`Color of ${name}`}
+            style={styles.colorInput}
             defaultValue={color}
             key={color}
             onChange={() => {
@@ -324,7 +336,7 @@ const MetaManager = ({project, onClose}: Props) => {
                 style={styles.dialog}
             >
                 <div style={styles.top}>
-                    <h3>{`Manage ${project.name}`}</h3>
+                    <h3 style={styles.title}>{`Manage ${project.name}`}</h3>
                     <button
                         type='button'
                         aria-label='Close'
@@ -397,6 +409,7 @@ const MetaManager = ({project, onClose}: Props) => {
                                     <input
                                         key={`${k}${m[k]}`}
                                         type='date'
+                                        style={styles.date}
                                         aria-label={`${k === 'start_at' ? 'Start date' : 'Target date'} of ${m.name}`}
                                         defaultValue={msToDate(m[k])}
                                         onBlur={async (e) => {
@@ -454,6 +467,7 @@ const MetaManager = ({project, onClose}: Props) => {
                                 <input
                                     type='color'
                                     aria-label='New label color'
+                                    style={styles.colorInput}
                                     value={color}
                                     onChange={(e) => setColor(e.target.value)}
                                 />
@@ -469,12 +483,14 @@ const MetaManager = ({project, onClose}: Props) => {
                             <>
                                 <input
                                     type='date'
+                                    style={styles.date}
                                     aria-label='New milestone start date'
                                     value={start}
                                     onChange={(e) => setStart(e.target.value)}
                                 />
                                 <input
                                     type='date'
+                                    style={styles.date}
                                     aria-label='New milestone target date'
                                     value={target}
                                     onChange={(e) => setTarget(e.target.value)}
@@ -483,6 +499,7 @@ const MetaManager = ({project, onClose}: Props) => {
                         )}
                         <button
                             type='submit'
+                            style={styles.primary}
                             disabled={busy}
                         >
                             {`Add ${singular}`}

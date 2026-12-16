@@ -3,6 +3,8 @@
 
 import React, {useEffect, useRef, useState} from 'react';
 
+import {control} from './controls';
+
 import {createProject} from '../client';
 import {sp} from '../style_tokens';
 import type {Project} from '../types';
@@ -17,7 +19,11 @@ const styles = {
     overlay: {position: 'fixed', inset: 0, zIndex: 1050, display: 'flex', alignItems: 'center', justifyContent: 'center', background: sp.overlay},
     dialog: {width: 420, padding: sp.space24, borderRadius: sp.radius8, background: sp.panelBg, color: sp.text, boxShadow: sp.shadowModal},
     field: {display: 'flex', flexDirection: 'column', gap: sp.space4, marginBottom: sp.space12},
-    input: {padding: `${sp.space6} ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},
+    title: {fontSize: sp.fontSize20, fontWeight: 600, margin: `0 0 ${sp.space12}`},
+    input: {...control.input},
+    textarea: {...control.input, height: 'auto', padding: `${sp.space6} ${sp.space8}`, minHeight: 64},
+    cancel: {...control.button},
+    submit: {...control.buttonPrimary},
     error: {color: sp.errorText, fontSize: sp.fontSize12},
     actions: {display: 'flex', justifyContent: 'flex-end', gap: sp.space8, marginTop: sp.space16},
 } satisfies Record<string, React.CSSProperties>;
@@ -90,7 +96,7 @@ const CreateProjectModal = ({teamId, onCreated, onClose}: Props) => {
                 }}
                 noValidate={true}
             >
-                <h3>{'New project'}</h3>
+                <h3 style={styles.title}>{'New project'}</h3>
                 <label style={styles.field}>
                     {'Identifier'}
                     <input
@@ -114,7 +120,7 @@ const CreateProjectModal = ({teamId, onCreated, onClose}: Props) => {
                 <label style={styles.field}>
                     {'Description'}
                     <textarea
-                        style={styles.input}
+                        style={styles.textarea}
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                     />
@@ -130,6 +136,7 @@ const CreateProjectModal = ({teamId, onCreated, onClose}: Props) => {
                 <div style={styles.actions}>
                     <button
                         type='button'
+                        style={styles.cancel}
                         onClick={onClose}
                         disabled={busy}
                     >
@@ -137,6 +144,7 @@ const CreateProjectModal = ({teamId, onCreated, onClose}: Props) => {
                     </button>
                     <button
                         type='submit'
+                        style={styles.submit}
                         disabled={busy}
                     >
                         {'Create project'}

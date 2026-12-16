@@ -3,6 +3,8 @@
 
 import React, {useEffect, useId, useRef, useState} from 'react';
 
+import {control} from './controls';
+
 import {autocompleteUsers} from '../client';
 import {buildRrule, builtRrule, diff, makeModel, parseDate, parseRrule, readRange, validate, weekdayOf} from '../event_form';
 import type {Form, FormInput} from '../event_form';
@@ -34,7 +36,15 @@ const styles = {
     dialog: {width: 520, maxHeight: '90vh', overflowY: 'auto', padding: sp.space24, borderRadius: sp.radius8, background: sp.panelBg, color: sp.text, boxShadow: sp.shadowModal},
     field: {display: 'flex', flexDirection: 'column', gap: sp.space4, marginBottom: sp.space12},
     row: {display: 'flex', gap: sp.space8, alignItems: 'center', flexWrap: 'wrap', marginBottom: sp.space12},
-    input: {padding: `${sp.space6} ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},
+    title: {fontSize: sp.fontSize20, fontWeight: 600, margin: `0 0 ${sp.space12}`},
+    input: {...control.input},
+    select: {...control.select},
+    textarea: {...control.input, height: 'auto', padding: `${sp.space6} ${sp.space8}`, minHeight: 64},
+    checkbox: {margin: 0},
+    destructive: {...control.button, color: sp.errorText},
+    secondary: {...control.button},
+    primary: {...control.buttonPrimary},
+    icon: {...control.button, border: 'none', background: 'transparent', padding: `0 ${sp.space4}`, height: 'auto'},
     error: {color: sp.errorText, fontSize: sp.fontSize12},
     note: {fontSize: sp.fontSize12, opacity: 0.8, marginBottom: sp.space12},
     chips: {display: 'flex', gap: sp.space4, flexWrap: 'wrap', marginBottom: sp.space4},
@@ -237,7 +247,12 @@ const EventDialog = (props: Props) => {
                 onSubmit={submit}
                 noValidate={true}
             >
-                <h3 id={id('heading')}>{heading}</h3>
+                <h3
+                    id={id('heading')}
+                    style={styles.title}
+                >
+                    {heading}
+                </h3>
                 <div style={styles.field}>
                     <label htmlFor={id('title')}>{'Title'}</label>
                     <input
@@ -257,7 +272,7 @@ const EventDialog = (props: Props) => {
                     <label htmlFor={id('calendar')}>{'Calendar'}</label>
                     <select
                         id={id('calendar')}
-                        style={styles.input}
+                        style={styles.select}
                         value={form.calendarId}
                         disabled={disabled || mode === 'edit'}
                         onChange={(e) => set({calendarId: e.target.value})}
@@ -279,6 +294,7 @@ const EventDialog = (props: Props) => {
                 <div style={styles.row}>
                     <input
                         id={id('allday')}
+                        style={styles.checkbox}
                         type='checkbox'
                         checked={form.allDay}
                         disabled={disabled}
@@ -334,7 +350,7 @@ const EventDialog = (props: Props) => {
                             <label htmlFor={id('repeat')}>{'Repeat'}</label>
                             <select
                                 id={id('repeat')}
-                                style={styles.input}
+                                style={styles.select}
                                 value={form.repeat}
                                 disabled={disabled}
                                 onChange={(e) => set({repeat: e.target.value as Form['repeat']})}
@@ -368,6 +384,7 @@ const EventDialog = (props: Props) => {
                                     <label key={w}>
                                         <input
                                             type='checkbox'
+                                            style={styles.checkbox}
                                             checked={form.weekdays.includes(i)}
                                             disabled={disabled}
                                             onChange={(e) => {
@@ -385,7 +402,7 @@ const EventDialog = (props: Props) => {
                                 <label htmlFor={id('ends')}>{'Ends'}</label>
                                 <select
                                     id={id('ends')}
-                                    style={styles.input}
+                                    style={styles.select}
                                     value={form.ends}
                                     disabled={disabled}
                                     onChange={(e) => set({ends: e.target.value as Form['ends']})}
@@ -441,7 +458,7 @@ const EventDialog = (props: Props) => {
                     <label htmlFor={id('description')}>{'Description'}</label>
                     <textarea
                         id={id('description')}
-                        style={styles.input}
+                        style={styles.textarea}
                         value={form.description}
                         disabled={disabled}
                         onChange={(e) => set({description: e.target.value})}
@@ -461,6 +478,7 @@ const EventDialog = (props: Props) => {
                                     <button
                                         type='button'
                                         aria-label={`Remove ${p.label}`}
+                                        style={styles.icon}
                                         disabled={saving}
                                         onClick={() => set({participants: form.participants.filter((q) => q.id !== p.id)})}
                                     >
@@ -487,6 +505,7 @@ const EventDialog = (props: Props) => {
                                         <li key={u.id}>
                                             <button
                                                 type='button'
+                                                style={styles.secondary}
                                                 onClick={() => addParticipant(u)}
                                             >
                                                 {personLabel(u)}
@@ -512,6 +531,7 @@ const EventDialog = (props: Props) => {
                             <button
                                 type='button'
                                 disabled={saving}
+                                style={styles.destructive}
                                 onClick={() => run(() => onDelete('occurrence'))}
                             >
                                 {'Delete this occurrence'}
@@ -519,6 +539,7 @@ const EventDialog = (props: Props) => {
                             <button
                                 type='button'
                                 disabled={saving}
+                                style={styles.destructive}
                                 onClick={() => run(() => onDelete('series'))}
                             >
                                 {'Delete all events'}
@@ -529,12 +550,14 @@ const EventDialog = (props: Props) => {
                         <button
                             type='button'
                             disabled={saving}
+                            style={styles.destructive}
                             onClick={() => run(() => onDelete('series'))}
                         >
                             {'Delete'}
                         </button>
                     )}
                     <button
+                        style={styles.secondary}
                         ref={closeRef}
                         type='button'
                         onClick={onClose}
@@ -544,6 +567,7 @@ const EventDialog = (props: Props) => {
                     {!readOnly && (
                         <button
                             type='submit'
+                            style={styles.primary}
                             disabled={!canSave}
                         >
                             {mode === 'create' ? 'Create event' : 'Save'}

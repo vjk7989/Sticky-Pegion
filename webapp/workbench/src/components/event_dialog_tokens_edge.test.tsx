@@ -92,12 +92,12 @@ describe('scrim and dialog', () => {
 });
 
 describe('fields', () => {
-    test('inputs keep a 1px solid centre-text border with radius4 and space6/space8 padding', () => {
+    test('inputs use control.input: 1px solid sp.border, radius4, padding 0 space8', () => {
         mount();
         const title = screen.getByLabelText('Title');
-        expect(title.style.border).toBe(`1px solid ${sp.text}`);
+        expect(title.style.border).toBe(`1px solid ${sp.border}`);
         expect(title.style.borderRadius).toBe(sp.radius4);
-        expect(title.style.padding).toBe(`${sp.space6} ${sp.space8}`);
+        expect(title.style.padding).toBe(`0 ${sp.space8}`);
     });
 
     test('the time error is errorText and keeps its extra bottom margin', () => {

@@ -3,6 +3,8 @@
 
 import React from 'react';
 
+import {control} from './controls';
+
 import {sp} from '../style_tokens';
 import type {Component, Label, Milestone} from '../types';
 
@@ -13,7 +15,9 @@ const styles = {
     chip: {display: 'inline-flex', alignItems: 'center', gap: sp.space4},
     swatch: {width: 10, height: 10, borderRadius: '50%', display: 'inline-block'},
     muted: {opacity: 0.7, fontSize: sp.fontSize12},
-    remove: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    remove: {...control.button, border: 'none', background: 'transparent', color: 'inherit', padding: `0 ${sp.space4}`, height: 'auto'},
+    select: {...control.select},
+    checkbox: {margin: 0},
 } satisfies Record<string, React.CSSProperties>;
 
 type SelectProps = {
@@ -28,6 +32,7 @@ export const MetaSelect = ({name, value, items, onChange}: SelectProps) => (
     <label style={styles.field}>
         <span style={styles.label}>{name}</span>
         <select
+            style={styles.select}
             value={value}
             onChange={(e) => onChange(e.target.value)}
         >
@@ -72,6 +77,7 @@ export const LabelPicker = ({selected, labels, onChange}: LabelsProps) => {
                     >
                         <input
                             type='checkbox'
+                            style={styles.checkbox}
                             checked={selected.includes(l.id)}
                             onChange={(e) => toggle(l.id, e.target.checked)}
                         />

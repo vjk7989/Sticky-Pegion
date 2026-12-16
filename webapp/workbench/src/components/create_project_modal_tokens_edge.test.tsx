@@ -62,15 +62,14 @@ describe('scrim and dialog', () => {
 });
 
 describe('fields', () => {
-    test('inputs and the textarea have a solid 1px sp.text border (not sp.border), radius4, padding space6 space8', () => {
+    test('inputs and the textarea have a solid 1px sp.border border (control.input), radius4, padding 0 space8 (textarea space6 space8)', () => {
         setup();
         const fields = [...dialog().querySelectorAll('input, textarea')] as HTMLElement[];
         expect(fields).toHaveLength(3);
         for (const f of fields) {
-            expect(f.style.border).toBe(`1px solid ${sp.text}`);
-            expect(f.style.border).not.toContain(sp.border);
+            expect(f.style.border).toBe(`1px solid ${sp.border}`);
             expect(f.style.borderRadius).toBe(sp.radius4);
-            expect(f.style.padding).toBe(`${sp.space6} ${sp.space8}`);
+            expect(f.style.padding).toBe(f.tagName === 'TEXTAREA' ? `${sp.space6} ${sp.space8}` : `0 ${sp.space8}`);
         }
     });
 
