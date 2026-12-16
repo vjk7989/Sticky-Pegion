@@ -416,9 +416,9 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.7.34 | Code block single surface + Windows webpack regex | `[x]` | Haiku green: 30 |
 | 3b.7.35 | Browse channels footer + dividers | `[x]` | Haiku green: 21 |
 | 3b.7.36 | Category selector clip | `[x]` | Haiku green: 34 |
-| 3b.7.37 | Rebuild platform dists before recapture (stale #000 tooltip) | `[ ]` | recapture |
+| 3b.7.37 | Rebuild platform dists before recapture (stale #000 tooltip) | `[.]` | rebuilt at 31499906 (platform dists, dev webpack, workbench plugin); smoke OK; awaiting Haiku mark |
 | 3b.7.38 | Calendar 24h formatters | `[x]` | Haiku green: 3629; doc_aside 12h times out of scope (todo) |
-| 3b.7.R | Recapture: members RHS, search-files-query, VE samples; re-audit | `[ ]` | after batches |
+| 3b.7.R | Recapture: members RHS, search-files-query, VE samples; re-audit | `[.]` | recaptured 137 shots to screens/3b7 (fix:false); VF audit docs/phases/3b/VF-AUDIT.md: not done, 2 P0 + 7 P1 -> 3b.8 |
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
 
 | ID | Task | Status | Note |
