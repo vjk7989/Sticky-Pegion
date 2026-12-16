@@ -105,11 +105,13 @@ describe('3b.4.25 header (.hfroute-header)', () => {
         expect(resolved(css.header, `${logo} svg`).fill).toBe('var(--sp-text-caption)');
     });
 
-    test('.freeBadge: radius 4, --sp-hover fill, --sp-text-secondary text', () => {
-        const d = resolved(css.header, `${logo} .freeBadge`);
-        expect(d['border-radius']).toBe('var(--sp-radius-4)');
-        expect(d.background).toBe('var(--sp-hover)');
-        expect(d.color).toBe('var(--sp-text-secondary)');
+    test('no .freeBadge or TEAM EDITION rule; dark-theme swap shows .header-logo-light and hides the dark logo', () => {
+        expect(css.header).not.toMatch(/freeBadge/);
+        expect(css.header).not.toMatch(/EDITION/);
+        expect(resolved(css.header, `${logo} .header-logo-light`).display).toBe('none');
+        const darkRules = css.header.match(/html\[data-sp-theme\$=["']?dark["']?\][^{]*\.header-logo-(?:dark|light)\s*\{[^}]*\}/g) ?? [];
+        expect(darkRules.some((r) => (/header-logo-dark/).test(r) && (/display:\s*none/).test(r))).toBe(true);
+        expect(darkRules.some((r) => (/header-logo-light/).test(r) && (/display:\s*block/).test(r))).toBe(true);
     });
 
     test('the mixins.link --link-color on the logo link is overridden later in the same rule', () => {
@@ -501,12 +503,12 @@ describe('3b.4.25 cascade: Header', () => {
         expect(link.querySelector('svg')).toBeNull();
     });
 
-    test('.freeBadge (TEAM EDITION) is radius 4, --sp-hover, --sp-text-secondary', () => {
-        const badge = q(renderHeader(), '.freeBadge');
-        expect(badge.textContent).toBe('TEAM EDITION');
-        expect(winner(badge, ['border-radius'])).toBe('var(--sp-radius-4)');
-        expect(background(badge)).toBe('var(--sp-hover)');
-        expect(computed(badge, 'color')).toBe('var(--sp-text-secondary)');
+    test('no .freeBadge and no TEAM EDITION text render; both logo images are present', () => {
+        const root = renderHeader();
+        expect(root.querySelector('.freeBadge')).toBeNull();
+        expect(root.textContent).not.toMatch(/EDITION/);
+        expect(root.querySelector('.header-logo-dark')).not.toBeNull();
+        expect(root.querySelector('.header-logo-light')).not.toBeNull();
     });
 });
 

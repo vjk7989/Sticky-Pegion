@@ -10,6 +10,7 @@ import {TestHelper} from 'utils/test_helper';
 import Header from './header';
 
 jest.mock('images/logo.png', () => 'logo.png');
+jest.mock('images/logoWhite.png', () => 'logoWhite.png');
 
 const LICENSED = {IsLicensed: 'true', SkuShortName: 'professional'};
 const UNLICENSED = {IsLicensed: 'false'};
@@ -44,7 +45,7 @@ describe('components/header_footer_route/Header edge cases', () => {
 
         expect(logoLinks()).toHaveLength(1);
         expect(logoLinks()[0]).toHaveAttribute('aria-label', 'Sticky Pigeon');
-        expect(screen.getByText('TEAM EDITION')).toBeInTheDocument();
+        expect(screen.queryByText(/EDITION/i)).not.toBeInTheDocument();
     });
 
     test('SiteName Sticky Pigeon on a licensed server shows the logo, not text, and no badge', () => {
@@ -59,11 +60,11 @@ describe('components/header_footer_route/Header edge cases', () => {
         expect(screen.queryByText('ENTRY EDITION')).not.toBeInTheDocument();
     });
 
-    test('legacy SiteName Mattermost on an unlicensed server shows one logo, the badge and no Mattermost text', () => {
+    test('legacy SiteName Mattermost on an unlicensed server shows the logo, no badge and no Mattermost text', () => {
         renderWithContext(<Header/>, makeState('Mattermost', UNLICENSED));
 
         expect(screen.getAllByAltText('Sticky Pigeon')).toHaveLength(1);
-        expect(screen.getByText('TEAM EDITION')).toBeInTheDocument();
+        expect(screen.queryByText(/EDITION/i)).not.toBeInTheDocument();
         expect(screen.queryByText('Mattermost')).not.toBeInTheDocument();
     });
 
@@ -82,38 +83,38 @@ describe('components/header_footer_route/Header edge cases', () => {
         expect(logoLinks()[0]).toHaveAttribute('aria-label', 'Acme');
         expect(screen.queryByRole('img')).not.toBeInTheDocument();
         expect(screen.getByTestId('hfroute-header')).toHaveClass('has-custom-site-name');
-        expect(screen.getByTestId('hfroute-header')).not.toHaveClass('has-free-banner');
     });
 
-    test('custom SiteName on an unlicensed server shows the TEAM EDITION banner and the custom text', () => {
-        renderWithContext(<Header/>, makeState('Acme', UNLICENSED));
-
-        const links = logoLinks();
-        expect(links).toHaveLength(2);
-        expect(links[0]).toHaveTextContent('TEAM EDITION');
-        expect(links[0].querySelector('img')).not.toBeNull();
-        expect(links[1]).toHaveTextContent(/^Acme$/);
-        expect(links[1].querySelector('img')).toBeNull();
-        expect(screen.getByTestId('hfroute-header')).toHaveClass('has-free-banner');
-        expect(screen.getByTestId('hfroute-header')).toHaveClass('has-custom-site-name');
-    });
-
-    test('custom SiteName on the Entry SKU shows the ENTRY EDITION banner and the custom text', () => {
-        renderWithContext(<Header/>, makeState('Acme', ENTRY));
-
-        expect(screen.getByText('ENTRY EDITION')).toBeInTheDocument();
-        expect(screen.queryByText('TEAM EDITION')).not.toBeInTheDocument();
-        expect(screen.getByText('Acme')).toBeInTheDocument();
-        expect(screen.getAllByAltText('Sticky Pigeon')).toHaveLength(1);
-    });
-
-    test('unset SiteName on the Entry SKU shows only the ENTRY EDITION banner logo', () => {
-        renderWithContext(<Header/>, makeState(undefined, ENTRY));
+    test.each([
+        ['unlicensed', UNLICENSED],
+        ['Entry SKU', ENTRY],
+    ])('custom SiteName on an %s server shows only the custom text and no edition badge', (_label, license) => {
+        renderWithContext(<Header/>, makeState('Acme', license));
 
         expect(logoLinks()).toHaveLength(1);
-        expect(logoLinks()[0]).toHaveAttribute('aria-label', 'Sticky Pigeon');
-        expect(screen.getByText('ENTRY EDITION')).toBeInTheDocument();
-        expect(screen.getAllByAltText('Sticky Pigeon')).toHaveLength(1);
+        expect(logoLinks()[0]).toHaveTextContent(/^Acme$/);
+        expect(screen.queryByText(/EDITION/i)).not.toBeInTheDocument();
+        expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    });
+
+    test.each([
+        ['licensed', LICENSED],
+        ['unlicensed', UNLICENSED],
+        ['Entry SKU', ENTRY],
+    ])('no EDITION text renders on a %s server with the logo', (_label, license) => {
+        renderWithContext(<Header/>, makeState(undefined, license));
+
+        expect(screen.queryByText(/EDITION/i)).not.toBeInTheDocument();
+        expect(logoLinks()).toHaveLength(1);
+    });
+
+    test('both logo images render and only the dark one is exposed to assistive tech', () => {
+        const {container} = renderWithContext(<Header/>, makeState(undefined, UNLICENSED));
+
+        expect(container.querySelectorAll('img')).toHaveLength(2);
+        expect(screen.getAllByRole('img')).toHaveLength(1);
+        expect(screen.getByRole('img')).toHaveClass('header-logo-dark');
+        expect(container.querySelector('img.header-logo-light')).toHaveAttribute('aria-hidden', 'true');
     });
 
     test('a different casing of the product name is treated as a custom SiteName', () => {

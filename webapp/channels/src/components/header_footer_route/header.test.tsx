@@ -10,6 +10,7 @@ import {TestHelper} from 'utils/test_helper';
 import Header from './header';
 
 jest.mock('images/logo.png', () => 'logo.png');
+jest.mock('images/logoWhite.png', () => 'logoWhite.png');
 
 describe('components/header_footer_route/Header', () => {
     const makeState = (siteName?: string, license: Record<string, string> = {IsLicensed: 'true', SkuShortName: 'professional'}) => ({
@@ -48,17 +49,24 @@ describe('components/header_footer_route/Header', () => {
         expect(screen.queryByAltText('Sticky Pigeon')).not.toBeInTheDocument();
     });
 
-    test('shows the team edition banner with a single logo when unlicensed', () => {
-        renderWithContext(<Header/>, makeState('Sticky Pigeon', {IsLicensed: 'false'}));
+    test.each([
+        ['unlicensed', {IsLicensed: 'false'}],
+        ['Entry SKU', {IsLicensed: 'true', SkuShortName: LicenseSkus.Entry}],
+        ['professional', {IsLicensed: 'true', SkuShortName: 'professional'}],
+    ])('renders no EDITION text when %s', (_label, license) => {
+        renderWithContext(<Header/>, makeState('Sticky Pigeon', license));
 
-        expect(screen.getByText('TEAM EDITION')).toBeInTheDocument();
-        expect(screen.getAllByAltText('Sticky Pigeon')).toHaveLength(1);
+        expect(screen.queryByText(/EDITION/i)).not.toBeInTheDocument();
     });
 
-    test('shows the entry edition banner for the Entry SKU', () => {
-        renderWithContext(<Header/>, makeState('Sticky Pigeon', {IsLicensed: 'true', SkuShortName: LicenseSkus.Entry}));
+    test('renders both logo images and exposes only one to assistive tech', () => {
+        const {container} = renderWithContext(<Header/>, makeState('Sticky Pigeon'));
 
-        expect(screen.getByText('ENTRY EDITION')).toBeInTheDocument();
-        expect(screen.getAllByAltText('Sticky Pigeon')).toHaveLength(1);
+        const images = container.querySelectorAll('img');
+        expect(images).toHaveLength(2);
+        expect(container.querySelector('img.header-logo-dark')).toHaveAttribute('alt', 'Sticky Pigeon');
+        expect(container.querySelector('img.header-logo-light')).toHaveAttribute('alt', '');
+        expect(container.querySelector('img.header-logo-light')).toHaveAttribute('aria-hidden', 'true');
+        expect(screen.getAllByRole('img')).toHaveLength(1);
     });
 });
