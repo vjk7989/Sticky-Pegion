@@ -230,7 +230,7 @@ describe('3b.4.24 theme: tokens defined for both built-in themes', () => {
         expect(new Set(usedTokens)).toEqual(new Set([
             '--sp-text-secondary', '--sp-font-size-14', '--sp-divider', '--sp-radius-8', '--sp-panel-bg', '--sp-shadow-popup',
             '--sp-space-32', '--sp-text-content', '--sp-font-size-20', '--sp-font-weight-600', '--sp-link',
-            '--sp-control-height-40', '--sp-radius-4', '--sp-app-bg',
+            '--sp-control-height-40', '--sp-radius-4', '--sp-app-bg', '--sp-text-caption',
         ]));
     });
 
@@ -269,9 +269,9 @@ describe('3b.4.24 token rule (ADR-053)', () => {
 
     test('marker counts per file (pins the diff size)', () => {
         expect(Object.fromEntries(CHANGED.map((k) => [k, markerLines(k).length]))).toEqual({
-            login: 17,
+            login: 18,
             mfa: 5,
-            signup: 18,
+            signup: 20,
             route: 1,
         });
     });
@@ -693,5 +693,37 @@ describe('3b.4.24 contrast on the built-in themes', () => {
 
     test.each(THEMES)('%s: submit text (--button-color) on primary (--button-bg) is at least 4.5:1', (_name, t) => {
         expect(contrastRgb(hexRgb(t.buttonColor), hexRgb(t.buttonBg))).toBeGreaterThanOrEqual(4.5);
+    });
+});
+
+// ---- 3b.7.3 auth page text colours (V5-3, V5-4) ------------------------------------------------------
+
+describe('3b.7.3 auth page text colours', () => {
+    const layoutDir = path.join(compDir, 'header_footer_route', 'content_layouts');
+    const alternate = compileScss(path.join(layoutDir, 'alternate_link.scss'));
+    const column = compileScss(path.join(layoutDir, 'column.scss'));
+
+    test('alternate link message is --sp-text-secondary', () => {
+        expect(resolved(alternate, '.alternate-link__message').color).toBe('var(--sp-text-secondary)');
+    });
+
+    test.each([
+        ['login headline', css.login, `${L} .login-body-message .login-body-message-title`],
+        ['signup headline', css.signup, `${S} .signup-body-message .signup-body-message-title`],
+        ['signup no-login headline', css.signup, `${S} .signup-body-no-login .signup-body-no-login-title`],
+        ['column layout title', column, '.content-layout-column .content-layout-column-title'],
+    ])('%s is --sp-text-caption', (_name, source, selector) => {
+        expect(resolved(source, selector).color).toBe('var(--sp-text-caption)');
+    });
+
+    test.each([
+        ['alternate_link', path.join(layoutDir, 'alternate_link.scss')],
+        ['column', path.join(layoutDir, 'column.scss')],
+        ['login', FILES.login],
+        ['signup', FILES.signup],
+    ])('%s has no indigo-500 title colour or #1e325c literal', (_name, file) => {
+        const src = fs.readFileSync(file, 'utf8');
+        expect(src).not.toMatch(/--title-color-indigo-500/);
+        expect(src).not.toMatch(/#1e325c/i);
     });
 });

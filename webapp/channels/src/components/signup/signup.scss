@@ -36,7 +36,7 @@
             justify-content: center;
 
             .signup-body-no-login-title {
-                color: var(--title-color-indigo-500);
+                color: var(--sp-text-caption); // ADR-053
                 font-family: Metropolis;
                 font-size: 40px;
                 font-weight: 600;
@@ -70,7 +70,7 @@
 
             .signup-body-message-title {
                 padding-right: 60px;
-                color: var(--title-color-indigo-500);
+                color: var(--sp-text-caption); // ADR-053
                 font-family: Metropolis;
                 font-size: 80px;
                 font-weight: 600;
