@@ -11,7 +11,44 @@ import {TestHelper} from 'utils/test_helper';
 
 import ErrorPage from './error_page';
 
+const mockUseUserTheme = jest.fn();
+jest.mock('components/theme_provider', () => ({
+    ...jest.requireActual('components/theme_provider'),
+    useUserTheme: () => mockUseUserTheme(),
+}));
+
 describe('ErrorPage', () => {
+    beforeEach(() => {
+        mockUseUserTheme.mockClear();
+    });
+
+    it('does not apply the account theme when signed out', () => {
+        renderWithContext(
+            <ErrorPage
+                location={{
+                    search: `?type=${ErrorPageTypes.POST_NOT_FOUND}`,
+                }}
+            />,
+            {entities: {users: {currentUserId: ''}}} as unknown as GlobalState,
+        );
+
+        expect(mockUseUserTheme).not.toHaveBeenCalled();
+        expect(document.body.classList.contains('app__body')).toBe(true);
+    });
+
+    it('applies the account theme when signed in', () => {
+        renderWithContext(
+            <ErrorPage
+                location={{
+                    search: `?type=${ErrorPageTypes.POST_NOT_FOUND}`,
+                }}
+            />,
+            {entities: {users: {currentUserId: 'user1'}}} as unknown as GlobalState,
+        );
+
+        expect(mockUseUserTheme).toHaveBeenCalled();
+    });
+
     it('displays cloud archived page correctly', () => {
         renderWithContext(
             (

@@ -4,7 +4,10 @@
 import crypto from 'crypto';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
+import {useSelector} from 'react-redux';
 import {Link} from 'react-router-dom';
+
+import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
 
 import {useAppBodyClass, useUserTheme} from 'components/theme_provider';
 import WarningIcon from 'components/widgets/icons/fa_warning_icon';
@@ -25,11 +28,18 @@ type Props = {
     isGuest?: boolean;
 };
 
-function ErrorPageTheme() {
+function AccountTheme() {
     useUserTheme();
-    useAppBodyClass();
 
     return null;
+}
+
+function ErrorPageTheme() {
+    const signedIn = Boolean(useSelector(getCurrentUserId));
+    useAppBodyClass();
+
+    // Signed out, the page stays unthemed and follows the OS like login does.
+    return signedIn ? <AccountTheme/> : null;
 }
 
 export default class ErrorPage extends React.PureComponent<Props> {
