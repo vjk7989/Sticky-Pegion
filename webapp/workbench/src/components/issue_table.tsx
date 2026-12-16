@@ -9,6 +9,7 @@ import {getProject, listIssues} from '../client';
 import {applyFilters} from '../filters';
 import type {Filters} from '../filters';
 import {dispatch, useTrackerState} from '../store';
+import {sp} from '../style_tokens';
 import type {Issue, Project, ProjectDetail, Status} from '../types';
 
 type Props = {
@@ -43,13 +44,14 @@ const COLUMNS: Array<{id: Column; name: string}> = [
 const styles = {
     table: {width: '100%', borderCollapse: 'collapse'},
     srOnly: {position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap'},
-    th: {textAlign: 'left', padding: '4px 8px', borderBottom: '1px solid var(--sidebar-text-hover-bg)'},
-    sort: {border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', fontWeight: 600, cursor: 'pointer', padding: 0},
-    row: {cursor: 'pointer', borderBottom: '1px solid var(--sidebar-text-hover-bg)'},
-    selected: {background: 'var(--sidebar-text-hover-bg)'},
-    td: {padding: '6px 8px'},
-    link: {display: 'block', maxWidth: 360, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer', padding: 0, textDecoration: 'underline'},
-    chip: {display: 'inline-flex', alignItems: 'center', gap: 4, marginRight: 8},
+    th: {textAlign: 'left', height: sp.controlHeight32, padding: `0 ${sp.space12}`, fontSize: sp.fontSize12, fontWeight: 500, color: sp.textSecondary, borderBottom: `1px solid ${sp.divider}`},
+    sort: {border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', fontWeight: 500, cursor: 'pointer', padding: 0},
+    row: {cursor: 'pointer', height: sp.controlHeight40, borderBottom: `1px solid ${sp.divider}`},
+    selected: {background: sp.selected},
+    td: {padding: `0 ${sp.space12}`},
+    idCell: {padding: `0 ${sp.space12}`, fontSize: sp.fontSize12, color: sp.textTertiary},
+    link: {display: 'block', maxWidth: 360, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', border: 'none', background: 'transparent', color: sp.text, font: 'inherit', fontSize: sp.fontSize14, textAlign: 'left', cursor: 'pointer', padding: 0, textDecoration: 'underline'},
+    chip: {display: 'inline-flex', alignItems: 'center', gap: sp.space4, marginRight: sp.space8},
     swatch: {width: 10, height: 10, borderRadius: '50%', display: 'inline-block'},
     muted: {opacity: 0.7},
 } satisfies Record<string, React.CSSProperties>;
@@ -180,7 +182,7 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                                 style={{...styles.row, ...(issue.id === selectedIssueId ? styles.selected : {})}}
                                 onClick={() => onSelectIssue?.(issue.id)}
                             >
-                                <td style={styles.td}>{key}</td>
+                                <td style={styles.idCell}>{key}</td>
                                 <td style={styles.td}>
                                     <button
                                         type='button'

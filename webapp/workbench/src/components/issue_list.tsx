@@ -7,6 +7,7 @@ import {createIssue, getProject, listIssues} from '../client';
 import {applyFilters} from '../filters';
 import type {Filters} from '../filters';
 import {dispatch, useTrackerState} from '../store';
+import {sp} from '../style_tokens';
 import type {Project, ProjectDetail, Status} from '../types';
 
 type Props = {
@@ -23,24 +24,24 @@ const OTHER_GROUP = '__no_status__';
 
 export const PRIORITIES = [
     {label: 'No priority', glyph: '---', color: 'inherit'},
-    {label: 'Urgent', glyph: '!!!', color: 'var(--error-text)'},
-    {label: 'High', glyph: '▲', color: 'var(--away-indicator)'},
-    {label: 'Medium', glyph: '■', color: 'var(--mention-bg)'},
-    {label: 'Low', glyph: '▼', color: 'inherit'},
+    {label: 'Urgent', glyph: '!!!', color: sp.errorText},
+    {label: 'High', glyph: '▲', color: sp.errorText},
+    {label: 'Medium', glyph: '■', color: sp.warning},
+    {label: 'Low', glyph: '▼', color: sp.primary},
 ];
 
 const styles = {
-    header: {display: 'flex', alignItems: 'center', gap: 8, height: 32, padding: '0 8px', background: 'var(--sidebar-text-hover-bg)', borderRadius: 4, marginTop: 8},
-    toggle: {display: 'flex', alignItems: 'center', gap: 8, flex: 1, border: 'none', background: 'transparent', color: 'inherit', fontWeight: 600, cursor: 'pointer', textAlign: 'left'},
-    row: {display: 'flex', alignItems: 'center', gap: 12, width: '100%', height: 36, padding: '0 8px', border: 'none', borderBottom: '1px solid var(--sidebar-text-hover-bg)', background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer'},
-    selected: {background: 'var(--sidebar-text-hover-bg)'},
-    priority: {width: 28, textAlign: 'center', fontSize: 11, fontWeight: 700},
-    key: {width: 72, fontSize: 12, opacity: 0.7},
-    title: {flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
-    avatar: {width: 22, height: 22, lineHeight: '22px', borderRadius: '50%', textAlign: 'center', fontSize: 10, background: 'var(--button-bg)', color: 'var(--button-color)'},
-    input: {flex: 1, height: 28, padding: '0 8px', borderRadius: 4, border: '1px solid var(--center-channel-color)', background: 'transparent', color: 'inherit'},
+    header: {display: 'flex', alignItems: 'center', gap: sp.space8, height: sp.controlHeight32, padding: `0 ${sp.space8}`, background: sp.navHover, borderRadius: sp.radius4, marginTop: sp.space8},
+    toggle: {display: 'flex', alignItems: 'center', gap: sp.space8, flex: 1, border: 'none', background: 'transparent', color: 'inherit', fontWeight: 600, cursor: 'pointer', textAlign: 'left'},
+    row: {display: 'flex', alignItems: 'center', gap: sp.space12, width: '100%', minHeight: sp.controlHeight40, padding: `0 ${sp.space12}`, border: 'none', borderBottom: `1px solid ${sp.divider}`, background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer'},
+    selected: {background: sp.selected},
+    priority: {width: 28, textAlign: 'center', fontSize: sp.fontSize11, fontWeight: 700},
+    key: {width: 72, fontSize: sp.fontSize12, color: sp.textTertiary},
+    title: {flex: 1, fontSize: sp.fontSize14, color: sp.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
+    avatar: {width: 22, height: 22, lineHeight: '22px', borderRadius: '50%', textAlign: 'center', fontSize: 10, background: sp.primary, color: sp.primaryText},
+    input: {flex: 1, height: 28, padding: `0 ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},
     link: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', opacity: 0.8},
-    error: {color: 'var(--error-text)', fontSize: 12, padding: '4px 8px'},
+    error: {color: sp.errorText, fontSize: sp.fontSize12, padding: `${sp.space4} ${sp.space8}`},
     muted: {opacity: 0.7},
 } satisfies Record<string, React.CSSProperties>;
 
@@ -160,7 +161,7 @@ const IssueList = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTER
         <div>
             {error && <div role='alert'>{error}</div>}
             {issues.length === 0 && statuses.length > 0 && (
-                <div style={{...styles.muted, margin: '8px 0'}}>
+                <div style={{...styles.muted, margin: `${sp.space8} 0`}}>
                     <p>{'No issues yet'}</p>
                     <button
                         type='button'

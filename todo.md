@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.5.8 tracker labels · V1–VF audits · phase-end verifier · Phase 4 Stage 1 | 3b.5.3 calendar · 3b.5.4 docs · 3b.5.5 misc · 3b.5.6 tracker list · 3b.5.7 board+aside | — | — | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–37 (and all of 3b.1–3b.3) |
+| V1–VF audits · phase-end verifier · Phase 4 Stage 1 | 3b.5.8 tracker labels | 3b.5.6 tracker list | — | — | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–37 (and all of 3b.1–3b.3) |
 
 Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: cleanup list review · move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -369,9 +369,9 @@ Waiting on the user: disk space for visual audits (about 10 GB on G:) · G: clea
 | 3b.5.3 | calendar inline styles | `[x]` | Haiku green: 577, tsc/eslint clean, grep only DEFAULT_COLOR x2 (3b.5.8) |
 | 3b.5.4 | docs inline styles | `[x]` | Haiku green: 489 tests, tsc/eslint/grep clean |
 | 3b.5.5 | misc inline styles | `[x]` | Haiku green: 272, tsc/eslint/grep clean |
-| 3b.5.6 | tracker list rows | `[.]` | fix round 1 in; edge tests running |
+| 3b.5.6 | tracker list rows | `[x]` | Haiku green: 235, tsc/eslint/grep clean |
 | 3b.5.7 | tracker board + aside | `[x]` | Haiku green: 141/141 focused (8 suites), 3203/3203 full workbench, tsc/eslint/grep clean |
-| 3b.5.8 | tracker labels on palette | `[ ]` |  |
+| 3b.5.8 | tracker labels on palette | `[.]` | built (24 swatches, resolved hex, grey default); edge tests running |
 
 ### 3b.6 Roadmap: add H15-H19 to phase-3-huly.md `[x]`
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)

@@ -16,6 +16,7 @@ import {ApiError, getIssueByKey, listProjects} from '../client';
 import {applyFilters, hasFilters, parseFilters, writeFilters} from '../filters';
 import type {Filters} from '../filters';
 import {dispatch, loadLabels, useTrackerState} from '../store';
+import {sp} from '../style_tokens';
 import type {Issue, ProjectDetail, Status} from '../types';
 
 type HostStore = {
@@ -64,15 +65,15 @@ export function useCurrentTeamId(): string {
 }
 
 const styles = {
-    root: {display: 'flex', height: '100%', background: 'var(--center-channel-bg)', color: 'var(--center-channel-color)'},
-    main: {flex: 1, padding: 24, overflowY: 'auto'},
+    root: {display: 'flex', height: '100%', background: sp.panelBg, color: sp.text},
+    main: {flex: 1, padding: sp.space24, overflowY: 'auto'},
     muted: {opacity: 0.7},
-    badge: {fontWeight: 700, marginRight: 8},
-    views: {display: 'flex', gap: 4, margin: '8px 0'},
-    viewButton: {padding: '4px 12px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit', cursor: 'pointer'},
-    viewActive: {background: 'var(--sidebar-text-hover-bg)', fontWeight: 600},
-    dismiss: {marginLeft: 8, border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer'},
-    primary: {marginTop: 12, padding: '8px 14px', border: 'none', borderRadius: 4, background: 'var(--button-bg)', color: 'var(--button-color)', cursor: 'pointer'},
+    badge: {fontWeight: 700, marginRight: sp.space8},
+    views: {display: 'flex', gap: sp.space4, margin: `${sp.space8} 0`},
+    viewButton: {padding: `${sp.space4} ${sp.space12}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    viewActive: {background: sp.selected, fontWeight: 600},
+    dismiss: {marginLeft: sp.space8, border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer'},
+    primary: {marginTop: sp.space12, padding: `${sp.space8} 14px`, border: 'none', borderRadius: sp.radius4, background: sp.primary, color: sp.primaryText, cursor: 'pointer'},
 } satisfies Record<string, React.CSSProperties>;
 
 type View = 'list' | 'board' | 'table';

@@ -370,7 +370,7 @@ describe('rows', () => {
         const rowB = screen.getByText('Issue b').parentElement as HTMLElement;
         expect(within(rowA).getByText('TSK-42')).toBeTruthy();
         expect(within(rowB).getByText('TSK-43')).toBeTruthy();
-        expect(rowA.style.height).toBe('36px');
+        expect(rowA.style.minHeight).toBe('var(--sp-control-height-40)');
         expect(within(rowA).getByTitle('zebra1').textContent).toBe('ZE');
         expect(rowB.querySelector('[title="zebra1"]')).toBeNull();
         expect(rowB.children).toHaveLength(3);
@@ -396,7 +396,7 @@ describe('rows', () => {
         expect(span.style.textOverflow).toBe('ellipsis');
         expect(span.style.whiteSpace).toBe('nowrap');
         expect(span.style.flex).toMatch(/^1/);
-        expect((span.parentElement as HTMLElement).style.height).toBe('36px');
+        expect((span.parentElement as HTMLElement).style.minHeight).toBe('var(--sp-control-height-40)');
     });
 });
 

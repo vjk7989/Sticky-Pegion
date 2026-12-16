@@ -4,6 +4,7 @@
 import React, {useEffect, useId, useRef, useState} from 'react';
 
 import {searchIssues} from '../client';
+import {sp} from '../style_tokens';
 import type {Issue, Project} from '../types';
 
 type Props = {
@@ -17,17 +18,17 @@ const DEBOUNCE_MS = 250;
 const LIMIT = 60;
 
 const styles = {
-    wrap: {position: 'relative', maxWidth: 480, marginBottom: 12},
-    input: {width: '100%', height: 32, padding: '0 8px', borderRadius: 4, border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', background: 'transparent', color: 'inherit'},
-    popover: {position: 'absolute', zIndex: 10, left: 0, right: 0, top: 36, maxHeight: 360, overflowY: 'auto', padding: 4, borderRadius: 4, background: 'var(--center-channel-bg)', border: '1px solid rgba(var(--center-channel-color-rgb), 0.24)', boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)'},
+    wrap: {position: 'relative', maxWidth: 480, marginBottom: sp.space12},
+    input: {width: '100%', height: sp.controlHeight32, padding: `0 ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit'},
+    popover: {position: 'absolute', zIndex: 10, left: 0, right: 0, top: 36, maxHeight: 360, overflowY: 'auto', padding: sp.space4, borderRadius: sp.radius4, background: sp.panelBg, border: `1px solid ${sp.border}`, boxShadow: sp.shadowPopup},
     list: {listStyle: 'none', margin: 0, padding: 0},
-    option: {display: 'flex', gap: 8, padding: '4px 8px', cursor: 'pointer', borderRadius: 4},
-    active: {background: 'var(--sidebar-text-hover-bg)'},
+    option: {display: 'flex', gap: sp.space8, padding: `${sp.space4} ${sp.space8}`, cursor: 'pointer', borderRadius: sp.radius4},
+    active: {background: sp.selected},
     key: {width: 72, flexShrink: 0, opacity: 0.7},
     title: {flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
-    meta: {opacity: 0.7, fontSize: 12},
-    note: {padding: '4px 8px', opacity: 0.7},
-    error: {padding: '4px 8px', color: 'var(--error-text)'},
+    meta: {opacity: 0.7, fontSize: sp.fontSize12},
+    note: {padding: `${sp.space4} ${sp.space8}`, opacity: 0.7},
+    error: {padding: `${sp.space4} ${sp.space8}`, color: sp.errorText},
 } satisfies Record<string, React.CSSProperties>;
 
 const IssueSearch = ({teamId, projects, statusName, onOpen}: Props) => {
