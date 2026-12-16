@@ -208,3 +208,4 @@
 - Plan: inventory of runtime service deps, build deps, fork set, repo layout, org migration, verification (lean-planner) [.] draft + user decisions (ADR-057); second Opus review running
 - REMINDER for user: mobile push notifications (own push proxy, Firebase/APNs) deferred from v1 at user request; raise again when mobile ML1 lands or before v1 release [ ]
 - User step: create GitHub org (done: github.com/stickypigeon, user is admin) [x]
+- Move repos into the org: ONLY after the app is completely built, working and verified, with the user's explicit go-ahead [ ]

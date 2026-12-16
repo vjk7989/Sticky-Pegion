@@ -266,3 +266,6 @@ Licences: keep LICENSE and NOTICE (AGPL for the server, Apache for the rest). Ev
 - The org is `stickypigeon` (it already exists). Read `<org>` as `stickypigeon` everywhere in this plan.
 - Stage 3 (Go module rename) will happen after the 3b restyle.
 - Rename the Mattermost mark in shipped artifacts now. This is new task P4.1.14: binary, dist and tarball names, CLI help text and the desktop publisher. P4.6.1 adds a check that fails if "Mattermost" appears in a built artifact, with an allowlist for legal and attribution text (NOTICE, LICENSE, About credit).
+- **Gate (user):** don't push to or transfer into the org until the app is completely built, working and verified. Stage 5 (5.2-5.5) and any fork import into the org move to the **end of the product**, after the final verification and the user's explicit OK.
+  - Stages 1, 3, 4 and 6 run on the current repos.
+  - Stage 2 forks are staged under the user's personal account or kept local until then. Decide when Stage 2 is briefed.
