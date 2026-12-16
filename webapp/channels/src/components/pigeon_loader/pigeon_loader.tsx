@@ -53,7 +53,7 @@ const PigeonLoader = ({size = 48, className}: Props) => {
                         />
                         <path
                             className='sp-pigeon__accent'
-                            fill='var(--sp-loader-accent, var(--button-bg, #205DC2))'
+                            fill='var(--sp-loader-accent, var(--sp-primary, #205DC2))'
                             d='M23.6 18.6c4.5 3.4 10.5 4 16.2 1.3l-.7 3.1c-5.5 2.5-12 1.8-16-1.7z'
                         />
                     </g>

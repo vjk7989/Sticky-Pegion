@@ -18,6 +18,7 @@
         justify-content: center;
 
         .LoadingSpinner {
+            color: var(--sp-text-secondary); // ADR-053
             font-size: 14px;
             font-weight: 500;
         }

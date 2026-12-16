@@ -68,8 +68,9 @@ describe('components/pigeon_loader edge cases', () => {
     describe('drift against pigeon.svg', () => {
         const design = parseDesign();
 
-        test('the fixture is the design file (1,167 bytes per the spec)', () => {
-            expect(Buffer.byteLength(designSvg, 'utf8')).toBe(1167);
+        // 1,167 bytes per the spec; 1,168 since 3b.4.30 swapped the accent fallback --button-bg for --sp-primary (+1 char).
+        test('the fixture is the design file (1,168 bytes after the 3b.4.30 accent token)', () => {
+            expect(Buffer.byteLength(designSvg, 'utf8')).toBe(1168);
             expect(design.tagName.toLowerCase()).toBe('svg');
         });
 
@@ -134,7 +135,8 @@ describe('components/pigeon_loader edge cases', () => {
 
             const accent = svg.querySelector('.sp-pigeon__accent')!;
             expect(accent.getAttribute('fill')).toBe(design.querySelector('.sp-pigeon__accent')!.getAttribute('fill'));
-            expect(accent.getAttribute('fill')).toMatch(/^var\(--sp-loader-accent, var\(--button-bg, #[0-9A-Fa-f]{6}\)\)$/);
+            expect(accent.getAttribute('fill')).toBe('var(--sp-loader-accent, var(--sp-primary, #205DC2))');
+            expect(accent.getAttribute('fill')).not.toMatch(/--button-bg/);
         });
 
         test('the SVG has no role and no title (ARIA lives on the wrapper)', () => {
@@ -269,7 +271,7 @@ describe('components/pigeon_loader edge cases', () => {
             expect(svg.getAttribute('fill')).toBe('currentColor');
         });
 
-        test('the default colour is rgba(var(--center-channel-color-rgb), .8) on the wrapper', () => {
+        test('the default colour is var(--sp-text-content) on the wrapper', () => {
             const css = compileScss();
             const root = postcss.parse(css);
             let colour: string | undefined;
@@ -279,7 +281,7 @@ describe('components/pigeon_loader edge cases', () => {
                 });
             });
 
-            expect(colour?.replace(/\s+/g, '')).toMatch(/^rgba\(var\(--center-channel-color-rgb\),0?\.8\)$/);
+            expect(colour).toBe('var(--sp-text-content)');
         });
     });
 

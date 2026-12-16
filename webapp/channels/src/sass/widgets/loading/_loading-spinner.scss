@@ -1,6 +1,7 @@
 .LoadingSpinner {
     // TODO(compass-design#142): drop once Compass Spinner aligns to the text baseline by default.
-    .spinner:not(.fa) {
+    .spinner:not(.fa):not(.PigeonLoader) {
+        background: conic-gradient(transparent, var(--sp-loader-accent, var(--sp-primary))), var(--sp-divider); // ADR-053: accent arc over divider track
         vertical-align: middle;
     }
 
@@ -13,4 +14,9 @@
             margin-right: 5px;
         }
     }
+}
+
+// The preview sits on a black backdrop (_files.scss .view-image__loading), so the arc stays white there.
+.view-image__loading .LoadingSpinner .spinner:not(.fa):not(.PigeonLoader) {
+    background: conic-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.64)), rgba(255, 255, 255, 0.1); // ADR-053
 }
