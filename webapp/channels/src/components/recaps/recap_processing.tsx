@@ -6,6 +6,8 @@ import {FormattedMessage} from 'react-intl';
 
 import type {Recap} from '@mattermost/types/recaps';
 
+import LoadingSpinner from 'components/widgets/loading/loading_spinner';
+
 type Props = {
     recap: Recap;
 };
@@ -28,7 +30,7 @@ const RecapProcessing = ({recap}: Props) => {
 
             <div className='recap-processing-content'>
                 <div className='recap-processing-spinner'>
-                    <div className='spinner-large'/>
+                    <LoadingSpinner size='48'/>
                 </div>
                 <p className='recap-processing-message'>
                     <FormattedMessage

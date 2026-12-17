@@ -439,15 +439,6 @@
 
             .recap-processing-spinner {
                 margin-bottom: 16px;
-
-                .spinner-large {
-                    width: 48px;
-                    height: 48px;
-                    border: 4px solid rgba(var(--center-channel-color-rgb), 0.12);
-                    border-radius: var(--radius-full);
-                    border-top-color: var(--button-bg);
-                    animation: spin 1s linear infinite;
-                }
             }
 
             .recap-processing-message {

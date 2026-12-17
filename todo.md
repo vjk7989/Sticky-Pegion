@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8.17 (Docker) · 3b.8.19 (P2) · phase-end verifier · Phase 4 Stage 1 | — | — | — | 3b.8.1–3b.8.16 · 3b.8.18 · 3b.8.R · 3b.7 (all but 3b.7.37/7.R marks) · 3b.4–3b.5 (and all of 3b.1–3b.3) |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) · Phase 4 Stage 1 | — | — | — | Phase 3b closed 2026-12-17 (3b.1–3b.9; VERIFICATION.md R1–R6 PASS) |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -309,14 +309,14 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.3.3 | generator | `[x]` |  |
 | 3b.3.4 | wire-in | `[x]` |  |
 | 3b.3.5 | compass codepoint fixes | `[x]` |  |
-| 3b.3.6 | visual review (include: favourite star filled vs outline, plugin screens) | `[ ]` |  |
+| 3b.3.6 | visual review (include: favourite star filled vs outline, plugin screens) | `[x]` | superseded: VISUAL-AUDIT → VF-AUDIT → VF-REAUDIT; star checked in 3b8 V1 shots; plugin screens = ADR-046 exception |
 | 3b.3.7 | fill to color (groups a-n + TSX; list G:/saas-run/logs/fill-groups.txt) | `[x]` |  |
 | 3b.3.7f | pre-existing unresolved v() in custom_status.scss:177 (color: v(button-bg) dropped by browsers; fix to var(--button-bg)) | `[x]` |  |
 | 3b.3.8 | Font Awesome masks | `[x]` |  |
 |  | check_icu.test.js "cannot read: EACCES" fails on Windows only (chmod ignored); pre-existing, not Phase 3b | `[ ]` |  |
 |  | CI-RED fix: Web App CI red since the icon commits (check-lint: generated sp_icons components; check-types: 8 new test files). No new commits of features until green | `[x]` |  |
 
-### 3b.4 Restyle (plan docs/plans/phase-3b-restyle.md, ADR-053..056) `[.]` — plan approved with changes; wave 1 running
+### 3b.4 Restyle (plan docs/plans/phase-3b-restyle.md, ADR-053..056) `[x]`
 
 | ID | Task | Status | Note |
 |---|---|---|---|
@@ -358,7 +358,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.4.35 | channel switcher + browse channels | `[x]` | Haiku green: 444 tests, stylelint/eslint/tsc clean |
 | 3b.4.36 | profile popover + channel members RHS | `[x]` | Haiku green: 204 tests, stylelint/eslint/tsc clean |
 | 3b.4.37 | user settings modal + marketplace + drafts  (+ drafts header: drafts_and_schedule_posts.scss:16 border-default beats .Header divider; 56px literals at :13,27,31) | `[x]` | Haiku green: 1226 tests, stylelint/eslint/tsc clean |
-| 3b.4.V1-V7 | , VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) | `[.]` | Fable review done: V4/V5/V7 fail, others pass-with-fixes (docs/phases/3b/VISUAL-AUDIT.md); 3b.6 fix wave being planned; P0 3b.V1.1 shell grid in dev |
+| 3b.4.V1-V7 | , VE, VF visual audits (blocked on disk except VE) (V3 notes: billing bottom tooltip arrow outline tie _tooltip.scss:36 vs billing_subscriptions.scss:50; V2: code blocks mostly show the .hljs theme bg, --sp-code-bg only in 5px bands; V3: open dropdown-toggle primary uses Bootstrap #286090) | `[x]` | Fable review done: V4/V5/V7 fail, others pass-with-fixes (docs/phases/3b/VISUAL-AUDIT.md); 3b.6 fix wave being planned; P0 3b.V1.1 shell grid in dev — closed by 3b.9.C (superseded by 3b.8.R / VF-REAUDIT) |
 | 3b.V1.1 | P0 shell grid: ProductRail main row minmax(0, 1fr) (header band ~420px) | `[x]` | Haiku green: 3972 jest (src/sass, 54 suites), stylelint/eslint clean |
 
 ### 3b.5 Workbench alignment `[x]`
@@ -375,7 +375,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.5.8 | tracker labels on palette | `[x]` | Haiku green: 481/481 targeted (14 suites), 3464/3464 full workbench (108 suites), tsc/eslint clean, grep only #a1a1a1 fallback |
 
 ### 3b.6 Roadmap: add H15-H19 to phase-3-huly.md `[x]`
-### 3b.7 Visual-audit fix wave (plan docs/plans/phase-3b7-visual-fixes.md, audit docs/phases/3b/VISUAL-AUDIT.md, ADR-067..072) `[.]`
+### 3b.7 Visual-audit fix wave (plan docs/plans/phase-3b7-visual-fixes.md, audit docs/phases/3b/VISUAL-AUDIT.md, ADR-067..072) `[x]`
 
 | ID | Task | Status | Note |
 |---|---|---|---|
@@ -397,7 +397,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.7.8 | Workbench dialogs | `[x]` | Haiku green: 3550/3550 workbench jest, eslint 0 err, tsc clean |
 | 3b.7.28 | Sweep Metropolis → IBM Plex (ADR-071) | `[x]` | Haiku green: sass 76 suites/5121 tests; components 55 suites/614 tests; server template synthesised 600 (todo) |
 | 3b.7.23 | Buttons 32px | `[x]` | Haiku green: 3716 passed (50 suites restyle+login+signup), generic_modal 14 passed, stylelint and eslint clean |
-| 3b.7.30 | Floating-label notch | `[.]` | no CSS cause found (input.scss, input.tsx, login.scss checked; headless render opens notch); re-check on live login at 3b.7.R; regression test input_notch.test.ts uncommitted |
+| 3b.7.30 | Floating-label notch | `[x]` | no CSS cause found (input.scss, input.tsx, login.scss checked; headless render opens notch); re-check on live login at 3b.7.R; regression test input_notch.test.ts uncommitted — closed by 3b.9.C (superseded by 3b.8.R / VF-REAUDIT) |
 | 3b.7.17 | Footer copyright + community copy | `[x]` | Haiku green: 347; locale catalogs keep orphan ids |
 | 3b.7.18 | Error page copy | `[x]` | Haiku green: 347; locale catalogs keep orphan ids |
 | 3b.7.13 | Icon map guard + Documents icon | `[x]` | Haiku green: 3550/3550 workbench jest + 640/640 channels jest, eslint 0 err both sides |
@@ -410,16 +410,16 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.7.29 | Sweep primary-as-text → --sp-link (ADR-067/071) | `[x]` | Haiku green: 5572; todos alert_banner:76 hex, _modal:1132 invalid colour, 7 TSX hits |
 | 3b.7.27 | Workbench page titles | `[x]` | Haiku green: 3629 |
 | 3b.7.31 | Docs tree icons | `[x]` | Haiku green: 3629 |
-| 3b.7.T | Trace: green dot, drafts badge, code block, browse footer, dropdown clip, tooltip #000, shield icon, 8px gap, 403 URLs, calendar time | `[.]` | explorer trace delivered (plan "Traced follow-ups"); Haiku closes it with 3b.7.R |
+| 3b.7.T | Trace: green dot, drafts badge, code block, browse footer, dropdown clip, tooltip #000, shield icon, 8px gap, 403 URLs, calendar time | `[x]` | explorer trace delivered (plan "Traced follow-ups"); Haiku closes it with 3b.7.R — closed by 3b.9.C (superseded by 3b.8.R / VF-REAUDIT) |
 | 3b.7.32 | Tour pulsating dot on tokens | `[x]` | Haiku green: 34; dot offset over "+" checked at recapture |
 | 3b.7.33 | Drafts badge selector | `[x]` | Haiku green: 21 |
 | 3b.7.34 | Code block single surface + Windows webpack regex | `[x]` | Haiku green: 30 |
 | 3b.7.35 | Browse channels footer + dividers | `[x]` | Haiku green: 21 |
 | 3b.7.36 | Category selector clip | `[x]` | Haiku green: 34 |
-| 3b.7.37 | Rebuild platform dists before recapture (stale #000 tooltip) | `[.]` | rebuilt at 31499906 (platform dists, dev webpack, workbench plugin); smoke OK; awaiting Haiku mark |
+| 3b.7.37 | Rebuild platform dists before recapture (stale #000 tooltip) | `[x]` | rebuilt at 31499906 (platform dists, dev webpack, workbench plugin); smoke OK; awaiting Haiku mark — closed by 3b.9.C (superseded by 3b.8.R / VF-REAUDIT) |
 | 3b.7.38 | Calendar 24h formatters | `[x]` | Haiku green: 3629; doc_aside 12h times out of scope (todo) |
-| 3b.7.R | Recapture: members RHS, search-files-query, VE samples; re-audit | `[.]` | recaptured 137 shots to screens/3b7 (fix:false); VF audit docs/phases/3b/VF-AUDIT.md: not done, 2 P0 + 7 P1 -> 3b.8 |
-### 3b.8 VF fix wave (plan docs/plans/phase-3b8-vf-fixes.md, audit docs/phases/3b/VF-AUDIT.md) `[.]`
+| 3b.7.R | Recapture: members RHS, search-files-query, VE samples; re-audit | `[x]` | recaptured 137 shots to screens/3b7 (fix:false); VF audit docs/phases/3b/VF-AUDIT.md: not done, 2 P0 + 7 P1 -> 3b.8 — closed by 3b.9.C (superseded by 3b.8.R / VF-REAUDIT) |
+### 3b.8 VF fix wave (plan docs/plans/phase-3b8-vf-fixes.md, audit docs/phases/3b/VF-AUDIT.md) `[x]` (3b.8.17, 3b.8.19 deferred: ADR-080/081)
 
 | ID | Task | Status | Note |
 |---|---|---|---|
@@ -442,8 +442,17 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.8.17 | VE rendered email capture (Inbucket; defer if Docker fails) | `[ ]` | deferred: Docker daemon I/O error (os error 5) on `docker image ls`; nothing changed; re-run after a Docker Desktop restart |
 | 3b.8.18 | "Find channel" light contrast 3.87 → ~4.8 (V1-5, ADR-072) | `[x]` | Haiku green: 6222 (src/sass 84 suites) + eslint + stylelint + tsc clean |
 | 3b.8.19 | Sidebar filter button 0.64 → 0.72 and fix the `.SidebarFilters_filterButtontton` selector typo (ADR-081) | `[ ]` | P2 follow-up, deferred |
-| 3b.8.20 | Web App CI red: 2 stale accent pins outside src/sass (product_rail_huly, change_css_fill_edge) | `[x]` | Haiku green: 181 (product_rail + change_css_fill_edge) + eslint + tsc; CI re-check after push |
+| 3b.8.20 | Web App CI red: 2 stale accent pins outside src/sass (product_rail_huly, change_css_fill_edge) | `[x]` | Haiku green: 181 (product_rail + change_css_fill_edge) + eslint + tsc; Web App CI green on 5525a998 (all 13 jobs) |
 | 3b.8.R | Rebuild, recapture screens/3b8, probe, Opus re-audit | `[x]` | Haiku accepted: screens/3b8 (162 + recaptures), VF-REAUDIT.md 0 P0/P1 NOT FIXED; ADR-079/080/081; V1-5 by jsdom tests |
+
+### 3b.9 Phase-end blockers (verifier 2026-12-17: R1 PARTIAL, R2 PARTIAL; R3-R6 PASS) `[x]`
+| ID | Task | Status | Note |
+|---|---|---|---|
+| 3b.9.1 | B1 health report: name, logo, Plex fonts, accent (`server/platform/shared/healthcheck/report/report.html.tmpl` + goldens) | `[x]` | Haiku green: go report pkg + 483 targeted + 6222 src/sass + eslint + stylelint + tsc |
+| 3b.9.2 | B2a five admin-console list spinners `fa-spinner fa-2x` → `LoadingSpinner size=32` (pigeon) | `[x]` | Haiku green: go report pkg + 483 targeted + 6222 src/sass + eslint + stylelint + tsc |
+| 3b.9.3 | B2b recap 48px ring → pigeon; B3 `:mattermost:` emoji → pigeon; two `|| 'Mattermost'` fallbacks | `[x]` | Haiku green: go report pkg + 483 targeted + 6222 src/sass + eslint + stylelint + tsc |
+| 3b.9.4 | ADR: un-ADR'd P2 rows (V5-7, V7-7, 12h/24h mix, console teams search box dark) | `[x]` | ADR-082 |
+| 3b.9.C | Close process rows (3b.3.6, 3b.4.V1-V7, 3b.7.30, 3b.7.T, 3b.7.37, 3b.7.R) | `[x]` | process rows closed as superseded by 3b.8.R / VF-REAUDIT |
 
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
 

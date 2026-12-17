@@ -10,6 +10,7 @@ import type {Group} from '@mattermost/types/groups';
 import type {Team} from '@mattermost/types/teams';
 
 import PaginationButtons from 'components/common/pagination_buttons';
+import LoadingSpinner from 'components/widgets/loading/loading_spinner';
 
 import type {TeamWithMembership} from '../system_user_detail/team_list/types';
 
@@ -82,7 +83,7 @@ class AbstractList extends React.PureComponent<Props, State> {
         if (this.state.loading) {
             return (
                 <div className='groups-list-loading'>
-                    <i className='fa fa-spinner fa-pulse fa-2x'/>
+                    <LoadingSpinner size='32'/>
                 </div>
             );
         }

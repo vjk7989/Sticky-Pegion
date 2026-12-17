@@ -47,7 +47,7 @@ describe('RecapProcessing', () => {
     test('should render spinner', () => {
         const {container} = renderWithContext(<RecapProcessing recap={mockRecap}/>);
 
-        expect(container.querySelector('.spinner-large')).toBeInTheDocument();
+        expect(container.querySelector('.recap-processing-spinner [data-testid="loadingSpinner"]')).toBeInTheDocument();
     });
 
     test('should have correct CSS classes', () => {

@@ -16,6 +16,7 @@ import GroupRow from 'components/admin_console/group_settings/group_row';
 import PaginationButtons from 'components/common/pagination_buttons';
 import LocalizedPlaceholderInput from 'components/localized_placeholder_input';
 import SearchIcon from 'components/widgets/icons/search_icon';
+import LoadingSpinner from 'components/widgets/loading/loading_spinner';
 
 import {Constants} from 'utils/constants';
 
@@ -232,7 +233,7 @@ class GroupsList extends React.PureComponent<Props, State> {
         if (this.state.loading) {
             return (
                 <div className='groups-list-loading'>
-                    <i className='fa fa-spinner fa-pulse fa-2x'/>
+                    <LoadingSpinner size='32'/>
                 </div>
             );
         }

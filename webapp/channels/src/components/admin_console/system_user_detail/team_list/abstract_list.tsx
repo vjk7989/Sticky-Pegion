@@ -9,6 +9,7 @@ import type {Team} from '@mattermost/types/teams';
 import type {ActionResult} from 'mattermost-redux/types/actions';
 
 import PaginationButtons from 'components/common/pagination_buttons';
+import LoadingSpinner from 'components/widgets/loading/loading_spinner';
 
 import type {TeamWithMembership} from './types';
 
@@ -125,7 +126,7 @@ class AbstractList extends React.PureComponent<Props, State> {
         if (this.state.loading) {
             return (
                 <div className='AbstractList__loading'>
-                    <i className='fa fa-spinner fa-pulse fa-2x'/>
+                    <LoadingSpinner size='32'/>
                 </div>
             );
         }

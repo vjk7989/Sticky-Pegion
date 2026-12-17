@@ -335,8 +335,8 @@ func TestBuild(t *testing.T) {
 		}{
 			{"Acme Corp.", time.UTC, "mm_site_health_Acme_Corp_2026-11-18T09-50"},
 			{"Acme Corp.", time.FixedZone("HST", -10*60*60), "mm_site_health_Acme_Corp_2026-11-17T23-50"},
-			{"", time.UTC, "mm_site_health_mattermost_2026-11-18T09-50"},
-			{"...", time.UTC, "mm_site_health_mattermost_2026-11-18T09-50"},
+			{"", time.UTC, "mm_site_health_sticky-pigeon_2026-11-18T09-50"},
+			{"...", time.UTC, "mm_site_health_sticky-pigeon_2026-11-18T09-50"},
 		} {
 			opts := testOptions()
 			opts.Company, opts.Location = tc.company, tc.location

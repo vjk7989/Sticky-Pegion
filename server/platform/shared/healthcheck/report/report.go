@@ -223,7 +223,7 @@ func Build(list *model.HealthFindingList, opts Options) *Report {
 }
 
 func fileName(company string, generatedAt time.Time) string {
-	name := cmp.Or(utils.SanitizeFileName(company), "mattermost")
+	name := cmp.Or(utils.SanitizeFileName(company), "sticky-pigeon")
 	return "mm_site_health_" + name + "_" + generatedAt.Format("2006-01-02T15-04")
 }
 

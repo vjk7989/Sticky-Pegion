@@ -15,6 +15,7 @@ import type {ActionResult} from 'mattermost-redux/types/actions';
 import GroupUsersRow from 'components/admin_console/group_settings/group_details/group_users_row';
 import NextIcon from 'components/widgets/icons/fa_next_icon';
 import PreviousIcon from 'components/widgets/icons/fa_previous_icon';
+import LoadingSpinner from 'components/widgets/loading/loading_spinner';
 
 const GROUP_MEMBERS_PAGE_SIZE = 20;
 
@@ -204,7 +205,7 @@ export default class GroupUsers extends React.PureComponent<Props, State> {
                             (this.state.loading ? 'active' : '')
                         }
                     >
-                        <i className='fa fa-spinner fa-pulse fa-2x'/>
+                        <LoadingSpinner size='32'/>
                     </div>
                     {this.renderRows()}
                 </div>

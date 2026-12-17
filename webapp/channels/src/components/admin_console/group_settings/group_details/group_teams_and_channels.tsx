@@ -7,6 +7,7 @@ import {FormattedMessage} from 'react-intl';
 import type {GroupChannel, GroupTeam} from '@mattermost/types/groups';
 
 import GroupTeamsAndChannelsRow from 'components/admin_console/group_settings/group_details/group_teams_and_channels_row';
+import LoadingSpinner from 'components/widgets/loading/loading_spinner';
 
 export type Props = {
     id: string;
@@ -128,7 +129,7 @@ export default class GroupTeamsAndChannels extends React.PureComponent<
             return (
                 <div className='group-teams-and-channels'>
                     <div className='group-teams-and-channels-loading'>
-                        <i className='fa fa-spinner fa-pulse fa-2x'/>
+                        <LoadingSpinner size='32'/>
                     </div>
                 </div>
             );

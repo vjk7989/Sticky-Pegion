@@ -611,3 +611,12 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 - **Status:** Accepted. Applies ADR-072's 4.5:1 target to the sidebar.
 - **Decision:** The shared rest-state colour of the sidebar's Find channel, invite, back and forward buttons (`_sidebar-left.scss:211`) is `rgba(var(--sidebar-text-rgb), 0.72)`: light 4.83:1, dark 6.17:1 against the 0.08 button tint (was 3.89 / 5.17 at 0.64). The line carries the `// ADR-072` marker.
 - **Known gap:** the same rule's selector list has a typo (`.SidebarFilters_filterButtontton`). The real filter button gets its colour from `_sidebar-left.scss:286` at 0.64, about 4.13:1 in light. It is deferred as a P2 follow-up (3b.8.19), because fixing it moves pinned lines.
+
+## ADR-082: Phase 3b P2 deferral addendum (2026-12-17)
+- **Status:** Accepted. Extends ADR-080.
+- **Context:** The phase-end verifier found P2 rows in `docs/phases/3b/VF-REAUDIT.md` that are PARTLY fixed or new, with no ADR.
+- **Decision:** These are deferred past Phase 3b. None blocks a requirement (R6 PASS):
+  - V5-7: the error page's theme is fixed (ADR-076); its left-anchored layout stays.
+  - V7-7: the workbench navigator is 282px against Huly's 280px.
+  - The 12h/24h mix: workbench docs history shows 12-hour time while the calendar week view shows 24-hour.
+  - Re-audit new regression 2: in dark, the console teams-list search input does not fill its bordered wrapper, and its placeholder is 4.27:1.
