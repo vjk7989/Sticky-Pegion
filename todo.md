@@ -453,6 +453,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.9.3 | B2b recap 48px ring → pigeon; B3 `:mattermost:` emoji → pigeon; two `|| 'Mattermost'` fallbacks | `[x]` | Haiku green: go report pkg + 483 targeted + 6222 src/sass + eslint + stylelint + tsc |
 | 3b.9.4 | ADR: un-ADR'd P2 rows (V5-7, V7-7, 12h/24h mix, console teams search box dark) | `[x]` | ADR-082 |
 | 3b.9.C | Close process rows (3b.3.6, 3b.4.V1-V7, 3b.7.30, 3b.7.T, 3b.7.37, 3b.7.R) | `[x]` | process rows closed as superseded by 3b.8.R / VF-REAUDIT |
+| 3b.V100 | Phase-end 100x verification (user 2026-12-17): install pinned 100x, build invariants for R1–R6, fix findings | `[x]` | Haiku green: 6/6 100x invariants hold (R1–R5; 17 planted bugs caught); no product defects; R6 visual covered by VF-REAUDIT |
 
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
 

@@ -27,7 +27,7 @@ _Last updated: 2026-12-17, at the close of Phase 3b. Read this, then `todo.md`, 
 3. Phase 3 roadmap: H7 Drive, then H8–H19 (`docs/plans/phase-3-huly.md`).
 
 ## Gotchas (keep)
-- **Method:** GSD.
+- **Method:** GSD. At phase end, one agent runs 100x (`100x verify run`, `verify/`; ADR-083), never for small changes.
   - Opus plans; Sonnet `lean-developer` codes; a separate Opus `lean-test-writer` writes tests; Haiku `lean-test-runner` runs them.
   - Only Haiku sets `[x]`, after the orchestrator accepts a green run.
   - At most 2 extra Opus agents at once, and at most 2 developers at once (the machine is heavily loaded).

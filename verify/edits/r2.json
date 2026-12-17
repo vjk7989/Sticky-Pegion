@@ -1,0 +1,7 @@
+[
+{"file":"webapp/channels/src/components/widgets/loading/loading_spinner.tsx","find":"px >= 24","replace":"px >= 48","why":"pigeon threshold moved"},
+{"file":"webapp/channels/src/components/initial_loading_screen/initial_loading_screen_class.ts","find":"DESTROY_WATCHDOG_DELAY = 1000","replace":"DESTROY_WATCHDOG_DELAY = 0","why":"watchdog never waits"},
+{"file":"webapp/channels/src/components/initial_loading_screen/initial_loading_screen_class.ts","find":"this.watchdogTimer = setTimeout(","replace":"void setTimeout(","why":"watchdog not armed"},
+{"file":"webapp/channels/src/components/initial_loading_screen/initial_loading_screen.css","find":"@media (prefers-color-scheme: dark)","replace":"@media (prefers-color-scheme: light)","why":"dark block never applies"},
+{"file":"webapp/channels/src/components/pigeon_loader/pigeon_loader.scss","find":"@media (prefers-reduced-motion: reduce)","replace":"@media (prefers-reduced-motion: no-preference)","why":"reduced motion ignored"}
+]

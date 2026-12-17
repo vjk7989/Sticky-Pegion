@@ -1,0 +1,25 @@
+ts	id	event	commit	hash	note	result
+2026-12-17T08:56:42Z	r1-shell-branding	add	7035dcb8	2604e8d4fb53c662	Shells, first-load page, health report and logo label never show the Mattermost name (R1)	unchecked
+2026-12-17T08:56:42Z	r1-text-denylist	add	7035dcb8	fe87e3cc00bf1dcd	Every Mattermost in source text is covered by a denylist rule (R1)	unchecked
+2026-12-17T08:56:43Z	r2-loader	add	7035dcb8	fcb107c5704d19a9	First-load and LoadingSpinner show the pigeon at >=24px, handle dark and reduced motion, and a finite watchdog ends the screen (R2)	unchecked
+2026-12-17T08:56:43Z	r3-tokens	add	7035dcb8	4f0c3955a01d4531	The generated --sp token sheet is in sync, has light/dark/custom blocks and the workbench holds no colour literals (R3)	unchecked
+2026-12-17T08:56:44Z	r4-icons	add	7035dcb8	cf5d578fa79bd022	Compass icon components resolve to sp_icons in webpack and jest, and icons.css has forced-colors and print blocks (R4)	unchecked
+2026-12-17T08:56:44Z	r5-fonts	add	7035dcb8	03fb6b1f0a86b327	No DM Sans, Space Mono, Open Sans or Metropolis literal in production source (R5)	unchecked
+2026-12-17T08:56:55Z	r1-shell-branding	run	7035dcb8	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-17T08:56:56Z	r2-loader	run	7035dcb8	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-17T08:56:57Z	r3-tokens	run	7035dcb8	4f0c3955a01d4531	exit 0, 0.4 s	holds
+2026-12-17T08:56:58Z	r4-icons	run	7035dcb8	cf5d578fa79bd022	exit 0, 0.2 s	holds
+2026-12-17T08:56:58Z	r5-fonts	run	7035dcb8	03fb6b1f0a86b327	exit 0, 1.9 s	holds
+2026-12-17T08:59:06Z	r1-shell-branding	mutate	7035dcb8	2604e8d4fb53c662	killed 0, survived 10, invalid 0. 10 planted of 11 possible, seed 1. Report in verify/mutation/r1-shell-branding.txt	killed 0 of 10
+2026-12-17T09:01:25Z	r1-shell-branding	mutate	7035dcb8	2604e8d4fb53c662	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/r1-shell-branding.txt	killed 3 of 3
+2026-12-17T09:03:12Z	r2-loader	mutate	7035dcb8	fcb107c5704d19a9	killed 5, survived 0, invalid 0. 5 planted. Report in verify/mutation/r2-loader.txt	killed 5 of 5
+2026-12-17T09:04:59Z	r3-tokens	mutate	7035dcb8	4f0c3955a01d4531	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/r3-tokens.txt	killed 3 of 3
+2026-12-17T09:06:40Z	r4-icons	mutate	7035dcb8	cf5d578fa79bd022	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/r4-icons.txt	killed 4 of 4
+2026-12-17T09:08:15Z	r5-fonts	mutate	7035dcb8	03fb6b1f0a86b327	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/r5-fonts.txt	killed 2 of 2
+2026-12-17T09:11:14Z	r1-text-denylist	run	7035dcb8	fe87e3cc00bf1dcd	exit 0, 4.4 s	holds
+2026-12-17T09:13:14Z	r1-shell-branding	run	7035dcb8	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-17T09:13:15Z	r1-text-denylist	run	7035dcb8	fe87e3cc00bf1dcd	exit 0, 5.3 s	holds
+2026-12-17T09:13:20Z	r2-loader	run	7035dcb8	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-17T09:13:20Z	r3-tokens	run	7035dcb8	4f0c3955a01d4531	exit 0, 0.3 s	holds
+2026-12-17T09:13:20Z	r4-icons	run	7035dcb8	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-17T09:13:20Z	r5-fonts	run	7035dcb8	03fb6b1f0a86b327	exit 0, 1.6 s	holds

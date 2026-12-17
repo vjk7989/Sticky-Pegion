@@ -1,0 +1,5 @@
+[
+{"file":"webapp/channels/src/sass/base/_sp_tokens.scss","find":"html[data-sp-theme=\"custom-dark\"]","replace":"html[data-sp-theme=\"custom-dusk\"]","why":"custom-dark block lost"},
+{"file":"webapp/channels/src/sass/base/_sp_tokens.scss","find":"--sp-link: var(--link-color);","replace":"--sp-link: #123456;","why":"generated sheet drifts from source"},
+{"file":"webapp/workbench/src/components/meta_manager.tsx","find":"background: sp.overlay}","replace":"background: '#000000'}","why":"workbench literal colour"}
+]

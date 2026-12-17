@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/r1_branding.check.mjs
+# defect: webapp/channels/src/root.html:10 edit: title names upstream
+# exit: 1
+# digest: d0ae9286e3cf1c88
+FAIL  r1-shell-branding. a planted defect made the check fail at webapp/channels/src/root.html:10: edit: title names upstream (exit 1)
+FAIL R1 branding
+  - root.html <title> is not "Sticky Pigeon"
+  - root.html title names Mattermost

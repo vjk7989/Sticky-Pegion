@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/r4_icons.check.mjs
+# defect: webapp/channels/webpack.config.js:132 edit: webpack alias back to compass
+# exit: 1
+# digest: ecf7f4fab7fc2928
+FAIL  r4-icons. a planted defect made the check fail at webapp/channels/webpack.config.js:132: edit: webpack alias back to compass (exit 1)
+FAIL R4 icons
+  - webpack alias for compass-icons/components does not point to sp_icons

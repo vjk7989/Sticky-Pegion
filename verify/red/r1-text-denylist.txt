@@ -1,0 +1,4 @@
+FAIL planted 'Welcome to Mattermost today' in a throwaway .tsx (exit 1)
+NOT DENYLISTED: 1
+  C:\Users\vijay\AppData\Local\Temp\claude\c283ab80748efa5e\ac9d0f93-17ac-46af-995c-8486b2409e1b\scratchpad\plant\plant.tsx: 'Welcome to Mattermost today'
+check: FAIL

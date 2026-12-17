@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/r2_loader.check.mjs
+# defect: webapp/channels/src/components/widgets/loading/loading_spinner.tsx:46 edit: pigeon threshold moved
+# exit: 1
+# digest: ab9acd769ebf1aff
+FAIL  r2-loader. a planted defect made the check fail at webapp/channels/src/components/widgets/loading/loading_spinner.tsx:46: edit: pigeon threshold moved (exit 1)
+FAIL R2 loader
+  - LoadingSpinner threshold is not >= 24

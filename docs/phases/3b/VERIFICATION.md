@@ -21,3 +21,6 @@ Requirements are from `docs/phases/3b/CONTEXT.md`. The read-only Opus verifier c
 - **3b.8.19:** sidebar filter button alpha and selector typo, P2. ADR-081.
 - **P2 polish:** the rows listed in ADR-080 and ADR-082.
 - **Not done:** no custom-theme screenshot; custom themes are proven by code and tests only.
+
+## 100x phase-end invariants (ADR-083)
+`verify/ledger.tsv`: 6/6 rows hold (r1-shell-branding, r1-text-denylist, r2-loader, r3-tokens, r4-icons, r5-fonts). 17 planted bugs were caught. Haiku re-ran them independently and they are green. No product defects. The healthcheck `TestGolden` fails only on Windows checkouts, where `.md` goldens are CRLF in the working tree; Linux CI is unaffected.

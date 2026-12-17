@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/r3_tokens.check.mjs
+# defect: webapp/channels/src/sass/base/_sp_tokens.scss:200 edit: custom-dark block lost
+# exit: 1
+# digest: 470e6708a6982d82
+FAIL  r3-tokens. a planted defect made the check fail at webapp/channels/src/sass/base/_sp_tokens.scss:200: edit: custom-dark block lost (exit 1)
+FAIL R3 tokens
+  - build_sp_tokens --check failed: 
+  - no token block for custom-dark

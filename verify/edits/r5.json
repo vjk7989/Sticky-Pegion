@@ -1,0 +1,4 @@
+[
+{"file":"webapp/channels/src/root.html","find":"<title>Sticky Pigeon</title>","replace":"<title>Sticky Pigeon</title><style>body{font-family:'DM Sans'}</style>","why":"DM Sans literal returns"},
+{"file":"webapp/channels/src/sass/base/_typography.scss","find":"h3 {\n    font-family: var(--sp-font-sans);","replace":"h3 {\n    font-family: 'Space Mono';","why":"Space Mono literal replaces the token"}
+]

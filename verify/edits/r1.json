@@ -1,0 +1,5 @@
+[
+{"file":"webapp/channels/src/root.html","find":"<title>Sticky Pigeon</title>","replace":"<title>Mattermost</title>","why":"title names upstream"},
+{"file":"webapp/channels/src/components/widgets/icons/mattermost_logo.tsx","find":"Sticky Pigeon Logo","replace":"Mattermost Logo","why":"logo label names upstream"},
+{"file":"server/platform/shared/healthcheck/report/report.html.tmpl","find":"<div class=\"product\">Sticky Pigeon</div>","replace":"<div class=\"product\">Mattermost</div>","why":"report names upstream"}
+]

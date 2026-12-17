@@ -620,3 +620,8 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - V7-7: the workbench navigator is 282px against Huly's 280px.
   - The 12h/24h mix: workbench docs history shows 12-hour time while the calendar week view shows 24-hour.
   - Re-audit new regression 2: in dark, the console teams-list search input does not fill its bordered wrapper, and its placeholder is 4.27:1.
+
+## ADR-083: 100x invariants at phase end (2026-12-17)
+- **Status:** Accepted (user request).
+- **Decision:** At the end of each phase or big task, one agent runs the 100x engineer skill (0.1.8, installed from the checksum-pinned release) to turn the phase requirements into invariants under `verify/`. Each check must fail on a planted bug. Findings are fixed through the normal GSD loop. It is not run for small changes. Phase 3b: 6/6 rows hold (R1–R5), 17 planted bugs caught, no product defects. R6 stays covered by `VF-REAUDIT.md`.
+- **Consequence:** `verify/` is tracked. `.100x/` stays local. Re-run `100x verify run` before a phase closes.

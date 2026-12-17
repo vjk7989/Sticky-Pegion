@@ -1,0 +1,6 @@
+[
+{"file":"webapp/channels/webpack.config.js","find":"'src', 'sp_icons', 'components'","replace":"'node_modules', '@mattermost', 'compass-icons', 'components'","why":"webpack alias back to compass"},
+{"file":"webapp/channels/jest.config.js","find":"src/sp_icons/components/$2","replace":"node_modules/@mattermost/compass-icons/components/$2","why":"jest alias back to compass"},
+{"file":"webapp/channels/src/sp_icons/icons.css","find":"@media (forced-colors: active)","replace":"@media (forced-colors: none)","why":"forced colours block lost"},
+{"file":"webapp/channels/src/sp_icons/icons.css","find":"@media print","replace":"@media screen","why":"print block lost"}
+]
