@@ -438,7 +438,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.8.13 | Marketplace description contrast (V3-6) | `[x]` | Haiku green: 968; todo: .item_error tint loses to row bg (pre-existing) |
 | 3b.8.14 | Docs title and breadcrumbs (V7-8/9) | `[x]` | Haiku green: 3746; todo: doc_editor status/muted opacity 0.7 |
 | 3b.8.15 | Other-month dates (V7-9) | `[x]` | Haiku green: 3746 |
-| 3b.8.16 | 32px controls: console + settings footer (V4-8) | `[ ]` | after 3b.8.6 |
+| 3b.8.16 | 32px controls: console + settings footer (V4-8) | `[x]` | Haiku green: 6220 + tsc clean; 1 fix round (link buttons excluded, dead indicator rule removed) |
 | 3b.8.17 | VE rendered email capture (Inbucket; defer if Docker fails) | `[ ]` | deferred: Docker daemon I/O error (os error 5) on `docker image ls`; nothing changed; re-run after a Docker Desktop restart |
 | 3b.8.R | Rebuild, recapture screens/3b8, probe, Opus re-audit | `[ ]` | after all |
 

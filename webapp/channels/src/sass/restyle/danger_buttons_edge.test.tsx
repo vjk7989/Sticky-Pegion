@@ -363,8 +363,8 @@ const bgOf = (sources: string[], el: Element) => winner(sources, el, ['backgroun
 describe('3b.8.6 AC1: the rule is appended to _buttons.scss', () => {
     const lines = buttonsScss.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n');
 
-    test('file is 486 lines', () => {
-        expect(lines).toHaveLength(486);
+    test('file is 493 lines', () => {
+        expect(lines).toHaveLength(493);
     });
 
     test('lines 478-486 are the blank line, comment and the ADR-068 block; line 477 closes the previous block', () => {

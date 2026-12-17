@@ -48,8 +48,9 @@ const moduleCss = MODULES.map((m) => ({file: `src/sass/${m}/_module.scss`, css: 
 const buttonsCss = compileScss(buttonsPath);
 const loginCss = compileScss(loginPath);
 const signupCss = compileScss(signupPath);
+const listTableCss = compileScss(path.join(componentsDir, 'admin_console', 'list_table', 'list_table.scss'));
 const genericModalCss = compileScss(genericModalScss);
-const SOURCE: Root = postcss.parse([bootstrapCss, ...moduleCss.map((m) => m.css), compassButtonCss, genericModalCss, loginCss, signupCss].join('\n'));
+const SOURCE: Root = postcss.parse([bootstrapCss, ...moduleCss.map((m) => m.css), compassButtonCss, genericModalCss, loginCss, signupCss, listTableCss].join('\n'));
 
 // ---- custom properties -----------------------------------------------------------------------------------
 
@@ -515,7 +516,8 @@ describe('3b.7.23 edge: GenericModal footer buttons', () => {
     test('no rule in generic_modal.scss or the sass modules sets height on Compass button classes globally', () => {
         const offenders: string[] = [];
         postcss.parse([genericModalCss, ...moduleCss.map((m) => m.css)].join('\n')).walkRules((r) => {
-            if (r.selectors.some((s) => (/_button(_|--)|button--size|\[class\*=["']?_button/).test(s))) {
+            // 3b.8.16: the two console/settings-footer scopes are deliberate 32px overrides
+            if (r.selectors.some((s) => (/_button(_|--)|button--size|\[class\*=["']?_button/).test(s)) && !r.selectors.every((s) => (/^:is\(\.admin-console, \.setting-list-item__buttons\) /).test(s.trim()))) {
                 r.each((d) => {
                     if (d.type === 'decl' && (/^(min-|max-)?height$|^padding(-top|-bottom)?$/).test(d.prop)) {
                         offenders.push(`${r.selector} { ${d.prop}: ${d.value} }`);
@@ -672,4 +674,107 @@ describe('3b.7.23 edge: no other .btn-based rule sets height to a literal 40px o
     for (const f of ALL_FINDINGS) {
         test.todo(`finding: ${f.file}: \`${f.selector} { height: ${f.value} }\``);
     }
+});
+
+// ---- 3b.8.16: console and settings-footer controls are 32px ----------------------------------------------
+
+describe('3b.8.16: compass medium buttons in the console and the settings footer are 32px', () => {
+    // eslint-disable-next-line react/no-children-prop
+    const compass = (props: Record<string, unknown> = {}) => React.createElement(Button, {emphasis: 'primary', type: 'button', children: 'Save', ...props});
+
+    function mount(wrapperClass: string | null, node = compass()): HTMLButtonElement {
+        document.body.className = 'app__body';
+        const inner = wrapperClass ? React.createElement('div', {className: wrapperClass}, node) : node;
+        const {container} = render(inner);
+        return container.querySelector('button') as HTMLButtonElement;
+    }
+
+    function box(b: Element): number {
+        const label = (b.querySelector('span[class*="button__label"]') ?? b) as Element;
+        return edge(b, 'padding', 'top') + edge(b, 'padding', 'bottom') + edge(b, 'border', 'top') + edge(b, 'border', 'bottom') + lineHeightOf(label);
+    }
+
+    test.each([
+        ['.admin-console', 'admin-console__wrapper admin-console'],
+        ['.setting-list-item__buttons', 'setting-list-item__buttons'],
+    ])('%s: height token 32 and padding + label line box = 32 (label stays centred)', (_n, cls) => {
+        const b = mount(cls);
+        expect(px(winner(b, ['height'])?.value ?? '0')).toBe(32);
+        expect(edge(b, 'padding', 'top')).toBe(6);
+        expect(edge(b, 'padding', 'bottom')).toBe(6);
+        expect(edge(b, 'padding', 'top')).toBe(edge(b, 'padding', 'bottom'));
+        expect(box(b)).toBe(32);
+    });
+
+    test('the settings footer tertiary (Cancel) button is 32px too', () => {
+        const b = mount('setting-list-item__buttons', compass({emphasis: 'tertiary'}));
+        expect(box(b)).toBe(32);
+    });
+
+    test.each([
+        ['auth page', 'login-body-card'],
+        ['composer', 'post-create__container'],
+        [null, 'app__content'],
+    ])('%s: a compass medium button outside the two containers keeps 40', (_n, cls) => {
+        const b = mount(cls);
+        const h = winner(b, ['height']);
+        expect(h === undefined || h.value === 'auto').toBe(true);
+        expect(box(b)).toBe(40);
+    });
+
+    test('a modal footer button stays 32 through its own rule', () => {
+        document.body.className = 'app__body';
+        const {container} = render(
+            React.createElement('div', {className: 'modal'},
+                React.createElement('div', {className: 'GenericModal GenericModal__compassDesign'},
+                    React.createElement('div', {className: 'modal-content'},
+                        React.createElement('div', {className: 'modal-footer'}, compass())))),
+        );
+        const b = container.querySelector('button') as HTMLButtonElement;
+        expect(winner(b, ['height'])?.selector).toContain('.modal-footer button');
+        expect(box(b)).toBe(32);
+    });
+
+    test.each([
+        ['.admin-console', 'admin-console'],
+        ['.setting-list-item__buttons', 'setting-list-item__buttons'],
+    ])('%s: a link-emphasis compass button stays inline (not matched by the 32px rule)', (_n, cls) => {
+        const b = mount(cls, compass({emphasis: 'link'}));
+        expect(winner(b, ['height'])?.selector ?? '').not.toContain('_button--size-medium_');
+        expect(winner(b, ['padding-top'])?.selector ?? '').not.toContain(cls);
+    });
+
+    test('compact compass buttons in the console are left alone', () => {
+        const b = mount('admin-console', compass({compact: true}));
+        expect(winner(b, ['height'])?.selector ?? '').not.toContain('admin-console');
+    });
+
+    test('the floating-label Input widget is not matched by the new rule', () => {
+        document.body.className = 'app__body';
+        document.body.innerHTML = '<div class="admin-console"><div class="Input_container"><fieldset class="Input_fieldset"><input class="Input form-control" id="i"/></fieldset></div></div>';
+        const i = document.getElementById('i') as HTMLElement;
+        expect(hits(i, ['height']).filter((h) => h.selector.includes('_button--size-medium_'))).toEqual([]);
+        expect(buttonsCss).toMatch(/\[class\*=["']?_button--size-medium_/);
+    });
+});
+
+describe('3b.8.16: rows-per-page react-select in the console list footer is 32px', () => {
+    function mountControl(): HTMLElement {
+        document.body.className = 'app__body';
+        document.body.innerHTML = '<div class="admin-console"><div class="adminConsoleListTabletOptionalFoot"><div class="adminConsoleListTablePageSize"><div class="react-select"><div class="react-select__control" id="c"><div class="react-select__value-container"></div><div class="react-select__indicators"><div class="react-select__indicator" id="ind"></div></div></div></div></div></div></div>';
+        return document.getElementById('c') as HTMLElement;
+    }
+
+    test('control min-height and height resolve to the 32 token', () => {
+        const c = mountControl();
+        expect(winner(c, ['height'])?.value).toBe('var(--sp-control-height-32)');
+        expect(winner(c, ['min-height'])?.value).toBe('var(--sp-control-height-32)');
+        expect(winner(c, ['height'])?.selector).toContain('adminConsoleListTablePageSize');
+    });
+
+    test('a react-select outside the page-size footer keeps 36', () => {
+        document.body.className = 'app__body';
+        document.body.innerHTML = '<div class="react-select"><div class="react-select__control" id="c"></div></div>';
+        expect(winner(document.getElementById('c') as HTMLElement, ['height'])?.value).toBe('36px');
+    });
 });

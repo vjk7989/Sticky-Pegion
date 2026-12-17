@@ -484,3 +484,10 @@ button {
         --button-fg: var(--sp-danger-text); // ADR-068
     }
 }
+
+// Compass medium buttons in the console and the settings Save/Cancel footer are 32px (6 + 20 line box + 6)
+:is(.admin-console, .setting-list-item__buttons) [class*='_button--size-medium_']:not([class*='_button--compact_']):not([class*='_button--emphasis-link_']) {
+    height: var(--sp-control-height-32);
+    padding-top: var(--sp-space-6);
+    padding-bottom: var(--sp-space-6);
+}

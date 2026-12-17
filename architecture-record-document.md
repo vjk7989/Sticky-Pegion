@@ -562,3 +562,32 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 ## ADR-072: Placeholder text reaches about 4.5:1 (2026-12-17, user)
 - **Status:** Accepted. Amends ADR-061.
 - **Decision (user, "Raise to ~4.5:1"):** `--sp-text-placeholder` alpha goes from 0.4 to about 0.67, enough to reach ≥4.5:1 on the light panel and on dark surfaces. Secondary stays 0.72, so placeholders remain slightly lighter than secondary text. Tertiary stays 0.5 for meta text only.
+
+## ADR-073: Compass buttons are recoloured through `--button-fg` (2026-12-17)
+- **Status:** Accepted. Extends ADR-067 and ADR-068.
+- **Context:** The compass button label span reads `color: var(--button-fg)`, so a `color` override on the button never reaches the label (3b.8.6).
+- **Decision:** Recolour compass buttons by setting `--button-fg`, scoped by `[class*='_button--…_']` prefix matches, because the hash suffix changes between builds. Unfilled destructive buttons get `--sp-danger-text` at (0,5,0), which beats compass rest rules whatever the load order. The rule excludes primary (filled), inverted and disabled buttons. A (0,7,0) rule covers compass's (0,4,0) dim hover, focus and active states.
+
+## ADR-074: ADR-067 guards cover rgb forms, platform and TSX (2026-12-17)
+- **Status:** Accepted. Extends ADR-067.
+- **Decision:** The guards `accent_text_guard` (scss, channels and platform) and `TSX_FILL_AS_TEXT` reject fill-blue used as text in these forms, in any case: `var(--button-bg|--sp-primary[, fallback])`, `functions.v(...)`, and `rgb[a](var(--button-bg-rgb)[, 1|1.0|100%])`. The TSX guard also rejects quoted `'var(--button-bg)'` inside `${}` interpolations. Alpha below 1, `background-*`, `border-*`, JSX `color=` props and comment lines are allowed.
+
+## ADR-075: Unlicensed upsell pages are not routable; licence page is legal-only (2026-12-17)
+- **Status:** Accepted. Extends ADR-069.
+- **Decision:**
+  - `AdminConsole.renderRoutes` skips any item whose `restrictedIndicator.shouldDisplay()` is true. This is the sidebar's rule, so a typed URL falls through to the first enabled page.
+  - Without a licence, the licence page shows only the left-panel legal notices, verbatim: no right panel, Compare Plans or EE Terms.
+  - The locked "Manage User Settings" button is removed.
+  - Renaming the legal notices would be new copy and needs the user.
+
+## ADR-076: Signed-out error page follows the OS theme (2026-12-17)
+- **Status:** Accepted.
+- **Decision:** `ErrorPageTheme` calls `useUserTheme` only from a signed-in child. A signed-out `/error` gets the same unthemed, OS-following Sticky Pigeon theme as login.
+
+## ADR-077: Control heights in the console and settings footer (2026-12-17)
+- **Status:** Accepted.
+- **Decision:** The following controls are 32px: compass medium buttons inside `.admin-console` and `.setting-list-item__buttons` (6 + 20 + 6), the console rows-per-page select, and modal footer buttons. These keep their own heights: the composer, auth pages, the floating-label `Input` and the workbench. Workbench control heights are deferred to their own pass (N14).
+
+## ADR-078: Workbench danger text uses `--sp-danger-text` (2026-12-17)
+- **Status:** Accepted. Extends ADR-068.
+- **Decision:** Workbench `style_tokens.errorText` is `var(--sp-danger-text)`. Custom themes fall back to `--error-text`.

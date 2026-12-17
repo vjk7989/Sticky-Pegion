@@ -275,6 +275,11 @@ table.adminConsoleListTable {
             min-width: 72px;
             margin: 0 6px;
 
+            .react-select__control {
+                height: var(--sp-control-height-32);
+                min-height: var(--sp-control-height-32);
+            }
+
             .react-select__value-container {
                 color: rgba(var(--sys-center-channel-color-rgb), 1);
             }
