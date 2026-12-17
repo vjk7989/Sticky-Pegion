@@ -1000,6 +1000,12 @@ describe('3b.4.37 cascade: rendered MarketplaceList item and tabs', () => {
         expect(win(MARKET_SHEETS, desc, ['font-weight'])).toBe('var(--sp-font-weight-400)');
     });
 
+    test('description: opacity 1 beats the shared .more-modal__description opacity (3b.8.13, ADR-061)', () => {
+        const desc = q(renderMarket(), 'p.more-modal__description');
+        expect(win(MARKET_SHEETS, desc, ['opacity'])).toBe('1');
+        expect(win(MARKET_SHEETS, desc, ['color'])).toBe('var(--sp-text-secondary)');
+    });
+
     test('tag (label with url): radius 4 on the .marketplace__tag link', () => {
         const tag = q(renderMarket(), 'a.marketplace__tag');
         expect(win(MARKET_SHEETS, tag, ['border-radius'])).toBe('var(--sp-radius-4)');
@@ -1286,6 +1292,13 @@ describe('3b.4.37 contrast', () => {
         const hover = over(text, textAlpha('--sp-hover'), popup);
         expect(contrast(over(text, textAlpha('--sp-text-caption'), card), card)).toBeGreaterThanOrEqual(4.5);
         expect(contrast(over(text, textAlpha('--sp-text-caption'), hover), hover)).toBeGreaterThanOrEqual(4.5);
+    });
+
+    test.each(BUILT_IN)('%s: marketplace description (secondary, opacity 1) is at least 4.5:1 on the card (3b.8.13)', (name, mode) => {
+        const text = hexRgb(Preferences.THEMES[name].centerChannelColor);
+        const popup = hexRgb(themeBlock(mode)['--sp-popup']);
+        const card = rgbaOver(themeBlock(mode)['--sp-card-bg'], popup);
+        expect(contrast(over(text, textAlpha('--sp-text-secondary'), card), card)).toBeGreaterThanOrEqual(4.5);
     });
 
     test.each(BUILT_IN)('%s: secondary, tertiary and the primary active tab (reported)', (name, mode) => {
