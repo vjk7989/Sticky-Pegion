@@ -39,7 +39,7 @@ Two trees are **out of scope** as hand-edit targets. Never name a path under eit
 an action:
 
 - `docs/api/reference/**` is generated from the OpenAPI spec at build time
-  (`docs-cd.yml` regenerates it from `api/v4/source/` and publishes to
+  (the docs build regenerates it from `api/v4/source/` and publishes to
   https://docs.mattermost.com). Changes under `api/v4/source/` are part of this pull
   request and publish with the site. Note them in `impacts` as already handled if you
   like, but the action is never "edit the generated page" — fix the OpenAPI source.

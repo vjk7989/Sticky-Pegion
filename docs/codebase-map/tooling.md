@@ -127,7 +127,7 @@ Fork column: OK = runs on a fork with no Mattermost secrets; FAIL/SKIP = needs s
 | `e2e-tests-check.yml`, `e2e-tests-status-wiring.yml`, `e2e-tests-verified-label.yml`, `e2e-tests-override-status.yml`, `e2e-tests-rerun.yml`, `e2e-tests-autofix-on-merge.yml` | PR gating, status and label wiring, reruns, Cursor autofix | Check and wiring run; verified-label and autofix need webhooks and are not useful on a fork |
 | `e2e-ci-cache-warm.yml`, `e2e-ci-cache-warm-cypress-deps.yml` | E2E dependency caches | OK |
 | `claude.yml` | Claude Code on comments | FAIL (ANTHROPIC_API_KEY) |
-| `docs-ci.yaml`, `docs-ime-render.yml`, `docs-editor-review-label.yml`, `docs-cd.yml` | Docs lint and build; docs deploy | CI OK; cd likely not useful |
+| `docs-ci.yaml`, `docs-ime-render.yml`, `docs-editor-review-label.yml` | Docs lint and build | CI OK |
 | `docs-preview*.yml`, `docs-preview-fork.yml` | PR docs preview on AWS | FAIL (AWS_DOCS_PR_PREVIEW_*) |
 | `docs-gap.yml`, `docs-review.yml`, `docs-writer-merged-pr.yml`, `docs-needed-reminder.yml` | AI docs gap, review and writer; reminders | FAIL/SKIP (ANTHROPIC_API_KEY, DOCS_AI_APP_PRIVATE_KEY; reminder is repo-guarded) |
 | `generate-changelog.yml` | Scheduled changelog generation | SKIP (repo guard; keys) |

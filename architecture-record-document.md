@@ -625,3 +625,37 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 - **Status:** Accepted (user request).
 - **Decision:** At the end of each phase or big task, one agent runs the 100x engineer skill (0.1.8, installed from the checksum-pinned release) to turn the phase requirements into invariants under `verify/`. Each check must fail on a planted bug. Findings are fixed through the normal GSD loop. It is not run for small changes. Phase 3b: 6/6 rows hold (R1–R5), 17 planted bugs caught, no product defects. R6 stays covered by `VF-REAUDIT.md`.
 - **Consequence:** `verify/` is tracked. `.100x/` stays local. Re-run `100x verify run` before a phase closes.
+
+## ADR-084: Phase 4 Stage 1 reconciliation (2026-12-17)
+- **Status:** Accepted.
+- **Decision:** The final Stage 1 plan is `docs/plans/phase-4-stage1.md`. It applies §10–§12 of `phase-4-independence.md`.
+  - P4.1.11 (submodule) moves to 4.4.1.
+  - P4.1.12 (E2E images) becomes P4.4.7.
+  - `docs-cd.yml`, which deploys to Mattermost's AWS, is deleted in Stage 1 rather than disabled. Disabling a workflow is server-side state that lives outside git.
+  - Server CI (DOCKERHUB) stays in P4.4.2. Until then, fork-verify on a `ci/**` branch is the server gate.
+
+## ADR-085: Licence files shipped and server binary name (user decisions, 2026-12-17)
+- **Status:** Accepted. Answers user questions Q1 and Q2.
+- **Q1:**
+  - Stop shipping `MIT-COMPILED-LICENSE.md`. That grant covers only Mattermost-built binaries.
+  - Ship `LICENSE.txt` and `NOTICE.txt` in the dist.
+  - The Team Edition licence panel reads: "Sticky Pigeon is licensed under AGPL v3.0 (server) and Apache 2.0 (webapp and admin tools). See LICENSE.txt and NOTICE.txt in your install directory."
+  - The root `LICENSE.txt` is unchanged. Task: P4.1.13b.
+- **Q2:**
+  - The server binary, dist directory and release tarball are named `sticky-pigeon` (`sticky-pigeon.exe` on Windows). The rename happens at package time, so `cmd/mattermost` is unchanged.
+  - `mmctl` keeps its name, because CI, E2E and the docs depend on it.
+  - The CLI help text says Sticky Pigeon. This supersedes the hand-off note to "keep Mattermost in CLI help". Tasks: P4.1.14a and P4.1.14b.
+
+## ADR-086: Push servers: the webapp offers Off and Custom only (2026-12-17)
+- **Status:** Accepted.
+- **Decision:**
+  - The System Console push dropdown offers Off and Custom for every licence. A stored MHPNS or MTPNS URL shows as Custom, with the URL kept.
+  - The server's MHPNS constants (`push_notification.go`) stay, as detection only: they clear MHPNS URLs. The 6.1 egress gate allowlists them.
+  - Mobile push is still deferred from v1 (D7).
+
+## ADR-087: Giphy uses the admin key only; the picker is off by default (2026-12-17)
+- **Status:** Accepted.
+- **Decision:**
+  - `getGiphySdkKey` returns the configured key in every environment, or `""` when none is set.
+  - The built-in Mattermost key, the test key constant and the `MM_GIPHY_SDK_KEY` LDFLAG are removed.
+  - `EnableGifPicker` defaults to false. An admin who adds their own key turns it on.

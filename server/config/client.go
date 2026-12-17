@@ -461,15 +461,9 @@ func GenerateLimitedClientConfig(c *model.Config, telemetryID string, license *m
 }
 
 func getGiphySdkKey(ss model.ServiceSettings) string {
-	if model.GetServiceEnvironment() == model.ServiceEnvironmentProduction {
-		if *ss.GiphySdkKey != "" {
-			return *ss.GiphySdkKey
-		}
-
-		return model.MattermostGiphySdkKey
-	} else if model.GetServiceEnvironment() == model.ServiceEnvironmentDev || model.GetServiceEnvironment() == model.ServiceEnvironmentTest {
-		return model.ServiceSettingsDefaultGiphySdkKeyTest
+	if ss.GiphySdkKey == nil {
+		return ""
 	}
 
-	return ""
+	return *ss.GiphySdkKey
 }

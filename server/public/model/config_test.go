@@ -5931,3 +5931,72 @@ func TestElasticsearchSettingsIsValid(t *testing.T) {
 		})
 	}
 }
+
+func TestServiceSettingsGiphyDefaults(t *testing.T) {
+	t.Run("EnableGifPicker nil defaults to false", func(t *testing.T) {
+		s := ServiceSettings{}
+		s.SetDefaults(false)
+		require.NotNil(t, s.EnableGifPicker)
+		assert.False(t, *s.EnableGifPicker)
+	})
+
+	t.Run("EnableGifPicker nil defaults to false on update", func(t *testing.T) {
+		s := ServiceSettings{}
+		s.SetDefaults(true)
+		require.NotNil(t, s.EnableGifPicker)
+		assert.False(t, *s.EnableGifPicker)
+	})
+
+	t.Run("EnableGifPicker explicit true is kept", func(t *testing.T) {
+		s := ServiceSettings{EnableGifPicker: NewPointer(true)}
+		s.SetDefaults(false)
+		assert.True(t, *s.EnableGifPicker)
+	})
+
+	t.Run("EnableGifPicker explicit false is kept", func(t *testing.T) {
+		s := ServiceSettings{EnableGifPicker: NewPointer(false)}
+		s.SetDefaults(false)
+		assert.False(t, *s.EnableGifPicker)
+	})
+
+	t.Run("full config defaults have the GIF picker off and no key", func(t *testing.T) {
+		c := Config{}
+		c.SetDefaults()
+		assert.False(t, *c.ServiceSettings.EnableGifPicker)
+		require.NotNil(t, c.ServiceSettings.GiphySdkKey)
+		assert.Equal(t, "", *c.ServiceSettings.GiphySdkKey)
+	})
+
+	t.Run("GiphySdkKey nil defaults to empty in every service environment", func(t *testing.T) {
+		for _, env := range []string{ServiceEnvironmentProduction, ServiceEnvironmentDev, ServiceEnvironmentTest, ""} {
+			t.Run("env="+env, func(t *testing.T) {
+				t.Setenv("MM_SERVICEENVIRONMENT", env)
+				s := ServiceSettings{}
+				s.SetDefaults(false)
+				require.NotNil(t, s.GiphySdkKey)
+				assert.Equal(t, "", *s.GiphySdkKey)
+			})
+		}
+	})
+
+	t.Run("configured GiphySdkKey is kept", func(t *testing.T) {
+		s := ServiceSettings{GiphySdkKey: NewPointer("admin-key")}
+		s.SetDefaults(false)
+		assert.Equal(t, "admin-key", *s.GiphySdkKey)
+	})
+
+	t.Run("Sanitize masks a set key", func(t *testing.T) {
+		c := Config{}
+		c.SetDefaults()
+		*c.ServiceSettings.GiphySdkKey = "admin-key"
+		c.Sanitize(nil, nil)
+		assert.Equal(t, FakeSetting, *c.ServiceSettings.GiphySdkKey)
+	})
+
+	t.Run("Sanitize leaves an unset key empty", func(t *testing.T) {
+		c := Config{}
+		c.SetDefaults()
+		c.Sanitize(nil, nil)
+		assert.Equal(t, "", *c.ServiceSettings.GiphySdkKey)
+	})
+}

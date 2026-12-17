@@ -22,16 +22,8 @@ const CHANNELS_SRC = path.join(WEBAPP, 'channels', 'src');
 const UTILS_CONSTANTS = path.join(CHANNELS_SRC, 'utils', 'constants');
 const REDUX_SRC = path.join(CHANNELS_SRC, 'packages', 'mattermost-redux');
 
-// Push proxy hosts are deliberately left untouched by the sweep.
-const ALLOWED_PUSH_HOSTS = [
-    'ap.push.mattermost.com',
-    'eu.push.mattermost.com',
-    'global.push.mattermost.com',
-    'hpns-de.mattermost.com',
-    'push-test.mattermost.com',
-    'push.mattermost.com',
-    'us.push.mattermost.com',
-];
+// The webapp no longer ships any Mattermost push proxy host.
+const ALLOWED_PUSH_HOSTS: string[] = [];
 
 const EXTS = /\.(tsx?|jsx?)$/;
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'lib', '__mocks__', 'tests', 'test', 'e2e']);
@@ -114,7 +106,7 @@ describe('AC1: PRODUCT_LINK_BASE and no mattermost.com URLs in webapp sources', 
         expect(read(`${UTILS_CONSTANTS}.tsx`)).toMatch(/^export const PRODUCT_LINK_BASE = 'https:\/\/stickypigeon\.example';$/m);
     });
 
-    test('no mattermost.com URL in code except the push/hpns hosts', () => {
+    test('no mattermost.com URL in code, including push/hpns hosts', () => {
         const offenders: string[] = [];
         const pushHosts = new Set<string>();
         const urlRe = /https?:\/\/((?:[A-Za-z0-9-]+\.)*mattermost\.com)(?![A-Za-z0-9-])/gi;
@@ -134,11 +126,8 @@ describe('AC1: PRODUCT_LINK_BASE and no mattermost.com URLs in webapp sources', 
         expect([...pushHosts].sort()).toEqual(ALLOWED_PUSH_HOSTS);
     });
 
-    test('push/hpns hosts in utils/constants are unchanged', () => {
-        const text = read(`${UTILS_CONSTANTS}.tsx`);
-        for (const host of ALLOWED_PUSH_HOSTS) {
-            expect(text).toContain(`'https://${host}'`);
-        }
+    test('utils/constants has no push/hpns hosts', () => {
+        expect(read(`${UTILS_CONSTANTS}.tsx`)).not.toMatch(/push(-test)?\.mattermost\.com|hpns-/);
     });
 
     test('no @mattermost.com email address in code; mailto uses @stickypigeon.example', () => {

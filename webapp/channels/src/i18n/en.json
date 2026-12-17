@@ -4791,10 +4791,6 @@
     "defaultMessage": "Server Username:",
     "description": "Field label on the Elasticsearch admin page for the server authentication username; ends with a colon."
   },
-  "admin.email.agreeHPNS": {
-    "defaultMessage": " I understand and accept the Mattermost Hosted Push Notification Service <linkTerms>Terms of Service</linkTerms> and <linkPrivacy>Privacy Policy</linkPrivacy>.",
-    "description": "Checkbox label on the Push Notification Server admin page accepting the hosted push service terms; <linkTerms></linkTerms> and <linkPrivacy></linkPrivacy> wrap the hyperlinked document names. Leading space is intentional."
-  },
   "admin.email.allowEmailSignInDescription": {
     "defaultMessage": "When true, Sticky Pigeon allows users to sign in using their email and password.",
     "description": "Admin console help text for the email sign-in toggle on the Authentication > Email page."
@@ -4823,22 +4819,6 @@
     "defaultMessage": "Learn more about compiling and deploying your own mobile apps from an <link>Enterprise App Store</link>.",
     "description": "Help text on the Push Notification Server admin page; <link></link> wraps the words for the Enterprise App Store documentation hyperlink."
   },
-  "admin.email.mhpns": {
-    "defaultMessage": "Use HPNS connection with uptime SLA to send notifications to iOS and Android apps",
-    "description": "Radio option on the Push Notification Server admin page; HPNS (Hosted Push Notification Service) and SLA are acronyms to keep."
-  },
-  "admin.email.mhpnsHelp": {
-    "defaultMessage": "Download <linkIOS>Sticky Pigeon iOS app</linkIOS> from iTunes. Download <linkAndroid>Sticky Pigeon Android app</linkAndroid> from Google Play. Learn more about the <linkHPNS>Mattermost Hosted Push Notification Service</linkHPNS>.",
-    "description": "Help text under the push notification server setting when using the licensed Mattermost Hosted Push Notification Service; <linkIOS>, <linkAndroid> and <linkHPNS> wrap link texts."
-  },
-  "admin.email.mtpns": {
-    "defaultMessage": "Use TPNS connection to send notifications to iOS and Android apps",
-    "description": "Radio option on the Push Notification Server admin page; TPNS (Test Push Notification Service) is an acronym to keep."
-  },
-  "admin.email.mtpnsHelp": {
-    "defaultMessage": "Download <linkIOS>Sticky Pigeon iOS app</linkIOS> from iTunes. Download <linkAndroid>Sticky Pigeon Android app</linkAndroid> from Google Play. Learn more about the <linkTPNS>Mattermost Test Push Notification Service</linkTPNS>.",
-    "description": "Help text under the push notification server setting when using the Mattermost Test Push Notification Service; <linkIOS>, <linkAndroid> and <linkTPNS> wrap link texts."
-  },
   "admin.email.pushOff": {
     "defaultMessage": "Do not send push notifications",
     "description": "Radio option on the Push Notification Server admin page that disables push notifications entirely."
@@ -4848,32 +4828,8 @@
     "description": "Help text under the push notification server setting when push notifications are disabled; <link> wraps 'documentation on push notifications'."
   },
   "admin.email.pushServerEx": {
-    "defaultMessage": "E.g.: \"https://push-test.mattermost.com\"",
+    "defaultMessage": "https://push.example.com",
     "description": "Placeholder in the Push Notification Server URL input showing an example URL."
-  },
-  "admin.email.pushServerLocationDE": {
-    "defaultMessage": "Germany",
-    "description": "Dropdown option for the push notification server location; country name (Germany)."
-  },
-  "admin.email.pushServerLocationGlobal": {
-    "defaultMessage": "Global",
-    "description": "Dropdown option for the push notification server location; means geo-balanced routing to the nearest server rather than a specific region."
-  },
-  "admin.email.pushServerLocationHelp": {
-    "defaultMessage": "Location of the push notification server. Global uses geobalancing to route requests to the nearest server for optimal performance.",
-    "description": "Admin console help text for the Push Notification Server location dropdown."
-  },
-  "admin.email.pushServerLocationJP": {
-    "defaultMessage": "Japan",
-    "description": "Dropdown option for the push notification server location; country name (Japan)."
-  },
-  "admin.email.pushServerLocationTitle": {
-    "defaultMessage": "Push Notification Server location:",
-    "description": "Dropdown setting name on the Push Notification Server admin page choosing the hosted server's region; ends with a colon."
-  },
-  "admin.email.pushServerLocationUS": {
-    "defaultMessage": "US",
-    "description": "Dropdown option for the push notification server location; country abbreviation (United States)."
   },
   "admin.email.pushServerTitle": {
     "defaultMessage": "Push Notification Server:",

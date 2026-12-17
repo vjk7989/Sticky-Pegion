@@ -340,7 +340,7 @@ func TestGetClientConfig(t *testing.T) {
 			nil,
 		},
 		{
-			"test key for GiphySdkKey",
+			"unset GiphySdkKey stays empty",
 			&model.Config{
 				ServiceSettings: model.ServiceSettings{
 					GiphySdkKey: new(""),
@@ -349,7 +349,21 @@ func TestGetClientConfig(t *testing.T) {
 			"",
 			nil,
 			map[string]string{
-				"GiphySdkKey": model.ServiceSettingsDefaultGiphySdkKeyTest,
+				"GiphySdkKey": "",
+			},
+			nil,
+		},
+		{
+			"configured GiphySdkKey is returned",
+			&model.Config{
+				ServiceSettings: model.ServiceSettings{
+					GiphySdkKey: new("admin-key"),
+				},
+			},
+			"",
+			nil,
+			map[string]string{
+				"GiphySdkKey": "admin-key",
 			},
 			nil,
 		},
@@ -967,6 +981,57 @@ func TestGetLimitedClientConfig(t *testing.T) {
 			for _, unexpectedField := range testCase.unexpectedFields {
 				assert.NotContains(t, configMap, unexpectedField)
 			}
+		})
+	}
+}
+
+func TestGetGiphySdkKey(t *testing.T) {
+	envs := []string{
+		model.ServiceEnvironmentProduction,
+		model.ServiceEnvironmentDev,
+		model.ServiceEnvironmentTest,
+		"", // unset: build default
+	}
+
+	for _, env := range envs {
+		t.Run("env="+env, func(t *testing.T) {
+			t.Setenv("MM_SERVICEENVIRONMENT", env)
+
+			t.Run("nil key returns empty", func(t *testing.T) {
+				assert.Equal(t, "", getGiphySdkKey(model.ServiceSettings{}))
+			})
+
+			t.Run("empty key returns empty, no built-in key", func(t *testing.T) {
+				assert.Equal(t, "", getGiphySdkKey(model.ServiceSettings{GiphySdkKey: model.NewPointer("")}))
+			})
+
+			t.Run("configured key is returned as is", func(t *testing.T) {
+				assert.Equal(t, "admin-key", getGiphySdkKey(model.ServiceSettings{GiphySdkKey: model.NewPointer("admin-key")}))
+			})
+
+			t.Run("client config of a default config has an empty key and the GIF picker off", func(t *testing.T) {
+				cfg := &model.Config{}
+				cfg.SetDefaults()
+
+				props := GenerateClientConfig(cfg, "", nil)
+
+				key, ok := props["GiphySdkKey"]
+				assert.True(t, ok, "GiphySdkKey must be present in the client config")
+				assert.Equal(t, "", key)
+				assert.Equal(t, "false", props["EnableGifPicker"])
+			})
+
+			t.Run("client config carries a configured key", func(t *testing.T) {
+				cfg := &model.Config{}
+				cfg.SetDefaults()
+				*cfg.ServiceSettings.GiphySdkKey = "admin-key"
+				*cfg.ServiceSettings.EnableGifPicker = true
+
+				props := GenerateClientConfig(cfg, "", nil)
+
+				assert.Equal(t, "admin-key", props["GiphySdkKey"])
+				assert.Equal(t, "true", props["EnableGifPicker"])
+			})
 		})
 	}
 }

@@ -142,7 +142,6 @@ const (
 	ServiceSettingsDefaultMaxLoginAttempts       = 10
 	ServiceSettingsDefaultAllowCorsFrom          = ""
 	ServiceSettingsDefaultListenAndAddress       = ":8065"
-	ServiceSettingsDefaultGiphySdkKeyTest        = "s0glxvzVg9azvPipKxcPLpXV0q1x1fVP"
 	ServiceSettingsDefaultDeveloperFlags         = ""
 	ServiceSettingsDefaultUniqueReactionsPerPost = 50
 	ServiceSettingsDefaultMaxURLLength           = 2048
@@ -540,8 +539,6 @@ type ServiceSettings struct {
 	DeleteAccountLink                                 *string `access:"site_users_and_teams,write_restrictable,cloud_restrictable"`
 }
 
-var MattermostGiphySdkKey string
-
 func (s *ServiceSettings) CompressResponses() bool {
 	return *s.WebserverMode == "gzip"
 }
@@ -915,7 +912,7 @@ func (s *ServiceSettings) SetDefaults(isUpdate bool) {
 	}
 
 	if s.EnableGifPicker == nil {
-		s.EnableGifPicker = new(true)
+		s.EnableGifPicker = new(false)
 	}
 
 	if s.GiphySdkKey == nil || *s.GiphySdkKey == "" {
