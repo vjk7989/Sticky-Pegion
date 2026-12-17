@@ -78,16 +78,3 @@ export const getShowManageUserSettings = createSelector(
         return hasWriteUserManagementPermission && isEnterprise;
     },
 );
-
-export const getShowLockedManageUserSettings = createSelector(
-    'showLockedManageUserSettings',
-    getLicense,
-    (state) => state,
-    (license, state) => {
-        const hasWriteUserManagementPermission = haveISystemPermission(state, {permission: Permissions.SYSCONSOLE_WRITE_USERMANAGEMENT_USERS});
-
-        const isEnterprise = isEnterpriseLicense(license);
-
-        return hasWriteUserManagementPermission && !isEnterprise;
-    },
-);

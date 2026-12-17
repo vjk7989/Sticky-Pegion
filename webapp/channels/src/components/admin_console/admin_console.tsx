@@ -157,6 +157,11 @@ const AdminConsole = (props: Props) => {
                 }
             }
 
+            // Unlicensed upsell pages are not routable, same rule as the sidebar.
+            if (item.restrictedIndicator?.shouldDisplay()) {
+                return false;
+            }
+
             let isItemDisabled: boolean;
 
             if (typeof item.isDisabled === 'function') {

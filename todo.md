@@ -432,8 +432,8 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.8.7 | Input widget error text + focus label (N4, N7) | `[ ]` | after 3b.8.5 |
 | 3b.8.8 | Workbench danger token (N4) | `[x]` | Haiku green: 3621 (month_grid excluded: in-flight 3b.8.15); custom themes delegate to --error-text (by design) |
 | 3b.8.9 | Licence page: drop the upsell (N3) | `[x]` | Haiku green: 306 jest; tsc clean on re-run (first run hit a stash race); todo: renewLicenseCard unguarded by enterpriseReady (license_settings.tsx:276, unreachable on TE) |
-| 3b.8.10 | No route for unlicensed discovery pages (V4-6) | `[ ]` | after 3b.8.9 |
-| 3b.8.11 | Remove locked Manage User Settings (V4-6) | `[ ]` | after 3b.8.10 |
+| 3b.8.10 | No route for unlicensed discovery pages (V4-6) | `[x]` | Haiku green: 1184; todo: all-blocked definition loops the Redirect (pre-existing), shouldDisplay throw unguarded at admin_console.tsx:161 |
+| 3b.8.11 | Remove locked Manage User Settings (V4-6) | `[x]` | Haiku green: 1184 |
 | 3b.8.12 | Error page follows theme logged out (N2) | `[x]` | Haiku green: 254 |
 | 3b.8.13 | Marketplace description contrast (V3-6) | `[x]` | Haiku green: 968; todo: .item_error tint loses to row bg (pre-existing) |
 | 3b.8.14 | Docs title and breadcrumbs (V7-8/9) | `[x]` | Haiku green: 3746; todo: doc_editor status/muted opacity 0.7 |

@@ -17,7 +17,7 @@ import {getCurrentUserId} from 'mattermost-redux/selectors/entities/users';
 
 import {setNavigationBlocked} from 'actions/admin_actions';
 import {openModal} from 'actions/views/modals';
-import {getShowLockedManageUserSettings, getShowManageUserSettings} from 'selectors/admin_console';
+import {getShowManageUserSettings} from 'selectors/admin_console';
 
 import {isEnterpriseLicense} from 'utils/license_utils';
 
@@ -30,7 +30,6 @@ function mapStateToProps(state: GlobalState) {
     const customProfileAttributeFields = customProfileAttributeEnabled ? getCustomProfileAttributes(state) : [];
 
     const showManageUserSettings = getShowManageUserSettings(state);
-    const showLockedManageUserSettings = getShowLockedManageUserSettings(state);
 
     return {
         currentUserId: getCurrentUserId(state),
@@ -41,7 +40,6 @@ function mapStateToProps(state: GlobalState) {
         customProfileAttributeFields,
         canEditAdminManaged: haveISystemPermission(state, {permission: Permissions.MANAGE_SYSTEM}),
         showManageUserSettings,
-        showLockedManageUserSettings,
     };
 }
 

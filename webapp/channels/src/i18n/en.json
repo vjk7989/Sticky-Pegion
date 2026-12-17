@@ -17803,10 +17803,6 @@
     "defaultMessage": "You are about to access {userDisplayName}'s account settings. Any modifications you make will take effect immediately in their account. {userDisplayName} retains the ability to view and modify these settings at any time.<br></br><br></br> Are you sure you want to proceed with managing {userDisplayName}'s settings?",
     "description": "Body of the confirmation modal shown before an admin opens another user's settings; {userDisplayName} is that user's display name; <br></br> tags produce line breaks."
   },
-  "admin.user_item.manageSettings.disabled_tooltip": {
-    "defaultMessage": "Please upgrade to Enterprise to manage user settings",
-    "description": "Tooltip on the disabled 'Manage user settings' menu item when the server lacks an Enterprise license; 'Enterprise' is a Mattermost plan name."
-  },
   "admin.user_item.manageTeams": {
     "defaultMessage": "Manage Teams",
     "description": "Title of the Manage Teams modal, opened by admins to manage which teams a user belongs to and their role in each."
@@ -25018,10 +25014,6 @@
   "generic.done": {
     "defaultMessage": "Done",
     "description": "Button closing the in-product notices modal on its last page."
-  },
-  "generic.enterprise_feature": {
-    "defaultMessage": "Enterprise Feature",
-    "description": "Tooltip title shown over buttons for features locked behind an Enterprise license (e.g. the disabled Manage User Settings button)."
   },
   "generic.more_attributes": {
     "defaultMessage": "{count, plural, one {# more attribute} other {# more attributes}}",

@@ -43,7 +43,6 @@ describe('SystemUserDetail', () => {
     const defaultProps: Props = {
         currentUserId: 'current_user_id',
         showManageUserSettings: false,
-        showLockedManageUserSettings: false,
         mfaEnabled: false,
         maxFileSize: 1024 * 1024,
         ldapPictureAttributeSet: false,
@@ -100,6 +99,32 @@ describe('SystemUserDetail', () => {
 
         const activateButton = container.querySelector('button[disabled]');
         expect(activateButton).toHaveTextContent('Deactivate (Managed By LDAP)');
+    });
+
+    test('should not render a locked Manage User Settings button or key icon when unlicensed', async () => {
+        const {container} = renderWithContext(<SystemUserDetail {...defaultProps}/>);
+
+        await waitForLoadingToFinish();
+
+        expect(screen.queryByText('Manage User Settings')).not.toBeInTheDocument();
+        expect(container.querySelector('.manageUserSettingsBtn')).not.toBeInTheDocument();
+        expect(container.querySelector('.icon-key-variant')).not.toBeInTheDocument();
+    });
+
+    test('should render the Manage User Settings button when showManageUserSettings is true', async () => {
+        const {container} = renderWithContext(
+            <SystemUserDetail
+                {...defaultProps}
+                showManageUserSettings={true}
+            />,
+        );
+
+        await waitForLoadingToFinish();
+
+        const button = container.querySelector('#manageUserSettingsBtn');
+        expect(button).toBeInTheDocument();
+        expect(button).toHaveTextContent('Manage User Settings');
+        expect(button).not.toBeDisabled();
     });
 
     test('should not fetch CPA data if disabled', async () => {

@@ -10,9 +10,7 @@ import type {IntlShape} from 'react-intl';
 import {FormattedMessage, defineMessage, useIntl} from 'react-intl';
 import type {RouteComponentProps} from 'react-router-dom';
 
-import {KeyVariantIcon} from '@mattermost/compass-icons/components';
 import {Button} from '@mattermost/compass-ui/components/button';
-import {Icon} from '@mattermost/compass-ui/components/icon';
 import {WithTooltip} from '@mattermost/shared/components/tooltip';
 import type {ServerError} from '@mattermost/types/errors';
 import {valueRefersToOptions} from '@mattermost/types/properties';
@@ -1532,32 +1530,6 @@ export class SystemUserDetail extends PureComponent<Props, State> {
                                                 defaultMessage='Manage User Settings'
                                             />
                                         </Button>
-                                    }
-
-                                    {
-                                        this.props.showLockedManageUserSettings &&
-                                        <WithTooltip
-                                            title={defineMessage({
-                                                id: 'generic.enterprise_feature',
-                                                defaultMessage: 'Enterprise Feature',
-                                            })}
-                                            hint={defineMessage({
-                                                id: 'admin.user_item.manageSettings.disabled_tooltip',
-                                                defaultMessage: 'Please upgrade to Enterprise to manage user settings',
-                                            })}
-                                        >
-                                            <Button
-                                                emphasis='tertiary'
-                                                className='manageUserSettingsBtn disabled'
-                                                disabled={true}
-                                                leadingIcon={<Icon glyph={<KeyVariantIcon/>}/>}
-                                            >
-                                                <FormattedMessage
-                                                    id='admin.user_item.manageSettings'
-                                                    defaultMessage='Manage User Settings'
-                                                />
-                                            </Button>
-                                        </WithTooltip>
                                     }
                                 </>
                             }
