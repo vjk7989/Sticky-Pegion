@@ -298,7 +298,7 @@ describe('3b.3.7 changeCss guard in a real DOM', () => {
 
 describe('3b.3.7 post_priority_picker_item styled icons use color', () => {
     const icons: Array<[string, React.ComponentType<any>, string]> = [
-        ['StyledCheckIcon', StyledCheckIcon, 'var(--button-bg)'],
+        ['StyledCheckIcon', StyledCheckIcon, 'var(--sp-link)'],
         ['UrgentIcon', UrgentIcon, 'rgb(var(--semantic-color-danger))'],
         ['ImportantIcon', ImportantIcon, 'rgb(var(--semantic-color-info))'],
         ['StandardIcon', StandardIcon, 'rgba(var(--center-channel-color-rgb), 0.75)'],

@@ -207,14 +207,14 @@ describe('ProductRail as an icon app-bar', () => {
             expect(finalValue('.ProductRail__item:hover .ProductRail__icon', 'background')).toBe('var(--sp-nav-hover)');
         });
 
-        test('should tint the active tile with the nav selected token and color its icon primary', () => {
+        test('should tint the active tile with the nav selected token and color its icon with the text-safe accent', () => {
             expect(finalValue('.ProductRail__item--active .ProductRail__icon', 'background')).toBe('var(--sp-nav-selected)');
             expect(finalValue('.ProductRail__item--active:hover .ProductRail__icon', 'background')).toBe('var(--sp-nav-selected)');
 
-            // Two rules set the active item's color; the later one must be the primary token.
-            expect(finalValue('.app__body .ProductRail__item--active', 'color')).toBe('var(--sp-primary)');
-            expect(finalValue('.app__body .ProductRail__item--active:hover', 'color')).toBe('var(--sp-primary)');
-            expect(finalValue('.app__body .ProductRail__item--active:focus', 'color')).toBe('var(--sp-primary)');
+            // Two rules set the active item's color; the later one must be the text-safe accent token (--sp-link).
+            expect(finalValue('.app__body .ProductRail__item--active', 'color')).toBe('var(--sp-link)');
+            expect(finalValue('.app__body .ProductRail__item--active:hover', 'color')).toBe('var(--sp-link)');
+            expect(finalValue('.app__body .ProductRail__item--active:focus', 'color')).toBe('var(--sp-link)');
         });
 
         test('should keep no label rules', () => {

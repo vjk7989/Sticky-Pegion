@@ -442,6 +442,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.8.17 | VE rendered email capture (Inbucket; defer if Docker fails) | `[ ]` | deferred: Docker daemon I/O error (os error 5) on `docker image ls`; nothing changed; re-run after a Docker Desktop restart |
 | 3b.8.18 | "Find channel" light contrast 3.87 → ~4.8 (V1-5, ADR-072) | `[x]` | Haiku green: 6222 (src/sass 84 suites) + eslint + stylelint + tsc clean |
 | 3b.8.19 | Sidebar filter button 0.64 → 0.72 and fix the `.SidebarFilters_filterButtontton` selector typo (ADR-081) | `[ ]` | P2 follow-up, deferred |
+| 3b.8.20 | Web App CI red: 2 stale accent pins outside src/sass (product_rail_huly, change_css_fill_edge) | `[x]` | Haiku green: 181 (product_rail + change_css_fill_edge) + eslint + tsc; CI re-check after push |
 | 3b.8.R | Rebuild, recapture screens/3b8, probe, Opus re-audit | `[x]` | Haiku accepted: screens/3b8 (162 + recaptures), VF-REAUDIT.md 0 P0/P1 NOT FIXED; ADR-079/080/081; V1-5 by jsdom tests |
 
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
