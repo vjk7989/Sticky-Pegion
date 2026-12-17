@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.1 waves 2–4 | P4.1.2 · P4.1.15 (wave 1) | — | — | Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.1 waves 3–4 | — | P4.1.10 (fork-verify ci/p4-1-wave2) | — | P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -468,14 +468,14 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 ### 4.1 Stage 1: cut runtime service dependencies (plan docs/plans/phase-4-stage1.md) `[.]`
 | ID | Task | Status | Note |
 |---|---|---|---|
-| P4.1.15 | Delete docs-cd workflow (Mattermost AWS) | `[.]` | dev done; verify grep OK (no unit tests: file deletion) |
-| P4.1.2 | No prepackaged plugin downloads (Makefile, release.mk, gpg key) | `[.]` | dev done; tests written (`check_no_prepackaged_plugins.sh`, 8 dry runs); Haiku running |
-| P4.1.4 | Giphy admin key only, picker off by default | `[.]` | dev done; tests written (model + config; config runs in CI fork-verify); e2e key literals → P4.4.7; Haiku running |
-| P4.1.3 | Webapp push settings: Off and Custom only | `[.]` | dev done; tests written (`push_settings.test.tsx`, 40); Haiku running |
-| P4.1.7 | Inline mmctl compliance-export constants | `[ ]` | wave 2 |
-| P4.1.10 | Delete server/enterprise; no sourceavailable default | `[ ]` | wave 2 |
-| P4.1.6 | Remove cloud preview chain | `[ ]` | wave 2 |
-| P4.1.13a | AGPL §13 source link in About | `[ ]` | wave 2 |
+| P4.1.15 | Delete docs-cd workflow (Mattermost AWS) | `[x]` | green: Haiku run + fork-verify ci/p4-1-wave1 (Fork verify, Workbench verify) + master Web App CI and Docs CI on 67fd486e |
+| P4.1.2 | No prepackaged plugin downloads (Makefile, release.mk, gpg key) | `[x]` | green: Haiku run + fork-verify ci/p4-1-wave1 (Fork verify, Workbench verify) + master Web App CI and Docs CI on 67fd486e |
+| P4.1.4 | Giphy admin key only, picker off by default | `[x]` | green: Haiku run + fork-verify ci/p4-1-wave1 (Fork verify, Workbench verify) + master Web App CI and Docs CI on 67fd486e; e2e key literals → P4.4.7 |
+| P4.1.3 | Webapp push settings: Off and Custom only | `[x]` | green: Haiku run + fork-verify ci/p4-1-wave1 (Fork verify, Workbench verify) + master Web App CI and Docs CI on 67fd486e |
+| P4.1.7 | Inline mmctl compliance-export constants | `[x]` | green: Haiku vet x3, 2 plain + 54 unit-suite tests (Windows-only download cleanup fail is pre-existing), go list no enterprise, build ok; CI with wave 2 push |
+| P4.1.10 | Delete server/enterprise; no sourceavailable default | `[.]` | Haiku local gate green (7/7); fork-verify on ci branch pending |
+| P4.1.6 | Remove cloud preview chain | `[x]` | green: Haiku 114 suites/1611 tests + src/sass 6222 + eslint 0 err + tsc 0 + i18n extract diff empty; CI with wave 2 push |
+| P4.1.13a | AGPL §13 source link in About | `[x]` | green: Haiku jest 3 suites + eslint 0 err + tsc 0 + i18n diff empty; CI with wave 2 push |
 | P4.1.1c | Delete dead dev scripts (local-test-env, diff-config) | `[ ]` | wave 3 |
 | P4.1.14a | Artifact names sticky-pigeon (mmctl kept) | `[ ]` | wave 3 |
 | P4.1.5 | Release + loadtest URLs to stickypigeon | `[ ]` | wave 3 |

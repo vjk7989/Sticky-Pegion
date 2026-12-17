@@ -93,11 +93,6 @@ ifneq ($(wildcard channels/imports/imports.go),)
 	IGNORE := $(shell rm -f channels/imports/imports.go)
 endif
 
-# Source available, already included with enterprise but also available during development.
-ifeq ($(BUILD_NUMBER),dev)
-	BUILD_TAGS += sourceavailable
-endif
-
 # Webapp
 BUILD_WEBAPP_DIR ?= ../webapp
 
@@ -509,10 +504,8 @@ test-compile: setup-go-work gotestsum ## Compile tests.
 
 .PHONY: modules-tidy
 modules-tidy: setup-go-work ## Tidy Go modules
-	mv enterprise/external_imports.go enterprise/external_imports.go.orig
 	-$(GO) mod tidy
 	-cd public && $(GO) mod tidy
-	mv enterprise/external_imports.go.orig enterprise/external_imports.go
 
 .PHONY: test-server-pre
 test-server-pre: check-prereqs-enterprise start-docker gotestsum golang-versions ## Runs tests.
@@ -563,26 +556,6 @@ test-server-ee: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
 test-server-ee: check-prereqs-enterprise start-docker gotestsum ## Runs EE tests.
 	@echo Running only EE tests
 	$(GOBIN)/gotestsum --packages="$(EE_PACKAGES)" -- $(GOFLAGS) -timeout=20m
-
-ES_PACKAGES=$(shell $(GO) list ./enterprise/elasticsearch/...)
-
-.PHONY: test-server-elasticsearch
-test-server-elasticsearch: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
-test-server-elasticsearch: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
-test-server-elasticsearch: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
-test-server-elasticsearch: check-prereqs-enterprise start-docker gotestsum ## Runs Elasticsearch tests.
-	@echo Running only Elasticsearch tests
-	$(GOBIN)/gotestsum --rerun-fails=3 --packages="$(ES_PACKAGES)" -- $(GOFLAGS) -timeout=20m
-
-OS_PACKAGES=$(shell $(GO) list ./enterprise/elasticsearch/opensearch/...)
-
-.PHONY: test-server-opensearch
-test-server-opensearch: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
-test-server-opensearch: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
-test-server-opensearch: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
-test-server-opensearch: check-prereqs-enterprise start-docker gotestsum ## Runs OpenSearch tests.
-	@echo Running only OpenSearch tests
-	$(GOBIN)/gotestsum --rerun-fails=3 --packages="$(OS_PACKAGES)" -- $(GOFLAGS) -timeout=20m
 
 .PHONY: test-server-quick
 test-server-quick: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
@@ -941,20 +914,11 @@ setup-mac: ## Adds macOS hosts entries for Docker.
 update-dependencies: ## Uses go get -u to update all the dependencies while holding back any that require it.
 	@echo Updating Dependencies
 
-ifeq ($(BUILD_ENTERPRISE_READY),true)
-	@echo Enterprise repository detected, temporarily removing external_imports.go
-	mv enterprise/external_imports.go enterprise/external_imports.go.orig
-endif
-
 	# Update all dependencies (does not update across major versions)
 	$(GO) get -u ./...
 
 	# Tidy up
 	$(GO) mod tidy
-
-ifeq ($(BUILD_ENTERPRISE_READY),true)
-	mv enterprise/external_imports.go.orig enterprise/external_imports.go
-endif
 
 .PHONY: install-govet
 install-govet:

@@ -659,3 +659,25 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - `getGiphySdkKey` returns the configured key in every environment, or `""` when none is set.
   - The built-in Mattermost key, the test key constant and the `MM_GIPHY_SDK_KEY` LDFLAG are removed.
   - `EnableGifPicker` defaults to false. An admin who adds their own key turns it on.
+
+## ADR-088: In-tree server/enterprise deleted; no sourceavailable dev default (2026-12-17)
+- **Status:** Accepted. Task: P4.1.10 (with P4.1.7 first).
+- **Decision:**
+  - `server/enterprise` (76 files, Mattermost Source Available licence), the root `LICENSE.enterprise`, `cmd/mmctl/commands/enterprise.go` (enterprise-tag dep pins only) and `channels/app/metrics_test.go` are deleted.
+  - mmctl keeps the 8 compliance-export job-data keys as local constants (P4.1.7), so nothing in the server module imports `server/v8/enterprise` under any tag set.
+  - Dev builds no longer add the `sourceavailable` tag.
+  - The Elasticsearch/OpenSearch make targets and their two `server-ci.yml` jobs are removed: they only tested the deleted in-tree code.
+  - The Makefile hooks for the separate private repo (`BUILD_ENTERPRISE_DIR`, `test-server-ee`) stay; they do nothing without `../../enterprise`.
+  - No `go mod tidy` / `make modules-tidy` (the deleted code was in the same module).
+- **Guard:** `server/build/check_no_enterprise.sh` (9 checks, 12 planted bugs caught).
+
+## ADR-089: Deletions and generated files are exempt from the 5-file sub-task limit (2026-12-17)
+- **Status:** Accepted.
+- **Decision:** The ≤5-file rule counts hand-edited files. Whole-file deletions (e.g. 76 files in P4.1.10, 10 in P4.1.6) and regenerated outputs (goldens, generated docs) do not count, as long as the sub-task keeps one AC set and one verify command.
+
+## ADR-090: AGPL §13 source offer in the About dialog (2026-12-17)
+- **Status:** Accepted. Task: P4.1.13a.
+- **Decision:**
+  - The non-cloud About dialog shows a "Source code" link (`about.sourceCode`) to `https://github.com/stickypigeon/sticky-pigeon/tree/<BuildHash>`, or to the repo root when BuildHash is empty, missing, `dev` or `none` (exact match, not trimmed; BuildHash is build-set).
+  - The URL is a constant in `about_build_modal.tsx` (no config option, YAGNI). It names the org repo ahead of the org push (ADR-058 gate); the link resolves once the repo is published.
+  - ExternalLink adds no UTM params for github.com; it opens with `noopener noreferrer`.

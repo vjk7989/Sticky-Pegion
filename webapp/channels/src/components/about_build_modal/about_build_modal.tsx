@@ -20,6 +20,9 @@ import {getSkuDisplayName} from 'utils/subscription';
 
 import AboutBuildModalCloud from './about_build_modal_cloud/about_build_modal_cloud';
 
+const SOURCE_REPO_URL = 'https://github.com/stickypigeon/sticky-pigeon';
+const UNPINNED_BUILD_HASHES = ['', 'dev', 'none'];
+
 type SocketStatus = {
     connected: boolean;
     serverHostname: string | undefined;
@@ -419,6 +422,17 @@ export default function AboutBuildModal(props: Props) {
                                 ),
                             }}
                         />
+                    </p>
+                    <p>
+                        <ExternalLink
+                            location='about_build_modal'
+                            href={UNPINNED_BUILD_HASHES.includes(config.BuildHash ?? '') ? SOURCE_REPO_URL : `${SOURCE_REPO_URL}/tree/${config.BuildHash}`}
+                        >
+                            <FormattedMessage
+                                id='about.sourceCode'
+                                defaultMessage='Source code'
+                            />
+                        </ExternalLink>
                     </p>
                 </div>
                 <div className='about-modal__hash'>

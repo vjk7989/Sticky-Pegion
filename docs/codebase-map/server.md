@@ -32,7 +32,6 @@ Typical flow: gorilla/mux route (api4 `Init*`) -> wrapper builds `web.Context` (
 | `platform/` | Shared services and infrastructure (cache, filestore, mail, telemetry...) |
 | `public/` | Separate module: shared models, plugin API, plugin client lib (importable by plugins) |
 | `einterfaces/` | Interfaces for enterprise-only features; OSS has nil/stub impls |
-| `enterprise/` | Import hooks/placeholders for the private enterprise repo (`external_imports.go`, `local_imports.go`; elasticsearch, message_export, metrics dirs) |
 | `config/` | Config store (file/database backends), env overrides, client-config generation (`client.go`), emitter, diff |
 | `i18n/` | Server translation catalogs (`en.json` is edited by hand; other locales by translation run or branding scripts) |
 | `templates/` | Email/HTML templates (mjml compiled by `make build-templates`) |
@@ -139,7 +138,7 @@ Typical flow: gorilla/mux route (api4 `Init*`) -> wrapper builds `web.Context` (
 ## 5. Build/test commands (all present in server/Makefile)
 - Run: `make run-server` (deps: setup-go-work, start-docker, client), `make run` (server + webapp), `make stop-server`, `make run-cli`, `make run-job-server`, `make run-node`.
 - Env: `make setup-go-work`, `make start-docker` / `update-docker` / `stop-docker`.
-- Tests: `make test-server`, `test-server-quick` (-short), `test-server-race`, `test-server-ee`, `test-server-elasticsearch`, `test-server-opensearch`, `test-compile`. Single package: `go test ./channels/api4 -run TestName` (needs docker DB).
+- Tests: `make test-server`, `test-server-quick` (-short), `test-server-race`, `test-server-ee`, `test-compile`. Single package: `go test ./channels/api4 -run TestName` (needs docker DB).
 - Lint: `make check-style` (plugin-checker, vet, golangci-lint, check-go-fix), `make vet`, `make golangci-lint`, `make vet-api`.
 - Generated: `make generated` (all), `make layers` (store-layers + pluginapi), `make store-layers`, `make pluginapi`, `make mocks` (store-mocks, filestore-, ldap-, plugin-, einterfaces-, searchengine-, sharedchannel-, misc-, email-, platform-, mmctl-, cache-mocks), `make gen-serialized`, `make migrations-extract`, `make build-templates`, `make default-roles-permissions`, `make default-feature-flags`.
 - Other: `make modules-tidy` (never raw `go mod tidy`), `make i18n-verify`, `make new-migration name=...`.

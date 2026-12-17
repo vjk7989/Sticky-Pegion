@@ -7,7 +7,6 @@ import type {ClientLicense, ClientConfig} from '@mattermost/types/config';
 
 import withGetCloudSubscription from 'components/common/hocs/cloud/with_get_cloud_subscription';
 
-import CloudPreviewAnnouncementBar from './cloud_preview_announcement_bar';
 import CloudTrialAnnouncementBar from './cloud_trial_announcement_bar';
 import ConfigurationAnnouncementBar from './configuration_bar';
 import AnnouncementBar from './default_announcement_bar';
@@ -64,13 +63,9 @@ class AnnouncementBarController extends React.PureComponent<Props> {
         }
 
         let cloudTrialAnnouncementBar = null;
-        let cloudPreviewAnnouncementBar = null;
         if (this.props.license?.Cloud === 'true') {
             cloudTrialAnnouncementBar = (
                 <CloudTrialAnnouncementBar/>
-            );
-            cloudPreviewAnnouncementBar = (
-                <CloudPreviewAnnouncementBar/>
             );
         }
 
@@ -103,7 +98,6 @@ class AnnouncementBarController extends React.PureComponent<Props> {
                     userIsAdmin={this.props.userIsAdmin}
                 />
                 {cloudTrialAnnouncementBar}
-                {cloudPreviewAnnouncementBar}
                 {this.props.license?.Cloud !== 'true' && <OverageUsersBanner/>}
                 <SingleChannelGuestLimitBanner userIsAdmin={this.props.userIsAdmin}/>
                 <PostHistoryLimitBanner/>

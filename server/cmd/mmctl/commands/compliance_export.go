@@ -15,8 +15,19 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
 	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
-	"github.com/mattermost/mattermost/server/v8/enterprise/message_export/shared"
 	"github.com/spf13/cobra"
+)
+
+// Job data keys read by the message export worker.
+const (
+	jobDataBatchStartTime = "batch_start_time"
+	jobDataJobStartTime   = "job_start_time"
+	jobDataBatchStartId   = "batch_start_id"
+	jobDataJobEndTime     = "job_end_time"
+	jobDataJobStartId     = "job_start_id"
+	jobDataExportType     = "export_type"
+	jobDataInitiatedBy    = "initiated_by"
+	jobDataExportDir      = "export_dir"
 )
 
 var ComplianceExportCmd = &cobra.Command{
@@ -193,16 +204,16 @@ func complianceExportCreateCmdF(c client.Client, command *cobra.Command, args []
 	// If start and end are 0, we need to not set those keys in the job data.
 	// This will make the job like a manual job (it will pick up where the previous job left off).
 	data := model.StringMap{
-		shared.JobDataInitiatedBy:  "mmctl",
-		shared.JobDataExportType:   exportType,
-		shared.JobDataBatchStartId: "",
-		shared.JobDataJobStartId:   "",
+		jobDataInitiatedBy:  "mmctl",
+		jobDataExportType:   exportType,
+		jobDataBatchStartId: "",
+		jobDataJobStartId:   "",
 	}
 	if startTimestamp != 0 && endTimestamp != 0 {
-		data[shared.JobDataBatchStartTime] = startTime
-		data[shared.JobDataJobStartTime] = startTime
-		data[shared.JobDataJobEndTime] = endTime
-		data[shared.JobDataExportDir] = exportDir
+		data[jobDataBatchStartTime] = startTime
+		data[jobDataJobStartTime] = startTime
+		data[jobDataJobEndTime] = endTime
+		data[jobDataExportDir] = exportDir
 	}
 
 	job := &model.Job{

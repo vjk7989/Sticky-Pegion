@@ -83,6 +83,10 @@
     "defaultMessage": "Server Version:",
     "description": "Field label in the About Mattermost dialog; the server version follows the colon."
   },
+  "about.sourceCode": {
+    "defaultMessage": "Source code",
+    "description": "Link text in the About dialog pointing to the source code of this build (AGPL section 13 source offer)."
+  },
   "about.teamEditionLearn": {
     "defaultMessage": "Join the Sticky Pigeon community at ",
     "description": "Sentence in the About Mattermost dialog for Team Edition; a community URL is appended directly after it, so the trailing space matters."
@@ -18403,14 +18407,6 @@
     "defaultMessage": "Activated users on this server",
     "description": "Tooltip title for the Total Activated Users statistic on the System Console statistics page."
   },
-  "announcement_bar.cloud_preview.contact_sales": {
-    "defaultMessage": "Contact sales",
-    "description": "Button in the announcement banner shown in Mattermost Cloud preview environments; opens a contact-sales page."
-  },
-  "announcement_bar.cloud_preview.message": {
-    "defaultMessage": "This is your Sticky Pigeon preview environment. Time left: {timeLeft}",
-    "description": "Text of the announcement banner in Cloud preview environments; {timeLeft} is the remaining preview duration (e.g. '2 hours')."
-  },
   "announcement_bar.error.email_verification_required": {
     "defaultMessage": "Check your email inbox to verify the address.",
     "description": "Text in the announcement bar at the top of the app prompting the user to verify their email address."
@@ -22247,253 +22243,9 @@
     "defaultMessage": "Message Archived",
     "description": "Title of the error page shown when a linked message was archived due to Cloud free plan message limits."
   },
-  "cloud_preview_modal.aria_label": {
-    "defaultMessage": "Cloud Preview Introduction",
-    "description": "Accessible label (aria-label) of the whole cloud preview walkthrough modal shown to trial users."
-  },
-  "cloud_preview_modal.cyberdefense.ai.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the AI slide of the cloud preview walkthrough for the cyber defense use case; names the Mattermost Enterprise plan tier."
-  },
-  "cloud_preview_modal.cyberdefense.ai.subtitle": {
-    "defaultMessage": "Supercharge collaboration with Agents. Instantly summarize calls, surface action items, and find answers fast—all using the model you trust.",
-    "description": "Marketing body text of the AI Agents slide in the cloud preview walkthrough (cyber defense use case)."
-  },
-  "cloud_preview_modal.cyberdefense.ai.title": {
-    "defaultMessage": "Bring your own AI model with Mattermost Agents",
-    "description": "Slide title in the cloud preview walkthrough promoting the Mattermost Agents AI feature (cyber defense use case)."
-  },
-  "cloud_preview_modal.cyberdefense.messaging.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the messaging slide of the cloud preview walkthrough (cyber defense use case); names the Enterprise plan tier."
-  },
-  "cloud_preview_modal.cyberdefense.messaging.subtitle": {
-    "defaultMessage": "Bring conversations and context together in one secure platform. Communicate with urgency using priority levels, persistent notifications, and acknowledgments—so critical messages are seen and acted on when every second counts.",
-    "description": "Marketing body text of the messaging-features slide in the cloud preview walkthrough (cyber defense use case)."
-  },
-  "cloud_preview_modal.cyberdefense.messaging.title": {
-    "defaultMessage": "Messaging built for action, not noise",
-    "description": "Slide title in the cloud preview walkthrough promoting messaging features (cyber defense use case)."
-  },
-  "cloud_preview_modal.cyberdefense.playbooks.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the Playbooks slide of the cloud preview walkthrough (cyber defense use case); names the Enterprise plan tier."
-  },
-  "cloud_preview_modal.cyberdefense.playbooks.subtitle": {
-    "defaultMessage": "Move faster and make fewer mistakes with checklist-based automations that power your team’s workflows.",
-    "description": "Marketing body text of the Playbooks slide in the cloud preview walkthrough (cyber defense use case); 'Playbooks' is the Mattermost workflow product name."
-  },
-  "cloud_preview_modal.cyberdefense.playbooks.title": {
-    "defaultMessage": "Build smart Playbooks for advanced workflows",
-    "description": "Slide title in the cloud preview walkthrough promoting the Playbooks product (cyber defense use case); 'Playbooks' is a product name."
-  },
-  "cloud_preview_modal.cyberdefense.profiles.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the custom profile attributes slide of the cloud preview walkthrough (cyber defense use case)."
-  },
-  "cloud_preview_modal.cyberdefense.profiles.subtitle": {
-    "defaultMessage": "Create tailored user profiles with custom attributes like role, location, or clearance level to reflect your organization's structure. Help teams understand who they're working with and how to collaborate more effectively.",
-    "description": "Marketing body text of the custom user profiles slide in the cloud preview walkthrough (cyber defense use case)."
-  },
-  "cloud_preview_modal.cyberdefense.profiles.title": {
-    "defaultMessage": "Tailor user profiles to match your team's structure",
-    "description": "Slide title in the cloud preview walkthrough promoting custom user profile attributes (cyber defense use case)."
-  },
-  "cloud_preview_modal.cyberdefense.sku_label": {
-    "defaultMessage": "ENTERPRISE ADVANCED",
-    "description": "Plan badge (all caps) on the welcome slide of the cloud preview walkthrough (cyber defense use case); names the Enterprise Advanced plan tier."
-  },
-  "cloud_preview_modal.cyberdefense.welcome.subtitle": {
-    "defaultMessage": "This hands-on, 1-hour preview of Sticky Pigeon Enterprise Advanced lets your cyber defense team explore secure, threat-aware collaboration. The workspace is preloaded with data to show the platform in action. Watch the 4-minute video to get started.",
-    "description": "Introductory body text on the first slide of the cloud preview walkthrough for cyber defense teams, explaining the 1-hour trial workspace."
-  },
-  "cloud_preview_modal.cyberdefense.welcome.title": {
-    "defaultMessage": "Welcome to your Sticky Pigeon preview",
-    "description": "Title of the first (welcome) slide of the cloud preview walkthrough (cyber defense use case)."
-  },
-  "cloud_preview_modal.cyberdefense.zero_trust.sku_label": {
-    "defaultMessage": "ENTERPRISE ADVANCED",
-    "description": "Plan badge (all caps) on the Zero Trust slide of the cloud preview walkthrough (cyber defense use case); names the Enterprise Advanced plan tier."
-  },
-  "cloud_preview_modal.cyberdefense.zero_trust.subtitle": {
-    "defaultMessage": "Define granular access to content using attribute-based policies, and display classification banners and labels to guide user behavior. Limit exposure based on role, clearance level, or operational context.",
-    "description": "Marketing body text of the Zero Trust / attribute-based access control slide in the cloud preview walkthrough (cyber defense use case)."
-  },
-  "cloud_preview_modal.cyberdefense.zero_trust.title": {
-    "defaultMessage": "Enforce Zero Trust collaboration",
-    "description": "Slide title in the cloud preview walkthrough promoting Zero Trust access controls (cyber defense use case); 'Zero Trust' is a security term."
-  },
-  "cloud_preview_modal.devsecops.ai.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the AI slide of the cloud preview walkthrough (DevSecOps use case); names the Enterprise plan tier."
-  },
-  "cloud_preview_modal.devsecops.ai.subtitle": {
-    "defaultMessage": "Supercharge collaboration with Agents. Instantly summarize calls, surface action items, and find answers fast—all using the model you trust.",
-    "description": "Marketing body text of the AI Agents slide in the cloud preview walkthrough (DevSecOps use case)."
-  },
-  "cloud_preview_modal.devsecops.ai.title": {
-    "defaultMessage": "Bring your own AI model with Mattermost Agents",
-    "description": "Slide title in the cloud preview walkthrough promoting the Mattermost Agents AI feature (DevSecOps use case)."
-  },
-  "cloud_preview_modal.devsecops.messaging.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the messaging slide of the cloud preview walkthrough (DevSecOps use case); names the Enterprise plan tier."
-  },
-  "cloud_preview_modal.devsecops.messaging.subtitle": {
-    "defaultMessage": "Bring conversations and context together in one secure platform. Communicate with urgency using priority levels, persistent notifications, and acknowledgments—so critical messages are seen and acted on when every second counts.",
-    "description": "Marketing body text of the messaging-features slide in the cloud preview walkthrough (DevSecOps use case)."
-  },
-  "cloud_preview_modal.devsecops.messaging.title": {
-    "defaultMessage": "Messaging built for action, not noise",
-    "description": "Slide title in the cloud preview walkthrough promoting messaging features (DevSecOps use case)."
-  },
-  "cloud_preview_modal.devsecops.playbooks.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the Playbooks slide of the cloud preview walkthrough (DevSecOps use case); names the Enterprise plan tier."
-  },
-  "cloud_preview_modal.devsecops.playbooks.subtitle": {
-    "defaultMessage": "Move faster and make fewer mistakes with checklist-based automations that power your team’s workflows.",
-    "description": "Marketing body text of the Playbooks slide in the cloud preview walkthrough (DevSecOps use case); 'Playbooks' is the Mattermost workflow product name."
-  },
-  "cloud_preview_modal.devsecops.playbooks.title": {
-    "defaultMessage": "Build smart Playbooks for advanced workflows",
-    "description": "Slide title in the cloud preview walkthrough promoting the Playbooks product (DevSecOps use case); 'Playbooks' is a product name."
-  },
-  "cloud_preview_modal.devsecops.profiles.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the custom profile attributes slide of the cloud preview walkthrough (DevSecOps use case)."
-  },
-  "cloud_preview_modal.devsecops.profiles.subtitle": {
-    "defaultMessage": "Create tailored user profiles with custom attributes like role, location, or clearance level to reflect your organization's structure. Help teams understand who they're working with and how to collaborate more effectively.",
-    "description": "Marketing body text of the custom user profiles slide in the cloud preview walkthrough (DevSecOps use case)."
-  },
-  "cloud_preview_modal.devsecops.profiles.title": {
-    "defaultMessage": "Tailor user profiles to match your team's structure",
-    "description": "Slide title in the cloud preview walkthrough promoting custom user profile attributes (DevSecOps use case)."
-  },
-  "cloud_preview_modal.devsecops.sku_label": {
-    "defaultMessage": "ENTERPRISE ADVANCED",
-    "description": "Plan badge (all caps) on the welcome slide of the cloud preview walkthrough (DevSecOps use case); names the Enterprise Advanced plan tier."
-  },
-  "cloud_preview_modal.devsecops.welcome.subtitle": {
-    "defaultMessage": "This hands-on, 1-hour preview of Sticky Pigeon Enterprise Advanced lets your DevSecOps team explore secure, collaborative development. The workspace is preloaded with data to show the platform in action. Watch the 4-minute video to get started.",
-    "description": "Introductory body text on the first slide of the cloud preview walkthrough for DevSecOps teams, explaining the 1-hour trial workspace."
-  },
-  "cloud_preview_modal.devsecops.welcome.title": {
-    "defaultMessage": "Welcome to your Sticky Pigeon preview",
-    "description": "Title of the first (welcome) slide of the cloud preview walkthrough (DevSecOps use case)."
-  },
-  "cloud_preview_modal.devsecops.zero_trust.sku_label": {
-    "defaultMessage": "ENTERPRISE ADVANCED",
-    "description": "Plan badge (all caps) on the Zero Trust slide of the cloud preview walkthrough (DevSecOps use case); names the Enterprise Advanced plan tier."
-  },
-  "cloud_preview_modal.devsecops.zero_trust.subtitle": {
-    "defaultMessage": "Define granular access to content using attribute-based policies, and display classification banners and labels to guide user behavior. Limit exposure based on role, clearance level, or operational context.",
-    "description": "Marketing body text of the Zero Trust / attribute-based access control slide in the cloud preview walkthrough (DevSecOps use case)."
-  },
-  "cloud_preview_modal.devsecops.zero_trust.title": {
-    "defaultMessage": "Enforce Zero Trust collaboration",
-    "description": "Slide title in the cloud preview walkthrough promoting Zero Trust access controls (DevSecOps use case); 'Zero Trust' is a security term."
-  },
-  "cloud_preview_modal.done": {
-    "defaultMessage": "Finish",
-    "description": "Primary button on the last slide of the cloud preview walkthrough modal; closes the walkthrough."
-  },
-  "cloud_preview_modal.fab.aria_label": {
-    "defaultMessage": "Open cloud preview overview",
-    "description": "Accessible label (aria-label) of the floating action button that reopens the cloud preview walkthrough modal."
-  },
-  "cloud_preview_modal.fab.tooltip": {
-    "defaultMessage": "Open overview",
-    "description": "Tooltip on the floating action button that reopens the cloud preview walkthrough modal; keep short."
-  },
-  "cloud_preview_modal.missionops.ai.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the AI slide of the cloud preview walkthrough (mission operations use case); names the Enterprise plan tier."
-  },
-  "cloud_preview_modal.missionops.ai.subtitle": {
-    "defaultMessage": "Supercharge collaboration with Agents. Instantly summarize calls, surface action items, and find answers fast—all using the model you trust.",
-    "description": "Marketing body text of the AI Agents slide in the cloud preview walkthrough (mission operations use case)."
-  },
-  "cloud_preview_modal.missionops.ai.title": {
-    "defaultMessage": "Bring your own AI model with Mattermost Agents",
-    "description": "Slide title in the cloud preview walkthrough promoting the Mattermost Agents AI feature (mission operations use case)."
-  },
-  "cloud_preview_modal.missionops.messaging.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the messaging slide of the cloud preview walkthrough (mission operations use case); names the Enterprise plan tier."
-  },
-  "cloud_preview_modal.missionops.messaging.subtitle": {
-    "defaultMessage": "Bring conversations and context together in one secure platform. Communicate with urgency using priority levels, persistent notifications, and acknowledgments—so critical messages are seen and acted on when every second counts.",
-    "description": "Marketing body text of the messaging-features slide in the cloud preview walkthrough (mission operations use case)."
-  },
-  "cloud_preview_modal.missionops.messaging.title": {
-    "defaultMessage": "Messaging built for action, not noise",
-    "description": "Slide title in the cloud preview walkthrough promoting messaging features (mission operations use case)."
-  },
-  "cloud_preview_modal.missionops.playbooks.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the Playbooks slide of the cloud preview walkthrough (mission operations use case); names the Enterprise plan tier."
-  },
-  "cloud_preview_modal.missionops.playbooks.subtitle": {
-    "defaultMessage": "Move faster and make fewer mistakes with checklist-based automations that power your team’s workflows.",
-    "description": "Marketing body text of the Playbooks slide in the cloud preview walkthrough (mission operations use case); 'Playbooks' is the Mattermost workflow product name."
-  },
-  "cloud_preview_modal.missionops.playbooks.title": {
-    "defaultMessage": "Build smart Playbooks for advanced workflows",
-    "description": "Slide title in the cloud preview walkthrough promoting the Playbooks product (mission operations use case); 'Playbooks' is a product name."
-  },
-  "cloud_preview_modal.missionops.profiles.sku_label": {
-    "defaultMessage": "ENTERPRISE",
-    "description": "Plan badge (all caps) on the custom profile attributes slide of the cloud preview walkthrough (mission operations use case)."
-  },
-  "cloud_preview_modal.missionops.profiles.subtitle": {
-    "defaultMessage": "Create tailored user profiles with custom attributes like role, location, or clearance level to reflect your organization's structure. Help teams understand who they're working with and how to collaborate more effectively.",
-    "description": "Marketing body text of the custom user profiles slide in the cloud preview walkthrough (mission operations use case)."
-  },
-  "cloud_preview_modal.missionops.profiles.title": {
-    "defaultMessage": "Tailor user profiles to match your team's structure",
-    "description": "Slide title in the cloud preview walkthrough promoting custom user profile attributes (mission operations use case)."
-  },
-  "cloud_preview_modal.missionops.sku_label": {
-    "defaultMessage": "ENTERPRISE ADVANCED",
-    "description": "Plan badge (all caps) on the welcome slide of the cloud preview walkthrough (mission operations use case); names the Enterprise Advanced plan tier."
-  },
-  "cloud_preview_modal.missionops.welcome.subtitle": {
-    "defaultMessage": "This hands-on, 1-hour preview of Sticky Pigeon Enterprise Advanced lets your team explore secure, mission-critical collaboration. The workspace is preloaded with data to show the platform in action. Watch the 4-minute video to get started.",
-    "description": "Introductory body text on the first slide of the cloud preview walkthrough for mission operations teams, explaining the 1-hour trial workspace."
-  },
-  "cloud_preview_modal.missionops.welcome.title": {
-    "defaultMessage": "Welcome to your Sticky Pigeon preview",
-    "description": "Title of the first (welcome) slide of the cloud preview walkthrough (mission operations use case)."
-  },
-  "cloud_preview_modal.missionops.zero_trust.sku_label": {
-    "defaultMessage": "ENTERPRISE ADVANCED",
-    "description": "Plan badge (all caps) on the Zero Trust slide of the cloud preview walkthrough (mission operations use case); names the Enterprise Advanced plan tier."
-  },
-  "cloud_preview_modal.missionops.zero_trust.subtitle": {
-    "defaultMessage": "Define granular access to content using attribute-based policies, and display classification banners and labels to guide user behavior. Limit exposure based on role, clearance level, or operational context.",
-    "description": "Marketing body text of the Zero Trust / attribute-based access control slide in the cloud preview walkthrough (mission operations use case)."
-  },
-  "cloud_preview_modal.missionops.zero_trust.title": {
-    "defaultMessage": "Enforce Zero Trust collaboration",
-    "description": "Slide title in the cloud preview walkthrough promoting Zero Trust access controls (mission operations use case); 'Zero Trust' is a security term."
-  },
-  "cloud_preview_modal.next": {
-    "defaultMessage": "Next",
-    "description": "Primary button advancing to the next slide of the cloud preview walkthrough modal."
-  },
   "cloud_preview_modal.play_video": {
     "defaultMessage": "Play video",
     "description": "Accessible label (aria-label) of the play button overlaid on the video inside a cloud preview walkthrough slide."
-  },
-  "cloud_preview_modal.previous": {
-    "defaultMessage": "Previous",
-    "description": "Button returning to the previous slide of the cloud preview walkthrough modal."
-  },
-  "cloud_preview_modal.skip": {
-    "defaultMessage": "Skip for now",
-    "description": "Button on the first slide of the cloud preview walkthrough modal that dismisses the whole walkthrough."
   },
   "cloud.fetch_error": {
     "defaultMessage": "Error fetching billing data. Please try again later.",

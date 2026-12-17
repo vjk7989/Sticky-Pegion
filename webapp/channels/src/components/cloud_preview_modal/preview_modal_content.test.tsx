@@ -3,10 +3,11 @@
 
 import React from 'react';
 
+import type {PreviewModalContentData} from '@mattermost/types/cloud';
+
 import {renderWithContext, screen, userEvent} from 'tests/react_testing_utils';
 
 import PreviewModalContent from './preview_modal_content';
-import type {PreviewModalContentData} from './preview_modal_content_data';
 
 describe('PreviewModalContent', () => {
     const baseContent: PreviewModalContentData = {

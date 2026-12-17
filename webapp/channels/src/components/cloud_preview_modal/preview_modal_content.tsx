@@ -4,9 +4,9 @@
 import React, {useRef, useState} from 'react';
 import {useIntl} from 'react-intl';
 
-import MattermostLogo from 'components/widgets/icons/mattermost_logo';
+import type {PreviewModalContentData} from '@mattermost/types/cloud';
 
-import type {PreviewModalContentData} from './preview_modal_content_data';
+import MattermostLogo from 'components/widgets/icons/mattermost_logo';
 
 import './preview_modal_content.scss';
 
