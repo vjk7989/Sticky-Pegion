@@ -428,7 +428,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.8.3 | Sweep: rgb-form primary text → --sp-link + guard (N1) | `[x]` | Haiku green: 6460; todo: add_to_channels.scss:38 alpha 0.88, jobs/table.scss --button-fg, icon color= props |
 | 3b.8.4 | Accent text: Following, Manage, Messages tab (N1) | `[x]` | Haiku green: 5762; todo: light .is-active:hover:active 4.28:1 (pre-existing leveled-bg 0.24) |
 | 3b.8.5 | Sweep: TSX primary text + TSX guard | `[x]` | Haiku green: 6460 |
-| 3b.8.6 | Danger text: compass destructive + Tag (N4) | `[ ]` | after 3b.8.3 |
+| 3b.8.6 | Danger text: compass destructive + Tag (N4) | `[x]` | Haiku green: 6189; 2 fix rounds (dim states, inverted, disabled); system_users.scss override kept (asserted by existing test) |
 | 3b.8.7 | Input widget error text + focus label (N4, N7) | `[x]` | Haiku green: 5986 (1 fail attributed to in-flight 3b.8.6 _buttons.scss line count; HEAD=477); todo: policy forms focus beats error, member_profile_inputs.scss:48 --error-text 3.6:1 dark |
 | 3b.8.8 | Workbench danger token (N4) | `[x]` | Haiku green: 3621 (month_grid excluded: in-flight 3b.8.15); custom themes delegate to --error-text (by design) |
 | 3b.8.9 | Licence page: drop the upsell (N3) | `[x]` | Haiku green: 306 jest; tsc clean on re-run (first run hit a stash race); todo: renewLicenseCard unguarded by enterpriseReady (license_settings.tsx:276, unreachable on TE) |

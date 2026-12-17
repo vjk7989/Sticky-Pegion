@@ -111,4 +111,18 @@ describe('components/widgets/tag/Tag', () => {
         await userEvent.click(tag);
         expect(click).toHaveBeenCalledTimes(1);
     });
+
+    test('dangerDim variant text uses --sp-danger-text and keeps its dim fill', () => {
+        const {container} = render(
+            <Tag
+                text={'Danger'}
+                variant={'dangerDim'}
+            />,
+        );
+        const tag = container.querySelector('.Tag--dangerDim') as HTMLElement;
+        expect(tag).toBeInTheDocument();
+        const css = Array.from(document.querySelectorAll('style')).map((st) => st.textContent).join('\n');
+        expect(css).toMatch(/\.Tag--dangerDim\s*\{[^}]*color:\s*var\(--sp-danger-text\)/);
+        expect(css).toMatch(/\.Tag--dangerDim\s*\{[^}]*background:\s*rgba\(var\(--semantic-color-danger\),\s*0\.08\)/);
+    });
 });

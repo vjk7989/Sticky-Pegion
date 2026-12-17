@@ -7,6 +7,8 @@ import path from 'node:path';
 import postcss from 'postcss';
 import type {AtRule, Node, Rule} from 'postcss';
 
+import Preferences from 'mattermost-redux/constants/preferences';
+
 import {compileScss, declsFor, tokenViolations} from './sp_scss_test_utils';
 import type {Decl} from './sp_scss_test_utils';
 
@@ -817,5 +819,53 @@ describe('3b.4.18 added declarations follow the token rule', () => {
         const decls: Decl[] = declsFor(CSS_BY_FILE[file], sel).filter((d) => d.prop === prop);
         expect(decls.length).toBeGreaterThan(0);
         expect(tokenViolations(decls)).toEqual([]);
+    });
+});
+
+describe('3b.8.6 compass destructive danger text (ADR-068)', () => {
+    const compiled = compileScss(BUTTONS_FILE);
+    const BASE = '[class*=_button--destructive_]:not([class*=_button--emphasis-primary_]):not([class*=_button--appearance-inverted_]):not(:disabled):not([class*=_button--disabled_])';
+    const DIM = `${BASE}[class*=_button--emphasis-dim_]:is(:hover, :focus-visible, :active)`;
+
+    test('base rule excludes primary emphasis (filled keeps white), inverted appearance and disabled', () => {
+        expect(compiled).toContain(`${BASE} {`);
+    });
+
+    test('base rule sets only --button-fg to --sp-danger-text, not color', () => {
+        const decls = declsFor(compiled, BASE);
+        expect(decls).toEqual([{prop: '--button-fg', value: 'var(--sp-danger-text)'}]);
+    });
+
+    test('dim destructive hover/focus-visible/active also sets --button-fg only', () => {
+        expect(compiled).toContain(`${DIM} {`);
+        expect(declsFor(compiled, DIM)).toEqual([{prop: '--button-fg', value: 'var(--sp-danger-text)'}]);
+    });
+
+    test('rules are at the end of the file so earlier line pins hold', () => {
+        const scss = fs.readFileSync(BUTTONS_FILE, 'utf8');
+        expect(scss.lastIndexOf('_button--destructive_')).toBeGreaterThan(scss.indexOf('.fa {'));
+    });
+
+    const lin = (c: number) => {
+        const v = c / 255;
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    const lum = (h: string) => {
+        const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+        return (0.2126 * lin(r)) + (0.7152 * lin(g)) + (0.0722 * lin(b));
+    };
+    const ratio = (a: string, b: string) => {
+        const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+        return (hi + 0.05) / (lo + 0.05);
+    };
+    const tokens = fs.readFileSync(TOKENS_FILE, 'utf8');
+    const THEMES = Preferences.THEMES as Record<string, Record<string, string>>;
+
+    test.each(['sticky_pigeon_light', 'sticky_pigeon_dark'])('--sp-danger-text on --sp-panel-bg in %s is at least 4.5:1', (name) => {
+        const dark = name.endsWith('dark');
+        const block = dark ? tokens.slice(tokens.indexOf('html[data-sp-theme="dark"]'), tokens.indexOf('html[data-sp-theme="custom-light"]')) : tokens.slice(0, tokens.indexOf('html[data-sp-theme="dark"]'));
+        const danger = (/--sp-danger-text:\s*(#[0-9A-Fa-f]{6})/).exec(block);
+        expect(danger).not.toBeNull();
+        expect(ratio(danger![1], THEMES[name].centerChannelBg)).toBeGreaterThanOrEqual(4.5);
     });
 });

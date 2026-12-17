@@ -105,7 +105,7 @@ const TagWrapper = styled.div<TagWrapperProps>`
 
     &.Tag--dangerDim {
         background: rgba(var(--semantic-color-danger), 0.08);
-        color: rgb(var(--semantic-color-danger));
+        color: var(--sp-danger-text);
     }
 
     ${({onClick}) => typeof onClick === 'function' && (

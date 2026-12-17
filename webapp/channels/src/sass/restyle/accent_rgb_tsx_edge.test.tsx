@@ -118,7 +118,7 @@ const h = (start: number, line: number, before: string, indent: number): Hunk =>
 const SCSS_FIXTURE: FileFix[] = [
     {
         file: 'channels/src/sass/components/_buttons.scss',
-        lines: 477,
+        lines: 486,
         hunks: [
             h(73, 76, '            color: rgba(var(--button-bg-rgb), 1);', 12),
             h(209, 212, RGB, 8),

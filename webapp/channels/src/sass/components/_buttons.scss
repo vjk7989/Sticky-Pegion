@@ -475,3 +475,12 @@ button {
         }
     }
 }
+
+// Compass destructive buttons that are not filled: label through --button-fg
+[class*='_button--destructive_']:not([class*='_button--emphasis-primary_']):not([class*='_button--appearance-inverted_']):not(:disabled):not([class*='_button--disabled_']) {
+    --button-fg: var(--sp-danger-text); // ADR-068
+
+    &[class*='_button--emphasis-dim_']:is(:hover, :focus-visible, :active) {
+        --button-fg: var(--sp-danger-text); // ADR-068
+    }
+}
