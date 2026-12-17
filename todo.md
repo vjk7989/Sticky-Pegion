@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8 batches 2–4 · 3b.8.R · phase-end verifier · Phase 4 Stage 1 | 3b.8 batch 1 (3b.8.1, 8.3, 8.4, 8.8, 8.9) | — | — | 3b.7 (all but 3b.7.37/7.R marks) | 3b.4.0–4.13 · 4.14 · 4.14b · 4.15–4.30 (incl. 4.9b, 4.29b) · 4.31–37 · 3b.5.1–5.8 (and all of 3b.1–3b.3) |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) · phase-end verifier · Phase 4 Stage 1 | — | — | — | 3b.8.1–3b.8.16 · 3b.8.18 · 3b.8.R · 3b.7 (all but 3b.7.37/7.R marks) · 3b.4–3b.5 (and all of 3b.1–3b.3) |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -440,7 +440,9 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.8.15 | Other-month dates (V7-9) | `[x]` | Haiku green: 3746 |
 | 3b.8.16 | 32px controls: console + settings footer (V4-8) | `[x]` | Haiku green: 6220 + tsc clean; 1 fix round (link buttons excluded, dead indicator rule removed) |
 | 3b.8.17 | VE rendered email capture (Inbucket; defer if Docker fails) | `[ ]` | deferred: Docker daemon I/O error (os error 5) on `docker image ls`; nothing changed; re-run after a Docker Desktop restart |
-| 3b.8.R | Rebuild, recapture screens/3b8, probe, Opus re-audit | `[ ]` | after all |
+| 3b.8.18 | "Find channel" light contrast 3.87 → ~4.8 (V1-5, ADR-072) | `[x]` | Haiku green: 6222 (src/sass 84 suites) + eslint + stylelint + tsc clean |
+| 3b.8.19 | Sidebar filter button 0.64 → 0.72 and fix the `.SidebarFilters_filterButtontton` selector typo (ADR-081) | `[ ]` | P2 follow-up, deferred |
+| 3b.8.R | Rebuild, recapture screens/3b8, probe, Opus re-audit | `[x]` | Haiku accepted: screens/3b8 (162 + recaptures), VF-REAUDIT.md 0 P0/P1 NOT FIXED; ADR-079/080/081; V1-5 by jsdom tests |
 
 ## Phase 4: Independence + GitHub organization (user request 2026-12-16; plan: docs/plans/phase-4-independence.md)
 

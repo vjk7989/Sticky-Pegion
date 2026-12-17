@@ -208,7 +208,7 @@ $sidebarOpacityAnimationDuration: 0.15s;
             min-width: 28px;
             height: 28px;
             border: 0;
-            color: rgba(var(--sidebar-text-rgb), 0.64);
+            color: rgba(var(--sidebar-text-rgb), 0.72); // ADR-072
             font-size: 18px;
             vertical-align: middle;
 

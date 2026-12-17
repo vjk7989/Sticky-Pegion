@@ -591,3 +591,23 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 ## ADR-078: Workbench danger text uses `--sp-danger-text` (2026-12-17)
 - **Status:** Accepted. Extends ADR-068.
 - **Decision:** Workbench `style_tokens.errorText` is `var(--sp-danger-text)`. Custom themes fall back to `--error-text`.
+
+## ADR-079: Modal footer buttons keep 40px; corrects ADR-077 (2026-12-17)
+- **Status:** Accepted. Amends ADR-077.
+- **Context:** ADR-077 listed "modal footer buttons" among the 32px controls. The shipped rule (`_buttons.scss`, 3b.8.16) is scoped to `.admin-console` and `.setting-list-item__buttons`. Modals render in a portal outside `.admin-console`, so confirm modals opened from the console (for example Revoke all sessions) keep 40px. The 3b.8.R re-audit flagged the mismatch.
+- **Decision:** Modal footer buttons keep the Compass medium height (40px). Only the console and the settings Save/Cancel footer are 32px. A sitewide modal pass would touch every modal and its pinned tests; it is not needed for any accepted finding.
+
+## ADR-080: 3b.8 re-audit deferrals (2026-12-17)
+- **Status:** Accepted.
+- **Context:** `docs/phases/3b/VF-REAUDIT.md` found no P0 or P1 NOT FIXED. Some items were deferred in `docs/plans/phase-3b8-vf-fixes.md` without an ADR.
+- **Decision:** These stay deferred past Phase 3b and are recorded here:
+  - All P2 rows marked "DEFERRED (plan)" in VF-REAUDIT.md: V1-7, V1-8, V1-9, V2-6, V2-8, V2-9, V3-12, V6-3, V6-4, V7-5, V7-10…V7-14, the empty global header, N6, N8, N9, N10 (marketplace error banner, product decision pending), N11, N12, N13, N15, N16.
+  - V3-7: the tag colour is fixed; the truncated "Permission required" text is a layout change, deferred.
+  - V1-2 / N5: the rail and console team initials already use IBM Plex Sans, the sidebar's face. Not a defect; no change.
+  - VE-1, VE-2 (email templates): verification waits on 3b.8.17, which needs Docker Desktop working again.
+  - The licence "Remove" link (N4) cannot be shown on an unlicensed server; it is covered by the `_buttons.scss` destructive-link rule and its tests.
+
+## ADR-081: Sidebar header buttons use alpha 0.72 (2026-12-17)
+- **Status:** Accepted. Applies ADR-072's 4.5:1 target to the sidebar.
+- **Decision:** The shared rest-state colour of the sidebar's Find channel, invite, back and forward buttons (`_sidebar-left.scss:211`) is `rgba(var(--sidebar-text-rgb), 0.72)`: light 4.83:1, dark 6.17:1 against the 0.08 button tint (was 3.89 / 5.17 at 0.64). The line carries the `// ADR-072` marker.
+- **Known gap:** the same rule's selector list has a typo (`.SidebarFilters_filterButtontton`). The real filter button gets its colour from `_sidebar-left.scss:286` at 0.64, about 4.13:1 in light. It is deferred as a P2 follow-up (3b.8.19), because fixing it moves pinned lines.
