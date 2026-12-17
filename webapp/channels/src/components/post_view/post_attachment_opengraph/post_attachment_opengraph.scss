@@ -69,7 +69,7 @@
 
         &:active {
             background-color: rgba(var(--button-bg-rgb), 0.16);
-            color: rgba(var(--button-bg-rgb), 1);
+            color: var(--sp-link); // ADR-067
         }
     }
 

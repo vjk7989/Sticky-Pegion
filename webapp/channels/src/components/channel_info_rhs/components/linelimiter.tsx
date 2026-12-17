@@ -78,7 +78,7 @@ const LineLimiterBase = ({children, maxLines, lineHeight, moreText, lessText, er
 const ToggleButton = styled.button`
     border: 0px;
     background-color: var(--center-channel-bg);
-    color: var(--button-bg);
+    color: var(--sp-link);
     padding: 0;
     margin: 0;
 `;

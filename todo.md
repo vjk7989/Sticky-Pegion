@@ -425,9 +425,9 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 |---|---|---|---|
 | 3b.8.1 | Columns/Duration boxes not white (V4-1, P0) | `[x]` | Haiku green: 5607 |
 | 3b.8.2 | Team Membership list on tokens (V4-2, P0) | `[x]` | Haiku green: 5607; todo: TeamRow link/.warning/.btn-tertiary rules not in live markup; admin_panel.scss:52 alpha-color unimported (pre-existing) |
-| 3b.8.3 | Sweep: rgb-form primary text → --sp-link + guard (N1) | `[.]` | dev (Sonnet), batch 1 lane A |
+| 3b.8.3 | Sweep: rgb-form primary text → --sp-link + guard (N1) | `[x]` | Haiku green: 6460; todo: add_to_channels.scss:38 alpha 0.88, jobs/table.scss --button-fg, icon color= props |
 | 3b.8.4 | Accent text: Following, Manage, Messages tab (N1) | `[x]` | Haiku green: 5762; todo: light .is-active:hover:active 4.28:1 (pre-existing leveled-bg 0.24) |
-| 3b.8.5 | Sweep: TSX primary text + TSX guard | `[ ]` | after 3b.8.4 |
+| 3b.8.5 | Sweep: TSX primary text + TSX guard | `[x]` | Haiku green: 6460 |
 | 3b.8.6 | Danger text: compass destructive + Tag (N4) | `[ ]` | after 3b.8.3 |
 | 3b.8.7 | Input widget error text + focus label (N4, N7) | `[ ]` | after 3b.8.5 |
 | 3b.8.8 | Workbench danger token (N4) | `[x]` | Haiku green: 3621 (month_grid excluded: in-flight 3b.8.15); custom themes delegate to --error-text (by design) |

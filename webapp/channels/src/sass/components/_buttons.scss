@@ -73,7 +73,7 @@ button {
 
         &:active, &.btn-force-active {
             background-color: rgba(var(--button-bg-rgb), 0.08);
-            color: rgba(var(--button-bg-rgb), 1);
+            color: var(--sp-link); // ADR-067
         }
 
         i {
@@ -209,7 +209,7 @@ button {
         padding: 0;
         border: none;
         background: transparent;
-        color: rgb(var(--button-bg-rgb));
+        color: var(--sp-link); // ADR-067
 
         &.btn-xs {
             height: 24px;
@@ -230,7 +230,7 @@ button {
         &:focus, &.btn-force-focus,
         &:active, &.btn-force-active {
             background: transparent;
-            color: rgb(var(--button-bg-rgb));
+            color: var(--sp-link); // ADR-067
             text-decoration: underline;
         }
 
@@ -395,7 +395,7 @@ button {
 
     &.btn-quaternary {
         background: transparent;
-        color: rgb(var(--button-bg-rgb));
+        color: var(--sp-link); // ADR-067
 
         &:hover, &.btn-force-hover {
             background: rgba(var(--button-bg-rgb), 0.08);

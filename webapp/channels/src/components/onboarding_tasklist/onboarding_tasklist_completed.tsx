@@ -104,7 +104,7 @@ const CompletedWrapper = styled.div`
     .style-link {
         border: none;
         background: none !important;
-        color: var(--button-bg) !important;
+        color: var(--sp-link) !important;
     }
 
     .no-thanks-link {

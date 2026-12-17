@@ -38,7 +38,7 @@ const Description = styled.div`
 const StyledCheckIcon = styled(CheckIcon)`
     display: flex;
     margin-left: 24px;
-    color: var(--button-bg);
+    color: var(--sp-link);
 `;
 
 const Menu = styled(MenuList)`

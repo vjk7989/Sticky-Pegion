@@ -39,7 +39,7 @@
     &:active:enabled,
     &[aria-expanded="true"] {
         background: rgba(var(--button-bg-rgb), 0.08);
-        color: rgb(var(--button-bg-rgb));
+        color: var(--sp-link); // ADR-067
     }
 }
 
@@ -70,7 +70,7 @@
     &:active:not(:disabled),
     &[aria-expanded="true"] {
         background: rgba(var(--button-bg-rgb), 0.08);
-        color: rgb(var(--button-bg-rgb));
+        color: var(--sp-link); // ADR-067
     }
 
     &:disabled {

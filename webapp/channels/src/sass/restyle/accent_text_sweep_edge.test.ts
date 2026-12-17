@@ -27,7 +27,7 @@ const compDir = path.join(srcDir, 'components');
 const LINK = 'var(--sp-link)';
 
 // Copy of the guard's (unexported) pattern; a test below proves the copy matches accent_text_guard.test.ts.
-const FILL_AS_TEXT = /^\s*color\s*:\s*(?:var\(\s*--(?:button-bg|sp-primary)\s*[,)]|(?:functions\.)?v\(\s*(?:button-bg|sp-primary)\s*\))/i;
+const FILL_AS_TEXT = /^\s*color\s*:\s*(?:var\(\s*--(?:button-bg|sp-primary)\s*[,)]|(?:functions\.)?v\(\s*(?:button-bg|sp-primary)\s*\)|rgba?\(\s*var\(\s*--button-bg-rgb\s*\)\s*(?:,\s*(?:1(?:\.0+)?|100%)\s*)?\))/i;
 
 // An old text colour: anything the guard bans, or the two Sass variables swept with it.
 const wasOldText = (line: string) => FILL_AS_TEXT.test(line) || (/^color:\s*variables\.\$(?:primary|link)-color;/).test(line);
@@ -473,6 +473,7 @@ describe('3b.7.29 edge: accent_text_guard robustness', () => {
         ['the fallback form var(--button-bg, #1c58d9)', '    color: var(--button-bg, #1c58d9);'],
         ['the fallback form with an rgba() fallback', '    color: var(--button-bg, rgba(28, 88, 217, 1));'],
         ['the fallback form with spaces var( --sp-primary , #166de0 )', '    color: var( --sp-primary , #166de0 );'],
+        ['rgb(var(--button-bg-rgb)) (no alpha)', '    color: rgb(var(--button-bg-rgb));'],
     ])('catches %s', (_, scss) => {
         expect(scss.split('\n').some((l) => FILL_AS_TEXT.test(l))).toBe(true);
     });
@@ -489,6 +490,7 @@ describe('3b.7.29 edge: accent_text_guard robustness', () => {
         ['the -rgb channel variable', '    color: var(--button-bg-rgb);'],
         ['a longer variable name sharing the prefix', '    color: var(--button-bg-8, rgba(28, 88, 217, 0.08));'],
         ['rgba() over the channels (a tint, not the fill)', '    color: rgba(var(--button-bg-rgb), 0.8);'],
+        ['rgba() with alpha 0.88', '    color: rgba(var(--button-bg-rgb), 0.88);'],
     ])('does not flag %s', (_, line) => {
         expect(FILL_AS_TEXT.test(line)).toBe(false);
     });
@@ -507,15 +509,6 @@ describe('3b.7.29 edge: leftovers out of scope', () => {
 
     test.todo('_modal.scss:1132 `color: (--center-channel-color, 0.72);` is not a valid colour (looks like a missing ' +
         'rgba(var(--center-channel-color-rgb), 0.72)); not part of this diff');
-
-    test.todo('TSX/TS styled text still on --button-bg (grep hit list, 7 hits, 2 are not text): ' +
-        'admin_console/secure_connections/secure_connection_detail.tsx:395, ' +
-        'channel_info_rhs/components/linelimiter.tsx:81, ' +
-        'channel_members_rhs/action_bar.tsx:35 (background-color, not text), ' +
-        'channel_members_rhs/action_bar.tsx:44, ' +
-        'onboarding_tasklist/onboarding_tasklist_completed.tsx:107 (!important), ' +
-        'post_priority/post_priority_picker_item.tsx:41, ' +
-        'user_group_popover/user_group_popover.tsx:283 (border-color, not text)');
 });
 
 // =========================================================================================================
@@ -1088,5 +1081,71 @@ describe('3b.7.29 edge: compiled cascade, representative selectors, both themes'
             const ch = CHANGES.find((x) => x.file === file && x.line === Number(line))!;
             expect([c.at, wasOldText(ch.before)]).toEqual([c.at, true]);
         }
+    });
+});
+
+// 3b.8.5: TSX/TS guard. Styled strings and style objects must not paint TEXT with the primary fill colour.
+describe('3b.8.5 TSX guard: no primary colour as text in ts/tsx strings', () => {
+    // `color:` as a word (not `-color:`), value exactly one of the four primary forms.
+    const TSX_FILL_AS_TEXT = /^(?!\s*(?:\/\/|\/\*|\*)).*?(?<![\w-])color\s*:\s*(?:['"`]?(?:var\(\s*--(?:button-bg|sp-primary)\s*[,)]|rgba?\(\s*var\(\s*--button-bg(?:-rgb)?\s*\)\s*(?:,\s*(?:1(?:\.0+)?|100%)\s*)?\))|\$\{[^}]*['"]var\(\s*--(?:button-bg|sp-primary)\s*[,)])/i;
+
+    function tsFiles(dir: string): string[] {
+        return fs.readdirSync(dir, {withFileTypes: true}).flatMap((e) => {
+            const full = path.join(dir, e.name);
+            if (e.isDirectory()) {
+                return e.name === 'node_modules' ? [] : tsFiles(full);
+            }
+            return ((/\.tsx?$/).test(e.name) && !(/\.test\.tsx?$/).test(e.name) && !e.name.endsWith('.d.ts')) ? [full] : [];
+        });
+    }
+
+    test.each([
+        'color: var(--button-bg);',
+        '    color: var(--button-bg) !important;',
+        'color: var(--sp-primary);',
+        'color: rgb(var(--button-bg));',
+        'color: rgb(var(--button-bg-rgb)) !important;',
+        "{color: 'var(--button-bg)'}",
+        'COLOR: var(--button-bg);',
+        'color: RGBA(var(--button-bg-rgb), 1);',
+        'color: rgba(var(--button-bg-rgb), 1.0);',
+        'color: rgba(var(--button-bg-rgb), 100%);',
+        'color: RGB(var(--button-bg-rgb));',
+        'color: var(--button-bg, #1c58d9);',
+        // eslint-disable-next-line no-template-curly-in-string
+        "color: ${(props: any) => (props.notified ? 'var(--online-indicator)' : 'var(--button-bg)')};",
+        // eslint-disable-next-line no-template-curly-in-string
+        'color: ${(p) => (p.x ? "var(--sp-primary)" : "red")};',
+    ])('planted positive is caught: %s', (line) => {
+        expect(TSX_FILL_AS_TEXT.test(line)).toBe(true);
+    });
+
+    test.each([
+        'background-color: var(--button-bg);',
+        'border-color: var(--button-bg);',
+        "color='var(--button-bg)'",
+        'color: var(--sp-link);',
+        'color: var(--button-color);',
+        'color: rgba(var(--button-bg-rgb), 0.99);',
+        'color: rgba(var(--button-bg-rgb), 50%);',
+        "color={'var(--button-bg)'}",
+        '// color: var(--button-bg);',
+        ' * color: var(--button-bg);',
+        // eslint-disable-next-line no-template-curly-in-string
+        "color: ${(p) => (p.x ? 'var(--online-indicator)' : 'var(--sp-link)')};",
+    ])('planted negative is ignored: %s', (line) => {
+        expect(TSX_FILL_AS_TEXT.test(line)).toBe(false);
+    });
+
+    test('no non-test ts/tsx file under src paints text with the primary colour', () => {
+        const hits: string[] = [];
+        for (const file of tsFiles(srcDir)) {
+            fs.readFileSync(file, 'utf8').split(/\r?\n/).forEach((l, n) => {
+                if (TSX_FILL_AS_TEXT.test(l)) {
+                    hits.push(`${path.relative(srcDir, file)}:${n + 1}: ${l.trim()}`);
+                }
+            });
+        }
+        expect(hits).toEqual([]);
     });
 });

@@ -21,7 +21,7 @@ const Span = styled.span`
 const Button = styled.button<{notified: boolean}>`
     border: none;
     background: none;
-    color: ${(props: any) => (props.notified ? 'var(--online-indicator)' : 'var(--button-bg)')};
+    color: ${(props: any) => (props.notified ? 'var(--online-indicator)' : 'var(--sp-link)')};
     text-decoration: none;
     display: inline;
 `;

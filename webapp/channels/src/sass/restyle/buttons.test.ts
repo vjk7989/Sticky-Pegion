@@ -244,15 +244,15 @@ describe('3b.4.18 out-of-scope classes keep their values', () => {
         const r = resolved(buttonsCss, '.btn.btn-link');
         expect(r.height).toBe('auto');
         expect(r.background).toBe('transparent');
-        expect(r.color).toBe('rgb(var(--button-bg-rgb))');
-        expect(resolved(buttonsCss, '.btn.btn-link:hover').color).toBe('rgb(var(--button-bg-rgb))');
+        expect(r.color).toBe('var(--sp-link)');
+        expect(resolved(buttonsCss, '.btn.btn-link:hover').color).toBe('var(--sp-link)');
         expect(resolved(buttonsCss, '.btn.btn-link.btn-sm').height).toBe('32px');
     });
 
     test('.btn.btn-quaternary', () => {
         const r = resolved(buttonsCss, '.btn.btn-quaternary');
         expect(r.background).toBe('transparent');
-        expect(r.color).toBe('rgb(var(--button-bg-rgb))');
+        expect(r.color).toBe('var(--sp-link)');
         expect(resolved(buttonsCss, '.btn.btn-quaternary:hover').background).toBe('rgba(var(--button-bg-rgb), 0.08)');
     });
 
@@ -763,7 +763,7 @@ describe('3b.4.18 cascade: out-of-scope classes', () => {
     test('.btn-link keeps its auto height and link colour; :disabled turns --sp-text-disabled', () => {
         const el = btn('btn-link');
         expect(winner(el, ['height'])).toBe('auto');
-        expect(color(el)).toBe('rgb(var(--button-bg-rgb))');
+        expect(color(el)).toBe('var(--sp-link)');
         expect(color(btn('btn-link', '', {attr: 'disabled'}))).toBe('var(--sp-text-disabled)');
     });
 

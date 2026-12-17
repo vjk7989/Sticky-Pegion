@@ -392,7 +392,7 @@ const TabsWrapper = styled.div`
                 border-bottom: 2px solid var(--button-bg);
 
                 a {
-                    color: var(--button-bg);
+                    color: var(--sp-link);
                 }
             }
 

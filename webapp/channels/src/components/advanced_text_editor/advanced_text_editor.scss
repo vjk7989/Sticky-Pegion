@@ -249,7 +249,7 @@
 
     &__action-button--active {
         background: rgba(var(--button-bg-rgb), 0.08);
-        color: rgb(var(--button-bg-rgb));
+        color: var(--sp-link); // ADR-067
     }
 
     &__cell {

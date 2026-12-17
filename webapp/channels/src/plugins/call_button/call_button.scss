@@ -6,7 +6,7 @@ button {
         justify-content: center;
         padding: 10px 12px;
         border-radius: 4px;
-        color: rgb(var(--button-bg-rgb));
+        color: var(--sp-link); // ADR-067
 
         &:hover {
             background: rgba(var(--button-bg-rgb), 0.08);
@@ -68,7 +68,7 @@ button {
             display: flex;
             padding: 6px 20px 6px 16px;
             margin: 0;
-            color: rgb(var(--button-bg-rgb));
+            color: var(--sp-link); // ADR-067
             font-size: 14px;
             line-height: 20px;
 

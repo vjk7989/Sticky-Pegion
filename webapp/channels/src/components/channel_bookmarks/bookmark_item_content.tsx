@@ -285,14 +285,14 @@ const Chip = styled.div<{$disableInteractions: boolean}>`
         &--active:hover {
             a {
                 background: rgba(var(--button-bg-rgb), 0.08);
-                color: rgb(var(--button-bg-rgb)) !important;
+                color: var(--sp-link) !important;
 
                 .icon__text {
-                    color: rgb(var(--button-bg));
+                    color: var(--sp-link);
                 }
 
                 .icon {
-                    color: rgb(var(--button-bg));
+                    color: var(--sp-link);
                 }
             }
         }
