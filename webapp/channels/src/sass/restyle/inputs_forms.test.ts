@@ -157,7 +157,7 @@ describe('3b.4.19 inputs and forms', () => {
         expect(get(inputCss, `${f}:hover`, 'border-color')).toBe('rgba(var(--sp-text-base-rgb), 0.16)');
         expect(get(inputCss, `${f}:focus-within`, 'border-color')).toBe('var(--sp-focus)');
         expect(get(inputCss, `${f}:focus-within`, 'box-shadow')).toBeUndefined();
-        expect(get(inputCss, `${f}:focus-within .Input_legend`, 'color')).toBe('var(--sp-focus)');
+        expect(get(inputCss, `${f}:focus-within .Input_legend`, 'color')).toBe('var(--sp-link)');
         expect(get(inputCss, '.Input_container .Input:not(textarea)', 'height')).toBe('calc(var(--sp-control-height-32) - 2px)');
         expect(get(inputCss, '.Input_container .Input.large:not(textarea)', 'height')).toBe('calc(var(--sp-control-height-40) - 2px)');
         expect(get(inputCss, '.Input_container .Input', 'color')).toBe('var(--sp-text-caption)');
@@ -168,7 +168,7 @@ describe('3b.4.19 inputs and forms', () => {
         expect(get(inputCss, '.Input_container .Input_legend', 'color')).toBe('var(--sp-text-secondary)');
         expect(get(inputCss, '.Input_container .Input_legend', 'background-color')).toBe('var(--sp-panel-bg)');
         expect(get(inputCss, '.Input_container .Input_fieldset___error', 'border-color')).toBe('var(--error-text)');
-        expect(get(inputCss, '.Input_container .Input_fieldset___error', 'color')).toBe('var(--error-text)');
+        expect(get(inputCss, '.Input_container .Input_fieldset___error', 'color')).toBe('var(--sp-danger-text)');
         expect(get(inputCss, '.Input_container .Input_wrapper .form-control[disabled]', 'color')).toBe('var(--sp-text-disabled)');
         expect(get(inputCss, '.Input_container .Input_wrapper .form-control[disabled]', 'opacity')).toBeUndefined();
         expect(get(inputCss, '.Input_container.disabled .Input_fieldset', 'border-color')).toBe('var(--sp-border)');
@@ -771,20 +771,20 @@ describe('3b.4.19 widget Input rendered', () => {
         expect(winner(legend, 'color')).toBe('var(--sp-text-secondary)');
     });
 
-    test('error (customMessage type error): fieldset and message --error-text, hover keeps error', () => {
+    test('error (customMessage type error): fieldset and message --sp-danger-text, hover keeps error', () => {
         const {fieldset, q} = renderInput({customMessage: {type: 'error', value: 'Bad'}});
         expect(fieldset.classList.contains('Input_fieldset___error')).toBe(true);
         expect(borderColor(fieldset)).toBe('var(--error-text)');
-        expect(winner(q('.Input___customMessage'), 'color')).toBe('var(--error-text)');
+        expect(winner(q('.Input___customMessage'), 'color')).toBe('var(--sp-danger-text)');
         expect(q('.Input___customMessage').textContent).toContain('Bad');
         fieldset.classList.add('is-hover');
         expect(borderColor(fieldset)).toBe('var(--error-text)');
     });
 
-    test('hasError prop: fieldset --error-text and legend --error-text', () => {
+    test('hasError prop: fieldset --error-text and legend --sp-danger-text', () => {
         const {fieldset, q} = renderInput({hasError: true, value: 'x'});
         expect(borderColor(fieldset)).toBe('var(--error-text)');
-        expect(winner(q('.Input_legend'), 'color')).toBe('var(--error-text)');
+        expect(winner(q('.Input_legend'), 'color')).toBe('var(--sp-danger-text)');
     });
 
     test('non-error message (info) does not paint the fieldset red', () => {

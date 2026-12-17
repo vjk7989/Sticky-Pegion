@@ -43,7 +43,7 @@ describe('3b.7.30 AC: error-state notch matches the normal-state notch', () => {
         for (const p of NOTCH_PROPS) {
             expect(e[p]).toBeUndefined();
         }
-        expect(e.color).toBe('var(--error-text)');
+        expect(e.color).toBe('var(--sp-danger-text)');
     });
 
     test('the error fieldset only recolours border, colour and focus ring', () => {

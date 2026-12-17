@@ -429,7 +429,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | 3b.8.4 | Accent text: Following, Manage, Messages tab (N1) | `[x]` | Haiku green: 5762; todo: light .is-active:hover:active 4.28:1 (pre-existing leveled-bg 0.24) |
 | 3b.8.5 | Sweep: TSX primary text + TSX guard | `[x]` | Haiku green: 6460 |
 | 3b.8.6 | Danger text: compass destructive + Tag (N4) | `[ ]` | after 3b.8.3 |
-| 3b.8.7 | Input widget error text + focus label (N4, N7) | `[ ]` | after 3b.8.5 |
+| 3b.8.7 | Input widget error text + focus label (N4, N7) | `[x]` | Haiku green: 5986 (1 fail attributed to in-flight 3b.8.6 _buttons.scss line count; HEAD=477); todo: policy forms focus beats error, member_profile_inputs.scss:48 --error-text 3.6:1 dark |
 | 3b.8.8 | Workbench danger token (N4) | `[x]` | Haiku green: 3621 (month_grid excluded: in-flight 3b.8.15); custom themes delegate to --error-text (by design) |
 | 3b.8.9 | Licence page: drop the upsell (N3) | `[x]` | Haiku green: 306 jest; tsc clean on re-run (first run hit a stash race); todo: renewLicenseCard unguarded by enterpriseReady (license_settings.tsx:276, unreachable on TE) |
 | 3b.8.10 | No route for unlicensed discovery pages (V4-6) | `[x]` | Haiku green: 1184; todo: all-blocked definition loops the Redirect (pre-existing), shouldDisplay throw unguarded at admin_console.tsx:161 |

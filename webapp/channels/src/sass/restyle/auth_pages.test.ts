@@ -735,3 +735,70 @@ describe('3b.7.3 auth page text colours', () => {
         expect(src).not.toMatch(/#1e325c/i);
     });
 });
+
+// 3b.8.7: the Input widget's error text is --sp-danger-text and its focused label is --sp-link; borders, shadows and
+// the focus ring keep their tokens.
+describe('3b.8.7 Input widget error text and focus label', () => {
+    const I = '.Input_container';
+    const E = `${I} .Input_fieldset___error`;
+    const own = (sel: string, prop: string) => resolved(css.input, sel)[prop];
+
+    test.each([
+        ['.error', '.error'],
+        ['limit exceeded', `${I} .Input_limit-exceeded`],
+        ['error fieldset', E],
+        ['error fieldset focus', `${E}:focus-within`],
+        ['error fieldset focus legend', `${E}:focus-within .Input_legend`],
+        ['error legend', `${E} .Input_legend`],
+    ])('%s text is --sp-danger-text', (_n, sel) => {
+        expect(own(sel, 'color')).toBe('var(--sp-danger-text)');
+    });
+
+    test('focused label (fieldset and legend) is --sp-link; the focus border stays --sp-focus', () => {
+        expect(own(`${I} .Input_fieldset:focus-within`, 'color')).toBe('var(--sp-link)');
+        expect(own(`${I} .Input_fieldset:focus-within .Input_legend`, 'color')).toBe('var(--sp-link)');
+        expect(own(`${I} .Input_fieldset:focus-within`, 'border-color')).toBe('var(--sp-focus)');
+    });
+
+    test('error borders and the focus shadow keep --error-text', () => {
+        expect(own(`${I} .Input-border-error`, 'border-color')).toBe('var(--error-text)');
+        expect(own(E, 'border-color')).toBe('var(--error-text)');
+        expect(own(`${E}:focus-within`, 'border-color')).toBe('var(--error-text)');
+        expect(own(`${E}:focus-within`, 'box-shadow')).toBe('inset 0 0 0 1px var(--error-text)');
+        expect(own(`${E}:hover`, 'border-color')).toBe('var(--error-text)');
+    });
+
+    test('no text colour in input.scss uses --error-text', () => {
+        const bad: string[] = [];
+        postcss.parse(css.input).walkDecls('color', (d) => {
+            if (d.value.includes('--error-text')) {
+                bad.push(`${(d.parent as Rule).selector}: ${d.value}`);
+            }
+        });
+        expect(bad).toEqual([]);
+    });
+
+    const lum = (hex: string) => {
+        const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((s) => (s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4));
+        return (0.2126 * r) + (0.7152 * g) + (0.0722 * b);
+    };
+    const ratio = (a: string, b: string) => {
+        const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+        return (x + 0.05) / (y + 0.05);
+    };
+
+    test.each([
+        ['sticky_pigeon_light', 'light'],
+        ['sticky_pigeon_dark', 'dark'],
+    ])('%s: danger text and link are at least 4.5:1 on --sp-panel-bg', (key, mode) => {
+        const theme = (Preferences.THEMES as unknown as Record<string, Record<string, string>>)[key];
+        expect(css.input).toContain('var(--sp-panel-bg)');
+        expect(resolved(tokensCss, ':root')['--sp-panel-bg']).toBe('var(--center-channel-bg)');
+        expect(resolved(tokensCss, ':root')['--sp-link']).toBe('var(--link-color)');
+        const panel = theme.centerChannelBg;
+        const danger = resolved(tokensCss, `html[data-sp-theme=${mode}]`)['--sp-danger-text'];
+        expect(danger).toMatch(/^#[0-9a-f]{6}$/i);
+        expect(ratio(danger, panel)).toBeGreaterThanOrEqual(4.5);
+        expect(ratio(theme.linkColor, panel)).toBeGreaterThanOrEqual(4.5);
+    });
+});
