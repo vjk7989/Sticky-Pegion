@@ -328,6 +328,9 @@ jobs:
       - name: ci/build
         run: |
           npm run build
+      - name: ci/independence-dist
+        working-directory: ${{ github.workspace }}
+        run: python3 branding/check_independence.py --dist webapp/channels/dist
 
   # run-performance-bechmarks:
   #   uses: ./.github/workflows/performance-benchmarks.yml

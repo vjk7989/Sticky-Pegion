@@ -102,12 +102,13 @@ CI: `.github/workflows/tools-ci.yml`.
 Templates: `PULL_REQUEST_TEMPLATE.md`; `ISSUE_TEMPLATE/bug_report.yml` and `documentation_issue.yml`.
 Other: `actions/` (composite actions: `setup-buildenv`, `run-in-buildenv`, `webapp-setup`, `restore-*-cache`, `e2e-status-lanes`, ...), `scripts/` (changelog, migration and e2e helper scripts with tests), `prompts/` (AI doc and review prompts), `codeql/`, `dependabot.yml`, `codecov.yml`, `e2e-status-lanes.json`, `e2e-tests-workflows.md` (E2E workflow overview), `holopin.yml`.
 
-### Workflows (63 files in `.github/workflows/`)
+### Workflows (62 files in `.github/workflows/`)
 Fork column: OK = runs on a fork with no Mattermost secrets; FAIL/SKIP = needs secrets, or is guarded to `mattermost/mattermost`.
 
 | Workflow | Purpose | Fork |
 | --- | --- | --- |
 | `server-ci.yml` | Main server CI: guard, lint, vet, generated files, 4 Postgres shards, mmctl, build | Runs green (ADR-098). Build image is built in the run from `server/build/Dockerfile.buildenv` as `localhost/sp-build-server`; no secrets. Guard step `server/build/check_server_ci.sh` (harness `check_server_ci_test.sh`). |
+| `independence.yml` | Independence: job `static` runs the `branding/check_independence.py` unit tests and scan; job `guards` runs `check_no_enterprise.sh`, `check_no_prepackaged_plugins.sh`, `check_package_names.sh` (Go, make, python+pyyaml). `webapp-ci.yml` `build` also runs `check_independence.py --dist webapp/channels/dist` | Runs green on a fork (no secrets) |
 | `server-test-template.yml`, `server-test-merge-template.yml`, `mmctl-test-template.yml` | Reusable test jobs | Run inside server-ci on `ubuntu-latest`; no secrets, Codecov or Zephyr (ADR-098). |
 | (deleted) `server-ci-artifacts.yml`, `sentry.yaml`, `build-server-image.yml` | Mattermost-only upload, Sentry and image publishing | Removed (ADR-099). |
 | `server-ci-report.yml`, `server-image-check.yml` | Test report publishing (webhooks removed) | report runs; image-check unchanged |
