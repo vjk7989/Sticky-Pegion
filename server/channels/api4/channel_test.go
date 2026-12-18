@@ -14,17 +14,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mattermost/mattermost/server/v8/channels/web"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/web"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
-	einterfacesmocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/testutils"
+	einterfacesmocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 func TestCreateChannel(t *testing.T) {

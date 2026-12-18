@@ -13,8 +13,8 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/app/email"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/email"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
 )
 
 func (api *API) InitTeamLocal() {

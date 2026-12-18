@@ -27,9 +27,9 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
-	"github.com/mattermost/mattermost/server/v8/config"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/config"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/mail"
 )
 
 const (

@@ -19,7 +19,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
 )
 
 type testHandler struct {

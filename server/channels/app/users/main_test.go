@@ -6,7 +6,7 @@ package users
 import (
 	"testing"
 
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
 )
 
 var mainHelper *testlib.MainHelper

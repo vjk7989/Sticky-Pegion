@@ -21,7 +21,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
 )
 
 var AuthCmd = &cobra.Command{

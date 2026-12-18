@@ -6,7 +6,7 @@ package mocks
 
 import (
 	request "github.com/mattermost/mattermost/server/public/shared/request"
-	store "github.com/mattermost/mattermost/server/v8/channels/store"
+	store "github.com/stickypigeon/sticky-pigeon/server/channels/store"
 	mock "github.com/stretchr/testify/mock"
 )
 

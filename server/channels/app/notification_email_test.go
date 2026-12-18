@@ -20,11 +20,11 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/timezones"
-	emailmocks "github.com/mattermost/mattermost/server/v8/channels/app/email/mocks"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/templates"
+	emailmocks "github.com/stickypigeon/sticky-pigeon/server/channels/app/email/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/templates"
 )
 
 // Helper function to create PostNotification for testing

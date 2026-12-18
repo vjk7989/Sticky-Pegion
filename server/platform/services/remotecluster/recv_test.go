@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
 )
 
 // TestReceiveInviteConfirmation_TokenInvalidation tests that the invite token is properly

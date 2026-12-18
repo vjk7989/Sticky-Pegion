@@ -12,8 +12,8 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	sqlutils "github.com/mattermost/mattermost/server/public/utils/sql"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
 )
 
 // TestConnRecoversFromAbortedQuery covers a proxy or pooler (e.g. pgbouncer)

@@ -9,8 +9,8 @@ import (
 	"strings"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
 	"github.com/spf13/cobra"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/client"
 )
 
 func noCompletion(_ *cobra.Command, _ []string, _ string) ([]string, cobra.ShellCompDirective) {

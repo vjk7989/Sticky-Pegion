@@ -13,8 +13,8 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/mattermost/mattermost/server/v8/channels/app/oembed"
 	"github.com/pkg/errors"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/oembed"
 )
 
 // To update the list of oEmbed providers that we support:

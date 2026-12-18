@@ -30,9 +30,9 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	smocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/config"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	smocks "github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/config"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 func TestConfigListener(t *testing.T) {

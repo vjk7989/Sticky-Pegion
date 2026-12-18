@@ -17,7 +17,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/utils"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
 )
 
 // staleAfter is how old an evaluation can be before it appears to have stopped. The server

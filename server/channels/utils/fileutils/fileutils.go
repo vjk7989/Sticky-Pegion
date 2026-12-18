@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/mattermost/mattermost/server/v8"
+	"github.com/stickypigeon/sticky-pigeon/server"
 )
 
 func CommonBaseSearchPaths() []string {

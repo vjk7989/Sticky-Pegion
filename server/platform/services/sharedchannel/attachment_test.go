@@ -14,9 +14,9 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/services/remotecluster"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/remotecluster"
 )
 
 func TestOnReceiveUploadCreate(t *testing.T) {

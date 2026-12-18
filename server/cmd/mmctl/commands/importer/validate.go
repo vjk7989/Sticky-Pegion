@@ -28,10 +28,10 @@ import (
 	_ "golang.org/x/image/webp" // image decoder
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app/imports"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/imports"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
 )
 
 const (

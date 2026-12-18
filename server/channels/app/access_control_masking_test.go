@@ -16,7 +16,7 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 // Note: tests for field.GetAccessMode() live in model/property_access_test.go,

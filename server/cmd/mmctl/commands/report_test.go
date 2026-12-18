@@ -12,7 +12,7 @@ import (
 	"github.com/pkg/errors"
 	"github.com/spf13/cobra"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
 )
 
 func (s *MmctlUnitTestSuite) TestReportPostsCmdF() {

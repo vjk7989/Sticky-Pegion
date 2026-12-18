@@ -11,9 +11,9 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	storemocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	storemocks "github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 func TestSAMLSettings(t *testing.T) {

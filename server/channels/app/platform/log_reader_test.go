@@ -23,7 +23,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/config"
+	"github.com/stickypigeon/sticky-pigeon/server/config"
 )
 
 // newGetLogsTestService returns a PlatformService whose mattermost.log holds content.

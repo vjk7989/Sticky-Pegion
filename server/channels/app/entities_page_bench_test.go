@@ -13,8 +13,8 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/entities"
-	"github.com/mattermost/mattermost/server/v8/platform/services/cache"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/entities"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/cache"
 )
 
 const entityPageSize = 60

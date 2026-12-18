@@ -20,9 +20,9 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/configservice"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/imports"
-	"github.com/mattermost/mattermost/server/v8/channels/jobs"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/filestore"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/imports"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/jobs"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/filestore"
 )
 
 type AppIface interface {

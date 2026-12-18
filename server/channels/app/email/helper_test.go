@@ -13,12 +13,12 @@ import (
 	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/users"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/config"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/templates"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/users"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/config"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/templates"
 	"github.com/stretchr/testify/require"
 )
 

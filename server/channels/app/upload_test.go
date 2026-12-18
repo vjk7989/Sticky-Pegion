@@ -16,9 +16,9 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/imgutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/fileutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/imgutils"
 )
 
 func TestCreateUploadSession(t *testing.T) {

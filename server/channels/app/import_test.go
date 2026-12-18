@@ -24,10 +24,10 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/imports"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/imports"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/fileutils"
 )
 
 func checkPreference(t *testing.T, a *App, userID string, category string, name string, value string) {

@@ -48,10 +48,10 @@ describe("shard-split.js", () => {
   describe("round-robin fallback (no timing data)", () => {
     it("distributes packages evenly across shards", () => {
       const packages = [
-        "github.com/mattermost/mattermost/server/v8/channels/api4",
-        "github.com/mattermost/mattermost/server/v8/channels/app",
-        "github.com/mattermost/mattermost/server/v8/channels/store/sqlstore",
-        "github.com/mattermost/mattermost/server/v8/config",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/api4",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/app",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/store/sqlstore",
+        "github.com/stickypigeon/sticky-pigeon/server/config",
       ];
 
       // Collect assignments from all shards
@@ -84,12 +84,12 @@ describe("shard-split.js", () => {
         "utf8"
       );
       const packages = [
-        "github.com/mattermost/mattermost/server/v8/channels/api4",
-        "github.com/mattermost/mattermost/server/v8/channels/app",
-        "github.com/mattermost/mattermost/server/v8/channels/store/sqlstore",
-        "github.com/mattermost/mattermost/server/v8/config",
-        "github.com/mattermost/mattermost/server/v8/enterprise/elasticsearch",
-        "github.com/mattermost/mattermost/server/v8/enterprise/compliance",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/api4",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/app",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/store/sqlstore",
+        "github.com/stickypigeon/sticky-pigeon/server/config",
+        "github.com/stickypigeon/sticky-pigeon/server/enterprise/elasticsearch",
+        "github.com/stickypigeon/sticky-pigeon/server/enterprise/compliance",
         "github.com/mattermost/mattermost/server/public/model",
       ];
 
@@ -138,10 +138,10 @@ describe("shard-split.js", () => {
         "utf8"
       );
       const packages = [
-        "github.com/mattermost/mattermost/server/v8/channels/api4",
-        "github.com/mattermost/mattermost/server/v8/channels/app",
-        "github.com/mattermost/mattermost/server/v8/channels/store/sqlstore",
-        "github.com/mattermost/mattermost/server/v8/config",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/api4",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/app",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/store/sqlstore",
+        "github.com/stickypigeon/sticky-pigeon/server/config",
       ];
 
       for (let i = 0; i < 4; i++) {
@@ -177,7 +177,7 @@ describe("shard-split.js", () => {
           JSON.stringify({
             Time: "2025-03-20T10:00:00Z",
             Action: "pass",
-            Package: "github.com/mattermost/mattermost/server/v8/channels/api4",
+            Package: "github.com/stickypigeon/sticky-pigeon/server/channels/api4",
             Test: test,
             Elapsed: elapsed,
           })
@@ -192,7 +192,7 @@ describe("shard-split.js", () => {
           JSON.stringify({
             Time: "2025-03-20T10:00:00Z",
             Action: "pass",
-            Package: "github.com/mattermost/mattermost/server/v8/config",
+            Package: "github.com/stickypigeon/sticky-pigeon/server/config",
             Test: test,
             Elapsed: elapsed,
           })
@@ -201,8 +201,8 @@ describe("shard-split.js", () => {
 
       const gotestsumJson = lines.join("\n");
       const packages = [
-        "github.com/mattermost/mattermost/server/v8/channels/api4",
-        "github.com/mattermost/mattermost/server/v8/config",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/api4",
+        "github.com/stickypigeon/sticky-pigeon/server/config",
       ];
 
       // With 2 shards, api4 tests should be split across shards
@@ -224,7 +224,7 @@ describe("shard-split.js", () => {
             const parts = line.split(" ");
             assert.equal(
               parts[0],
-              "github.com/mattermost/mattermost/server/v8/channels/api4",
+              "github.com/stickypigeon/sticky-pigeon/server/channels/api4",
               "Heavy package should be api4"
             );
             // Regex is like "^TestGetChannel$|^TestCreatePost$"
@@ -306,8 +306,8 @@ describe("shard-split.js", () => {
   describe("enterprise package separation", () => {
     it("separates enterprise packages into EE output", () => {
       const packages = [
-        "github.com/mattermost/mattermost/server/v8/channels/app",
-        "github.com/mattermost/mattermost/server/v8/enterprise/compliance",
+        "github.com/stickypigeon/sticky-pigeon/server/channels/app",
+        "github.com/stickypigeon/sticky-pigeon/server/enterprise/compliance",
       ];
 
       const result = runSolver({

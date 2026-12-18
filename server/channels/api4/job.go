@@ -13,11 +13,11 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/mattermost/mattermost/server/v8/platform/shared/filestore"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/filestore"
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/web"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/web"
 )
 
 func (api *API) InitJob() {

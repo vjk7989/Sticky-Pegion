@@ -14,7 +14,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
 )
 
 // testNoopPlatform satisfies PlatformIface for API tests that trigger websocket/cache notifications.

@@ -24,12 +24,12 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	storemocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
-	eMocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/filestore"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	storemocks "github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/fileutils"
+	eMocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/searchengine/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/filestore"
 )
 
 func TestGeneratePublicLinkHash(t *testing.T) {

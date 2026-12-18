@@ -16,7 +16,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/httpservice"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/testutils"
 )
 
 func makeTestLocalProxy() *ImageProxy {

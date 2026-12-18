@@ -12,11 +12,11 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/api4"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/healthchecktest"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/api4"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/healthchecktest"
 )
 
 // mmctl health check --packet on a server's Support Packet prints the findings mmctl health check

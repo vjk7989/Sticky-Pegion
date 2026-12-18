@@ -1,6 +1,6 @@
 with-expecter: false
 packages:
-  github.com/mattermost/mattermost/server/v8/channels/app/email:
+  github.com/stickypigeon/sticky-pigeon/server/channels/app/email:
     config:
       dir: "channels/app/email/mocks"
       filename: "{{.InterfaceName}}.go"

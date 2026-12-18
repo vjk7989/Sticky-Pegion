@@ -16,12 +16,12 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/api4"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
-	"github.com/mattermost/mattermost/server/v8/channels/web"
-	"github.com/mattermost/mattermost/server/v8/channels/wsapi"
-	"github.com/mattermost/mattermost/server/v8/config"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/api4"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/web"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/wsapi"
+	"github.com/stickypigeon/sticky-pigeon/server/config"
 )
 
 var serverCmd = &cobra.Command{

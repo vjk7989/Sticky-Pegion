@@ -11,7 +11,7 @@ import (
 
 	"github.com/sirupsen/logrus"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
 )
 
 // mlogLevels maps the mlog levels logrus doesn't have to the closest one it does.

@@ -15,9 +15,9 @@ import (
 	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
 	"github.com/mattermost/mattermost/server/public/shared/request"
 	putils "github.com/mattermost/mattermost/server/public/utils"
-	emailmocks "github.com/mattermost/mattermost/server/v8/channels/app/email/mocks"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	eMocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	emailmocks "github.com/stickypigeon/sticky-pigeon/server/channels/app/email/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
+	eMocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 	"github.com/stretchr/testify/require"
 )
 

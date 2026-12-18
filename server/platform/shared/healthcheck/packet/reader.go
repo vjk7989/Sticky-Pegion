@@ -21,7 +21,7 @@ import (
 	"github.com/goccy/go-yaml"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
 )
 
 // Packet is a parsed Support Packet: the snapshot to evaluate, plus what the caller should

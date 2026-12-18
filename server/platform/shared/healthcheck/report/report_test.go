@@ -17,7 +17,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	serveri18n "github.com/mattermost/mattermost/server/v8/i18n"
+	serveri18n "github.com/stickypigeon/sticky-pigeon/server/i18n"
 )
 
 var update = flag.Bool("update", false, "rewrite the golden files in testdata")

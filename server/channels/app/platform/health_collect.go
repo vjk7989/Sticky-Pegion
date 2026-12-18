@@ -11,7 +11,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
 )
 
 // CollectHealthSnapshot collects every connected node's diagnostics for a health check run and

@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/fileutils"
 )
 
 // TranslationsPreInit loads translations from filesystem if they are not

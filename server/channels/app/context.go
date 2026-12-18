@@ -7,7 +7,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/store/sqlstore"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/sqlstore"
 )
 
 // RequestContextWithMaster adds the context value that master DB should be selected for this request.

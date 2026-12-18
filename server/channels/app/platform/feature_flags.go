@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/app/featureflag"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/featureflag"
 )
 
 // SetupFeatureFlags called on startup and when the cluster leader changes.

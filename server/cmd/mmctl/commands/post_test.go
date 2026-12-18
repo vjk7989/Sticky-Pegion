@@ -15,8 +15,8 @@ import (
 	"github.com/spf13/cobra"
 	"go.uber.org/mock/gomock"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
 	"github.com/spf13/viper"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
 )
 
 func (s *MmctlUnitTestSuite) TestPostCreateCmdF() {

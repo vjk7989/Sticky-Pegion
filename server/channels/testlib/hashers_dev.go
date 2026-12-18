@@ -5,7 +5,7 @@
 
 package testlib
 
-import "github.com/mattermost/mattermost/server/v8/channels/app/password/hashers"
+import "github.com/stickypigeon/sticky-pigeon/server/channels/app/password/hashers"
 
 func setupFastTestHasher() {
 	hashers.SetTestHasher(hashers.FastTestHasher())

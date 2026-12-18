@@ -4,8 +4,8 @@
 package app
 
 import (
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	ejobs "github.com/mattermost/mattermost/server/v8/einterfaces/jobs"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces"
+	ejobs "github.com/stickypigeon/sticky-pigeon/server/einterfaces/jobs"
 )
 
 var accountMigrationInterface func(*App) einterfaces.AccountMigrationInterface

@@ -12,7 +12,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/fileutils"
 )
 
 func TestSanitizePath(t *testing.T) {

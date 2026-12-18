@@ -5,7 +5,7 @@ package app
 
 import (
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/platform"
 )
 
 // PopulateWebConnConfig checks if the connection id already exists in the hub,

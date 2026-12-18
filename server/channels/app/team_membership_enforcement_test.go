@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 // setupTeamABACEnforcement returns a TestHelper with the team ABAC kill switch,

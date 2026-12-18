@@ -17,10 +17,10 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/platform/services/remotecluster"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/filestore"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/remotecluster"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/filestore"
 )
 
 const (

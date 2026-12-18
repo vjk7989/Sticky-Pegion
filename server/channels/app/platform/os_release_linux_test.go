@@ -16,7 +16,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8"
+	"github.com/stickypigeon/sticky-pigeon/server"
 )
 
 func osReleaseSample(name string) string {

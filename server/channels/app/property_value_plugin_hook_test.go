@@ -14,8 +14,8 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	storemocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	storemocks "github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
 )
 
 func TestPropertyValuesHookCalls(t *testing.T) {

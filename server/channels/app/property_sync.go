@@ -16,8 +16,8 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/properties"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/properties"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
 )
 
 // propertySyncMaxOptionRetries bounds how often a sync re-reads an option list

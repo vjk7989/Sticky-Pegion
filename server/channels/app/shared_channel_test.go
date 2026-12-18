@@ -25,12 +25,12 @@ import (
 	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/plugin/utils"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/platform/services/remotecluster"
-	"github.com/mattermost/mattermost/server/v8/platform/services/sharedchannel"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/fileutils"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/remotecluster"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/sharedchannel"
 )
 
 func setupSharedChannels(tb testing.TB) *TestHelper {

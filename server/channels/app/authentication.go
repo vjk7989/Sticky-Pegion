@@ -14,11 +14,11 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/hashers"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/phcparser"
-	"github.com/mattermost/mattermost/server/v8/channels/app/users"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mfa"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/password/hashers"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/password/phcparser"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/users"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/mfa"
 )
 
 type TokenLocation int

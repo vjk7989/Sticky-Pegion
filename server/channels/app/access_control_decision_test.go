@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	eMocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	eMocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 func TestSearchAllowedActionsForCurrentUser(t *testing.T) {

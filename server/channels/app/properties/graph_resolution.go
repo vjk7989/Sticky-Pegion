@@ -11,7 +11,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
 )
 
 // The options of a graph property field form a hierarchy, and this is where

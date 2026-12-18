@@ -13,8 +13,8 @@ import (
 	"testing"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
 	"github.com/spf13/cobra"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
 	"github.com/stretchr/testify/require"
 	gomock "go.uber.org/mock/gomock"
 )
@@ -45,7 +45,7 @@ func TestComplianceExportJobDataKeysPinned(t *testing.T) {
 	require.Equal(t, "export_dir", jobDataExportDir)
 }
 
-// mmctl must not import anything under server/v8/enterprise, with or without
+// mmctl must not import anything under sticky-pigeon/server/enterprise, with or without
 // the `sourceavailable production` tags (AC1). Files are filtered by their
 // build constraints for each tag set.
 func TestComplianceExportNoEnterpriseImport(t *testing.T) {

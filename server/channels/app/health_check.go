@@ -12,10 +12,10 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/jobs/health_check"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
-	_ "github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/rules"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/jobs/health_check"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
+	_ "github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/rules"
 )
 
 // HealthCheckService evaluates the built-in health rules and reconciles the results into

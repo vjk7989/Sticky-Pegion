@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
 	"github.com/stretchr/testify/require"
 )
 

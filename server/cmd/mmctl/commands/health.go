@@ -18,14 +18,14 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
-	serveri18n "github.com/mattermost/mattermost/server/v8/i18n"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/packet"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/report"
-	_ "github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/rules"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/releases"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/client"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
+	serveri18n "github.com/stickypigeon/sticky-pigeon/server/i18n"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/packet"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/report"
+	_ "github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/rules"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/releases"
 )
 
 // healthRunPollInterval is how often health run checks on the run it started. A variable so tests

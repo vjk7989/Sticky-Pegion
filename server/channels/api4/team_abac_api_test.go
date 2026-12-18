@@ -13,7 +13,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 // enableTeamABAC turns on the license + config the team ABAC paths require and

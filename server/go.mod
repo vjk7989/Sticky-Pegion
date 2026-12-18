@@ -1,4 +1,4 @@
-module github.com/mattermost/mattermost/server/v8
+module github.com/stickypigeon/sticky-pigeon/server
 
 go 1.27.4
 

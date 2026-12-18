@@ -22,7 +22,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/testutils"
 )
 
 // testBudget returns a generous ExtractionBudget for use in unit tests.

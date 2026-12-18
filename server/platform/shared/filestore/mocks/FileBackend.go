@@ -7,7 +7,7 @@ package mocks
 import (
 	io "io"
 
-	filestore "github.com/mattermost/mattermost/server/v8/platform/shared/filestore"
+	filestore "github.com/stickypigeon/sticky-pigeon/server/platform/shared/filestore"
 
 	mock "github.com/stretchr/testify/mock"
 

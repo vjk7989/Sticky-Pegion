@@ -13,8 +13,8 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/platform"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
 )
 
 // TestGetGroup tests basic group retrieval and verifies that ViewUsersRestrictions

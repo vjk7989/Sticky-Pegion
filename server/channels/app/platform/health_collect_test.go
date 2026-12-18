@@ -20,11 +20,11 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/packet"
-	_ "github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/rules"
+	"github.com/stickypigeon/sticky-pigeon/server"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/packet"
+	_ "github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/rules"
 )
 
 // healthCollectCluster is this node, "local", in a cluster of infos. collect answers

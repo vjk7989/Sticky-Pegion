@@ -15,10 +15,10 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/jobs"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/jobs"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/testutils"
 )
 
 func enterpriseLicense() *model.License {

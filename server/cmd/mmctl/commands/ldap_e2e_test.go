@@ -8,12 +8,12 @@ import (
 	"time"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/api4"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
 	"github.com/spf13/cobra"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/api4"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/testutils"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/client"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
 )
 
 func configForLdap(th *api4.TestHelper) {

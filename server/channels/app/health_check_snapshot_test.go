@@ -22,11 +22,11 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/healthchecktest"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/packet"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/releases"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/healthchecktest"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/packet"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/releases"
 )
 
 // Not parallel: it clears the latest-version cache that TestGetLatestVersion also uses.

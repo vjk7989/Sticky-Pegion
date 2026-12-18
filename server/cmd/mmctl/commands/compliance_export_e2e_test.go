@@ -13,11 +13,11 @@ import (
 	"strconv"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8"
-	st "github.com/mattermost/mattermost/server/v8/channels/store/storetest"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
 	"github.com/spf13/cobra"
+	"github.com/stickypigeon/sticky-pigeon/server"
+	st "github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/client"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
 )
 
 func (s *MmctlE2ETestSuite) TestComplianceExportListCmdE2E() {

@@ -12,7 +12,7 @@ import (
 	"strings"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/imgutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/imgutils"
 )
 
 func getInfoForBytes(name string, data io.ReadSeeker, size int) (*model.FileInfo, *model.AppError) {

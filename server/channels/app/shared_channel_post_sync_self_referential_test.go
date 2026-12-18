@@ -17,7 +17,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/platform/services/sharedchannel"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/sharedchannel"
 )
 
 // postSyncRecorder stands in for a remote and records every post it is sent.

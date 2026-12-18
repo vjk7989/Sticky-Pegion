@@ -22,12 +22,12 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	smocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
-	"github.com/mattermost/mattermost/server/v8/config"
+	"github.com/stickypigeon/sticky-pigeon/server"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	smocks "github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/fileutils"
+	"github.com/stickypigeon/sticky-pigeon/server/config"
 )
 
 // shortCPUProfileDuration keeps GenerateSupportPacket calls fast in tests

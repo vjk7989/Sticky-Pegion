@@ -5,8 +5,8 @@ package auth
 
 import (
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/rules/internal/probes"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/rules/internal/probes"
 )
 
 func init() {

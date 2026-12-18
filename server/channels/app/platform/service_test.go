@@ -20,9 +20,9 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/markdown"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
-	"github.com/mattermost/mattermost/server/v8/config"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest"
+	"github.com/stickypigeon/sticky-pigeon/server/config"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 // A copy of validTestLicense from channels/utils/license_test.go

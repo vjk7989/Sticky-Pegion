@@ -12,7 +12,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/plugin"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
 )
 
 const maxSAMLResponseSize = 2 * 1024 * 1024 // 2MB

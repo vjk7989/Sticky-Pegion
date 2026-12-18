@@ -32,8 +32,8 @@ import (
 	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	platform_mocks "github.com/mattermost/mattermost/server/v8/channels/app/platform/mocks"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	platform_mocks "github.com/stickypigeon/sticky-pigeon/server/channels/app/platform/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 func TestPopulateWebConnConfigRejectedResume(t *testing.T) {

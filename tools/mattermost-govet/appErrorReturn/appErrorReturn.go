@@ -42,7 +42,7 @@ var (
 func init() {
 	Analyzer.Flags.StringVar(&baselinePath, "baseline", "", "Path to the baseline file of functions still allowed to return *model.AppError; the check is disabled when empty")
 	Analyzer.Flags.StringVar(&baselineDigest, "baselineDigest", "", "SHA-256 of the baseline file; go vet caches results by flags rather than file contents, so pass it to re-check when only the baseline changes")
-	Analyzer.Flags.StringVar(&scope, "scope", "github.com/mattermost/mattermost/server/v8/channels/app", "Import path of the package tree to check")
+	Analyzer.Flags.StringVar(&scope, "scope", "github.com/stickypigeon/sticky-pigeon/server/channels/app", "Import path of the package tree to check")
 	Analyzer.Flags.BoolVar(&list, "list", false, "Report every function returning *model.AppError as a baseline entry instead of checking the baseline")
 }
 

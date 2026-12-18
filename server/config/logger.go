@@ -20,7 +20,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/utils"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/fileutils"
 )
 
 const (

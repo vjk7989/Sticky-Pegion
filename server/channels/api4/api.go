@@ -10,9 +10,9 @@ import (
 	_ "github.com/mattermost/go-i18n/i18n"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/channels/manualtesting"
-	"github.com/mattermost/mattermost/server/v8/channels/web"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/manualtesting"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/web"
 )
 
 type Routes struct {

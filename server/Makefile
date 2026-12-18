@@ -49,7 +49,7 @@ endif
 # mmctl
 MMCTL_BUILD_TAGS =
 MMCTL_TESTFLAGS ?= -timeout 30m
-MMCTL_PKG = github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands
+MMCTL_PKG = github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/commands
 MMCTL_BUILD_DATE = $(shell date -u +'%Y-%m-%dT%H:%M:%SZ')
 MMCTL_GIT_COMMIT = $(shell git rev-parse HEAD)
 MMCTL_GIT_TREE_STATE = $(shell if [ -n "$$(git status --porcelain 2>/dev/null)" ]; then echo "dirty"; else echo "clean"; fi)
@@ -149,8 +149,8 @@ DIST_PATH_FREEBSD_ARM64=$(DIST_ROOT)/freebsd_arm64/sticky-pigeon
 DIST_PATH_WIN=$(DIST_ROOT)/windows/sticky-pigeon
 
 # Packages lists
-TE_PACKAGES=$(shell $(GO) list ./public/...) $(shell $(GO) list ./... | grep -vE 'server/v8/cmd/mmctl')
-MMCTL_PACKAGES=$(shell $(GO) list ./... | grep -E 'server/v8/cmd/mmctl')
+TE_PACKAGES=$(shell $(GO) list ./public/...) $(shell $(GO) list ./... | grep -vE 'sticky-pigeon/server/cmd/mmctl')
+MMCTL_PACKAGES=$(shell $(GO) list ./... | grep -E 'sticky-pigeon/server/cmd/mmctl')
 
 TEMPLATES_DIR=templates
 
@@ -412,7 +412,7 @@ install-mockgen:
 
 .PHONY: mmctl-mocks
 mmctl-mocks: setup-go-work install-mockgen ## Creates mocks for mmctl
-	$(GOBIN)/mockgen -destination=cmd/mmctl/mocks/client_mock.go -copyright_file=cmd/mmctl/mocks/copyright.txt -package=mocks github.com/mattermost/mattermost/server/v8/cmd/mmctl/client Client
+	$(GOBIN)/mockgen -destination=cmd/mmctl/mocks/client_mock.go -copyright_file=cmd/mmctl/mocks/copyright.txt -package=mocks github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/client Client
 
 .PHONY: pluginapi
 pluginapi: setup-go-work ## Generates api and hooks glue code for plugins

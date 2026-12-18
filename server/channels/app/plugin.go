@@ -24,8 +24,8 @@ import (
 	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
-	"github.com/mattermost/mattermost/server/v8/platform/services/marketplace"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/fileutils"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/marketplace"
 )
 
 // prepackagedPluginsDir is the hard-coded folder name where prepackaged plugins are bundled

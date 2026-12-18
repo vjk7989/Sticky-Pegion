@@ -11,7 +11,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	eMocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	eMocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 	"github.com/stretchr/testify/require"
 )
 

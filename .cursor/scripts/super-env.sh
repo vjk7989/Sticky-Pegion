@@ -211,7 +211,7 @@ cmd_link() {
   fi
 
   uses+=("$ROOT/server/public")
-  if grep -q 'github.com/mattermost/mattermost/server/v8 ' "$dir/go.mod" 2>/dev/null; then
+  if grep -q 'github.com/stickypigeon/sticky-pigeon/server ' "$dir/go.mod" 2>/dev/null; then
     uses+=("$ROOT/server")
   fi
 

@@ -6,7 +6,7 @@ package slashcommands
 import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app"
 )
 
 type OpenProvider struct {

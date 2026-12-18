@@ -17,7 +17,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
 )
 
 const minFirstPartSize = 5 * 1024 * 1024 // 5MB

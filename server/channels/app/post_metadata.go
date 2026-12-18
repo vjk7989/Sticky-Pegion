@@ -27,11 +27,11 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/markdown"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/imaging"
-	"github.com/mattermost/mattermost/server/v8/channels/app/oembed"
-	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/imgutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/imaging"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/oembed"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/platform"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/imgutils"
 )
 
 type linkMetadataCache struct {

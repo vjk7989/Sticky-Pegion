@@ -19,8 +19,8 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/platform/services/remotecluster"
-	"github.com/mattermost/mattermost/server/v8/platform/services/sharedchannel"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/remotecluster"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/sharedchannel"
 )
 
 // TestSharedChannelGlobalUserSyncSelfReferential is a comprehensive test suite for MM-62751

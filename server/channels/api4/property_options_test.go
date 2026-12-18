@@ -17,7 +17,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app"
 )
 
 // optionTestFields is the shape every subtest below works against: a template

@@ -18,7 +18,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/properties"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/properties"
 )
 
 // registerTestPlugin writes a minimal manifest into the test server's plugin

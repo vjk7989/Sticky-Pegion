@@ -20,7 +20,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mattermost/commands"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mattermost/commands"
 )
 
 func TestMattermostRootCmdBranding(t *testing.T) {

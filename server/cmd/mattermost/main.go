@@ -6,11 +6,11 @@ package main
 import (
 	"os"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mattermost/commands"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mattermost/commands"
 	// Import and register app layer slash commands
-	_ "github.com/mattermost/mattermost/server/v8/channels/app/slashcommands"
+	_ "github.com/stickypigeon/sticky-pigeon/server/channels/app/slashcommands"
 	// Plugins
-	_ "github.com/mattermost/mattermost/server/v8/channels/app/oauthproviders/gitlab"
+	_ "github.com/stickypigeon/sticky-pigeon/server/channels/app/oauthproviders/gitlab"
 )
 
 func main() {

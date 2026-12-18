@@ -23,7 +23,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/web"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/web"
 )
 
 const scopedSessionErrorID = "api.context.scoped_session_out_of_scope.app_error"

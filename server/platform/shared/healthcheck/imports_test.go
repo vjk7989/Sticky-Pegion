@@ -17,7 +17,7 @@ import (
 // config.IsAuditLoggingActive for packets from servers that do not record their audit logging
 // state. Remove it with that fallback.
 func TestImportsStayOutOfTheServer(t *testing.T) {
-	const server = "github.com/mattermost/mattermost/server/v8"
+	const server = "github.com/stickypigeon/sticky-pigeon/server"
 	const tree = server + "/platform/shared/healthcheck"
 	allowed := map[string]bool{server + "/config": true}
 

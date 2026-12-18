@@ -25,9 +25,9 @@ import (
 	"go.uber.org/mock/gomock"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/report"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/report"
 )
 
 func healthTestFindings(lastSeen time.Time) []*model.HealthFinding {

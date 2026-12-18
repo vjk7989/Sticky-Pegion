@@ -11,11 +11,11 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/store/searchlayer"
-	"github.com/mattermost/mattermost/server/v8/channels/store/sqlstore"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/searchlayer"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/sqlstore"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/searchengine"
 	"github.com/stretchr/testify/require"
 )
 

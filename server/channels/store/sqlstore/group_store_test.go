@@ -8,7 +8,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest"
 )
 
 func TestGroupStore(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
 )
 
 // MaxRemoteResponseSize is the number of bytes read from a remote server's reply to an outbound

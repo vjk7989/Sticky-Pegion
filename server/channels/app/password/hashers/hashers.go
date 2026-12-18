@@ -45,7 +45,7 @@ import (
 	"strings"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/phcparser"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/password/phcparser"
 )
 
 // PasswordHasher is a password hasher compliant with the PHC string format:

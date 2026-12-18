@@ -18,8 +18,8 @@ import (
 	"github.com/jmoiron/sqlx"
 
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
 	sq "github.com/mattermost/squirrel"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest"
 )
 
 type StoreTestWrapper struct {

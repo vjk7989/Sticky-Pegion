@@ -128,7 +128,7 @@ func linkSweepServerRoot(t *testing.T) string {
 	root := filepath.Clean(filepath.Join(filepath.Dir(self), "..", "..", ".."))
 	gomod, err := os.ReadFile(filepath.Join(root, "go.mod"))
 	require.NoError(t, err, "expected server/go.mod at %s", root)
-	require.Contains(t, string(gomod), "module github.com/mattermost/mattermost/server/v8")
+	require.Contains(t, string(gomod), "module github.com/stickypigeon/sticky-pigeon/server")
 	return root
 }
 

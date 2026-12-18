@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/channels/store/searchtest"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/searchtest"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest"
 )
 
 func TestChannelStore(t *testing.T) {

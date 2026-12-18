@@ -10,10 +10,10 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/plugin/plugintest/mock"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/platform"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 	"github.com/stretchr/testify/require"
 )
 

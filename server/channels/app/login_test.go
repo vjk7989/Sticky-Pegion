@@ -16,8 +16,8 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/hashers"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/phcparser"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/password/hashers"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/password/phcparser"
 )
 
 func TestCWSLogin(t *testing.T) {

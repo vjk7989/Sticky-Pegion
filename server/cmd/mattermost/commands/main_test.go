@@ -9,8 +9,8 @@ import (
 	"testing"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/api4"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/api4"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
 )
 
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.

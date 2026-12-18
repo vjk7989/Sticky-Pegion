@@ -11,10 +11,10 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/store/searchlayer"
-	storemocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine"
-	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/searchlayer"
+	storemocks "github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/searchengine"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/searchengine/mocks"
 )
 
 func TestFileIndexing(t *testing.T) {

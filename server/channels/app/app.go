@@ -13,10 +13,10 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/httpservice"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/timezones"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/platform/services/imageproxy"
-	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/templates"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/imageproxy"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/searchengine"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/templates"
 )
 
 // App is a pure functional component that does not have any fields, except Server.

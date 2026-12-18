@@ -17,8 +17,8 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	email "github.com/mattermost/mattermost/server/v8/channels/app/email"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	email "github.com/stickypigeon/sticky-pigeon/server/channels/app/email"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
 )
 
 func (a *App) emailNotificationContentsType() string {

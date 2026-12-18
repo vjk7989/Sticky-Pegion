@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	app "github.com/mattermost/mattermost/server/v8/channels/app"
+	app "github.com/stickypigeon/sticky-pigeon/server/channels/app"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

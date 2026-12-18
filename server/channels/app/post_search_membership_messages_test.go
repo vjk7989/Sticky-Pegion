@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/platform/services/searchengine/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/searchengine/mocks"
 )
 
 // Search drops join/leave messages from a channel that hides them on every page, whether

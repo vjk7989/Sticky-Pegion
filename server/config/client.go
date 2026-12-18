@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/fips"
+	"github.com/stickypigeon/sticky-pigeon/server/fips"
 )
 
 // GenerateClientConfig renders the given configuration for a client.

@@ -19,9 +19,9 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/plugin"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	storemocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	einterfacesmocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	storemocks "github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	einterfacesmocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 const scopeTestPluginID = "com.example.scoped"

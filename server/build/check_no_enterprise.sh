@@ -24,7 +24,7 @@ if [ ! -f Makefile ] || [ ! -d build ] || [ ! -f go.mod ]; then
 	exit 2
 fi
 
-ENT_PKG='github.com/mattermost/mattermost/server/v8/enterprise'
+ENT_PKG='github.com/stickypigeon/sticky-pigeon/server/enterprise'
 
 # --- AC1: the in-tree enterprise code and its licence are gone. ---
 
@@ -50,11 +50,11 @@ else
 fi
 
 # 3. go list over the whole module, tests included, per tag set: the
-#    package graph has no server/v8/enterprise package and resolves.
+#    package graph has no sticky-pigeon/server/enterprise package and resolves.
 for tags in "" "sourceavailable" "sourceavailable production" "enterprise"; do
 	label="go list -deps -test -tags '$tags' ./..."
 	if ! go list -deps -test -tags "$tags" ./... >"$out" 2>&1; then
-		grep -n -E "server/v8/enterprise|cannot find|no required module|error" "$out" | head -n 20 >&2
+		grep -n -E "sticky-pigeon/server/enterprise|cannot find|no required module|error" "$out" | head -n 20 >&2
 		bad "$label failed"
 		continue
 	fi

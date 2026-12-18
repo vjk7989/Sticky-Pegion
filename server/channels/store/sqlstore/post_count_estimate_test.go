@@ -13,7 +13,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest"
 )
 
 func TestPostsTableStatsEstimate(t *testing.T) {

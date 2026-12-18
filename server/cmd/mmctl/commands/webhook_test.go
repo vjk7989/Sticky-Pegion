@@ -12,8 +12,8 @@ import (
 	"github.com/pkg/errors"
 	gomock "go.uber.org/mock/gomock"
 
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/mocks"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/printer"
 
 	"github.com/spf13/cobra"
 )

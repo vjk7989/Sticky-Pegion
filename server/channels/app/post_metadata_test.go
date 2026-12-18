@@ -21,9 +21,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/channels/store/sqlstore"
-	"github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/sqlstore"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
 	"github.com/stretchr/testify/mock"
 
 	"github.com/dyatlov/go-opengraph/opengraph"
@@ -35,10 +35,10 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/httpservice"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app/platform"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
-	einterfacesmocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/services/imageproxy"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/platform"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/testutils"
+	einterfacesmocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/imageproxy"
 )
 
 func TestPreparePostListForClient(t *testing.T) {

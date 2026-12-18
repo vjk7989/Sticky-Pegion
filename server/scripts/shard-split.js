@@ -46,8 +46,8 @@ const HEAVY_MS = 600000; // 600s (10 min): packages above this get test-level sp
 // Forcing them heavy lets `go test -list` enumerate their tests so the
 // bin-packer can spread them across all shards.
 const KNOWN_HEAVY_PKGS = new Set([
-    "github.com/mattermost/mattermost/server/v8/channels/api4",
-    "github.com/mattermost/mattermost/server/v8/channels/app",
+    "github.com/stickypigeon/sticky-pigeon/server/channels/api4",
+    "github.com/stickypigeon/sticky-pigeon/server/channels/app",
 ]);
 
 if (isNaN(SHARD_INDEX) || isNaN(SHARD_TOTAL) || SHARD_TOTAL < 1) {

@@ -8,8 +8,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
-	_ "github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/rules"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
+	_ "github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/rules"
 )
 
 func TestSampledCodesAreBuiltinRules(t *testing.T) {

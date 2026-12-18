@@ -22,10 +22,10 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	putils "github.com/mattermost/mattermost/server/public/utils"
 
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/channels/app/email"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/email"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
 )
 
 func (api *API) InitUser() {

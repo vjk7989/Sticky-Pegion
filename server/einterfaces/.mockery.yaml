@@ -1,7 +1,7 @@
 with-expecter: false
 resolve-type-alias: false
 packages:
-  github.com/mattermost/mattermost/server/v8/einterfaces:
+  github.com/stickypigeon/sticky-pigeon/server/einterfaces:
     config:
       all: true
       dir: "einterfaces/mocks"

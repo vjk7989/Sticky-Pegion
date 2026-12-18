@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	einterfacesmocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	einterfacesmocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"

@@ -5,7 +5,7 @@
 package mocks
 
 import (
-	einterfaces "github.com/mattermost/mattermost/server/v8/einterfaces"
+	einterfaces "github.com/stickypigeon/sticky-pigeon/server/einterfaces"
 	mock "github.com/stretchr/testify/mock"
 
 	model "github.com/mattermost/mattermost/server/public/model"

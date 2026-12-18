@@ -27,7 +27,7 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mfa"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/mfa"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
@@ -35,14 +35,14 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/app"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/hashers"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/phcparser"
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/password/hashers"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/password/phcparser"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/testutils"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/mail"
 
-	_ "github.com/mattermost/mattermost/server/v8/channels/app/oauthproviders/gitlab"
+	_ "github.com/stickypigeon/sticky-pigeon/server/channels/app/oauthproviders/gitlab"
 )
 
 func TestCreateUser(t *testing.T) {

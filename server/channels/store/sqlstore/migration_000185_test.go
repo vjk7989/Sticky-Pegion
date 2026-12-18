@@ -13,7 +13,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/db"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/db"
 )
 
 func readMigrationSQL(t *testing.T, filename string) string {

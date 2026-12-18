@@ -1,6 +1,6 @@
 with-expecter: false
 packages:
-  github.com/mattermost/mattermost/server/v8/platform/services/cache:
+  github.com/stickypigeon/sticky-pigeon/server/platform/services/cache:
     config:
       all: true
       dir: "platform/services/cache/mocks"

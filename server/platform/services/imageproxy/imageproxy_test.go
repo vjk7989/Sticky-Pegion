@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/mattermost/mattermost/server/v8/channels/utils/testutils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils/testutils"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

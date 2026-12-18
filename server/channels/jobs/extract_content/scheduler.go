@@ -8,7 +8,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/channels/jobs"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/jobs"
 )
 
 const schedFreq = 1 * time.Hour

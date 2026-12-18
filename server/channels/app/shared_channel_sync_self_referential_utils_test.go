@@ -12,9 +12,9 @@ import (
 	"time"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/platform/services/remotecluster"
-	"github.com/mattermost/mattermost/server/v8/platform/services/sharedchannel"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/remotecluster"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/sharedchannel"
 	"github.com/stretchr/testify/require"
 )
 

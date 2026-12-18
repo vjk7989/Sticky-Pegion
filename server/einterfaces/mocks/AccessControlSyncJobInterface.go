@@ -5,7 +5,7 @@
 package mocks
 
 import (
-	jobs "github.com/mattermost/mattermost/server/v8/einterfaces/jobs"
+	jobs "github.com/stickypigeon/sticky-pigeon/server/einterfaces/jobs"
 	mock "github.com/stretchr/testify/mock"
 
 	model "github.com/mattermost/mattermost/server/public/model"

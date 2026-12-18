@@ -15,8 +15,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	_ "github.com/mattermost/mattermost/server/v8/channels/app/slashcommands"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
+	_ "github.com/stickypigeon/sticky-pigeon/server/channels/app/slashcommands"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
 
 	"github.com/mattermost/mattermost/server/public/model"
 )

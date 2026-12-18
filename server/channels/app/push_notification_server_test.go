@@ -10,8 +10,8 @@ import (
 	"github.com/stretchr/testify/mock"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	emailmocks "github.com/mattermost/mattermost/server/v8/channels/app/email/mocks"
-	clustermocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
+	emailmocks "github.com/stickypigeon/sticky-pigeon/server/channels/app/email/mocks"
+	clustermocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
 )
 
 func TestSyncPushNotificationServerWithLicense(t *testing.T) {

@@ -14,7 +14,7 @@ import (
 
 	sql "database/sql"
 
-	store "github.com/mattermost/mattermost/server/v8/channels/store"
+	store "github.com/stickypigeon/sticky-pigeon/server/channels/store"
 
 	time "time"
 )

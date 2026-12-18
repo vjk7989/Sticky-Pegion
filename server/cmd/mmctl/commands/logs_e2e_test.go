@@ -15,7 +15,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/cmd/mmctl/client"
+	"github.com/stickypigeon/sticky-pigeon/server/cmd/mmctl/client"
 )
 
 // syncBuffer is a bytes.Buffer safe to read while a follower writes to it.

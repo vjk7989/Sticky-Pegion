@@ -15,7 +15,7 @@ import (
 
 	"github.com/mattermost/pdf"
 
-	"github.com/mattermost/mattermost/server/v8/channels/utils"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/utils"
 )
 
 type pdfExtractor struct{}

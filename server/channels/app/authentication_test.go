@@ -20,9 +20,9 @@ import (
 	"golang.org/x/sync/errgroup"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/hashers"
-	"github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mfa"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/password/hashers"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/mfa"
 )
 
 func TestParseAuthTokenFromRequest(t *testing.T) {

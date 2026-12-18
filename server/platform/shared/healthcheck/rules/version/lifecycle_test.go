@@ -6,7 +6,7 @@ package version
 import (
 	"testing"
 
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/rules/internal/versions"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/rules/internal/versions"
 	"github.com/stretchr/testify/assert"
 )
 

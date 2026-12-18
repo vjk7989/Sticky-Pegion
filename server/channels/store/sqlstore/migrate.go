@@ -24,7 +24,7 @@ import (
 
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-	"github.com/mattermost/mattermost/server/v8/channels/db"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/db"
 )
 
 var ErrUntrustedMigrationPlan = errors.New("migration plan does not match the migrations of this binary")

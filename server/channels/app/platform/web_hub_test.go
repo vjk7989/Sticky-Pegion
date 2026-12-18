@@ -25,9 +25,9 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	platform_mocks "github.com/mattermost/mattermost/server/v8/channels/app/platform/mocks"
-	smocks "github.com/mattermost/mattermost/server/v8/channels/store/storetest/mocks"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	platform_mocks "github.com/stickypigeon/sticky-pigeon/server/channels/app/platform/mocks"
+	smocks "github.com/stickypigeon/sticky-pigeon/server/channels/store/storetest/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
 )
 
 func dummyWebsocketHandler(t *testing.T) http.HandlerFunc {

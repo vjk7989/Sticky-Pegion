@@ -33,14 +33,14 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
-	"github.com/mattermost/mattermost/server/v8/config"
-	emocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
-	semocks "github.com/mattermost/mattermost/server/v8/platform/services/searchengine/mocks"
-	fmocks "github.com/mattermost/mattermost/server/v8/platform/shared/filestore/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
+	"github.com/stickypigeon/sticky-pigeon/server"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/config"
+	emocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
+	semocks "github.com/stickypigeon/sticky-pigeon/server/platform/services/searchengine/mocks"
+	fmocks "github.com/stickypigeon/sticky-pigeon/server/platform/shared/filestore/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
 )
 
 type fixedDBStatsStore struct {

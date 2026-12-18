@@ -25,14 +25,14 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
 	putils "github.com/mattermost/mattermost/server/public/utils"
-	"github.com/mattermost/mattermost/server/v8/channels/app/email"
-	"github.com/mattermost/mattermost/server/v8/channels/app/imaging"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/hashers"
-	"github.com/mattermost/mattermost/server/v8/channels/app/users"
-	"github.com/mattermost/mattermost/server/v8/channels/store"
-	"github.com/mattermost/mattermost/server/v8/einterfaces"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mfa"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/email"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/imaging"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/password/hashers"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/users"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/store"
+	"github.com/stickypigeon/sticky-pigeon/server/einterfaces"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/mail"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/mfa"
 )
 
 const (

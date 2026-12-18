@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app/password/phcparser"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/password/phcparser"
 	"github.com/stretchr/testify/require"
 )
 

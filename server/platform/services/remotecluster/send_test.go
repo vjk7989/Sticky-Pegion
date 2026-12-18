@@ -26,8 +26,8 @@ import (
 	"github.com/wiggin77/merror"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	einterfacesmocks "github.com/mattermost/mattermost/server/v8/einterfaces/mocks"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/filestore"
+	einterfacesmocks "github.com/stickypigeon/sticky-pigeon/server/einterfaces/mocks"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/filestore"
 )
 
 const (

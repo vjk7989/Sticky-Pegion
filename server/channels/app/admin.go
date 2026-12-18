@@ -18,9 +18,9 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/i18n"
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 	"github.com/mattermost/mattermost/server/public/shared/request"
-	"github.com/mattermost/mattermost/server/v8/platform/services/cache"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/releases"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/services/cache"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/mail"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/releases"
 )
 
 var latestVersionCache = cache.NewLRU(&cache.CacheOptions{

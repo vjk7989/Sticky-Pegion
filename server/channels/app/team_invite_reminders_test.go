@@ -15,8 +15,8 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/channels/app/email"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/app/email"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/mail"
 )
 
 func TestSendDueInviteReminders(t *testing.T) {

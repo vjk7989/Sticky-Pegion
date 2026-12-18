@@ -25,8 +25,8 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck"
-	_ "github.com/mattermost/mattermost/server/v8/platform/shared/healthcheck/rules"
+	"github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck"
+	_ "github.com/stickypigeon/sticky-pigeon/server/platform/shared/healthcheck/rules"
 )
 
 const (

@@ -12,7 +12,7 @@ import (
 
 	plugindriver "github.com/mattermost/mattermost/server/public/shared/driver"
 	sqlutils "github.com/mattermost/mattermost/server/public/utils/sql"
-	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+	"github.com/stickypigeon/sticky-pigeon/server/channels/testlib"
 )
 
 func TestConnCreateTimeout(t *testing.T) {
