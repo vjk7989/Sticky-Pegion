@@ -269,7 +269,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H7.3 | API: folders + listing (api_drive.go, routes, plugin field) | `[ ]` | Dev B after H7.1 |
 | H7.4 | API: upload/download/patch/delete files + blobStore | `[ ]` | Dev B after H7.2+H7.3 |
 | H7.5 | Webapp: Drive types + client | `[x]` | green: 452 client tests (57 drive), tsc, eslint |
-| H7.6 | Webapp: drive_store.ts | `[ ]` | Dev C after H7.5 |
+| H7.6 | Webapp: drive_store.ts | `[x]` | green: 35 store tests (31 edge), eslint, tsc |
 | H7.7 | Webapp: drive_main.tsx + /drive product | `[ ]` | Dev D after H7.5 |
 | H7.8 | Webapp: move dialog | `[ ]` | Dev D after H7.7 |
 | H7.9 | Codebase map rows | `[ ]` | Dev A last |
