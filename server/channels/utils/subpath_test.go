@@ -336,7 +336,7 @@ const baseManifestJSON = `{
   "orientation": "any",
   "display": "standalone",
   "start_url": ".",
-  "description": "Mattermost is an open source, self-hosted Slack-alternative",
+  "description": "Sticky Pigeon is an open source, self-hosted team messaging server",
   "background_color": "#ffffff"
 }
 `
@@ -404,7 +404,7 @@ const subpathManifestJSON = `{
   "orientation": "any",
   "display": "standalone",
   "start_url": ".",
-  "description": "Mattermost is an open source, self-hosted Slack-alternative",
+  "description": "Sticky Pigeon is an open source, self-hosted team messaging server",
   "background_color": "#ffffff"
 }
 `
@@ -472,7 +472,7 @@ const newSubpathManifestJSON = `{
   "orientation": "any",
   "display": "standalone",
   "start_url": ".",
-  "description": "Mattermost is an open source, self-hosted Slack-alternative",
+  "description": "Sticky Pigeon is an open source, self-hosted team messaging server",
   "background_color": "#ffffff"
 }
 `

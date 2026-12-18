@@ -36,7 +36,7 @@ Options inherited from parent commands
 SEE ALSO
 ~~~~~~~~
 
-* `mmctl <mmctl.rst>`_ 	 - Remote client for the Open Source, self-hosted Slack-alternative
+* `mmctl <mmctl.rst>`_ 	 - Remote client for Sticky Pigeon, the open source, self-hosted team messaging server
 * `mmctl job cancel <mmctl_job_cancel.rst>`_ 	 - Cancel a job
 * `mmctl job create <mmctl_job_create.rst>`_ 	 - Create a new job
 * `mmctl job list <mmctl_job_list.rst>`_ 	 - List the latest jobs

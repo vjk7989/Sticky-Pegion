@@ -94,7 +94,7 @@ services:
         service: otel-collector
 
   start_dependencies:
-    image: mattermost/mattermost-wait-for-dep:latest
+    image: busybox:1.36
     networks:
       - mm-test
     depends_on:
@@ -108,7 +108,21 @@ services:
       - grafana
       - loki
       - otel-collector
-    command: postgres:5432 minio:9000 inbucket:9001 openldap:389 elasticsearch:9200 opensearch:9201 prometheus:9090 grafana:3000 loki:3100 otel-collector:13133
+    command:
+      - sh
+      - -c
+      - 'for hp in "$$@"; do h=$${hp%:*}; p=$${hp#*:}; i=0; until nc -w 1 "$$h" "$$p" </dev/null >/dev/null 2>&1; do i=$$((i+1)); if [ "$$i" -ge 300 ]; then echo "timeout waiting for $$hp"; exit 1; fi; sleep 1; done; echo "ok $$hp"; done'
+      - wait
+      - postgres:5432
+      - minio:9000
+      - inbucket:9001
+      - openldap:389
+      - elasticsearch:9200
+      - opensearch:9201
+      - prometheus:9090
+      - grafana:3000
+      - loki:3100
+      - otel-collector:13133
 
   leader:
     build:

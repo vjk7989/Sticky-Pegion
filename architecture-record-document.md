@@ -681,3 +681,12 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - The non-cloud About dialog shows a "Source code" link (`about.sourceCode`) to `https://github.com/stickypigeon/sticky-pigeon/tree/<BuildHash>`, or to the repo root when BuildHash is empty, missing, `dev` or `none` (exact match, not trimmed; BuildHash is build-set).
   - The URL is a constant in `about_build_modal.tsx` (no config option, YAGNI). It names the org repo ahead of the org push (ADR-058 gate); the link resolves once the repo is published.
   - ExternalLink adds no UTM params for github.com; it opens with `noopener noreferrer`.
+
+## ADR-091: start_dependencies waits with public busybox, not Mattermost's image (2026-12-18)
+- **Status:** Accepted. Task: P4.1.1b.
+- **Decision:**
+  - The `start_dependencies` service (generator `build/docker-compose-generator`, `build/docker-compose.yml`, `docker-compose.yaml`) uses `busybox:1.36` with `sh -c <script> wait host:port...` in place of `mattermost/mattermost-wait-for-dep:latest`. The service name is unchanged, so workflows need no edits.
+  - The script tries `nc -w 1 host port </dev/null` up to 300 times, 1s apart, per dependency; it prints `ok host:port`, or `timeout waiting for host:port` and exits 1.
+  - `-w` is used, not `-z`: in busybox 1.36 `-z` exists only under the optional `NC_110_COMPAT`, while `-w` is under `NC_EXTRA` (default on).
+  - Every shell `$` is written `$$` in the compose files and in the generator output, which is piped to `docker compose`.
+- **Verification:** generator tests in `build/docker-compose-generator/main_test.go` (stub `nc`); real busybox `nc` is exercised by fork-verify, which runs `start_dependencies`.

@@ -6,17 +6,21 @@ package main
 import (
 	"fmt"
 	"os"
-	"strings"
 
 	"github.com/goccy/go-yaml"
 )
+
+// waitScript waits for every host:port argument to accept a TCP connection,
+// trying once a second for at most 300 seconds each. "$$" is how compose
+// writes a literal "$".
+const waitScript = `for hp in "$$@"; do h=$${hp%:*}; p=$${hp#*:}; i=0; until nc -w 1 "$$h" "$$p" </dev/null >/dev/null 2>&1; do i=$$((i+1)); if [ "$$i" -ge 300 ]; then echo "timeout waiting for $$hp"; exit 1; fi; sleep 1; done; echo "ok $$hp"; done`
 
 type DockerCompose struct {
 	Services map[string]*Container `yaml:"services"`
 }
 
 type Container struct {
-	Command   string   `yaml:"command,omitempty"`
+	Command   []string `yaml:"command,omitempty"`
 	Image     string   `yaml:"image,omitempty"`
 	Network   []string `yaml:"networks,omitempty"`
 	DependsOn []string `yaml:"depends_on,omitempty"`
@@ -40,22 +44,22 @@ func main() {
 		"otel-collector":       13133,
 		"ingress-sharedsecret": 8090,
 	}
-	command := []string{}
+	hostPorts := []string{}
 	for _, arg := range os.Args[1:] {
 		port, ok := validServices[arg]
 		if !ok {
 			panic(fmt.Sprintf("Unknown service %s", arg))
 		}
-		command = append(command, fmt.Sprintf("%s:%d", arg, port))
+		hostPorts = append(hostPorts, fmt.Sprintf("%s:%d", arg, port))
 	}
 
 	var dockerCompose DockerCompose
 	dockerCompose.Services = map[string]*Container{}
 	dockerCompose.Services["start_dependencies"] = &Container{
-		Image:     "mattermost/mattermost-wait-for-dep:latest",
+		Image:     "busybox:1.36",
 		Network:   []string{"mm-test"},
 		DependsOn: os.Args[1:],
-		Command:   strings.Join(command, " "),
+		Command:   append([]string{"sh", "-c", waitScript, "wait"}, hostPorts...),
 	}
 	resultData, err := yaml.Marshal(dockerCompose)
 	if err != nil {

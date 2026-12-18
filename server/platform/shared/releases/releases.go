@@ -16,7 +16,7 @@ import (
 )
 
 // LatestURL is the GitHub endpoint for the latest server release.
-const LatestURL = "https://api.github.com/repos/mattermost/mattermost-server/releases/latest"
+const LatestURL = "https://api.github.com/repos/stickypigeon/sticky-pigeon/releases/latest"
 
 // FetchLatest requests the release at latestURL, bounded by ctx. It uses the default transport,
 // so HTTPS_PROXY and friends are honoured.

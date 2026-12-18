@@ -162,7 +162,7 @@ jobs:
       - name: cd/docker-build-and-push
         id: docker
         env:
-          MM_PACKAGE: https://pr-builds.mattermost.com/mattermost/commit/${{ inputs.head-sha }}/mattermost-team-linux-amd64.tar.gz
+          MM_PACKAGE: https://pr-builds.mattermost.com/mattermost/commit/${{ inputs.head-sha }}/sticky-pigeon-team-linux-amd64.tar.gz
           TAG: ${{ steps.set_tag.outputs.TAG }}
         run: |
           cd server/build

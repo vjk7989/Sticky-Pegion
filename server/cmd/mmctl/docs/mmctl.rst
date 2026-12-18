@@ -3,13 +3,13 @@
 mmctl
 -----
 
-Remote client for the Open Source, self-hosted Slack-alternative
+Remote client for Sticky Pigeon, the open source, self-hosted team messaging server
 
 Synopsis
 ~~~~~~~~
 
 
-Mattermost offers workplace messaging across web, PC and phones with archiving, search and integration with your existing systems. Documentation available at https://docs.mattermost.com
+Sticky Pigeon offers workplace messaging across web, PC and phones with archiving, search and integration with your existing systems.
 
 Options
 ~~~~~~~

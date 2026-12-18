@@ -641,7 +641,7 @@ func (*LoadTestProvider) URLCommand(a *app.App, rctx request.CTX, args *model.Co
 
 	// provide a shortcut to easily access tests stored in doc/developer/tests
 	if !strings.HasPrefix(url, "http") {
-		url = "https://raw.githubusercontent.com/mattermost/mattermost-server/master/server/tests/" + url
+		url = "https://raw.githubusercontent.com/stickypigeon/sticky-pigeon/master/server/tests/" + url
 
 		if path.Ext(url) == "" {
 			url += ".md"
@@ -698,7 +698,7 @@ func (*LoadTestProvider) JSONCommand(a *app.App, rctx request.CTX, args *model.C
 
 	// provide a shortcut to easily access tests stored in doc/developer/tests
 	if !strings.HasPrefix(url, "http") {
-		url = "https://raw.githubusercontent.com/mattermost/mattermost-server/master/server/tests/" + url
+		url = "https://raw.githubusercontent.com/stickypigeon/sticky-pigeon/master/server/tests/" + url
 
 		if path.Ext(url) == "" {
 			url += ".json"

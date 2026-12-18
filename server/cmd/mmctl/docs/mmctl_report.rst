@@ -36,6 +36,6 @@ Options inherited from parent commands
 SEE ALSO
 ~~~~~~~~
 
-* `mmctl <mmctl.rst>`_ 	 - Remote client for the Open Source, self-hosted Slack-alternative
+* `mmctl <mmctl.rst>`_ 	 - Remote client for Sticky Pigeon, the open source, self-hosted team messaging server
 * `mmctl report posts <mmctl_report_posts.rst>`_ 	 - Retrieve posts for reporting purposes
 

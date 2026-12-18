@@ -139,14 +139,14 @@ PLATFORM_FILES="./cmd/mattermost"
 
 # Output paths
 DIST_ROOT=dist
-DIST_PATH=$(DIST_ROOT)/mattermost
-DIST_PATH_LIN_AMD64=$(DIST_ROOT)/linux_amd64/mattermost
-DIST_PATH_LIN_ARM64=$(DIST_ROOT)/linux_arm64/mattermost
-DIST_PATH_OSX_AMD64=$(DIST_ROOT)/darwin_amd64/mattermost
-DIST_PATH_OSX_ARM64=$(DIST_ROOT)/darwin_arm64/mattermost
-DIST_PATH_FREEBSD_AMD64=$(DIST_ROOT)/freebsd_amd64/mattermost
-DIST_PATH_FREEBSD_ARM64=$(DIST_ROOT)/freebsd_arm64/mattermost
-DIST_PATH_WIN=$(DIST_ROOT)/windows/mattermost
+DIST_PATH=$(DIST_ROOT)/sticky-pigeon
+DIST_PATH_LIN_AMD64=$(DIST_ROOT)/linux_amd64/sticky-pigeon
+DIST_PATH_LIN_ARM64=$(DIST_ROOT)/linux_arm64/sticky-pigeon
+DIST_PATH_OSX_AMD64=$(DIST_ROOT)/darwin_amd64/sticky-pigeon
+DIST_PATH_OSX_ARM64=$(DIST_ROOT)/darwin_arm64/sticky-pigeon
+DIST_PATH_FREEBSD_AMD64=$(DIST_ROOT)/freebsd_amd64/sticky-pigeon
+DIST_PATH_FREEBSD_ARM64=$(DIST_ROOT)/freebsd_arm64/sticky-pigeon
+DIST_PATH_WIN=$(DIST_ROOT)/windows/sticky-pigeon
 
 # Packages lists
 TE_PACKAGES=$(shell $(GO) list ./public/...) $(shell $(GO) list ./... | grep -vE 'server/v8/cmd/mmctl')
@@ -871,10 +871,6 @@ config-reset: setup-go-work ## Resets the config/config.json file to the default
 	@echo Resetting configuration to production default
 	rm -f config/config.json
 	OUTPUT_CONFIG=$(PWD)/config/config.json $(GO) run $(GOFLAGS) -tags '$(if $(filter true,$(FIPS_ENABLED)),requirefips )production' ./scripts/config_generator
-
-.PHONY: diff-config
-diff-config: ## Compares default configuration between two mattermost versions
-	@./scripts/diff-config.sh
 
 .PHONY: clean
 clean: setup-go-work stop-docker ## Clean up everything except persistent server data.

@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.1 waves 3–4 | — | P4.1.10 (fork-verify ci/p4-1-wave2) | — | P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.1 waves 3–4 | — | P4.1.1b (fork-verify ci/p4-1-wave3) | — | P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -473,14 +473,14 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | P4.1.4 | Giphy admin key only, picker off by default | `[x]` | green: Haiku run + fork-verify ci/p4-1-wave1 (Fork verify, Workbench verify) + master Web App CI and Docs CI on 67fd486e; e2e key literals → P4.4.7 |
 | P4.1.3 | Webapp push settings: Off and Custom only | `[x]` | green: Haiku run + fork-verify ci/p4-1-wave1 (Fork verify, Workbench verify) + master Web App CI and Docs CI on 67fd486e |
 | P4.1.7 | Inline mmctl compliance-export constants | `[x]` | green: Haiku vet x3, 2 plain + 54 unit-suite tests (Windows-only download cleanup fail is pre-existing), go list no enterprise, build ok; CI with wave 2 push |
-| P4.1.10 | Delete server/enterprise; no sourceavailable default | `[.]` | Haiku local gate green (7/7); fork-verify on ci branch pending |
+| P4.1.10 | Delete server/enterprise; no sourceavailable default | `[x]` | green: Haiku 7/7 (check_no_enterprise.sh, plugins check, build, vet, mmctl guards) + fork-verify ci/p4-1-wave2 on 32342985 |
 | P4.1.6 | Remove cloud preview chain | `[x]` | green: Haiku 114 suites/1611 tests + src/sass 6222 + eslint 0 err + tsc 0 + i18n extract diff empty; CI with wave 2 push |
 | P4.1.13a | AGPL §13 source link in About | `[x]` | green: Haiku jest 3 suites + eslint 0 err + tsc 0 + i18n diff empty; CI with wave 2 push |
-| P4.1.1c | Delete dead dev scripts (local-test-env, diff-config) | `[ ]` | wave 3 |
-| P4.1.14a | Artifact names sticky-pigeon (mmctl kept) | `[ ]` | wave 3 |
-| P4.1.5 | Release + loadtest URLs to stickypigeon | `[ ]` | wave 3 |
-| P4.1.14b | CLI help Sticky Pigeon + regenerated mmctl docs | `[ ]` | wave 3 |
-| P4.1.1b | start_dependencies: busybox nc waiter | `[ ]` | wave 3 |
+| P4.1.1c | Delete dead dev scripts (local-test-env, diff-config) | `[x]` | green: Haiku 5/5 (files gone, make -n help, no callers, enterprise + plugins checks OK); file deletion, no unit tests |
+| P4.1.14a | Artifact names sticky-pigeon (mmctl kept) | `[x]` | green: Haiku check_package_names.sh 16 ok (7 planted bugs caught) + plugins + enterprise checks; Dockerfile consumers → P4.1.1a |
+| P4.1.5 | Release + loadtest URLs to stickypigeon | `[x]` | green: Haiku releases tests 5/5 (3 new guards, planted bugs caught) + vet + build + grep clean; loadtest package tests need DB → CI |
+| P4.1.14b | CLI help Sticky Pigeon + regenerated mmctl docs | `[x]` | green: Haiku 5 branding tests + vet x4 + build + --help + docs diff description-only; subpath no_client_dir = local server/client symlink, not this diff |
+| P4.1.1b | start_dependencies: busybox nc waiter | `[.]` | Haiku local gate green (11 tests, vet, yaml); fork-verify on ci branch pending (real busybox nc) |
 | P4.1.1a | Docker image from our dist (public Chainguard) | `[ ]` | wave 4 |
 | P4.1.13b | Ship LICENSE.txt not MIT-COMPILED | `[ ]` | wave 4; Q1 answered (ADR-085) |
 | P4.1.9 | Mobile config links | `[ ]` | wave 4 |
