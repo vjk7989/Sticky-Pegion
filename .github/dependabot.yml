@@ -2,8 +2,6 @@ version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
-    reviewers:
-      - "mattermost/core-build-engineers"
     open-pull-requests-limit: 5
     groups:
       Github Actions updates:
@@ -16,3 +14,31 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 15  # 15 days of cooldown for dependency updates (only version updates)
+  - package-ecosystem: "gomod"
+    directory: "/server"
+    open-pull-requests-limit: 5
+    groups:
+      Go modules updates:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: "github.com/mattermost/mattermost/server/public"
+    schedule:
+      day: "monday"
+      time: "09:00"
+      interval: "weekly"
+    cooldown:
+      default-days: 15
+  - package-ecosystem: "npm"
+    directory: "/webapp"
+    open-pull-requests-limit: 5
+    groups:
+      npm updates:
+        patterns:
+          - "*"
+    schedule:
+      day: "monday"
+      time: "09:00"
+      interval: "weekly"
+    cooldown:
+      default-days: 15
