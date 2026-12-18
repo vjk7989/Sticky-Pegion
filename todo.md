@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.6.1c · P4.6.1R | P4.6.1a · P4.6.1b · P4.6.1d | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 · P4.3.2 · P4.3.4 · P4.3.3 · P4.3.V100 · P4.3.R · Phase 4 Stage 3 closed 2026-12-18 · Phase 4 Stage 4 closed 2026-12-18 (P4.4.2a-f, P4.4.3, P4.4.7a, P4.4.R) |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) | — | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 · P4.3.2 · P4.3.4 · P4.3.3 · P4.3.V100 · P4.3.R · Phase 4 Stage 3 closed 2026-12-18 · Phase 4 Stage 4 closed 2026-12-18 (P4.4.2a-f, P4.4.3, P4.4.7a, P4.4.R) · Phase 4 Stage 6 part 1 closed 2026-12-18 (P4.6.1a-d, P4.6.1R) |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -515,14 +515,13 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | P4.4.2e | Guard server/build/check_server_ci.sh | `[x]` | green: Server CI 50311104758 + fork-verify 50311106980; harness check_server_ci_test.sh 51/51 (3 guard gaps fixed) |
 | P4.4.R | ci/p4-stage4: Server CI + fork-verify green | `[x]` | Server CI 50311104758 fully green (102 pkgs, ~20k tests, 4 shards + mmctl + lint + vet-api + generated + build); fork-verify 50311106980 green; fix round 1 = enterprise leftovers, go.mod tidy, lint, ci-complete, mmctl tests |
 
-### 4.6 Stage 6 part 1: static independence check (plan docs/plans/phase-4-stage6.md) `[.]`
+### 4.6 Stage 6 part 1: static independence check (plan docs/plans/phase-4-stage6.md) `[x]`
 | ID | Task | Status | Note |
 |---|---|---|---|
-| P4.6.1a | branding/check_independence.py + core tests | `[.]` | Dev A executing |
-| P4.6.1b | independence.yml (static + guards) + Web App CI dist scan + tooling map | `[.]` | Dev B executing |
-| P4.6.1d | Delete Dockerfile.buildenv-fips; buildenv-tag.sh single Dockerfile | `[.]` | Dev C executing |
-| P4.6.1c | branding/independence_allowlist.tsv (19 src + 1 dist, each with reason) | `[ ]` | Dev C after 1a + 1d |
-| P4.6.1R | Push ci/p4-stage6: Independence + Web App CI + Server CI green | `[ ]` | heavy |
-| P4.6.4 | Built-artifact "Mattermost" mark check (ADR-058 §11) | `[ ]` | waiting on user decision |
+| P4.6.1a | branding/check_independence.py + core tests | `[x]` | green: Independence 50341242430, Web App CI 50341242288 (dist scan OK), Server CI 50341242535, fork-verify 50341237083 |
+| P4.6.1b | independence.yml (static + guards) + Web App CI dist scan + tooling map | `[x]` | green: Independence 50341242430, Web App CI 50341242288 (dist scan OK), Server CI 50341242535, fork-verify 50341237083 |
+| P4.6.1d | Delete Dockerfile.buildenv-fips; buildenv-tag.sh single Dockerfile | `[x]` | green: Independence 50341242430, Web App CI 50341242288 (dist scan OK), Server CI 50341242535, fork-verify 50341237083 |
+| P4.6.1c | branding/independence_allowlist.tsv (19 src + 1 dist, each with reason) | `[x]` | green: Independence 50341242430, Web App CI 50341242288 (dist scan OK), Server CI 50341242535, fork-verify 50341237083 |
+| P4.6.1R | Push ci/p4-stage6: Independence + Web App CI + Server CI green | `[x]` | all green on 3d4ce435; fix round 1 = backslash-root edge test Windows-only; docs-preview fails on missing upstream AWS creds (P4.4.1, not ours) |
 | P4.6.x | Fix en.json push wording: 16514 points admins at push.mattermost.com; 16559/16564 call push-test.mattermost.com "the Sticky Pigeon test push proxy" (wrong fact) | `[ ]` | backlog |
 
