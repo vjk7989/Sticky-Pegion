@@ -11,15 +11,13 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
-DOCKERFILES=(server/build/Dockerfile.buildenv server/build/Dockerfile.buildenv-fips)
+DOCKERFILES=(server/build/Dockerfile.buildenv)
 
 fail() {
     echo "$*" >&2
     exit 1
 }
 
-# A pin may be more specific than its source of truth: the FIPS base image
-# may carry a fourth component, e.g. 1.26.7.1 for Go 1.26.7.
 satisfies() {
     [[ "$1" == "$2" || "$1" == "$2."* ]]
 }
