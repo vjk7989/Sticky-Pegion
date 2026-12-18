@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/s1_no_giphy_key.check.mjs
+# defect: server/public/model/config.go:915 edit: GIF picker on by default
+# exit: 1
+# digest: da9df98836e65c68
+FAIL  s1-no-giphy-key. a planted defect made the check fail at server/public/model/config.go:915: edit: GIF picker on by default (exit 1)
+FAIL S1 no giphy key
+  - EnableGifPicker does not default to false

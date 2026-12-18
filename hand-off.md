@@ -1,30 +1,36 @@
 # hand-off
-_Last updated: 2026-12-17, at the close of Phase 3b. Read this, then `todo.md`, then the ADRs (latest is ADR-082)._
+_Last updated: 2026-12-18, at the end of Phase 4 Stage 1 (pending final CI). Read this, then `todo.md`, then the ADRs (latest is ADR-093)._
 
 ## State
-- **Phase 3b (Huly look-and-feel, design and icon systems, pigeon loader) is DONE.**
-  - Verification is in `docs/phases/3b/VERIFICATION.md`: R1–R6 PASS, with deferrals recorded in ADRs.
-  - Visual re-audit: `docs/phases/3b/VF-REAUDIT.md` (0 P0/P1 open).
-  - Screenshots: `G:/saas-run/preview/screens/3b8/` (MANIFEST.md, probe.json).
-- **Last waves:** 3b.8 VF fixes (3b.8.1–3b.8.16, 3b.8.18, 3b.8.20) and 3b.9 phase-end blockers.
-  - 3b.9 covered the health report rebrand, pigeon spinners in the admin lists and on the recap screen, the `:mattermost:` emoji now showing the pigeon, and the "Sticky Pigeon" fallbacks.
-- **CI:** Web App CI is green on 5525a998. Check it again for the phase-close commit.
-- **Org push gate (ADR-058):** nothing goes to github.com/stickypigeon until the user gives an explicit go after full verification. Pushes go to vjk7989/Sticky-Pegion master only.
+- **Phase 4 Stage 1 (cut runtime dependencies on Mattermost services): all 20 tasks pass locally.** Plan: `docs/plans/phase-4-stage1.md`. ADRs 084-093.
+  - Wave 1 (67fd486e) and wave 2 (32342985) are on master; their CI is green (Server CI fails only on DOCKERHUB, P4.4.2).
+  - Wave 3 (df72ab80) and wave 4 (0ccce895) are committed locally and pushed only to `ci/p4-1-wave3` and `ci/p4-stage1` (fork-verify runs 50227504384 and 50232593540). Master was held back so the renamed `sticky-pigeon` package never sits beside the old Dockerfile.
+  - Mobile (`G:/saas-run/mobile`, 834187e) and desktop (`G:/saas-run/desktop`, 9ed96fe) Stage 1 commits are local only; push to their vjk7989 repos after the user is told.
+  - 100x (P4.1.V100): `verify/` now has s1-egress, s1-no-enterprise, s1-no-giphy-key, s1-packaging; 10/10 rows hold. These files are not yet committed.
+- **Server guard scripts** (run from `server/`, POSIX sh): `build/check_no_prepackaged_plugins.sh`, `build/check_no_enterprise.sh`, `build/check_package_names.sh`, `build/check_dockerfile.sh` (set `PYTHON=` to the Python313 path; the package and dockerfile checks take ~2-5 min).
+- **Org push gate (ADR-058):** nothing goes to github.com/stickypigeon until the user gives an explicit go after full verification.
+
+## Open question for the user
+- Root `LICENSE.txt:7` and `NOTICE.txt` (3 places) still say "see MIT-COMPILED-LICENSE.md", which is no longer shipped (P4.1.13b, ADR-085 kept LICENSE.txt unchanged). Options: leave, remove the stale references, or point them at LICENSE.txt/NOTICE.txt. Not decided; do not edit legal text without the user.
 
 ## Deferred (backlog)
+- **P4.4.x (CI/org):** DOCKERHUB secrets (P4.4.2); `server-ci-artifacts.yml` still uses Mattermost S3 (`pr-builds.mattermost.com`) and registry names; E2E image paths (`/mattermost/bin/mmctl` in playwright `mmctl_container.ts`, cypress benchmark `bin/mattermost`) and Giphy key literals in e2e configs (P4.4.7); `Dockerfile.buildenv-fips` comment names the deleted Dockerfile.fips.
+- **Desktop rebrand (P4.4.5):** appId, productName, MSI upgradeCode, package name, `mattermost-desktop-*` artifact names, help/academy links in `constants.ts`. The desktop update feed must publish versions without a leading `v`.
+- **100x:** r1-text-denylist rests on a hand-typed red run; `100x verify mutate r1-text-denylist --replace-red` would replace it.
 - **3b.8.17:** rendered email capture. Needs Docker Desktop restarted (daemon I/O error, os error 5). After that, run `node G:/saas-run/preview/pw/ve.js`.
-- **3b.8.19:** sidebar filter button alpha 0.64 → 0.72, and fix the `.SidebarFilters_filterButtontton` selector typo at `_sidebar-left.scss:205`. Fixing the typo moves pinned lines (ADR-081).
+- **3b.8.19:** sidebar filter button alpha 0.64 → 0.72, and fix the `.SidebarFilters_filterButtontton` selector typo at `_sidebar-left.scss:205` (ADR-081).
 - **P2 polish:** the rows listed in ADR-080 and ADR-082.
-- **Translator note:** the `en.json` `navbar_dropdown.about` description still says the site name "defaults to Mattermost". This is description text only.
-- **Bug:** `UnreadsStatusHandler` sets the title only in `componentDidUpdate`, never on first mount. This predates the fork.
-- **check_icu.test.js EACCES:** Windows only, and predates Phase 3b.
+- **Translator note:** the `en.json` `navbar_dropdown.about` description still says the site name "defaults to Mattermost".
+- **Bug:** `UnreadsStatusHandler` sets the title only in `componentDidUpdate`, never on first mount (predates the fork).
+- **Windows-only test failures (predate this work):** check_icu.test.js EACCES; mmctl `TestComplianceExportDownloadCmdF/download_job_with_error` (file lock); `TestUpdateAssetsSubpath/no_client_dir` (local `server/client` symlink).
 - **Mobile push:** deferred from v1. Remind the user at mobile ML1 or before v1.
-- **Phase 3 workbench backlog:** H4f.1; H5b items (Yjs co-editing, private teamspaces, mention picker, and more). See the Phase 3 section of `todo.md` and `docs/plans/phase-3-huly.md`.
+- **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Confirm Web App CI on the phase-close commit.
-2. Phase 4 Stage 1 (independence and the GitHub org): `docs/plans/phase-4-independence.md`. Still no push to the org without the user's go.
-3. Phase 3 roadmap: H7 Drive, then H8–H19 (`docs/plans/phase-3-huly.md`).
+1. When fork-verify on `ci/p4-stage1` is green: `git push origin master`, then check Web App CI and Docs CI on master. Haiku marks P4.1.1b, P4.1.R and P4.1.V100 `[x]`.
+2. Commit the `verify/` s1 rows and the doc updates; push.
+3. Tell the user, get the licence-text decision, and ask before pushing the mobile and desktop commits.
+4. Then Stage 2+ of `docs/plans/phase-4-independence.md`, or the Phase 3 roadmap (H7 Drive, then H8-H19), as the user chooses.
 
 ## Gotchas (keep)
 - **Method:** GSD. At phase end, one agent runs 100x (`100x verify run`, `verify/`; ADR-083), never for small changes.
@@ -50,7 +56,9 @@ _Last updated: 2026-12-17, at the close of Phase 3b. Read this, then `todo.md`, 
 - **i18n:** edit `en.json` directly. Never run `make i18n-extract` (ADR-013).
 - **Python:** `/c/Users/vijay/AppData/Local/Programs/Python/Python313` (use `python`, not `python3`).
 - **Server tests:** CI or the `ci/<task>` fork-verify branch. Server CI is blocked on DOCKERHUB secrets (P4.4.2).
-- **Keep "Mattermost"** in legal names, plugin names, UA detection, logs, CLI help, identifiers, push/HPNS hosts, and the `mattermost:` autolink scheme.
+- **Keep "Mattermost"** in legal names, plugin names, UA detection, logs, identifiers (CLI help now says Sticky Pigeon, ADR-085), push/HPNS hosts, and the `mattermost:` autolink scheme.
+- **Desktop repo:** `npm ci --ignore-scripts` (VS Build Tools lack ATL for `windows-focus-assist`; 2 cf-prefs suites can't load); lint with `ESLINT_USE_FLAT_CONFIG=false ./node_modules/.bin/eslint --ext .ts,.tsx,.js` (a stray `G:\eslint.config.js` hijacks ESLint). `python3` is not installed; agents use perl/node for edits.
+- **mmctl docs:** `make mmctl-docs` on Windows writes backslash `--config` paths; restore forward slashes before committing.
 - **Background shells:** Claude Code may kill them under memory pressure. Start it with `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` to avoid that.
 
 ## Local preview

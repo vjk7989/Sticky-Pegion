@@ -1,0 +1,4 @@
+[
+{"file":"server/public/model/config.go","find":"s.EnableGifPicker = new(false)","replace":"s.EnableGifPicker = new(true)","why":"GIF picker on by default"},
+{"file":"server/public/model/config.go","find":"s.GiphySdkKey = new(\"\")","replace":"s.GiphySdkKey = new(\"abcdefghijklmnop\")","why":"baked-in Giphy key"}
+]

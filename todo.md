@@ -488,5 +488,5 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | P4.1.8b | Desktop diagnostics: no community.mattermost.com ping | `[x]` | green: Haiku jest diagnostics 7 suites/57 (20 new, planted bugs caught) + tsc + eslint 0 err + grep clean (desktop repo, uncommitted until Stage 1 push) |
 | P4.1.14c | Desktop publisher / signing / author | `[x]` | green: Haiku packagingConfig tests (planted bugs caught) + check-build-config + tsc + eslint; appId/productName/upgradeCode left for P4.4.5 (desktop repo, uncommitted) |
 | P4.1.R | fork-verify ci/p4-stage1 + Web App CI + Docs CI | `[.]` | waiting on wave 3 fork-verify, then ci/p4-stage1 |
-| P4.1.V100 | Stage 1 100x invariants | `[ ]` | one agent |
+| P4.1.V100 | Stage 1 100x invariants | `[.]` | one agent writing s1-* verify rows (runs alongside P4.1.R CI) |
 

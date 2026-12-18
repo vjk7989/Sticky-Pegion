@@ -1,0 +1,4 @@
+[
+{"file":"server/public/model/license.go","find":"// HasMHPNS reports whether","replace":"var updateURL = \"https://releases.mattermost.com/\"\n// HasMHPNS reports whether","why":"release feed host returns"},
+{"file":"webapp/channels/src/root.html","find":"<title>Sticky Pigeon</title>","replace":"<title>Sticky Pigeon</title><script src=\"https://latest.mattermost.com/x.js\"></script>","why":"latest host returns in the web shell"}
+]

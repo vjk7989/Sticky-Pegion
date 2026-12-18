@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/s1_egress.check.mjs
+# defect: server/public/model/license.go:475 edit: release feed host returns
+# exit: 1
+# digest: b83371eff048ef81
+FAIL  s1-egress. a planted defect made the check fail at server/public/model/license.go:475: edit: release feed host returns (exit 1)
+FAIL S1 egress
+  - server/public/model/license.go:475 var updateURL = "https://releases.mattermost.com/"

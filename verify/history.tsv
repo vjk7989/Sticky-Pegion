@@ -23,3 +23,31 @@ ts	id	event	commit	hash	note	result
 2026-12-17T09:13:20Z	r3-tokens	run	7035dcb8	4f0c3955a01d4531	exit 0, 0.3 s	holds
 2026-12-17T09:13:20Z	r4-icons	run	7035dcb8	cf5d578fa79bd022	exit 0, 0.1 s	holds
 2026-12-17T09:13:20Z	r5-fonts	run	7035dcb8	03fb6b1f0a86b327	exit 0, 1.6 s	holds
+2026-12-18T06:01:08Z	s1-egress	add	0ccce895	46690b5dbe0d9e5f	No Mattermost-hosted egress host (releases, plugins, latest, cloud preview, community API, push hosts outside the ADR-086 detection constants) in shipped server, webapp, desktop or mobile config code (S1)	unchecked
+2026-12-18T06:01:13Z	s1-no-enterprise	add	0ccce895	622099ad2ae74136	server/enterprise and LICENSE.enterprise are absent and no non-test Go file imports server/v8/enterprise (S1)	unchecked
+2026-12-18T06:01:14Z	s1-no-giphy-key	add	0ccce895	93de18b497f8ff61	No baked-in Giphy SDK key or MM_GIPHY_SDK_KEY ldflag, and the GIF picker defaults off (S1)	unchecked
+2026-12-18T06:01:14Z	s1-packaging	add	0ccce895	cb4f9ea55b51efe9	Packages are named sticky-pigeon, the image CMD runs the renamed binary, LICENSE.txt and NOTICE.txt ship, no MIT-COMPILED (S1)	unchecked
+2026-12-18T06:02:57Z	s1-egress	mutate	0ccce895	46690b5dbe0d9e5f	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/s1-egress.txt	killed 2 of 2
+2026-12-18T06:04:31Z	s1-no-enterprise	mutate	0ccce895	622099ad2ae74136	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/s1-no-enterprise.txt	killed 1 of 1
+2026-12-18T06:05:55Z	s1-no-giphy-key	mutate	0ccce895	93de18b497f8ff61	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/s1-no-giphy-key.txt	killed 2 of 2
+2026-12-18T06:07:15Z	s1-packaging	mutate	0ccce895	cb4f9ea55b51efe9	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/s1-packaging.txt	killed 3 of 3
+2026-12-18T06:08:24Z	r1-shell-branding	run	0ccce895	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-18T06:08:25Z	r1-text-denylist	run	0ccce895	fe87e3cc00bf1dcd	exit 0, 4.3 s	holds
+2026-12-18T06:08:29Z	r2-loader	run	0ccce895	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-18T06:08:29Z	r3-tokens	run	0ccce895	4f0c3955a01d4531	exit 0, 0.5 s	holds
+2026-12-18T06:08:29Z	r4-icons	run	0ccce895	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-18T06:08:29Z	r5-fonts	run	0ccce895	03fb6b1f0a86b327	exit 0, 1.1 s	holds
+2026-12-18T06:08:31Z	s1-egress	run	0ccce895	46690b5dbe0d9e5f	exit 0, 1.5 s	holds
+2026-12-18T06:08:32Z	s1-no-enterprise	run	0ccce895	622099ad2ae74136	exit 0, 0.7 s	holds
+2026-12-18T06:08:33Z	s1-no-giphy-key	run	0ccce895	93de18b497f8ff61	exit 0, 0.7 s	holds
+2026-12-18T06:08:33Z	s1-packaging	run	0ccce895	cb4f9ea55b51efe9	exit 0, 0.1 s	holds
+2026-12-18T06:09:20Z	r1-shell-branding	run	0ccce895	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-18T06:09:20Z	r1-text-denylist	run	0ccce895	fe87e3cc00bf1dcd	exit 0, 4.1 s	holds
+2026-12-18T06:09:24Z	r2-loader	run	0ccce895	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-18T06:09:25Z	r3-tokens	run	0ccce895	4f0c3955a01d4531	exit 0, 0.8 s	holds
+2026-12-18T06:09:25Z	r4-icons	run	0ccce895	cf5d578fa79bd022	exit 0, 2.9 s	holds
+2026-12-18T06:09:28Z	r5-fonts	run	0ccce895	03fb6b1f0a86b327	exit 0, 6.3 s	holds
+2026-12-18T06:09:34Z	s1-egress	run	0ccce895	46690b5dbe0d9e5f	exit 0, 5.1 s	holds
+2026-12-18T06:09:40Z	s1-no-enterprise	run	0ccce895	622099ad2ae74136	exit 0, 0.6 s	holds
+2026-12-18T06:09:40Z	s1-no-giphy-key	run	0ccce895	93de18b497f8ff61	exit 0, 0.5 s	holds
+2026-12-18T06:09:41Z	s1-packaging	run	0ccce895	cb4f9ea55b51efe9	exit 0, 0.1 s	holds

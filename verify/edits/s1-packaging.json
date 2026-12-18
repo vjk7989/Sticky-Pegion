@@ -1,0 +1,5 @@
+[
+{"file":"server/build/Dockerfile","find":"CMD [\"/sticky-pigeon/bin/sticky-pigeon\"]","replace":"CMD [\"/sticky-pigeon/bin/mattermost\"]","why":"image runs the upstream binary name"},
+{"file":"server/build/release.mk","find":"\tcp ../NOTICE.txt $(DIST_PATH)\n","replace":"","why":"NOTICE.txt no longer shipped"},
+{"file":"server/build/release.mk","find":"\tcp ../README.md $(DIST_PATH)\n","replace":"\tcp ../README.md $(DIST_PATH)\n\tcp ../MIT-COMPILED-LICENSE.md $(DIST_PATH)\n","why":"MIT-COMPILED returns"}
+]

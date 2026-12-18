@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/s1_no_enterprise.check.mjs
+# defect: server/cmd/mattermost/main.go:6 edit: enterprise import returns
+# exit: 1
+# digest: 43670ffdd3c5babd
+FAIL  s1-no-enterprise. a planted defect made the check fail at server/cmd/mattermost/main.go:6: edit: enterprise import returns (exit 1)
+FAIL S1 no enterprise
+  - server/cmd/mattermost/main.go:7 imports server/v8/enterprise

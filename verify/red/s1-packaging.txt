@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/s1_packaging.check.mjs
+# defect: server/build/Dockerfile:88 edit: image runs the upstream binary name
+# exit: 1
+# digest: 0825ca4cd5758f54
+FAIL  s1-packaging. a planted defect made the check fail at server/build/Dockerfile:88: edit: image runs the upstream binary name (exit 1)
+FAIL S1 packaging
+  - Dockerfile CMD is not /sticky-pigeon/bin/sticky-pigeon
