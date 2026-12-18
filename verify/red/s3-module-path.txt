@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/s3_module_path.check.mjs
+# defect: server/cmd/mattermost/main.go:6 edit: old module path returns in one server import
+# exit: 1
+# digest: 7740badef0092693
+FAIL  s3-module-path. a planted defect made the check fail at server/cmd/mattermost/main.go:6: edit: old module path returns in one server import (exit 1)
+FAIL S3 module path
+  - server/cmd/mattermost/main.go contains github.com/mattermost/mattermost/server/v8

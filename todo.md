@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.3.R · P4.3.V100 | — | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 · P4.3.2 · P4.3.4 · P4.3.3 |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.3.R | — | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 · P4.3.2 · P4.3.4 · P4.3.3 · P4.3.V100 |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -500,5 +500,5 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | P4.3.4 | verify/s1_no_enterprise.check.mjs regex to new path | `[x]` | green: s1-no-enterprise PASS on new path; planted import caught |
 | P4.3.3 | server/AGENTS.md + codebase map name the new path | `[x]` | green: docs name new path; ADR-095/096/097 |
 | P4.3.R | Local checks + fork-verify ci/p4-stage3 + master Tools CI | `[ ]` | |
-| P4.3.V100 | 100x invariant s3-module-path | `[ ]` | one agent |
+| P4.3.V100 | 100x invariant s3-module-path | `[x]` | 100x 11/11 hold (new s3-module-path; mutation caught; found + fixed stale store.go comment URL) |
 

@@ -126,7 +126,7 @@ type SqlStoreStores struct {
 
 type SqlStore struct {
 	// rrCounter and srCounter should be kept first.
-	// See https://github.com/mattermost/mattermost/server/v8/channels/pull/7281
+	// See https://github.com/mattermost/mattermost/pull/7281
 	rrCounter int64
 	srCounter int64
 

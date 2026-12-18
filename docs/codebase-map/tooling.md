@@ -16,7 +16,7 @@ Verified against the working tree (master, clean). Paths are relative to the rep
 | `.coderabbit.yaml`, `.editorconfig`, `.yamllint`, `CODEOWNERS` | Review-bot config, editor style, YAML lint config, owners. |
 | `CHANGELOG.md`, `SECURITY.md`, `LICENSE.*`, `NOTICE.txt` | Metadata and legal. |
 
-| `verify/` | 100x phase-end invariants (ADR-083): `ledger.tsv` (one row per check), `r1_branding` … `r5_fonts` `.check.mjs` (Phase 3b R1–R5) and `s1_egress`, `s1_no_enterprise`, `s1_no_giphy_key`, `s1_packaging` (Phase 4 Stage 1), `edits/` planted bugs, `red/` and `mutation/` evidence. Run `100x verify run` or `node verify/<row>.check.mjs`. `.100x/` is local and git-excluded. |
+| `verify/` | 100x phase-end invariants (ADR-083): `ledger.tsv` (one row per check), `r1_branding` … `r5_fonts` `.check.mjs` (Phase 3b R1–R5) and `s1_egress`, `s1_no_enterprise`, `s1_no_giphy_key`, `s1_packaging` (Phase 4 Stage 1), `s3_module_path` (Phase 4 Stage 3, id `s3-module-path`), `edits/` planted bugs, `red/` and `mutation/` evidence. Run `100x verify run` or `node verify/<row>.check.mjs`. `.100x/` is local and git-excluded. |
 ## 2. api/ (OpenAPI spec)
 
 | Path | Purpose |

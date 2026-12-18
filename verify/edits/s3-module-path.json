@@ -1,0 +1,3 @@
+[
+{"file":"server/cmd/mattermost/main.go","find":"import (","replace":"import (\n\t_ \"github.com\/mattermost\/mattermost\/server\/v8/channels/app\"","why":"old module path returns in one server import"}
+]
