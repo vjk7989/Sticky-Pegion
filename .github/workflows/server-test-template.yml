@@ -185,14 +185,11 @@ jobs:
 
           # ── List all test packages ──
           echo "::group::Listing test packages"
-          TE_PKGS=$(find ./public/ ./ -name '*_test.go' -not -path './enterprise/*' -not -path './cmd/mmctl/*' 2>/dev/null \
+          TE_PKGS=$(find ./public/ ./ -name '*_test.go' -not -path './cmd/mmctl/*' 2>/dev/null \
             | sed 's|/[^/]*$||' | sort -u \
             | sed 's|^\./|github.com/stickypigeon/sticky-pigeon/server/|' \
             | sed 's|github.com/stickypigeon/sticky-pigeon/server/public/|github.com/mattermost/mattermost/server/public/|')
-          EE_PKGS=$(find ./enterprise/ -name '*_test.go' 2>/dev/null \
-            | sed 's|/[^/]*$||' | sort -u \
-            | sed 's|^\./|github.com/stickypigeon/sticky-pigeon/server/|')
-          ALL_PKGS=$(printf '%s\n%s' "$TE_PKGS" "$EE_PKGS" | grep -v '^$' | sort -u)
+          ALL_PKGS=$(printf '%s\n' "$TE_PKGS" | grep -v '^$' | sort -u)
           TOTAL_PKGS=$(echo "$ALL_PKGS" | wc -l)
           echo "Found $TOTAL_PKGS test packages"
           echo "::endgroup::"
