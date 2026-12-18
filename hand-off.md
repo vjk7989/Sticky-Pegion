@@ -10,9 +10,6 @@ _Last updated: 2026-12-18, at the end of Phase 4 Stage 1 (pending final CI). Rea
 - **Server guard scripts** (run from `server/`, POSIX sh): `build/check_no_prepackaged_plugins.sh`, `build/check_no_enterprise.sh`, `build/check_package_names.sh`, `build/check_dockerfile.sh` (set `PYTHON=` to the Python313 path; the package and dockerfile checks take ~2-5 min).
 - **Org push gate (ADR-058):** nothing goes to github.com/stickypigeon until the user gives an explicit go after full verification.
 
-## Open question for the user
-- Root `LICENSE.txt:7` and `NOTICE.txt` (3 places) still say "see MIT-COMPILED-LICENSE.md", which is no longer shipped (P4.1.13b, ADR-085 kept LICENSE.txt unchanged). Options: leave, remove the stale references, or point them at LICENSE.txt/NOTICE.txt. Not decided; do not edit legal text without the user.
-
 ## Deferred (backlog)
 - **P4.4.x (CI/org):** DOCKERHUB secrets (P4.4.2); `server-ci-artifacts.yml` still uses Mattermost S3 (`pr-builds.mattermost.com`) and registry names; E2E image paths (`/mattermost/bin/mmctl` in playwright `mmctl_container.ts`, cypress benchmark `bin/mattermost`) and Giphy key literals in e2e configs (P4.4.7); `Dockerfile.buildenv-fips` comment names the deleted Dockerfile.fips.
 - **Desktop rebrand (P4.4.5):** appId, productName, MSI upgradeCode, package name, `mattermost-desktop-*` artifact names, help/academy links in `constants.ts`. The desktop update feed must publish versions without a leading `v`.
@@ -28,8 +25,8 @@ _Last updated: 2026-12-18, at the end of Phase 4 Stage 1 (pending final CI). Rea
 
 ## Next step
 Stage 1 is closed (2026-12-18): fork-verify runs 50227504384 and 50232593540 green, master 9cf73f8c Web App/Docs/API/Tools CI green (Server CI DOCKERHUB = P4.4.2), 100x 10/10 hold, and Haiku marked P4.1.1b, P4.1.R and P4.1.V100 `[x]`.
-1. Get the user's licence-text decision (see Open question), and ask before pushing the mobile (834187e) and desktop (9ed96fe) commits.
-2. Then Stage 2+ of `docs/plans/phase-4-independence.md`, or the Phase 3 roadmap (H7 Drive, then H8-H19), as the user chooses.
+1. Done 2026-12-18: licence pointers now name LICENSE.txt and NOTICE.txt (P4.1.13c, ADR-094); mobile 834187e and desktop 9ed96fe pushed to their vjk7989 repos.
+2. Next: Stage 2+ of `docs/plans/phase-4-independence.md`, or the Phase 3 roadmap (H7 Drive, then H8-H19), as the user chooses.
 
 ## Gotchas (keep)
 - **Method:** GSD. At phase end, one agent runs 100x (`100x verify run`, `verify/`; ADR-083), never for small changes.

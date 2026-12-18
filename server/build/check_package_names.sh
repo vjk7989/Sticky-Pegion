@@ -250,6 +250,33 @@ if grep -n -i "MIT-COMPILED" Makefile build/*.mk; then
 	bad "Makefile or build/*.mk still names MIT-COMPILED"
 fi
 
+# --- P4.1.13c: licence pointers in the root LICENSE.txt and NOTICE.txt. ---
+# They name the files that ship (LICENSE.txt and NOTICE.txt), not the deleted
+# MIT-COMPILED-LICENSE.md, and every file a pointer names exists at the root.
+ptr_before=$fail
+fail=0
+ptr_new='See LICENSE\.txt and NOTICE\.txt included in compiled versions'
+for f in LICENSE.txt:1 NOTICE.txt:3; do
+	name=${f%%:*}
+	want=${f##*:}
+	if [ ! -f "../$name" ]; then
+		bad "licence pointer: ../$name missing"
+		continue
+	fi
+	if grep -n -i "MIT-COMPILED" "../$name"; then
+		bad "licence pointer: $name still names MIT-COMPILED"
+	fi
+	n=$(grep -c -E "$ptr_new" "../$name")
+	[ "$n" -eq "$want" ] || bad "licence pointer: $name has $n 'LICENSE.txt and NOTICE.txt' pointers (want $want)"
+	# Each pointer line names files; every one of them must exist at the root.
+	for ref in $(grep -E 'included in compiled versions' "../$name" |
+		grep -o -E '[A-Za-z0-9_.-]+\.(txt|md)' | sort -u); do
+		[ -f "../$ref" ] || bad "licence pointer: $name names $ref, not found at repo root"
+	done
+done
+[ "$fail" -eq 0 ] && ok "licence pointers: LICENSE.txt (1) and NOTICE.txt (3) name LICENSE.txt and NOTICE.txt, no MIT-COMPILED, targets exist"
+[ "$ptr_before" -ne 0 ] && fail=1
+
 # AC2: the build output in GOBIN keeps its name (no -o renaming the build).
 if grep -n -E -- "-o [^ ]*sticky-pigeon" Makefile build/*.mk; then
 	bad "a go build -o writes sticky-pigeon into GOBIN; only packaging may rename"

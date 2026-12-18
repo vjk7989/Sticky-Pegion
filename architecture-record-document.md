@@ -710,3 +710,8 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - `Dockerfile.fips` and `docker-preview/` are deleted. `server-ci-artifacts.yml` passes `--build-arg PACKAGE=${MM_PACKAGE}`; its S3 and registry names are P4.4 work.
 - **Guard:** `server/build/check_dockerfile.sh` (39 checks, cross-checked against `make -n` packaging).
 - **Not verified locally:** an actual image build (Docker broken on this machine).
+
+## ADR-094: Licence pointers name LICENSE.txt and NOTICE.txt (2026-12-18)
+- Context: `MIT-COMPILED-LICENSE.md` is no longer shipped (P4.1.13b), but `LICENSE.txt:7` and three copies in `NOTICE.txt` still pointed at it.
+- Decision (user): the four lines now read "See LICENSE.txt and NOTICE.txt included in compiled versions for details". No other licence wording changes; ADR-085 still holds for the rest of `LICENSE.txt`.
+- Guard: `server/build/check_package_names.sh` fails if MIT-COMPILED returns, if a pointer names a missing file, or if `build/MIT-COMPILED-LICENSE.md` reappears.
