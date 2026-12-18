@@ -530,14 +530,14 @@ describe('registration', () => {
         return {Plugin: mod!.Plugin, inboxMain};
     };
 
-    test('registers the five products; Inbox last at /inbox with the email icon and InboxMain', () => {
+    test('registers the six products; Inbox last at /inbox with the email icon and InboxMain', () => {
         const {Plugin, inboxMain} = loadIndex();
         const reg: Reg = {registerProduct: jest.fn()};
         new Plugin().initialize(reg);
         const calls = reg.registerProduct.mock.calls;
-        expect(calls).toHaveLength(5);
-        expect(calls.map((c) => c[2])).toEqual(['Tracker', 'Documents', 'Calendar', 'Planner', 'Inbox']);
-        const inbox = calls[4];
+        expect(calls).toHaveLength(6);
+        expect(calls.map((c) => c[2])).toEqual(['Tracker', 'Documents', 'Drive', 'Calendar', 'Planner', 'Inbox']);
+        const inbox = calls[5];
         expect(inbox[0]).toBe('/inbox');
         expect(inbox[3]).toBe('/inbox');
         expect(inbox[4]).toBe(inboxMain);

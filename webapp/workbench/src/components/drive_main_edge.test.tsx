@@ -198,7 +198,7 @@ describe('DriveMain rows', () => {
         const at = Date.UTC(2024, 0, 15, 10, 30);
         show(listing([], [file('x1', 'a.txt', 1, at)]));
         const cell = rowOf('a.txt').querySelectorAll('td')[2].textContent;
-        expect(cell).toBe(new Date(at).toLocaleString());
+        expect(cell).toBe(new Date(at).toLocaleDateString());
         expect(cell).toContain('2024');
     });
 

@@ -176,8 +176,8 @@ describe('product registration', () => {
             require('../index');
         });
         const calls = registerProduct.mock.calls;
-        expect(calls.map((c) => c[0])).toEqual(['/tracker', '/docs', '/calendar', '/planner', '/inbox']);
-        const inbox = calls[4];
+        expect(calls.map((c) => c[0])).toEqual(['/tracker', '/docs', '/drive', '/calendar', '/planner', '/inbox']);
+        const inbox = calls[5];
         expect(inbox[2]).toBe('Inbox');
         expect(inbox[3]).toBe('/inbox');
         expect(typeof inbox[4]).toBe('function');

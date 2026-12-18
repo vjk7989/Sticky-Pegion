@@ -260,7 +260,7 @@ describe('3b.8.8 edge 1: contrast of --sp-danger-text in the built-in themes', (
 });
 
 // ---------------------------------------------------------------------------------------------------------------
-// AC: the 21 errorText uses
+// AC: the 25 errorText uses
 // ---------------------------------------------------------------------------------------------------------------
 
 function listSources(dir: string): string[] {
@@ -289,12 +289,12 @@ describe('3b.8.8 the errorText uses', () => {
         expect(SOURCES.map(rel)).toContain('components/issue_list.tsx');
     });
 
-    test('21 sp.errorText uses in total: 20 as text colour and 1 as the now-line border', () => {
+    test('25 sp.errorText uses in total: 24 as text colour and 1 as the now-line border', () => {
         const all = SOURCES.flatMap((f) => [...read(f).matchAll(/\bsp\.errorText\b/g)].map(() => rel(f)));
         const asColor = SOURCES.flatMap((f) => [...read(f).matchAll(/\bcolor:\s*sp\.errorText\b/g)].map(() => rel(f)));
         const asBorder = SOURCES.flatMap((f) => [...read(f).matchAll(/border\w*:\s*`[^`]*\$\{sp\.errorText\}/g)].map(() => rel(f)));
-        expect(all.length).toBe(21);
-        expect(asColor.length).toBe(20);
+        expect(all.length).toBe(25);
+        expect(asColor.length).toBe(24);
         expect(asBorder).toEqual(['components/time_grid.tsx']);
     });
 

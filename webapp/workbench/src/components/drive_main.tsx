@@ -268,7 +268,7 @@ const DriveMain = () => {
                                     {nameCell(row)}
                                 </td>
                                 <td style={styles.td}>{row.kind === 'folder' ? '—' : formatSize(row.size)}</td>
-                                <td style={styles.td}>{new Date(row.update_at).toLocaleString()}</td>
+                                <td style={styles.td}>{new Date(row.update_at).toLocaleDateString()}</td>
                                 <td style={styles.td}>{row.created_by}</td>
                                 <td style={styles.td}>
                                     <button

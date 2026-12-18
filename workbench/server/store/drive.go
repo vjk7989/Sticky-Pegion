@@ -291,7 +291,7 @@ func (s *Store) ListDrive(ctx context.Context, teamID, folderID string) (*DriveL
 		l.Folder = l.Path[len(l.Path)-1]
 	}
 	rows, err := s.db.QueryContext(ctx, `SELECT `+driveFolderCols+` FROM wb_drive_folders
-		WHERE team_id = $1 AND parent_id = $2 AND delete_at = 0 ORDER BY lower(name), id LIMIT $3`, teamID, folderID, driveFolderLimit)
+		WHERE team_id = $1 AND parent_id = $2 AND delete_at = 0 ORDER BY lower(name) COLLATE "C", id LIMIT $3`, teamID, folderID, driveFolderLimit)
 	if err != nil {
 		return nil, err
 	}
@@ -309,7 +309,7 @@ func (s *Store) ListDrive(ctx context.Context, teamID, folderID string) (*DriveL
 		return nil, err
 	}
 	frows, err := s.db.QueryContext(ctx, `SELECT `+driveFileCols+` FROM wb_drive_files
-		WHERE team_id = $1 AND folder_id = $2 AND delete_at = 0 ORDER BY lower(name), id LIMIT $3`, teamID, folderID, driveFolderLimit)
+		WHERE team_id = $1 AND folder_id = $2 AND delete_at = 0 ORDER BY lower(name) COLLATE "C", id LIMIT $3`, teamID, folderID, driveFolderLimit)
 	if err != nil {
 		return nil, err
 	}
