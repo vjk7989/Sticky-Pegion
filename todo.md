@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.4.R | P4.4.2a · P4.4.2f · P4.4.2b · P4.4.3 · P4.4.2c · P4.4.7a · P4.4.2d · P4.4.2e | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 · P4.3.2 · P4.3.4 · P4.3.3 · P4.3.V100 · P4.3.R · Phase 4 Stage 3 closed 2026-12-18 |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) | — | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 · P4.3.2 · P4.3.4 · P4.3.3 · P4.3.V100 · P4.3.R · Phase 4 Stage 3 closed 2026-12-18 · Phase 4 Stage 4 closed 2026-12-18 (P4.4.2a-f, P4.4.3, P4.4.7a, P4.4.R) |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -502,16 +502,16 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | P4.3.R | Local checks + fork-verify ci/p4-stage3 + master Tools CI | `[x]` | fork-verify 50287477301 green (branch + baseline); master 70eff280 Tools/Web App/API/Docs CI green; Server CI DOCKERHUB = P4.4.2 |
 | P4.3.V100 | 100x invariant s3-module-path | `[x]` | 100x 11/11 hold (new s3-module-path; mutation caught; found + fixed stale store.go comment URL) |
 
-### 4.4 Stage 4: Server CI on our own repo, no Mattermost secrets (plan docs/plans/phase-4-stage4.md) `[.]`
+### 4.4 Stage 4: Server CI on our own repo, no Mattermost secrets (plan docs/plans/phase-4-stage4.md) `[x]`
 | ID | Task | Status | Note |
 |---|---|---|---|
-| P4.4.2a | Build-env actions build our image in the run (no registry, no FIPS); drop build-server-image.yml | `[.]` | Dev 1 executing |
-| P4.4.2f | check_dockerfile / check_package_names stop reading server-ci-artifacts.yml | `[.]` | Dev 1 executing |
-| P4.4.2b | server-ci.yml: no secrets, FIPS, artifacts, sentry; runs check_server_ci.sh | `[.]` | Dev 2 executing |
-| P4.4.3 | dependabot (actions, gomod, npm) + CODEOWNERS `* @vjk7989` | `[.]` | Dev 2 executing |
-| P4.4.2c | Test, mmctl and report templates: no secrets, login, Codecov, Zephyr, webhooks, 8-core runner | `[.]` | Dev 3 executing |
-| P4.4.7a | E2E configs: empty Giphy key | `[.]` | Dev 3 executing |
-| P4.4.2d | Weekly + i18n workflows: no FIPS, DOCKERHUB, id-token | `[.]` | Dev 4 executing |
-| P4.4.2e | Guard server/build/check_server_ci.sh | `[.]` | Dev 4 executing |
-| P4.4.R | ci/p4-stage4: Server CI + fork-verify green | `[.]` | run 50306032976: build env + vet-api + build green; fix round 1 (5 devs): shard enterprise find + go.mod tidy (done), guard 3 gaps, lint 5, ci-complete, mmctl cwd/healthcheck, mmctl delete-URL/marketplace |
+| P4.4.2a | Build-env actions build our image in the run (no registry, no FIPS); drop build-server-image.yml | `[x]` | green: Server CI 50311104758 + fork-verify 50311106980 |
+| P4.4.2f | check_dockerfile / check_package_names stop reading server-ci-artifacts.yml | `[x]` | green: Server CI 50311104758 + fork-verify 50311106980 |
+| P4.4.2b | server-ci.yml: no secrets, FIPS, artifacts, sentry; runs check_server_ci.sh | `[x]` | green: Server CI 50311104758 + fork-verify 50311106980 |
+| P4.4.3 | dependabot (actions, gomod, npm) + CODEOWNERS `* @vjk7989` | `[x]` | green: Server CI 50311104758 + fork-verify 50311106980 |
+| P4.4.2c | Test, mmctl and report templates: no secrets, login, Codecov, Zephyr, webhooks, 8-core runner | `[x]` | green: Server CI 50311104758 + fork-verify 50311106980 |
+| P4.4.7a | E2E configs: empty Giphy key | `[x]` | green: Server CI 50311104758 + fork-verify 50311106980 |
+| P4.4.2d | Weekly + i18n workflows: no FIPS, DOCKERHUB, id-token | `[x]` | green: Server CI 50311104758 + fork-verify 50311106980 |
+| P4.4.2e | Guard server/build/check_server_ci.sh | `[x]` | green: Server CI 50311104758 + fork-verify 50311106980; harness check_server_ci_test.sh 51/51 (3 guard gaps fixed) |
+| P4.4.R | ci/p4-stage4: Server CI + fork-verify green | `[x]` | Server CI 50311104758 fully green (102 pkgs, ~20k tests, 4 shards + mmctl + lint + vet-api + generated + build); fork-verify 50311106980 green; fix round 1 = enterprise leftovers, go.mod tidy, lint, ci-complete, mmctl tests |
 
