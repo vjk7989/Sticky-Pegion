@@ -56,24 +56,15 @@ on:
         type: number
         default: 1
       runner:
-        description: "GitHub-hosted runner label (default: ubuntu-latest-8-cores)"
+        description: "GitHub-hosted runner label (default: ubuntu-latest)"
         required: false
         type: string
-        default: "ubuntu-latest-8-cores"
+        default: "ubuntu-latest"
       race-enabled:
         description: "Run tests with Go race detector (-race)"
         required: false
         type: boolean
         default: false
-    secrets:
-      # Only if enablecoverage is true
-      CODECOV_TOKEN:
-        required: false
-      # Only if fips-enabled is true
-      DOCKERHUB_USERNAME:
-        required: false
-      DOCKERHUB_TOKEN:
-        required: false
 
 permissions:
   contents: read
@@ -98,14 +89,6 @@ jobs:
       INPUT_SHARD_TOTAL: ${{ inputs.shard-total }}
       INPUT_TEST_TARGET: ${{ inputs.test-target }}
     steps:
-      - name: buildenv/docker-login
-        # Only FIPS requires login for private build container. (Forks won't have credentials.)
-        if: inputs.fips-enabled
-        uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2 # v4.0.0
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
       - name: Checkout mattermost project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -277,15 +260,6 @@ jobs:
             -w /mattermost/server \
             $BUILD_IMAGE \
             $DOCKER_CMD
-      - name: Upload coverage to Codecov
-        if: ${{ inputs.enablecoverage }}
-        uses: codecov/codecov-action@671740ac38dd9b0130fbe1cec585b89eea48d3de # v5.5.2
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          disable_search: true
-          files: server/cover.out
-          flags: server
-
       - name: Stop docker compose
         run: |
           cd server/build

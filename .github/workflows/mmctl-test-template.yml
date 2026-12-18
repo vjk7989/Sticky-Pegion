@@ -22,15 +22,6 @@ on:
         required: false
         default: false
         type: boolean
-    secrets:
-      # Only if fips-enabled is true
-      DOCKERHUB_USERNAME:
-        required: false
-      DOCKERHUB_TOKEN:
-        required: false
-      # Only master / release and there is report
-      MM_E2E_ZEPHYR_API_KEY:
-        required: false
 
 permissions:
   contents: read
@@ -49,13 +40,6 @@ jobs:
       INPUT_PR_NUMBER: ${{ github.event.pull_request.number }}
       REF_NAME: ${{ github.ref_name }}
     steps:
-      - name: buildenv/docker-login
-        # Only FIPS requires login for private build container. (Forks won't have credentials.)
-        if: inputs.fips-enabled
-        uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2 # v4.0.0
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Checkout mattermost project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -122,14 +106,6 @@ jobs:
         run: |
           cd server/build
           docker compose --ansi never stop
-
-      - name: Save mmctl test report to Zephyr Scale
-        if: ${{ always() && hashFiles('server/report.xml') != '' && github.event_name != 'pull_request' && (github.ref_name == 'master' || startsWith(github.ref_name, 'release-')) }}
-        uses: ./.github/actions/save-junit-report-tms
-        with:
-          report-path: server/report.xml
-          zephyr-api-key: ${{ secrets.MM_E2E_ZEPHYR_API_KEY }}
-          build-image: ${{ steps.buildenv.outputs.image }}
 
       - name: Archive logs
         if: ${{ always() }}
