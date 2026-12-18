@@ -29,19 +29,6 @@ type DriveFolder struct {
 	UpdateAt  int64  `json:"update_at"`
 }
 
-// DriveFile is a file of the team Drive (H7.2 adds its store methods).
-type DriveFile struct {
-	ID        string `json:"id"`
-	TeamID    string `json:"team_id"`
-	FolderID  string `json:"folder_id"`
-	Name      string `json:"name"`
-	MimeType  string `json:"mime_type"`
-	Size      int64  `json:"size"`
-	CreatedBy string `json:"created_by"`
-	CreateAt  int64  `json:"create_at"`
-	UpdateAt  int64  `json:"update_at"`
-}
-
 // DriveFolderPatch updates only the non-nil fields.
 type DriveFolderPatch struct {
 	Name     *string
@@ -305,13 +292,31 @@ func (s *Store) ListDrive(ctx context.Context, teamID, folderID string) (*DriveL
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
 	for rows.Next() {
 		f, err := scanDriveFolder(rows)
 		if err != nil {
+			_ = rows.Close()
 			return nil, err
 		}
 		l.Folders = append(l.Folders, f)
 	}
-	return l, rows.Err()
+	err = rows.Err()
+	_ = rows.Close()
+	if err != nil {
+		return nil, err
+	}
+	frows, err := s.db.QueryContext(ctx, `SELECT `+driveFileCols+` FROM wb_drive_files
+		WHERE team_id = $1 AND folder_id = $2 AND delete_at = 0 ORDER BY lower(name), id LIMIT $3`, teamID, folderID, driveFolderLimit)
+	if err != nil {
+		return nil, err
+	}
+	defer frows.Close()
+	for frows.Next() {
+		f, err := scanDriveFile(frows)
+		if err != nil {
+			return nil, err
+		}
+		l.Files = append(l.Files, f)
+	}
+	return l, frows.Err()
 }

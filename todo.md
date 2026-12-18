@@ -265,7 +265,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 |---|---|---|---|
 | H7.0 | Spike: core UploadFile with empty channel (contract test) | `[.]` | Dev B executing |
 | H7.1 | Store: 000006_drive migration + folders (drive.go) | `[x]` | green: 23 store tests (16 subtests) local PG; -race in CI |
-| H7.2 | Store: files (drive_files.go) + listing files | `[ ]` | Dev A after H7.1 |
+| H7.2 | Store: files (drive_files.go) + listing files | `[x]` | green: 19 file edge tests + H7.1 suite, local PG; -race in CI |
 | H7.3 | API: folders + listing (api_drive.go, routes, plugin field) | `[ ]` | Dev B after H7.1 |
 | H7.4 | API: upload/download/patch/delete files + blobStore | `[ ]` | Dev B after H7.2+H7.3 |
 | H7.5 | Webapp: Drive types + client | `[x]` | green: 452 client tests (57 drive), tsc, eslint |
