@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/s6_independence_gate.check.mjs
+# defect: server/cmd/mattermost/main.go:6 edit: a Mattermost push host returns in a shipped server file
+# exit: 1
+# digest: 5b13704e7404e011
+FAIL  s6-independence-gate. a planted defect made the check fail at server/cmd/mattermost/main.go:6: edit: a Mattermost push host returns in a shipped server file (exit 1)
+FAIL S6 independence gate
+  - check_independence.py exited 1: 
+  - last line is "check_independence: FAILED (1 hits, 0 unused)", not "check_independence: OK"

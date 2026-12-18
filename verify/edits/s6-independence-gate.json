@@ -1,0 +1,3 @@
+[
+{"file":"server/cmd/mattermost/main.go","find":"import (","replace":"\/\/ push\u002emattermost.com\nimport (","why":"a Mattermost push host returns in a shipped server file"}
+]
