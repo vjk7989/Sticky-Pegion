@@ -46,12 +46,11 @@ function scanForMattermost(root: HTMLElement, allowlist: string[]) {
 
 describe('license_settings left panels rebrand (WLIT-1)', () => {
     describe('TeamEditionLeftPanel', () => {
-        const MIT_NOTICE = 'When using Sticky Pigeon Team Edition, the software is offered under a Mattermost MIT Compiled License. See MIT-COMPILED-LICENSE.md in your root install directory for details.';
+        const LICENSE_NOTICE = 'Sticky Pigeon is licensed under AGPL v3.0 (server) and Apache 2.0 (webapp and admin tools). See LICENSE.txt and NOTICE.txt in your install directory.';
 
-        test('AC2: shows "Sticky Pigeon Team Edition" and keeps "Mattermost MIT Compiled License" verbatim', () => {
+        test('AC2: shows "Sticky Pigeon Team Edition" and shows the AGPL and Apache licence notice', () => {
             renderWithContext(<TeamEditionLeftPanel openEELicenseModal={jest.fn()}/>);
-            expect(screen.getByText(MIT_NOTICE)).toBeInTheDocument();
-            expect(screen.getByText(MIT_NOTICE).textContent).toContain('Mattermost MIT Compiled License');
+            expect(screen.getByText(LICENSE_NOTICE)).toBeInTheDocument();
         });
 
         test('AC2: shows "Sticky Pigeon Enterprise Edition" commercial notice', () => {
@@ -64,14 +63,49 @@ describe('license_settings left panels rebrand (WLIT-1)', () => {
             expect(container.querySelector('.TeamEditionLeftPanel__Title')?.textContent).toBe('Team Edition');
         });
 
-        test('AC3: no "Mattermost" text except the MIT legal name', () => {
+        test('AC3: no "Mattermost" text', () => {
             const {container} = renderWithContext(<TeamEditionLeftPanel openEELicenseModal={jest.fn()}/>);
-            scanForMattermost(container, ['Mattermost MIT Compiled License']);
+            scanForMattermost(container, []);
         });
 
-        test('AC3: the allowlist is exact; the MIT legal name occurs exactly once', () => {
+        test('AC3: no "Mattermost" occurs', () => {
             const {container} = renderWithContext(<TeamEditionLeftPanel openEELicenseModal={jest.fn()}/>);
-            expect((container.textContent ?? '').match(/Mattermost/g)).toHaveLength(1);
+            expect((container.textContent ?? '').match(/Mattermost/g)).toBeNull();
+        });
+
+        test('P4.1.13b AC3: the first notice paragraph is exactly the AGPL and Apache licence string', () => {
+            const {container} = renderWithContext(<TeamEditionLeftPanel openEELicenseModal={jest.fn()}/>);
+            const paragraphs = container.querySelectorAll('.TeamEditionLeftPanel__LicenseNotices > p');
+            expect(paragraphs[0]?.textContent).toBe(LICENSE_NOTICE);
+        });
+
+        test('P4.1.13b AC3: the licence string renders exactly once', () => {
+            const {container} = renderWithContext(<TeamEditionLeftPanel openEELicenseModal={jest.fn()}/>);
+            expect(screen.queryAllByText(LICENSE_NOTICE)).toHaveLength(1);
+            expect((container.textContent ?? '').split(LICENSE_NOTICE)).toHaveLength(2);
+        });
+
+        test('P4.1.13b AC3: no "MIT", "MIT-COMPILED" or "Mattermost" anywhere in the panel', () => {
+            const {container} = renderWithContext(<TeamEditionLeftPanel openEELicenseModal={jest.fn()}/>);
+            const text = container.textContent ?? '';
+            expect(text).not.toMatch(/\bMIT\b/i);
+            expect(text).not.toMatch(/MIT-COMPILED/i);
+            expect(text).not.toMatch(/Mattermost/i);
+        });
+
+        test('P4.1.13b AC3: Enterprise Edition and NOTICE paragraphs are unchanged', () => {
+            const openEELicenseModal = jest.fn();
+            const {container} = renderWithContext(<TeamEditionLeftPanel openEELicenseModal={openEELicenseModal}/>);
+            const paragraphs = Array.from(container.querySelectorAll('.TeamEditionLeftPanel__LicenseNotices > p')).map((p) => p.textContent);
+            expect(paragraphs).toEqual([
+                LICENSE_NOTICE,
+                'When using Sticky Pigeon Enterprise Edition, the software is offered under a commercial license. See here for “Enterprise Edition License” for details.',
+                'See NOTICE.txt for information about open source software used in the system.',
+            ]);
+            const link = container.querySelector('.TeamEditionLeftPanel__LicenseNotices a.openEELicenseModal');
+            expect(link?.textContent).toBe('here');
+            (link as HTMLElement).click();
+            expect(openEELicenseModal).toHaveBeenCalledTimes(1);
         });
     });
 

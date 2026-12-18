@@ -1,5 +1,7 @@
 #!/bin/sh
 # Checks P4.1.14a (ADR-085 Q2: release packages are named sticky-pigeon).
+# Also checks P4.1.13b (ADR-085 Q1: LICENSE.txt and NOTICE.txt ship in the
+# dist root, no MIT-COMPILED-LICENSE.md; enterprise-ready branch unchanged).
 # Run from server/:
 #   sh build/check_package_names.sh
 # Exits non-zero if any check fails (all checks still run).
@@ -183,6 +185,69 @@ if nice -n 19 make -n package BUILD_NUMBER=1 BUILD_ENTERPRISE=false >"$out" 2>&1
 else
 	bad "package (default): make -n failed"
 	tail -n 20 "$out" >&2
+fi
+
+# --- P4.1.13b (ADR-085 Q1): licence files shipped in the dist root. ---
+# Team package: LICENSE.txt and NOTICE.txt copied into dist/sticky-pigeon,
+# no MIT-COMPILED-LICENSE.md anywhere.
+lic_dist=dist/sticky-pigeon
+if nice -n 19 make -n package-linux-amd64 BUILD_NUMBER=1 BUILD_ENTERPRISE=false >"$out" 2>&1; then
+	lic_before=$fail
+	fail=0
+	n_lic=$(grep -c -x -F "cp ../LICENSE.txt $lic_dist" "$out")
+	[ "$n_lic" -eq 1 ] || bad "licence (team): 'cp ../LICENSE.txt $lic_dist' appears $n_lic times (want 1)"
+	n_notice=$(grep -c -x -F "cp ../NOTICE.txt $lic_dist" "$out")
+	[ "$n_notice" -eq 1 ] || bad "licence (team): 'cp ../NOTICE.txt $lic_dist' appears $n_notice times (want 1)"
+	if grep -n -i "MIT-COMPILED" "$out"; then
+		bad "licence (team): MIT-COMPILED-LICENSE still packaged"
+	fi
+	if grep -n -F "ENTERPRISE-EDITION-LICENSE" "$out"; then
+		bad "licence (team): team package ships the enterprise licence"
+	fi
+	[ "$fail" -eq 0 ] && ok "licence (team): LICENSE.txt and NOTICE.txt in $lic_dist, no MIT-COMPILED"
+	[ "$lic_before" -ne 0 ] && fail=1
+else
+	bad "licence (team): make -n failed"
+	tail -n 20 "$out" >&2
+fi
+
+# Enterprise-ready branch is unchanged: enterprise licence and cloud defaults,
+# then NOTICE.txt; LICENSE.txt is not copied in place of the enterprise licence.
+# BUILD_ENTERPRISE_READY on the command line overrides the Makefile, so this
+# dry-runs without an enterprise checkout (the dir name is a placeholder).
+ent_dir=no-such-enterprise-dir
+if nice -n 19 make -n package-linux-amd64 BUILD_NUMBER=1 BUILD_ENTERPRISE_READY=true BUILD_ENTERPRISE_DIR=$ent_dir >"$out" 2>&1; then
+	lic_before=$fail
+	fail=0
+	l_ent=$(grep -n -x -F "cp $ent_dir/ENTERPRISE-EDITION-LICENSE.txt $lic_dist" "$out" | head -n 1 | cut -d: -f1)
+	l_cloud=$(grep -n -x -F "cp -L $ent_dir/cloud/config/cloud_defaults.json $lic_dist/config" "$out" | head -n 1 | cut -d: -f1)
+	l_notice=$(grep -n -x -F "cp ../NOTICE.txt $lic_dist" "$out" | head -n 1 | cut -d: -f1)
+	if [ -z "$l_ent" ] || [ -z "$l_cloud" ] || [ -z "$l_notice" ]; then
+		bad "licence (enterprise-ready): missing enterprise licence ($l_ent), cloud defaults ($l_cloud) or NOTICE ($l_notice) copy"
+	elif [ "$l_ent" -ge "$l_cloud" ] || [ "$l_cloud" -ge "$l_notice" ]; then
+		bad "licence (enterprise-ready): order enterprise($l_ent) < cloud($l_cloud) < NOTICE($l_notice) broken"
+	fi
+	if grep -n -F "cp ../LICENSE.txt" "$out"; then
+		bad "licence (enterprise-ready): LICENSE.txt copied in the enterprise branch"
+	fi
+	if grep -n -i "MIT-COMPILED" "$out"; then
+		bad "licence (enterprise-ready): MIT-COMPILED-LICENSE packaged"
+	fi
+	[ "$fail" -eq 0 ] && ok "licence (enterprise-ready): enterprise licence, cloud defaults, NOTICE.txt; no LICENSE.txt"
+	[ "$lic_before" -ne 0 ] && fail=1
+else
+	bad "licence (enterprise-ready): make -n failed"
+	tail -n 20 "$out" >&2
+fi
+
+# AC2: the MIT compiled licence file is gone and nothing in the build names it.
+if [ -e build/MIT-COMPILED-LICENSE.md ]; then
+	bad "build/MIT-COMPILED-LICENSE.md still exists"
+else
+	ok "build/MIT-COMPILED-LICENSE.md removed"
+fi
+if grep -n -i "MIT-COMPILED" Makefile build/*.mk; then
+	bad "Makefile or build/*.mk still names MIT-COMPILED"
 fi
 
 # AC2: the build output in GOBIN keeps its name (no -o renaming the build).

@@ -275,8 +275,6 @@ describe('license_settings: Team Edition upsell removed (3b.8.9 edge)', () => {
     });
 
     describe('AC2: left panel legal notices are verbatim and match LICENSE.txt naming', () => {
-        const licenseTxt = fs.readFileSync(path.join(repoRoot, 'LICENSE.txt'), 'utf8');
-
         test('title is exactly "Team Edition"', () => {
             const {container} = renderPage(false, {IsLicensed: 'false'});
             const title = container.querySelector('.TeamEditionLeftPanel__Title');
@@ -284,23 +282,22 @@ describe('license_settings: Team Edition upsell removed (3b.8.9 edge)', () => {
             expect(title!.textContent).toBe('Team Edition');
         });
 
-        test('keeps "Mattermost MIT Compiled License" and the MIT-COMPILED-LICENSE.md file name from LICENSE.txt', () => {
+        test('names the AGPL and Apache licences and the LICENSE.txt file at the repo root', () => {
             const {container} = renderPage(false, {IsLicensed: 'false'});
             const notices = container.querySelector('.TeamEditionLeftPanel__LicenseNotices');
             expect(notices).not.toBeNull();
             const text = notices!.textContent ?? '';
 
-            expect(text).toContain('Mattermost MIT Compiled License');
-            expect(licenseTxt).toMatch(/MIT LICENSE/);
-
-            const referenced = licenseTxt.match(/MIT-COMPILED-LICENSE\.md/);
-            expect(referenced).not.toBeNull();
-            expect(text).toContain(referenced![0]);
+            expect(text).toContain('AGPL v3.0');
+            expect(text).toContain('Apache 2.0');
+            expect(text).toContain('LICENSE.txt');
+            expect(text).not.toContain('MIT-COMPILED');
+            expect(fs.existsSync(path.join(repoRoot, 'LICENSE.txt'))).toBe(true);
         });
 
         test('NOTICE.txt named in the panel exists at the repo root', () => {
             const {container} = renderPage(false, {IsLicensed: 'false'});
-            expect(container.querySelector('.TeamEditionLeftPanel__LicenseNotices')).toHaveTextContent('See NOTICE.txt');
+            expect(container.querySelector('.TeamEditionLeftPanel__LicenseNotices')).toHaveTextContent('NOTICE.txt');
             expect(fs.existsSync(path.join(repoRoot, 'NOTICE.txt'))).toBe(true);
         });
 

@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.1 waves 3–4 | — | P4.1.1b (fork-verify ci/p4-1-wave3) | — | P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.1.V100 | — | P4.1.1b (fork-verify ci/p4-1-wave3) · P4.1.R | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -481,12 +481,12 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | P4.1.5 | Release + loadtest URLs to stickypigeon | `[x]` | green: Haiku releases tests 5/5 (3 new guards, planted bugs caught) + vet + build + grep clean; loadtest package tests need DB → CI |
 | P4.1.14b | CLI help Sticky Pigeon + regenerated mmctl docs | `[x]` | green: Haiku 5 branding tests + vet x4 + build + --help + docs diff description-only; subpath no_client_dir = local server/client symlink, not this diff |
 | P4.1.1b | start_dependencies: busybox nc waiter | `[.]` | Haiku local gate green (11 tests, vet, yaml); fork-verify on ci branch pending (real busybox nc) |
-| P4.1.1a | Docker image from our dist (public Chainguard) | `[ ]` | wave 4 |
-| P4.1.13b | Ship LICENSE.txt not MIT-COMPILED | `[ ]` | wave 4; Q1 answered (ADR-085) |
-| P4.1.9 | Mobile config links | `[ ]` | wave 4 |
-| P4.1.8a | Desktop update feed + release links | `[ ]` | wave 4 (desktop npm ci first) |
-| P4.1.8b | Desktop diagnostics: no community.mattermost.com ping | `[ ]` | wave 4 |
-| P4.1.14c | Desktop publisher / signing / author | `[ ]` | wave 4 |
-| P4.1.R | fork-verify ci/p4-stage1 + Web App CI + Docs CI | `[ ]` | Haiku |
+| P4.1.1a | Docker image from our dist (public Chainguard) | `[x]` | green: Haiku check_dockerfile.sh strict 39 ok (21 plants caught) + fix 1 passwd home + enterprise/plugins checks; no docker build (Docker broken locally); e2e image paths → P4.4.7 |
+| P4.1.13b | Ship LICENSE.txt not MIT-COMPILED | `[x]` | green: Haiku check_package_names (team + enterprise branch licence copies) + jest license_settings 150 + eslint 0 err + tsc; open Q for user: LICENSE.txt:7 + NOTICE.txt still cite MIT-COMPILED |
+| P4.1.9 | Mobile config links | `[x]` | green: Haiku config values + Sentry/Rudder empty + no mattermost URLs + 3-line diff (mobile repo, uncommitted until Stage 1 push) |
+| P4.1.8a | Desktop update feed + release links | `[x]` | green: Haiku updater/buildConfig/UpdateAvailable/preload tests + full suite + tsc + build-config + eslint 0 err; fix 1 (Windows non-store → manual download) tested (desktop repo, uncommitted until Stage 1 push) |
+| P4.1.8b | Desktop diagnostics: no community.mattermost.com ping | `[x]` | green: Haiku jest diagnostics 7 suites/57 (20 new, planted bugs caught) + tsc + eslint 0 err + grep clean (desktop repo, uncommitted until Stage 1 push) |
+| P4.1.14c | Desktop publisher / signing / author | `[x]` | green: Haiku packagingConfig tests (planted bugs caught) + check-build-config + tsc + eslint; appId/productName/upgradeCode left for P4.4.5 (desktop repo, uncommitted) |
+| P4.1.R | fork-verify ci/p4-stage1 + Web App CI + Docs CI | `[.]` | waiting on wave 3 fork-verify, then ci/p4-stage1 |
 | P4.1.V100 | Stage 1 100x invariants | `[ ]` | one agent |
 

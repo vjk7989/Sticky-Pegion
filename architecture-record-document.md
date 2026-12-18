@@ -690,3 +690,23 @@ Append-only. Never edit a past ADR; supersede it with a new one.
   - `-w` is used, not `-z`: in busybox 1.36 `-z` exists only under the optional `NC_110_COMPAT`, while `-w` is under `NC_EXTRA` (default on).
   - Every shell `$` is written `$$` in the compose files and in the generator output, which is piped to `docker compose`.
 - **Verification:** generator tests in `build/docker-compose-generator/main_test.go` (stub `nc`); real busybox `nc` is exercised by fork-verify, which runs `start_dependencies`.
+
+## ADR-092: Desktop update feed, diagnostics and signing cut from Mattermost (2026-12-18)
+- **Status:** Accepted. Tasks: P4.1.8a, P4.1.8b, P4.1.14c (desktop repo `vjk7989/Sticky-Pegion-Desktop`).
+- **Decision:**
+  - Update feed `https://stickypigeon.github.io/sticky-pigeon-desktop`. Linux update and release links go to `github.com/stickypigeon/sticky-pigeon-desktop/releases` (the release link keeps `/releases/tag` because the code appends `/v<version>`; the feed must publish versions without a leading `v`).
+  - Mac App Store and Windows Store URLs are `''`. Non-store Windows builds now show "Download update" and download manually (renderer reads `window.process.windowsStore` from the preload), as non-store Mac builds already did; only an AppX build shows "Open Windows Store".
+  - Diagnostics no longer pings `community.mattermost.com`: the internet-connection step and `IS_ONLINE_ENDPOINT` are removed; `isOnline` resolves false without a URL instead of falling back.
+  - Windows code signing: `azureSignOptions: null` (no Mattermost Azure profile). Author `Sticky Pigeon <feedback@stickypigeon.example>`, homepage the org repo. No publish section added.
+  - Left for the desktop rebrand (P4.4.5): `appId`, `productName`, MSI `upgradeCode`, package `name`, the `mattermost-desktop-*` artifact names the manual-download URL expects, and the help/academy/report links in `constants.ts`.
+- **Environment notes:** desktop `npm ci` needs `--ignore-scripts` on this machine (VS Build Tools lack ATL for `windows-focus-assist`); desktop lint needs `ESLINT_USE_FLAT_CONFIG=false` because a stray `G:\eslint.config.js` hijacks ESLint 8.
+
+## ADR-093: Docker image is built from our own sticky-pigeon package on public bases (2026-12-18)
+- **Status:** Accepted. Task: P4.1.1a (pulled forward from wave 4 so master never pairs the renamed package with the old Dockerfile).
+- **Decision:**
+  - `server/build/Dockerfile` takes `ARG PACKAGE` (no default; a `test -n` guard fails the build when empty) pointing at our `sticky-pigeon-team-linux-amd64.tar.gz`. It extracts at `/`, so the install root is `/sticky-pigeon`; CMD is `/sticky-pigeon/bin/sticky-pigeon`, HEALTHCHECK `/sticky-pigeon/bin/mmctl`.
+  - Bases default to the public `cgr.dev/chainguard/static:latest-glibc` and `cgr.dev/chainguard/go:latest-dev` (unpinned; pin digests in the org CI, P4.4).
+  - The `mattermost` user keeps uid/gid 2000 and its name; its home moves to `/sticky-pigeon` so lib/pq finds `$HOME/.postgresql`.
+  - `Dockerfile.fips` and `docker-preview/` are deleted. `server-ci-artifacts.yml` passes `--build-arg PACKAGE=${MM_PACKAGE}`; its S3 and registry names are P4.4 work.
+- **Guard:** `server/build/check_dockerfile.sh` (39 checks, cross-checked against `make -n` packaging).
+- **Not verified locally:** an actual image build (Docker broken on this machine).

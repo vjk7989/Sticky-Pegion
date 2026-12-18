@@ -222,7 +222,7 @@ ifeq ($(BUILD_ENTERPRISE_READY),true)
 	cp $(BUILD_ENTERPRISE_DIR)/ENTERPRISE-EDITION-LICENSE.txt $(DIST_PATH)
 	cp -L $(BUILD_ENTERPRISE_DIR)/cloud/config/cloud_defaults.json $(DIST_PATH)/config
 else
-	cp build/MIT-COMPILED-LICENSE.md $(DIST_PATH)
+	cp ../LICENSE.txt $(DIST_PATH)
 endif
 	cp ../NOTICE.txt $(DIST_PATH)
 	cp ../README.md $(DIST_PATH)

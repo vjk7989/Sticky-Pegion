@@ -1,16 +1,15 @@
-# Releases use the Chainguard org images. Without org access, override with the public images (best-effort, unpinned):
-#   --build-arg BASE_IMAGE=cgr.dev/chainguard/static:latest-glibc --build-arg BUILDER_IMAGE=cgr.dev/chainguard/go:latest-dev
-ARG BASE_IMAGE=cgr.dev/mattermost.com/static:latest-glibc-tzdata@sha256:53586100cc122ca2f2c631c7e946378376bf4de72c1096679f7436033c157441
-ARG BUILDER_IMAGE=cgr.dev/mattermost.com/go:v1.27.4-dev@sha256:beb16d11281c4a429dfd38c4c1159ac620a19beb2f1d143e5e43ac59649d4875
+# Base images default to the public Chainguard images (unpinned). Override with --build-arg BASE_IMAGE=... --build-arg BUILDER_IMAGE=... to pin or mirror them.
+ARG BASE_IMAGE=cgr.dev/chainguard/static:latest-glibc
+ARG BUILDER_IMAGE=cgr.dev/chainguard/go:latest-dev
 
 FROM ${BASE_IMAGE} AS base
 
 FROM ${BUILDER_IMAGE} AS builder
 SHELL ["/bin/sh", "-o", "pipefail", "-c"]
 
-# MM_PACKAGE build arguments controls which version of mattermost to install, defaults to latest stable enterprise
-# e.g. https://releases.mattermost.com/9.7.1/mattermost-9.7.1-linux-amd64.tar.gz
-ARG MM_PACKAGE="https://latest.mattermost.com/mattermost-enterprise-linux"
+# PACKAGE is required: URL of the sticky-pigeon-team-linux-amd64.tar.gz release tarball (its top-level dir is sticky-pigeon/).
+ARG PACKAGE
+RUN test -n "$PACKAGE" || (echo "ERROR: PACKAGE build arg is required (URL of the sticky-pigeon linux-amd64 tarball)" >&2 && exit 1)
 
 RUN apk add --no-cache curl
 
@@ -54,25 +53,25 @@ RUN curl -fsSL --retry 3 --connect-timeout 30 --max-time 120 \
 RUN chown -R 2000:2000 /base-chroot/etc/ssl/certs \
   && chmod 1777 /base-chroot/var/tmp
 
-# Download Mattermost
-RUN mkdir -p /mattermost/data /mattermost/plugins /mattermost/client/plugins \
-  && curl -L $MM_PACKAGE | tar -xvz \
-  && chown -R 2000:2000 /mattermost /mattermost/data /mattermost/plugins /mattermost/client/plugins
+# Download Sticky Pigeon
+RUN mkdir -p /sticky-pigeon/data /sticky-pigeon/plugins /sticky-pigeon/client/plugins \
+  && curl -L "$PACKAGE" | tar -xvz \
+  && chown -R 2000:2000 /sticky-pigeon /sticky-pigeon/data /sticky-pigeon/plugins /sticky-pigeon/client/plugins
 
 # Create PostgreSQL client SSL directory structure for ssl_mode=require
-RUN mkdir -p /mattermost/.postgresql \
-  && chmod 700 /mattermost/.postgresql
+RUN mkdir -p /sticky-pigeon/.postgresql \
+  && chmod 700 /sticky-pigeon/.postgresql
 
 # Final stage using distroless for minimal attack surface
 FROM scratch
 
 # Some ENV variables
-ENV PATH="/mattermost/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ENV PATH="/sticky-pigeon/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 ENV MM_SERVICESETTINGS_ENABLELOCALMODE="true"
 ENV MM_INSTALL_TYPE="docker"
 
 COPY --from=builder /base-chroot /
-COPY --from=builder --chown=2000:2000 /mattermost /mattermost
+COPY --from=builder --chown=2000:2000 /sticky-pigeon /sticky-pigeon
 
 # Copy passwd including mattermost user
 COPY  passwd /etc/passwd
@@ -82,13 +81,13 @@ USER mattermost
 
 # Healthcheck to make sure container is ready - using mmctl instead of curl for distroless compatibility
 HEALTHCHECK --interval=30s --timeout=10s \
-  CMD ["/mattermost/bin/mmctl", "system", "status", "--local"]
+  CMD ["/sticky-pigeon/bin/mmctl", "system", "status", "--local"]
 
 # Configure entrypoint and command with proper permissions
-WORKDIR /mattermost
-CMD ["/mattermost/bin/mattermost"]
+WORKDIR /sticky-pigeon
+CMD ["/sticky-pigeon/bin/sticky-pigeon"]
 
 EXPOSE 8065 8067 8074
 
 # Declare volumes for mount point directories
-VOLUME ["/mattermost/data", "/mattermost/logs", "/mattermost/config", "/mattermost/plugins", "/mattermost/client/plugins"]
+VOLUME ["/sticky-pigeon/data", "/sticky-pigeon/logs", "/sticky-pigeon/config", "/sticky-pigeon/plugins", "/sticky-pigeon/client/plugins"]
