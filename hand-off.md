@@ -1,5 +1,5 @@
 # hand-off
-_Last updated: 2026-12-18, Phase 4 Stage 3 (Go module rename) closed. Read this, then `todo.md`, then the ADRs (latest is ADR-097)._
+_Last updated: 2026-12-18, Phase 4 Stage 4 (Server CI on our own repo) closed. Read this, then `todo.md`, then the ADRs (latest is ADR-100)._
 
 ## State
 - **Phase 4 Stage 1 closed** (2026-12-18). Master has all of it, plus P4.1.13c: licence pointers name LICENSE.txt and NOTICE.txt (ADR-094). Mobile 834187e and desktop 9ed96fe are pushed to their vjk7989 repos.
@@ -7,6 +7,11 @@ _Last updated: 2026-12-18, Phase 4 Stage 3 (Go module rename) closed. Read this,
   - The new main module is `github.com/stickypigeon/sticky-pigeon/server` (`/v8` dropped). `server/public` keeps `github.com/mattermost/mattermost/server/public`. No `replace` was added (ADR-095).
   - Evidence: fork-verify 50287477301 green (branch and baseline). Master Tools CI (govet on Linux), Web App, API and Docs CI are green. 100x holds 11/11, including `s3-module-path`.
   - A branch made before the rename is rebased with `python branding/rename_module.py --apply`, then gofmt.
+- **Phase 4 Stage 4 (Server CI on our own repo) closed** (2026-12-18). Plan: `docs/plans/phase-4-stage4.md`. ADRs 098-100.
+  - Server CI now runs green with no Mattermost secrets, images or registries. The build image is built in each run from `server/build/Dockerfile.buildenv` as `localhost/sp-build-server`. FIPS, Codecov, Zephyr, webhooks and Sentry are dropped. Shards run on `ubuntu-latest`.
+  - Evidence: Server CI 50311104758 (102 packages, about 20k tests in 4 shards, plus mmctl, lint, vet-api, generated files and build) and fork-verify 50311106980.
+  - Guard: `server/build/check_server_ci.sh` (runs as the first Server CI step), with harness `check_server_ci_test.sh` (51 cases).
+  - Server CI is the real server gate from now on. Fork-verify stays as a second check.
 - **Server guard scripts** (run from `server/`, POSIX sh): `build/check_no_prepackaged_plugins.sh`, `build/check_no_enterprise.sh`, `build/check_package_names.sh`, `build/check_dockerfile.sh` (set `PYTHON=` to the Python313 path; the package and dockerfile checks take ~2-5 min).
 - **Org push gate (ADR-058):** nothing goes to github.com/stickypigeon until the user gives an explicit go after full verification.
 
@@ -24,11 +29,12 @@ _Last updated: 2026-12-18, Phase 4 Stage 3 (Go module rename) closed. Read this,
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Phase 4 Stage 4 (CI and release on our own repos) is being planned: P4.4.2 own build image so Server CI stops failing on DOCKERHUB, kept workflows free of Mattermost secrets, and dependabot. Stage 2 forks and Stage 5 org moves stay behind the user's org gate.
-2. After that: the Phase 3 roadmap (H7 Drive, then H8-H19).
+1. Pick the next phase with the user: Phase 3 H7 Drive (feature work), or Phase 4 Stage 6 (independence verification). Stage 2 forks and Stage 5 org moves stay behind the org gate.
+2. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
 - **Push / gh 403:** other sessions switch the gh active account. Use a per-command vjk7989 token: `GH_TOKEN=$(gh auth token -u vjk7989)` for gh, and an `http.extraheader` for git push. Don't run `gh auth switch`.
+- **CI watchers:** Claude Code kills background shells under memory pressure. Keep watchers to a light `gh run view` poll every 3-4 min; restart one only if the run is still going.
 - **Disk:** C: and G: are near full. A full server `go build` needs about 3 GB of Go build cache. The user approved `go clean -cache` once (2026-12-18); ask again before deleting anything.
 - **Windows-only Go failures:** healthcheck/packet and report goldens (CRLF via core.autocrlf), govet configtelemetry (backslash paths), shard-split.test.js (stray `G:/package.json` with type=module). CI on Linux covers them.
 - **Method:** GSD. At phase end, one agent runs 100x (`100x verify run`, `verify/`; ADR-083), never for small changes.
