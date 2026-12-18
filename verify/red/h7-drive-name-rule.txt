@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h7_drive_name_rule.check.mjs
+# defect: workbench/server/store/drive.go:62 edit: the name ".." is no longer rejected
+# exit: 1
+# digest: aa4eee878158bdad
+FAIL  h7-drive-name-rule. a planted defect made the check fail at workbench/server/store/drive.go:62: edit: the name ".." is no longer rejected (exit 1)
+FAIL H7 Drive name rule
+  - "." and ".." are not both rejected

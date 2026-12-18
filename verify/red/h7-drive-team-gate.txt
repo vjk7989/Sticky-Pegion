@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h7_drive_team_gate.check.mjs
+# defect: workbench/server/api_drive_files.go:82 edit: the upload handler no longer checks team membership
+# exit: 1
+# digest: f989ca805bec3b8a
+FAIL  h7-drive-team-gate. a planted defect made the check fail at workbench/server/api_drive_files.go:82: edit: the upload handler no longer checks team membership (exit 1)
+FAIL H7 Drive team gate
+  - workbench/server/api_drive_files.go: handleUploadDriveFile has no team-membership check

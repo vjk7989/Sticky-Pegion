@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/api_drive_files.go","find":"if !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tfolderID := r.URL","replace":"folderID := r.URL","why":"the upload handler no longer checks team membership"}
+]

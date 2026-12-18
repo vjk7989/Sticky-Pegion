@@ -135,3 +135,43 @@ ts	id	event	commit	hash	note	result
 2026-12-18T18:51:03Z	s3-module-path	run	b0490b53	85951fd614336dca	exit 0, 37.3 s	holds
 2026-12-18T18:51:40Z	s6-independence-gate	run	b0490b53	006b6dd818a0fc52	exit 0, 36.8 s	holds
 2026-12-18T18:52:37Z	s3-module-path	sync	b0490b53	85951fd614336dca	check now reads tracked files only; mutation re-run red on main.go; passes	holds
+2026-12-18T22:13:24Z	h7-drive-team-gate	add	f994d7c7	2f0899b9161209ec	Every Drive handler checks the caller's team membership before touching data (H7)	unchecked
+2026-12-18T22:13:24Z	h7-drive-attachment-only	add	f994d7c7	0d8798585cfe6bd4	Drive downloads are attachment-only: octet-stream, nosniff, never inline (H7)	unchecked
+2026-12-18T22:13:25Z	h7-drive-no-channel	add	f994d7c7	6015699dc6100105	Drive uploads call core UploadFile with an empty channel id, so bytes never attach to a channel (H7)	unchecked
+2026-12-18T22:13:25Z	h7-drive-name-rule	add	eedcdd3f	deccb501ab62efbe	Drive names reject empty, over-long, slash, backslash, dot and dot-dot, and folder depth is capped at 10 (H7)	unchecked
+2026-12-18T22:14:42Z	h7-drive-team-gate	mutate	3460d39a	2f0899b9161209ec	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h7-drive-team-gate.txt	killed 1 of 1
+2026-12-18T22:15:53Z	h7-drive-attachment-only	mutate	3460d39a	0d8798585cfe6bd4	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h7-drive-attachment-only.txt	killed 1 of 1
+2026-12-18T22:17:06Z	h7-drive-no-channel	mutate	3460d39a	6015699dc6100105	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h7-drive-no-channel.txt	killed 1 of 1
+2026-12-18T22:17:11Z	r1-shell-branding	run	3460d39a	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-18T22:17:11Z	r1-text-denylist	run	3460d39a	fe87e3cc00bf1dcd	exit 0, 34.6 s	holds
+2026-12-18T22:17:45Z	r2-loader	run	3460d39a	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-18T22:17:45Z	r3-tokens	run	3460d39a	4f0c3955a01d4531	exit 0, 0.3 s	holds
+2026-12-18T22:17:46Z	r4-icons	run	3460d39a	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-18T22:17:46Z	r5-fonts	run	3460d39a	03fb6b1f0a86b327	exit 0, 1.6 s	holds
+2026-12-18T22:17:47Z	s1-egress	run	3460d39a	46690b5dbe0d9e5f	exit 0, 2.1 s	holds
+2026-12-18T22:17:50Z	s1-no-enterprise	run	3460d39a	b538a84bf4d1ab59	exit 0, 1.1 s	holds
+2026-12-18T22:17:51Z	s1-no-giphy-key	run	3460d39a	167f0882f078176e	exit 0, 1.1 s	holds
+2026-12-18T22:17:52Z	s1-packaging	run	3460d39a	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-18T22:17:52Z	s3-module-path	run	3460d39a	85951fd614336dca	exit 0, 2.4 s	holds
+2026-12-18T22:18:19Z	h7-drive-name-rule	mutate	3460d39a	deccb501ab62efbe	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h7-drive-name-rule.txt	killed 1 of 1
+2026-12-18T22:17:54Z	s6-independence-gate	run	3460d39a	006b6dd818a0fc52	exit 0, 48.2 s	holds
+2026-12-18T22:18:43Z	h7-drive-team-gate	run	3460d39a	2f0899b9161209ec	exit 0, 0.1 s	holds
+2026-12-18T22:18:43Z	h7-drive-attachment-only	run	3460d39a	0d8798585cfe6bd4	exit 0, 0.1 s	holds
+2026-12-18T22:18:43Z	h7-drive-no-channel	run	3460d39a	6015699dc6100105	exit 0, 0.1 s	holds
+2026-12-18T22:18:43Z	h7-drive-name-rule	run	3460d39a	deccb501ab62efbe	exit 0, 0.1 s	holds
+2026-12-18T22:19:06Z	r1-shell-branding	run	3460d39a	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-18T22:19:06Z	r1-text-denylist	run	3460d39a	fe87e3cc00bf1dcd	exit 0, 3.5 s	holds
+2026-12-18T22:19:10Z	r2-loader	run	3460d39a	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-18T22:19:10Z	r3-tokens	run	3460d39a	4f0c3955a01d4531	exit 0, 0.2 s	holds
+2026-12-18T22:19:10Z	r4-icons	run	3460d39a	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-18T22:19:10Z	r5-fonts	run	3460d39a	03fb6b1f0a86b327	exit 0, 0.9 s	holds
+2026-12-18T22:19:11Z	s1-egress	run	3460d39a	46690b5dbe0d9e5f	exit 0, 1.3 s	holds
+2026-12-18T22:19:12Z	s1-no-enterprise	run	3460d39a	b538a84bf4d1ab59	exit 0, 0.5 s	holds
+2026-12-18T22:19:13Z	s1-no-giphy-key	run	3460d39a	167f0882f078176e	exit 0, 0.5 s	holds
+2026-12-18T22:19:13Z	s1-packaging	run	3460d39a	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-18T22:19:13Z	s3-module-path	run	3460d39a	85951fd614336dca	exit 0, 1.8 s	holds
+2026-12-18T22:19:15Z	s6-independence-gate	run	3460d39a	006b6dd818a0fc52	exit 0, 8.9 s	holds
+2026-12-18T22:19:24Z	h7-drive-team-gate	run	3460d39a	2f0899b9161209ec	exit 0, 0.1 s	holds
+2026-12-18T22:19:24Z	h7-drive-attachment-only	run	3460d39a	0d8798585cfe6bd4	exit 0, 0.1 s	holds
+2026-12-18T22:19:24Z	h7-drive-no-channel	run	3460d39a	6015699dc6100105	exit 0, 0.1 s	holds
+2026-12-18T22:19:24Z	h7-drive-name-rule	run	3460d39a	deccb501ab62efbe	exit 0, 0.1 s	holds

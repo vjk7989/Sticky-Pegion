@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h7_drive_no_channel.check.mjs
+# defect: workbench/server/api_drive_files.go:25 edit: the upload attaches the bytes to a channel
+# exit: 1
+# digest: db90cfea0fb92ba6
+FAIL  h7-drive-no-channel. a planted defect made the check fail at workbench/server/api_drive_files.go:25: edit: the upload attaches the bytes to a channel (exit 1)
+FAIL H7 Drive no channel
+  - UploadFile is not called with an empty channel id: (data, "channel1", name)

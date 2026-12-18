@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h7_drive_attachment_only.check.mjs
+# defect: workbench/server/api_drive_files.go:139 edit: downloads are served inline instead of as an attachment
+# exit: 1
+# digest: 4a47535ac83ccd85
+FAIL  h7-drive-attachment-only. a planted defect made the check fail at workbench/server/api_drive_files.go:139: edit: downloads are served inline instead of as an attachment (exit 1)
+FAIL H7 Drive attachment only
+  - Content-Disposition is not built with "attachment"
+  - the download handler mentions inline

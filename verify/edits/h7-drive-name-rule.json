@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/store/drive.go","find":"n == \".\" || n == \"..\"","replace":"n == \".\"","why":"the name \"..\" is no longer rejected"}
+]

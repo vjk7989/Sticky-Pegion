@@ -274,7 +274,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H7.8 | Webapp: move dialog | `[x]` | green: dialog 9 core + 24 edge, drive suite all pass, icon guard, tsc, eslint |
 | H7.9 | Codebase map rows | `[x]` | map rows for Drive server, store, webapp |
 | H7.R | Push ci/h7-drive: Server CI (H7.0) + workbench-verify green | `[x]` | green on f994d7c7 after fix 1 (guard tests for 6th product, date-only column, migrations 6, C collation); run ids 50361509271 (H7.0 dispatch), 50378492732, 50378501765, 50378501665, 50378501794, 50378492547 |
-| H7.V100 | 100x Drive invariants | `[ ]` | phase end |
+| H7.V100 | 100x Drive invariants | `[x]` | green: 16/16 hold; 4 Drive rows, mutations killed |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
