@@ -1,7 +1,5 @@
 # NOTE: This workflow name is referenced by other workflows:
-# - server-ci-artifacts.yml
 # - server-ci-report.yml
-# - sentry.yaml
 # If you rename this workflow, be sure to update those workflows as well.
 name: Server CI
 on:
@@ -27,10 +25,8 @@ jobs:
       contents: read
       pull-requests: read
       actions: write
-      id-token: write  # for chainguard (FIPS base image pull)
     outputs:
       build-server-tag: ${{ steps.calculate.outputs.BUILD_SERVER_TAG }}
-      gomod-changed: ${{ steps.changed-files.outputs.any_changed }}
       # Individual jobs below use this to skip via `if:` rather
       # than the workflow being skipped entirely,
       # so required status checks always get reported.
@@ -46,12 +42,6 @@ jobs:
         run: |
           tag=$(./build/buildenv-tag.sh)
           echo "BUILD_SERVER_TAG=${tag}" >> "${GITHUB_OUTPUT}"
-      - name: Check for go.mod changes
-        id: changed-files
-        uses: tj-actions/changed-files@22103cc46bda19c2b464ffe86db46df6922fd323  # v47.0.5
-        with:
-          files: |
-            **/go.mod
       - name: Check for relevant Server CI path changes
         id: changed-relevant
         if: github.event_name == 'pull_request'
@@ -71,11 +61,10 @@ jobs:
             server/**/*.md
             server/NOTICE.txt
             server/CHANGELOG.md
+      - name: Check Server CI independence
+        working-directory: server/
+        run: sh build/check_server_ci.sh
       - name: Setup build environment
-        env:
-          CHAINCTL_IDENTITY: ee399b4c72dd4e58e3d617f78fc47b74733c9557/922f2d48307d6f5f
-          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         uses: ./.github/actions/setup-buildenv
         with:
           build-server-tag: ${{ steps.calculate.outputs.BUILD_SERVER_TAG }}
@@ -188,17 +177,13 @@ jobs:
       contents: read
       actions: write
     uses: ./.github/workflows/server-test-template.yml
-    secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       name: "Postgres (shard ${{ matrix.shard }})"
       datasource: postgres://mmuser:mostest_password@postgres:5432/mattermost_test?sslmode=disable&connect_timeout=10
       drivername: postgres
       # Each shard gets a unique artifact name so they don't collide
       logsartifact: "postgres-server-test-logs-shard-${{ matrix.shard }}"
-      enablecoverage: ${{ github.event_name != 'pull_request' || !startsWith(github.event.pull_request.base.ref, 'release-') }}
       build-server-tag: ${{ needs.buildenv.outputs.build-server-tag }}
-      fips-enabled: false
       shard-index: ${{ matrix.shard }}
       shard-total: 4
   # -- Merge test results (handles both single-run and future sharded runs) --
@@ -216,46 +201,6 @@ jobs:
       save-timing-cache: true
       all-shards-passed: ${{ needs.test-postgres-normal.result == 'success' }}
 
-  # FIPS tests: run on PRs when go.mod changed or branch name contains "fips".
-  # Sharded for fast iteration. Weekly workflow provides regular full coverage.
-  test-postgres-normal-fips:
-    if: >-
-      needs.buildenv.outputs.relevant-changed == 'true' &&
-      (contains(github.head_ref, 'fips') || needs.buildenv.outputs.gomod-changed == 'true')
-    name: "Postgres FIPS (shard ${{ matrix.shard }})"
-    needs: buildenv
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3]
-    permissions:
-      contents: read
-      actions: write
-    uses: ./.github/workflows/server-test-template.yml
-    secrets:
-      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-    with:
-      name: "Postgres FIPS (shard ${{ matrix.shard }})"
-      datasource: postgres://mmuser:mostest_password@postgres:5432/mattermost_test?sslmode=disable&connect_timeout=10
-      drivername: postgres
-      logsartifact: "postgres-server-fips-test-logs-shard-${{ matrix.shard }}"
-      build-server-tag: ${{ needs.buildenv.outputs.build-server-tag }}
-      fips-enabled: true
-      shard-index: ${{ matrix.shard }}
-      shard-total: 4
-  merge-postgres-fips-test-results:
-    name: Merge Postgres FIPS Test Results
-    needs: test-postgres-normal-fips
-    if: needs.test-postgres-normal-fips.result != 'skipped'
-    permissions:
-      contents: read
-      actions: write
-    uses: ./.github/workflows/server-test-merge-template.yml
-    with:
-      artifact-pattern: postgres-server-fips-test-logs-shard-*
-      artifact-name: postgres-server-fips-test-logs
-
   test-mmctl:
     name: Run mmctl tests
     needs: buildenv
@@ -264,36 +209,12 @@ jobs:
       contents: read
       actions: write
     uses: ./.github/workflows/mmctl-test-template.yml
-    secrets:
-      MM_E2E_ZEPHYR_API_KEY: ${{ secrets.MM_E2E_ZEPHYR_API_KEY }}
     with:
       name: mmctl
       datasource: postgres://mmuser:mostest_password@postgres:5432/mattermost_test?sslmode=disable&connect_timeout=10
       drivername: postgres
       logsartifact: mmctl-test-logs
       build-server-tag: ${{ needs.buildenv.outputs.build-server-tag }}
-      fips-enabled: false
-  test-mmctl-fips:
-    if: >-
-      needs.buildenv.outputs.relevant-changed == 'true' &&
-      (contains(github.head_ref, 'fips') || needs.buildenv.outputs.gomod-changed == 'true')
-    name: Run mmctl tests (FIPS)
-    needs: buildenv
-    permissions:
-      contents: read
-      actions: write
-    uses: ./.github/workflows/mmctl-test-template.yml
-    secrets:
-      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-      MM_E2E_ZEPHYR_API_KEY: ${{ secrets.MM_E2E_ZEPHYR_API_KEY }}
-    with:
-      name: mmctl
-      datasource: postgres://mmuser:mostest_password@postgres:5432/mattermost_test?sslmode=disable&connect_timeout=10
-      drivername: postgres
-      logsartifact: mmctl-fips-test-logs
-      build-server-tag: ${{ needs.buildenv.outputs.build-server-tag }}
-      fips-enabled: true
 
   build-mattermost-server:
     name: Build mattermost server app
@@ -336,25 +257,16 @@ jobs:
           path: server/build/
           retention-days: 2
 
-  # ci-complete is used to determine if the Server CI is complete since
-  # fips steps are optional and can be skipped. When we build with fips,
-  # we want to ensure that the Server CI is complete before running the
-  # artifacts upload workflow.
   ci-complete:
     name: Server CI Complete
-    if: >-
-      always() &&
-      (needs.test-mmctl-fips.result == 'success' || needs.test-mmctl-fips.result == 'skipped' || needs.test-mmctl-fips.result == 'failure') &&
-      (needs.merge-postgres-fips-test-results.result == 'success' || needs.merge-postgres-fips-test-results.result == 'skipped' || needs.merge-postgres-fips-test-results.result == 'failure')
+    if: always()
     permissions: {}
     runs-on: ubuntu-22.04
     needs:
       - buildenv
       - merge-postgres-test-results
       - test-mmctl
-      - test-mmctl-fips
       - build-mattermost-server
-      - merge-postgres-fips-test-results
     steps:
       - name: Server CI Complete
         run: |
@@ -381,62 +293,9 @@ jobs:
       - buildenv
       - ci-complete
     uses: ./.github/workflows/server-ci-report.yml
-    secrets:
-      WEBHOOK_URL_FLAKY_TEST: ${{ secrets.WEBHOOK_URL_FLAKY_TEST }}
-      WEBHOOK_AUTH_TOKEN_FLAKY_TEST: ${{ secrets.WEBHOOK_AUTH_TOKEN_FLAKY_TEST }}
-      WEBHOOK_URL_FLAKY_TEST_MM: ${{ secrets.WEBHOOK_URL_FLAKY_TEST_MM }}
     with:
       source-run-id: ${{ github.run_id }}
       source-event: ${{ github.event_name }}
       head-commit-id: ${{ github.event.pull_request.head.sha || github.sha }}
       head-repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
       workflow-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-
-  ci-artifacts:
-    name: Server CI Artifacts
-    # Skip when no relevant Server CI paths changed, since build-mattermost-server
-    # (and thus server-dist-artifact) will not have run.
-    if: >-
-      success('ci-complete') &&
-      needs.buildenv.outputs.relevant-changed == 'true' &&
-      github.repository_owner == 'mattermost' &&
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-    permissions:
-      contents: read
-      actions: read
-      statuses: write
-      id-token: write
-    needs:
-      - buildenv
-      - ci-complete
-    uses: ./.github/workflows/server-ci-artifacts.yml
-    secrets:
-      PR_BUILDS_BUCKET_AWS_ACCESS_KEY_ID: ${{ secrets.PR_BUILDS_BUCKET_AWS_ACCESS_KEY_ID }}
-      PR_BUILDS_BUCKET_AWS_SECRET_ACCESS_KEY: ${{ secrets.PR_BUILDS_BUCKET_AWS_SECRET_ACCESS_KEY }}
-      DOCKERHUB_DEV_TOKEN: ${{ secrets.DOCKERHUB_DEV_TOKEN }}
-      WIZ_DEVOPS_CLIENT_ID: ${{ secrets.WIZ_DEVOPS_CLIENT_ID }}
-      WIZ_DEVOPS_CLIENT_SECRET: ${{ secrets.WIZ_DEVOPS_CLIENT_SECRET }}
-    with:
-      source-run-id: ${{ github.run_id }}
-      source-event: ${{ github.event_name }}
-      head-sha: ${{ github.event.pull_request.head.sha }}
-      head-repository: ${{ github.event.pull_request.head.repo.full_name }}
-
-  ci-sentry:
-    name: Sentry Upload
-    # Only run Sentry upload for master branch as mentioned in old workflow title.
-    if: >-
-      always() &&
-      github.repository_owner == 'mattermost' &&
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/master'
-    permissions:
-      contents: read
-    needs:
-      - ci-complete
-    uses: ./.github/workflows/sentry.yaml
-    secrets:
-      SENTRY_AUTH_TOKEN: ${{ secrets.MM_SERVER_SENTRY_AUTH_TOKEN }}
-      SENTRY_ORG: ${{ secrets.MM_SERVER_SENTRY_ORG }}
-      SENTRY_PROJECT: ${{ secrets.MM_SERVER_SENTRY_PROJECT }}
