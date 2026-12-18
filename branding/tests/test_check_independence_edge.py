@@ -368,6 +368,7 @@ class RootTest(EdgeBase):
         self.assertEqual(rc, 2, out)
         self.assertIn(':1:', out)
 
+    @unittest.skipUnless(os.name == 'nt', 'backslash roots are a Windows path form')
     def test_backslash_root(self):
         self.put('server/x/a.go', 'u := "https://push.mattermost.com"\n')
         win = str(self.root.resolve()).replace('/', '\\')
