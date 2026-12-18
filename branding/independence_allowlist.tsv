@@ -1,0 +1,25 @@
+# Independence allowlist for branding/check_independence.py.
+# Format: scope<TAB>path-glob<TAB>rule<TAB>reason (real TAB characters). '#' starts a comment.
+# Scopes: src (source tree scan) and dist (built webapp dist scan). Every entry needs a reason.
+# Plan: docs/plans/phase-4-stage6.md (P4.6.1c). An entry that matches no hit is reported as unused.
+
+src	.github/workflows/e2e-tests-autofix-on-merge.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/e2e-tests-cypress-template.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/e2e-tests-cypress.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/e2e-tests-lane-result.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/e2e-tests-override-status.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/e2e-tests-playwright-rolling-upgrades-template.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/e2e-tests-playwright-template.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/e2e-tests-playwright.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/e2e-tests-rerun.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/e2e-tests-verified-label.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/pr-test-analysis-override.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/pr-test-analysis.yml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	.github/workflows/tag-public-module.yaml	uses-mattermost	P4.4.1: upstream workflow, removed with keep-workflows.txt
+src	server/platform/shared/healthcheck/rules/notifications/push.go	egress	ADR-086: health rule recognises push-test.mattermost.com to warn the admin; never dialed
+src	server/public/model/config.go	egress	PluginSettingsOldMarketplaceURL is only compared (config.go:3871) to clear a stale MarketplaceURL; never dialed
+src	server/public/model/push_notification.go	egress	ADR-086: MHPNS host constants, used only to recognise and refuse Mattermost push hosts; never dialed by default
+src	webapp/channels/package.json	npm-git-dep	P4.2.1 (Stage 2): marked/react-bootstrap forks move to our org after the ADR-058 gate
+src	webapp/package-lock.json	npm-git-dep	P4.2.1 (Stage 2): marked/react-bootstrap forks move to our org after the ADR-058 gate
+src	webapp/platform/components/package.json	npm-git-dep	P4.2.1 (Stage 2): marked/react-bootstrap forks move to our org after the ADR-058 gate
+dist	webapp/channels/dist/i18n/*.json	egress	non-English admin.email.pushServerEx placeholder shows push-test.mattermost.com as example text; never dialed; en.json uses push.example.com (ADR-086)
