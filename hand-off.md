@@ -1,19 +1,12 @@
 # hand-off
-_Last updated: 2026-12-18, Phase 4 Stage 3 (Go module rename) waiting on fork-verify. Read this, then `todo.md`, then the ADRs (latest is ADR-097)._
+_Last updated: 2026-12-18, Phase 4 Stage 3 (Go module rename) closed. Read this, then `todo.md`, then the ADRs (latest is ADR-097)._
 
 ## State
 - **Phase 4 Stage 1 closed** (2026-12-18). Master has all of it, plus P4.1.13c: licence pointers name LICENSE.txt and NOTICE.txt (ADR-094). Mobile 834187e and desktop 9ed96fe are pushed to their vjk7989 repos.
-- **Phase 4 Stage 3 (Go module path rename): every local gate is green; on branch `ci/p4-stage3` only.** Plan: `docs/plans/phase-4-stage3.md`. ADRs 095-097.
-  - Master has `5c17b878` (plan, `branding/rename_module.py`, 48 tests).
-  - `ci/p4-stage3` adds, on top of master:
-    - `cf36e703` the pure scripted rename: 1,204 files, 3,398 lines in and 3,398 out. The new module is `github.com/stickypigeon/sticky-pigeon/server`, with `/v8` dropped.
-    - `387244b0` pre-existing test fixes: the stale linkSweep allowlist and slices.Sort.
-    - `09c1dbd6` the docs and ADRs.
-    - `0a7089e5` todo.
-    - `d8d2bd6d` the 100x `s3-module-path` row (11/11 hold) and a store.go comment URL fix.
-  - Fork-verify run 50287477301 runs on 09c1dbd6. When it is green: fast-forward master to `ci/p4-stage3`, push, check Tools CI (govet on Linux, incl. configtelemetry) and Web App CI, then Haiku marks P4.3.R `[x]`.
-  - **Freeze:** no Go branch until master has the rename. A branch made before the rename is rebased with `python branding/rename_module.py --apply`, then gofmt.
-  - `server/public` keeps `github.com/mattermost/mattermost/server/public`. No `replace` was added (ADR-095); `GOWORK=off` resolves to the published v0.6.1.
+- **Phase 4 Stage 3 (Go module path rename) closed** (2026-12-18). Master 70eff280 + todo 6eacd4f9. Plan: `docs/plans/phase-4-stage3.md`. ADRs 095-097.
+  - The new main module is `github.com/stickypigeon/sticky-pigeon/server` (`/v8` dropped). `server/public` keeps `github.com/mattermost/mattermost/server/public`. No `replace` was added (ADR-095).
+  - Evidence: fork-verify 50287477301 green (branch and baseline). Master Tools CI (govet on Linux), Web App, API and Docs CI are green. 100x holds 11/11, including `s3-module-path`.
+  - A branch made before the rename is rebased with `python branding/rename_module.py --apply`, then gofmt.
 - **Server guard scripts** (run from `server/`, POSIX sh): `build/check_no_prepackaged_plugins.sh`, `build/check_no_enterprise.sh`, `build/check_package_names.sh`, `build/check_dockerfile.sh` (set `PYTHON=` to the Python313 path; the package and dockerfile checks take ~2-5 min).
 - **Org push gate (ADR-058):** nothing goes to github.com/stickypigeon until the user gives an explicit go after full verification.
 
@@ -31,8 +24,8 @@ _Last updated: 2026-12-18, Phase 4 Stage 3 (Go module rename) waiting on fork-ve
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Finish Stage 3: fork-verify green, then master fast-forward and push, then Tools CI, then Haiku marks P4.3.R.
-2. Then: Stage 2+ of `docs/plans/phase-4-independence.md`, or the Phase 3 roadmap (H7 Drive, then H8-H19), as the user chooses.
+1. Phase 4 Stage 4 (CI and release on our own repos) is being planned: P4.4.2 own build image so Server CI stops failing on DOCKERHUB, kept workflows free of Mattermost secrets, and dependabot. Stage 2 forks and Stage 5 org moves stay behind the user's org gate.
+2. After that: the Phase 3 roadmap (H7 Drive, then H8-H19).
 
 ## Gotchas (keep)
 - **Push / gh 403:** other sessions switch the gh active account. Use a per-command vjk7989 token: `GH_TOKEN=$(gh auth token -u vjk7989)` for gh, and an `http.extraheader` for git push. Don't run `gh auth switch`.
