@@ -114,6 +114,12 @@ func newRouter(p *Plugin) *mux.Router {
 		http.MethodPatch:  v(p.handlePatchDriveFolder),
 		http.MethodDelete: v(p.handleDeleteDriveFolder),
 	}))
+	api.HandleFunc("/teams/{team_id}/drive/files", route(map[string]http.HandlerFunc{http.MethodPost: v(p.handleUploadDriveFile)}))
+	api.HandleFunc("/drive/files/{file_id}", route(map[string]http.HandlerFunc{
+		http.MethodPatch:  v(p.handlePatchDriveFile),
+		http.MethodDelete: v(p.handleDeleteDriveFile),
+	}))
+	api.HandleFunc("/drive/files/{file_id}/download", route(map[string]http.HandlerFunc{http.MethodGet: v(p.handleDownloadDriveFile)}))
 	return router
 }
 

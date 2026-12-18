@@ -16,12 +16,16 @@ type driveStore interface {
 	PatchDriveFolder(ctx context.Context, id string, p store.DriveFolderPatch) (*store.DriveFolder, error)
 	DeleteDriveFolder(ctx context.Context, id string) error
 	ListDrive(ctx context.Context, teamID, folderID string) (*store.DriveListing, error)
+	CreateDriveFile(ctx context.Context, f *store.DriveFile) error
+	GetDriveFile(ctx context.Context, id string) (*store.DriveFile, error)
+	PatchDriveFile(ctx context.Context, id string, p store.DriveFilePatch) (*store.DriveFile, error)
+	DeleteDriveFile(ctx context.Context, id string) error
 }
 
 // withDrive answers 503 when the Drive store is not configured.
 func (p *Plugin) withDrive(h http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		if p.drive == nil {
+		if p.drive == nil || p.blobs == nil {
 			writeError(w, http.StatusServiceUnavailable, "workbench is not ready")
 			return
 		}

@@ -50,6 +50,9 @@ func scanDriveFolder(sc interface{ Scan(...any) error }) (*DriveFolder, error) {
 	return &f, err
 }
 
+// ValidDriveName reports whether v is an acceptable Drive name and returns it trimmed.
+func ValidDriveName(v string) (string, error) { return validDriveName(v) }
+
 // validDriveName trims v and rejects names a file system would not accept.
 func validDriveName(v string) (string, error) {
 	n := strings.TrimSpace(v)

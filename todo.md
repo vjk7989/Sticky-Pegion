@@ -267,7 +267,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H7.1 | Store: 000006_drive migration + folders (drive.go) | `[x]` | green: 23 store tests (16 subtests) local PG; -race in CI |
 | H7.2 | Store: files (drive_files.go) + listing files | `[x]` | green: 19 file edge tests + H7.1 suite, local PG; -race in CI |
 | H7.3 | API: folders + listing (api_drive.go, routes, plugin field) | `[x]` | green: core 6 + 29 edge tests (117 subtests), full package |
-| H7.4 | API: upload/download/patch/delete files + blobStore | `[ ]` | Dev B after H7.2+H7.3 |
+| H7.4 | API: upload/download/patch/delete files + blobStore | `[x]` | green: core + 25 edge tests, full package, store Drive, linux build; fix round 1 = name check before Put |
 | H7.5 | Webapp: Drive types + client | `[x]` | green: 452 client tests (57 drive), tsc, eslint |
 | H7.6 | Webapp: drive_store.ts | `[x]` | green: 35 store tests (31 edge), eslint, tsc |
 | H7.7 | Webapp: drive_main.tsx + /drive product | `[x]` | green: 119 tests (105 edge), icon guard, tsc, eslint; fix round 1 = lint (inline delete confirm, icon helper) |
@@ -539,6 +539,6 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | P4.6.1d | Delete Dockerfile.buildenv-fips; buildenv-tag.sh single Dockerfile | `[x]` | green: Independence 50341242430, Web App CI 50341242288 (dist scan OK), Server CI 50341242535, fork-verify 50341237083 |
 | P4.6.1c | branding/independence_allowlist.tsv (19 src + 1 dist, each with reason) | `[x]` | green: Independence 50341242430, Web App CI 50341242288 (dist scan OK), Server CI 50341242535, fork-verify 50341237083 |
 | P4.6.1R | Push ci/p4-stage6: Independence + Web App CI + Server CI green | `[x]` | all green on 3d4ce435; fix round 1 = backslash-root edge test Windows-only; docs-preview fails on missing upstream AWS creds (P4.4.1, not ours) |
-| P4.6.V100 | 100x s6-independence-gate row; s3 check reads tracked files only; s1 rows re-synced | `[.]` | 12/12 hold; awaiting Haiku re-run |
+| P4.6.V100 | 100x s6-independence-gate row; s3 check reads tracked files only; s1 rows re-synced | `[x]` | 12/12 hold (s6-independence-gate added; s3 tracked-only; s1 re-synced) |
 | P4.6.x | Fix en.json push wording: 16514 points admins at push.mattermost.com; 16559/16564 call push-test.mattermost.com "the Sticky Pigeon test push proxy" (wrong fact) | `[ ]` | backlog |
 

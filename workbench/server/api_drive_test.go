@@ -28,6 +28,10 @@ type fakeDrive struct {
 	listTeam string
 	listFold string
 	folders  map[string]*store.DriveFolder
+	files    map[string]*store.DriveFile
+	created2 *store.DriveFile
+	fpatch   store.DriveFilePatch
+	fdeleted string
 }
 
 func newFakeDrive() *fakeDrive {
@@ -95,6 +99,7 @@ func drivePlugin(t *testing.T, isMember bool) (*Plugin, *fakeDrive) {
 	p, api := apiPlugin(t)
 	fd := newFakeDrive()
 	p.drive = fd
+	p.blobs = &fakeBlobs{}
 	p.store = &fakeStore{project: &store.Project{ID: projID, TeamID: teamID}}
 	api.On("HasPermissionToTeam", "u1", teamID, model.PermissionViewTeam).Return(isMember).Maybe()
 	api.On("HasPermissionToTeam", "u1", drTeam2, model.PermissionViewTeam).Return(false).Maybe()

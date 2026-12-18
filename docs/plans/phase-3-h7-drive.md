@@ -153,7 +153,7 @@ Common rules:
 - Upload steps:
   1. `teamAccess`, then the name and folder checks.
   2. `max := *p.API.GetConfig().FileSettings.MaxFileSize`.
-  3. Read the body with `io.ReadAll(http.MaxBytesReader(w, r.Body, max+1))`. `*http.MaxBytesError` gives 413.
+  3. Read the body with `io.ReadAll(http.MaxBytesReader(w, r.Body, max))`, so exactly max is accepted and max+1 gives 413 (`*http.MaxBytesError`).
   4. A zero-byte body gives 400 "file is empty".
   5. `Put`, then `CreateDriveFile`. If the create fails, log the orphaned FileInfo id.
 - Download uses the headers from §4.

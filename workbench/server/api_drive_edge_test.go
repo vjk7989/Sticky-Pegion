@@ -84,6 +84,7 @@ func deEdgePlugin(t *testing.T, isMember bool) (*Plugin, *edgeDrive) {
 	p, api := apiPlugin(t)
 	e := &edgeDrive{fakeDrive: newFakeDrive(), n: map[string]int{}, errs: map[string]error{}}
 	p.drive = e
+	p.blobs = &fakeBlobs{}
 	p.store = &fakeStore{project: &store.Project{ID: projID, TeamID: teamID}}
 	logPerm := func(mock.Arguments) { e.log = append(e.log, "perm") }
 	api.On("HasPermissionToTeam", "u1", teamID, model.PermissionViewTeam).Return(isMember).Run(logPerm).Maybe()
