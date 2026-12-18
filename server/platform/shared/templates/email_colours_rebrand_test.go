@@ -6,7 +6,7 @@ package templates
 import (
 	"path/filepath"
 	"regexp"
-	"sort"
+	"slices"
 	"strings"
 	"testing"
 
@@ -158,7 +158,7 @@ func TestEmailColourAlphaPreserved(t *testing.T) {
 	for k := range got {
 		keys = append(keys, k)
 	}
-	sort.Strings(keys)
+	slices.Sort(keys)
 	assert.ElementsMatch(t, expected, keys, "alpha set changed")
 	assert.Equal(t, expectedCount, got, "alpha occurrence counts changed")
 }

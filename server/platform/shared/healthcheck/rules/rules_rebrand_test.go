@@ -5,7 +5,7 @@ package rules
 
 import (
 	"net/url"
-	"sort"
+	"slices"
 	"strings"
 	"testing"
 
@@ -102,7 +102,7 @@ func TestRebrandRuleDocsURLs(t *testing.T) {
 	for p := range seenProduct {
 		gotPaths = append(gotPaths, p)
 	}
-	sort.Strings(gotPaths)
+	slices.Sort(gotPaths)
 	assert.Equal(t, rebrandExpectedDocsPaths, gotPaths, "the distinct ProductLinkBase docs paths changed")
 
 	for code := range rebrandThirdPartyDocs {

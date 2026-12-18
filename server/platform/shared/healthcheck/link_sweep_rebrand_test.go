@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
-	"sort"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -109,8 +109,6 @@ func linkSweepSkipFile(rel string) bool {
 var linkSweepAllowed = map[string][]string{
 	// Cobra Long help texts in backtick strings: the script reports them for manual edit; they
 	// are Phase 2 of the CLI rebrand.
-	"cmd/mattermost/commands/root.go": {"https://docs.mattermost.com"},
-	"cmd/mmctl/commands/root.go":      {"https://docs.mattermost.com"},
 	"cmd/mmctl/commands/channel.go": {
 		"https://docs.mattermost.com/administration-guide/configure/environment-configuration-settings#enable-elasticsearch-indexing",
 	},
@@ -325,7 +323,7 @@ func TestRebrandNoMattermostLinksInServerGo(t *testing.T) {
 			unexpected = append(unexpected, h.file+":"+strconv.Itoa(h.line)+" ["+h.class+"] "+h.value)
 		}
 	}
-	sort.Strings(unexpected)
+	slices.Sort(unexpected)
 	assert.Empty(t, unexpected, "Mattermost links left in Go string literals; rewrite them with model.ProductLinkBase or add them to linkSweepAllowed")
 
 	var stale []string
@@ -336,7 +334,7 @@ func TestRebrandNoMattermostLinksInServerGo(t *testing.T) {
 			}
 		}
 	}
-	sort.Strings(stale)
+	slices.Sort(stale)
 	assert.Empty(t, stale, "linkSweepAllowed entries no longer present; remove them")
 }
 
@@ -396,7 +394,7 @@ func TestRebrandSkippedHostsExact(t *testing.T) {
 	for k := range seen {
 		got = append(got, k)
 	}
-	sort.Strings(got)
+	slices.Sort(got)
 	assert.Equal(t, linkSweepSkippedHosts, got)
 }
 
@@ -429,7 +427,7 @@ func TestRebrandScriptSkippedFilesExact(t *testing.T) {
 		for _, h := range linkSweepScan(rel, src, true) {
 			got[rel] = append(got[rel], h.class+" "+h.value)
 		}
-		sort.Strings(got[rel])
+		slices.Sort(got[rel])
 	}
 	assert.Equal(t, linkSweepSkippedFileLinks, got)
 }
