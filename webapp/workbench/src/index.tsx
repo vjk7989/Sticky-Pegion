@@ -7,6 +7,7 @@ import {calendarWsHandlers, reloadCalendarIfLoaded} from './calendar_store';
 import {listProjects} from './client';
 import CalendarMain from './components/calendar_main';
 import DocsMain from './components/docs_main';
+import DriveMain from './components/drive_main';
 import InboxMain from './components/inbox_main';
 import PlannerMain from './components/planner_main';
 import TrackerMain, {setHostStore} from './components/tracker_main';
@@ -34,6 +35,7 @@ type Registry = {
 
 const TrackerIcon = () => <i className='icon icon-checkbox-multiple-marked-outline'/>;
 const DocsIcon = () => <i className='icon icon-file-text-outline'/>;
+const DriveIcon = () => <i className='icon icon-folder-outline'/>;
 const CalendarIcon = () => <i className='icon icon-calendar-outline'/>;
 const PlannerIcon = () => <i className='icon icon-clipboard-check-outline'/>;
 const InboxIcon = () => <i className='icon icon-email-outline'/>;
@@ -61,6 +63,20 @@ export class Plugin {
             'Documents', // switcherText
             '/docs', // switcherLinkURL
             DocsMain, // mainComponent
+            null, // headerCentreComponent
+            null, // headerRightComponent
+            true, // showTeamSidebar
+            false, // showAppBar
+            true, // wrapped
+            undefined, // publicComponent
+            true, // isTeamScoped
+        );
+        registry.registerProduct?.(
+            '/drive', // baseURL
+            <DriveIcon/>, // switcherIcon
+            'Drive', // switcherText
+            '/drive', // switcherLinkURL
+            DriveMain, // mainComponent
             null, // headerCentreComponent
             null, // headerRightComponent
             true, // showTeamSidebar
