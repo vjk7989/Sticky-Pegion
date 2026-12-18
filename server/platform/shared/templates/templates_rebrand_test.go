@@ -171,7 +171,7 @@ func TestRebrandInviteBodyMjmlHtmlFooterInSync(t *testing.T) {
 func TestRebrandTemplatesNoVisibleProductName(t *testing.T) {
 	for _, path := range rebrandTemplateFiles(t, ".html", ".mjml") {
 		var kept []string
-		for _, line := range strings.Split(rebrandRead(t, path), "\n") {
+		for line := range strings.SplitSeq(rebrandRead(t, path), "\n") {
 			if rebrandLegalLineRe.MatchString(line) {
 				continue
 			}

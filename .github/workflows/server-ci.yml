@@ -264,10 +264,19 @@ jobs:
     runs-on: ubuntu-22.04
     needs:
       - buildenv
+      - check-generated
+      - check-style
+      - check-mattermost-vet-api
+      - test-postgres-normal
       - merge-postgres-test-results
       - test-mmctl
       - build-mattermost-server
     steps:
+      - name: Fail when a required job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: |
+          echo "::error::A required Server CI job failed or was cancelled. Failing Server CI Complete."
+          exit 1
       - name: Server CI Complete
         run: |
           # Explicitly fail here rather than relying on `if:`, since a job

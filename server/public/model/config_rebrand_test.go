@@ -112,7 +112,7 @@ func TestRebrandConfigDefaults(t *testing.T) {
 		require.NoError(t, err)
 
 		var hits []string
-		for _, field := range strings.Split(string(b), ",") {
+		for field := range strings.SplitSeq(string(b), ",") {
 			if strings.Contains(strings.ToLower(field), "mattermost.com") {
 				hits = append(hits, field)
 			}

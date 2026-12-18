@@ -89,7 +89,7 @@ func TestValidateAllowedThemesChangeRebrand(t *testing.T) {
 		{"inner whitespace in key", nil, themesConfig([]string{"sticky_pigeon_ light"}), true},
 		{"Cyrillic i lookalike", nil, themesConfig([]string{"sticky_pigeon_lіght"}), true},
 		{"Cyrillic a lookalike", nil, themesConfig([]string{"sticky_pigeon_dаrk"}), true},
-		{"zero width space in key", nil, themesConfig([]string{"sticky_pigeon_​dark"}), true},
+		{"zero width space in key", nil, themesConfig([]string{"sticky_pigeon_\u200bdark"}), true},
 		{"legacy list reordered", themesConfig(legacyActive), themesConfig([]string{"onyx", "denim"}), true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

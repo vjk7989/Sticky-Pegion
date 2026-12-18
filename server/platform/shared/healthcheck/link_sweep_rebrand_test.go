@@ -92,13 +92,8 @@ func linkSweepSkipFile(rel string) bool {
 	// The script skips these by name: config.go keeps its own constants (ProductLinkBase and the
 	// marketplace/push defaults), push_notification.go holds push hosts, sampledata_util.go
 	// generates fake data.
-	for _, tail := range []string{"cmd/mmctl/commands/sampledata_util.go", "public/model/config.go",
-		"public/model/push_notification.go"} {
-		if rel == tail {
-			return true
-		}
-	}
-	return false
+	return slices.Contains([]string{"cmd/mmctl/commands/sampledata_util.go", "public/model/config.go",
+		"public/model/push_notification.go"}, rel)
 }
 
 // linkSweepAllowed lists, per file relative to server/, every Mattermost URL or e-mail address the
@@ -312,14 +307,7 @@ func TestRebrandNoMattermostLinksInServerGo(t *testing.T) {
 			found[h.file] = map[string]bool{}
 		}
 		found[h.file][h.value] = true
-		allowed := false
-		for _, v := range linkSweepAllowed[h.file] {
-			if v == h.value {
-				allowed = true
-				break
-			}
-		}
-		if !allowed {
+		if !slices.Contains(linkSweepAllowed[h.file], h.value) {
 			unexpected = append(unexpected, h.file+":"+strconv.Itoa(h.line)+" ["+h.class+"] "+h.value)
 		}
 	}
