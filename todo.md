@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.3.R | — | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 · P4.3.2 · P4.3.4 · P4.3.3 · P4.3.V100 |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) | — | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 · P4.3.2 · P4.3.4 · P4.3.3 · P4.3.V100 · P4.3.R · Phase 4 Stage 3 closed 2026-12-18 |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -465,7 +465,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 |  |  | Server CI on GitHub: exec bits restored (a835d554); now blocked at setup-buildenv (needs upstream DOCKERHUB secrets to pull mattermost build images). Fix = P4.4.2 / E3 (own build image) | `[ ]` | Server CI red on every commit since repo start; Web App CI is the live gate |
 | Move repos into the org: ONLY after the app is completely built, working and verified, with the user's explicit go-ahead | `[ ]` |  |
 
-### 4.1 Stage 1: cut runtime service dependencies (plan docs/plans/phase-4-stage1.md) `[.]`
+### 4.1 Stage 1: cut runtime service dependencies (plan docs/plans/phase-4-stage1.md) `[x]`
 | ID | Task | Status | Note |
 |---|---|---|---|
 | P4.1.15 | Delete docs-cd workflow (Mattermost AWS) | `[x]` | green: Haiku run + fork-verify ci/p4-1-wave1 (Fork verify, Workbench verify) + master Web App CI and Docs CI on 67fd486e |
@@ -491,7 +491,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | P4.1.V100 | Stage 1 100x invariants | `[x]` | 100x 10/10 hold; r1-text-denylist red is hand-typed (pre-existing, deferred) |
 | P4.1.13c | LICENSE.txt + NOTICE.txt point at LICENSE.txt/NOTICE.txt, not MIT-COMPILED (user decision 2026-12-18) | `[x]` | green: Haiku grep + check_package_names.sh 20 ok (3 plants caught: MIT-COMPILED back, bad target, stale .md) |
 
-### 4.3 Stage 3: Go module path rename (plan docs/plans/phase-4-stage3.md) `[.]`
+### 4.3 Stage 3: Go module path rename (plan docs/plans/phase-4-stage3.md) `[x]`
 | ID | Task | Status | Note |
 |---|---|---|---|
 | P4.3.0 | Probe GOWORK=off at baseline | `[x]` | GOWORK=off resolves at baseline (rc=0, public v0.6.1 from proxy); go.work present, 158 pkgs; no replace added (Q1 default) |
@@ -499,6 +499,6 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | P4.3.2 | Scripted rename (~1,206 files + govet testdata move) + gofmt, one commit | `[x]` | green: Haiku build + mmctl split + store-layers (rename-only) + healthcheck/rules/templates + make vet; fix round 1 = stale linkSweep allowlist + slices.Sort (pre-existing); CRLF goldens + govet configtelemetry = Windows env, CI covers |
 | P4.3.4 | verify/s1_no_enterprise.check.mjs regex to new path | `[x]` | green: s1-no-enterprise PASS on new path; planted import caught |
 | P4.3.3 | server/AGENTS.md + codebase map name the new path | `[x]` | green: docs name new path; ADR-095/096/097 |
-| P4.3.R | Local checks + fork-verify ci/p4-stage3 + master Tools CI | `[ ]` | |
+| P4.3.R | Local checks + fork-verify ci/p4-stage3 + master Tools CI | `[x]` | fork-verify 50287477301 green (branch + baseline); master 70eff280 Tools/Web App/API/Docs CI green; Server CI DOCKERHUB = P4.4.2 |
 | P4.3.V100 | 100x invariant s3-module-path | `[x]` | 100x 11/11 hold (new s3-module-path; mutation caught; found + fixed stale store.go comment URL) |
 
