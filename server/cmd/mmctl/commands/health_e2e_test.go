@@ -29,6 +29,8 @@ func (s *MmctlE2ETestSuite) TestHealthCheckPacketMatchesLiveFindings() {
 	// After the setup, which signs its users in with their email.
 	s.th.App.UpdateConfig(func(cfg *model.Config) {
 		cfg.FeatureFlags.HealthDashboard = true
+		// The health check fetches the latest release only when this is on, and it is off by default.
+		cfg.ServiceSettings.EnableSecurityFixAlert = model.NewPointer(true)
 		// The health check and the packet each probe SMTP and could disagree.
 		cfg.EmailSettings.SendEmailNotifications = model.NewPointer(false)
 		cfg.EmailSettings.RequireEmailVerification = model.NewPointer(false)

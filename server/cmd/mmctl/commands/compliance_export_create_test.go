@@ -8,6 +8,7 @@ import (
 	"go/parser"
 	"go/token"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"testing"
@@ -45,13 +46,27 @@ func TestComplianceExportJobDataKeysPinned(t *testing.T) {
 	require.Equal(t, "export_dir", jobDataExportDir)
 }
 
+// commandsPackageDir is this package's source directory. The tests that read the package's files
+// and its docs cannot rely on the working directory, which differs when CI runs the test binary.
+func commandsPackageDir(t *testing.T) string {
+	t.Helper()
+	_, file, _, ok := runtime.Caller(0)
+	require.True(t, ok, "cannot locate the commands package directory")
+	return filepath.Dir(file)
+}
+
 // mmctl must not import anything under sticky-pigeon/server/enterprise, with or without
 // the `sourceavailable production` tags (AC1). Files are filtered by their
 // build constraints for each tag set.
 func TestComplianceExportNoEnterpriseImport(t *testing.T) {
-	files, err := filepath.Glob("*.go")
+	dir := commandsPackageDir(t)
+	paths, err := filepath.Glob(filepath.Join(dir, "*.go"))
 	require.NoError(t, err)
-	require.Contains(t, files, "compliance_export.go", "guard must run from the commands package directory")
+	files := make([]string, 0, len(paths))
+	for _, p := range paths {
+		files = append(files, filepath.Base(p))
+	}
+	require.Contains(t, files, "compliance_export.go", "guard must find the commands package directory")
 	for _, tags := range [][]string{nil, {"sourceavailable", "production"}} {
 		ctx := build.Default
 		ctx.BuildTags = tags
@@ -61,13 +76,13 @@ func TestComplianceExportNoEnterpriseImport(t *testing.T) {
 			if strings.HasSuffix(f, "_test.go") {
 				continue
 			}
-			match, err := ctx.MatchFile(".", f)
+			match, err := ctx.MatchFile(dir, f)
 			require.NoError(t, err, f)
 			if !match {
 				continue
 			}
 			checked++
-			parsed, err := parser.ParseFile(fset, f, nil, parser.ImportsOnly)
+			parsed, err := parser.ParseFile(fset, filepath.Join(dir, f), nil, parser.ImportsOnly)
 			require.NoError(t, err, f)
 			for _, imp := range parsed.Imports {
 				p, err := strconv.Unquote(imp.Path.Value)

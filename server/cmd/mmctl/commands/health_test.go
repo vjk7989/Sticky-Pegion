@@ -565,6 +565,8 @@ notifications:
 func healthTestPacketConfig() string {
 	cfg := &model.Config{}
 	cfg.SetDefaults()
+	// The packet records the latest-release check as on, which is off by default.
+	cfg.ServiceSettings.EnableSecurityFixAlert = model.NewPointer(true)
 	cfg.ServiceSettings.SiteURL = model.NewPointer("https://chat.example.com")
 	cfg.GuestAccountsSettings.Enable = model.NewPointer(true)
 	cfg.EmailSettings.SMTPServer = model.NewPointer("smtp.example.com")
@@ -711,9 +713,9 @@ Critical
   [Notifications] PushNotificationServer does not use https://
       `+"`"+`PushNotificationServer`+"`"+` `+"`"+`http://push.example.com`+"`"+` uses `+"`"+`http://`+"`"+`, so push notifications are sent in cleartext.
       → Prefix `+"`"+`PushNotificationServer`+"`"+` with `+"`"+`https://`+"`"+` and verify reachability from the app node.
-  [Updates] Mattermost version is past end-of-life
-      Running Mattermost `+"`"+`11.0.4`+"`"+`. Support for this release line ended on 2026-01-15. No security patches ship for this release line. Upgrade to the latest release.
-      → Plan a staged upgrade to a supported Extended Support Release or the latest release. Supported versions are listed at https://docs.mattermost.com/product-overview/mattermost-server-releases.html.
+  [Updates] Sticky Pigeon version is past end-of-life
+      Running Sticky Pigeon `+"`"+`11.0.4`+"`"+`. Support for this release line ended on 2026-01-15. No security patches ship for this release line. Upgrade to the latest release.
+      → Plan a staged upgrade to a supported Extended Support Release or the latest release. Supported versions are listed at https://stickypigeon.example/docs/product-overview/mattermost-server-releases.html.
 
 Couldn't run
   GOMAXPROCS exceeds the container CPU limit on mm.example.com (Warning)
@@ -739,7 +741,7 @@ Couldn't run
 		s.Contains(output, "\n  [Platform] File storage disk is nearly full on mm.example.com\n")
 		s.Contains(output, "\n\n3 critical, ")
 		s.Contains(output, "The volume containing `FileSettings.Directory` has 4.0 GiB (4.00%) available of 100.0 GiB. File uploads and other file operations can fail when the volume fills.")
-		s.Contains(output, "Immediately expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by Mattermost from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB.")
+		s.Contains(output, "Immediately expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by Sticky Pigeon from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB.")
 	})
 
 	s.Run("plain output localizes a low filestore disk finding", func() {
@@ -752,7 +754,7 @@ Couldn't run
 		output := s.printedHealthFindings()
 		s.Contains(output, "Warning\n  [Platform] File storage disk space is low on mm.example.com")
 		s.Contains(output, "The volume containing `FileSettings.Directory` has 9.0 GiB (9.00%) available of 100.0 GiB.")
-		s.Contains(output, "Expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by Mattermost from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB.")
+		s.Contains(output, "Expand the volume or remove unrelated data from its filesystem; do not manually delete files managed by Sticky Pigeon from `FileSettings.Directory`. Keep at least 10% or 10 GiB available, and never less than 1 GiB.")
 	})
 
 	s.Run("an old packet is not reported as stopped evaluation", func() {

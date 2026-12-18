@@ -41,7 +41,7 @@ func TestRootCmdBranding(t *testing.T) {
 
 func readMmctlDocs(t *testing.T) map[string]string {
 	t.Helper()
-	paths, err := filepath.Glob(filepath.Join("..", "docs", "*.rst"))
+	paths, err := filepath.Glob(filepath.Join(commandsPackageDir(t), "..", "docs", "*.rst"))
 	require.NoError(t, err)
 	require.NotEmpty(t, paths, "no .rst files found under server/cmd/mmctl/docs")
 

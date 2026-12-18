@@ -36,6 +36,7 @@ func (s *MmctlE2ETestSuite) TestPluginMarketplaceInstallCmd() {
 
 	s.SetupTestHelperWithConfig(func(cfg *model.Config) {
 		*cfg.PluginSettings.AutomaticPrepackagedPlugins = false
+		*cfg.PluginSettings.EnableMarketplace = true
 		cfg.PluginSettings.SignaturePublicKeyFiles = []string{
 			filepath.Join(testsPath, "development-public-key.asc"),
 		}
@@ -126,7 +127,9 @@ func removePluginIfInstalled(c client.Client, s *MmctlE2ETestSuite, pluginID str
 }
 
 func (s *MmctlE2ETestSuite) TestPluginMarketplaceListCmd() {
-	s.SetupTestHelper().InitBasic(s.T())
+	s.SetupTestHelperWithConfig(func(cfg *model.Config) {
+		*cfg.PluginSettings.EnableMarketplace = true
+	}).InitBasic(s.T())
 
 	s.RunForSystemAdminAndLocal("List Marketplace Plugins for Admin User", func(c client.Client) {
 		printer.Clean()
