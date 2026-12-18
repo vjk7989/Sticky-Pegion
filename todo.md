@@ -513,5 +513,5 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | P4.4.7a | E2E configs: empty Giphy key | `[.]` | Dev 3 executing |
 | P4.4.2d | Weekly + i18n workflows: no FIPS, DOCKERHUB, id-token | `[.]` | Dev 4 executing |
 | P4.4.2e | Guard server/build/check_server_ci.sh | `[.]` | Dev 4 executing |
-| P4.4.R | ci/p4-stage4: Server CI + fork-verify green | `[ ]` | heavy; expect fix rounds |
+| P4.4.R | ci/p4-stage4: Server CI + fork-verify green | `[.]` | run 50306032976: build env + vet-api + build green; fix round 1 (5 devs): shard enterprise find + go.mod tidy (done), guard 3 gaps, lint 5, ci-complete, mmctl cwd/healthcheck, mmctl delete-URL/marketplace |
 
