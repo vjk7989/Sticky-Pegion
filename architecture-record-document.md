@@ -727,3 +727,18 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-097: What keeps the old server/v8 path (2026-12-18)
 - `docs/**` historical and upstream text, URLs, `verify/*.tsv` and `verify/red/` records, and the rename script and its test fixtures keep `mattermost/mattermost/server/v8` on purpose. The residual grep in `docs/plans/phase-4-stage3.md` allowlists them.
+
+## ADR-098: Server CI builds its own image in the run, no registry or secrets (2026-12-18)
+- Context: Server CI failed on every push since the fork, at a DockerHub login for Mattermost's build images.
+- Decision: `setup-buildenv` builds `server/build/Dockerfile.buildenv` (public golang base) as `localhost/sp-build-server:<tag>` and passes it as an artifact. `load-buildenv` builds it itself when no artifact exists (weekly, nightly, cache-warm). Dropped: the FIPS lanes (image in Mattermost's private Chainguard registry), Codecov, Zephyr, the flaky-test webhooks and Sentry. Shards run on `ubuntu-latest`. `ci-complete` now fails when any job it needs fails.
+- Guard: `server/build/check_server_ci.sh` (denylist, deleted files, exact image name, first FROM, caller/callee secrets and inputs) with harness `check_server_ci_test.sh` (51 cases).
+- Evidence: run 50311104758 fully green, about 20,000 tests across 102 packages in 4 shards, plus mmctl, lint, vet-api, generated files and build.
+- Alternative deferred: our image cached on GHCR (route C).
+
+## ADR-099: Mattermost-only workflows deleted (2026-12-18)
+- `server-ci-artifacts.yml`, `sentry.yaml` and `build-server-image.yml` are deleted, along with `.github/actions/save-junit-report-tms`. The workflow halves of `check_dockerfile.sh` AC5 and `check_package_names.sh` AC4 go with them (amends ADR-093). P4.4.4 `release.yml` will re-check the Dockerfile `PACKAGE` contract.
+- Fix round 1 also removed leftovers from the Stage 1 enterprise deletion that CI exposed: the test shards' `find ./enterprise`, 24 go.mod requirements only enterprise used (diff taken from CI modules-tidy, not run locally), and stale mmctl test expectations.
+
+## ADR-100: dependabot and CODEOWNERS on the personal repo (2026-12-18)
+- dependabot covers github-actions, gomod (`/server`) and npm (`/webapp`): weekly, at most 5 open, one group each. No `reviewers`. gomod ignores `github.com/mattermost/mattermost/server/public`, which is served locally through go.work.
+- `CODEOWNERS` is `* @vjk7989` until the org move (P4.5.4 switches it to the org team).

@@ -107,11 +107,11 @@ Fork column: OK = runs on a fork with no Mattermost secrets; FAIL/SKIP = needs s
 
 | Workflow | Purpose | Fork |
 | --- | --- | --- |
-| `server-ci.yml` | Main server CI: lint, vet, tests, build, artifacts | Partly. Test jobs run. Docker Hub login (DOCKERHUB_*), Codecov, Wiz, Sentry and S3 artifact steps need secrets. `server-ci.yml` has repo guards. |
-| `server-test-template.yml`, `server-test-merge-template.yml`, `mmctl-test-template.yml` | Reusable test jobs | They run inside server-ci. They use DOCKERHUB_*, CODECOV_TOKEN and MM_E2E_ZEPHYR_API_KEY. Docker Hub login FAILs without secrets. |
-| `server-ci-artifacts.yml` | Docker image and PR build upload, Wiz scan | SKIP/FAIL (DOCKERHUB_DEV_TOKEN, PR_BUILDS_BUCKET_AWS_*, WIZ_*); repo guard |
-| `server-ci-report.yml`, `server-image-check.yml` | Flaky-test and image reporting webhooks | FAIL (webhook secrets) |
-| `server-ci-weekly.yml`, `server-ci-nightly-race.yml`, `server-ci-cache-warm.yml` | Scheduled and weekly test, race and cache jobs | Schedule only runs if enabled on the fork. Weekly needs DOCKERHUB_*. |
+| `server-ci.yml` | Main server CI: guard, lint, vet, generated files, 4 Postgres shards, mmctl, build | Runs green (ADR-098). Build image is built in the run from `server/build/Dockerfile.buildenv` as `localhost/sp-build-server`; no secrets. Guard step `server/build/check_server_ci.sh` (harness `check_server_ci_test.sh`). |
+| `server-test-template.yml`, `server-test-merge-template.yml`, `mmctl-test-template.yml` | Reusable test jobs | Run inside server-ci on `ubuntu-latest`; no secrets, Codecov or Zephyr (ADR-098). |
+| (deleted) `server-ci-artifacts.yml`, `sentry.yaml`, `build-server-image.yml` | Mattermost-only upload, Sentry and image publishing | Removed (ADR-099). |
+| `server-ci-report.yml`, `server-image-check.yml` | Test report publishing (webhooks removed) | report runs; image-check unchanged |
+| `server-ci-weekly.yml`, `server-ci-nightly-race.yml`, `server-ci-cache-warm.yml` | Scheduled test, race and cache jobs | No FIPS lanes; load-buildenv builds the image when no artifact exists (ADR-098). |
 | `webapp-ci.yml`, `webapp-ci-cache-warm.yml` | Webapp lint, typecheck, jest; cache warm | OK (CODECOV_TOKEN upload is optional) |
 | `tools-ci.yml` | Tools build and test | OK |
 | `api.yml` | OpenAPI lint and build | OK |
