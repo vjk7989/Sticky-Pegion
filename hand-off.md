@@ -1,12 +1,19 @@
 # hand-off
-_Last updated: 2026-12-18, at the end of Phase 4 Stage 1 (pending final CI). Read this, then `todo.md`, then the ADRs (latest is ADR-093)._
+_Last updated: 2026-12-18, Phase 4 Stage 3 (Go module rename) waiting on fork-verify. Read this, then `todo.md`, then the ADRs (latest is ADR-097)._
 
 ## State
-- **Phase 4 Stage 1 (cut runtime dependencies on Mattermost services): all 20 tasks pass locally.** Plan: `docs/plans/phase-4-stage1.md`. ADRs 084-093.
-  - Wave 1 (67fd486e) and wave 2 (32342985) are on master; their CI is green (Server CI fails only on DOCKERHUB, P4.4.2).
-  - Wave 3 (df72ab80) and wave 4 (0ccce895) are committed locally and pushed only to `ci/p4-1-wave3` and `ci/p4-stage1` (fork-verify runs 50227504384 and 50232593540). Master was held back so the renamed `sticky-pigeon` package never sits beside the old Dockerfile.
-  - Mobile (`G:/saas-run/mobile`, 834187e) and desktop (`G:/saas-run/desktop`, 9ed96fe) Stage 1 commits are local only; push to their vjk7989 repos after the user is told.
-  - 100x (P4.1.V100): `verify/` now has s1-egress, s1-no-enterprise, s1-no-giphy-key, s1-packaging; 10/10 rows hold. These files are not yet committed.
+- **Phase 4 Stage 1 closed** (2026-12-18). Master has all of it, plus P4.1.13c: licence pointers name LICENSE.txt and NOTICE.txt (ADR-094). Mobile 834187e and desktop 9ed96fe are pushed to their vjk7989 repos.
+- **Phase 4 Stage 3 (Go module path rename): every local gate is green; on branch `ci/p4-stage3` only.** Plan: `docs/plans/phase-4-stage3.md`. ADRs 095-097.
+  - Master has `5c17b878` (plan, `branding/rename_module.py`, 48 tests).
+  - `ci/p4-stage3` adds, on top of master:
+    - `cf36e703` the pure scripted rename: 1,204 files, 3,398 lines in and 3,398 out. The new module is `github.com/stickypigeon/sticky-pigeon/server`, with `/v8` dropped.
+    - `387244b0` pre-existing test fixes: the stale linkSweep allowlist and slices.Sort.
+    - `09c1dbd6` the docs and ADRs.
+    - `0a7089e5` todo.
+    - `d8d2bd6d` the 100x `s3-module-path` row (11/11 hold) and a store.go comment URL fix.
+  - Fork-verify run 50287477301 runs on 09c1dbd6. When it is green: fast-forward master to `ci/p4-stage3`, push, check Tools CI (govet on Linux, incl. configtelemetry) and Web App CI, then Haiku marks P4.3.R `[x]`.
+  - **Freeze:** no Go branch until master has the rename. A branch made before the rename is rebased with `python branding/rename_module.py --apply`, then gofmt.
+  - `server/public` keeps `github.com/mattermost/mattermost/server/public`. No `replace` was added (ADR-095); `GOWORK=off` resolves to the published v0.6.1.
 - **Server guard scripts** (run from `server/`, POSIX sh): `build/check_no_prepackaged_plugins.sh`, `build/check_no_enterprise.sh`, `build/check_package_names.sh`, `build/check_dockerfile.sh` (set `PYTHON=` to the Python313 path; the package and dockerfile checks take ~2-5 min).
 - **Org push gate (ADR-058):** nothing goes to github.com/stickypigeon until the user gives an explicit go after full verification.
 
@@ -24,11 +31,13 @@ _Last updated: 2026-12-18, at the end of Phase 4 Stage 1 (pending final CI). Rea
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-Stage 1 is closed (2026-12-18): fork-verify runs 50227504384 and 50232593540 green, master 9cf73f8c Web App/Docs/API/Tools CI green (Server CI DOCKERHUB = P4.4.2), 100x 10/10 hold, and Haiku marked P4.1.1b, P4.1.R and P4.1.V100 `[x]`.
-1. Done 2026-12-18: licence pointers now name LICENSE.txt and NOTICE.txt (P4.1.13c, ADR-094); mobile 834187e and desktop 9ed96fe pushed to their vjk7989 repos.
-2. Next: Stage 2+ of `docs/plans/phase-4-independence.md`, or the Phase 3 roadmap (H7 Drive, then H8-H19), as the user chooses.
+1. Finish Stage 3: fork-verify green, then master fast-forward and push, then Tools CI, then Haiku marks P4.3.R.
+2. Then: Stage 2+ of `docs/plans/phase-4-independence.md`, or the Phase 3 roadmap (H7 Drive, then H8-H19), as the user chooses.
 
 ## Gotchas (keep)
+- **Push / gh 403:** other sessions switch the gh active account. Use a per-command vjk7989 token: `GH_TOKEN=$(gh auth token -u vjk7989)` for gh, and an `http.extraheader` for git push. Don't run `gh auth switch`.
+- **Disk:** C: and G: are near full. A full server `go build` needs about 3 GB of Go build cache. The user approved `go clean -cache` once (2026-12-18); ask again before deleting anything.
+- **Windows-only Go failures:** healthcheck/packet and report goldens (CRLF via core.autocrlf), govet configtelemetry (backslash paths), shard-split.test.js (stray `G:/package.json` with type=module). CI on Linux covers them.
 - **Method:** GSD. At phase end, one agent runs 100x (`100x verify run`, `verify/`; ADR-083), never for small changes.
   - Opus plans; Sonnet `lean-developer` codes; a separate Opus `lean-test-writer` writes tests; Haiku `lean-test-runner` runs them.
   - Only Haiku sets `[x]`, after the orchestrator accepts a green run.
