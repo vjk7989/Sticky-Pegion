@@ -51,6 +51,9 @@ type Plugin struct {
 
 	// search serves issue search.
 	search searchStore
+
+	// drive serves the team Drive folders and files.
+	drive driveStore
 }
 
 // OnActivate is called when the plugin is activated.
@@ -78,7 +81,7 @@ func (p *Plugin) migrateDB() error {
 	if err := st.Migrate(context.Background()); err != nil {
 		return err
 	}
-	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox = st, st, st, st, st, st, st, st, st, st, st, st, st, st
+	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
 	return nil
 }
 

@@ -107,6 +107,13 @@ func newRouter(p *Plugin) *mux.Router {
 		http.MethodPatch:  c(p.handlePatchEvent),
 		http.MethodDelete: c(p.handleDeleteEvent),
 	}))
+	v := p.withDrive
+	api.HandleFunc("/teams/{team_id}/drive", route(map[string]http.HandlerFunc{http.MethodGet: v(p.handleListDrive)}))
+	api.HandleFunc("/teams/{team_id}/drive/folders", route(map[string]http.HandlerFunc{http.MethodPost: v(p.handleCreateDriveFolder)}))
+	api.HandleFunc("/drive/folders/{folder_id}", route(map[string]http.HandlerFunc{
+		http.MethodPatch:  v(p.handlePatchDriveFolder),
+		http.MethodDelete: v(p.handleDeleteDriveFolder),
+	}))
 	return router
 }
 
