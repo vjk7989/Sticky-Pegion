@@ -1,0 +1,4 @@
+CREATE TABLE wb_drive_folders (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL, parent_id VARCHAR(26) NOT NULL DEFAULT '', name VARCHAR(255) NOT NULL, created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL, delete_at BIGINT NOT NULL DEFAULT 0, CHECK (parent_id <> id));
+CREATE UNIQUE INDEX wb_drive_folders_name ON wb_drive_folders (team_id, parent_id, lower(name)) WHERE delete_at = 0;
+CREATE TABLE wb_drive_files (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL, folder_id VARCHAR(26) NOT NULL DEFAULT '', name VARCHAR(255) NOT NULL, file_info_id VARCHAR(26) NOT NULL, mime_type VARCHAR(256) NOT NULL DEFAULT '', size BIGINT NOT NULL, created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL, delete_at BIGINT NOT NULL DEFAULT 0);
+CREATE UNIQUE INDEX wb_drive_files_name ON wb_drive_files (team_id, folder_id, lower(name)) WHERE delete_at = 0;
