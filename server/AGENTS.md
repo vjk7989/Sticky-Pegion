@@ -15,6 +15,8 @@ In the store layer, do not use `context.Context` in store method signatures. Use
 
 ## Modules
 
+The main module is `github.com/stickypigeon/sticky-pigeon/server` (ADR-095; renamed from the upstream `server/v8` module). `server/public` keeps its upstream path `github.com/mattermost/mattermost/server/public`. On a branch made before the rename, run `python branding/rename_module.py --apply`, then `gofmt -w` the changed files.
+
 `server/go.work` (gitignored, created by `make setup-go-work`, which the local `make` targets and CI run) resolves `github.com/mattermost/mattermost/server/public` to the local `server/public` directory. Read public types from `server/public`, not from the version pinned in `server/go.mod`. A new symbol in `server/public` needs no `replace` directive or version bump in `server/go.mod`.
 
 ## API layer (`channels/api4`)

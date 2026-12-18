@@ -715,3 +715,15 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 - Context: `MIT-COMPILED-LICENSE.md` is no longer shipped (P4.1.13b), but `LICENSE.txt:7` and three copies in `NOTICE.txt` still pointed at it.
 - Decision (user): the four lines now read "See LICENSE.txt and NOTICE.txt included in compiled versions for details". No other licence wording changes; ADR-085 still holds for the rest of `LICENSE.txt`.
 - Guard: `server/build/check_package_names.sh` fails if MIT-COMPILED returns, if a pointer names a missing file, or if `build/MIT-COMPILED-LICENSE.md` reappears.
+
+## ADR-095: Go module path is github.com/stickypigeon/sticky-pigeon/server (2026-12-18)
+- Context: Phase 4 Stage 3. The main module was `github.com/mattermost/mattermost/server/v8`.
+- Decision: rename it to `github.com/stickypigeon/sticky-pigeon/server` with `branding/rename_module.py` (one scripted commit). Drop `/v8`, because the main module is never fetched by another module. `server/public` and the `@mattermost/*` npm names stay (D5 deferred).
+- No `server/public` `replace` is added (amends ADR-058). P4.3.0 showed `GOWORK=off` already resolves, using the published `server/public` v0.6.1. Every real build (make, CI, fork-verify) goes through `go.work` and the local copy. A replace without a permitted `go mod tidy` would change the resolved code in the rename commit.
+- Consequence: branches made before the rename are rebased by re-running `rename_module.py --apply` (idempotent) and gofmt.
+
+## ADR-096: Scripted bulk edits with their own tests are exempt from the 5-file limit (2026-12-18)
+- Extends ADR-089. A bulk edit is exempt when a script makes it, the script has its own unit tests and a `--check` mode, and the commit holds only the script's output plus gofmt.
+
+## ADR-097: What keeps the old server/v8 path (2026-12-18)
+- `docs/**` historical and upstream text, URLs, `verify/*.tsv` and `verify/red/` records, and the rename script and its test fixtures keep `mattermost/mattermost/server/v8` on purpose. The residual grep in `docs/plans/phase-4-stage3.md` allowlists them.

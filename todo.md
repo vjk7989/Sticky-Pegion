@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.3.2 · P4.3.4 · P4.3.3 · P4.3.R · P4.3.V100 | — | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) · P4.3.4 · P4.3.3 · P4.3.R · P4.3.V100 | P4.3.2 | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -496,9 +496,9 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 |---|---|---|---|
 | P4.3.0 | Probe GOWORK=off at baseline | `[x]` | GOWORK=off resolves at baseline (rc=0, public v0.6.1 from proxy); go.work present, 158 pkgs; no replace added (Q1 default) |
 | P4.3.1 | branding/rename_module.py + unittest | `[x]` | green: Haiku 48 unittests (8 core + 40 edge; 6 plants caught); real-repo --check 1203 pending |
-| P4.3.2 | Scripted rename (~1,206 files + govet testdata move) + gofmt, one commit | `[ ]` | after 4.3.1; freeze window |
-| P4.3.4 | verify/s1_no_enterprise.check.mjs regex to new path | `[ ]` | Dev 2, after 4.3.2 |
-| P4.3.3 | server/AGENTS.md + codebase map name the new path | `[ ]` | orchestrator, after 4.3.2 |
+| P4.3.2 | Scripted rename (~1,206 files + govet testdata move) + gofmt, one commit | `[.]` | fix round 1: build/store-layers/mmctl split green; Dev 1 fixing pre-existing linkSweep allowlist + vet sortSlices (Stage 1/3b leftovers); CRLF goldens + configtelemetry = Windows env |
+| P4.3.4 | verify/s1_no_enterprise.check.mjs regex to new path | `[.]` | Dev 2 done; Haiku check PASS; awaiting P4.3.2 green |
+| P4.3.3 | server/AGENTS.md + codebase map name the new path | `[.]` | written; ADR-095/096/097; awaiting Haiku |
 | P4.3.R | Local checks + fork-verify ci/p4-stage3 + master Tools CI | `[ ]` | |
 | P4.3.V100 | 100x invariant s3-module-path | `[ ]` | one agent |
 

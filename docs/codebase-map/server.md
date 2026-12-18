@@ -1,6 +1,6 @@
 # Server (Go backend) navigation map
 
-Root: `server/`. Paths below are relative to it. Verified to exist at commit fce08d7cbe. `public/` is a separate Go module (excluded from the code graph; use Grep/Glob there). API handlers/App method counts are large: always search by name.
+Root: `server/`. Paths below are relative to it. Go module: `github.com/stickypigeon/sticky-pigeon/server` (ADR-095). Verified to exist at commit fce08d7cbe. `public/` is a separate Go module (excluded from the code graph; use Grep/Glob there). API handlers/App method counts are large: always search by name.
 
 ## 1. Layering and request flow
 
