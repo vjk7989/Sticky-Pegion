@@ -773,3 +773,31 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 ## ADR-103: Dockerfile.buildenv-fips deleted (2026-12-18)
 - Amends ADR-098. The FIPS lanes are gone, so the FIPS build Dockerfile is dead.
 - `buildenv-tag.sh` now hashes only `server/build/Dockerfile.buildenv`. The tag is unchanged (`go1.27.4-node24.11.1`).
+
+## ADR-104: Drive bytes live in the core file store with no channel (2026-12-19)
+- Drive uploads go through core `App.UploadFile(data, "", name)` (plugin API `UploadFile` with an empty channel). The FileInfo has empty ChannelId and PostId, and CreatorId "nouser".
+- Core hides it from file search and refuses it on `/api/v4/files/{id}`, so the workbench plugin is the only way to reach the bytes.
+- `wb_drive_files.file_info_id` links a Drive file to its FileInfo; it is never sent to the client (`json:"-"`).
+- Core skips MaxFileSize on this path, so the plugin enforces `FileSettings.MaxFileSize` itself with `http.MaxBytesReader` (413).
+- The name and target folder are checked before the body is read, so a bad request stores no bytes.
+- Evidence: spike `TestUploadFileWithoutChannel` (server/channels/app/file_no_channel_test.go), Server CI 50361509271 green.
+
+## ADR-105: Drive permissions are team membership (2026-12-19)
+- Every Drive route checks that the caller is a member of the folder's or file's team. There are no per-folder ACLs, roles or sharing in H7 (YAGNI; sharing is H7b).
+- Deleting a non-empty folder is 409; there is no recursive delete in H7.
+- A target folder that is gone is 404 (handler pre-check). The store's ErrInvalid (400) remains only for the race window between check and write.
+
+## ADR-106: Drive downloads are attachment-only (2026-12-19)
+- Downloads always send `Content-Disposition: attachment`, `Content-Type: application/octet-stream` and `X-Content-Type-Options: nosniff`. Nothing is served inline, so an uploaded HTML or SVG file cannot run script in the app's origin.
+- Previews are deferred to H7b and will need their own sanitised path.
+
+## ADR-107: Drive deletes are soft and the bytes stay (2026-12-19)
+- The plugin API has no file delete, so deleting a Drive file or folder sets `delete_at`; the FileInfo and bytes stay in the file store.
+- If the FileInfo write succeeds but the Drive row insert fails, the bytes are orphaned and logged with LogWarn.
+- A bytes cleanup job (or a plugin DeleteFile API) is H7b.
+
+## ADR-108: Drive naming and depth rules (2026-12-19)
+- Names are 1-255 characters; `/`, `\`, `.` and `..` are rejected (`store.ValidDriveName`).
+- Names are unique per parent, case-insensitively, through partial unique indexes on live rows. Folders and files are separate namespaces.
+- Folders nest at most 10 deep; a move that would exceed it or create a cycle is rejected.
+- Listings sort by `lower(name) COLLATE "C", id`, so the order is the same on every Postgres locale. CI's locale collation ignored punctuation and broke the first sort test.

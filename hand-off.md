@@ -1,7 +1,13 @@
 # hand-off
-_Last updated: 2026-12-18, Phase 4 Stage 6 part 1 (static independence check) closed. Read this, then `todo.md`, then the ADRs (latest is ADR-103)._
+_Last updated: 2026-12-19, Phase 3 H7 Drive closed. Read this, then `todo.md`, then the ADRs (latest is ADR-108)._
 
 ## State
+- **Phase 3 H7 Drive closed** (2026-12-19). Plan: `docs/plans/phase-3-h7-drive.md`. ADRs 104-108.
+  - Team folders and files in the workbench at `/drive` (sixth product, after Docs): breadcrumb, upload and drop, attachment-only download, rename, move dialog, delete (inline confirm).
+  - Server: `workbench/server/api_drive.go`, `api_drive_files.go`; store `store/drive.go`, `store/drive_files.go`, migration `000006_drive`. Webapp: `src/client.ts` (Drive calls), `src/drive_store.ts`, `components/drive_main.tsx`, `components/drive_move_dialog.tsx`.
+  - Bytes go through core UploadFile with no channel (ADR-104); access is team membership (ADR-105); deletes are soft and bytes stay (ADR-107).
+  - Evidence on f994d7c7: Workbench verify 50378492732, Independence 50378501765, Web App CI 50378501665, Server CI 50378501794, fork-verify 50378492547; H7.0 spike Server CI 50361509271.
+  - Lesson: run the WHOLE workbench jest suite and the whole `./store` Go package before pushing. CI's first run caught 13 older guard tests (product count, error-colour count, 24h scan, migration lists) that only the full suites run.
 - **Phase 4 Stage 1 closed** (2026-12-18). Master has all of it, plus P4.1.13c: licence pointers name LICENSE.txt and NOTICE.txt (ADR-094). Mobile 834187e and desktop 9ed96fe are pushed to their vjk7989 repos.
 - **Phase 4 Stage 3 (Go module path rename) closed** (2026-12-18). Master 70eff280 + todo 6eacd4f9. Plan: `docs/plans/phase-4-stage3.md`. ADRs 095-097.
   - The new main module is `github.com/stickypigeon/sticky-pigeon/server` (`/v8` dropped). `server/public` keeps `github.com/mattermost/mattermost/server/public`. No `replace` was added (ADR-095).
@@ -35,13 +41,16 @@ _Last updated: 2026-12-18, Phase 4 Stage 6 part 1 (static independence check) cl
 - **Branding tests stale since Stage 1 (fail on master too):** 4 RealRepo tests in `branding/tests/test_rebrand_text*.py` expect the old push strings (`admin.email.agreeHPNS`, `push-test.mattermost.com` example). Update their base to the Stage 1 text.
 - **en.json push wording (P4.6.x):** `server/i18n/en.json:16514` tells admins to use push.mattermost.com; `:16559,16564` call push-test.mattermost.com "the Sticky Pigeon test push proxy" (wrong fact).
 - **P4.6.2 / P4.6.3:** offline smoke test; desktop and mobile independence gates (both repos fail the gate today).
+- **H7b (Drive follow-ups):** previews (need a sanitised path, ADR-106), sharing, websocket updates, recursive delete, bytes cleanup / plugin DeleteFile (ADR-107).
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Phase 3 H7 Drive (user's choice, 2026-12-18): plan it with lean-planner, starting with the channel-less upload spike (`docs/plans/phase-3-huly.md` row H7 and the plugin API limits note).
+1. Phase 3 H8 Contacts + HR is next on the roadmap (`docs/plans/phase-3-huly.md`). Ask the user before starting if they want something else first.
 2. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
+- **Go cache on G:** always `export GOCACHE=G:/gocache GOTMPDIR=G:/gotmp`; C: fills up (cleared twice with user approval).
+- **Postgres collation:** CI's Postgres locale ignores punctuation when sorting; use `COLLATE "C"` for any name sort a test asserts.
 - **Push / gh 403:** other sessions switch the gh active account. Use a per-command vjk7989 token: `GH_TOKEN=$(gh auth token -u vjk7989)` for gh, and an `http.extraheader` for git push. Don't run `gh auth switch`.
 - **Running PR-only CI before master:** Independence and Web App CI trigger only on master and pull requests. Open a draft PR from the `ci/` branch on vjk7989/Sticky-Pegion, then close it after fast-forwarding master.
 - **CI watchers:** Claude Code kills background shells under memory pressure. Keep watchers to a light `gh run view` poll every 3-4 min; restart one only if the run is still going.
