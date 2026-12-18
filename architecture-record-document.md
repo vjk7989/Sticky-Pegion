@@ -742,3 +742,34 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 ## ADR-100: dependabot and CODEOWNERS on the personal repo (2026-12-18)
 - dependabot covers github-actions, gomod (`/server`) and npm (`/webapp`): weekly, at most 5 open, one group each. No `reviewers`. gomod ignores `github.com/mattermost/mattermost/server/public`, which is served locally through go.work.
 - `CODEOWNERS` is `* @vjk7989` until the org move (P4.5.4 switches it to the org team).
+
+## ADR-101: independence gate design (2026-12-18)
+- `branding/check_independence.py` (stdlib only) checks five rules:
+  - `egress`: Mattermost service hosts; a superset of the S1 ledger regex.
+  - `npm-git-dep`: git-hosted `mattermost/` npm dependencies.
+  - `uses-mattermost`: `mattermost/` actions in workflows.
+  - `huly`.
+  - `giphy-key`.
+- Two scopes: `src` (shipped paths) and `dist` (the built webapp, which Web App CI scans right after `npm run build`).
+- Allowlist `branding/independence_allowlist.tsv`: scope, path glob, rule and a required reason. An entry that matches nothing fails, so the list cannot go stale. Today it has 19 src entries and 1 dist entry.
+- `.github/workflows/independence.yml` runs the scanner and its 57 tests. It also calls the existing `check_no_enterprise.sh` (which holds the `go list -deps` enterprise check), `check_no_prepackaged_plugins.sh` and `check_package_names.sh`, which had never run in CI before. Nothing is reimplemented.
+- `verify/s1_*.check.mjs` stay as the local 100x ledger.
+- Rejected: a check that fails on the word "Mattermost" in built artifacts (ADR-058 §11). The local dist has 34,017 hits in 304 files: licence headers that must stay (ADR-085) and internal module names kept by D5. It would need an allowlist covering nearly every file and would catch nothing. User-visible text is already guarded by the branding tests and the r1 ledger. A narrower check of visible English text can be added later if needed.
+- Evidence: Independence 50341242430, Web App CI 50341242288 (dist scan OK on a fresh build), Server CI 50341242535 and fork-verify 50341237083, all green on 3d4ce435.
+
+## ADR-102: shipped-path scope for the independence gate (2026-12-18)
+- Scanned:
+  - server and workbench Go;
+  - server build files (Makefile, `*.mk`, Dockerfiles);
+  - webapp, platform and workbench `src`;
+  - the sibling `src/`, `app/` and `assets/base/` trees;
+  - package manifests and lockfiles (npm rule only);
+  - workflows and actions.
+- Excluded: tests and fixtures, i18n catalogs (text, never dialed), `*.md`, `node_modules`, `docs/`, `e2e-tests/`, `api/`, `tools/`, `.github/scripts/`, `branding/`, `verify/` and the `check_*` guards.
+- Dist mode skips `*.map`.
+- The `server/public` module path and `@mattermost/*` registry names match no rule, so they need no entries.
+- The desktop and mobile repos fail the gate today (14 and 44 hits). Their gates and allowlists are P4.6.3.
+
+## ADR-103: Dockerfile.buildenv-fips deleted (2026-12-18)
+- Amends ADR-098. The FIPS lanes are gone, so the FIPS build Dockerfile is dead.
+- `buildenv-tag.sh` now hashes only `server/build/Dockerfile.buildenv`. The tag is unchanged (`go1.27.4-node24.11.1`).

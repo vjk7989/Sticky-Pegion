@@ -1,5 +1,5 @@
 # hand-off
-_Last updated: 2026-12-18, Phase 4 Stage 4 (Server CI on our own repo) closed. Read this, then `todo.md`, then the ADRs (latest is ADR-100)._
+_Last updated: 2026-12-18, Phase 4 Stage 6 part 1 (static independence check) closed. Read this, then `todo.md`, then the ADRs (latest is ADR-103)._
 
 ## State
 - **Phase 4 Stage 1 closed** (2026-12-18). Master has all of it, plus P4.1.13c: licence pointers name LICENSE.txt and NOTICE.txt (ADR-094). Mobile 834187e and desktop 9ed96fe are pushed to their vjk7989 repos.
@@ -7,6 +7,12 @@ _Last updated: 2026-12-18, Phase 4 Stage 4 (Server CI on our own repo) closed. R
   - The new main module is `github.com/stickypigeon/sticky-pigeon/server` (`/v8` dropped). `server/public` keeps `github.com/mattermost/mattermost/server/public`. No `replace` was added (ADR-095).
   - Evidence: fork-verify 50287477301 green (branch and baseline). Master Tools CI (govet on Linux), Web App, API and Docs CI are green. 100x holds 11/11, including `s3-module-path`.
   - A branch made before the rename is rebased with `python branding/rename_module.py --apply`, then gofmt.
+- **Phase 4 Stage 6 part 1 (static independence check) closed** (2026-12-18). Plan: `docs/plans/phase-4-stage6.md`. ADRs 101-103.
+  - `branding/check_independence.py` scans shipped code for Mattermost service hosts, git-hosted mattermost npm deps, `uses: mattermost/` actions, Huly and the Giphy key. It has 57 tests. The allowlist is `branding/independence_allowlist.tsv`: every entry needs a reason, and an unused entry fails.
+  - `.github/workflows/independence.yml` runs the scanner plus the no-enterprise, no-prepackaged-plugin and package-name guards (their first CI runs). Web App CI scans the built app after `npm run build`.
+  - A new allowed hit needs an allowlist line with a reason; never use a broad `*` glob.
+  - The "Mattermost" word check in built artifacts was rejected (ADR-101: 34k hits, all licence headers and module names).
+  - `Dockerfile.buildenv-fips` is deleted.
 - **Phase 4 Stage 4 (Server CI on our own repo) closed** (2026-12-18). Plan: `docs/plans/phase-4-stage4.md`. ADRs 098-100.
   - Server CI now runs green with no Mattermost secrets, images or registries. The build image is built in each run from `server/build/Dockerfile.buildenv` as `localhost/sp-build-server`. FIPS, Codecov, Zephyr, webhooks and Sentry are dropped. Shards run on `ubuntu-latest`.
   - Evidence: Server CI 50311104758 (102 packages, about 20k tests in 4 shards, plus mmctl, lint, vet-api, generated files and build) and fork-verify 50311106980.
@@ -16,7 +22,7 @@ _Last updated: 2026-12-18, Phase 4 Stage 4 (Server CI on our own repo) closed. R
 - **Org push gate (ADR-058):** nothing goes to github.com/stickypigeon until the user gives an explicit go after full verification.
 
 ## Deferred (backlog)
-- **P4.4.x (CI/org):** DOCKERHUB secrets (P4.4.2); `server-ci-artifacts.yml` still uses Mattermost S3 (`pr-builds.mattermost.com`) and registry names; E2E image paths (`/mattermost/bin/mmctl` in playwright `mmctl_container.ts`, cypress benchmark `bin/mattermost`) and Giphy key literals in e2e configs (P4.4.7); `Dockerfile.buildenv-fips` comment names the deleted Dockerfile.fips.
+- **P4.4.x (CI/org):** DOCKERHUB secrets (P4.4.2); `server-ci-artifacts.yml` still uses Mattermost S3 (`pr-builds.mattermost.com`) and registry names; E2E image paths (`/mattermost/bin/mmctl` in playwright `mmctl_container.ts`, cypress benchmark `bin/mattermost`) and Giphy key literals in e2e configs (P4.4.7); the upstream `docs-preview` workflows fail on PRs (missing Mattermost AWS creds); prune with P4.4.1.
 - **Desktop rebrand (P4.4.5):** appId, productName, MSI upgradeCode, package name, `mattermost-desktop-*` artifact names, help/academy links in `constants.ts`. The desktop update feed must publish versions without a leading `v`.
 - **100x:** r1-text-denylist rests on a hand-typed red run; `100x verify mutate r1-text-denylist --replace-red` would replace it.
 - **3b.8.17:** rendered email capture. Needs Docker Desktop restarted (daemon I/O error, os error 5). After that, run `node G:/saas-run/preview/pw/ve.js`.
@@ -26,14 +32,18 @@ _Last updated: 2026-12-18, Phase 4 Stage 4 (Server CI on our own repo) closed. R
 - **Bug:** `UnreadsStatusHandler` sets the title only in `componentDidUpdate`, never on first mount (predates the fork).
 - **Windows-only test failures (predate this work):** check_icu.test.js EACCES; mmctl `TestComplianceExportDownloadCmdF/download_job_with_error` (file lock); `TestUpdateAssetsSubpath/no_client_dir` (local `server/client` symlink).
 - **Mobile push:** deferred from v1. Remind the user at mobile ML1 or before v1.
+- **Branding tests stale since Stage 1 (fail on master too):** 4 RealRepo tests in `branding/tests/test_rebrand_text*.py` expect the old push strings (`admin.email.agreeHPNS`, `push-test.mattermost.com` example). Update their base to the Stage 1 text.
+- **en.json push wording (P4.6.x):** `server/i18n/en.json:16514` tells admins to use push.mattermost.com; `:16559,16564` call push-test.mattermost.com "the Sticky Pigeon test push proxy" (wrong fact).
+- **P4.6.2 / P4.6.3:** offline smoke test; desktop and mobile independence gates (both repos fail the gate today).
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Pick the next phase with the user: Phase 3 H7 Drive (feature work), or Phase 4 Stage 6 (independence verification). Stage 2 forks and Stage 5 org moves stay behind the org gate.
+1. Phase 3 H7 Drive (user's choice, 2026-12-18): plan it with lean-planner, starting with the channel-less upload spike (`docs/plans/phase-3-huly.md` row H7 and the plugin API limits note).
 2. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
 - **Push / gh 403:** other sessions switch the gh active account. Use a per-command vjk7989 token: `GH_TOKEN=$(gh auth token -u vjk7989)` for gh, and an `http.extraheader` for git push. Don't run `gh auth switch`.
+- **Running PR-only CI before master:** Independence and Web App CI trigger only on master and pull requests. Open a draft PR from the `ci/` branch on vjk7989/Sticky-Pegion, then close it after fast-forwarding master.
 - **CI watchers:** Claude Code kills background shells under memory pressure. Keep watchers to a light `gh run view` poll every 3-4 min; restart one only if the run is still going.
 - **Disk:** C: and G: are near full. A full server `go build` needs about 3 GB of Go build cache. The user approved `go clean -cache` once (2026-12-18); ask again before deleting anything.
 - **Windows-only Go failures:** healthcheck/packet and report goldens (CRLF via core.autocrlf), govet configtelemetry (backslash paths), shard-split.test.js (stray `G:/package.json` with type=module). CI on Linux covers them.
