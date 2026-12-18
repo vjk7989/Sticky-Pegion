@@ -27,10 +27,9 @@ _Last updated: 2026-12-18, at the end of Phase 4 Stage 1 (pending final CI). Rea
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. When fork-verify on `ci/p4-stage1` is green: `git push origin master`, then check Web App CI and Docs CI on master. Haiku marks P4.1.1b, P4.1.R and P4.1.V100 `[x]`.
-2. Commit the `verify/` s1 rows and the doc updates; push.
-3. Tell the user, get the licence-text decision, and ask before pushing the mobile and desktop commits.
-4. Then Stage 2+ of `docs/plans/phase-4-independence.md`, or the Phase 3 roadmap (H7 Drive, then H8-H19), as the user chooses.
+Stage 1 is closed (2026-12-18): fork-verify runs 50227504384 and 50232593540 green, master 9cf73f8c Web App/Docs/API/Tools CI green (Server CI DOCKERHUB = P4.4.2), 100x 10/10 hold, and Haiku marked P4.1.1b, P4.1.R and P4.1.V100 `[x]`.
+1. Get the user's licence-text decision (see Open question), and ask before pushing the mobile (834187e) and desktop (9ed96fe) commits.
+2. Then Stage 2+ of `docs/plans/phase-4-independence.md`, or the Phase 3 roadmap (H7 Drive, then H8-H19), as the user chooses.
 
 ## Gotchas (keep)
 - **Method:** GSD. At phase end, one agent runs 100x (`100x verify run`, `verify/`; ADR-083), never for small changes.
