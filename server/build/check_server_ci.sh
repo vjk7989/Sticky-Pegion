@@ -75,8 +75,12 @@ done
 # 4. The build-env image is local and built from Dockerfile.buildenv.
 img=1
 for a in setup-buildenv load-buildenv; do
-	if ! grep -q 'localhost/sp-build-server' "$ACT/$a/action.yml" 2>/dev/null; then
+	names=$(grep -o -E 'localhost/sp-build-server[A-Za-z0-9._-]*' "$ACT/$a/action.yml" 2>/dev/null | sort -u)
+	if [ -z "$names" ]; then
 		bad "$a does not use localhost/sp-build-server"
+		img=0
+	elif [ "$names" != "localhost/sp-build-server" ]; then
+		bad "$a uses an image other than localhost/sp-build-server: $names"
 		img=0
 	fi
 done
@@ -87,7 +91,7 @@ fi
 [ "$img" -eq 1 ] && ok "build-env actions use localhost/sp-build-server and Dockerfile.buildenv"
 
 # 5. The build image starts from the Docker Hub golang image.
-if grep -q -E '^FROM golang:' build/Dockerfile.buildenv 2>/dev/null; then
+if grep -i -E '^[[:space:]]*FROM ' build/Dockerfile.buildenv 2>/dev/null | head -n 1 | grep -q -E '^[[:space:]]*FROM golang:'; then
 	ok "Dockerfile.buildenv builds FROM golang:"
 else
 	bad "Dockerfile.buildenv does not start FROM golang:"
@@ -95,15 +99,24 @@ fi
 
 # 6. Every file parses, and callers only pass what the callee declares.
 py=""
-for cand in "${PYTHON:-}" python3 python; do
-	[ -n "$cand" ] || continue
-	if "$cand" -c 'import yaml' >/dev/null 2>&1; then
-		py=$cand
-		break
+if [ -n "${PYTHON:-}" ]; then
+	if "$PYTHON" -c 'import yaml' >/dev/null 2>&1; then
+		py=$PYTHON
+	else
+		bad "no python with pyyaml found: $PYTHON has no pyyaml"
+		py=none
 	fi
-done
-if [ -z "$py" ]; then
-	bad "no python with pyyaml found (set PYTHON)"
+else
+	for cand in python3 python; do
+		if "$cand" -c 'import yaml' >/dev/null 2>&1; then
+			py=$cand
+			break
+		fi
+	done
+	[ -n "$py" ] || { bad "no python with pyyaml found (set PYTHON)"; py=none; }
+fi
+if [ "$py" = none ]; then
+	:
 elif [ -n "$present" ]; then
 	# shellcheck disable=SC2086
 	if "$py" - $present <<'PYEOF'
