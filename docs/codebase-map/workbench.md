@@ -30,6 +30,8 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_inbox.go` | Inbox list and mark-read; `teamScopedKinds` (issue, doc, event use the team check, the rest the channel check) |
 | `api_calendar.go` | Calendars and events (ADR-035..039): `calendarStore` interface (503 via `withCalendar`), edit rights (team calendar: any member; personal: owner only), private-event visibility, `eventAudience` + `publishEventUpdate` (team event to the team, private to owner/creator/participants one by one; removed users get `calendar_event_deleted`), `issue_id` must be a same-team issue |
 | `calendar_notify.go` | Event invitations (ADR-041): `eventNotices` (create: invited; patch: added invited, removed cancelled, staying participants updated only for time, rrule, location or title changes; delete: cancelled), `notifyEventParticipants` skips the actor, bots, deactivated users and non-members, then `AddEventItems` and an `inbox_item` websocket event per recipient; failures are logged only |
+| `api_drive.go` | Drive listing and folder routes (`GET /teams/{id}/drive`, `POST .../drive/folders`, `/drive/folders/{id}`): `driveStore` interface (503 via `withDrive`); team membership gates every route |
+| `api_drive_files.go` | Drive file routes (`POST .../drive/files`, `/drive/files/{id}`, `.../download`): `blobStore` over `pluginBlobs` (core `UploadFile` with no channel, contract in `server/channels/app/file_no_channel_test.go`); downloads are attachment-only, octet-stream with nosniff; deletes are soft and the bytes stay orphaned (no plugin delete API) |
 | `hooks.go` | Post hooks: `@mention` parsing (`parseMentions`), issue-key refs from posts (ADR-023) |
 | `docs_notify.go` | Doc saves and comments: issue refs into `wb_refs`, new `@mentions` into the inbox (ADR-032/033) |
 | `websocket.go` | `wirePayload`, `publishToTeam`, `publishToUser` |
@@ -46,6 +48,9 @@ Store (`workbench/server/store`):
 | `rrule.go` | RRULE subset (`ParseRRule`, `SeriesEnd`, `Expand`, `ValidEventTZ`), wall-clock stepping in the event zone |
 | `calendars.go`, `events.go` | `wb_calendars` (team and personal), `wb_events` and participants; range listing expands series, earliest `limit` occurrences win |
 | `docs.go` | `wb_teamspaces`, `wb_docs`, `wb_doc_versions`, `wb_doc_links`; tree, versioning, snapshots |
+| `drive.go` | Drive folders: `ListDrive`, `ValidDriveName`, folder depth 10, move cycle check, same-team folder lock |
+| `drive_files.go` | Drive files and soft delete |
+| `migrations/000006_drive.up.sql` | `wb_drive_folders`, `wb_drive_files` |
 | `doc_text.go` | ProseMirror validation and text extraction (`ExtractDoc`: text, ref_text, linked doc ids) |
 | `doc_comments.go`, `doc_search.go` | Comments, stars, doc backlinks; doc search |
 
@@ -53,7 +58,7 @@ Migrations are append-only: never edit a committed `00000N` file; add the next n
 
 ## Webapp (`webapp/workbench/src`)
 
-`index.tsx` registers five products (Tracker `/tracker`, Documents `/docs`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`) and
+`index.tsx` registers six products (Tracker `/tracker`, Documents `/docs`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Drive `/drive`) and
 the websocket handlers, and reloads stores on reconnect.
 
 | File | Role |
@@ -64,6 +69,7 @@ the websocket handlers, and reloads stores on reconnect.
 | `docs_store.ts` | Documents state: teamspaces, doc metas, stars, comments; team-epoch guards, tombstones, recent docs |
 | `inbox_store.ts` | Inbox state |
 | `calendar_store.ts` | Calendar state: calendars, events and occurrences of the loaded range, hidden set (localStorage); team-epoch guards, tombstones, optimistic event patch, websocket handlers |
+| `drive_store.ts` | Drive state: current folder, listing, sequential uploads, stale-response guard; Drive types and calls live in `types.ts` and `client.ts` |
 | `calendar_layout.ts`, `tz.ts` | Pure layout (week days, month grid, day segments, overlap columns, snap, month chips) and zone math on native `Intl` |
 | `event_form.ts` | Event dialog model: RRULE build/parse (ADR-038 subset), form state, validation, edit diff |
 | `components/tracker_main.tsx` + `issue_*`, `meta_*`, `project_nav`, `filter_bar` | Tracker UI |
@@ -72,6 +78,7 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/doc_aside.tsx` | Comments, History and Links tabs |
 | `components/inbox_main.tsx`, `backlinks.tsx` | Inbox and "Mentioned in" lists |
 | `components/calendar_main.tsx` | Calendar product: toolbar, calendar list, day/week/month, `?event=&at=` deep link, event create/edit/delete wiring |
+| `components/drive_main.tsx`, `drive_move_dialog.tsx` | Drive product: breadcrumb, folder/file table, upload and drop, rename, inline delete confirm; move dialog |
 | `components/planner_main.tsx` | Planner product: assigned-issue backlog, one-day time grid, drop or "Schedule" an issue as a 30-minute private block |
 | `components/time_grid.tsx`, `month_grid.tsx`, `event_dialog.tsx` | Day/week time grid (pointer create, move, resize), month grid, event dialog |
 

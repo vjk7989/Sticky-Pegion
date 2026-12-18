@@ -8,10 +8,11 @@ import React from 'react';
 import DriveMain from './drive_main';
 import {setHostStore} from './tracker_main';
 
-import {driveDownloadUrl} from '../client';
+import {driveDownloadUrl, getDrive} from '../client';
 import * as store from '../drive_store';
 import type {DriveFile, DriveFolder, DriveListing} from '../types';
 
+jest.mock('../client', () => ({...jest.requireActual('../client'), getDrive: jest.fn()}));
 jest.mock('../drive_store', () => ({
     useDrive: jest.fn(),
     openFolder: jest.fn(),
@@ -253,10 +254,26 @@ describe('DriveMain download', () => {
         expect(screen.queryByRole('link')).toBeNull();
     });
 
-    it('does not render a Move item yet', () => {
-        show(listing([], [file('x1', 'a.txt')]));
-        openMenu('a.txt');
-        expect(screen.queryByText(/move/i)).toBeNull();
+    it.each([
+        ['folder', 'Docs'],
+        ['file', 'a.txt'],
+    ])('renders a Move item after Delete for a %s that opens the move dialog', async (_kind, name) => {
+        mocked.useDrive.mockReturnValue(state(listing([folder('f1', 'Docs')], [file('x1', 'a.txt')])));
+        (getDrive as jest.Mock).mockResolvedValue(listing([folder('f9', 'Elsewhere')], []));
+        render(<DriveMain/>);
+        openMenu(name);
+        const move = screen.getByRole('button', {name: `Move ${name}`});
+        const del = screen.getByRole('button', {name: `Delete ${name}`});
+        expect(del.compareDocumentPosition(move) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.queryByRole('dialog')).toBeNull();
+        fireEvent.click(move);
+        expect(screen.getByRole('dialog', {name: `Move ${name}`})).toBeTruthy();
+        expect(screen.queryByRole('button', {name: `Move ${name}`})).toBeNull();
+        await screen.findByText(/Elsewhere/);
+        expect(getDrive).toHaveBeenCalledWith('t', '');
+        fireEvent.click(screen.getByRole('button', {name: 'Cancel'}));
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(mocked.moveItem).not.toHaveBeenCalled();
     });
 });
 

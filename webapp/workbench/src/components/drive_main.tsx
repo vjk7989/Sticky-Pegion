@@ -4,6 +4,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 
 import {control} from './controls';
+import DriveMoveDialog from './drive_move_dialog';
 import Loading from './loading';
 import {useCurrentTeamId} from './tracker_main';
 
@@ -53,6 +54,7 @@ const DriveMain = () => {
     const [actionError, setActionError] = useState('');
     const [menuFor, setMenuFor] = useState('');
     const [confirmFor, setConfirmFor] = useState('');
+    const [moving, setMoving] = useState<Row | null>(null);
     const [renaming, setRenaming] = useState('');
     const [renameValue, setRenameValue] = useState('');
     const [newName, setNewName] = useState<string | null>(null);
@@ -332,6 +334,17 @@ const DriveMain = () => {
                                                     {icon('trash-can-outline')}{' Delete'}
                                                 </button>
                                             )}
+                                            <button
+                                                type='button'
+                                                style={control.button}
+                                                aria-label={`Move ${row.name}`}
+                                                onClick={() => {
+                                                    setMenuFor('');
+                                                    setMoving(row);
+                                                }}
+                                            >
+                                                {icon('folder-move-outline')}{' Move'}
+                                            </button>
                                         </span>
                                     )}
                                 </td>
@@ -339,6 +352,13 @@ const DriveMain = () => {
                         ))}
                     </tbody>
                 </table>
+            )}
+            {moving && (
+                <DriveMoveDialog
+                    teamId={teamId}
+                    item={{kind: moving.kind, id: moving.id, name: moving.name}}
+                    onClose={() => setMoving(null)}
+                />
             )}
         </div>
     );

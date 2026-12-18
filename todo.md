@@ -271,8 +271,8 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H7.5 | Webapp: Drive types + client | `[x]` | green: 452 client tests (57 drive), tsc, eslint |
 | H7.6 | Webapp: drive_store.ts | `[x]` | green: 35 store tests (31 edge), eslint, tsc |
 | H7.7 | Webapp: drive_main.tsx + /drive product | `[x]` | green: 119 tests (105 edge), icon guard, tsc, eslint; fix round 1 = lint (inline delete confirm, icon helper) |
-| H7.8 | Webapp: move dialog | `[ ]` | Dev D after H7.7 |
-| H7.9 | Codebase map rows | `[ ]` | Dev A last |
+| H7.8 | Webapp: move dialog | `[x]` | green: dialog 9 core + 24 edge, drive suite all pass, icon guard, tsc, eslint |
+| H7.9 | Codebase map rows | `[x]` | map rows for Drive server, store, webapp |
 | H7.R | Push ci/h7-drive: Server CI (H7.0) + workbench-verify green | `[ ]` | heavy |
 | H7.V100 | 100x Drive invariants | `[ ]` | phase end |
 
