@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, EventPatch, EventRange, InboxPage, Issue, IssueFilter, IssuePatch, Label, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, Project, ProjectDetail, Teamspace} from './types';
+import type {AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, InboxPage, Issue, IssueFilter, IssuePatch, Label, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, Project, ProjectDetail, Teamspace} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -48,6 +48,10 @@ async function send<T>(method: string, url: string, body?: unknown): Promise<T> 
         credentials: 'include',
         body: body === undefined ? undefined : JSON.stringify(body),
     });
+    return readResponse<T>(res);
+}
+
+async function readResponse<T>(res: Response): Promise<T> {
     if (!res.ok) {
         let message = res.statusText || `request failed (${res.status})`;
         try {
@@ -210,4 +214,33 @@ export async function autocompleteUsers(teamId: string, term: string): Promise<A
         throw new ApiError('invalid response', 200);
     }
     return Array.isArray(data.users) ? data.users : [];
+}
+
+export const getDrive = (teamId: string, folderId: string) => request<DriveListing>('GET', () => `/teams/${pathSeg(teamId)}/drive${query({folder_id: folderId})}`);
+
+export const createDriveFolder = (teamId: string, name: string, parentId: string) => request<DriveFolder>('POST', () => `/teams/${pathSeg(teamId)}/drive/folders`, {name, parent_id: parentId});
+
+export const patchDriveFolder = (id: string, p: {name?: string; parent_id?: string}) => request<DriveFolder>('PATCH', () => `/drive/folders/${pathSeg(id)}`, p);
+
+export const deleteDriveFolder = (id: string) => request<void>('DELETE', () => `/drive/folders/${pathSeg(id)}`);
+
+export const patchDriveFile = (id: string, p: {name?: string; folder_id?: string}) => request<DriveFile>('PATCH', () => `/drive/files/${pathSeg(id)}`, p);
+
+export const deleteDriveFile = (id: string) => request<void>('DELETE', () => `/drive/files/${pathSeg(id)}`);
+
+export const driveDownloadUrl = (id: string): string => `${baseUrl()}/drive/files/${pathSeg(id)}/download`;
+
+export async function uploadDriveFile(teamId: string, folderId: string, file: File): Promise<DriveFile> {
+    const headers: Record<string, string> = {'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/octet-stream'};
+    const csrf = csrfToken();
+    if (csrf) {
+        headers['X-CSRF-Token'] = csrf;
+    }
+    const res = await fetch(`${baseUrl()}/teams/${pathSeg(teamId)}/drive/files${query({folder_id: folderId, name: file.name})}`, {
+        method: 'POST',
+        headers,
+        credentials: 'include',
+        body: file,
+    });
+    return readResponse<DriveFile>(res);
 }

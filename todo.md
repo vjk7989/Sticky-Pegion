@@ -10,7 +10,7 @@ How this file works (ADR-052 GSD loop):
 
 | Backlog | Execute (dev) | Test (writer → runner) | Fix round | Done (accepted) |
 |---|---|---|---|---|
-| 3b.8.17 (Docker) · 3b.8.19 (P2) | — | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 · P4.3.2 · P4.3.4 · P4.3.3 · P4.3.V100 · P4.3.R · Phase 4 Stage 3 closed 2026-12-18 · Phase 4 Stage 4 closed 2026-12-18 (P4.4.2a-f, P4.4.3, P4.4.7a, P4.4.R) · Phase 4 Stage 6 part 1 closed 2026-12-18 (P4.6.1a-d, P4.6.1R) |
+| 3b.8.17 (Docker) · 3b.8.19 (P2) · H7.2-H7.9 · H7.R | H7.0 · H7.1 · H7.5 | | — | P4.1.1a · P4.1.13b · P4.1.9 · P4.1.8a · P4.1.8b · P4.1.14c · P4.1.14a · P4.1.14b · P4.1.5 · P4.1.1c · P4.1.10 · P4.1.7 · P4.1.6 · P4.1.13a · P4.1.15 · P4.1.2 · P4.1.4 · P4.1.3 · Phase 3b closed 2026-12-17 (3b.1–3b.9 + 3b.V100 100x) · P4.1.1b · P4.1.R · P4.1.V100 · P4.1.13c · P4.3.0 · P4.3.1 · P4.3.2 · P4.3.4 · P4.3.3 · P4.3.V100 · P4.3.R · Phase 4 Stage 3 closed 2026-12-18 · Phase 4 Stage 4 closed 2026-12-18 (P4.4.2a-f, P4.4.3, P4.4.7a, P4.4.R) · Phase 4 Stage 6 part 1 closed 2026-12-18 (P4.6.1a-d, P4.6.1R) |
 
 Waiting on the user: move to the `stickypigeon` org only after the full product is verified (ADR-058) · mobile push reminder.
 ## Phase 0: setup
@@ -187,7 +187,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H4 | Tracker v2 (plan §7, ADR-024..026) | `[x]` |  |
 | H5 | Documents (ADR-027..034) | `[x]` |  |
 | H6 | Calendar+Planner (plan §9, ADR-035..042) | `[x]` |  |
-| H7 | Drive | `[ ]` |  |
+| H7 | Drive (plan docs/plans/phase-3-h7-drive.md; sub-tasks in ### H7 below) | `[.]` | wave 1 executing |
 | H8 | Contacts+HR | `[ ]` |  |
 | H9 | CRM | `[ ]` |  |
 | H10 | Recruiting | `[ ]` |  |
@@ -259,6 +259,22 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H6.15 | CalendarMain + /calendar | `[x]` |  |
 | H6.16 | Planner + /planner | `[x]` |  |
 |  | Phase 3 plan: H6 wave plan + ADR-035..042 | `[x]` |  |
+
+### H7 Drive (plan docs/plans/phase-3-h7-drive.md) `[.]`
+| ID | Task | Status | Note |
+|---|---|---|---|
+| H7.0 | Spike: core UploadFile with empty channel (contract test) | `[.]` | Dev B executing |
+| H7.1 | Store: 000006_drive migration + folders (drive.go) | `[.]` | Dev A executing |
+| H7.2 | Store: files (drive_files.go) + listing files | `[ ]` | Dev A after H7.1 |
+| H7.3 | API: folders + listing (api_drive.go, routes, plugin field) | `[ ]` | Dev B after H7.1 |
+| H7.4 | API: upload/download/patch/delete files + blobStore | `[ ]` | Dev B after H7.2+H7.3 |
+| H7.5 | Webapp: Drive types + client | `[x]` | green: 452 client tests (57 drive), tsc, eslint |
+| H7.6 | Webapp: drive_store.ts | `[ ]` | Dev C after H7.5 |
+| H7.7 | Webapp: drive_main.tsx + /drive product | `[ ]` | Dev D after H7.5 |
+| H7.8 | Webapp: move dialog | `[ ]` | Dev D after H7.7 |
+| H7.9 | Codebase map rows | `[ ]` | Dev A last |
+| H7.R | Push ci/h7-drive: Server CI (H7.0) + workbench-verify green | `[ ]` | heavy |
+| H7.V100 | 100x Drive invariants | `[ ]` | phase end |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

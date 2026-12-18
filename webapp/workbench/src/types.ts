@@ -257,3 +257,32 @@ export type AutocompleteUser = {
     last_name: string;
     nickname: string;
 };
+
+export type DriveFolder = {
+    id: string;
+    team_id: string;
+    parent_id: string;
+    name: string;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type DriveFile = {
+    id: string;
+    team_id: string;
+    folder_id: string;
+    name: string;
+    mime_type: string;
+    size: number;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type DriveListing = {
+    folder: DriveFolder | null;
+    path: DriveFolder[];
+    folders: DriveFolder[];
+    files: DriveFile[];
+};
