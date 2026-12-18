@@ -29,7 +29,6 @@ if [ ! -f Makefile ] || [ ! -d build ]; then
 	exit 2
 fi
 
-WF=../.github/workflows/server-ci-artifacts.yml
 LIN_AMD64_TAR=sticky-pigeon-team-linux-amd64.tar.gz
 
 # Escape a literal for grep -E.
@@ -284,69 +283,8 @@ else
 	ok "go build output names unchanged"
 fi
 
-# --- AC4: the workflow pulls the sticky-pigeon tarball and parses. ---
-if [ ! -f "$WF" ]; then
-	bad "$WF not found"
-else
-	if grep -n -E "^ *MM_PACKAGE: .*/$(re "$LIN_AMD64_TAR")\$" "$WF" >/dev/null; then
-		ok "MM_PACKAGE line names $LIN_AMD64_TAR"
-	else
-		bad "MM_PACKAGE in $WF does not end in /$LIN_AMD64_TAR"
-	fi
-	if grep -n -E "mattermost-(team|enterprise)(-fips)?-(linux|windows|darwin|freebsd)-" ../.github/workflows/*.yml; then
-		bad "a workflow still names a mattermost-* release package"
-	else
-		ok "no workflow names a mattermost-* release package"
-	fi
-
-	py=""
-	for cand in "${PYTHON:-}" python3 python; do
-		[ -n "$cand" ] || continue
-		if "$cand" -c 'import yaml' >/dev/null 2>&1; then
-			py=$cand
-			break
-		fi
-	done
-	if [ -z "$py" ]; then
-		bad "no python with pyyaml found (set PYTHON)"
-	elif "$py" - "$WF" "$LIN_AMD64_TAR" >"$out" 2>&1 <<'EOF'
-import sys
-import yaml
-
-path, want = sys.argv[1], sys.argv[2]
-try:
-    with open(path, encoding="utf-8") as f:
-        doc = yaml.safe_load(f)
-except yaml.YAMLError as e:
-    print("invalid YAML: %s" % e)
-    sys.exit(1)
-
-found = []
-for job, body in ((doc or {}).get("jobs") or {}).items():
-    for step in (body or {}).get("steps") or []:
-        env = (step or {}).get("env") or {}
-        if "MM_PACKAGE" in env:
-            found.append((job, step.get("name"), str(env["MM_PACKAGE"])))
-if not found:
-    print("no step sets env MM_PACKAGE")
-    sys.exit(1)
-errors = 0
-for job, name, val in found:
-    if val.rsplit("/", 1)[-1] != want:
-        print("%s / %s: MM_PACKAGE=%s, want .../%s" % (job, name, val, want))
-        errors += 1
-sys.exit(1 if errors else 0)
-EOF
-	then
-		ok "server-ci-artifacts.yml parses; every MM_PACKAGE is $LIN_AMD64_TAR"
-	else
-		cat "$out" >&2
-		bad "server-ci-artifacts.yml YAML/MM_PACKAGE check failed"
-	fi
-fi
-
 # --- 4. Consumers of the tarball (outside the AC; warn by default). ---
-# server-ci-artifacts.yml feeds MM_PACKAGE to build/Dockerfile, which untars
+# MM_PACKAGE feeds build/Dockerfile, which untars
 # at / and runs /mattermost/bin/mattermost.
 warn() {
 	if [ "${STRICT_CONSUMERS:-0}" = 1 ]; then

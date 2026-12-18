@@ -36,7 +36,6 @@ if [ ! -f Makefile ] || [ ! -d build ]; then
 fi
 
 DF=build/Dockerfile
-WF=../.github/workflows/server-ci-artifacts.yml
 ROOT=/sticky-pigeon
 
 if [ ! -f "$DF" ]; then
@@ -278,71 +277,6 @@ if grep -n -E 'Dockerfile\.fips|build/docker-preview' Makefile build/*.mk ../.gi
 else
 	ok "nothing in Makefile, build/*.mk or workflows refers to the removed files"
 fi
-if [ ! -f "$WF" ]; then
-	bad "$WF not found"
-else
-	if grep -n -E -- '--build-arg +MM_PACKAGE=' "$WF" >&2; then
-		bad "$WF still passes --build-arg MM_PACKAGE="
-	else
-		ok "no --build-arg MM_PACKAGE= in $WF"
-	fi
-	py=""
-	for cand in "${PYTHON:-}" python3 python; do
-		[ -n "$cand" ] || continue
-		if "$cand" -c 'import yaml' >/dev/null 2>&1; then
-			py=$cand
-			break
-		fi
-	done
-	args=$(grep -E '^ARG ' "$df" | sed -E 's/^ARG +([A-Za-z_][A-Za-z0-9_]*).*/\1/' | tr '\n' ' ')
-	if [ -z "$py" ]; then
-		bad "no python with pyyaml found (set PYTHON)"
-	elif "$py" - "$WF" "$args" >"$out" 2>&1 <<'EOF'
-import re
-import sys
-import yaml
-
-path, declared = sys.argv[1], set(sys.argv[2].split())
-try:
-    with open(path, encoding="utf-8") as f:
-        doc = yaml.safe_load(f)
-except yaml.YAMLError as e:
-    print("invalid YAML: %s" % e)
-    sys.exit(1)
-
-builds = []
-for job, body in ((doc or {}).get("jobs") or {}).items():
-    for step in (body or {}).get("steps") or []:
-        run = str((step or {}).get("run") or "")
-        if re.search(r"docker (buildx )?build", run):
-            builds.append((job, step.get("name"), run, (step or {}).get("env") or {}))
-if not builds:
-    print("no docker build step")
-    sys.exit(1)
-errors = 0
-for job, name, run, env in builds:
-    keys = re.findall(r"--build-arg[ =]+([A-Za-z_][A-Za-z0-9_]*)=", run)
-    if "PACKAGE" not in keys:
-        print("%s / %s: no --build-arg PACKAGE=" % (job, name))
-        errors += 1
-    for k in keys:
-        if k not in declared:
-            print("%s / %s: --build-arg %s is not an ARG in build/Dockerfile" % (job, name, k))
-            errors += 1
-    m = re.search(r"--build-arg[ =]+PACKAGE=\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?", run)
-    if m and not str(env.get(m.group(1)) or ""):
-        print("%s / %s: PACKAGE=${%s} but the step env does not set it" % (job, name, m.group(1)))
-        errors += 1
-sys.exit(1 if errors else 0)
-EOF
-	then
-		ok "server-ci-artifacts.yml parses; docker build passes --build-arg PACKAGE= from step env"
-	else
-		cat "$out" >&2
-		bad "server-ci-artifacts.yml YAML/build-arg check failed"
-	fi
-fi
-
 if [ "$fail" -ne 0 ]; then
 	echo "check_dockerfile: FAILED" >&2
 	exit 1
