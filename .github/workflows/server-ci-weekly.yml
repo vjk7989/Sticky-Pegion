@@ -7,8 +7,6 @@
 #
 # Jobs moved here from server-ci.yml:
 # - Postgres with binary parameters (1x 8-core)
-# - Postgres FIPS unsharded (1x 8-core) — sharded runs stay in server-ci.yml for PR iteration
-# - mmctl FIPS tests (1x 8-core)
 name: Server CI Weekly
 on:
   schedule:
@@ -57,42 +55,3 @@ jobs:
       # resource exhaustion (too many server instances, WebSocket hubs, and
       # DB connections) and crashes the hosted runner. See #35995.
       fullyparallel: false
-
-  test-postgres-normal-fips:
-    name: Postgres FIPS
-    needs: buildenv
-    permissions:
-      contents: read
-      actions: write
-    uses: ./.github/workflows/server-test-template.yml
-    secrets:
-      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-    with:
-      name: Postgres FIPS
-      datasource: postgres://mmuser:mostest_password@postgres:5432/mattermost_test?sslmode=disable&connect_timeout=10
-      drivername: postgres
-      logsartifact: postgres-server-fips-test-logs
-      build-server-tag: ${{ needs.buildenv.outputs.build-server-tag }}
-      fips-enabled: true
-      # Unsharded run on a single 8-core runner: see note on test-postgres-binary.
-      fullyparallel: false
-
-  test-mmctl-fips:
-    name: Run mmctl tests (FIPS)
-    needs: buildenv
-    permissions:
-      contents: read
-      actions: write
-    uses: ./.github/workflows/mmctl-test-template.yml
-    secrets:
-      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-      MM_E2E_ZEPHYR_API_KEY: ${{ secrets.MM_E2E_ZEPHYR_API_KEY }}
-    with:
-      name: mmctl
-      datasource: postgres://mmuser:mostest_password@postgres:5432/mattermost_test?sslmode=disable&connect_timeout=10
-      drivername: postgres
-      logsartifact: mmctl-fips-test-logs
-      build-server-tag: ${{ needs.buildenv.outputs.build-server-tag }}
-      fips-enabled: true
