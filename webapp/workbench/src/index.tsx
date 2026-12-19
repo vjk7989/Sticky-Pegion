@@ -7,6 +7,7 @@ import {calendarWsHandlers, reloadCalendarIfLoaded} from './calendar_store';
 import {listProjects} from './client';
 import CalendarMain from './components/calendar_main';
 import ContactsMain from './components/contacts_main';
+import CrmMain from './components/crm_main';
 import DocsMain from './components/docs_main';
 import DriveMain from './components/drive_main';
 import InboxMain from './components/inbox_main';
@@ -41,6 +42,7 @@ const CalendarIcon = () => <i className='icon icon-calendar-outline'/>;
 const PlannerIcon = () => <i className='icon icon-clipboard-check-outline'/>;
 const InboxIcon = () => <i className='icon icon-email-outline'/>;
 const ContactsIcon = () => <i className='icon icon-account-multiple-outline'/>;
+const CrmIcon = () => <i className='icon icon-chart-line'/>;
 
 export class Plugin {
     initialize(registry: Registry, store?: HostStore) {
@@ -135,6 +137,20 @@ export class Plugin {
             'Contacts', // switcherText
             '/contacts', // switcherLinkURL
             ContactsMain, // mainComponent
+            null, // headerCentreComponent
+            null, // headerRightComponent
+            true, // showTeamSidebar
+            false, // showAppBar
+            true, // wrapped
+            undefined, // publicComponent
+            true, // isTeamScoped
+        );
+        registry.registerProduct?.(
+            '/crm', // baseURL
+            <CrmIcon/>, // switcherIcon
+            'CRM', // switcherText
+            '/crm', // switcherLinkURL
+            CrmMain, // mainComponent
             null, // headerCentreComponent
             null, // headerRightComponent
             true, // showTeamSidebar

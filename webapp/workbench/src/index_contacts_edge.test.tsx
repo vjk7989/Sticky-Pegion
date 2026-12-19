@@ -38,13 +38,14 @@ function initialize() {
 }
 
 describe('H8.22 edge: /contacts registration', () => {
-    test('registered 7th and last, exactly once', () => {
+    test('registered 7th, exactly once', () => {
         const {registerProduct} = initialize();
-        expect(registerProduct).toHaveBeenCalledTimes(7);
+        expect(registerProduct).toHaveBeenCalledTimes(8);
         const bases = registerProduct.mock.calls.map((c) => c[0]);
         expect(bases.indexOf('/contacts')).toBe(6);
         expect(bases.filter((b) => b === '/contacts').length).toBe(1);
         expect(bases[5]).toBe('/inbox');
+        expect(bases[7]).toBe('/crm');
     });
 
     test('label, link and component are Contacts, /contacts and ContactsMain', () => {

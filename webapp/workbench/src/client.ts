@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Project, ProjectDetail, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch} from './types';
+import type {AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Project, ProjectDetail, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -287,6 +287,22 @@ export const createContact = (teamId: string, input: ContactInput) => request<Co
 export const patchContact = (id: string, patch: ContactPatch) => request<Contact>('PATCH', () => `/contacts/${pathSeg(id)}`, patch);
 
 export const deleteContact = (id: string) => request<void>('DELETE', () => `/contacts/${pathSeg(id)}`);
+
+export const listFunnels = (teamId: string) => request<Funnel[]>('GET', () => `/teams/${pathSeg(teamId)}/funnels`);
+
+export const createFunnel = (teamId: string, input: FunnelInput) => request<Funnel>('POST', () => `/teams/${pathSeg(teamId)}/funnels`, input);
+
+export const putFunnel = (id: string, input: FunnelInput) => request<Funnel>('PUT', () => `/funnels/${pathSeg(id)}`, input);
+
+export const deleteFunnel = (id: string) => request<void>('DELETE', () => `/funnels/${pathSeg(id)}`);
+
+export const listLeads = (teamId: string) => request<Lead[]>('GET', () => `/teams/${pathSeg(teamId)}/leads`);
+
+export const createLead = (teamId: string, input: LeadInput) => request<Lead>('POST', () => `/teams/${pathSeg(teamId)}/leads`, input);
+
+export const patchLead = (id: string, patch: LeadPatch) => request<Lead>('PATCH', () => `/leads/${pathSeg(id)}`, patch);
+
+export const deleteLead = (id: string) => request<void>('DELETE', () => `/leads/${pathSeg(id)}`);
 
 export const listTimeOff = (teamId: string, from: string, to: string) => request<TimeOff[]>('GET', () => `/teams/${pathSeg(teamId)}/time-off${query({from, to})}`);
 

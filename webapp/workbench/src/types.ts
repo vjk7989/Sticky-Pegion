@@ -395,3 +395,52 @@ export type TimeOffInput = {
 };
 
 export type TimeOffPatch = Partial<Pick<TimeOffInput, 'kind' | 'start_date' | 'end_date' | 'note'>>;
+
+export type FunnelStage = {
+    id: string;
+    funnel_id: string;
+    name: string;
+    position: number;
+};
+
+export type Funnel = {
+    id: string;
+    team_id: string;
+    name: string;
+    stages: FunnelStage[];
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type FunnelInput = {
+    name: string;
+    stages: Array<{id?: string; name: string}>;
+};
+
+export type LeadStatus = 'open' | 'won' | 'lost';
+
+export type Lead = {
+    id: string;
+    team_id: string;
+    funnel_id: string;
+    stage_id: string;
+    customer_id: string;
+    title: string;
+    owner_id: string;
+    status: LeadStatus;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type LeadInput = {
+    title: string;
+    funnel_id: string;
+    stage_id: string;
+    customer_id: string;
+    owner_id: string;
+    status: LeadStatus;
+};
+
+export type LeadPatch = Partial<Pick<LeadInput, 'title' | 'stage_id' | 'customer_id' | 'owner_id' | 'status'>>;

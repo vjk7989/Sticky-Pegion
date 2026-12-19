@@ -24,6 +24,7 @@ type Props = {
     submitLabel: string;
     onSubmit: (v: Record<string, string>) => Promise<void>;
     onClose: () => void;
+    extraActions?: React.ReactNode;
 };
 
 const styles = {
@@ -52,7 +53,7 @@ export function ErrorBanner({message}: {message: string}) {
     );
 }
 
-export function FormDialog({title, fields, initial, submitLabel, onSubmit, onClose}: Props) {
+export function FormDialog({title, fields, initial, submitLabel, onSubmit, onClose, extraActions}: Props) {
     const [values, setValues] = useState<Record<string, string>>(() => {
         const v: Record<string, string> = {};
         for (const f of fields) {
@@ -167,6 +168,7 @@ export function FormDialog({title, fields, initial, submitLabel, onSubmit, onClo
                 })}
                 <ErrorBanner message={error}/>
                 <div style={styles.actions}>
+                    {extraActions}
                     <button
                         type='button'
                         ref={cancelRef}
