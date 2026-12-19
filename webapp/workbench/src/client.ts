@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, InboxPage, Issue, IssueFilter, IssuePatch, Label, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, Project, ProjectDetail, Teamspace} from './types';
+import type {AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Project, ProjectDetail, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -244,3 +244,54 @@ export async function uploadDriveFile(teamId: string, folderId: string, file: Fi
     });
     return readResponse<DriveFile>(res);
 }
+
+const TEAM_USERS_PER_PAGE = 200;
+const TEAM_USERS_MAX_PAGES = 25;
+
+// Host API: all active members of the team, paged until a short page (capped at 25 pages).
+export async function listTeamUsers(teamId: string): Promise<TeamUser[]> {
+    pathSeg(teamId);
+    const users: TeamUser[] = [];
+    for (let page = 0; page < TEAM_USERS_MAX_PAGES; page++) {
+        // eslint-disable-next-line no-await-in-loop
+        const data = await send<TeamUser[]>('GET', `${hostBase()}/api/v4/users${query({in_team: teamId, active: 'true', page: String(page), per_page: String(TEAM_USERS_PER_PAGE)})}`);
+        if (!Array.isArray(data)) {
+            throw new ApiError('invalid response', 200);
+        }
+        users.push(...data);
+        if (data.length < TEAM_USERS_PER_PAGE) {
+            break;
+        }
+    }
+    return users;
+}
+
+export const userImageUrl = (id: string) => `${hostBase()}/api/v4/users/${pathSeg(id)}/image`;
+
+export const getPeople = (teamId: string) => request<PeopleListing>('GET', () => `/teams/${pathSeg(teamId)}/people`);
+
+export const putProfile = (teamId: string, userId: string, input: HRProfileInput) => request<HRProfile>('PUT', () => `/teams/${pathSeg(teamId)}/people/${pathSeg(userId)}`, input);
+
+export const listDepartments = (teamId: string) => request<Department[]>('GET', () => `/teams/${pathSeg(teamId)}/departments`);
+
+export const createDepartment = (teamId: string, input: DepartmentInput) => request<Department>('POST', () => `/teams/${pathSeg(teamId)}/departments`, input);
+
+export const patchDepartment = (id: string, patch: DepartmentPatch) => request<Department>('PATCH', () => `/departments/${pathSeg(id)}`, patch);
+
+export const deleteDepartment = (id: string) => request<void>('DELETE', () => `/departments/${pathSeg(id)}`);
+
+export const listContacts = (teamId: string) => request<Contact[]>('GET', () => `/teams/${pathSeg(teamId)}/contacts`);
+
+export const createContact = (teamId: string, input: ContactInput) => request<Contact>('POST', () => `/teams/${pathSeg(teamId)}/contacts`, input);
+
+export const patchContact = (id: string, patch: ContactPatch) => request<Contact>('PATCH', () => `/contacts/${pathSeg(id)}`, patch);
+
+export const deleteContact = (id: string) => request<void>('DELETE', () => `/contacts/${pathSeg(id)}`);
+
+export const listTimeOff = (teamId: string, from: string, to: string) => request<TimeOff[]>('GET', () => `/teams/${pathSeg(teamId)}/time-off${query({from, to})}`);
+
+export const createTimeOff = (teamId: string, input: TimeOffInput) => request<TimeOff>('POST', () => `/teams/${pathSeg(teamId)}/time-off`, input);
+
+export const patchTimeOff = (id: string, patch: TimeOffPatch) => request<TimeOff>('PATCH', () => `/time-off/${pathSeg(id)}`, patch);
+
+export const deleteTimeOff = (id: string) => request<void>('DELETE', () => `/time-off/${pathSeg(id)}`);

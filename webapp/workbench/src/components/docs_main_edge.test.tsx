@@ -453,12 +453,12 @@ describe('deleting from the navigator', () => {
 });
 
 describe('product registration', () => {
-    test('/docs is registered after Tracker and before Drive, Calendar, Planner and Inbox, team scoped, with DocsMain as its main component', () => {
+    test('/docs is registered after Tracker and before Drive, Calendar, Planner, Inbox and Contacts, team scoped, with DocsMain as its main component', () => {
         (window as unknown as {registerPlugin: unknown}).registerPlugin = jest.fn();
         const {Plugin} = require('../index');
         const registerProduct = jest.fn();
         new Plugin().initialize({registerProduct});
-        expect(registerProduct.mock.calls.map((c) => c[0])).toEqual(['/tracker', '/docs', '/drive', '/calendar', '/planner', '/inbox']);
+        expect(registerProduct.mock.calls.map((c) => c[0])).toEqual(['/tracker', '/docs', '/drive', '/calendar', '/planner', '/inbox', '/contacts']);
         const docs = registerProduct.mock.calls[1];
         expect(docs[2]).toBe('Documents');
         expect(docs[3]).toBe('/docs');

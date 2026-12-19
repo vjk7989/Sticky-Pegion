@@ -286,3 +286,112 @@ export type DriveListing = {
     folders: DriveFolder[];
     files: DriveFile[];
 };
+
+export type HRProfile = {
+    team_id: string;
+    user_id: string;
+    title: string;
+    department_id: string;
+    manager_id: string;
+    phone: string;
+    location: string;
+    start_date: string;
+    update_at: number;
+};
+
+export type PeopleListing = {
+    profiles: HRProfile[];
+    can_admin: boolean;
+};
+
+export type Department = {
+    id: string;
+    team_id: string;
+    parent_id: string;
+    name: string;
+    head_user_id: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type ContactKind = 'person' | 'organization';
+
+export type Contact = {
+    id: string;
+    team_id: string;
+    kind: ContactKind;
+    name: string;
+    organization_id: string;
+    title: string;
+    email: string;
+    phone: string;
+    location: string;
+    notes: string;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type TimeOffKind = 'vacation' | 'sick' | 'personal' | 'other';
+
+export type TimeOff = {
+    id: string;
+    team_id: string;
+    user_id: string;
+    kind: TimeOffKind;
+    start_date: string;
+    end_date: string;
+    note: string;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type TeamUser = {
+    id: string;
+    username: string;
+    first_name: string;
+    last_name: string;
+    nickname: string;
+    position: string;
+};
+
+export type HRProfileInput = {
+    title: string;
+    department_id: string;
+    manager_id: string;
+    phone: string;
+    location: string;
+    start_date: string;
+};
+
+export type DepartmentInput = {
+    name: string;
+    parent_id: string;
+    head_user_id: string;
+};
+
+export type DepartmentPatch = Partial<DepartmentInput>;
+
+export type ContactInput = {
+    kind: ContactKind;
+    name: string;
+    organization_id: string;
+    title: string;
+    email: string;
+    phone: string;
+    location: string;
+    notes: string;
+};
+
+export type ContactPatch = Partial<Omit<ContactInput, 'kind'>>;
+
+export type TimeOffInput = {
+    user_id?: string;
+    kind: TimeOffKind;
+    start_date: string;
+    end_date: string;
+    note: string;
+};
+
+export type TimeOffPatch = Partial<Pick<TimeOffInput, 'kind' | 'start_date' | 'end_date' | 'note'>>;

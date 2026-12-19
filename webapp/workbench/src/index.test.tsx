@@ -21,11 +21,11 @@ describe('workbench plugin', () => {
         expect(registerPlugin.mock.calls[0][1]).toBeInstanceOf(Plugin);
     });
 
-    test('initialize registers the Tracker, Documents, Drive, Calendar, Planner and Inbox products, in that order', () => {
+    test('initialize registers the Tracker, Documents, Drive, Calendar, Planner, Inbox and Contacts products, in that order', () => {
         const registerProduct = jest.fn();
         new Plugin().initialize({registerProduct});
 
-        expect(registerProduct).toHaveBeenCalledTimes(6);
+        expect(registerProduct).toHaveBeenCalledTimes(7);
         const args = registerProduct.mock.calls[0];
         expect(args[0]).toBe('/tracker');
         expect(args[2]).toBe('Tracker');
@@ -58,6 +58,11 @@ describe('workbench plugin', () => {
         expect(typeof planner[4]).toBe('function');
         expect(planner.slice(5)).toEqual([null, null, true, false, true, undefined, true]);
         expect(registerProduct.mock.calls[5][0]).toBe('/inbox');
+        const contacts = registerProduct.mock.calls[6];
+        expect(contacts[0]).toBe('/contacts');
+        expect(contacts[2]).toBe('Contacts');
+        expect(contacts[3]).toBe('/contacts');
+        expect(contacts[11]).toBe(true);
     });
 
     test('registers the calendar websocket handlers next to the tracker and docs ones', () => {
