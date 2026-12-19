@@ -189,7 +189,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H6 | Calendar+Planner (plan §9, ADR-035..042) | `[x]` |  |
 | H7 | Drive (plan docs/plans/phase-3-h7-drive.md; sub-tasks in ### H7 below) | `[x]` | closed; V100 pending |
 | H8 | Contacts+HR (plan docs/plans/phase-3-h8-contacts.md; sub-tasks in ### H8 below) | `[x]` | done (ADR-109..115); 100x H8.V100 next |
-| H9 | CRM | `[ ]` |  |
+| H9 | CRM (plan docs/plans/phase-3-h9-crm.md; sub-tasks in ### H9 below) | `[.]` | wave 1: Dev A H9.1-2, Dev D H9.6 |
 | H10 | Recruiting | `[ ]` |  |
 | H11 | Inventory | `[ ]` |  |
 | H12 | Video office (Calls fork) | `[ ]` |  |
@@ -304,6 +304,25 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H8.23 | Codebase map (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
 | H8.R | Push ci/h8-contacts-hr + draft PR, CI green | `[x]` | PR #7 CI green |
 | H8.V100 | 100x H8 invariants | `[x]` | 21/21 hold (5 H8 rows); r1-text-denylist hand-typed red is backlog |
+
+### H9 CRM (plan docs/plans/phase-3-h9-crm.md) `[.]`
+| ID | Task | Status | Note |
+|---|---|---|---|
+| H9.1 | Store: migration 000008 + version pins | `[.]` | Dev A executing |
+| H9.2 | Store: funnels.go | `[ ]` | Dev A |
+| H9.3 | Store: leads.go + DeleteContact clears leads | `[ ]` | Dev A |
+| H9.4 | API: funnels + routes/plugin wiring | `[ ]` | Dev C |
+| H9.5 | API: leads | `[ ]` | Dev C |
+| H9.6 | Webapp: types + client | `[.]` | Dev D executing |
+| H9.7 | Webapp: crm_store.ts | `[ ]` | Dev D |
+| H9.8 | Webapp: leads_board.tsx | `[ ]` | Dev B |
+| H9.9 | Webapp: funnels_tab.tsx | `[ ]` | Dev C |
+| H9.10 | Webapp: customers_tab.tsx | `[ ]` | Dev B |
+| H9.11 | Webapp: crm_main.tsx | `[ ]` | Dev D |
+| H9.12 | Webapp: /crm product + guard pins | `[ ]` | Dev D |
+| H9.13 | Codebase map rows | `[ ]` | Dev A |
+| H9.R | Push ci/h9-crm + draft PR, CI green | `[ ]` | heavy |
+| H9.V100 | 100x H9 invariants | `[ ]` | phase end |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
