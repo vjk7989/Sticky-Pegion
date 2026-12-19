@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h8_hr_team_gate.check.mjs
+# defect: workbench/server/api_contacts.go:54 edit: the contact list handler no longer checks team membership
+# exit: 1
+# digest: 83b8ce0a5e2c679d
+FAIL  h8-hr-team-gate. a planted defect made the check fail at workbench/server/api_contacts.go:54: edit: the contact list handler no longer checks team membership (exit 1)
+FAIL H8 HR team gate
+  - workbench/server/api_contacts.go: handleListContacts has no team-membership check
+  - workbench/server/api_contacts.go: handleListContacts touches the store before its team check

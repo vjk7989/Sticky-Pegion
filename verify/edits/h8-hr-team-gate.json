@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/api_contacts.go","find":"\tif !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tlist, err := p.contacts.ListContacts(","replace":"\tlist, err := p.contacts.ListContacts(","why":"the contact list handler no longer checks team membership"}
+]

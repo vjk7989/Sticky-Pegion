@@ -1,8 +1,8 @@
 # hand-off
-_Last updated: 2026-12-19, Phase 3 H8 Contacts + HR closed (100x H8.V100 in progress). Read this, then `todo.md`, then the ADRs (latest is ADR-115)._
+_Last updated: 2026-12-19, Phase 3 H8 Contacts + HR closed and on master. Read this, then `todo.md`, then the ADRs (latest is ADR-115)._
 
 ## State
-- **Phase 3 H8 Contacts + HR closed** (2026-12-19). Plan: `docs/plans/phase-3-h8-contacts.md`. ADRs 109-115. Branch `ci/h8-contacts-hr`, draft PR #7 (all CI green except the known docs-preview/deploy).
+- **Phase 3 H8 Contacts + HR closed** (2026-12-19). Plan: `docs/plans/phase-3-h8-contacts.md`. ADRs 109-115. Branch `ci/h8-contacts-hr`, on master (PR #7 CI green; closed after the fast-forward).
   - `/contacts` is the seventh workbench product (after Inbox), with tabs People, Contacts, Departments, Org chart, Time off.
   - Server: migration `000007_contacts_hr`; stores `store/departments.go`, `hr_profiles.go`, `contacts.go`, `time_off.go`; APIs `api_departments.go`, `api_people.go`, `api_contacts.go`, `api_time_off.go`; `permissions.go` `isTeamAdmin`.
   - Webapp: `src/types.ts`, `src/client.ts` (listTeamUsers pages core users), `people_store.ts`, `contacts_store.ts`, `time_off_store.ts`, `components/hr_form_dialog.tsx`, the five tab components, `contacts_main.tsx`.
@@ -53,11 +53,11 @@ _Last updated: 2026-12-19, Phase 3 H8 Contacts + HR closed (100x H8.V100 in prog
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. H8.V100: one agent adds 100x rows `h8-hr-team-gate`, `h8-admin-only`, `h8-no-user-copy`, `h8-date-only`, `h8-name-collate-c` (ledger to 21/21). Then commit the ADRs, hand-off, todo and 100x rows on `ci/h8-contacts-hr`, fast-forward master, push, close PR #7.
-2. Next roadmap item: Phase 3 H9 CRM (`docs/plans/phase-3-huly.md`).
-3. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
+1. Next roadmap item: Phase 3 H9 CRM (`docs/plans/phase-3-huly.md`). 100x ledger holds 21/21 (H8 rows added).
+2. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
+- **100x and line endings:** a re-checkout that switches LF/CRLF makes ledger rows stale with no real change; `100x verify sync <id>` re-records them (done for the four h7 rows).
 - **Go cache on G:** always `export GOCACHE=G:/gocache GOTMPDIR=G:/gotmp`; C: fills up (cleared twice with user approval).
 - **Postgres collation:** CI's Postgres locale ignores punctuation when sorting; use `COLLATE "C"` for any name sort a test asserts.
 - **Push / gh 403:** other sessions switch the gh active account. Use a per-command vjk7989 token: `GH_TOKEN=$(gh auth token -u vjk7989)` for gh, and an `http.extraheader` for git push. Don't run `gh auth switch`.

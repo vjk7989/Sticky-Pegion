@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/api_departments.go","find":"\tif d == nil || !p.requireTeamAdmin(w, r, d.TeamID) {\n\t\treturn\n\t}\n\tif err := p.departments.DeleteDepartment(","replace":"\tif d == nil {\n\t\treturn\n\t}\n\tif err := p.departments.DeleteDepartment(","why":"any team member can delete a department"}
+]

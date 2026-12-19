@@ -175,3 +175,85 @@ ts	id	event	commit	hash	note	result
 2026-12-18T22:19:24Z	h7-drive-attachment-only	run	3460d39a	0d8798585cfe6bd4	exit 0, 0.1 s	holds
 2026-12-18T22:19:24Z	h7-drive-no-channel	run	3460d39a	6015699dc6100105	exit 0, 0.1 s	holds
 2026-12-18T22:19:24Z	h7-drive-name-rule	run	3460d39a	deccb501ab62efbe	exit 0, 0.1 s	holds
+2026-12-19T09:42:50Z	h8-hr-team-gate	add	b4bc22f6	9570b77db80b79fe	Every Departments, People, Contacts and Time off handler checks the caller's team membership before touching data (H8)	unchecked
+2026-12-19T09:42:51Z	h8-admin-only	add	b4bc22f6	d607e7f20a91a42f	Department create, update and delete, edits of another person's profile and changes to department, manager or start date need a team admin (H8)	unchecked
+2026-12-19T09:42:51Z	h8-no-user-copy	add	b4bc22f6	427b27f9fa134a88	HR profiles store no copy of user identity, and the people list reads names from core users (H8)	unchecked
+2026-12-19T09:42:51Z	h8-date-only	add	b4bc22f6	e8cd7fe6e020d489	Time off is date-only: DATE columns, strict YYYY-MM-DD parsing and a 366-day cap (H8)	unchecked
+2026-12-19T09:42:52Z	h8-name-collate-c	add	b4bc22f6	43a6ecc7141f2da3	Department and contact listings sort names with COLLATE "C" (H8)	unchecked
+2026-12-19T09:42:55Z	h8-hr-team-gate	run	b4bc22f6	9570b77db80b79fe	exit 0, 0.1 s	holds
+2026-12-19T09:44:37Z	h8-hr-team-gate	mutate	b4bc22f6	9570b77db80b79fe	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h8-hr-team-gate.txt	killed 1 of 1
+2026-12-19T09:44:37Z	h8-admin-only	run	b4bc22f6	d607e7f20a91a42f	exit 0, 0.1 s	holds
+2026-12-19T09:46:13Z	h8-admin-only	mutate	b4bc22f6	d607e7f20a91a42f	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h8-admin-only.txt	killed 1 of 1
+2026-12-19T09:46:13Z	h8-no-user-copy	run	b4bc22f6	427b27f9fa134a88	exit 0, 0.1 s	holds
+2026-12-19T09:47:52Z	h8-no-user-copy	mutate	b4bc22f6	427b27f9fa134a88	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h8-no-user-copy.txt	killed 1 of 1
+2026-12-19T09:47:53Z	h8-date-only	run	b4bc22f6	e8cd7fe6e020d489	exit 0, 0.1 s	holds
+2026-12-19T09:49:41Z	h8-date-only	mutate	b4bc22f6	e8cd7fe6e020d489	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h8-date-only.txt	killed 1 of 1
+2026-12-19T09:49:42Z	h8-name-collate-c	run	b4bc22f6	43a6ecc7141f2da3	exit 0, 0.2 s	holds
+2026-12-19T09:51:50Z	h8-name-collate-c	mutate	b4bc22f6	43a6ecc7141f2da3	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h8-name-collate-c.txt	killed 1 of 1
+2026-12-19T09:53:10Z	r1-shell-branding	run	b4bc22f6	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-19T09:53:10Z	r1-text-denylist	run	b4bc22f6	fe87e3cc00bf1dcd	exit 0, 47.5 s	holds
+2026-12-19T09:53:57Z	r2-loader	run	b4bc22f6	fcb107c5704d19a9	exit 0, 0.3 s	holds
+2026-12-19T09:53:58Z	r3-tokens	run	b4bc22f6	4f0c3955a01d4531	exit 0, 1.2 s	holds
+2026-12-19T09:53:59Z	r4-icons	run	b4bc22f6	cf5d578fa79bd022	exit 0, 0.3 s	holds
+2026-12-19T09:53:59Z	r5-fonts	run	b4bc22f6	03fb6b1f0a86b327	exit 0, 6.7 s	holds
+2026-12-19T09:54:06Z	s1-egress	run	b4bc22f6	46690b5dbe0d9e5f	exit 0, 9.2 s	holds
+2026-12-19T09:54:15Z	s1-no-enterprise	run	b4bc22f6	b538a84bf4d1ab59	exit 0, 1.9 s	holds
+2026-12-19T09:54:17Z	s1-no-giphy-key	run	b4bc22f6	167f0882f078176e	exit 0, 2 s	holds
+2026-12-19T09:54:19Z	s1-packaging	run	b4bc22f6	e37813a0e4a2dd3f	exit 0, 0.2 s	holds
+2026-12-19T09:54:19Z	s3-module-path	run	b4bc22f6	85951fd614336dca	exit 0, 4.9 s	holds
+2026-12-19T09:54:24Z	s6-independence-gate	run	b4bc22f6	006b6dd818a0fc52	exit 0, 101.6 s	holds
+2026-12-19T09:56:06Z	h7-drive-team-gate	run	b4bc22f6	f64668e699c6a2d9	exit 0, 0.5 s	holds
+2026-12-19T09:56:06Z	h7-drive-attachment-only	run	b4bc22f6	b4b76021ecee6850	exit 0, 0.4 s	holds
+2026-12-19T09:56:07Z	h7-drive-no-channel	run	b4bc22f6	251d29d377c094b8	exit 0, 0.4 s	holds
+2026-12-19T09:56:07Z	h7-drive-name-rule	run	b4bc22f6	bd6856abb35c4614	exit 0, 0.5 s	holds
+2026-12-19T09:56:08Z	h8-hr-team-gate	run	b4bc22f6	9570b77db80b79fe	exit 0, 0.4 s	holds
+2026-12-19T09:56:08Z	h8-admin-only	run	b4bc22f6	d607e7f20a91a42f	exit 0, 0.5 s	holds
+2026-12-19T09:56:08Z	h8-no-user-copy	run	b4bc22f6	427b27f9fa134a88	exit 0, 0.4 s	holds
+2026-12-19T09:56:09Z	h8-date-only	run	b4bc22f6	e8cd7fe6e020d489	exit 0, 0.5 s	holds
+2026-12-19T09:56:09Z	h8-name-collate-c	run	b4bc22f6	43a6ecc7141f2da3	exit 0, 0.5 s	holds
+2026-12-19T09:56:52Z	h7-drive-team-gate	sync	b4bc22f6	f64668e699c6a2d9	no content change since 1732ecba (git diff empty); working copy re-checked-out with CRLF (autocrlf) at 03:49:50, check passes	holds
+2026-12-19T09:56:53Z	h7-drive-attachment-only	sync	b4bc22f6	b4b76021ecee6850	no content change since 1732ecba (git diff empty); working copy re-checked-out with CRLF (autocrlf) at 03:49:50, check passes	holds
+2026-12-19T09:56:53Z	h7-drive-no-channel	sync	b4bc22f6	251d29d377c094b8	no content change since 1732ecba (git diff empty); working copy re-checked-out with CRLF (autocrlf) at 03:49:50, check passes	holds
+2026-12-19T09:56:54Z	h7-drive-name-rule	sync	b4bc22f6	bd6856abb35c4614	no content change since 1732ecba (git diff empty); working copy re-checked-out with CRLF (autocrlf) at 03:49:50, check passes	holds
+2026-12-19T09:57:02Z	r1-shell-branding	run	b4bc22f6	2604e8d4fb53c662	exit 0, 0.2 s	holds
+2026-12-19T09:57:02Z	r1-text-denylist	run	b4bc22f6	fe87e3cc00bf1dcd	exit 0, 5.5 s	holds
+2026-12-19T09:57:07Z	r2-loader	run	b4bc22f6	fcb107c5704d19a9	exit 0, 0.2 s	holds
+2026-12-19T09:57:08Z	r3-tokens	run	b4bc22f6	4f0c3955a01d4531	exit 0, 0.4 s	holds
+2026-12-19T09:57:08Z	r4-icons	run	b4bc22f6	cf5d578fa79bd022	exit 0, 0.2 s	holds
+2026-12-19T09:57:08Z	r5-fonts	run	b4bc22f6	03fb6b1f0a86b327	exit 0, 1.4 s	holds
+2026-12-19T09:57:10Z	s1-egress	run	b4bc22f6	46690b5dbe0d9e5f	exit 0, 1.9 s	holds
+2026-12-19T09:57:11Z	s1-no-enterprise	run	b4bc22f6	b538a84bf4d1ab59	exit 0, 0.7 s	holds
+2026-12-19T09:57:12Z	s1-no-giphy-key	run	b4bc22f6	167f0882f078176e	exit 0, 0.8 s	holds
+2026-12-19T09:57:13Z	s1-packaging	run	b4bc22f6	e37813a0e4a2dd3f	exit 0, 0.2 s	holds
+2026-12-19T09:57:13Z	s3-module-path	run	b4bc22f6	85951fd614336dca	exit 0, 3.8 s	holds
+2026-12-19T09:57:17Z	s6-independence-gate	run	b4bc22f6	006b6dd818a0fc52	exit 0, 15.8 s	holds
+2026-12-19T09:57:33Z	h7-drive-team-gate	run	b4bc22f6	f64668e699c6a2d9	exit 0, 0.2 s	holds
+2026-12-19T09:57:33Z	h7-drive-attachment-only	run	b4bc22f6	b4b76021ecee6850	exit 0, 0.2 s	holds
+2026-12-19T09:57:33Z	h7-drive-no-channel	run	b4bc22f6	251d29d377c094b8	exit 0, 0.2 s	holds
+2026-12-19T09:57:33Z	h7-drive-name-rule	run	b4bc22f6	bd6856abb35c4614	exit 0, 0.2 s	holds
+2026-12-19T09:57:33Z	h8-hr-team-gate	run	b4bc22f6	9570b77db80b79fe	exit 0, 0.2 s	holds
+2026-12-19T09:57:34Z	h8-admin-only	run	b4bc22f6	d607e7f20a91a42f	exit 0, 0.2 s	holds
+2026-12-19T09:57:34Z	h8-no-user-copy	run	b4bc22f6	427b27f9fa134a88	exit 0, 0.2 s	holds
+2026-12-19T09:57:34Z	h8-date-only	run	b4bc22f6	e8cd7fe6e020d489	exit 0, 0.2 s	holds
+2026-12-19T09:57:34Z	h8-name-collate-c	run	b4bc22f6	43a6ecc7141f2da3	exit 0, 0.2 s	holds
+2026-12-19T09:57:58Z	r1-shell-branding	run	b4bc22f6	2604e8d4fb53c662	exit 0, 0.2 s	holds
+2026-12-19T09:57:58Z	r1-text-denylist	run	b4bc22f6	fe87e3cc00bf1dcd	exit 0, 6 s	holds
+2026-12-19T09:58:04Z	r2-loader	run	b4bc22f6	fcb107c5704d19a9	exit 0, 0.2 s	holds
+2026-12-19T09:58:05Z	r3-tokens	run	b4bc22f6	4f0c3955a01d4531	exit 0, 0.5 s	holds
+2026-12-19T09:58:05Z	r4-icons	run	b4bc22f6	cf5d578fa79bd022	exit 0, 0.3 s	holds
+2026-12-19T09:58:05Z	r5-fonts	run	b4bc22f6	03fb6b1f0a86b327	exit 0, 2.3 s	holds
+2026-12-19T09:58:08Z	s1-egress	run	b4bc22f6	46690b5dbe0d9e5f	exit 0, 2.3 s	holds
+2026-12-19T09:58:10Z	s1-no-enterprise	run	b4bc22f6	b538a84bf4d1ab59	exit 0, 1 s	holds
+2026-12-19T09:58:11Z	s1-no-giphy-key	run	b4bc22f6	167f0882f078176e	exit 0, 1.1 s	holds
+2026-12-19T09:58:12Z	s1-packaging	run	b4bc22f6	e37813a0e4a2dd3f	exit 0, 0.2 s	holds
+2026-12-19T09:58:12Z	s3-module-path	run	b4bc22f6	85951fd614336dca	exit 0, 4.9 s	holds
+2026-12-19T09:58:17Z	s6-independence-gate	run	b4bc22f6	006b6dd818a0fc52	exit 0, 15.9 s	holds
+2026-12-19T09:58:33Z	h7-drive-team-gate	run	b4bc22f6	f64668e699c6a2d9	exit 0, 0.2 s	holds
+2026-12-19T09:58:33Z	h7-drive-attachment-only	run	b4bc22f6	b4b76021ecee6850	exit 0, 0.2 s	holds
+2026-12-19T09:58:33Z	h7-drive-no-channel	run	b4bc22f6	251d29d377c094b8	exit 0, 0.2 s	holds
+2026-12-19T09:58:34Z	h7-drive-name-rule	run	b4bc22f6	bd6856abb35c4614	exit 0, 0.2 s	holds
+2026-12-19T09:58:34Z	h8-hr-team-gate	run	b4bc22f6	9570b77db80b79fe	exit 0, 0.2 s	holds
+2026-12-19T09:58:34Z	h8-admin-only	run	b4bc22f6	d607e7f20a91a42f	exit 0, 0.2 s	holds
+2026-12-19T09:58:34Z	h8-no-user-copy	run	b4bc22f6	427b27f9fa134a88	exit 0, 0.2 s	holds
+2026-12-19T09:58:34Z	h8-date-only	run	b4bc22f6	e8cd7fe6e020d489	exit 0, 0.2 s	holds
+2026-12-19T09:58:35Z	h8-name-collate-c	run	b4bc22f6	43a6ecc7141f2da3	exit 0, 0.2 s	holds

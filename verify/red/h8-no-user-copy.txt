@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h8_no_user_copy.check.mjs
+# defect: workbench/server/store/migrations/000007_contacts_hr.up.sql:4 edit: wb_hr_profiles stores a copy of the user's email
+# exit: 1
+# digest: fa837adb7224b8e3
+FAIL  h8-no-user-copy. a planted defect made the check fail at workbench/server/store/migrations/000007_contacts_hr.up.sql:4: edit: wb_hr_profiles stores a copy of the user's email (exit 1)
+FAIL H8 no user copy
+  - wb_hr_profiles copies user field email

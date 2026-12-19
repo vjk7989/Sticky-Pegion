@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h8_name_collate_c.check.mjs
+# defect: workbench/server/store/contacts.go:120 edit: contact list sorts by the database's locale collation
+# exit: 1
+# digest: b84a2cfa3527f36d
+FAIL  h8-name-collate-c. a planted defect made the check fail at workbench/server/store/contacts.go:120: edit: contact list sorts by the database's locale collation (exit 1)
+FAIL H8 name COLLATE C
+  - workbench/server/store/contacts.go: listing does not sort lower(name) COLLATE "C"

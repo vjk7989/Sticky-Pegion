@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h8_date_only.check.mjs
+# defect: workbench/server/store/migrations/000007_contacts_hr.up.sql:9 edit: wb_time_off.end_date becomes a timestamp
+# exit: 1
+# digest: 87bda0633b4cbdc1
+FAIL  h8-date-only. a planted defect made the check fail at workbench/server/store/migrations/000007_contacts_hr.up.sql:9: edit: wb_time_off.end_date becomes a timestamp (exit 1)
+FAIL H8 date-only time off
+  - wb_time_off.end_date is not DATE NOT NULL
+  - wb_time_off has a timestamp column

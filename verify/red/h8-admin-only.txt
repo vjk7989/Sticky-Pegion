@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h8_admin_only.check.mjs
+# defect: workbench/server/api_departments.go:143 edit: any team member can delete a department
+# exit: 1
+# digest: 687fa05c9b447d31
+FAIL  h8-admin-only. a planted defect made the check fail at workbench/server/api_departments.go:143: edit: any team member can delete a department (exit 1)
+FAIL H8 admin-only paths
+  - handleDeleteDepartment has no admin check

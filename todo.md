@@ -303,7 +303,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H8.22 | Webapp: Org chart + Time off tabs (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
 | H8.23 | Codebase map (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
 | H8.R | Push ci/h8-contacts-hr + draft PR, CI green | `[x]` | PR #7 CI green |
-| H8.V100 | 100x H8 invariants | `[ ]` | phase end |
+| H8.V100 | 100x H8 invariants | `[x]` | 21/21 hold (5 H8 rows); r1-text-denylist hand-typed red is backlog |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

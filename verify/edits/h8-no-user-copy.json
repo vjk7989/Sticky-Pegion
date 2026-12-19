@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/store/migrations/000007_contacts_hr.up.sql","find":"title VARCHAR(128) NOT NULL DEFAULT '', department_id","replace":"title VARCHAR(128) NOT NULL DEFAULT '', email VARCHAR(254) NOT NULL DEFAULT '', department_id","why":"wb_hr_profiles stores a copy of the user's email"}
+]
