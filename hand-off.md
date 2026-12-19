@@ -1,7 +1,13 @@
 # hand-off
-_Last updated: 2026-12-19, Phase 3 H7 Drive closed. Read this, then `todo.md`, then the ADRs (latest is ADR-108)._
+_Last updated: 2026-12-19, Phase 3 H8 Contacts + HR closed (100x H8.V100 in progress). Read this, then `todo.md`, then the ADRs (latest is ADR-115)._
 
 ## State
+- **Phase 3 H8 Contacts + HR closed** (2026-12-19). Plan: `docs/plans/phase-3-h8-contacts.md`. ADRs 109-115. Branch `ci/h8-contacts-hr`, draft PR #7 (all CI green except the known docs-preview/deploy).
+  - `/contacts` is the seventh workbench product (after Inbox), with tabs People, Contacts, Departments, Org chart, Time off.
+  - Server: migration `000007_contacts_hr`; stores `store/departments.go`, `hr_profiles.go`, `contacts.go`, `time_off.go`; APIs `api_departments.go`, `api_people.go`, `api_contacts.go`, `api_time_off.go`; `permissions.go` `isTeamAdmin`.
+  - Webapp: `src/types.ts`, `src/client.ts` (listTeamUsers pages core users), `people_store.ts`, `contacts_store.ts`, `time_off_store.ts`, `components/hr_form_dialog.tsx`, the five tab components, `contacts_main.tsx`.
+  - People are core users (ADR-109). Permissions: self basics, admin rest (ADR-110, user's choice). Org chart is a view (ADR-111). Time off is date-only, no approvals (ADR-112).
+  - Guard tests a new product trips (update them in the same change): product count/order in index.test, index_edge, inbox_main(_edge), docs_main_edge, store_resync_edge; `sp.errorText` count in danger_text_edge (now 26/25); the toLocale* 24h scan; migration pins in store tests (now [1..7]); icon guard `webapp/channels/src/sp_icons/used_classes_mapped.test.ts`.
 - **Phase 3 H7 Drive closed** (2026-12-19). Plan: `docs/plans/phase-3-h7-drive.md`. ADRs 104-108.
   - Team folders and files in the workbench at `/drive` (sixth product, after Docs): breadcrumb, upload and drop, attachment-only download, rename, move dialog, delete (inline confirm).
   - Server: `workbench/server/api_drive.go`, `api_drive_files.go`; store `store/drive.go`, `store/drive_files.go`, migration `000006_drive`. Webapp: `src/client.ts` (Drive calls), `src/drive_store.ts`, `components/drive_main.tsx`, `components/drive_move_dialog.tsx`.
@@ -41,12 +47,15 @@ _Last updated: 2026-12-19, Phase 3 H7 Drive closed. Read this, then `todo.md`, t
 - **Branding tests stale since Stage 1 (fail on master too):** 4 RealRepo tests in `branding/tests/test_rebrand_text*.py` expect the old push strings (`admin.email.agreeHPNS`, `push-test.mattermost.com` example). Update their base to the Stage 1 text.
 - **en.json push wording (P4.6.x):** `server/i18n/en.json:16514` tells admins to use push.mattermost.com; `:16559,16564` call push-test.mattermost.com "the Sticky Pigeon test push proxy" (wrong fact).
 - **P4.6.2 / P4.6.3:** offline smoke test; desktop and mobile independence gates (both repos fail the gate today).
+- **drive_store stale error:** `drive_store` keeps an old error after a successful reload (the H8 stores were fixed to clear it; Drive predates H8).
+- **H8b follow-ups:** time-off approvals (deferred, ADR-112).
 - **H7b (Drive follow-ups):** previews (need a sanitised path, ADR-106), sharing, websocket updates, recursive delete, bytes cleanup / plugin DeleteFile (ADR-107).
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Phase 3 H8 Contacts + HR is next on the roadmap (`docs/plans/phase-3-huly.md`). Ask the user before starting if they want something else first.
-2. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
+1. H8.V100: one agent adds 100x rows `h8-hr-team-gate`, `h8-admin-only`, `h8-no-user-copy`, `h8-date-only`, `h8-name-collate-c` (ledger to 21/21). Then commit the ADRs, hand-off, todo and 100x rows on `ci/h8-contacts-hr`, fast-forward master, push, close PR #7.
+2. Next roadmap item: Phase 3 H9 CRM (`docs/plans/phase-3-huly.md`).
+3. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
 - **Go cache on G:** always `export GOCACHE=G:/gocache GOTMPDIR=G:/gotmp`; C: fills up (cleared twice with user approval).

@@ -801,3 +801,32 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 - Names are unique per parent, case-insensitively, through partial unique indexes on live rows. Folders and files are separate namespaces.
 - Folders nest at most 10 deep; a move that would exceed it or create a cycle is rejected.
 - Listings sort by `lower(name) COLLATE "C", id`, so the order is the same on every Postgres locale. CI's locale collation ignored punctuation and broke the first sort test.
+
+## ADR-109: H8 people reuse core users (2026-12-19)
+- The People directory lists the team's existing Mattermost users (core `/api/v4/users?in_team=`, paged, at most 25 pages). No user rows are copied into the workbench.
+- `wb_hr_profiles` holds only HR details keyed by (team_id, user_id): title, department, manager, phone, location, start date. A user with no row shows empty details.
+
+## ADR-110: H8 permissions: self basics, admin rest (2026-12-19)
+- User's choice. Any team member can edit their own title, phone and location.
+- Only team admins (`PermissionManageTeam`, `isTeamAdmin`) can change department, manager and start date, edit other people, and create, edit or delete departments.
+- Any team member can manage external contacts. Time off can be added, edited and deleted by its owner or a team admin.
+- The self-edit check compares against the stored profile, so a member cannot slip admin-only fields through an edit of their own row.
+
+## ADR-111: The H8 org chart is a view (2026-12-19)
+- The org chart is built in the web app from departments (parent and head) and HR profiles (`buildOrgTree`). Nothing extra is stored.
+- Departments nest at most 10 deep, with a cycle check; deleting a department with children is 409, and deleting one clears its members' department.
+
+## ADR-112: H8 time off is date-only with no approvals (2026-12-19)
+- Entries are inclusive ISO dates (`YYYY-MM-DD`), at most 366 days long; a list request spans at most 400 days. The web app computes months in UTC only, so no time zone shifts a day.
+- There is no approval flow (YAGNI; deferred).
+
+## ADR-113: H8 deletes are hard and clear references in the same transaction (2026-12-19)
+- Departments, contacts and time off are hard-deleted. Deleting a department clears profile and child references in the same transaction; deleting an organization contact clears its persons' link.
+- A contact's kind (person or organization) cannot change after creation. Emails are lowercased before validation and storage.
+
+## ADR-114: H8 is one /contacts product (2026-12-19)
+- Contacts is the seventh workbench product (after Inbox), one route with five tabs: People, Contacts, Departments, Org chart, Time off.
+- All tabs share one form dialog (`hr_form_dialog.tsx`) and one error banner, so the `sp.errorText` guard counts a single source.
+
+## ADR-115: H8 uses one migration, 000007 (2026-12-19)
+- `000007_contacts_hr` creates wb_departments, wb_hr_profiles, wb_contacts and wb_time_off together with their CHECK constraints. Names sort with `COLLATE "C"` as in ADR-108.

@@ -188,7 +188,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H5 | Documents (ADR-027..034) | `[x]` |  |
 | H6 | Calendar+Planner (plan §9, ADR-035..042) | `[x]` |  |
 | H7 | Drive (plan docs/plans/phase-3-h7-drive.md; sub-tasks in ### H7 below) | `[x]` | closed; V100 pending |
-| H8 | Contacts+HR (plan docs/plans/phase-3-h8-contacts.md; sub-tasks in ### H8 below) | `[.]` | H8a+H8b built; CI next |
+| H8 | Contacts+HR (plan docs/plans/phase-3-h8-contacts.md; sub-tasks in ### H8 below) | `[x]` | done (ADR-109..115); 100x H8.V100 next |
 | H9 | CRM | `[ ]` |  |
 | H10 | Recruiting | `[ ]` |  |
 | H11 | Inventory | `[ ]` |  |
@@ -276,7 +276,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H7.R | Push ci/h7-drive: Server CI (H7.0) + workbench-verify green | `[x]` | green on f994d7c7 after fix 1 (guard tests for 6th product, date-only column, migrations 6, C collation); run ids 50361509271 (H7.0 dispatch), 50378492732, 50378501765, 50378501665, 50378501794, 50378492547 |
 | H7.V100 | 100x Drive invariants | `[x]` | green: 16/16 hold; 4 Drive rows, mutations killed |
 
-### H8 Contacts + HR (plan docs/plans/phase-3-h8-contacts.md) `[.]`
+### H8 Contacts + HR (plan docs/plans/phase-3-h8-contacts.md) `[x]`
 | ID | Task | Status | Note |
 |---|---|---|---|
 | H8.1 | Store: migration 000007 + version pins | `[x]` | green: full suites local; edge tests by Opus writer |
@@ -302,7 +302,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H8.21 | Webapp: org_chart.tsx (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
 | H8.22 | Webapp: Org chart + Time off tabs (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
 | H8.23 | Codebase map (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
-| H8.R | Push ci/h8-contacts-hr + draft PR, CI green | `[ ]` | heavy |
+| H8.R | Push ci/h8-contacts-hr + draft PR, CI green | `[x]` | PR #7 CI green |
 | H8.V100 | 100x H8 invariants | `[ ]` | phase end |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
