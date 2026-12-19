@@ -497,3 +497,35 @@ export type ApplicationInput = {
 };
 
 export type ApplicationPatch = Partial<Pick<ApplicationInput, 'stage_id' | 'status'>>;
+
+export type ProductCategory = {
+    id: string;
+    team_id: string;
+    name: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type ProductVariant = {
+    id: string;
+    product_id: string;
+    name: string;
+    sku: string;
+    position: number;
+};
+
+export type Product = {
+    id: string;
+    team_id: string;
+    category_id: string;
+    name: string;
+    variants: ProductVariant[];
+    create_at: number;
+    update_at: number;
+};
+
+export type ProductInput = {
+    name: string;
+    category_id: string;
+    variants: Array<{id?: string; name: string; sku: string}>;
+};

@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Project, ProjectDetail, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -327,3 +327,19 @@ export const createTimeOff = (teamId: string, input: TimeOffInput) => request<Ti
 export const patchTimeOff = (id: string, patch: TimeOffPatch) => request<TimeOff>('PATCH', () => `/time-off/${pathSeg(id)}`, patch);
 
 export const deleteTimeOff = (id: string) => request<void>('DELETE', () => `/time-off/${pathSeg(id)}`);
+
+export const listProductCategories = (teamId: string) => request<ProductCategory[]>('GET', () => `/teams/${pathSeg(teamId)}/product-categories`);
+
+export const createProductCategory = (teamId: string, name: string) => request<ProductCategory>('POST', () => `/teams/${pathSeg(teamId)}/product-categories`, {name});
+
+export const renameProductCategory = (id: string, name: string) => request<ProductCategory>('PATCH', () => `/product-categories/${pathSeg(id)}`, {name});
+
+export const deleteProductCategory = (id: string) => request<void>('DELETE', () => `/product-categories/${pathSeg(id)}`);
+
+export const listProducts = (teamId: string) => request<Product[]>('GET', () => `/teams/${pathSeg(teamId)}/products`);
+
+export const createProduct = (teamId: string, input: ProductInput) => request<Product>('POST', () => `/teams/${pathSeg(teamId)}/products`, input);
+
+export const putProduct = (id: string, input: ProductInput) => request<Product>('PUT', () => `/products/${pathSeg(id)}`, input);
+
+export const deleteProduct = (id: string) => request<void>('DELETE', () => `/products/${pathSeg(id)}`);

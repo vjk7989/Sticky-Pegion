@@ -458,7 +458,7 @@ describe('product registration', () => {
         const {Plugin} = require('../index');
         const registerProduct = jest.fn();
         new Plugin().initialize({registerProduct});
-        expect(registerProduct.mock.calls.map((c) => c[0])).toEqual(['/tracker', '/docs', '/drive', '/calendar', '/planner', '/inbox', '/contacts', '/crm', '/recruiting']);
+        expect(registerProduct.mock.calls.map((c) => c[0])).toEqual(['/tracker', '/docs', '/drive', '/calendar', '/planner', '/inbox', '/contacts', '/crm', '/recruiting', '/inventory']);
         const docs = registerProduct.mock.calls[1];
         expect(docs[2]).toBe('Documents');
         expect(docs[3]).toBe('/docs');

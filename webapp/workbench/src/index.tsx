@@ -11,6 +11,7 @@ import CrmMain from './components/crm_main';
 import DocsMain from './components/docs_main';
 import DriveMain from './components/drive_main';
 import InboxMain from './components/inbox_main';
+import InventoryMain from './components/inventory_main';
 import PlannerMain from './components/planner_main';
 import RecruitingMain from './components/recruiting_main';
 import TrackerMain, {setHostStore} from './components/tracker_main';
@@ -45,6 +46,7 @@ const InboxIcon = () => <i className='icon icon-email-outline'/>;
 const ContactsIcon = () => <i className='icon icon-account-multiple-outline'/>;
 const CrmIcon = () => <i className='icon icon-chart-line'/>;
 const RecruitingIcon = () => <i className='icon icon-account-multiple-plus-outline'/>;
+const InventoryIcon = () => <i className='icon icon-archive-outline'/>;
 
 export class Plugin {
     initialize(registry: Registry, store?: HostStore) {
@@ -167,6 +169,20 @@ export class Plugin {
             'Recruiting', // switcherText
             '/recruiting', // switcherLinkURL
             RecruitingMain, // mainComponent
+            null, // headerCentreComponent
+            null, // headerRightComponent
+            true, // showTeamSidebar
+            false, // showAppBar
+            true, // wrapped
+            undefined, // publicComponent
+            true, // isTeamScoped
+        );
+        registry.registerProduct?.(
+            '/inventory', // baseURL
+            <InventoryIcon/>, // switcherIcon
+            'Inventory', // switcherText
+            '/inventory', // switcherLinkURL
+            InventoryMain, // mainComponent
             null, // headerCentreComponent
             null, // headerRightComponent
             true, // showTeamSidebar
