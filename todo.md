@@ -190,7 +190,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H7 | Drive (plan docs/plans/phase-3-h7-drive.md; sub-tasks in ### H7 below) | `[x]` | closed; V100 pending |
 | H8 | Contacts+HR (plan docs/plans/phase-3-h8-contacts.md; sub-tasks in ### H8 below) | `[x]` | done (ADR-109..115); 100x H8.V100 next |
 | H9 | CRM (plan docs/plans/phase-3-h9-crm.md; sub-tasks in ### H9 below) | `[x]` | PR #8 CI green; ADR-116..122 |
-| H10 | Recruiting (plan docs/plans/phase-3-h10-recruiting.md; sub-tasks in ### H10 below) | `[.]` | wave 1: Dev A H10.1, Dev D H10.6 |
+| H10 | Recruiting (plan docs/plans/phase-3-h10-recruiting.md; sub-tasks in ### H10 below) | `[x]` | PR #9 CI green; ADR-123..129 |
 | H11 | Inventory | `[ ]` |  |
 | H12 | Video office (Calls fork) | `[ ]` |  |
 | H13 | Integrations | `[ ]` |  |
@@ -324,7 +324,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H9.R | Push ci/h9-crm + draft PR, CI green | `[x]` | PR #8 CI green (22 pass; docs-preview/deploy known upstream-AWS failures) |
 | H9.V100 | 100x H9 invariants | `[x]` | 27/27 hold (6 H9 rows); r1-text-denylist hand-typed red is backlog |
 
-### H10 Recruiting (plan docs/plans/phase-3-h10-recruiting.md) `[.]`
+### H10 Recruiting (plan docs/plans/phase-3-h10-recruiting.md) `[x]`
 
 | ID | Task | Status | Note |
 |---|---|---|---|
@@ -341,7 +341,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H10.11 | Web: recruiting_main | `[x]` | full local gate green |
 | H10.12 | Web: /recruiting product 9th + pins | `[x]` | full local gate green |
 | H10.13 | Codebase map rows | `[x]` | full local gate green |
-| H10.R | Push ci/h10-recruiting + draft PR, CI green | `[.]` | pushed; draft PR CI running |
+| H10.R | Push ci/h10-recruiting + draft PR, CI green | `[x]` | PR #9 CI green (24 pass; docs-preview + deploy known upstream-creds fails) |
 | H10.V100 | 100x H10 invariants | `[ ]` | phase end |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)

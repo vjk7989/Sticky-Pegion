@@ -1,7 +1,11 @@
 # hand-off
-_Last updated: 2026-12-19, Phase 3 H9 CRM closed and on master. Read this, then `todo.md`, then the ADRs (latest is ADR-122)._
+_Last updated: 2026-12-19, Phase 3 H10 Recruiting closed and on master. Read this, then `todo.md`, then the ADRs (latest is ADR-129)._
 
 ## State
+- **Phase 3 H10 Recruiting closed** (2026-12-19). Plan: `docs/plans/phase-3-h10-recruiting.md`. ADRs 123-129. Branch `ci/h10-recruiting`, on master (PR #9 CI green).
+  - Candidates are H8 person contacts; deleting a person removes their applications. Each vacancy has its own stage list (1-20; user's choice). Any team member edits (user's choice). `/recruiting` is the 9th product (Pipeline board, Vacancies, Candidates). One migration, 000009; migration pins are now [1..9].
+  - Guard tests a new product trips: as in H9 below, plus index_crm_edge (bases list).
+  - Local DB collation is English_India.1252, so a missing `COLLATE "C"` often passes locally and fails only in CI. Edge sort tests need a title set that differs under C vs locale order (see vacancies_edge_test).
 - **Phase 3 H9 CRM closed** (2026-12-19). Plan: `docs/plans/phase-3-h9-crm.md`. ADRs 116-122. Branch `ci/h9-crm`, on master (PR #8 CI green; closed after the fast-forward).
   - `/crm` is the eighth workbench product (after Contacts), with tabs Leads (drag-and-drop board), Customers, Funnels.
   - Server: migration `000008_crm`; stores `store/funnels.go`, `store/leads.go`; APIs `api_funnels.go`, `api_leads.go`. `store/contacts.go` DeleteContact clears `wb_leads.customer_id` in the same transaction.
@@ -59,7 +63,7 @@ _Last updated: 2026-12-19, Phase 3 H9 CRM closed and on master. Read this, then 
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Next roadmap item: Phase 3 H10 Recruiting (`docs/plans/phase-3-huly.md`). Check the 100x ledger first (H9.V100 adds the h9 rows; target 27/27).
+1. Next roadmap item: Phase 3 H11 Inventory (`docs/plans/phase-3-huly.md`). Check the 100x ledger first (H10.V100 adds the h10 rows; target 34/34).
 2. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)

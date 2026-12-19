@@ -857,3 +857,28 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-122: H9 uses one migration, 000008 (2026-12-19)
 - `000008_crm` creates wb_funnels, wb_funnel_stages and wb_leads with their CHECK constraints. Names sort with `COLLATE "C"` as in ADR-108.
+
+## ADR-123: H10 candidates are H8 person contacts (2026-12-19)
+- Recruiting candidates are `wb_contacts` rows of kind person. There is no candidate table.
+- An application's candidate must be a same-team person contact, checked under `FOR SHARE`. Deleting a person deletes its applications in the same transaction (the organization branch of `DeleteContact` is unchanged).
+
+## ADR-124: Each H10 vacancy owns its ordered stage list (2026-12-19)
+- User's choice. Stages live in `wb_vacancy_stages` and are replaced as one ordered list through `PUT /vacancies/{id}`, with the ADR-117 rules (1-20 stages, names 1-64 characters, unique ignoring case, 409 when a removed stage has applications).
+- H9 funnels were not reused, to keep recruiting pipelines out of the CRM Funnels tab and out of CRM code. The cost is about 90 lines of stage logic copied from `PutFunnel`. A new vacancy starts with Applied, Screening, Interview and Offer (client-side default).
+
+## ADR-125: H10 vacancy and application model (2026-12-19)
+- A vacancy has title, department (H8, cleared when the department is deleted, same transaction), hiring manager (a team member) and status (open or closed). A vacancy with applications cannot be deleted (409).
+- One application per candidate per vacancy (unique index; duplicate is 409). Status (active, hired, rejected) is independent of stage. The vacancy and candidate cannot change after creation. The stage row is locked `FOR SHARE` while an application moves into it. Hard deletes. Interviews are out of scope.
+
+## ADR-126: Any team member edits H10 recruiting data (2026-12-19)
+- User's choice. Vacancies, stages, applications and candidates are gated by team membership only, as in ADR-119. There is no admin check.
+
+## ADR-127: The H10 pipeline board copies the H9 leads board (2026-12-19)
+- One column per stage of the selected vacancy; dragging moves an application optimistically with rollback (ADR-120). Edit and delete use the shared form dialog's `extraActions` slot, and deletes have a pending guard against double clicks.
+- The vacancy dialog copies the H9 funnel stage editor.
+
+## ADR-128: H10 is one /recruiting product (2026-12-19)
+- Recruiting is the ninth workbench product (after CRM), with tabs Pipeline, Vacancies and Candidates. It reuses `ErrorBanner`, so the `sp.errorText` guard count stays 26/25.
+
+## ADR-129: H10 uses one migration, 000009 (2026-12-19)
+- `000009_recruiting` creates wb_vacancies, wb_vacancy_stages and wb_applications with their CHECK constraints and the unique (vacancy_id, candidate_id) index. Vacancy titles sort with `lower(title) COLLATE "C", id` (ADR-108).
