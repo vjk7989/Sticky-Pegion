@@ -111,7 +111,7 @@ describe('workbench plugin entry: initialize', () => {
         const registerProduct = jest.fn();
         const args = initializeWith(registerProduct);
 
-        expect(registerProduct).toHaveBeenCalledTimes(8);
+        expect(registerProduct).toHaveBeenCalledTimes(9);
         expect(args.baseURL).toBe('/tracker');
         expect(args.switcherText).toBe('Tracker');
         expect(args.switcherLinkURL).toBe('/tracker');
@@ -131,7 +131,7 @@ describe('workbench plugin entry: initialize', () => {
 
         (plugin.initialize as (...a: unknown[]) => void).call(plugin, {registerProduct}, store);
 
-        expect(registerProduct).toHaveBeenCalledTimes(8);
+        expect(registerProduct).toHaveBeenCalledTimes(9);
         expect(store.getState).not.toHaveBeenCalled();
         expect(store.dispatch).not.toHaveBeenCalled();
     });
@@ -216,8 +216,8 @@ describe('workbench plugin entry: initialize', () => {
         plugin.initialize({registerProduct});
         plugin.initialize({registerProduct});
 
-        expect(registerProduct).toHaveBeenCalledTimes(16);
-        expect(registerProduct.mock.calls[8]).toEqual(registerProduct.mock.calls[0].map((a: unknown, i: number) => (i === 1 ? expect.anything() : a)));
+        expect(registerProduct).toHaveBeenCalledTimes(18);
+        expect(registerProduct.mock.calls[9]).toEqual(registerProduct.mock.calls[0].map((a: unknown, i: number) => (i === 1 ? expect.anything() : a)));
     });
 });
 
@@ -298,6 +298,6 @@ describe('workbench plugin entry: uninitialize', () => {
         plugin.initialize({registerProduct});
         plugin.uninitialize();
 
-        expect(registerProduct).toHaveBeenCalledTimes(8);
+        expect(registerProduct).toHaveBeenCalledTimes(9);
     });
 });

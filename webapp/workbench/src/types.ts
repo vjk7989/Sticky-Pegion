@@ -444,3 +444,56 @@ export type LeadInput = {
 };
 
 export type LeadPatch = Partial<Pick<LeadInput, 'title' | 'stage_id' | 'customer_id' | 'owner_id' | 'status'>>;
+
+export type VacancyStage = {
+    id: string;
+    vacancy_id: string;
+    name: string;
+    position: number;
+};
+
+export type VacancyStatus = 'open' | 'closed';
+
+export type Vacancy = {
+    id: string;
+    team_id: string;
+    title: string;
+    department_id: string;
+    hiring_manager_id: string;
+    status: VacancyStatus;
+    stages: VacancyStage[];
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type VacancyInput = {
+    title: string;
+    department_id: string;
+    hiring_manager_id: string;
+    status: VacancyStatus;
+    stages: Array<{id?: string; name: string}>;
+};
+
+export type ApplicationStatus = 'active' | 'hired' | 'rejected';
+
+export type Application = {
+    id: string;
+    team_id: string;
+    vacancy_id: string;
+    stage_id: string;
+    candidate_id: string;
+    status: ApplicationStatus;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type ApplicationInput = {
+    vacancy_id: string;
+    candidate_id: string;
+    stage_id: string;
+    status: ApplicationStatus;
+};
+
+export type ApplicationPatch = Partial<Pick<ApplicationInput, 'stage_id' | 'status'>>;

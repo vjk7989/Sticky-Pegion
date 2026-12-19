@@ -41,14 +41,14 @@ function initialize() {
 }
 
 describe('H9.12 edge: /crm registration', () => {
-    test('registered 8th (index 7), exactly once, right after /contacts and last', () => {
+    test('registered 8th (index 7), exactly once, right after /contacts', () => {
         const {registerProduct} = initialize();
-        expect(registerProduct).toHaveBeenCalledTimes(8);
+        expect(registerProduct).toHaveBeenCalledTimes(9);
         const bases = registerProduct.mock.calls.map((c) => c[0]);
         expect(bases.indexOf('/crm')).toBe(7);
         expect(bases.filter((b) => b === '/crm').length).toBe(1);
         expect(bases[6]).toBe('/contacts');
-        expect(bases[bases.length - 1]).toBe('/crm');
+        expect(bases[8]).toBe('/recruiting');
     });
 
     test('label, link and component are CRM, /crm and CrmMain', () => {

@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Project, ProjectDetail, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Project, ProjectDetail, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -303,6 +303,22 @@ export const createLead = (teamId: string, input: LeadInput) => request<Lead>('P
 export const patchLead = (id: string, patch: LeadPatch) => request<Lead>('PATCH', () => `/leads/${pathSeg(id)}`, patch);
 
 export const deleteLead = (id: string) => request<void>('DELETE', () => `/leads/${pathSeg(id)}`);
+
+export const listVacancies = (teamId: string) => request<Vacancy[]>('GET', () => `/teams/${pathSeg(teamId)}/vacancies`);
+
+export const createVacancy = (teamId: string, input: VacancyInput) => request<Vacancy>('POST', () => `/teams/${pathSeg(teamId)}/vacancies`, input);
+
+export const putVacancy = (id: string, input: VacancyInput) => request<Vacancy>('PUT', () => `/vacancies/${pathSeg(id)}`, input);
+
+export const deleteVacancy = (id: string) => request<void>('DELETE', () => `/vacancies/${pathSeg(id)}`);
+
+export const listApplications = (teamId: string) => request<Application[]>('GET', () => `/teams/${pathSeg(teamId)}/applications`);
+
+export const createApplication = (teamId: string, input: ApplicationInput) => request<Application>('POST', () => `/teams/${pathSeg(teamId)}/applications`, input);
+
+export const patchApplication = (id: string, patch: ApplicationPatch) => request<Application>('PATCH', () => `/applications/${pathSeg(id)}`, patch);
+
+export const deleteApplication = (id: string) => request<void>('DELETE', () => `/applications/${pathSeg(id)}`);
 
 export const listTimeOff = (teamId: string, from: string, to: string) => request<TimeOff[]>('GET', () => `/teams/${pathSeg(teamId)}/time-off${query({from, to})}`);
 
