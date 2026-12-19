@@ -45,6 +45,15 @@ class IndependenceTest(unittest.TestCase):
         self.assertIn('server/a.go:1: [egress]', out)
         self.assertIn('FAILED (1 hits, 0 unused)', out)
 
+    def test_calls_stun_host_flagged_unrelated_host_not(self):
+        self.put('server/a.go', 'x := "stun:stun.global.calls.mattermost.com:3478"\n')
+        rc, out = self.run_cli()
+        self.assertEqual(rc, 1)
+        self.assertIn('server/a.go:1: [egress]', out)
+        self.put('server/a.go', 'x := "stun:stun.example.org:3478"\n')
+        rc, out = self.run_cli()
+        self.assertEqual(rc, 0, out)
+
     def test_plant_npm_git_dep(self):
         self.put('package.json', '{\n "dependencies": {\n  "marked": "github:mattermost/marked#abc"\n }\n}\n')
         rc, out = self.run_cli()

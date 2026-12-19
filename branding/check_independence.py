@@ -26,6 +26,7 @@ RULES = {
         r'|customers\.mattermost\.com|portal\.[a-z.-]*cloud\.mattermost\.com'
         r'|community\.mattermost\.com/api|api\.github\.com/repos/mattermost/'
         r'|raw\.githubusercontent\.com/mattermost/|mattermost-cloud-preview-assets'
+        r'|calls\.mattermost\.com'
         r'|matterlytics', re.I),
     'npm-git-dep': re.compile(
         r'^\s*"(?!(?:url|repository|homepage|bugs)")[^"]+"\s*:\s*"'

@@ -368,23 +368,23 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | ID | Task | Status | Note |
 |---|---|---|---|
 | H12.0 | Spike: Calls plugin (v1.12.7 chosen) | `[x]` | spike note §8 verified; fork repo public |
-| H12.1 | Store: migration 000011 rooms + pins | `[.]` | Dev A executing |
-| H12.2 | Store: rooms.go | `[ ]` |  |
-| H12.3 | API: rooms (channel create + rollback, rooms_changed) | `[ ]` |  |
-| H12.4 | Web: types + client | `[.]` | Dev D executing |
-| H12.5 | Web: rooms_store | `[ ]` |  |
-| H12.6 | UI: room_map | `[ ]` |  |
-| H12.7 | UI: office_main | `[ ]` |  |
-| H12.8 | index.tsx /office 11th + pins | `[ ]` |  |
-| H12.9 | Calls presence + Join | `[ ]` |  |
-| H12.10 | Independence: calls.mattermost.com term | `[ ]` |  |
-| H12.11 | Codebase map | `[ ]` |  |
+| H12.1 | Store: migration 000011 rooms + pins | `[x]` | gate green |
+| H12.2 | Store: rooms.go | `[x]` | gate green |
+| H12.3 | API: rooms (channel create + rollback, rooms_changed) | `[x]` | gate green |
+| H12.4 | Web: types + client | `[x]` | gate green |
+| H12.5 | Web: rooms_store | `[x]` | gate green |
+| H12.6 | UI: room_map | `[x]` | gate green |
+| H12.7 | UI: office_main | `[x]` | gate green |
+| H12.8 | index.tsx /office 11th + pins | `[x]` | gate green |
+| H12.9 | Calls presence + Join | `[x]` | gate green |
+| H12.10 | Independence: calls.mattermost.com term | `[x]` | gate green |
+| H12.11 | Codebase map | `[x]` | gate green |
 | H12.C1 | New public repo vjk7989/Sticky-Pegion-Calls from v1.12.7 | `[ ]` |  |
 | H12.C2 | Fork: licence checker replaced, enterprise removed | `[ ]` |  |
 | H12.C3 | Fork: ICE default empty, links blanked, calls-common pinned, checker | `[ ]` |  |
 | H12.C4 | Fork: Linux build workflow | `[ ]` |  |
 | H12.C5 | Smoke: 3-user call from the map | `[ ]` |  |
-| H12.R | Push ci/h12-office + draft PR, CI green | `[ ]` |  |
+| H12.R | Push ci/h12-office + draft PR, CI green | `[.]` | local gate green; push next |
 | H12.V100 | 100x H12 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
