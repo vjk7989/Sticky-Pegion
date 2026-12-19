@@ -36,6 +36,8 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_departments.go` | Department routes (`/teams/{id}/departments`, `/departments/{id}`): member read, team-admin write; parent cycle and depth checks |
 | `api_contacts.go` | External contact routes (`/teams/{id}/contacts`, `/contacts/{id}`): any team member reads and writes |
 | `api_time_off.go` | Time-off routes (`/teams/{id}/time-off?from=&to=`, `/time-off/{id}`): member read, owner or admin write |
+| `api_funnels.go` | Funnel routes (`/teams/{id}/funnels`, `/funnels/{id}`): any team member reads and writes; PUT replaces the stage list |
+| `api_leads.go` | Lead routes (`/teams/{id}/leads`, `/leads/{id}`): any team member reads and writes; owner must be a team member |
 | `hooks.go` | Post hooks: `@mention` parsing (`parseMentions`), issue-key refs from posts (ADR-023) |
 | `docs_notify.go` | Doc saves and comments: issue refs into `wb_refs`, new `@mentions` into the inbox (ADR-032/033) |
 | `websocket.go` | `wirePayload`, `publishToTeam`, `publishToUser` |
@@ -56,10 +58,13 @@ Store (`workbench/server/store`):
 | `drive_files.go` | Drive files and soft delete |
 | `migrations/000006_drive.up.sql` | `wb_drive_folders`, `wb_drive_files` |
 | `migrations/000007_contacts_hr.up.sql` | `wb_departments`, `wb_hr_profiles`, `wb_contacts`, `wb_time_off` |
+| `migrations/000008_crm.up.sql` | `wb_funnels`, `wb_funnel_stages`, `wb_leads` |
 | `departments.go` | Department tree store: unique names, parent cycle and depth guard, head user |
 | `hr_profiles.go` | HR fields per user and team (not identity); full-replace put |
-| `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people |
+| `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people and clears `wb_leads.customer_id` |
 | `time_off.go` | Date-only time-off entries: range list, at most 366 days, overlaps allowed |
+| `funnels.go` | Funnels with ordered stages: `PutFunnel` replaces the stage list in one tx, a stage or funnel that has leads cannot be removed (409), unique name per team |
+| `leads.go` | Leads: funnel fixed at create, stage must belong to the funnel, customer empty or an organization of the team, refs share-locked in tx |
 | `doc_text.go` | ProseMirror validation and text extraction (`ExtractDoc`: text, ref_text, linked doc ids) |
 | `doc_comments.go`, `doc_search.go` | Comments, stars, doc backlinks; doc search |
 
@@ -67,7 +72,7 @@ Migrations are append-only: never edit a committed `00000N` file; add the next n
 
 ## Webapp (`webapp/workbench/src`)
 
-`index.tsx` registers seven products (Tracker `/tracker`, Documents `/docs`, Drive `/drive`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Contacts `/contacts`) and
+`index.tsx` registers eight products (Tracker `/tracker`, Documents `/docs`, Drive `/drive`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Contacts `/contacts`, CRM `/crm`) and
 the websocket handlers, and reloads stores on reconnect.
 
 | File | Role |
@@ -81,6 +86,7 @@ the websocket handlers, and reloads stores on reconnect.
 | `drive_store.ts` | Drive state: current folder, listing, sequential uploads, stale-response guard; Drive types and calls live in `types.ts` and `client.ts` |
 | `people_store.ts` | People state: team users, HR profiles, departments, `canAdmin`; stale-response guard, mutate-then-reload |
 | `contacts_store.ts` | External contacts state with the same load and mutate pattern |
+| `crm_store.ts` | Funnels and leads state: stale-team guard, optimistic `moveLead` with rollback; pure `leadColumns`, `leadsForCustomer` |
 | `time_off_store.ts` | Time-off state for the loaded month range; `monthRange`, `inclusiveDays` |
 | `calendar_layout.ts`, `tz.ts` | Pure layout (week days, month grid, day segments, overlap columns, snap, month chips) and zone math on native `Intl` |
 | `event_form.ts` | Event dialog model: RRULE build/parse (ADR-038 subset), form state, validation, edit diff |
@@ -92,11 +98,15 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/calendar_main.tsx` | Calendar product: toolbar, calendar list, day/week/month, `?event=&at=` deep link, event create/edit/delete wiring |
 | `components/drive_main.tsx`, `drive_move_dialog.tsx` | Drive product: breadcrumb, folder/file table, upload and drop, rename, inline delete confirm; move dialog |
 | `components/contacts_main.tsx` | Contacts product (`/contacts`): People, Contacts, Departments, Org chart and Time off tabs; loads people data |
-| `components/hr_form_dialog.tsx` | Shared `FormDialog` and `ErrorBanner` for the HR and contacts tabs |
+| `components/hr_form_dialog.tsx` | Shared `FormDialog` and `ErrorBanner` for the HR and contacts tabs; optional `extraActions` prop for a dialog-footer button |
 | `components/people_tab.tsx`, `departments_tab.tsx` | People table with profile edit (self basics, admin rest); department tree CRUD for admins |
 | `components/external_contacts_tab.tsx` | External contacts: kind filter, search, create, edit, inline delete confirm |
 | `components/org_chart.tsx` | Nested department cards with head and members |
 | `components/time_off_tab.tsx` | Month list of time off, add, owner-or-admin edit and delete |
+| `components/crm_main.tsx` | CRM product (`/crm`): Leads, Customers and Funnels tabs; loads CRM and contacts data |
+| `components/leads_board.tsx` | Leads board: funnel and status filter, stage columns, drag or dialog Stage select to move, lead dialog with inline delete confirm |
+| `components/funnels_tab.tsx` | Funnel CRUD: ordered stage list editor (add, rename, reorder, remove); delete blocked while leads exist |
+| `components/customers_tab.tsx` | Customers (organization contacts) with their leads; search by name or email; "New customer" creates an organization contact through the shared form dialog |
 | `components/planner_main.tsx` | Planner product: assigned-issue backlog, one-day time grid, drop or "Schedule" an issue as a 30-minute private block |
 | `components/time_grid.tsx`, `month_grid.tsx`, `event_dialog.tsx` | Day/week time grid (pointer create, move, resize), month grid, event dialog |
 

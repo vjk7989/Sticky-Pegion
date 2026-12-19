@@ -189,7 +189,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H6 | Calendar+Planner (plan §9, ADR-035..042) | `[x]` |  |
 | H7 | Drive (plan docs/plans/phase-3-h7-drive.md; sub-tasks in ### H7 below) | `[x]` | closed; V100 pending |
 | H8 | Contacts+HR (plan docs/plans/phase-3-h8-contacts.md; sub-tasks in ### H8 below) | `[x]` | done (ADR-109..115); 100x H8.V100 next |
-| H9 | CRM (plan docs/plans/phase-3-h9-crm.md; sub-tasks in ### H9 below) | `[.]` | wave 1: Dev A H9.1-2, Dev D H9.6 |
+| H9 | CRM (plan docs/plans/phase-3-h9-crm.md; sub-tasks in ### H9 below) | `[.]` | all built + edge tests green; Haiku full local gate running |
 | H10 | Recruiting | `[ ]` |  |
 | H11 | Inventory | `[ ]` |  |
 | H12 | Video office (Calls fork) | `[ ]` |  |
@@ -308,20 +308,20 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 ### H9 CRM (plan docs/plans/phase-3-h9-crm.md) `[.]`
 | ID | Task | Status | Note |
 |---|---|---|---|
-| H9.1 | Store: migration 000008 + version pins | `[.]` | Dev A executing |
-| H9.2 | Store: funnels.go | `[ ]` | Dev A |
-| H9.3 | Store: leads.go + DeleteContact clears leads | `[ ]` | Dev A |
-| H9.4 | API: funnels + routes/plugin wiring | `[ ]` | Dev C |
-| H9.5 | API: leads | `[ ]` | Dev C |
-| H9.6 | Webapp: types + client | `[.]` | Dev D executing |
-| H9.7 | Webapp: crm_store.ts | `[ ]` | Dev D |
-| H9.8 | Webapp: leads_board.tsx | `[ ]` | Dev B |
-| H9.9 | Webapp: funnels_tab.tsx | `[ ]` | Dev C |
-| H9.10 | Webapp: customers_tab.tsx | `[ ]` | Dev B |
-| H9.11 | Webapp: crm_main.tsx | `[ ]` | Dev D |
-| H9.12 | Webapp: /crm product + guard pins | `[ ]` | Dev D |
-| H9.13 | Codebase map rows | `[ ]` | Dev A |
-| H9.R | Push ci/h9-crm + draft PR, CI green | `[ ]` | heavy |
+| H9.1 | Store: migration 000008 + version pins | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.2 | Store: funnels.go | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.3 | Store: leads.go + DeleteContact clears leads | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.4 | API: funnels + routes/plugin wiring | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.5 | API: leads | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.6 | Webapp: types + client | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.7 | Webapp: crm_store.ts | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.8 | Webapp: leads_board.tsx | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.9 | Webapp: funnels_tab.tsx | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.10 | Webapp: customers_tab.tsx | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.11 | Webapp: crm_main.tsx | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.12 | Webapp: /crm product + guard pins | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.13 | Codebase map rows | `[x]` | green: full suites local; edge tests by Opus writer |
+| H9.R | Push ci/h9-crm + draft PR, CI green | `[.]` | pushed; draft PR CI running |
 | H9.V100 | 100x H9 invariants | `[ ]` | phase end |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
