@@ -361,13 +361,13 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H11.11 | index.tsx /inventory 10th + pins | `[x]` | gate green |
 | H11.12 | Codebase map | `[x]` | gate green |
 | H11.R | Push ci/h11-inventory + draft PR, CI green | `[x]` | PR #10 CI green (23 pass; docs-preview + deploy known upstream-creds fails) |
-| H11.V100 | 100x H11 invariants | `[ ]` |  |
+| H11.V100 | 100x H11 invariants | `[x]` | 100x 41/41 holding (7 h11 rows, real reds) |
 
 ### H12 Virtual office (plan docs/plans/phase-3-h12-office.md) `[.]`
 
 | ID | Task | Status | Note |
 |---|---|---|---|
-| H12.0 | Spike: Calls plugin (v1.12.7 chosen) | `[.]` | spike note in plan §8; awaiting runner sign-off |
+| H12.0 | Spike: Calls plugin (v1.12.7 chosen) | `[x]` | spike note §8 verified; fork repo public |
 | H12.1 | Store: migration 000011 rooms + pins | `[.]` | Dev A executing |
 | H12.2 | Store: rooms.go | `[ ]` |  |
 | H12.3 | API: rooms (channel create + rollback, rooms_changed) | `[ ]` |  |

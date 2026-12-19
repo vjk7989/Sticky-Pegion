@@ -1,0 +1,5 @@
+[
+{"file":"workbench/server/store/products.go","find":"\tif _, err = tx.ExecContext(ctx, `DELETE FROM wb_product_variants WHERE product_id = $1`, id); err != nil {\n\t\treturn retryable(err)\n\t}\n","replace":"","why":"DeleteProduct leaves the product's variants behind"},
+{"file":"workbench/server/store/products.go","find":"if !current[v.ID] || kept[v.ID] {","replace":"if kept[v.ID] {","why":"PutProduct accepts a variant id from another product and rewrites that variant"},
+{"file":"workbench/server/store/products.go","find":"tx.ExecContext(ctx, `DELETE FROM wb_product_variants WHERE product_id = $1`, id)","replace":"s.db.ExecContext(ctx, `DELETE FROM wb_product_variants WHERE product_id = $1`, id)","why":"the variant delete runs outside the product delete transaction"}
+]

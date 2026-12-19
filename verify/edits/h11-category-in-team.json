@@ -1,0 +1,5 @@
+[
+{"file":"workbench/server/store/products.go","find":"WHERE id = $1 AND team_id = $2 FOR SHARE`, categoryID, teamID)","replace":"WHERE id = $1 FOR SHARE`, categoryID)","why":"the category lock no longer checks the product's team, so a product can use another team's category"},
+{"file":"workbench/server/store/products.go","find":"\tif err = lockProductCategory(ctx, tx, p.TeamID, in.CategoryID); err != nil {\n\t\treturn nil, err\n\t}\n","replace":"","why":"PutProduct no longer checks the new category belongs to the product's team"},
+{"file":"workbench/server/store/products.go","find":"AND team_id = $2 FOR SHARE`","replace":"AND team_id = $2`","why":"the category check drops FOR SHARE, so a concurrent delete can orphan the product"}
+]

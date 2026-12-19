@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h11_variants_with_product.check.mjs
+# defect: workbench/server/store/products.go:289 edit: DeleteProduct leaves the product's variants behind
+# exit: 1
+# digest: 5dda37283cea585f
+FAIL  h11-variants-with-product. a planted defect made the check fail at workbench/server/store/products.go:289: edit: DeleteProduct leaves the product's variants behind (exit 1)
+FAIL H11 variants with product
+  - DeleteProduct does not delete the product's variants on the transaction

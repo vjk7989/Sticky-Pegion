@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h11_sku_unique.check.mjs
+# defect: workbench/server/store/migrations/000010_inventory.up.sql:8 edit: the sku index is no longer unique, so two variants in a team can share a sku
+# exit: 1
+# digest: f483d6a9af802894
+FAIL  h11-sku-unique. a planted defect made the check fail at workbench/server/store/migrations/000010_inventory.up.sql:8: edit: the sku index is no longer unique, so two variants in a team can share a sku (exit 1)
+FAIL H11 sku unique
+  - 000010: no partial unique (team_id, lower(sku)) WHERE sku <> '' index on wb_product_variants

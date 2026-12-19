@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h11_category_in_team.check.mjs
+# defect: workbench/server/store/products.go:93 edit: the category lock no longer checks the product's team, so a product can use another team's category
+# exit: 1
+# digest: e285f1fd7ea3dca3
+FAIL  h11-category-in-team. a planted defect made the check fail at workbench/server/store/products.go:93: edit: the category lock no longer checks the product's team, so a product can use another team's category (exit 1)
+FAIL H11 category in team
+  - lockProductCategory does not match the category by id and team_id under FOR SHARE

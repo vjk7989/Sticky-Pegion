@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/product_categories.go","find":"WHERE id = $1 FOR UPDATE`, id).Scan(&team)","replace":"WHERE id = $1`, id).Scan(&team)","why":"DeleteCategory no longer locks the category, so a concurrent product create can slip in"},
+{"file":"workbench/server/store/product_categories.go","find":"\t\treturn fmt.Errorf(\"%w: category has products\", ErrConflict)\n","replace":"\t\t_ = one\n","why":"DeleteCategory deletes a category that still has products"}
+]

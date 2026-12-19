@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h11_team_gate.check.mjs
+# defect: workbench/server/api_products.go:46 edit: productAccess loads the product but no longer checks team membership
+# exit: 1
+# digest: fdc8888eb44b99a3
+FAIL  h11-team-gate. a planted defect made the check fail at workbench/server/api_products.go:46: edit: productAccess loads the product but no longer checks team membership (exit 1)
+FAIL H11 inventory team gate
+  - productAccess does not call teamAccess on the loaded row's team

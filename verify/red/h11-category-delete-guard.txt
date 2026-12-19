@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h11_category_delete_guard.check.mjs
+# defect: workbench/server/store/product_categories.go:100 edit: DeleteCategory no longer locks the category, so a concurrent product create can slip in
+# exit: 1
+# digest: 02662cf8d90dbac5
+FAIL  h11-category-delete-guard. a planted defect made the check fail at workbench/server/store/product_categories.go:100: edit: DeleteCategory no longer locks the category, so a concurrent product create can slip in (exit 1)
+FAIL H11 category delete guard
+  - DeleteCategory does not lock the category FOR UPDATE on the transaction

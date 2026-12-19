@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/migrations/000010_inventory.up.sql","find":"sku VARCHAR(64) NOT NULL DEFAULT '', position","replace":"sku VARCHAR(64) NOT NULL DEFAULT '', quantity INTEGER NOT NULL DEFAULT 0, position","why":"variants get a stock quantity column, against ADR-135"},
+{"file":"workbench/server/store/migrations/000010_inventory.up.sql","find":"CREATE INDEX wb_products_team ON wb_products (team_id);","replace":"CREATE INDEX wb_products_team ON wb_products (team_id);\nCREATE TABLE wb_stock_movements (id VARCHAR(26) PRIMARY KEY, variant_id VARCHAR(26) NOT NULL);","why":"a stock movement table appears, against ADR-135"}
+]

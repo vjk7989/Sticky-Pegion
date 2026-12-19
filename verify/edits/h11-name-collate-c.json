@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/product_categories.go","find":"ORDER BY lower(name) COLLATE \"C\", id","replace":"ORDER BY lower(name), id","why":"the category listing sorts by the database locale"},
+{"file":"workbench/server/store/products.go","find":"ORDER BY lower(name) COLLATE \"C\", id","replace":"ORDER BY lower(name)","why":"the product listing sorts by the database locale with no id tiebreak"}
+]

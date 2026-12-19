@@ -532,3 +532,120 @@ ts	id	event	commit	hash	note	result
 2026-12-19T15:49:37Z	h10-one-application-per-candidate	run	db53f025	7b70c2869c3c7bb4	exit 0, 0.2 s	holds
 2026-12-19T15:49:37Z	h10-name-collate-c	run	db53f025	00dff7773af96b60	exit 0, 0.1 s	holds
 2026-12-19T15:49:37Z	h10-no-interviews	run	db53f025	dd0d8ebd277fab4e	exit 0, 0.2 s	holds
+2026-12-19T17:52:12Z	h11-team-gate	add	e8ebf3cc	21b74137b6ec8c65	Every product category and product handler checks the caller's team membership (directly or through categoryAccess/productAccess) before touching data, and none requires a team admin (H11, ADR-132)	unchecked
+2026-12-19T17:52:13Z	h11-category-in-team	add	e8ebf3cc	1a53ee5ca5820559	A product's category must belong to the product's team: lockProductCategory matches id and team_id under FOR SHARE, and CreateProduct and PutProduct call it before writing (H11, ADR-130)	unchecked
+2026-12-19T17:52:13Z	h11-category-delete-guard	add	e8ebf3cc	e9b370e159c62c74	Deleting a category locks it FOR UPDATE and returns a conflict, before the delete, when a product references it (H11, ADR-133)	unchecked
+2026-12-19T17:52:14Z	h11-variants-with-product	add	e8ebf3cc	1a53ee5ca5820559	Deleting a product deletes its variants in the same transaction first, and replacing a product rejects a variant id that is not one of its current variants before any write (H11, ADR-130, ADR-133)	unchecked
+2026-12-19T17:52:14Z	h11-sku-unique	add	e8ebf3cc	ed72983c99d39ab6	SKUs are optional and unique per team ignoring case: a partial unique (team_id, lower(sku)) WHERE sku <> '' index, variant writes map 23505 to ErrConflict, and PutProduct clears the product's SKUs before re-setting them (H11, ADR-131)	unchecked
+2026-12-19T17:52:15Z	h11-name-collate-c	add	e8ebf3cc	28689d7caff29591	The category and product listings sort names with lower(name) COLLATE "C", id (H11, ADR-135)	unchecked
+2026-12-19T17:52:15Z	h11-no-stock	add	e8ebf3cc	7b1ad9bc3b607aa4	Inventory has no stock: no stock, warehouse or movement table and no quantity or price column in 000010, no /stock or /warehouses route, and no stock or price field in the inventory types (H11, ADR-135)	unchecked
+2026-12-19T17:52:23Z	h11-team-gate	run	e8ebf3cc	21b74137b6ec8c65	exit 0, 0.2 s	holds
+2026-12-19T17:53:40Z	h11-team-gate	mutate	e8ebf3cc	21b74137b6ec8c65	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h11-team-gate.txt	killed 3 of 3
+2026-12-19T17:53:40Z	h11-category-in-team	run	e8ebf3cc	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-19T17:54:43Z	h11-category-in-team	mutate	e8ebf3cc	1a53ee5ca5820559	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h11-category-in-team.txt	killed 3 of 3
+2026-12-19T17:54:43Z	h11-category-delete-guard	run	e8ebf3cc	e9b370e159c62c74	exit 0, 0.2 s	holds
+2026-12-19T17:55:39Z	h11-category-delete-guard	mutate	e8ebf3cc	e9b370e159c62c74	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h11-category-delete-guard.txt	killed 2 of 2
+2026-12-19T17:55:40Z	h11-variants-with-product	run	e8ebf3cc	1a53ee5ca5820559	exit 0, 0.3 s	holds
+2026-12-19T17:56:39Z	h11-variants-with-product	mutate	e8ebf3cc	1a53ee5ca5820559	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h11-variants-with-product.txt	killed 3 of 3
+2026-12-19T17:56:40Z	h11-sku-unique	run	e8ebf3cc	ed72983c99d39ab6	exit 0, 0.2 s	holds
+2026-12-19T17:57:47Z	h11-sku-unique	mutate	e8ebf3cc	ed72983c99d39ab6	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h11-sku-unique.txt	killed 4 of 4
+2026-12-19T17:57:47Z	h11-name-collate-c	run	e8ebf3cc	28689d7caff29591	exit 0, 0.2 s	holds
+2026-12-19T17:58:57Z	h11-name-collate-c	mutate	e8ebf3cc	28689d7caff29591	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h11-name-collate-c.txt	killed 2 of 2
+2026-12-19T17:58:58Z	h11-no-stock	run	e8ebf3cc	812adada7ade3382	exit 0, 0.2 s	holds
+2026-12-19T18:00:03Z	h11-no-stock	mutate	e8ebf3cc	812adada7ade3382	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h11-no-stock.txt	killed 2 of 2
+2026-12-19T18:02:21Z	r1-shell-branding	run	e8ebf3cc	2604e8d4fb53c662	exit 0, 1.1 s	holds
+2026-12-19T18:02:22Z	r1-text-denylist	run	e8ebf3cc	fe87e3cc00bf1dcd	exit 0, 95.3 s	holds
+2026-12-19T18:03:58Z	r2-loader	run	e8ebf3cc	fcb107c5704d19a9	exit 0, 0.3 s	holds
+2026-12-19T18:03:58Z	r3-tokens	run	e8ebf3cc	4f0c3955a01d4531	exit 0, 0.7 s	holds
+2026-12-19T18:03:59Z	r4-icons	run	e8ebf3cc	cf5d578fa79bd022	exit 0, 6.3 s	holds
+2026-12-19T18:04:05Z	r5-fonts	run	e8ebf3cc	03fb6b1f0a86b327	exit 0, 24.6 s	holds
+2026-12-19T18:04:29Z	s1-egress	run	e8ebf3cc	46690b5dbe0d9e5f	exit 0, 30.2 s	holds
+2026-12-19T18:05:00Z	s1-no-enterprise	run	e8ebf3cc	b538a84bf4d1ab59	exit 0, 1.1 s	holds
+2026-12-19T18:05:01Z	s1-no-giphy-key	run	e8ebf3cc	167f0882f078176e	exit 0, 1.3 s	holds
+2026-12-19T18:05:02Z	s1-packaging	run	e8ebf3cc	e37813a0e4a2dd3f	exit 0, 0.3 s	holds
+2026-12-19T18:05:02Z	s3-module-path	run	e8ebf3cc	85951fd614336dca	exit 0, 37 s	holds
+2026-12-19T18:05:39Z	s6-independence-gate	run	e8ebf3cc	ed2effada9dd5ff6	exit 0, 74.8 s	holds
+2026-12-19T18:06:54Z	h7-drive-team-gate	run	e8ebf3cc	f64668e699c6a2d9	exit 0, 0.2 s	holds
+2026-12-19T18:06:54Z	h7-drive-attachment-only	run	e8ebf3cc	b4b76021ecee6850	exit 0, 0.2 s	holds
+2026-12-19T18:06:55Z	h7-drive-no-channel	run	e8ebf3cc	251d29d377c094b8	exit 0, 0.2 s	holds
+2026-12-19T18:06:55Z	h7-drive-name-rule	run	e8ebf3cc	bd6856abb35c4614	exit 0, 0.2 s	holds
+2026-12-19T18:06:55Z	h8-hr-team-gate	run	e8ebf3cc	c67eb18a13d93d6f	exit 0, 0.2 s	holds
+2026-12-19T18:06:55Z	h8-admin-only	run	e8ebf3cc	f6a9ebddf155c32a	exit 0, 0.2 s	holds
+2026-12-19T18:06:55Z	h8-no-user-copy	run	e8ebf3cc	5015808f5cea23c5	exit 0, 0.2 s	holds
+2026-12-19T18:06:56Z	h8-date-only	run	e8ebf3cc	c27499a84572927e	exit 0, 0.2 s	holds
+2026-12-19T18:06:56Z	h8-name-collate-c	run	e8ebf3cc	23161e4c7064c059	exit 0, 0.2 s	holds
+2026-12-19T18:06:56Z	h9-team-gate	run	e8ebf3cc	14e20532ad226d18	exit 0, 0.3 s	holds
+2026-12-19T18:06:56Z	h9-stage-in-funnel	run	e8ebf3cc	4928b204c87b061f	exit 0, 0.2 s	holds
+2026-12-19T18:06:57Z	h9-org-delete-clears-leads	run	e8ebf3cc	c0ca0636216c7ada	exit 0, 0.2 s	holds
+2026-12-19T18:06:57Z	h9-name-collate-c	run	e8ebf3cc	fb200fe819d87644	exit 0, 0.2 s	holds
+2026-12-19T18:06:57Z	h9-customers-reuse-contacts	run	e8ebf3cc	d12c37ade99755f0	exit 0, 0.2 s	holds
+2026-12-19T18:06:57Z	h9-no-deal-value	run	e8ebf3cc	4b2e5ba70a0ad15a	exit 0, 0.2 s	holds
+2026-12-19T18:06:57Z	h10-team-gate	run	e8ebf3cc	65e2ed0d6d20bc1d	exit 0, 0.2 s	holds
+2026-12-19T18:06:57Z	h10-stage-in-vacancy	run	e8ebf3cc	09688dd05a63579a	exit 0, 0.2 s	holds
+2026-12-19T18:06:58Z	h10-candidates-reuse-contacts	run	e8ebf3cc	199098b620c5b902	exit 0, 0.2 s	holds
+2026-12-19T18:06:58Z	h10-person-delete-clears-applications	run	e8ebf3cc	c0ca0636216c7ada	exit 0, 0.2 s	holds
+2026-12-19T18:06:58Z	h10-one-application-per-candidate	run	e8ebf3cc	7b70c2869c3c7bb4	exit 0, 0.2 s	holds
+2026-12-19T18:06:58Z	h10-name-collate-c	run	e8ebf3cc	00dff7773af96b60	exit 0, 0.2 s	holds
+2026-12-19T18:06:58Z	h10-no-interviews	run	e8ebf3cc	fcdb3ea98d50a281	exit 0, 0.2 s	holds
+2026-12-19T18:06:58Z	h11-team-gate	run	e8ebf3cc	21b74137b6ec8c65	exit 0, 0.2 s	holds
+2026-12-19T18:06:59Z	h11-category-in-team	run	e8ebf3cc	1a53ee5ca5820559	exit 0, 0.2 s	holds
+2026-12-19T18:06:59Z	h11-category-delete-guard	run	e8ebf3cc	e9b370e159c62c74	exit 0, 0.2 s	holds
+2026-12-19T18:06:59Z	h11-variants-with-product	run	e8ebf3cc	1a53ee5ca5820559	exit 0, 0.2 s	holds
+2026-12-19T18:06:59Z	h11-sku-unique	run	e8ebf3cc	ed72983c99d39ab6	exit 0, 0.2 s	holds
+2026-12-19T18:06:59Z	h11-name-collate-c	run	e8ebf3cc	28689d7caff29591	exit 0, 0.2 s	holds
+2026-12-19T18:07:00Z	h11-no-stock	run	e8ebf3cc	300f4c5933f36989	exit 0, 0.2 s	holds
+2026-12-19T18:08:46Z	h8-no-user-copy	run	e8ebf3cc	5015808f5cea23c5	exit 0, 0.2 s	holds
+2026-12-19T18:08:47Z	h8-no-user-copy	sync	e8ebf3cc	5015808f5cea23c5	H11 edits; promise unchanged (H11 diff 1461a2e2..7602b4f7 adds only product client calls, types and routes; working tree also carries uncommitted H12 room calls, Room types and /rooms routes, read, unrelated; check passes)	holds
+2026-12-19T18:08:47Z	h9-customers-reuse-contacts	run	e8ebf3cc	d12c37ade99755f0	exit 0, 0.2 s	holds
+2026-12-19T18:08:47Z	h9-customers-reuse-contacts	sync	e8ebf3cc	d12c37ade99755f0	H11 edits; promise unchanged (H11 diff 1461a2e2..7602b4f7 adds only product client calls, types and routes; working tree also carries uncommitted H12 room calls, Room types and /rooms routes, read, unrelated; check passes)	holds
+2026-12-19T18:08:48Z	h9-no-deal-value	run	e8ebf3cc	4b2e5ba70a0ad15a	exit 0, 0.2 s	holds
+2026-12-19T18:08:48Z	h9-no-deal-value	sync	e8ebf3cc	4b2e5ba70a0ad15a	H11 edits; promise unchanged (H11 diff 1461a2e2..7602b4f7 adds only product client calls, types and routes; working tree also carries uncommitted H12 room calls, Room types and /rooms routes, read, unrelated; check passes)	holds
+2026-12-19T18:08:49Z	h10-candidates-reuse-contacts	run	e8ebf3cc	199098b620c5b902	exit 0, 0.2 s	holds
+2026-12-19T18:08:49Z	h10-candidates-reuse-contacts	sync	e8ebf3cc	199098b620c5b902	H11 edits; promise unchanged (H11 diff 1461a2e2..7602b4f7 adds only product client calls, types and routes; working tree also carries uncommitted H12 room calls, Room types and /rooms routes, read, unrelated; check passes)	holds
+2026-12-19T18:08:50Z	h10-no-interviews	run	e8ebf3cc	fcdb3ea98d50a281	exit 0, 0.2 s	holds
+2026-12-19T18:08:50Z	h10-no-interviews	sync	e8ebf3cc	fcdb3ea98d50a281	H11 edits; promise unchanged (H11 diff 1461a2e2..7602b4f7 adds only product client calls, types and routes; working tree also carries uncommitted H12 room calls, Room types and /rooms routes, read, unrelated; check passes)	holds
+2026-12-19T18:08:51Z	h11-no-stock	run	e8ebf3cc	300f4c5933f36989	exit 0, 0.2 s	holds
+2026-12-19T18:08:51Z	h11-no-stock	sync	e8ebf3cc	300f4c5933f36989	H12 added Room types and /rooms routes to types.ts and api.go during the H11.V100 run; read, no stock, warehouse or price; check passes	holds
+2026-12-19T18:09:52Z	s6-independence-gate	run	e8ebf3cc	ed2effada9dd5ff6	exit 0, 15.9 s	holds
+2026-12-19T18:10:09Z	s6-independence-gate	sync	e8ebf3cc	ed2effada9dd5ff6	H12 adds calls.mattermost.com to the egress denylist; promise unchanged	holds
+2026-12-19T18:10:24Z	r1-shell-branding	run	e8ebf3cc	2604e8d4fb53c662	exit 0, 0.2 s	holds
+2026-12-19T18:10:25Z	r1-text-denylist	run	e8ebf3cc	fe87e3cc00bf1dcd	exit 0, 5.4 s	holds
+2026-12-19T18:10:30Z	r2-loader	run	e8ebf3cc	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-19T18:10:30Z	r3-tokens	run	e8ebf3cc	4f0c3955a01d4531	exit 0, 0.3 s	holds
+2026-12-19T18:10:30Z	r4-icons	run	e8ebf3cc	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-19T18:10:31Z	r5-fonts	run	e8ebf3cc	03fb6b1f0a86b327	exit 0, 1.1 s	holds
+2026-12-19T18:10:32Z	s1-egress	run	e8ebf3cc	46690b5dbe0d9e5f	exit 0, 1.6 s	holds
+2026-12-19T18:10:33Z	s1-no-enterprise	run	e8ebf3cc	b538a84bf4d1ab59	exit 0, 0.7 s	holds
+2026-12-19T18:10:34Z	s1-no-giphy-key	run	e8ebf3cc	167f0882f078176e	exit 0, 1 s	holds
+2026-12-19T18:10:35Z	s1-packaging	run	e8ebf3cc	e37813a0e4a2dd3f	exit 0, 0.2 s	holds
+2026-12-19T18:10:35Z	s3-module-path	run	e8ebf3cc	85951fd614336dca	exit 0, 1.7 s	holds
+2026-12-19T18:10:37Z	s6-independence-gate	run	e8ebf3cc	ed2effada9dd5ff6	exit 0, 18 s	holds
+2026-12-19T18:10:55Z	h7-drive-team-gate	run	e8ebf3cc	f64668e699c6a2d9	exit 0, 0.2 s	holds
+2026-12-19T18:10:55Z	h7-drive-attachment-only	run	e8ebf3cc	b4b76021ecee6850	exit 0, 0.2 s	holds
+2026-12-19T18:10:55Z	h7-drive-no-channel	run	e8ebf3cc	251d29d377c094b8	exit 0, 0.2 s	holds
+2026-12-19T18:10:56Z	h7-drive-name-rule	run	e8ebf3cc	bd6856abb35c4614	exit 0, 0.2 s	holds
+2026-12-19T18:10:56Z	h8-hr-team-gate	run	e8ebf3cc	c67eb18a13d93d6f	exit 0, 0.2 s	holds
+2026-12-19T18:10:56Z	h8-admin-only	run	e8ebf3cc	f6a9ebddf155c32a	exit 0, 0.2 s	holds
+2026-12-19T18:10:56Z	h8-no-user-copy	run	e8ebf3cc	5015808f5cea23c5	exit 0, 0.2 s	holds
+2026-12-19T18:10:56Z	h8-date-only	run	e8ebf3cc	c27499a84572927e	exit 0, 0.2 s	holds
+2026-12-19T18:10:57Z	h8-name-collate-c	run	e8ebf3cc	23161e4c7064c059	exit 0, 0.2 s	holds
+2026-12-19T18:10:57Z	h9-team-gate	run	e8ebf3cc	14e20532ad226d18	exit 0, 0.3 s	holds
+2026-12-19T18:10:57Z	h9-stage-in-funnel	run	e8ebf3cc	4928b204c87b061f	exit 0, 0.2 s	holds
+2026-12-19T18:10:57Z	h9-org-delete-clears-leads	run	e8ebf3cc	c0ca0636216c7ada	exit 0, 0.2 s	holds
+2026-12-19T18:10:57Z	h9-name-collate-c	run	e8ebf3cc	fb200fe819d87644	exit 0, 0.2 s	holds
+2026-12-19T18:10:58Z	h9-customers-reuse-contacts	run	e8ebf3cc	d12c37ade99755f0	exit 0, 0.2 s	holds
+2026-12-19T18:10:58Z	h9-no-deal-value	run	e8ebf3cc	4b2e5ba70a0ad15a	exit 0, 0.2 s	holds
+2026-12-19T18:10:58Z	h10-team-gate	run	e8ebf3cc	65e2ed0d6d20bc1d	exit 0, 0.2 s	holds
+2026-12-19T18:10:58Z	h10-stage-in-vacancy	run	e8ebf3cc	09688dd05a63579a	exit 0, 0.2 s	holds
+2026-12-19T18:10:58Z	h10-candidates-reuse-contacts	run	e8ebf3cc	199098b620c5b902	exit 0, 0.2 s	holds
+2026-12-19T18:10:59Z	h10-person-delete-clears-applications	run	e8ebf3cc	c0ca0636216c7ada	exit 0, 0.2 s	holds
+2026-12-19T18:10:59Z	h10-one-application-per-candidate	run	e8ebf3cc	7b70c2869c3c7bb4	exit 0, 0.2 s	holds
+2026-12-19T18:10:59Z	h10-name-collate-c	run	e8ebf3cc	00dff7773af96b60	exit 0, 0.2 s	holds
+2026-12-19T18:10:59Z	h10-no-interviews	run	e8ebf3cc	fcdb3ea98d50a281	exit 0, 0.2 s	holds
+2026-12-19T18:10:59Z	h11-team-gate	run	e8ebf3cc	21b74137b6ec8c65	exit 0, 0.2 s	holds
+2026-12-19T18:10:59Z	h11-category-in-team	run	e8ebf3cc	1a53ee5ca5820559	exit 0, 0.2 s	holds
+2026-12-19T18:11:00Z	h11-category-delete-guard	run	e8ebf3cc	e9b370e159c62c74	exit 0, 0.2 s	holds
+2026-12-19T18:11:00Z	h11-variants-with-product	run	e8ebf3cc	1a53ee5ca5820559	exit 0, 0.2 s	holds
+2026-12-19T18:11:00Z	h11-sku-unique	run	e8ebf3cc	ed72983c99d39ab6	exit 0, 0.2 s	holds
+2026-12-19T18:11:00Z	h11-name-collate-c	run	e8ebf3cc	28689d7caff29591	exit 0, 0.2 s	holds
+2026-12-19T18:11:00Z	h11-no-stock	run	e8ebf3cc	300f4c5933f36989	exit 0, 0.2 s	holds

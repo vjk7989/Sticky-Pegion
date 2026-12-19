@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h11_no_stock.check.mjs
+# defect: workbench/server/store/migrations/000010_inventory.up.sql:6 edit: variants get a stock quantity column, against ADR-135
+# exit: 1
+# digest: 07dda5779d03d973
+FAIL  h11-no-stock. a planted defect made the check fail at workbench/server/store/migrations/000010_inventory.up.sql:6: edit: variants get a stock quantity column, against ADR-135 (exit 1)
+FAIL H11 no stock
+  - 000010: has a quantity or price column

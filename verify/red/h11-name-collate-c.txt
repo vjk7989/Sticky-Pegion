@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h11_name_collate_c.check.mjs
+# defect: workbench/server/store/product_categories.go:34 edit: the category listing sorts by the database locale
+# exit: 1
+# digest: 17bde69eda38de76
+FAIL  h11-name-collate-c. a planted defect made the check fail at workbench/server/store/product_categories.go:34: edit: the category listing sorts by the database locale (exit 1)
+FAIL H11 name COLLATE C
+  - workbench/server/store/product_categories.go: listing does not sort lower(name) COLLATE "C", id

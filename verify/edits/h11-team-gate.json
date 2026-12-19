@@ -1,0 +1,5 @@
+[
+{"file":"workbench/server/api_products.go","find":"\tif !p.teamAccess(w, r, pr.TeamID) {\n\t\treturn nil\n\t}\n\treturn pr","replace":"\treturn pr","why":"productAccess loads the product but no longer checks team membership"},
+{"file":"workbench/server/api_product_categories.go","find":"\tteamID := mux.Vars(r)[\"team_id\"]\n\tif !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tlist, err := p.productCategories.ListCategories(","replace":"\tteamID := mux.Vars(r)[\"team_id\"]\n\tlist, err := p.productCategories.ListCategories(","why":"the category list handler no longer checks team membership"},
+{"file":"workbench/server/api_products.go","find":"\tif !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tvar body productBody","replace":"\tif !p.teamAccess(w, r, teamID) || !p.isTeamAdmin(teamID, requestUser(r)) {\n\t\treturn\n\t}\n\tvar body productBody","why":"product create is restricted to team admins, against ADR-132"}
+]

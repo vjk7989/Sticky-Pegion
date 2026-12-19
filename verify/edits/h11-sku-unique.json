@@ -1,0 +1,6 @@
+[
+{"file":"workbench/server/store/migrations/000010_inventory.up.sql","find":"CREATE UNIQUE INDEX wb_product_variants_sku","replace":"CREATE INDEX wb_product_variants_sku","why":"the sku index is no longer unique, so two variants in a team can share a sku"},
+{"file":"workbench/server/store/migrations/000010_inventory.up.sql","find":"(team_id, lower(sku)) WHERE sku <> '';","replace":"(team_id, lower(sku));","why":"the sku index is not partial, so a second variant without a sku conflicts"},
+{"file":"workbench/server/store/products.go","find":"\t\treturn fmt.Errorf(\"%w: sku already used\", ErrConflict)\n","replace":"\t\treturn err\n","why":"a duplicate sku surfaces as a 500 instead of a conflict"},
+{"file":"workbench/server/store/products.go","find":"\tif _, err = tx.ExecContext(ctx, `UPDATE wb_product_variants SET sku = '' WHERE product_id = $1`, id); err != nil {\n\t\treturn nil, retryable(err)\n\t}\n","replace":"","why":"PutProduct no longer clears skus, so swapping skus between two variants conflicts"}
+]
