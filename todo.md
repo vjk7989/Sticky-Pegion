@@ -192,7 +192,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H9 | CRM (plan docs/plans/phase-3-h9-crm.md; sub-tasks in ### H9 below) | `[x]` | PR #8 CI green; ADR-116..122 |
 | H10 | Recruiting (plan docs/plans/phase-3-h10-recruiting.md; sub-tasks in ### H10 below) | `[x]` | PR #9 CI green; ADR-123..129 |
 | H11 | Inventory | `[x]` | PR #10 CI green; ADR-130..135 |
-| H12 | Video office (Calls fork) | `[ ]` |  |
+| H12 | Video office (Calls fork) | `[.]` | wave 1 executing (user: fork Calls v1.12.7 in new vjk7989 repo, empty STUN, any member, delete keeps channel) |
 | H13 | Integrations | `[ ]` |  |
 | H14 | AI (Agents fork) | `[ ]` |  |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
@@ -362,6 +362,30 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H11.12 | Codebase map | `[x]` | gate green |
 | H11.R | Push ci/h11-inventory + draft PR, CI green | `[x]` | PR #10 CI green (23 pass; docs-preview + deploy known upstream-creds fails) |
 | H11.V100 | 100x H11 invariants | `[ ]` |  |
+
+### H12 Virtual office (plan docs/plans/phase-3-h12-office.md) `[.]`
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| H12.0 | Spike: Calls plugin (v1.12.7 chosen) | `[x]` | spike note in plan §8 (research only, no code) |
+| H12.1 | Store: migration 000011 rooms + pins | `[.]` | Dev A executing |
+| H12.2 | Store: rooms.go | `[ ]` |  |
+| H12.3 | API: rooms (channel create + rollback, rooms_changed) | `[ ]` |  |
+| H12.4 | Web: types + client | `[.]` | Dev D executing |
+| H12.5 | Web: rooms_store | `[ ]` |  |
+| H12.6 | UI: room_map | `[ ]` |  |
+| H12.7 | UI: office_main | `[ ]` |  |
+| H12.8 | index.tsx /office 11th + pins | `[ ]` |  |
+| H12.9 | Calls presence + Join | `[ ]` |  |
+| H12.10 | Independence: calls.mattermost.com term | `[ ]` |  |
+| H12.11 | Codebase map | `[ ]` |  |
+| H12.C1 | New public repo vjk7989/Sticky-Pegion-Calls from v1.12.7 | `[ ]` |  |
+| H12.C2 | Fork: licence checker replaced, enterprise removed | `[ ]` |  |
+| H12.C3 | Fork: ICE default empty, links blanked, calls-common pinned, checker | `[ ]` |  |
+| H12.C4 | Fork: Linux build workflow | `[ ]` |  |
+| H12.C5 | Smoke: 3-user call from the map | `[ ]` |  |
+| H12.R | Push ci/h12-office + draft PR, CI green | `[ ]` |  |
+| H12.V100 | 100x H12 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
