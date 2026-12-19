@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h9_no_deal_value.check.mjs
+# defect: workbench/server/store/migrations/000008_crm.up.sql:5 edit: wb_leads gains a deal amount column
+# exit: 1
+# digest: 9c5c6d2055bb01af
+FAIL  h9-no-deal-value. a planted defect made the check fail at workbench/server/store/migrations/000008_crm.up.sql:5: edit: wb_leads gains a deal amount column (exit 1)
+FAIL H9 no deal value
+  - wb_leads has deal-value column amount

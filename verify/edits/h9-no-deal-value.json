@@ -1,0 +1,5 @@
+[
+{"file":"workbench/server/store/migrations/000008_crm.up.sql","find":"title VARCHAR(255) NOT NULL, owner_id","replace":"title VARCHAR(255) NOT NULL, amount BIGINT NOT NULL DEFAULT 0, owner_id","why":"wb_leads gains a deal amount column"},
+{"file":"workbench/server/store/leads.go","find":"\tTitle      string `json:\"title\"`\n","replace":"\tTitle      string `json:\"title\"`\n\tValue      int64  `json:\"value\"`\n","why":"the Lead struct gains a deal value field"},
+{"file":"webapp/workbench/src/types.ts","find":"export type Lead = {","replace":"export type Lead = {\n    currency: string;","why":"the TS Lead type gains a currency field"}
+]

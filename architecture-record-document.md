@@ -830,3 +830,30 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-115: H8 uses one migration, 000007 (2026-12-19)
 - `000007_contacts_hr` creates wb_departments, wb_hr_profiles, wb_contacts and wb_time_off together with their CHECK constraints. Names sort with `COLLATE "C"` as in ADR-108.
+
+## ADR-116: H9 customers are H8 organization contacts (2026-12-19)
+- CRM customers are `wb_contacts` rows of kind organization. There is no second customer table.
+- A lead's `customer_id` is empty or a same-team organization, checked under `FOR SHARE`. Deleting an organization clears `customer_id` on its leads in the same transaction.
+
+## ADR-117: H9 funnel stages are replaced as one ordered list (2026-12-19)
+- `PUT` on a funnel replaces its whole stage list in one transaction: 1 to 20 stages, names 1 to 64 characters, unique case-insensitively (checked in Go).
+- Removing a stage that still has leads, or deleting a funnel that has leads, returns 409.
+
+## ADR-118: H9 lead model (2026-12-19)
+- A lead has title, customer, funnel, stage, owner and status (open, won or lost). Status is independent of stage.
+- A lead's funnel cannot change after creation; its stage must belong to that funnel. An empty owner defaults to the requester. Leads are hard-deleted.
+- User's choice: no deal value or currency in H9. A later migration can add it if forecasting arrives.
+
+## ADR-119: Any team member edits H9 funnels (2026-12-19)
+- User's choice ("any team member if they have access"). Funnels, stages, leads and customers are gated by team membership only, like H8 external contacts. There is no admin check.
+
+## ADR-120: The H9 leads board copies the Tracker drag pattern (2026-12-19)
+- One column per stage, sorted by position. Dragging a card moves the lead optimistically and rolls back on error.
+- Lead edit and delete live in the shared form dialog through its new `extraActions` footer slot, so every control stays inside the modal.
+
+## ADR-121: H9 is one /crm product (2026-12-19)
+- CRM is the eighth workbench product (after Contacts), one route with three tabs: Leads, Customers, Funnels.
+- It reuses `ErrorBanner`, so the `sp.errorText` guard count stays 26/25.
+
+## ADR-122: H9 uses one migration, 000008 (2026-12-19)
+- `000008_crm` creates wb_funnels, wb_funnel_stages and wb_leads with their CHECK constraints. Names sort with `COLLATE "C"` as in ADR-108.

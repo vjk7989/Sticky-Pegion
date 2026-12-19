@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h9_org_delete_clears_leads.check.mjs
+# defect: workbench/server/store/contacts.go:229 edit: leads are cleared outside the delete transaction
+# exit: 1
+# digest: 80e3a4b09b0eb059
+FAIL  h9-org-delete-clears-leads. a planted defect made the check fail at workbench/server/store/contacts.go:229: edit: leads are cleared outside the delete transaction (exit 1)
+FAIL H9 org delete clears leads
+  - DeleteContact does not clear wb_leads.customer_id on the transaction inside the organization branch
+  - DeleteContact touches wb_leads outside the transaction

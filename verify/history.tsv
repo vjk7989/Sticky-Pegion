@@ -257,3 +257,75 @@ ts	id	event	commit	hash	note	result
 2026-12-19T09:58:34Z	h8-no-user-copy	run	b4bc22f6	427b27f9fa134a88	exit 0, 0.2 s	holds
 2026-12-19T09:58:34Z	h8-date-only	run	b4bc22f6	e8cd7fe6e020d489	exit 0, 0.2 s	holds
 2026-12-19T09:58:35Z	h8-name-collate-c	run	b4bc22f6	43a6ecc7141f2da3	exit 0, 0.2 s	holds
+2026-12-19T12:33:35Z	h9-team-gate	add	43d5d75b	14e20532ad226d18	Every funnel and lead handler checks the caller's team membership (directly or through funnelAccess/leadAccess) before touching data, and none requires a team admin (H9, ADR-119)	unchecked
+2026-12-19T12:33:35Z	h9-stage-in-funnel	add	43d5d75b	4928b204c87b061f	A lead's stage must be a stage of the lead's funnel, and a lead's funnel never changes (H9)	unchecked
+2026-12-19T12:33:36Z	h9-org-delete-clears-leads	add	43d5d75b	74b57bad5f6e0cf7	Deleting an organization clears wb_leads.customer_id in the same transaction, before commit (H9)	unchecked
+2026-12-19T12:33:36Z	h9-name-collate-c	add	43d5d75b	fb200fe819d87644	The funnel listing sorts names with COLLATE "C" (H9)	unchecked
+2026-12-19T12:33:37Z	h9-customers-reuse-contacts	add	43d5d75b	1bc7e5e1bbe1d377	Customers are organization contacts: no customers table, no customer endpoint, and the customers tab reads organizations from the contacts store (H9)	unchecked
+2026-12-19T12:33:37Z	h9-no-deal-value	add	43d5d75b	b5f8a361a3eaa9e6	Leads carry no deal value: no amount, value or currency column in wb_leads, the Lead Go struct or the TS Lead types (H9, ADR-118)	unchecked
+2026-12-19T12:36:35Z	h9-team-gate	mutate	43d5d75b	14e20532ad226d18	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h9-team-gate.txt	killed 3 of 3
+2026-12-19T12:39:22Z	h9-stage-in-funnel	mutate	43d5d75b	4928b204c87b061f	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h9-stage-in-funnel.txt	killed 2 of 2
+2026-12-19T12:42:23Z	h9-name-collate-c	mutate	43d5d75b	fb200fe819d87644	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h9-name-collate-c.txt	killed 1 of 1
+2026-12-19T12:44:54Z	h9-customers-reuse-contacts	mutate	43d5d75b	1bc7e5e1bbe1d377	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h9-customers-reuse-contacts.txt	killed 3 of 3
+2026-12-19T12:53:38Z	h9-no-deal-value	mutate	43d5d75b	b5f8a361a3eaa9e6	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h9-no-deal-value.txt	killed 3 of 3
+2026-12-19T12:58:15Z	h9-org-delete-clears-leads	mutate	43d5d75b	74b57bad5f6e0cf7	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h9-org-delete-clears-leads.txt	killed 2 of 2
+2026-12-19T13:00:08Z	h9-no-deal-value	mutate	43d5d75b	b5f8a361a3eaa9e6	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h9-no-deal-value.txt	killed 3 of 3
+2026-12-19T13:02:43Z	r1-shell-branding	run	43d5d75b	2604e8d4fb53c662	exit 0, 0.2 s	holds
+2026-12-19T13:02:43Z	r1-text-denylist	run	43d5d75b	fe87e3cc00bf1dcd	exit 0, 64.4 s	holds
+2026-12-19T13:03:47Z	r2-loader	run	43d5d75b	fcb107c5704d19a9	exit 0, 0.2 s	holds
+2026-12-19T13:03:48Z	r3-tokens	run	43d5d75b	4f0c3955a01d4531	exit 0, 0.6 s	holds
+2026-12-19T13:03:48Z	r4-icons	run	43d5d75b	cf5d578fa79bd022	exit 0, 0.2 s	holds
+2026-12-19T13:03:48Z	r5-fonts	run	43d5d75b	03fb6b1f0a86b327	exit 0, 3.3 s	holds
+2026-12-19T13:03:52Z	s1-egress	run	43d5d75b	46690b5dbe0d9e5f	exit 0, 5.1 s	holds
+2026-12-19T13:03:57Z	s1-no-enterprise	run	43d5d75b	b538a84bf4d1ab59	exit 0, 2.4 s	holds
+2026-12-19T13:03:59Z	s1-no-giphy-key	run	43d5d75b	167f0882f078176e	exit 0, 2.4 s	holds
+2026-12-19T13:04:01Z	s1-packaging	run	43d5d75b	e37813a0e4a2dd3f	exit 0, 0.2 s	holds
+2026-12-19T13:04:02Z	s3-module-path	run	43d5d75b	85951fd614336dca	exit 0, 5.2 s	holds
+2026-12-19T13:04:07Z	s6-independence-gate	run	43d5d75b	006b6dd818a0fc52	exit 0, 102.7 s	holds
+2026-12-19T13:05:50Z	h7-drive-team-gate	run	43d5d75b	f64668e699c6a2d9	exit 0, 0.2 s	holds
+2026-12-19T13:05:50Z	h7-drive-attachment-only	run	43d5d75b	b4b76021ecee6850	exit 0, 0.2 s	holds
+2026-12-19T13:05:50Z	h7-drive-no-channel	run	43d5d75b	251d29d377c094b8	exit 0, 0.2 s	holds
+2026-12-19T13:05:50Z	h7-drive-name-rule	run	43d5d75b	bd6856abb35c4614	exit 0, 0.2 s	holds
+2026-12-19T13:05:50Z	h8-hr-team-gate	run	43d5d75b	c67eb18a13d93d6f	exit 0, 0.2 s	holds
+2026-12-19T13:05:50Z	h8-admin-only	run	43d5d75b	f6a9ebddf155c32a	exit 0, 0.2 s	holds
+2026-12-19T13:05:51Z	h8-no-user-copy	run	43d5d75b	66a6d6b68fcd9182	exit 0, 0.2 s	holds
+2026-12-19T13:05:51Z	h8-date-only	run	43d5d75b	c27499a84572927e	exit 0, 0.2 s	holds
+2026-12-19T13:05:51Z	h8-name-collate-c	run	43d5d75b	7dbc2956f6b9abd0	exit 0, 0.2 s	holds
+2026-12-19T13:05:51Z	h9-team-gate	run	43d5d75b	14e20532ad226d18	exit 0, 0.2 s	holds
+2026-12-19T13:05:51Z	h9-stage-in-funnel	run	43d5d75b	4928b204c87b061f	exit 0, 0.2 s	holds
+2026-12-19T13:05:52Z	h9-org-delete-clears-leads	run	43d5d75b	74b57bad5f6e0cf7	exit 0, 0.2 s	holds
+2026-12-19T13:05:52Z	h9-name-collate-c	run	43d5d75b	fb200fe819d87644	exit 0, 0.2 s	holds
+2026-12-19T13:05:52Z	h9-customers-reuse-contacts	run	43d5d75b	1bc7e5e1bbe1d377	exit 0, 0.2 s	holds
+2026-12-19T13:05:52Z	h9-no-deal-value	run	43d5d75b	b5f8a361a3eaa9e6	exit 0, 0.2 s	holds
+2026-12-19T13:08:45Z	h8-hr-team-gate	sync	43d5d75b	c67eb18a13d93d6f	line endings only: git diff b4bc22f6 on covered files is empty; working tree is CRLF (core.autocrlf=true); check passes	holds
+2026-12-19T13:08:45Z	h8-admin-only	sync	43d5d75b	f6a9ebddf155c32a	line endings only: git diff b4bc22f6 on covered files is empty; working tree is CRLF (core.autocrlf=true); check passes	holds
+2026-12-19T13:08:46Z	h8-date-only	sync	43d5d75b	c27499a84572927e	line endings only: git diff b4bc22f6 on covered files is empty; working tree is CRLF (core.autocrlf=true); check passes	holds
+2026-12-19T13:09:27Z	h8-no-user-copy	sync	43d5d75b	66a6d6b68fcd9182	H9 added funnel/lead client calls; listTeamUsers unchanged	holds
+2026-12-19T13:09:28Z	h8-name-collate-c	sync	43d5d75b	7dbc2956f6b9abd0	H9 added UPDATE wb_leads in DeleteContact; listing query unchanged	holds
+2026-12-19T13:09:42Z	r1-shell-branding	run	43d5d75b	2604e8d4fb53c662	exit 0, 0.3 s	holds
+2026-12-19T13:09:42Z	r1-text-denylist	run	43d5d75b	fe87e3cc00bf1dcd	exit 0, 61.4 s	holds
+2026-12-19T13:10:43Z	r2-loader	run	43d5d75b	fcb107c5704d19a9	exit 0, 0.3 s	holds
+2026-12-19T13:10:44Z	r3-tokens	run	43d5d75b	4f0c3955a01d4531	exit 0, 0.7 s	holds
+2026-12-19T13:10:44Z	r4-icons	run	43d5d75b	cf5d578fa79bd022	exit 0, 0.2 s	holds
+2026-12-19T13:10:45Z	r5-fonts	run	43d5d75b	03fb6b1f0a86b327	exit 0, 5.3 s	holds
+2026-12-19T13:10:50Z	s1-egress	run	43d5d75b	46690b5dbe0d9e5f	exit 0, 5.8 s	holds
+2026-12-19T13:10:56Z	s1-no-enterprise	run	43d5d75b	b538a84bf4d1ab59	exit 0, 2.7 s	holds
+2026-12-19T13:10:58Z	s1-no-giphy-key	run	43d5d75b	167f0882f078176e	exit 0, 2.5 s	holds
+2026-12-19T13:11:01Z	s1-packaging	run	43d5d75b	e37813a0e4a2dd3f	exit 0, 0.2 s	holds
+2026-12-19T13:11:01Z	s3-module-path	run	43d5d75b	85951fd614336dca	exit 0, 6.5 s	holds
+2026-12-19T13:11:08Z	s6-independence-gate	run	43d5d75b	006b6dd818a0fc52	exit 0, 66 s	holds
+2026-12-19T13:12:14Z	h7-drive-team-gate	run	43d5d75b	f64668e699c6a2d9	exit 0, 0.2 s	holds
+2026-12-19T13:12:14Z	h7-drive-attachment-only	run	43d5d75b	b4b76021ecee6850	exit 0, 0.2 s	holds
+2026-12-19T13:12:14Z	h7-drive-no-channel	run	43d5d75b	251d29d377c094b8	exit 0, 0.2 s	holds
+2026-12-19T13:12:14Z	h7-drive-name-rule	run	43d5d75b	bd6856abb35c4614	exit 0, 0.2 s	holds
+2026-12-19T13:12:14Z	h8-hr-team-gate	run	43d5d75b	c67eb18a13d93d6f	exit 0, 0.2 s	holds
+2026-12-19T13:12:15Z	h8-admin-only	run	43d5d75b	f6a9ebddf155c32a	exit 0, 0.2 s	holds
+2026-12-19T13:12:15Z	h8-no-user-copy	run	43d5d75b	66a6d6b68fcd9182	exit 0, 0.2 s	holds
+2026-12-19T13:12:15Z	h8-date-only	run	43d5d75b	c27499a84572927e	exit 0, 0.2 s	holds
+2026-12-19T13:12:15Z	h8-name-collate-c	run	43d5d75b	7dbc2956f6b9abd0	exit 0, 0.2 s	holds
+2026-12-19T13:12:15Z	h9-team-gate	run	43d5d75b	14e20532ad226d18	exit 0, 0.2 s	holds
+2026-12-19T13:12:16Z	h9-stage-in-funnel	run	43d5d75b	4928b204c87b061f	exit 0, 0.2 s	holds
+2026-12-19T13:12:16Z	h9-org-delete-clears-leads	run	43d5d75b	74b57bad5f6e0cf7	exit 0, 0.2 s	holds
+2026-12-19T13:12:16Z	h9-name-collate-c	run	43d5d75b	fb200fe819d87644	exit 0, 0.2 s	holds
+2026-12-19T13:12:16Z	h9-customers-reuse-contacts	run	43d5d75b	1bc7e5e1bbe1d377	exit 0, 0.2 s	holds
+2026-12-19T13:12:16Z	h9-no-deal-value	run	43d5d75b	b5f8a361a3eaa9e6	exit 0, 0.2 s	holds

@@ -1,7 +1,13 @@
 # hand-off
-_Last updated: 2026-12-19, Phase 3 H8 Contacts + HR closed and on master. Read this, then `todo.md`, then the ADRs (latest is ADR-115)._
+_Last updated: 2026-12-19, Phase 3 H9 CRM closed and on master. Read this, then `todo.md`, then the ADRs (latest is ADR-122)._
 
 ## State
+- **Phase 3 H9 CRM closed** (2026-12-19). Plan: `docs/plans/phase-3-h9-crm.md`. ADRs 116-122. Branch `ci/h9-crm`, on master (PR #8 CI green; closed after the fast-forward).
+  - `/crm` is the eighth workbench product (after Contacts), with tabs Leads (drag-and-drop board), Customers, Funnels.
+  - Server: migration `000008_crm`; stores `store/funnels.go`, `store/leads.go`; APIs `api_funnels.go`, `api_leads.go`. `store/contacts.go` DeleteContact clears `wb_leads.customer_id` in the same transaction.
+  - Webapp: `src/types.ts`, `src/client.ts` (funnel and lead calls), `crm_store.ts`, `components/leads_board.tsx`, `customers_tab.tsx`, `funnels_tab.tsx`, `crm_main.tsx`. `hr_form_dialog.tsx` gained an `extraActions` footer slot.
+  - Customers are H8 organization contacts (ADR-116). No deal value (ADR-118, user's choice). Any team member edits funnels (ADR-119, user's choice).
+  - Guard tests a new product trips: as in H8 below, plus index_contacts_edge; migration pins are now [1..8].
 - **Phase 3 H8 Contacts + HR closed** (2026-12-19). Plan: `docs/plans/phase-3-h8-contacts.md`. ADRs 109-115. Branch `ci/h8-contacts-hr`, on master (PR #7 CI green; closed after the fast-forward).
   - `/contacts` is the seventh workbench product (after Inbox), with tabs People, Contacts, Departments, Org chart, Time off.
   - Server: migration `000007_contacts_hr`; stores `store/departments.go`, `hr_profiles.go`, `contacts.go`, `time_off.go`; APIs `api_departments.go`, `api_people.go`, `api_contacts.go`, `api_time_off.go`; `permissions.go` `isTeamAdmin`.
@@ -53,7 +59,7 @@ _Last updated: 2026-12-19, Phase 3 H8 Contacts + HR closed and on master. Read t
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Next roadmap item: Phase 3 H9 CRM (`docs/plans/phase-3-huly.md`). 100x ledger holds 21/21 (H8 rows added).
+1. Next roadmap item: Phase 3 H10 Recruiting (`docs/plans/phase-3-huly.md`). Check the 100x ledger first (H9.V100 adds the h9 rows; target 27/27).
 2. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
@@ -68,7 +74,9 @@ _Last updated: 2026-12-19, Phase 3 H8 Contacts + HR closed and on master. Read t
 - **Method:** GSD. At phase end, one agent runs 100x (`100x verify run`, `verify/`; ADR-083), never for small changes.
   - Opus plans; Sonnet `lean-developer` codes; a separate Opus `lean-test-writer` writes tests; Haiku `lean-test-runner` runs them.
   - Only Haiku sets `[x]`, after the orchestrator accepts a green run.
-  - At most 2 extra Opus agents at once, and at most 2 developers at once (the machine is heavily loaded).
+  - At most 2 extra Opus agents at once; 3-4 Sonnet developers in parallel with exact briefs, heavy jobs (Go suites, CI) one at a time.
+- **Full Go suite:** `go test ./... -timeout 30m` (the store package alone takes ~280s and can exceed the 10m default under load).
+- **Workbench lint:** `npm run check -w workbench`; run `eslint --fix` from `webapp/workbench`, not `webapp/`, or it uses the wrong config.
 - **Small fixes:** verify with the tests and do not rebuild or recapture (user, 2026-12-17). A dev webpack rebuild wipes the Workbench plugin bundle. Re-enable the plugin through the API, or rebuild `webapp/workbench` and upload the tar.
 - **Haiku run rules:**
   - Any SCSS change: run the whole `src/sass` folder (about 11–20 min). Sweep tests pin line numbers and counts, e.g. `metropolis_sweep_edge.test.ts` pins `recaps.scss` at 486 lines.

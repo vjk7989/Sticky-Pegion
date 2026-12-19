@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/store/funnels.go","find":"FROM wb_funnels WHERE team_id = $1 ORDER BY lower(name) COLLATE \"C\", id","replace":"FROM wb_funnels WHERE team_id = $1 ORDER BY lower(name), id","why":"funnel list sorts by the database's locale collation"}
+]

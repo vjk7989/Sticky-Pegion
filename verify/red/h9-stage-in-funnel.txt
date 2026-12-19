@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h9_stage_in_funnel.check.mjs
+# defect: workbench/server/store/leads.go:73 edit: a lead may be moved to a stage of another funnel
+# exit: 1
+# digest: dc598573753de2fd
+FAIL  h9-stage-in-funnel. a planted defect made the check fail at workbench/server/store/leads.go:73: edit: a lead may be moved to a stage of another funnel (exit 1)
+FAIL H9 stage in funnel
+  - leads.go: the stage lookup does not filter by the lead's funnel_id

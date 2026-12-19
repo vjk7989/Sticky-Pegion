@@ -1,0 +1,5 @@
+[
+{"file":"workbench/server/api_funnels.go","find":"\tif !p.teamAccess(w, r, f.TeamID) {\n\t\treturn nil\n\t}\n\treturn f","replace":"\treturn f","why":"funnelAccess loads the funnel but no longer checks team membership"},
+{"file":"workbench/server/api_leads.go","find":"\tteamID := mux.Vars(r)[\"team_id\"]\n\tif !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tlist, err := p.leads.ListLeads(","replace":"\tteamID := mux.Vars(r)[\"team_id\"]\n\tlist, err := p.leads.ListLeads(","why":"the lead list handler no longer checks team membership"},
+{"file":"workbench/server/api_funnels.go","find":"\tif !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tvar body funnelBody","replace":"\tif !p.teamAccess(w, r, teamID) || !p.isTeamAdmin(teamID, requestUser(r)) {\n\t\treturn\n\t}\n\tvar body funnelBody","why":"funnel create is restricted to team admins, against ADR-119"}
+]

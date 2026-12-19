@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/contacts.go","find":"if _, err = tx.ExecContext(ctx, `UPDATE wb_leads SET customer_id","replace":"if _, err = s.db.ExecContext(ctx, `UPDATE wb_leads SET customer_id","why":"leads are cleared outside the delete transaction"},
+{"file":"workbench/server/store/contacts.go","find":"`UPDATE wb_leads SET customer_id = '', update_at = $2 WHERE customer_id = $1`","replace":"`UPDATE wb_contacts SET organization_id = '', update_at = $2 WHERE organization_id = $1`","why":"copy-paste bug: the organization branch clears contacts twice and never clears leads"}
+]

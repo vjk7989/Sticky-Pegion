@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h9_name_collate_c.check.mjs
+# defect: workbench/server/store/funnels.go:98 edit: funnel list sorts by the database's locale collation
+# exit: 1
+# digest: e270cb5a1d647b7d
+FAIL  h9-name-collate-c. a planted defect made the check fail at workbench/server/store/funnels.go:98: edit: funnel list sorts by the database's locale collation (exit 1)
+FAIL H9 name COLLATE C
+  - workbench/server/store/funnels.go: listing does not sort lower(name) COLLATE "C"

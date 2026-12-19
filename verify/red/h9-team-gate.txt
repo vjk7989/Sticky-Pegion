@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h9_team_gate.check.mjs
+# defect: workbench/server/api_funnels.go:46 edit: funnelAccess loads the funnel but no longer checks team membership
+# exit: 1
+# digest: 9ff814e005f8597a
+FAIL  h9-team-gate. a planted defect made the check fail at workbench/server/api_funnels.go:46: edit: funnelAccess loads the funnel but no longer checks team membership (exit 1)
+FAIL H9 CRM team gate
+  - funnelAccess does not call teamAccess on the loaded row's team

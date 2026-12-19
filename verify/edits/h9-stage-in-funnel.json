@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/leads.go","find":"`SELECT 1 FROM wb_funnel_stages WHERE id = $1 AND funnel_id = $2 FOR SHARE`, l.StageID, l.FunnelID)","replace":"`SELECT 1 FROM wb_funnel_stages WHERE id = $1 FOR SHARE`, l.StageID)","why":"a lead may be moved to a stage of another funnel"},
+{"file":"workbench/server/store/leads.go","find":"type LeadPatch struct {\n\tTitle      *string","replace":"type LeadPatch struct {\n\tFunnelID   *string\n\tTitle      *string","why":"a patch can change the lead's funnel"}
+]

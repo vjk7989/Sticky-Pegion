@@ -1,0 +1,5 @@
+[
+{"file":"webapp/workbench/src/client.ts","find":"export const listLeads = (teamId: string)","replace":"export const listCustomers = (teamId: string) => request<Lead[]>('GET', () => `/teams/${pathSeg(teamId)}/customers`);\n\nexport const listLeads = (teamId: string)","why":"the client calls a separate customer endpoint"},
+{"file":"workbench/server/store/migrations/000008_crm.up.sql","find":"CREATE TABLE wb_leads (","replace":"CREATE TABLE wb_customers (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL, name VARCHAR(128) NOT NULL);\nCREATE TABLE wb_leads (","why":"a separate customers table duplicates organization contacts"},
+{"file":"webapp/workbench/src/components/customers_tab.tsx","find":"contacts.filter((c) => c.kind === 'organization')","replace":"contacts","why":"people contacts show up as customers"}
+]

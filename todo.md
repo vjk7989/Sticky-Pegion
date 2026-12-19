@@ -189,7 +189,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H6 | Calendar+Planner (plan §9, ADR-035..042) | `[x]` |  |
 | H7 | Drive (plan docs/plans/phase-3-h7-drive.md; sub-tasks in ### H7 below) | `[x]` | closed; V100 pending |
 | H8 | Contacts+HR (plan docs/plans/phase-3-h8-contacts.md; sub-tasks in ### H8 below) | `[x]` | done (ADR-109..115); 100x H8.V100 next |
-| H9 | CRM (plan docs/plans/phase-3-h9-crm.md; sub-tasks in ### H9 below) | `[.]` | all built + edge tests green; Haiku full local gate running |
+| H9 | CRM (plan docs/plans/phase-3-h9-crm.md; sub-tasks in ### H9 below) | `[x]` | PR #8 CI green; ADR-116..122 |
 | H10 | Recruiting | `[ ]` |  |
 | H11 | Inventory | `[ ]` |  |
 | H12 | Video office (Calls fork) | `[ ]` |  |
@@ -305,7 +305,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H8.R | Push ci/h8-contacts-hr + draft PR, CI green | `[x]` | PR #7 CI green |
 | H8.V100 | 100x H8 invariants | `[x]` | 21/21 hold (5 H8 rows); r1-text-denylist hand-typed red is backlog |
 
-### H9 CRM (plan docs/plans/phase-3-h9-crm.md) `[.]`
+### H9 CRM (plan docs/plans/phase-3-h9-crm.md) `[x]`
 | ID | Task | Status | Note |
 |---|---|---|---|
 | H9.1 | Store: migration 000008 + version pins | `[x]` | green: full suites local; edge tests by Opus writer |
@@ -321,8 +321,8 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H9.11 | Webapp: crm_main.tsx | `[x]` | green: full suites local; edge tests by Opus writer |
 | H9.12 | Webapp: /crm product + guard pins | `[x]` | green: full suites local; edge tests by Opus writer |
 | H9.13 | Codebase map rows | `[x]` | green: full suites local; edge tests by Opus writer |
-| H9.R | Push ci/h9-crm + draft PR, CI green | `[.]` | pushed; draft PR CI running |
-| H9.V100 | 100x H9 invariants | `[ ]` | phase end |
+| H9.R | Push ci/h9-crm + draft PR, CI green | `[x]` | PR #8 CI green (22 pass; docs-preview/deploy known upstream-AWS failures) |
+| H9.V100 | 100x H9 invariants | `[x]` | 27/27 hold (6 H9 rows); r1-text-denylist hand-typed red is backlog |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

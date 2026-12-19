@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h9_customers_reuse_contacts.check.mjs
+# defect: webapp/workbench/src/client.ts:299 edit: the client calls a separate customer endpoint
+# exit: 1
+# digest: 19b5ea53d6cba781
+FAIL  h9-customers-reuse-contacts. a planted defect made the check fail at webapp/workbench/src/client.ts:299: edit: the client calls a separate customer endpoint (exit 1)
+FAIL H9 customers reuse contacts
+  - client.ts: calls a customer endpoint
