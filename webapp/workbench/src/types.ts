@@ -529,3 +529,27 @@ export type ProductInput = {
     category_id: string;
     variants: Array<{id?: string; name: string; sku: string}>;
 };
+
+export type Room = {
+    id: string;
+    team_id: string;
+    channel_id: string;
+    name: string;
+    channel_name: string;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    create_at: number;
+    update_at: number;
+};
+
+export type RoomInput = {
+    name: string;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+};
+
+export type RoomMove = Omit<RoomInput, 'name'>;

@@ -4,6 +4,7 @@
 import React from 'react';
 
 import {calendarWsHandlers, reloadCalendarIfLoaded} from './calendar_store';
+import {callsWsHandlers} from './calls_presence';
 import {listProjects} from './client';
 import CalendarMain from './components/calendar_main';
 import ContactsMain from './components/contacts_main';
@@ -12,6 +13,7 @@ import DocsMain from './components/docs_main';
 import DriveMain from './components/drive_main';
 import InboxMain from './components/inbox_main';
 import InventoryMain from './components/inventory_main';
+import OfficeMain from './components/office_main';
 import PlannerMain from './components/planner_main';
 import RecruitingMain from './components/recruiting_main';
 import TrackerMain, {setHostStore} from './components/tracker_main';
@@ -19,6 +21,7 @@ import {docsWsHandlers, reloadDocsIfLoaded} from './docs_store';
 import {reloadInboxIfLoaded} from './inbox_store';
 import {linkifyIssueKeys} from './linkify';
 import {pluginId} from './manifest';
+import {roomsWsHandlers} from './rooms_store';
 import {dispatch, getState, resync, wsHandlers} from './store';
 
 type HostStore = Parameters<typeof setHostStore>[0];
@@ -47,6 +50,7 @@ const ContactsIcon = () => <i className='icon icon-account-multiple-outline'/>;
 const CrmIcon = () => <i className='icon icon-chart-line'/>;
 const RecruitingIcon = () => <i className='icon icon-account-multiple-plus-outline'/>;
 const InventoryIcon = () => <i className='icon icon-archive-outline'/>;
+const OfficeIcon = () => <i className='icon icon-video-outline'/>;
 
 export class Plugin {
     initialize(registry: Registry, store?: HostStore) {
@@ -191,7 +195,21 @@ export class Plugin {
             undefined, // publicComponent
             true, // isTeamScoped
         );
-        for (const [event, handler] of Object.entries({...wsHandlers, ...docsWsHandlers, ...calendarWsHandlers})) {
+        registry.registerProduct?.(
+            '/office', // baseURL
+            <OfficeIcon/>, // switcherIcon
+            'Office', // switcherText
+            '/office', // switcherLinkURL
+            OfficeMain, // mainComponent
+            null, // headerCentreComponent
+            null, // headerRightComponent
+            true, // showTeamSidebar
+            false, // showAppBar
+            true, // wrapped
+            undefined, // publicComponent
+            true, // isTeamScoped
+        );
+        for (const [event, handler] of Object.entries({...wsHandlers, ...docsWsHandlers, ...calendarWsHandlers, ...roomsWsHandlers, ...callsWsHandlers})) {
             registry.registerWebSocketEventHandler?.(event, handler);
         }
         const currentTeamId = () => (store?.getState() as {entities?: {teams?: {currentTeamId?: string}}} | undefined)?.entities?.teams?.currentTeamId ?? '';

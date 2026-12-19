@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -343,3 +343,11 @@ export const createProduct = (teamId: string, input: ProductInput) => request<Pr
 export const putProduct = (id: string, input: ProductInput) => request<Product>('PUT', () => `/products/${pathSeg(id)}`, input);
 
 export const deleteProduct = (id: string) => request<void>('DELETE', () => `/products/${pathSeg(id)}`);
+
+export const listRooms = (teamId: string) => request<Room[]>('GET', () => `/teams/${pathSeg(teamId)}/rooms`);
+
+export const createRoom = (teamId: string, input: RoomInput) => request<Room>('POST', () => `/teams/${pathSeg(teamId)}/rooms`, input);
+
+export const moveRoom = (id: string, move: RoomMove) => request<Room>('PATCH', () => `/rooms/${pathSeg(id)}`, move);
+
+export const deleteRoom = (id: string) => request<void>('DELETE', () => `/rooms/${pathSeg(id)}`);
