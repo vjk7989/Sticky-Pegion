@@ -367,7 +367,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 
 | ID | Task | Status | Note |
 |---|---|---|---|
-| H12.0 | Spike: Calls plugin (v1.12.7 chosen) | `[x]` | spike note in plan §8 (research only, no code) |
+| H12.0 | Spike: Calls plugin (v1.12.7 chosen) | `[.]` | spike note in plan §8; awaiting runner sign-off |
 | H12.1 | Store: migration 000011 rooms + pins | `[.]` | Dev A executing |
 | H12.2 | Store: rooms.go | `[ ]` |  |
 | H12.3 | API: rooms (channel create + rollback, rooms_changed) | `[ ]` |  |
