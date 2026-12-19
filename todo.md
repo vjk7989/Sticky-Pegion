@@ -188,7 +188,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H5 | Documents (ADR-027..034) | `[x]` |  |
 | H6 | Calendar+Planner (plan §9, ADR-035..042) | `[x]` |  |
 | H7 | Drive (plan docs/plans/phase-3-h7-drive.md; sub-tasks in ### H7 below) | `[x]` | closed; V100 pending |
-| H8 | Contacts+HR (plan docs/plans/phase-3-h8-contacts.md; sub-tasks in ### H8 below) | `[.]` | H8a executing |
+| H8 | Contacts+HR (plan docs/plans/phase-3-h8-contacts.md; sub-tasks in ### H8 below) | `[.]` | H8a+H8b built; CI next |
 | H9 | CRM | `[ ]` |  |
 | H10 | Recruiting | `[ ]` |  |
 | H11 | Inventory | `[ ]` |  |
@@ -279,29 +279,29 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 ### H8 Contacts + HR (plan docs/plans/phase-3-h8-contacts.md) `[.]`
 | ID | Task | Status | Note |
 |---|---|---|---|
-| H8.1 | Store: migration 000007 + version pins | `[.]` | Dev A executing |
-| H8.2 | Store: departments.go | `[ ]` |  |
-| H8.3 | Store: hr_profiles.go | `[ ]` |  |
-| H8.4 | Store: contacts.go | `[.]` | Dev B executing |
-| H8.5 | Webapp: hr_form_dialog.tsx + errorText guard | `[.]` | Dev C executing |
-| H8.6 | API: departments + isTeamAdmin | `[ ]` |  |
-| H8.7 | API: contacts | `[ ]` |  |
-| H8.8 | API: people | `[ ]` |  |
-| H8.9 | Webapp: H8 types + client | `[.]` | Dev D executing |
-| H8.10 | Webapp: people_store.ts | `[ ]` |  |
-| H8.11 | Webapp: contacts_store.ts | `[ ]` |  |
-| H8.12 | Webapp: people_tab.tsx | `[ ]` |  |
-| H8.13 | Webapp: departments_tab.tsx | `[ ]` |  |
-| H8.14 | Webapp: external_contacts_tab.tsx | `[ ]` |  |
-| H8.15 | Webapp: contacts_main.tsx + /contacts product + guards | `[ ]` |  |
-| H8.16 | Codebase map (H8a) | `[ ]` |  |
-| H8.17 | Store: time_off.go (H8b) | `[ ]` |  |
-| H8.18 | API: time off (H8b) | `[ ]` |  |
-| H8.19 | Webapp: time_off_store.ts (H8b) | `[ ]` |  |
-| H8.20 | Webapp: time_off_tab.tsx (H8b) | `[ ]` |  |
-| H8.21 | Webapp: org_chart.tsx (H8b) | `[ ]` |  |
-| H8.22 | Webapp: Org chart + Time off tabs (H8b) | `[ ]` |  |
-| H8.23 | Codebase map (H8b) | `[ ]` |  |
+| H8.1 | Store: migration 000007 + version pins | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.2 | Store: departments.go | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.3 | Store: hr_profiles.go | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.4 | Store: contacts.go | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.5 | Webapp: hr_form_dialog.tsx + errorText guard | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.6 | API: departments + isTeamAdmin | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.7 | API: contacts | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.8 | API: people | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.9 | Webapp: H8 types + client | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.10 | Webapp: people_store.ts | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.11 | Webapp: contacts_store.ts | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.12 | Webapp: people_tab.tsx | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.13 | Webapp: departments_tab.tsx | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.14 | Webapp: external_contacts_tab.tsx | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.15 | Webapp: contacts_main.tsx + /contacts product + guards | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.16 | Codebase map (H8a) | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.17 | Store: time_off.go (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.18 | API: time off (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.19 | Webapp: time_off_store.ts (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.20 | Webapp: time_off_tab.tsx (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.21 | Webapp: org_chart.tsx (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.22 | Webapp: Org chart + Time off tabs (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
+| H8.23 | Codebase map (H8b) | `[x]` | green: full suites local; edge tests by Opus writer |
 | H8.R | Push ci/h8-contacts-hr + draft PR, CI green | `[ ]` | heavy |
 | H8.V100 | 100x H8 invariants | `[ ]` | phase end |
 

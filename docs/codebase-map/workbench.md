@@ -32,10 +32,14 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `calendar_notify.go` | Event invitations (ADR-041): `eventNotices` (create: invited; patch: added invited, removed cancelled, staying participants updated only for time, rrule, location or title changes; delete: cancelled), `notifyEventParticipants` skips the actor, bots, deactivated users and non-members, then `AddEventItems` and an `inbox_item` websocket event per recipient; failures are logged only |
 | `api_drive.go` | Drive listing and folder routes (`GET /teams/{id}/drive`, `POST .../drive/folders`, `/drive/folders/{id}`): `driveStore` interface (503 via `withDrive`); team membership gates every route |
 | `api_drive_files.go` | Drive file routes (`POST .../drive/files`, `/drive/files/{id}`, `.../download`): `blobStore` over `pluginBlobs` (core `UploadFile` with no channel, contract in `server/channels/app/file_no_channel_test.go`); downloads are attachment-only, octet-stream with nosniff; deletes are soft and the bytes stay orphaned (no plugin delete API) |
+| `api_people.go` | People routes (`GET /teams/{id}/people`, `PUT /teams/{id}/people/{user}`): HR fields only (title, department, manager, phone, location, start date); identity from core users; self edits title, phone and location, admin the rest |
+| `api_departments.go` | Department routes (`/teams/{id}/departments`, `/departments/{id}`): member read, team-admin write; parent cycle and depth checks |
+| `api_contacts.go` | External contact routes (`/teams/{id}/contacts`, `/contacts/{id}`): any team member reads and writes |
+| `api_time_off.go` | Time-off routes (`/teams/{id}/time-off?from=&to=`, `/time-off/{id}`): member read, owner or admin write |
 | `hooks.go` | Post hooks: `@mention` parsing (`parseMentions`), issue-key refs from posts (ADR-023) |
 | `docs_notify.go` | Doc saves and comments: issue refs into `wb_refs`, new `@mentions` into the inbox (ADR-032/033) |
 | `websocket.go` | `wirePayload`, `publishToTeam`, `publishToUser` |
-| `permissions.go` | Team permission checks |
+| `permissions.go` | Team permission checks; `isTeamAdmin` (team admin = ManageTeam) gates HR admin writes |
 
 Store (`workbench/server/store`):
 
@@ -51,6 +55,11 @@ Store (`workbench/server/store`):
 | `drive.go` | Drive folders: `ListDrive`, `ValidDriveName`, folder depth 10, move cycle check, same-team folder lock |
 | `drive_files.go` | Drive files and soft delete |
 | `migrations/000006_drive.up.sql` | `wb_drive_folders`, `wb_drive_files` |
+| `migrations/000007_contacts_hr.up.sql` | `wb_departments`, `wb_hr_profiles`, `wb_contacts`, `wb_time_off` |
+| `departments.go` | Department tree store: unique names, parent cycle and depth guard, head user |
+| `hr_profiles.go` | HR fields per user and team (not identity); full-replace put |
+| `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people |
+| `time_off.go` | Date-only time-off entries: range list, at most 366 days, overlaps allowed |
 | `doc_text.go` | ProseMirror validation and text extraction (`ExtractDoc`: text, ref_text, linked doc ids) |
 | `doc_comments.go`, `doc_search.go` | Comments, stars, doc backlinks; doc search |
 
@@ -58,7 +67,7 @@ Migrations are append-only: never edit a committed `00000N` file; add the next n
 
 ## Webapp (`webapp/workbench/src`)
 
-`index.tsx` registers six products (Tracker `/tracker`, Documents `/docs`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Drive `/drive`) and
+`index.tsx` registers seven products (Tracker `/tracker`, Documents `/docs`, Drive `/drive`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Contacts `/contacts`) and
 the websocket handlers, and reloads stores on reconnect.
 
 | File | Role |
@@ -70,6 +79,9 @@ the websocket handlers, and reloads stores on reconnect.
 | `inbox_store.ts` | Inbox state |
 | `calendar_store.ts` | Calendar state: calendars, events and occurrences of the loaded range, hidden set (localStorage); team-epoch guards, tombstones, optimistic event patch, websocket handlers |
 | `drive_store.ts` | Drive state: current folder, listing, sequential uploads, stale-response guard; Drive types and calls live in `types.ts` and `client.ts` |
+| `people_store.ts` | People state: team users, HR profiles, departments, `canAdmin`; stale-response guard, mutate-then-reload |
+| `contacts_store.ts` | External contacts state with the same load and mutate pattern |
+| `time_off_store.ts` | Time-off state for the loaded month range; `monthRange`, `inclusiveDays` |
 | `calendar_layout.ts`, `tz.ts` | Pure layout (week days, month grid, day segments, overlap columns, snap, month chips) and zone math on native `Intl` |
 | `event_form.ts` | Event dialog model: RRULE build/parse (ADR-038 subset), form state, validation, edit diff |
 | `components/tracker_main.tsx` + `issue_*`, `meta_*`, `project_nav`, `filter_bar` | Tracker UI |
@@ -79,6 +91,12 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/inbox_main.tsx`, `backlinks.tsx` | Inbox and "Mentioned in" lists |
 | `components/calendar_main.tsx` | Calendar product: toolbar, calendar list, day/week/month, `?event=&at=` deep link, event create/edit/delete wiring |
 | `components/drive_main.tsx`, `drive_move_dialog.tsx` | Drive product: breadcrumb, folder/file table, upload and drop, rename, inline delete confirm; move dialog |
+| `components/contacts_main.tsx` | Contacts product (`/contacts`): People, Contacts, Departments, Org chart and Time off tabs; loads people data |
+| `components/hr_form_dialog.tsx` | Shared `FormDialog` and `ErrorBanner` for the HR and contacts tabs |
+| `components/people_tab.tsx`, `departments_tab.tsx` | People table with profile edit (self basics, admin rest); department tree CRUD for admins |
+| `components/external_contacts_tab.tsx` | External contacts: kind filter, search, create, edit, inline delete confirm |
+| `components/org_chart.tsx` | Nested department cards with head and members |
+| `components/time_off_tab.tsx` | Month list of time off, add, owner-or-admin edit and delete |
 | `components/planner_main.tsx` | Planner product: assigned-issue backlog, one-day time grid, drop or "Schedule" an issue as a 30-minute private block |
 | `components/time_grid.tsx`, `month_grid.tsx`, `event_dialog.tsx` | Day/week time grid (pointer create, move, resize), month grid, event dialog |
 
