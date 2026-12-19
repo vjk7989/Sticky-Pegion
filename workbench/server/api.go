@@ -150,6 +150,9 @@ func newRouter(p *Plugin) *mux.Router {
 	pr := p.withProducts
 	api.HandleFunc("/teams/{team_id}/products", route(map[string]http.HandlerFunc{http.MethodGet: pr(p.handleListProducts), http.MethodPost: pr(p.handleCreateProduct)}))
 	api.HandleFunc("/products/{product_id}", route(map[string]http.HandlerFunc{http.MethodPut: pr(p.handlePutProduct), http.MethodDelete: pr(p.handleDeleteProduct)}))
+	ro := p.withRooms
+	api.HandleFunc("/teams/{team_id}/rooms", route(map[string]http.HandlerFunc{http.MethodGet: ro(p.handleListRooms), http.MethodPost: ro(p.handleCreateRoom)}))
+	api.HandleFunc("/rooms/{room_id}", route(map[string]http.HandlerFunc{http.MethodPatch: ro(p.handleMoveRoom), http.MethodDelete: ro(p.handleDeleteRoom)}))
 	return router
 }
 
