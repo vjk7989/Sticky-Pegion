@@ -582,7 +582,7 @@ func TestCeMigration000005Idempotent(t *testing.T) {
 	s := newProjectStore(t)
 	require.NoError(t, s.Migrate(context.Background()))
 	require.NoError(t, s.Migrate(context.Background()))
-	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7}, versions(t, s))
+	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8}, versions(t, s))
 }
 
 func TestCeMigration000005OnExistingInbox(t *testing.T) {
@@ -606,7 +606,7 @@ func TestCeMigration000005OnExistingInbox(t *testing.T) {
 	s := &Store{db: db}
 	require.NoError(t, s.Migrate(ctx))
 	require.NoError(t, s.Migrate(ctx), "idempotent")
-	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7}, versions(t, s))
+	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8}, versions(t, s))
 	var n, blank int
 	require.NoError(t, db.QueryRow(`SELECT count(*), count(*) FILTER (WHERE event_id = '') FROM wb_inbox`).Scan(&n, &blank))
 	assert.Equal(t, 4, n)

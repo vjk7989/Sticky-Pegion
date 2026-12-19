@@ -132,6 +132,12 @@ func newRouter(p *Plugin) *mux.Router {
 	to := p.withTimeOff
 	api.HandleFunc("/teams/{team_id}/time-off", route(map[string]http.HandlerFunc{http.MethodGet: to(p.handleListTimeOff), http.MethodPost: to(p.handleCreateTimeOff)}))
 	api.HandleFunc("/time-off/{time_off_id}", route(map[string]http.HandlerFunc{http.MethodPatch: to(p.handlePatchTimeOff), http.MethodDelete: to(p.handleDeleteTimeOff)}))
+	fu := p.withFunnels
+	api.HandleFunc("/teams/{team_id}/funnels", route(map[string]http.HandlerFunc{http.MethodGet: fu(p.handleListFunnels), http.MethodPost: fu(p.handleCreateFunnel)}))
+	api.HandleFunc("/funnels/{funnel_id}", route(map[string]http.HandlerFunc{http.MethodPut: fu(p.handlePutFunnel), http.MethodDelete: fu(p.handleDeleteFunnel)}))
+	le := p.withLeads
+	api.HandleFunc("/teams/{team_id}/leads", route(map[string]http.HandlerFunc{http.MethodGet: le(p.handleListLeads), http.MethodPost: le(p.handleCreateLead)}))
+	api.HandleFunc("/leads/{lead_id}", route(map[string]http.HandlerFunc{http.MethodPatch: le(p.handlePatchLead), http.MethodDelete: le(p.handleDeleteLead)}))
 	return router
 }
 

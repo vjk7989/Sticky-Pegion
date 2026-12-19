@@ -226,6 +226,9 @@ func (s *Store) DeleteContact(ctx context.Context, id string) error {
 		if _, err = tx.ExecContext(ctx, `UPDATE wb_contacts SET organization_id = '', update_at = $2 WHERE organization_id = $1`, id, model.GetMillis()); err != nil {
 			return retryable(err)
 		}
+		if _, err = tx.ExecContext(ctx, `UPDATE wb_leads SET customer_id = '', update_at = $2 WHERE customer_id = $1`, id, model.GetMillis()); err != nil {
+			return retryable(err)
+		}
 	}
 	if _, err = tx.ExecContext(ctx, `DELETE FROM wb_contacts WHERE id = $1`, id); err != nil {
 		return retryable(err)

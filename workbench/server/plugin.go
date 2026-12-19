@@ -68,6 +68,12 @@ type Plugin struct {
 
 	// timeOff serves the team's time-off entries.
 	timeOff timeOffStore
+
+	// funnels serves the team's CRM funnels.
+	funnels funnelStore
+
+	// leads serves the team's CRM leads.
+	leads leadStore
 }
 
 // OnActivate is called when the plugin is activated.
@@ -95,7 +101,7 @@ func (p *Plugin) migrateDB() error {
 	if err := st.Migrate(context.Background()); err != nil {
 		return err
 	}
-	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive, p.departments, p.contacts, p.people, p.timeOff = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
+	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive, p.departments, p.contacts, p.people, p.timeOff, p.funnels, p.leads = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
 	p.blobs = pluginBlobs{p}
 	return nil
 }
