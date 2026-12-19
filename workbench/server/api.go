@@ -138,6 +138,12 @@ func newRouter(p *Plugin) *mux.Router {
 	le := p.withLeads
 	api.HandleFunc("/teams/{team_id}/leads", route(map[string]http.HandlerFunc{http.MethodGet: le(p.handleListLeads), http.MethodPost: le(p.handleCreateLead)}))
 	api.HandleFunc("/leads/{lead_id}", route(map[string]http.HandlerFunc{http.MethodPatch: le(p.handlePatchLead), http.MethodDelete: le(p.handleDeleteLead)}))
+	va := p.withVacancies
+	api.HandleFunc("/teams/{team_id}/vacancies", route(map[string]http.HandlerFunc{http.MethodGet: va(p.handleListVacancies), http.MethodPost: va(p.handleCreateVacancy)}))
+	api.HandleFunc("/vacancies/{vacancy_id}", route(map[string]http.HandlerFunc{http.MethodPut: va(p.handlePutVacancy), http.MethodDelete: va(p.handleDeleteVacancy)}))
+	ap := p.withApplications
+	api.HandleFunc("/teams/{team_id}/applications", route(map[string]http.HandlerFunc{http.MethodGet: ap(p.handleListApplications), http.MethodPost: ap(p.handleCreateApplication)}))
+	api.HandleFunc("/applications/{application_id}", route(map[string]http.HandlerFunc{http.MethodPatch: ap(p.handlePatchApplication), http.MethodDelete: ap(p.handleDeleteApplication)}))
 	return router
 }
 

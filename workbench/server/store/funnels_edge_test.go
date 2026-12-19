@@ -70,16 +70,16 @@ func feCheckCode(t *testing.T, err error, code string) {
 
 // ---- migration (H9.1) ----
 
-func TestFunnelMigrationIdempotentMax8(t *testing.T) {
+func TestFunnelMigrationIdempotent(t *testing.T) {
 	s := newProjectStore(t)
 	ctx := context.Background()
 	require.NoError(t, s.Migrate(ctx))
 	require.NoError(t, s.Migrate(ctx))
 	v := versions(t, s)
-	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8}, v)
+	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9}, v)
 	var max int64
 	require.NoError(t, s.db.QueryRow(`SELECT max(version) FROM wb_schema_migrations`).Scan(&max))
-	assert.EqualValues(t, 8, max)
+	assert.EqualValues(t, 9, max)
 	for _, tbl := range []string{"wb_funnels", "wb_funnel_stages", "wb_leads"} {
 		assert.Zero(t, countRows(t, s, tbl), tbl)
 	}

@@ -1,0 +1,10 @@
+CREATE TABLE wb_vacancies (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL, title VARCHAR(255) NOT NULL, department_id VARCHAR(26) NOT NULL DEFAULT '', hiring_manager_id VARCHAR(26) NOT NULL DEFAULT '', status VARCHAR(8) NOT NULL DEFAULT 'open' CHECK (status IN ('open','closed')), created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL);
+CREATE INDEX wb_vacancies_team ON wb_vacancies (team_id);
+CREATE INDEX wb_vacancies_department ON wb_vacancies (department_id);
+CREATE TABLE wb_vacancy_stages (id VARCHAR(26) PRIMARY KEY, vacancy_id VARCHAR(26) NOT NULL, name VARCHAR(64) NOT NULL, position INTEGER NOT NULL CHECK (position >= 0), create_at BIGINT NOT NULL, update_at BIGINT NOT NULL);
+CREATE INDEX wb_vacancy_stages_vacancy ON wb_vacancy_stages (vacancy_id, position);
+CREATE TABLE wb_applications (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL, vacancy_id VARCHAR(26) NOT NULL, stage_id VARCHAR(26) NOT NULL, candidate_id VARCHAR(26) NOT NULL, status VARCHAR(8) NOT NULL DEFAULT 'active' CHECK (status IN ('active','hired','rejected')), created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL);
+CREATE UNIQUE INDEX wb_applications_pair ON wb_applications (vacancy_id, candidate_id);
+CREATE INDEX wb_applications_team ON wb_applications (team_id, create_at);
+CREATE INDEX wb_applications_stage ON wb_applications (stage_id);
+CREATE INDEX wb_applications_candidate ON wb_applications (candidate_id);

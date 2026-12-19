@@ -74,6 +74,12 @@ type Plugin struct {
 
 	// leads serves the team's CRM leads.
 	leads leadStore
+
+	// vacancies serves the team's recruiting vacancies.
+	vacancies vacancyStore
+
+	// applications serves the team's recruiting applications.
+	applications applicationStore
 }
 
 // OnActivate is called when the plugin is activated.
@@ -101,7 +107,7 @@ func (p *Plugin) migrateDB() error {
 	if err := st.Migrate(context.Background()); err != nil {
 		return err
 	}
-	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive, p.departments, p.contacts, p.people, p.timeOff, p.funnels, p.leads = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
+	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive, p.departments, p.contacts, p.people, p.timeOff, p.funnels, p.leads, p.vacancies, p.applications = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
 	p.blobs = pluginBlobs{p}
 	return nil
 }
