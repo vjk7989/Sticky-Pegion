@@ -348,19 +348,19 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 
 | ID | Task | Status | Note |
 |---|---|---|---|
-| H11.1 | Store: migration 000010 + version pins | `[.]` | Dev A executing |
-| H11.2 | Store: product_categories.go | `[ ]` |  |
-| H11.3 | Store: products.go (variants, SKU) | `[ ]` |  |
-| H11.4 | API: product categories | `[ ]` |  |
-| H11.5 | API: products | `[ ]` |  |
-| H11.6 | Web: types + client | `[.]` | Dev D executing |
-| H11.7 | Web: inventory_store | `[ ]` |  |
-| H11.8 | UI: products tab + dialog | `[ ]` |  |
-| H11.9 | UI: categories tab | `[ ]` |  |
-| H11.10 | UI: inventory_main | `[ ]` |  |
-| H11.11 | index.tsx /inventory 10th + pins | `[ ]` |  |
-| H11.12 | Codebase map | `[ ]` |  |
-| H11.R | Push ci/h11-inventory + draft PR, CI green | `[ ]` |  |
+| H11.1 | Store: migration 000010 + version pins | `[x]` | gate green |
+| H11.2 | Store: product_categories.go | `[x]` | gate green |
+| H11.3 | Store: products.go (variants, SKU) | `[x]` | gate green |
+| H11.4 | API: product categories | `[x]` | gate green |
+| H11.5 | API: products | `[x]` | gate green |
+| H11.6 | Web: types + client | `[x]` | gate green |
+| H11.7 | Web: inventory_store | `[x]` | gate green |
+| H11.8 | UI: products tab + dialog | `[x]` | gate green |
+| H11.9 | UI: categories tab | `[x]` | gate green |
+| H11.10 | UI: inventory_main | `[x]` | gate green |
+| H11.11 | index.tsx /inventory 10th + pins | `[x]` | gate green |
+| H11.12 | Codebase map | `[x]` | gate green |
+| H11.R | Push ci/h11-inventory + draft PR, CI green | `[.]` | local gate green; push next |
 | H11.V100 | 100x H11 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
