@@ -56,6 +56,18 @@ type Plugin struct {
 	drive driveStore
 	// blobs holds the Drive file bytes (Mattermost file storage).
 	blobs blobStore
+
+	// departments serves the team departments.
+	departments departmentStore
+
+	// contacts serves the team's external contacts.
+	contacts contactStore
+
+	// people serves the team's HR profiles.
+	people peopleStore
+
+	// timeOff serves the team's time-off entries.
+	timeOff timeOffStore
 }
 
 // OnActivate is called when the plugin is activated.
@@ -83,7 +95,7 @@ func (p *Plugin) migrateDB() error {
 	if err := st.Migrate(context.Background()); err != nil {
 		return err
 	}
-	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
+	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive, p.departments, p.contacts, p.people, p.timeOff = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
 	p.blobs = pluginBlobs{p}
 	return nil
 }

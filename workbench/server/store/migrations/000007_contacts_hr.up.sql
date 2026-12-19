@@ -1,0 +1,10 @@
+CREATE TABLE wb_departments (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL, parent_id VARCHAR(26) NOT NULL DEFAULT '', name VARCHAR(128) NOT NULL, head_user_id VARCHAR(26) NOT NULL DEFAULT '', create_at BIGINT NOT NULL, update_at BIGINT NOT NULL, CHECK (parent_id <> id));
+CREATE UNIQUE INDEX wb_departments_name ON wb_departments (team_id, lower(name));
+CREATE INDEX wb_departments_parent ON wb_departments (parent_id);
+CREATE TABLE wb_hr_profiles (team_id VARCHAR(26) NOT NULL, user_id VARCHAR(26) NOT NULL, title VARCHAR(128) NOT NULL DEFAULT '', department_id VARCHAR(26) NOT NULL DEFAULT '', manager_id VARCHAR(26) NOT NULL DEFAULT '', phone VARCHAR(64) NOT NULL DEFAULT '', location VARCHAR(128) NOT NULL DEFAULT '', start_date DATE, update_at BIGINT NOT NULL, PRIMARY KEY (team_id, user_id), CHECK (manager_id <> user_id));
+CREATE INDEX wb_hr_profiles_department ON wb_hr_profiles (department_id);
+CREATE TABLE wb_contacts (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL, kind VARCHAR(16) NOT NULL CHECK (kind IN ('person','organization')), name VARCHAR(255) NOT NULL, organization_id VARCHAR(26) NOT NULL DEFAULT '', title VARCHAR(128) NOT NULL DEFAULT '', email VARCHAR(254) NOT NULL DEFAULT '', phone VARCHAR(64) NOT NULL DEFAULT '', location VARCHAR(128) NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '', created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL, CHECK (organization_id <> id));
+CREATE INDEX wb_contacts_team ON wb_contacts (team_id);
+CREATE INDEX wb_contacts_org ON wb_contacts (organization_id);
+CREATE TABLE wb_time_off (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL, user_id VARCHAR(26) NOT NULL, kind VARCHAR(16) NOT NULL CHECK (kind IN ('vacation','sick','personal','other')), start_date DATE NOT NULL, end_date DATE NOT NULL, note VARCHAR(255) NOT NULL DEFAULT '', created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL, CHECK (end_date >= start_date));
+CREATE INDEX wb_time_off_range ON wb_time_off (team_id, start_date, end_date);

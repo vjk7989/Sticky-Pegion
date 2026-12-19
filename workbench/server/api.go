@@ -120,6 +120,18 @@ func newRouter(p *Plugin) *mux.Router {
 		http.MethodDelete: v(p.handleDeleteDriveFile),
 	}))
 	api.HandleFunc("/drive/files/{file_id}/download", route(map[string]http.HandlerFunc{http.MethodGet: v(p.handleDownloadDriveFile)}))
+	dp := p.withDepartments
+	api.HandleFunc("/teams/{team_id}/departments", route(map[string]http.HandlerFunc{http.MethodGet: dp(p.handleListDepartments), http.MethodPost: dp(p.handleCreateDepartment)}))
+	api.HandleFunc("/departments/{department_id}", route(map[string]http.HandlerFunc{http.MethodPatch: dp(p.handlePatchDepartment), http.MethodDelete: dp(p.handleDeleteDepartment)}))
+	ct := p.withContacts
+	api.HandleFunc("/teams/{team_id}/contacts", route(map[string]http.HandlerFunc{http.MethodGet: ct(p.handleListContacts), http.MethodPost: ct(p.handleCreateContact)}))
+	api.HandleFunc("/contacts/{contact_id}", route(map[string]http.HandlerFunc{http.MethodPatch: ct(p.handlePatchContact), http.MethodDelete: ct(p.handleDeleteContact)}))
+	pe := p.withPeople
+	api.HandleFunc("/teams/{team_id}/people", route(map[string]http.HandlerFunc{http.MethodGet: pe(p.handleListPeople)}))
+	api.HandleFunc("/teams/{team_id}/people/{user_id}", route(map[string]http.HandlerFunc{http.MethodPut: pe(p.handlePutPerson)}))
+	to := p.withTimeOff
+	api.HandleFunc("/teams/{team_id}/time-off", route(map[string]http.HandlerFunc{http.MethodGet: to(p.handleListTimeOff), http.MethodPost: to(p.handleCreateTimeOff)}))
+	api.HandleFunc("/time-off/{time_off_id}", route(map[string]http.HandlerFunc{http.MethodPatch: to(p.handlePatchTimeOff), http.MethodDelete: to(p.handleDeleteTimeOff)}))
 	return router
 }
 
