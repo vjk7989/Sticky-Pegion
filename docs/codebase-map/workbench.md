@@ -38,6 +38,8 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_time_off.go` | Time-off routes (`/teams/{id}/time-off?from=&to=`, `/time-off/{id}`): member read, owner or admin write |
 | `api_funnels.go` | Funnel routes (`/teams/{id}/funnels`, `/funnels/{id}`): any team member reads and writes; PUT replaces the stage list |
 | `api_leads.go` | Lead routes (`/teams/{id}/leads`, `/leads/{id}`): any team member reads and writes; owner must be a team member |
+| `api_vacancies.go` | Vacancy routes (`/teams/{id}/vacancies`, `/vacancies/{id}`): any team member reads and writes; hiring manager must be a team member; PUT replaces the stage list |
+| `api_applications.go` | Application routes (`/teams/{id}/applications`, `/applications/{id}`): any team member reads and writes; PATCH moves stage or sets status |
 | `hooks.go` | Post hooks: `@mention` parsing (`parseMentions`), issue-key refs from posts (ADR-023) |
 | `docs_notify.go` | Doc saves and comments: issue refs into `wb_refs`, new `@mentions` into the inbox (ADR-032/033) |
 | `websocket.go` | `wirePayload`, `publishToTeam`, `publishToUser` |
@@ -59,12 +61,15 @@ Store (`workbench/server/store`):
 | `migrations/000006_drive.up.sql` | `wb_drive_folders`, `wb_drive_files` |
 | `migrations/000007_contacts_hr.up.sql` | `wb_departments`, `wb_hr_profiles`, `wb_contacts`, `wb_time_off` |
 | `migrations/000008_crm.up.sql` | `wb_funnels`, `wb_funnel_stages`, `wb_leads` |
-| `departments.go` | Department tree store: unique names, parent cycle and depth guard, head user |
+| `migrations/000009_recruiting.up.sql` | `wb_vacancies`, `wb_vacancy_stages`, `wb_applications` (unique per vacancy and candidate) |
+| `departments.go` | Department tree store: unique names, parent cycle and depth guard, head user; delete clears `wb_vacancies.department_id` |
 | `hr_profiles.go` | HR fields per user and team (not identity); full-replace put |
-| `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people and clears `wb_leads.customer_id` |
+| `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people and clears `wb_leads.customer_id`, person delete removes its `wb_applications` |
 | `time_off.go` | Date-only time-off entries: range list, at most 366 days, overlaps allowed |
 | `funnels.go` | Funnels with ordered stages: `PutFunnel` replaces the stage list in one tx, a stage or funnel that has leads cannot be removed (409), unique name per team |
 | `leads.go` | Leads: funnel fixed at create, stage must belong to the funnel, customer empty or an organization of the team, refs share-locked in tx |
+| `vacancies.go` | Vacancies with per-vacancy ordered stages: `PutVacancy` replaces the stage list in one tx, a stage that has applications cannot be removed and a vacancy that has applications cannot be deleted (409); department empty or of the team |
+| `applications.go` | Applications (candidate in a vacancy): vacancy and candidate fixed at create, candidate must be a person contact, stage must belong to the vacancy, one per vacancy and candidate (409), refs share-locked in tx; patch changes stage or status |
 | `doc_text.go` | ProseMirror validation and text extraction (`ExtractDoc`: text, ref_text, linked doc ids) |
 | `doc_comments.go`, `doc_search.go` | Comments, stars, doc backlinks; doc search |
 
@@ -72,7 +77,7 @@ Migrations are append-only: never edit a committed `00000N` file; add the next n
 
 ## Webapp (`webapp/workbench/src`)
 
-`index.tsx` registers eight products (Tracker `/tracker`, Documents `/docs`, Drive `/drive`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Contacts `/contacts`, CRM `/crm`) and
+`index.tsx` registers nine products (Tracker `/tracker`, Documents `/docs`, Drive `/drive`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Contacts `/contacts`, CRM `/crm`, Recruiting `/recruiting`) and
 the websocket handlers, and reloads stores on reconnect.
 
 | File | Role |
@@ -87,6 +92,7 @@ the websocket handlers, and reloads stores on reconnect.
 | `people_store.ts` | People state: team users, HR profiles, departments, `canAdmin`; stale-response guard, mutate-then-reload |
 | `contacts_store.ts` | External contacts state with the same load and mutate pattern |
 | `crm_store.ts` | Funnels and leads state: stale-team guard, optimistic `moveLead` with rollback; pure `leadColumns`, `leadsForCustomer` |
+| `recruiting_store.ts` | Vacancies and applications state: stale-team guard, optimistic `moveApplication` with rollback; pure `applicationColumns`, `applicationsForCandidate` |
 | `time_off_store.ts` | Time-off state for the loaded month range; `monthRange`, `inclusiveDays` |
 | `calendar_layout.ts`, `tz.ts` | Pure layout (week days, month grid, day segments, overlap columns, snap, month chips) and zone math on native `Intl` |
 | `event_form.ts` | Event dialog model: RRULE build/parse (ADR-038 subset), form state, validation, edit diff |
@@ -107,6 +113,10 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/leads_board.tsx` | Leads board: funnel and status filter, stage columns, drag or dialog Stage select to move, lead dialog with inline delete confirm |
 | `components/funnels_tab.tsx` | Funnel CRUD: ordered stage list editor (add, rename, reorder, remove); delete blocked while leads exist |
 | `components/customers_tab.tsx` | Customers (organization contacts) with their leads; search by name or email; "New customer" creates an organization contact through the shared form dialog |
+| `components/recruiting_main.tsx` | Recruiting product (`/recruiting`): Pipeline, Vacancies and Candidates tabs; loads recruiting, contacts and people data |
+| `components/pipeline_board.tsx` | Pipeline board: vacancy and status filter, stage columns, drag to move, application dialog (stage, status) with inline delete confirm |
+| `components/vacancies_tab.tsx` | Vacancy CRUD: title, department, hiring manager, open or closed, ordered stage list editor; delete blocked while applications exist |
+| `components/candidates_tab.tsx` | Candidates (person contacts) with their applications; search by name or email; "New candidate" creates a person contact through the shared form dialog |
 | `components/planner_main.tsx` | Planner product: assigned-issue backlog, one-day time grid, drop or "Schedule" an issue as a 30-minute private block |
 | `components/time_grid.tsx`, `month_grid.tsx`, `event_dialog.tsx` | Day/week time grid (pointer create, move, resize), month grid, event dialog |
 

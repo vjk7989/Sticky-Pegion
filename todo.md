@@ -328,20 +328,20 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 
 | ID | Task | Status | Note |
 |---|---|---|---|
-| H10.1 | Store: migration 000009 + version pins | `[.]` | Dev A executing |
-| H10.2 | Store: vacancies + stages; DeleteDepartment clears vacancy dept | `[ ]` |  |
-| H10.3 | Store: applications; DeleteContact person removes applications | `[ ]` |  |
-| H10.4 | API: vacancies routes + plugin wiring | `[ ]` |  |
-| H10.5 | API: applications routes | `[ ]` |  |
-| H10.6 | Web: types + client calls | `[.]` | Dev D executing |
-| H10.7 | Web: recruiting_store | `[ ]` |  |
-| H10.8 | Web: pipeline board | `[ ]` |  |
-| H10.9 | Web: vacancies tab + stage editor | `[ ]` |  |
-| H10.10 | Web: candidates tab | `[ ]` |  |
-| H10.11 | Web: recruiting_main | `[ ]` |  |
-| H10.12 | Web: /recruiting product 9th + pins | `[ ]` |  |
-| H10.13 | Codebase map rows | `[ ]` |  |
-| H10.R | Push ci/h10-recruiting + draft PR, CI green | `[ ]` |  |
+| H10.1 | Store: migration 000009 + version pins | `[x]` | full local gate green |
+| H10.2 | Store: vacancies + stages; DeleteDepartment clears vacancy dept | `[x]` | full local gate green |
+| H10.3 | Store: applications; DeleteContact person removes applications | `[x]` | full local gate green |
+| H10.4 | API: vacancies routes + plugin wiring | `[x]` | full local gate green |
+| H10.5 | API: applications routes | `[x]` | full local gate green |
+| H10.6 | Web: types + client calls | `[x]` | full local gate green |
+| H10.7 | Web: recruiting_store | `[x]` | full local gate green |
+| H10.8 | Web: pipeline board | `[x]` | full local gate green |
+| H10.9 | Web: vacancies tab + stage editor | `[x]` | full local gate green |
+| H10.10 | Web: candidates tab | `[x]` | full local gate green |
+| H10.11 | Web: recruiting_main | `[x]` | full local gate green |
+| H10.12 | Web: /recruiting product 9th + pins | `[x]` | full local gate green |
+| H10.13 | Codebase map rows | `[x]` | full local gate green |
+| H10.R | Push ci/h10-recruiting + draft PR, CI green | `[.]` | pushed; draft PR CI running |
 | H10.V100 | 100x H10 invariants | `[ ]` | phase end |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
