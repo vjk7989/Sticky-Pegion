@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h10_no_interviews.check.mjs
+# defect: webapp/workbench/src/types.ts:478 edit: an Interview type is added
+# exit: 1
+# digest: 8aba2f0b4fe80241
+FAIL  h10-no-interviews. a planted defect made the check fail at webapp/workbench/src/types.ts:478: edit: an Interview type is added (exit 1)
+FAIL H10 no interviews
+  - types.ts: declares an interview type

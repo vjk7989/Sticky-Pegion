@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/contacts.go","find":"if _, err = tx.ExecContext(ctx, `DELETE FROM wb_applications WHERE candidate_id = $1`, id)","replace":"if _, err = s.db.ExecContext(ctx, `DELETE FROM wb_applications WHERE candidate_id = $1`, id)","why":"applications are deleted outside the delete transaction"},
+{"file":"workbench/server/store/contacts.go","find":"`DELETE FROM wb_applications WHERE candidate_id = $1`, id)","replace":"`DELETE FROM wb_applications WHERE vacancy_id = $1`, id)","why":"deleting a person deletes by the wrong column and leaves its applications behind"}
+]

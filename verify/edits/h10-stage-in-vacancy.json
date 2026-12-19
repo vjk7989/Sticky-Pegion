@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/applications.go","find":"`SELECT 1 FROM wb_vacancy_stages WHERE id = $1 AND vacancy_id = $2 FOR SHARE`, a.StageID, a.VacancyID)","replace":"`SELECT 1 FROM wb_vacancy_stages WHERE id = $1 FOR SHARE`, a.StageID)","why":"the stage lookup accepts a stage of any vacancy"},
+{"file":"workbench/server/store/vacancies.go","find":"\t\tif has {\n\t\t\treturn nil, fmt.Errorf(\"%w: stage has applications\", ErrConflict)\n\t\t}\n","replace":"\t\t_ = has\n","why":"PutVacancy deletes a removed stage even when applications are in it"}
+]

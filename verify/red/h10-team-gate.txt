@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h10_team_gate.check.mjs
+# defect: workbench/server/api_vacancies.go:46 edit: vacancyAccess loads the vacancy but no longer checks team membership
+# exit: 1
+# digest: 0d1fc8d8db671323
+FAIL  h10-team-gate. a planted defect made the check fail at workbench/server/api_vacancies.go:46: edit: vacancyAccess loads the vacancy but no longer checks team membership (exit 1)
+FAIL H10 recruiting team gate
+  - vacancyAccess does not call teamAccess on the loaded row's team

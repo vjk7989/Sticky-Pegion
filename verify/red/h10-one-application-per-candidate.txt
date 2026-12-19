@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h10_one_application_per_candidate.check.mjs
+# defect: workbench/server/store/migrations/000009_recruiting.up.sql:7 edit: the (vacancy_id, candidate_id) index is no longer unique
+# exit: 1
+# digest: 6b841bc23a84e519
+FAIL  h10-one-application-per-candidate. a planted defect made the check fail at workbench/server/store/migrations/000009_recruiting.up.sql:7: edit: the (vacancy_id, candidate_id) index is no longer unique (exit 1)
+FAIL H10 one application per candidate
+  - 000009: no unique (vacancy_id, candidate_id) index on wb_applications

@@ -1,0 +1,5 @@
+[
+{"file":"workbench/server/api_vacancies.go","find":"\tif !p.teamAccess(w, r, v.TeamID) {\n\t\treturn nil\n\t}\n\treturn v","replace":"\treturn v","why":"vacancyAccess loads the vacancy but no longer checks team membership"},
+{"file":"workbench/server/api_applications.go","find":"\tteamID := mux.Vars(r)[\"team_id\"]\n\tif !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tlist, err := p.applications.ListApplications(","replace":"\tteamID := mux.Vars(r)[\"team_id\"]\n\tlist, err := p.applications.ListApplications(","why":"the application list handler no longer checks team membership"},
+{"file":"workbench/server/api_vacancies.go","find":"\tif !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tvar body vacancyBody","replace":"\tif !p.teamAccess(w, r, teamID) || !p.isTeamAdmin(teamID, requestUser(r)) {\n\t\treturn\n\t}\n\tvar body vacancyBody","why":"vacancy create is restricted to team admins, against ADR-126"}
+]

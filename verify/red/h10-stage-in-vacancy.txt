@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h10_stage_in_vacancy.check.mjs
+# defect: workbench/server/store/applications.go:70 edit: the stage lookup accepts a stage of any vacancy
+# exit: 1
+# digest: f666bae04496c887
+FAIL  h10-stage-in-vacancy. a planted defect made the check fail at workbench/server/store/applications.go:70: edit: the stage lookup accepts a stage of any vacancy (exit 1)
+FAIL H10 stage in vacancy
+  - applications.go: the stage lookup does not filter by the application's vacancy_id

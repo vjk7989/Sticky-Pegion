@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h10_person_delete_clears_applications.check.mjs
+# defect: workbench/server/store/contacts.go:233 edit: applications are deleted outside the delete transaction
+# exit: 1
+# digest: 9a36f1d9a124d11a
+FAIL  h10-person-delete-clears-applications. a planted defect made the check fail at workbench/server/store/contacts.go:233: edit: applications are deleted outside the delete transaction (exit 1)
+FAIL H10 person delete clears applications
+  - DeleteContact does not delete the person's applications on the transaction in the non-organization branch
+  - DeleteContact touches wb_applications outside the transaction

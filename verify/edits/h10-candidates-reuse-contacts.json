@@ -1,0 +1,4 @@
+[
+{"file":"webapp/workbench/src/components/candidates_tab.tsx","find":"contacts.filter((c) => c.kind === 'person')","replace":"contacts.filter((c) => c.kind === 'organization')","why":"the candidates tab lists organizations instead of persons"},
+{"file":"workbench/server/store/migrations/000009_recruiting.up.sql","find":"CREATE INDEX wb_applications_candidate ON wb_applications (candidate_id);","replace":"CREATE INDEX wb_applications_candidate ON wb_applications (candidate_id);\nCREATE TABLE wb_candidates (id VARCHAR(26) PRIMARY KEY, team_id VARCHAR(26) NOT NULL);","why":"a separate candidates table is created"}
+]

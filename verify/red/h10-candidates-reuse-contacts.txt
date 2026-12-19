@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h10_candidates_reuse_contacts.check.mjs
+# defect: webapp/workbench/src/components/candidates_tab.tsx:49 edit: the candidates tab lists organizations instead of persons
+# exit: 1
+# digest: 040ebd86680417e9
+FAIL  h10-candidates-reuse-contacts. a planted defect made the check fail at webapp/workbench/src/components/candidates_tab.tsx:49: edit: the candidates tab lists organizations instead of persons (exit 1)
+FAIL H10 candidates reuse contacts
+  - candidates_tab.tsx: candidates are not the person contacts

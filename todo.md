@@ -342,7 +342,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H10.12 | Web: /recruiting product 9th + pins | `[x]` | full local gate green |
 | H10.13 | Codebase map rows | `[x]` | full local gate green |
 | H10.R | Push ci/h10-recruiting + draft PR, CI green | `[x]` | PR #9 CI green (24 pass; docs-preview + deploy known upstream-creds fails) |
-| H10.V100 | 100x H10 invariants | `[ ]` | phase end |
+| H10.V100 | 100x H10 invariants | `[x]` | 100x 34/34 holding (7 h10 rows, real reds; 5 rows synced after H10 edits) |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

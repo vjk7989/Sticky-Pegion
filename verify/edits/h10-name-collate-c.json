@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/store/vacancies.go","find":"ORDER BY lower(title) COLLATE \"C\", id","replace":"ORDER BY lower(title), id","why":"the vacancy listing sorts by the database collation"}
+]

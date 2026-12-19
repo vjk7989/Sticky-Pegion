@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h10_name_collate_c.check.mjs
+# defect: workbench/server/store/vacancies.go:132 edit: the vacancy listing sorts by the database collation
+# exit: 1
+# digest: 26674ed05466ea61
+FAIL  h10-name-collate-c. a planted defect made the check fail at workbench/server/store/vacancies.go:132: edit: the vacancy listing sorts by the database collation (exit 1)
+FAIL H10 name COLLATE C
+  - workbench/server/store/vacancies.go: listing does not sort lower(title) COLLATE "C", id

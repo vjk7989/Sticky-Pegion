@@ -63,7 +63,7 @@ _Last updated: 2026-12-19, Phase 3 H10 Recruiting closed and on master. Read thi
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Next roadmap item: Phase 3 H11 Inventory (`docs/plans/phase-3-huly.md`). Check the 100x ledger first (H10.V100 adds the h10 rows; target 34/34).
+1. Next roadmap item: Phase 3 H11 Inventory (`docs/plans/phase-3-huly.md`). Check the 100x ledger first (ledger is 34/34 after H10.V100).
 2. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)

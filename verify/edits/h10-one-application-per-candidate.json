@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/migrations/000009_recruiting.up.sql","find":"CREATE UNIQUE INDEX wb_applications_pair","replace":"CREATE INDEX wb_applications_pair","why":"the (vacancy_id, candidate_id) index is no longer unique"},
+{"file":"workbench/server/store/applications.go","find":"return fmt.Errorf(\"%w: candidate already applied to this vacancy\", ErrConflict)","replace":"return retryable(err)","why":"a duplicate application is reported as a retryable error, not ErrConflict"}
+]

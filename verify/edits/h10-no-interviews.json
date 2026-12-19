@@ -1,0 +1,5 @@
+[
+{"file":"webapp/workbench/src/types.ts","find":"export type ApplicationStatus = ","replace":"export type Interview = {id: string; application_id: string; at: number};\n\nexport type ApplicationStatus = ","why":"an Interview type is added"},
+{"file":"workbench/server/api.go","find":"\tap := p.withApplications","replace":"\tap := p.withApplications\r\n\tapi.HandleFunc(\"/applications/{application_id}/interviews\", route(map[string]http.HandlerFunc{http.MethodGet: ap(p.handleListApplications)}))","why":"an interviews route is registered"},
+{"file":"workbench/server/store/migrations/000009_recruiting.up.sql","find":"CREATE INDEX wb_applications_candidate ON wb_applications (candidate_id);","replace":"CREATE INDEX wb_applications_candidate ON wb_applications (candidate_id);\nCREATE TABLE wb_interviews (id VARCHAR(26) PRIMARY KEY, application_id VARCHAR(26) NOT NULL);","why":"an interviews table is created"}
+]
