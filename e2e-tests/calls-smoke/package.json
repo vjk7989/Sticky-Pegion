@@ -1,0 +1,9 @@
+{
+  "name": "calls-smoke",
+  "private": true,
+  "type": "module",
+  "description": "CI-only smoke test: three browsers join one Calls room call; see .github/workflows/calls-smoke.yml",
+  "dependencies": {
+    "playwright": "1.62.1"
+  }
+}
