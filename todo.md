@@ -191,7 +191,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H8 | Contacts+HR (plan docs/plans/phase-3-h8-contacts.md; sub-tasks in ### H8 below) | `[x]` | done (ADR-109..115); 100x H8.V100 next |
 | H9 | CRM (plan docs/plans/phase-3-h9-crm.md; sub-tasks in ### H9 below) | `[x]` | PR #8 CI green; ADR-116..122 |
 | H10 | Recruiting (plan docs/plans/phase-3-h10-recruiting.md; sub-tasks in ### H10 below) | `[x]` | PR #9 CI green; ADR-123..129 |
-| H11 | Inventory | `[.]` | wave 1 executing (user: any member, flat categories, optional unique SKU, category required) |
+| H11 | Inventory | `[x]` | PR #10 CI green; ADR-130..135 |
 | H12 | Video office (Calls fork) | `[ ]` |  |
 | H13 | Integrations | `[ ]` |  |
 | H14 | AI (Agents fork) | `[ ]` |  |
@@ -344,7 +344,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H10.R | Push ci/h10-recruiting + draft PR, CI green | `[x]` | PR #9 CI green (24 pass; docs-preview + deploy known upstream-creds fails) |
 | H10.V100 | 100x H10 invariants | `[x]` | 100x 34/34 holding (7 h10 rows, real reds; 5 rows synced after H10 edits) |
 
-### H11 Inventory (plan docs/plans/phase-3-h11-inventory.md) `[.]`
+### H11 Inventory (plan docs/plans/phase-3-h11-inventory.md) `[x]`
 
 | ID | Task | Status | Note |
 |---|---|---|---|
@@ -360,7 +360,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H11.10 | UI: inventory_main | `[x]` | gate green |
 | H11.11 | index.tsx /inventory 10th + pins | `[x]` | gate green |
 | H11.12 | Codebase map | `[x]` | gate green |
-| H11.R | Push ci/h11-inventory + draft PR, CI green | `[.]` | local gate green; push next |
+| H11.R | Push ci/h11-inventory + draft PR, CI green | `[x]` | PR #10 CI green (23 pass; docs-preview + deploy known upstream-creds fails) |
 | H11.V100 | 100x H11 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)

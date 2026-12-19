@@ -882,3 +882,22 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-129: H10 uses one migration, 000009 (2026-12-19)
 - `000009_recruiting` creates wb_vacancies, wb_vacancy_stages and wb_applications with their CHECK constraints and the unique (vacancy_id, candidate_id) index. Vacancy titles sort with `lower(title) COLLATE "C", id` (ADR-108).
+
+
+## ADR-130: H11 inventory model (2026-12-19)
+- Categories are a flat list (user's choice). Every product belongs to one category of the same team (user's choice), checked under `FOR SHARE`. Variants are embedded in the product and the whole list is replaced through `PUT /products/{id}`, as vacancy stages are (ADR-124); kept variant ids stay stable and positions are rewritten 0..n-1. Up to 50 variants per product. No price, description, attributes or stock.
+
+## ADR-131: SKU is optional and unique per team (2026-12-19)
+- User's choice. SKUs live on variants only, may be empty, and a non-empty SKU is unique per team ignoring case (partial unique index `(team_id, lower(sku)) WHERE sku <> ''`). A clash is 409 "sku already used". `PutProduct` clears the product's SKUs before re-setting them, so two variants can swap SKUs in one save.
+
+## ADR-132: Any team member edits H11 inventory (2026-12-19)
+- User's choice. Categories and products are gated by team membership only, as in ADR-119 and ADR-126.
+
+## ADR-133: H11 delete rules (2026-12-19)
+- A category that still has products cannot be deleted (409 "category has products"); the category row is locked `FOR UPDATE` against concurrent product creates. Deleting a product deletes its variants in the same transaction. Hard deletes.
+
+## ADR-134: H11 is one /inventory product (2026-12-19)
+- Inventory is the tenth workbench product (after Recruiting), icon `archive-outline`, with tabs Products and Categories. It reuses `ErrorBanner`, so the `sp.errorText` guard count stays 26/25.
+
+## ADR-135: H11 uses one migration, 000010 (2026-12-19)
+- `000010_inventory` creates wb_product_categories, wb_products and wb_product_variants with no foreign keys (as earlier workbench migrations). Category and product names sort with `lower(name) COLLATE "C", id` (ADR-108). Stock, warehouses and prices are deferred.

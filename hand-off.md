@@ -1,7 +1,10 @@
 # hand-off
-_Last updated: 2026-12-19, Phase 3 H10 Recruiting closed and on master. Read this, then `todo.md`, then the ADRs (latest is ADR-129)._
+_Last updated: 2026-12-19, Phase 3 H11 Inventory closed and on master; H12 Video office planned. Read this, then `todo.md`, then the ADRs (latest is ADR-135)._
 
 ## State
+- **Phase 3 H11 Inventory closed** (2026-12-19). Plan: `docs/plans/phase-3-h11-inventory.md`. ADRs 130-135. Branch `ci/h11-inventory`, on master (PR #10 CI green).
+  - Flat categories; every product needs a same-team category; variants embedded and replaced via PUT; optional SKU unique per team ignoring case (all user's choices). Any team member edits. `/inventory` is the 10th product. One migration, 000010; migration pins are now [1..10].
+  - Process change (user asked for speed): one test writer per wave, devs briefed copy-and-rename with exact lines, next feature planned while CI runs. Devs must never run git stash/checkout/reset while others edit.
 - **Phase 3 H10 Recruiting closed** (2026-12-19). Plan: `docs/plans/phase-3-h10-recruiting.md`. ADRs 123-129. Branch `ci/h10-recruiting`, on master (PR #9 CI green).
   - Candidates are H8 person contacts; deleting a person removes their applications. Each vacancy has its own stage list (1-20; user's choice). Any team member edits (user's choice). `/recruiting` is the 9th product (Pipeline board, Vacancies, Candidates). One migration, 000009; migration pins are now [1..9].
   - Guard tests a new product trips: as in H9 below, plus index_crm_edge (bases list).
@@ -63,7 +66,7 @@ _Last updated: 2026-12-19, Phase 3 H10 Recruiting closed and on master. Read thi
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Next roadmap item: Phase 3 H11 Inventory (`docs/plans/phase-3-huly.md`). Check the 100x ledger first (ledger is 34/34 after H10.V100).
+1. Next: Phase 3 H12 Video office, plan `docs/plans/phase-3-h12-office.md` (user decisions and H12.0 spike recorded there: fork Calls v1.12.7 into a new public vjk7989 repo, empty STUN default, any member manages rooms, delete keeps channel). Run H11.V100 first if not done (target 41/41).
 2. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
