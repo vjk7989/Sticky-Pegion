@@ -7,8 +7,8 @@ import React from 'react';
 import CalendarMain, {computeRange} from './calendar_main';
 import {setHostStore} from './tracker_main';
 
-import {callsWsHandlers} from '../calls_presence';
 import {calendarWsHandlers, getCalendar, resetCalendar} from '../calendar_store';
+import {callsWsHandlers} from '../calls_presence';
 import * as client from '../client';
 import {docsWsHandlers} from '../docs_store';
 import {pluginId} from '../manifest';
