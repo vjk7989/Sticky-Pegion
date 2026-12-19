@@ -191,7 +191,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H8 | Contacts+HR (plan docs/plans/phase-3-h8-contacts.md; sub-tasks in ### H8 below) | `[x]` | done (ADR-109..115); 100x H8.V100 next |
 | H9 | CRM (plan docs/plans/phase-3-h9-crm.md; sub-tasks in ### H9 below) | `[x]` | PR #8 CI green; ADR-116..122 |
 | H10 | Recruiting (plan docs/plans/phase-3-h10-recruiting.md; sub-tasks in ### H10 below) | `[x]` | PR #9 CI green; ADR-123..129 |
-| H11 | Inventory | `[ ]` |  |
+| H11 | Inventory | `[.]` | wave 1 executing (user: any member, flat categories, optional unique SKU, category required) |
 | H12 | Video office (Calls fork) | `[ ]` |  |
 | H13 | Integrations | `[ ]` |  |
 | H14 | AI (Agents fork) | `[ ]` |  |
@@ -343,6 +343,25 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H10.13 | Codebase map rows | `[x]` | full local gate green |
 | H10.R | Push ci/h10-recruiting + draft PR, CI green | `[x]` | PR #9 CI green (24 pass; docs-preview + deploy known upstream-creds fails) |
 | H10.V100 | 100x H10 invariants | `[x]` | 100x 34/34 holding (7 h10 rows, real reds; 5 rows synced after H10 edits) |
+
+### H11 Inventory (plan docs/plans/phase-3-h11-inventory.md) `[.]`
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| H11.1 | Store: migration 000010 + version pins | `[.]` | Dev A executing |
+| H11.2 | Store: product_categories.go | `[ ]` |  |
+| H11.3 | Store: products.go (variants, SKU) | `[ ]` |  |
+| H11.4 | API: product categories | `[ ]` |  |
+| H11.5 | API: products | `[ ]` |  |
+| H11.6 | Web: types + client | `[.]` | Dev D executing |
+| H11.7 | Web: inventory_store | `[ ]` |  |
+| H11.8 | UI: products tab + dialog | `[ ]` |  |
+| H11.9 | UI: categories tab | `[ ]` |  |
+| H11.10 | UI: inventory_main | `[ ]` |  |
+| H11.11 | index.tsx /inventory 10th + pins | `[ ]` |  |
+| H11.12 | Codebase map | `[ ]` |  |
+| H11.R | Push ci/h11-inventory + draft PR, CI green | `[ ]` |  |
+| H11.V100 | 100x H11 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
