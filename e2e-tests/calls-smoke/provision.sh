@@ -68,6 +68,7 @@ UTOKEN="$(login smokeuser1)"
 CFG="$(curl -sS --fail-with-body -H "Authorization: Bearer $UTOKEN" "$BASE/plugins/com.mattermost.calls/config")"
 echo "$CFG" | jq -c '{GroupCallsAllowed, DefaultEnabled, HostControlsAllowed, ICEServersConfigs}'
 [ "$(jq -r .GroupCallsAllowed <<<"$CFG")" = "true" ] || { echo "FAIL: GroupCallsAllowed is not true" >&2; exit 1; }
+[ "$(jq -r .DefaultEnabled <<<"$CFG")" = "true" ] || { echo "FAIL: DefaultEnabled is not true (calls must be on in all channels)" >&2; exit 1; }
 LIC="$(api GET /api/v4/license/client?format=old | jq -c '{IsLicensed}')"
 echo "server licence: $LIC"
 
@@ -89,9 +90,6 @@ fi
 for uid in $(jq -r '.[].id' <<<"$USERS"); do
     api POST "/api/v4/channels/$CHANNEL_ID/members" "{\"user_id\":\"$uid\"}" >/dev/null || true
 done
-
-# The client config reports DefaultEnabled=false, so calls are off in new channels: enable them here.
-api POST "/plugins/com.mattermost.calls/$CHANNEL_ID" '{"enabled":true}' >/dev/null
 
 jq -n --arg base "$BASE" --arg team "smoke" --arg tid "$TEAM_ID" --arg cid "$CHANNEL_ID" --arg cn "$CHANNEL_NAME" \
     --arg room "$ROOM_ID" --arg pw "$PW" --argjson users "$USERS" \

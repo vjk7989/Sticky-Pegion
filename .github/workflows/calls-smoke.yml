@@ -8,7 +8,7 @@ on:
       calls_url:
         description: "Calls plugin tarball URL (linux-amd64)"
         required: false
-        default: "https://github.com/vjk7989/Sticky-Pegion-Calls/releases/download/v1.12.7-sp.1/com.mattermost.calls-1.12.7-sp.1-linux-amd64-slim.tar.gz"
+        default: "https://github.com/vjk7989/Sticky-Pegion-Calls/releases/download/v1.12.7-sp.2/com.mattermost.calls-1.12.7-sp.2-linux-amd64-slim.tar.gz"
   pull_request:
     paths:
       - "workbench/**"
@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 env:
-  CALLS_URL: ${{ inputs.calls_url || 'https://github.com/vjk7989/Sticky-Pegion-Calls/releases/download/v1.12.7-sp.1/com.mattermost.calls-1.12.7-sp.1-linux-amd64-slim.tar.gz' }}
+  CALLS_URL: ${{ inputs.calls_url || 'https://github.com/vjk7989/Sticky-Pegion-Calls/releases/download/v1.12.7-sp.2/com.mattermost.calls-1.12.7-sp.2-linux-amd64-slim.tar.gz' }}
 
 jobs:
   smoke:
