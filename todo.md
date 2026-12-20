@@ -392,15 +392,15 @@ Plan: `docs/plans/phase-3-h13-integrations.md`. User: Telegram first, calendar s
 
 | ID | Task | Status | Note |
 |---|---|---|---|
-| H13a.1 | Telegram client + KV link helpers | `[.]` | Dev A wave 1 |
-| H13a.2 | Secret setting + OnConfigurationChange | `[ ]` |  |
-| H13a.3 | API: status/link/unlink | `[ ]` |  |
-| H13a.4 | Webhook /webhooks/telegram | `[ ]` |  |
-| H13a.5 | Forward inbox items (label + snippet + link) | `[ ]` |  |
-| H13a.6 | Web: types + client | `[.]` | Dev B wave 1 |
-| H13a.7 | UI: Telegram dialog in Inbox | `[ ]` |  |
-| H13a.8 | Codebase map + README | `[ ]` |  |
-| H13a.R | Whole suites, push, draft PR, CI green | `[ ]` |  |
+| H13a.1 | Telegram client + KV link helpers | `[x]` | gate green |
+| H13a.2 | Secret setting + OnConfigurationChange | `[x]` | gate green |
+| H13a.3 | API: status/link/unlink | `[x]` | gate green |
+| H13a.4 | Webhook /webhooks/telegram | `[x]` | gate green |
+| H13a.5 | Forward inbox items (label + snippet + link) | `[x]` | gate green |
+| H13a.6 | Web: types + client | `[x]` | gate green |
+| H13a.7 | UI: Telegram dialog in Inbox | `[x]` | gate green |
+| H13a.8 | Codebase map + README | `[x]` | gate green |
+| H13a.R | Whole suites, push, draft PR, CI green | `[.]` | local gate green; push next |
 | H13a.V100 | 100x H13a invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)

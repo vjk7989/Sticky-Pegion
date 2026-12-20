@@ -46,6 +46,11 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `hooks.go` | Post hooks: `@mention` parsing (`parseMentions`), issue-key refs from posts (ADR-023) |
 | `docs_notify.go` | Doc saves and comments: issue refs into `wb_refs`, new `@mentions` into the inbox (ADR-032/033) |
 | `websocket.go` | `wirePayload`, `publishToTeam`, `publishToUser` |
+| `telegram.go` | Telegram Bot API client (`tgClient`: `getMe`, `setWebhook`, `sendMessage`; errors never carry the token), `webhookSecret` (HMAC of the token), KV link helpers `tgChat`, `tgLink`, `tgUnlink` (`tgchat_`, `tguser_`, `tgcode_` keys) |
+| `configuration.go` | `OnConfigurationChange`: reads the `TelegramBotToken` secret setting (plugin.json `settings_schema`); with a token and an https Site URL it runs `getMe` and `setWebhook` in a goroutine and stores `p.tg`; otherwise Telegram stays off |
+| `api_telegram.go` | Per-user Telegram endpoints (status, connect code, disconnect) |
+| `telegram_webhook.go` | `POST /webhooks/telegram` on the root router, checked against the secret header; links a chat on the connect code and unlinks on `/stop` |
+| `telegram_notify.go` | `forwardTelegram`: `publishToUser` forwards each `inbox_item` to the user's linked chat (kind label, snippet capped at 140 runes, Inbox link); a 403 unlinks the chat |
 | `permissions.go` | Team permission checks; `isTeamAdmin` (team admin = ManageTeam) gates HR admin writes |
 
 Store (`workbench/server/store`):
@@ -112,6 +117,7 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/doc_editor.tsx`, `doc_link_picker.tsx` | TipTap editor, autosave on per-doc sessions, conflict banner, link picker |
 | `components/doc_aside.tsx` | Comments, History and Links tabs |
 | `components/inbox_main.tsx`, `backlinks.tsx` | Inbox and "Mentioned in" lists |
+| `components/telegram_dialog.tsx` | Inbox Telegram dialog: connect, status, disconnect (`client.ts` has the matching telegram calls) |
 | `components/calendar_main.tsx` | Calendar product: toolbar, calendar list, day/week/month, `?event=&at=` deep link, event create/edit/delete wiring |
 | `components/drive_main.tsx`, `drive_move_dialog.tsx` | Drive product: breadcrumb, folder/file table, upload and drop, rename, inline delete confirm; move dialog |
 | `components/contacts_main.tsx` | Contacts product (`/contacts`): People, Contacts, Departments, Org chart and Time off tabs; loads people data |
