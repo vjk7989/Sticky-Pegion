@@ -1,0 +1,11 @@
+# made by 100x verify mutate
+# command: node verify/h13_tg_webhook_constant_time.check.mjs
+# defect: workbench/server/telegram_webhook.go:41 edit: the secret is compared with != , which leaks timing
+# exit: 1
+# digest: 390dd8a5203379e5
+FAIL  h13-tg-webhook-constant-time. a planted defect made the check fail at workbench/server/telegram_webhook.go:41: edit: the secret is compared with != , which leaks timing (exit 1)
+FAIL H13 Telegram webhook constant-time secret
+  - the webhook does not compare the secret with ConstantTimeCompare(...) != 1 and return 401
+  - the disabled check, header read and compare are out of order
+  - the webhook compares the secret another way
+  - the webhook compares the secret more than once

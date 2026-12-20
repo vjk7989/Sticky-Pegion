@@ -1,0 +1,21 @@
+$ node verify/h13_tg_code_single_use.check.mjs
+mutate h13-tg-code-single-use
+files workbench/server/api_telegram.go, workbench/server/telegram_webhook.go
+planted 6 edits from the list you wrote.
+killed    6. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     6 of 6 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/api_telegram.go:21  edit: link codes never expire. exit 1
+  killed    workbench/server/api_telegram.go:21  edit: link codes are stored with no expiry. exit 1
+  killed    workbench/server/api_telegram.go:20  edit: the link code is guessable from the user id. exit 1
+  killed    workbench/server/telegram_webhook.go:95  edit: the code is deleted non-atomically, so two /start messages can both redeem it. exit 1
+  killed    workbench/server/telegram_webhook.go:96  edit: a lost compare-and-delete still links the chat. exit 1
+  killed    workbench/server/telegram_webhook.go:95  edit: the code is never consumed and can be reused. exit 1

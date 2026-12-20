@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h13_tg_code_single_use.check.mjs
+# defect: workbench/server/api_telegram.go:21 edit: link codes never expire
+# exit: 1
+# digest: 50fdf327e0374c9b
+FAIL  h13-tg-code-single-use. a planted defect made the check fail at workbench/server/api_telegram.go:21: edit: link codes never expire (exit 1)
+FAIL H13 Telegram link code single use
+  - the link code expiry is 0, want 600

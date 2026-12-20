@@ -1,0 +1,7 @@
+[
+{"file":"workbench/server/telegram_webhook.go","find":"m != nil && m.Chat.Type == \"private\"","replace":"m != nil","why":"group and channel messages are acted on"},
+{"file":"workbench/server/telegram_webhook.go","find":"m.Chat.Type == \"private\"","replace":"m.Chat.Type != \"channel\"","why":"group chats pass the filter"},
+{"file":"workbench/server/telegram_webhook.go","find":"m != nil && m.Chat.Type == \"private\"","replace":"m != nil && (m.Chat.Type == \"private\" || m.Chat.Type == \"group\")","why":"group chats are accepted too"},
+{"file":"workbench/server/telegram_webhook.go","find":"if m := up.Message; m != nil && m.Chat.Type == \"private\" {\n\t\tp.tgHandleMessage(st, m.Chat.ID, m.Text)\n\t}","replace":"if m := up.Message; m != nil {\n\t\tif m.Chat.Type != \"private\" {\n\t\t\tp.API.LogDebug(\"telegram: message from a non-private chat\")\n\t\t}\n\t\tp.tgHandleMessage(st, m.Chat.ID, m.Text)\n\t}","why":"a non-private chat is only logged, then handled anyway"},
+{"file":"workbench/server/telegram_webhook.go","find":"Type string `json:\"type\"`","replace":"Type string `json:\"chat_type\"`","why":"Chat.Type reads a field Telegram does not send"}
+]

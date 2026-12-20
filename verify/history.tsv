@@ -766,3 +766,151 @@ ts	id	event	commit	hash	note	result
 2026-12-20T05:09:22Z	h12-create-rollback	run	8773241b	ff00491b50eb9c53	exit 0, 0.1 s	holds
 2026-12-20T05:09:22Z	h12-join-origin	run	8773241b	9d92c753056d19c2	exit 0, 0.1 s	holds
 2026-12-20T05:09:23Z	h12-calls-egress	run	8773241b	bc96dce58aa821c8	exit 0, 0.2 s	holds
+2026-12-20T07:49:02Z	h13-tg-token-secret	add	8dc9aa29	9ff547aa1aae7424	plugin.json declares TelegramBotToken once, as a text setting with secret: true and no default, and the server reads that same key into its configuration (H13)	unchecked
+2026-12-20T07:49:03Z	h13-tg-token-redacted	add	8dc9aa29	613ccf41a4f8e3af	tgClient.call returns only fixed-text errors (never the wrapped *url.Error, the token URL or Telegram's description), its wrappers build no errors, and no log call in the Telegram code passes anything but error text (H13)	unchecked
+2026-12-20T07:49:03Z	h13-tg-webhook-constant-time	add	8dc9aa29	f44cc46da1a3d7b0	The Telegram webhook returns 503 when the bot is off, then compares the secret header once with subtle.ConstantTimeCompare and returns 401 on a mismatch, before any body read, KV call or message handling (H13)	unchecked
+2026-12-20T07:49:03Z	h13-webhooks-outside-api-v1	add	8dc9aa29	50995ef4e753f8a1	/webhooks/telegram is registered bare on the root router, outside route() and the /api/v1 subrouter, and is the only root route; every /api/v1 Telegram route goes through route(), and setWebhook points Telegram at /plugins/<id>/webhooks/telegram (H13)	unchecked
+2026-12-20T07:49:04Z	h13-tg-code-single-use	add	8dc9aa29	b463ebc57a2a3353	A Telegram link code is a model.NewId() stored with KVSetWithExpiry for 600 seconds, and /start links the chat only after KVCompareAndDelete of that code succeeded; nothing else writes or deletes a code (H13)	unchecked
+2026-12-20T07:49:05Z	h13-tg-private-only	add	8dc9aa29	716d54a1185786e1	The Telegram webhook calls tgHandleMessage only inside m != nil && m.Chat.Type == "private", with Chat.Type read from chat.type, and that is the only way into the message handler (H13)	unchecked
+2026-12-20T07:49:05Z	h13-tg-text-bounded	add	8dc9aa29	9cd63641af913631	A forwarded Telegram notice is only the fixed kind label line, the snippet cut to tgSnippetRunes = 140 runes, and the site or team Inbox link; forwardTelegram reads no inbox field but Kind, Snippet and TeamID (H13)	unchecked
+2026-12-20T07:49:05Z	h13-tg-newest-setup-wins	add	8dc9aa29	4edb8c45657c8d79	OnConfigurationChange first takes a new generation with cfgGen.Add(1), and its setup goroutine stores the bot state, or nil, only after checking that generation is still current, after the Telegram calls finish (H13)	unchecked
+2026-12-20T07:49:11Z	h13-tg-token-secret	run	8dc9aa29	9ff547aa1aae7424	exit 0, 0.1 s	holds
+2026-12-20T07:51:20Z	h13-tg-token-secret	mutate	8dc9aa29	9ff547aa1aae7424	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h13-tg-token-secret.txt	killed 4 of 4
+2026-12-20T07:51:20Z	h13-tg-token-redacted	run	8dc9aa29	613ccf41a4f8e3af	exit 0, 0.2 s	holds
+2026-12-20T07:53:42Z	h13-tg-token-redacted	mutate	8dc9aa29	613ccf41a4f8e3af	killed 6, survived 0, invalid 0. 6 planted. Report in verify/mutation/h13-tg-token-redacted.txt	killed 6 of 6
+2026-12-20T07:53:42Z	h13-tg-webhook-constant-time	run	8dc9aa29	f44cc46da1a3d7b0	exit 0, 0.2 s	holds
+2026-12-20T07:56:24Z	h13-tg-webhook-constant-time	mutate	8dc9aa29	f44cc46da1a3d7b0	killed 5, survived 0, invalid 0. 5 planted. Report in verify/mutation/h13-tg-webhook-constant-time.txt	killed 5 of 5
+2026-12-20T07:56:25Z	h13-webhooks-outside-api-v1	run	8dc9aa29	50995ef4e753f8a1	exit 0, 0.2 s	holds
+2026-12-20T07:58:50Z	h13-webhooks-outside-api-v1	mutate	8dc9aa29	50995ef4e753f8a1	killed 5, survived 0, invalid 0. 5 planted. Report in verify/mutation/h13-webhooks-outside-api-v1.txt	killed 5 of 5
+2026-12-20T07:58:51Z	h13-tg-code-single-use	run	8dc9aa29	b463ebc57a2a3353	exit 0, 0.1 s	holds
+2026-12-20T08:00:55Z	h13-tg-code-single-use	mutate	8dc9aa29	b463ebc57a2a3353	killed 6, survived 0, invalid 0. 6 planted. Report in verify/mutation/h13-tg-code-single-use.txt	killed 6 of 6
+2026-12-20T08:00:56Z	h13-tg-private-only	run	8dc9aa29	716d54a1185786e1	exit 0, 0.1 s	holds
+2026-12-20T08:02:25Z	h13-tg-private-only	mutate	8dc9aa29	716d54a1185786e1	killed 5, survived 0, invalid 0. 5 planted. Report in verify/mutation/h13-tg-private-only.txt	killed 5 of 5
+2026-12-20T08:02:26Z	h13-tg-text-bounded	run	8dc9aa29	9cd63641af913631	exit 0, 0.1 s	holds
+2026-12-20T08:03:52Z	h13-tg-text-bounded	mutate	8dc9aa29	9cd63641af913631	killed 7, survived 0, invalid 0. 7 planted. Report in verify/mutation/h13-tg-text-bounded.txt	killed 7 of 7
+2026-12-20T08:03:52Z	h13-tg-newest-setup-wins	run	8dc9aa29	4edb8c45657c8d79	exit 0, 0.1 s	holds
+2026-12-20T08:05:20Z	h13-tg-newest-setup-wins	mutate	8dc9aa29	4edb8c45657c8d79	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h13-tg-newest-setup-wins.txt	killed 4 of 4
+2026-12-20T08:07:36Z	h8-no-user-copy	run	8dc9aa29	c68526bc8c2ac7a3	exit 0, 0.2 s	holds
+2026-12-20T08:07:37Z	h8-no-user-copy	sync	8dc9aa29	c68526bc8c2ac7a3	H13a only added Telegram routes in api.go, TelegramStatus in types.ts and three Telegram calls in client.ts (diff 8773241b..8dc9aa29); no contact, lead, interview or stock code changed, check re-run green	holds
+2026-12-20T08:07:37Z	h9-customers-reuse-contacts	run	8dc9aa29	efc206d7ad5d280f	exit 0, 0.2 s	holds
+2026-12-20T08:07:38Z	h9-customers-reuse-contacts	sync	8dc9aa29	efc206d7ad5d280f	H13a only added Telegram routes in api.go, TelegramStatus in types.ts and three Telegram calls in client.ts (diff 8773241b..8dc9aa29); no contact, lead, interview or stock code changed, check re-run green	holds
+2026-12-20T08:07:39Z	h9-no-deal-value	run	8dc9aa29	222c7713b3704473	exit 0, 0.2 s	holds
+2026-12-20T08:07:39Z	h9-no-deal-value	sync	8dc9aa29	222c7713b3704473	H13a only added Telegram routes in api.go, TelegramStatus in types.ts and three Telegram calls in client.ts (diff 8773241b..8dc9aa29); no contact, lead, interview or stock code changed, check re-run green	holds
+2026-12-20T08:07:40Z	h10-candidates-reuse-contacts	run	8dc9aa29	6aa03518f1d57480	exit 0, 0.2 s	holds
+2026-12-20T08:07:40Z	h10-candidates-reuse-contacts	sync	8dc9aa29	6aa03518f1d57480	H13a only added Telegram routes in api.go, TelegramStatus in types.ts and three Telegram calls in client.ts (diff 8773241b..8dc9aa29); no contact, lead, interview or stock code changed, check re-run green	holds
+2026-12-20T08:07:41Z	h10-no-interviews	run	8dc9aa29	8e98603ec55fe5d3	exit 0, 0.1 s	holds
+2026-12-20T08:07:41Z	h10-no-interviews	sync	8dc9aa29	8e98603ec55fe5d3	H13a only added Telegram routes in api.go, TelegramStatus in types.ts and three Telegram calls in client.ts (diff 8773241b..8dc9aa29); no contact, lead, interview or stock code changed, check re-run green	holds
+2026-12-20T08:07:41Z	h11-no-stock	run	8dc9aa29	b6fceed2e75aafb6	exit 0, 0.2 s	holds
+2026-12-20T08:07:42Z	h11-no-stock	sync	8dc9aa29	b6fceed2e75aafb6	H13a only added Telegram routes in api.go, TelegramStatus in types.ts and three Telegram calls in client.ts (diff 8773241b..8dc9aa29); no contact, lead, interview or stock code changed, check re-run green	holds
+2026-12-20T08:07:47Z	r1-shell-branding	run	8dc9aa29	2604e8d4fb53c662	exit 0, 0.2 s	holds
+2026-12-20T08:07:47Z	r1-text-denylist	run	8dc9aa29	fe87e3cc00bf1dcd	exit 0, 43.4 s	holds
+2026-12-20T08:08:30Z	r2-loader	run	8dc9aa29	fcb107c5704d19a9	exit 0, 0.2 s	holds
+2026-12-20T08:08:30Z	r3-tokens	run	8dc9aa29	4f0c3955a01d4531	exit 0, 0.5 s	holds
+2026-12-20T08:08:31Z	r4-icons	run	8dc9aa29	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-20T08:08:31Z	r5-fonts	run	8dc9aa29	03fb6b1f0a86b327	exit 0, 2.7 s	holds
+2026-12-20T08:08:34Z	s1-egress	run	8dc9aa29	46690b5dbe0d9e5f	exit 0, 2.8 s	holds
+2026-12-20T08:08:36Z	s1-no-enterprise	run	8dc9aa29	b538a84bf4d1ab59	exit 0, 1.5 s	holds
+2026-12-20T08:08:38Z	s1-no-giphy-key	run	8dc9aa29	167f0882f078176e	exit 0, 1.5 s	holds
+2026-12-20T08:08:39Z	s1-packaging	run	8dc9aa29	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-20T08:08:40Z	s3-module-path	run	8dc9aa29	85951fd614336dca	exit 0, 3 s	holds
+2026-12-20T08:08:43Z	s6-independence-gate	run	8dc9aa29	ed2effada9dd5ff6	exit 0, 78.3 s	holds
+2026-12-20T08:10:01Z	h7-drive-team-gate	run	8dc9aa29	f64668e699c6a2d9	exit 0, 0.1 s	holds
+2026-12-20T08:10:01Z	h7-drive-attachment-only	run	8dc9aa29	b4b76021ecee6850	exit 0, 0.2 s	holds
+2026-12-20T08:10:01Z	h7-drive-no-channel	run	8dc9aa29	251d29d377c094b8	exit 0, 0.2 s	holds
+2026-12-20T08:10:01Z	h7-drive-name-rule	run	8dc9aa29	bd6856abb35c4614	exit 0, 0.1 s	holds
+2026-12-20T08:10:01Z	h8-hr-team-gate	run	8dc9aa29	c67eb18a13d93d6f	exit 0, 0.2 s	holds
+2026-12-20T08:10:02Z	h8-admin-only	run	8dc9aa29	f6a9ebddf155c32a	exit 0, 0.2 s	holds
+2026-12-20T08:10:02Z	h8-no-user-copy	run	8dc9aa29	c68526bc8c2ac7a3	exit 0, 0.1 s	holds
+2026-12-20T08:10:02Z	h8-date-only	run	8dc9aa29	c27499a84572927e	exit 0, 0.1 s	holds
+2026-12-20T08:10:02Z	h8-name-collate-c	run	8dc9aa29	23161e4c7064c059	exit 0, 0.1 s	holds
+2026-12-20T08:10:02Z	h9-team-gate	run	8dc9aa29	14e20532ad226d18	exit 0, 0.1 s	holds
+2026-12-20T08:10:02Z	h9-stage-in-funnel	run	8dc9aa29	4928b204c87b061f	exit 0, 0.1 s	holds
+2026-12-20T08:10:02Z	h9-org-delete-clears-leads	run	8dc9aa29	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T08:10:03Z	h9-name-collate-c	run	8dc9aa29	fb200fe819d87644	exit 0, 0.1 s	holds
+2026-12-20T08:10:03Z	h9-customers-reuse-contacts	run	8dc9aa29	efc206d7ad5d280f	exit 0, 0.1 s	holds
+2026-12-20T08:10:03Z	h9-no-deal-value	run	8dc9aa29	222c7713b3704473	exit 0, 0.1 s	holds
+2026-12-20T08:10:03Z	h10-team-gate	run	8dc9aa29	65e2ed0d6d20bc1d	exit 0, 0.1 s	holds
+2026-12-20T08:10:03Z	h10-stage-in-vacancy	run	8dc9aa29	09688dd05a63579a	exit 0, 0.2 s	holds
+2026-12-20T08:10:03Z	h10-candidates-reuse-contacts	run	8dc9aa29	6aa03518f1d57480	exit 0, 0.2 s	holds
+2026-12-20T08:10:03Z	h10-person-delete-clears-applications	run	8dc9aa29	c0ca0636216c7ada	exit 0, 0.2 s	holds
+2026-12-20T08:10:04Z	h10-one-application-per-candidate	run	8dc9aa29	7b70c2869c3c7bb4	exit 0, 0.1 s	holds
+2026-12-20T08:10:04Z	h10-name-collate-c	run	8dc9aa29	00dff7773af96b60	exit 0, 0.2 s	holds
+2026-12-20T08:10:04Z	h10-no-interviews	run	8dc9aa29	8e98603ec55fe5d3	exit 0, 0.2 s	holds
+2026-12-20T08:10:04Z	h11-team-gate	run	8dc9aa29	21b74137b6ec8c65	exit 0, 0.1 s	holds
+2026-12-20T08:10:04Z	h11-category-in-team	run	8dc9aa29	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T08:10:04Z	h11-category-delete-guard	run	8dc9aa29	e9b370e159c62c74	exit 0, 0.1 s	holds
+2026-12-20T08:10:04Z	h11-variants-with-product	run	8dc9aa29	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T08:10:05Z	h11-sku-unique	run	8dc9aa29	ed72983c99d39ab6	exit 0, 0.1 s	holds
+2026-12-20T08:10:05Z	h11-name-collate-c	run	8dc9aa29	28689d7caff29591	exit 0, 0.1 s	holds
+2026-12-20T08:10:05Z	h11-no-stock	run	8dc9aa29	b6fceed2e75aafb6	exit 0, 0.1 s	holds
+2026-12-20T08:10:05Z	h12-team-gate	run	8dc9aa29	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T08:10:05Z	h12-no-overlap	run	8dc9aa29	fe789cc210b3edac	exit 0, 0.1 s	holds
+2026-12-20T08:10:05Z	h12-grid-bounds	run	8dc9aa29	78f82ee45340afb5	exit 0, 0.1 s	holds
+2026-12-20T08:10:05Z	h12-delete-keeps-channel	run	8dc9aa29	fa952da52e641aa5	exit 0, 0.1 s	holds
+2026-12-20T08:10:05Z	h12-create-rollback	run	8dc9aa29	ff00491b50eb9c53	exit 0, 0.2 s	holds
+2026-12-20T08:10:06Z	h12-join-origin	run	8dc9aa29	9d92c753056d19c2	exit 0, 0.2 s	holds
+2026-12-20T08:10:06Z	h12-calls-egress	run	8dc9aa29	bc96dce58aa821c8	exit 0, 0.4 s	holds
+2026-12-20T08:10:06Z	h13-tg-token-secret	run	8dc9aa29	9ff547aa1aae7424	exit 0, 0.2 s	holds
+2026-12-20T08:10:06Z	h13-tg-token-redacted	run	8dc9aa29	613ccf41a4f8e3af	exit 0, 0.2 s	holds
+2026-12-20T08:10:07Z	h13-tg-webhook-constant-time	run	8dc9aa29	f44cc46da1a3d7b0	exit 0, 0.2 s	holds
+2026-12-20T08:10:07Z	h13-webhooks-outside-api-v1	run	8dc9aa29	50995ef4e753f8a1	exit 0, 0.2 s	holds
+2026-12-20T08:10:07Z	h13-tg-code-single-use	run	8dc9aa29	b463ebc57a2a3353	exit 0, 0.2 s	holds
+2026-12-20T08:10:07Z	h13-tg-private-only	run	8dc9aa29	716d54a1185786e1	exit 0, 0.2 s	holds
+2026-12-20T08:10:07Z	h13-tg-text-bounded	run	8dc9aa29	9cd63641af913631	exit 0, 0.2 s	holds
+2026-12-20T08:10:07Z	h13-tg-newest-setup-wins	run	8dc9aa29	4edb8c45657c8d79	exit 0, 0.1 s	holds
+2026-12-20T10:44:45Z	r1-shell-branding	run	8dc9aa29	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-20T10:44:45Z	r1-text-denylist	run	8dc9aa29	fe87e3cc00bf1dcd	exit 0, 36.9 s	holds
+2026-12-20T10:45:22Z	r2-loader	run	8dc9aa29	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-20T10:45:22Z	r3-tokens	run	8dc9aa29	4f0c3955a01d4531	exit 0, 0.4 s	holds
+2026-12-20T10:45:22Z	r4-icons	run	8dc9aa29	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-20T10:45:22Z	r5-fonts	run	8dc9aa29	03fb6b1f0a86b327	exit 0, 2.3 s	holds
+2026-12-20T10:45:24Z	s1-egress	run	8dc9aa29	46690b5dbe0d9e5f	exit 0, 3.3 s	holds
+2026-12-20T10:45:28Z	s1-no-enterprise	run	8dc9aa29	b538a84bf4d1ab59	exit 0, 1.2 s	holds
+2026-12-20T10:45:29Z	s1-no-giphy-key	run	8dc9aa29	167f0882f078176e	exit 0, 1.2 s	holds
+2026-12-20T10:45:30Z	s1-packaging	run	8dc9aa29	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-20T10:45:30Z	s3-module-path	run	8dc9aa29	85951fd614336dca	exit 0, 3.1 s	holds
+2026-12-20T10:45:33Z	s6-independence-gate	run	8dc9aa29	ed2effada9dd5ff6	exit 0, 57.8 s	holds
+2026-12-20T10:46:31Z	h7-drive-team-gate	run	8dc9aa29	f64668e699c6a2d9	exit 0, 0.1 s	holds
+2026-12-20T10:46:31Z	h7-drive-attachment-only	run	8dc9aa29	b4b76021ecee6850	exit 0, 0.1 s	holds
+2026-12-20T10:46:31Z	h7-drive-no-channel	run	8dc9aa29	251d29d377c094b8	exit 0, 0.1 s	holds
+2026-12-20T10:46:32Z	h7-drive-name-rule	run	8dc9aa29	bd6856abb35c4614	exit 0, 0.1 s	holds
+2026-12-20T10:46:32Z	h8-hr-team-gate	run	8dc9aa29	c67eb18a13d93d6f	exit 0, 0.1 s	holds
+2026-12-20T10:46:32Z	h8-admin-only	run	8dc9aa29	f6a9ebddf155c32a	exit 0, 0.1 s	holds
+2026-12-20T10:46:32Z	h8-no-user-copy	run	8dc9aa29	c68526bc8c2ac7a3	exit 0, 0.1 s	holds
+2026-12-20T10:46:32Z	h8-date-only	run	8dc9aa29	c27499a84572927e	exit 0, 0.1 s	holds
+2026-12-20T10:46:32Z	h8-name-collate-c	run	8dc9aa29	23161e4c7064c059	exit 0, 0.1 s	holds
+2026-12-20T10:46:32Z	h9-team-gate	run	8dc9aa29	14e20532ad226d18	exit 0, 0.1 s	holds
+2026-12-20T10:46:32Z	h9-stage-in-funnel	run	8dc9aa29	4928b204c87b061f	exit 0, 0.1 s	holds
+2026-12-20T10:46:32Z	h9-org-delete-clears-leads	run	8dc9aa29	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T10:46:32Z	h9-name-collate-c	run	8dc9aa29	fb200fe819d87644	exit 0, 0.1 s	holds
+2026-12-20T10:46:33Z	h9-customers-reuse-contacts	run	8dc9aa29	efc206d7ad5d280f	exit 0, 0.1 s	holds
+2026-12-20T10:46:33Z	h9-no-deal-value	run	8dc9aa29	222c7713b3704473	exit 0, 0.1 s	holds
+2026-12-20T10:46:33Z	h10-team-gate	run	8dc9aa29	65e2ed0d6d20bc1d	exit 0, 0.1 s	holds
+2026-12-20T10:46:33Z	h10-stage-in-vacancy	run	8dc9aa29	09688dd05a63579a	exit 0, 0.1 s	holds
+2026-12-20T10:46:33Z	h10-candidates-reuse-contacts	run	8dc9aa29	6aa03518f1d57480	exit 0, 0.1 s	holds
+2026-12-20T10:46:33Z	h10-person-delete-clears-applications	run	8dc9aa29	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T10:46:33Z	h10-one-application-per-candidate	run	8dc9aa29	7b70c2869c3c7bb4	exit 0, 0.1 s	holds
+2026-12-20T10:46:33Z	h10-name-collate-c	run	8dc9aa29	00dff7773af96b60	exit 0, 0.1 s	holds
+2026-12-20T10:46:33Z	h10-no-interviews	run	8dc9aa29	8e98603ec55fe5d3	exit 0, 0.1 s	holds
+2026-12-20T10:46:34Z	h11-team-gate	run	8dc9aa29	21b74137b6ec8c65	exit 0, 0.1 s	holds
+2026-12-20T10:46:34Z	h11-category-in-team	run	8dc9aa29	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T10:46:34Z	h11-category-delete-guard	run	8dc9aa29	e9b370e159c62c74	exit 0, 0.1 s	holds
+2026-12-20T10:46:34Z	h11-variants-with-product	run	8dc9aa29	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T10:46:34Z	h11-sku-unique	run	8dc9aa29	ed72983c99d39ab6	exit 0, 0.1 s	holds
+2026-12-20T10:46:34Z	h11-name-collate-c	run	8dc9aa29	28689d7caff29591	exit 0, 0.1 s	holds
+2026-12-20T10:46:34Z	h11-no-stock	run	8dc9aa29	b6fceed2e75aafb6	exit 0, 0.1 s	holds
+2026-12-20T10:46:34Z	h12-team-gate	run	8dc9aa29	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T10:46:34Z	h12-no-overlap	run	8dc9aa29	fe789cc210b3edac	exit 0, 0.1 s	holds
+2026-12-20T10:46:35Z	h12-grid-bounds	run	8dc9aa29	78f82ee45340afb5	exit 0, 0.1 s	holds
+2026-12-20T10:46:35Z	h12-delete-keeps-channel	run	8dc9aa29	fa952da52e641aa5	exit 0, 0.1 s	holds
+2026-12-20T10:46:35Z	h12-create-rollback	run	8dc9aa29	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T10:46:35Z	h12-join-origin	run	8dc9aa29	9d92c753056d19c2	exit 0, 0.1 s	holds
+2026-12-20T10:46:35Z	h12-calls-egress	run	8dc9aa29	bc96dce58aa821c8	exit 0, 0.2 s	holds
+2026-12-20T10:46:35Z	h13-tg-token-secret	run	8dc9aa29	9ff547aa1aae7424	exit 0, 0.1 s	holds
+2026-12-20T10:46:35Z	h13-tg-token-redacted	run	8dc9aa29	613ccf41a4f8e3af	exit 0, 0.1 s	holds
+2026-12-20T10:46:35Z	h13-tg-webhook-constant-time	run	8dc9aa29	f44cc46da1a3d7b0	exit 0, 0.1 s	holds
+2026-12-20T10:46:36Z	h13-webhooks-outside-api-v1	run	8dc9aa29	50995ef4e753f8a1	exit 0, 0.1 s	holds
+2026-12-20T10:46:36Z	h13-tg-code-single-use	run	8dc9aa29	b463ebc57a2a3353	exit 0, 0.1 s	holds
+2026-12-20T10:46:36Z	h13-tg-private-only	run	8dc9aa29	716d54a1185786e1	exit 0, 0.1 s	holds
+2026-12-20T10:46:36Z	h13-tg-text-bounded	run	8dc9aa29	9cd63641af913631	exit 0, 0.1 s	holds
+2026-12-20T10:46:36Z	h13-tg-newest-setup-wins	run	8dc9aa29	4edb8c45657c8d79	exit 0, 0.1 s	holds

@@ -1,7 +1,11 @@
 # hand-off
-_Last updated: 2026-12-20, Phase 3 H12 Virtual office closed and on master (8773241b). Read this, then `todo.md`, then the ADRs (latest is ADR-143)._
+_Last updated: 2026-12-20, Phase 3 H13a Telegram closed and on master; H13b GitHub sync next (user decisions pending). Read this, then `todo.md`, then the ADRs (latest is ADR-149)._
 
 ## State
+- **Phase 3 H13a Telegram notifications closed** (2026-12-20). Plan: `docs/plans/phase-3-h13-integrations.md`. ADRs 144-149. Branch `ci/h13a-telegram`, on master (PR #12 CI green). 100x holds 56/56.
+  - Admin sets `TelegramBotToken` (secret plugin setting); with an https Site URL the plugin calls getMe + setWebhook (`configuration.go`, newest-setup-wins via `cfgGen`). `telegram.go` client (errors never carry the token), KV link helpers (`tgcode_`, `tgchat_`, `tguser_`). `api_telegram.go` GET/POST link/DELETE under /api/v1; `telegram_webhook.go` POST `/webhooks/telegram` on the root router with a constant-time secret header. `telegram_notify.go` forwards every inbox item from `publishToUser`: label + snippet capped at 140 runes + Inbox link (user's choice; snippets can come from private channels). Web: `components/telegram_dialog.tsx` (Inbox header button; fetch on open only; visible "Open Telegram" link because the popup is often blocked).
+  - Live check needs a public https Site URL (ports 443/80/88/8443); CI uses httptest fakes only. README section "Telegram notifications".
+  - Guard tests a new Inbox header control trips: inbox_event_edge "Tab reaches the item" (counts tab stops).
 - **Phase 3 H12 Virtual office closed** (2026-12-20). Plan: `docs/plans/phase-3-h12-office.md`. ADRs 136-143. Branch `ci/h12-office`, on master 8773241b (PR #11 CI green, merged by the fast-forward). 100x holds 48/48.
   - `/office` is the 11th workbench product: a team room map (12x24 grid, sides 1..6). A room is a public channel `room-<id>`; any member creates, moves, resizes, deletes rooms; delete keeps the channel (user's choices). Migration 000011 (`wb_rooms`); `store/rooms.go` takes a per-team advisory lock before the overlap scan (ADR-140). API `api_rooms.go` returns `name`/`channel_name` and publishes `rooms_changed`. Web: `rooms_store.ts`, `calls_presence.ts`, `components/room_map.tsx`, `office_main.tsx`.
   - Video: fork of Mattermost Calls v1.12.7 at `G:/saas-run/calls` = public vjk7989/Sticky-Pegion-Calls (main 82b0015, release v1.12.7-sp.2). Licence gate stubbed, enterprise LICENSE removed, ICE default empty, calls on in all channels (user's choices), own independence checker, `build.yml` builds on Linux and publishes a GitHub Release on `v*` tags. Plugin id stays `com.mattermost.calls`.
@@ -72,12 +76,13 @@ _Last updated: 2026-12-20, Phase 3 H12 Virtual office closed and on master (8773
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Pending user answer: delete the temporary `ci/calls-smoke-try` branch (GitHub + worktree `G:/gotmp/smoke-wt`) and scratch folders `G:/gotmp/calls-dl`, `ck`, `art1`, `rid`.
-2. Done: master CI on 8773241b green; H12.C1-C5, H12.R, H12.V100 marked done by Haiku.
-3. Next roadmap item: Phase 3 H13 Integrations (plan it while anything else runs).
-4. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
+1. H13b GitHub two-way issue sync: ask the user G1-G8 from `docs/plans/phase-3-h13-integrations.md` §6 (direction, what links, who connects, auth, fields, backfill, deletes, token at rest), then re-plan and build. Migration would be 000012.
+2. Disk: user approved cleanup on 2026-12-20 (caches, duplicate archives, C: Recycle Bin, Enzi worktree leftovers that provably hold no unsaved work). D:\$WINDOWS.~TMP (6.6 GB) needs admin: user to run Disk Cleanup → Clean up system files.
+3. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
+- **Low C: space breaks jest:** run the web suite with `TMP=G:/gotmp TEMP=G:/gotmp TMPDIR=G:/gotmp` and `--maxWorkers=2 --cacheDirectory=G:/gotmp/jestcache`; otherwise workers die with out-of-memory/disk-full.
+- **Never delete `C:/Users/vijay/.cache/codebase-memory-mcp`:** it's the code-graph index.
 - **CRLF in files the 100x edits touch:** `branding/check_independence.py` has CRLF; mutate find-text must use `\r\n`. Shell scripts are committed LF (git converts), so CI runs them fine.
 - **Calls plugin builds only on Linux:** never try a local Go build of `G:/saas-run/calls`; use its CI.
 - **100x and line endings:** a re-checkout that switches LF/CRLF makes ledger rows stale with no real change; `100x verify sync <id>` re-records them (done for the four h7 rows).

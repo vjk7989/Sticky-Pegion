@@ -1,0 +1,11 @@
+# made by 100x verify mutate
+# command: node verify/h13_tg_newest_setup_wins.check.mjs
+# defect: workbench/server/configuration.go:45 edit: a slow older setup overwrites the newer bot state
+# exit: 1
+# digest: 9abad25693b03448
+FAIL  h13-tg-newest-setup-wins. a planted defect made the check fail at workbench/server/configuration.go:45: edit: a slow older setup overwrites the newer bot state (exit 1)
+FAIL H13 Telegram newest setup wins
+  - the setup goroutine does not return when its generation is no longer current
+  - the generation is checked before the slow Telegram calls finish
+  - the setup goroutine stores state before the generation check
+  - the setup goroutine stores state before the generation check

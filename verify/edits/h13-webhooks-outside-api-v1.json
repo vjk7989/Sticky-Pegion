@@ -1,0 +1,7 @@
+[
+{"file":"workbench/server/api.go","find":"\trouter.HandleFunc(\"/webhooks/telegram\", p.handleTelegramWebhook)\r\n\tapi := router.PathPrefix(\"/api/v1\").Subrouter()\r\n","replace":"\tapi := router.PathPrefix(\"/api/v1\").Subrouter()\r\n\tapi.HandleFunc(\"/webhooks/telegram\", p.handleTelegramWebhook)\r\n","why":"the webhook moves inside /api/v1, where Telegram does not call"},
+{"file":"workbench/server/api.go","find":"router.HandleFunc(\"/webhooks/telegram\", p.handleTelegramWebhook)","replace":"router.HandleFunc(\"/webhooks/telegram\", route(map[string]http.HandlerFunc{http.MethodPost: p.handleTelegramWebhook}))","why":"the webhook is wrapped in route(), which needs a Mattermost user Telegram never sends"},
+{"file":"workbench/server/api.go","find":"api.HandleFunc(\"/telegram/link\", route(map[string]http.HandlerFunc{http.MethodPost: p.handleTelegramLink}))","replace":"api.HandleFunc(\"/telegram/link\", p.handleTelegramLink)","why":"the link route skips route() and its requireUser check"},
+{"file":"workbench/server/configuration.go","find":"\"/plugins/com.stickypigeon.workbench/webhooks/telegram\"","replace":"\"/plugins/com.stickypigeon.workbench/api/v1/webhooks/telegram\"","why":"setWebhook points Telegram at an /api/v1 path"},
+{"file":"workbench/server/api.go","find":"router.HandleFunc(\"/webhooks/telegram\"","replace":"router.HandleFunc(\"/webhook/telegram\"","why":"the registered webhook path no longer matches what setWebhook tells Telegram"}
+]

@@ -1,0 +1,8 @@
+[
+{"file":"workbench/server/telegram.go","find":"\t\treturn 0, fmt.Errorf(\"telegram %s: request failed\", method)\n\t}\n\tdefer","replace":"\t\treturn 0, fmt.Errorf(\"telegram %s: %w\", method, err)\n\t}\n\tdefer","why":"the transport error is wrapped; its *url.Error text holds the token URL"},
+{"file":"workbench/server/telegram.go","find":"\t\treturn 0, fmt.Errorf(\"telegram %s: request failed\", method)\n\t}\n\tdefer","replace":"\t\treturn 0, err\n\t}\n\tdefer","why":"the raw *url.Error with the token URL is returned"},
+{"file":"workbench/server/telegram.go","find":"fmt.Errorf(\"telegram %s: not ok\", method)","replace":"fmt.Errorf(\"telegram %s: not ok: %s\", method, env.Description)","why":"Telegram's description text is put in the error"},
+{"file":"workbench/server/telegram.go","find":"fmt.Errorf(\"telegram %s: status %d\", method, code)","replace":"fmt.Errorf(\"telegram %s: status %d at %s\", method, code, req.URL)","why":"the request URL with the token is put in the status error"},
+{"file":"workbench/server/configuration.go","find":"p.API.LogError(\"telegram setup failed\", \"err\", err.Error())","replace":"p.API.LogError(\"telegram setup failed\", \"err\", err.Error(), \"token\", token)","why":"the setup failure log passes the bot token"},
+{"file":"workbench/server/telegram_webhook.go","find":"p.API.LogError(\"workbench: telegram reply failed\", \"error\", err.Error())","replace":"p.API.LogError(\"workbench: telegram reply failed\", \"error\", err.Error(), \"bot\", st.client.token)","why":"the reply failure log passes the client token"}
+]

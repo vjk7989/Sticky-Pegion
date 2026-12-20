@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h13_tg_private_only.check.mjs
+# defect: workbench/server/telegram_webhook.go:55 edit: group and channel messages are acted on
+# exit: 1
+# digest: 4721a72d77a5af34
+FAIL  h13-tg-private-only. a planted defect made the check fail at workbench/server/telegram_webhook.go:55: edit: group and channel messages are acted on (exit 1)
+FAIL H13 Telegram webhook private chats only
+  - the webhook does not call tgHandleMessage only inside if m != nil && m.Chat.Type == "private"

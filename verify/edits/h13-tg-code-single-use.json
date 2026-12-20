@@ -1,0 +1,8 @@
+[
+{"file":"workbench/server/api_telegram.go","find":"[]byte(requestUser(r)), 600)","replace":"[]byte(requestUser(r)), 0)","why":"link codes never expire"},
+{"file":"workbench/server/api_telegram.go","find":"p.API.KVSetWithExpiry(tgCodeKey(code), []byte(requestUser(r)), 600)","replace":"p.API.KVSet(tgCodeKey(code), []byte(requestUser(r)))","why":"link codes are stored with no expiry"},
+{"file":"workbench/server/api_telegram.go","find":"code := model.NewId()","replace":"code := requestUser(r)[:8]","why":"the link code is guessable from the user id"},
+{"file":"workbench/server/telegram_webhook.go","find":"ok, appErr := p.API.KVCompareAndDelete(tgCodeKey(code), val)\n\tif appErr != nil || !ok {","replace":"appErr = p.API.KVDelete(tgCodeKey(code))\n\tif appErr != nil {","why":"the code is deleted non-atomically, so two /start messages can both redeem it"},
+{"file":"workbench/server/telegram_webhook.go","find":"if appErr != nil || !ok {","replace":"if appErr != nil && !ok {","why":"a lost compare-and-delete still links the chat"},
+{"file":"workbench/server/telegram_webhook.go","find":"\tok, appErr := p.API.KVCompareAndDelete(tgCodeKey(code), val)\n\tif appErr != nil || !ok {\n\t\treturn tgExpiredReply\n\t}\n","replace":"","why":"the code is never consumed and can be reused"}
+]

@@ -1,0 +1,21 @@
+$ node verify/h13_tg_token_redacted.check.mjs
+mutate h13-tg-token-redacted
+files workbench/server/telegram.go, workbench/server/configuration.go, workbench/server/telegram_webhook.go
+planted 6 edits from the list you wrote.
+killed    6. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     6 of 6 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/telegram.go:45  edit: the transport error is wrapped; its *url.Error text holds the token URL. exit 1
+  killed    workbench/server/telegram.go:45  edit: the raw *url.Error with the token URL is returned. exit 1
+  killed    workbench/server/telegram.go:61  edit: Telegram's description text is put in the error. exit 1
+  killed    workbench/server/telegram.go:50  edit: the request URL with the token is put in the status error. exit 1
+  killed    workbench/server/configuration.go:50  edit: the setup failure log passes the bot token. exit 1
+  killed    workbench/server/telegram_webhook.go:110  edit: the reply failure log passes the client token. exit 1

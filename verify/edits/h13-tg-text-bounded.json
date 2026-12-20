@@ -1,0 +1,9 @@
+[
+{"file":"workbench/server/telegram_notify.go","find":"const tgSnippetRunes = 140","replace":"const tgSnippetRunes = 1400","why":"the snippet cap is raised to 1400 runes"},
+{"file":"workbench/server/telegram_notify.go","find":"if r := []rune(sn); len(r) > tgSnippetRunes {\n\t\t\tsn = string(r[:tgSnippetRunes]) + \"…\"","replace":"if len(sn) > tgSnippetRunes {\n\t\t\tsn = sn[:tgSnippetRunes] + \"…\"","why":"the snippet is cut by bytes, splitting multi-byte runes"},
+{"file":"workbench/server/telegram_notify.go","find":"lines = append(lines, sn)","replace":"lines = append(lines, it.Snippet)","why":"the full uncut snippet is sent"},
+{"file":"workbench/server/telegram_notify.go","find":"lines := []string{\"New \" + tgKindLabel(it.Kind) + \" in Sticky Pigeon\"}","replace":"lines := []string{\"New \" + tgKindLabel(it.Kind) + \": \" + it.IssueTitle}","why":"the issue title is sent"},
+{"file":"workbench/server/telegram_notify.go","find":"\treturn \"notification\"\n}","replace":"\treturn kind\n}","why":"an unknown kind string is sent verbatim"},
+{"file":"workbench/server/telegram_notify.go","find":"link = siteURL + \"/\" + team.Name + \"/inbox\"","replace":"link = siteURL + \"/\" + team.Name + \"/inbox?actor=\" + it.ActorID","why":"the actor id is put in the link"},
+{"file":"workbench/server/telegram_notify.go","find":"lines = append(lines, link)","replace":"lines = append(lines, link, string(it.Changes))","why":"the change list is sent"}
+]

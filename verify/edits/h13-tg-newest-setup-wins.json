@@ -1,0 +1,6 @@
+[
+{"file":"workbench/server/configuration.go","find":"\t\tif p.cfgGen.Load() != gen {\n\t\t\treturn // superseded by a newer configuration\n\t\t}\n","replace":"","why":"a slow older setup overwrites the newer bot state"},
+{"file":"workbench/server/configuration.go","find":"gen := p.cfgGen.Add(1)","replace":"gen := p.cfgGen.Load()","why":"configuration changes no longer take a new generation"},
+{"file":"workbench/server/configuration.go","find":"\t\tif p.cfgGen.Load() != gen {","replace":"\t\tp.tg.Store(nil)\n\t\tif p.cfgGen.Load() != gen {","why":"a stale setup clears the bot before checking its generation"},
+{"file":"workbench/server/configuration.go","find":"p.cfgGen.Load() != gen {","replace":"p.cfgGen.Load() < gen {","why":"the generation test can never fire"}
+]

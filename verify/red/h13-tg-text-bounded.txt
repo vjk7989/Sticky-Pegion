@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h13_tg_text_bounded.check.mjs
+# defect: workbench/server/telegram_notify.go:12 edit: the snippet cap is raised to 1400 runes
+# exit: 1
+# digest: f221799a2dee28c1
+FAIL  h13-tg-text-bounded. a planted defect made the check fail at workbench/server/telegram_notify.go:12: edit: the snippet cap is raised to 1400 runes (exit 1)
+FAIL H13 Telegram text bounded
+  - tgSnippetRunes is 1400, want 140

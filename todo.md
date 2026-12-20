@@ -400,8 +400,8 @@ Plan: `docs/plans/phase-3-h13-integrations.md`. User: Telegram first, calendar s
 | H13a.6 | Web: types + client | `[x]` | gate green |
 | H13a.7 | UI: Telegram dialog in Inbox | `[x]` | gate green |
 | H13a.8 | Codebase map + README | `[x]` | gate green |
-| H13a.R | Whole suites, push, draft PR, CI green | `[.]` | local gate green; PR #12 CI running |
-| H13a.V100 | 100x H13a invariants | `[ ]` |  |
+| H13a.R | Whole suites, push, draft PR, CI green | `[x]` | PR #12 green; master 8dc9aa29 |
+| H13a.V100 | 100x H13a invariants | `[x]` | 56/56 holding |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

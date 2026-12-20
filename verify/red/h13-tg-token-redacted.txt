@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h13_tg_token_redacted.check.mjs
+# defect: workbench/server/telegram.go:45 edit: the transport error is wrapped; its *url.Error text holds the token URL
+# exit: 1
+# digest: c9231286531a254f
+FAIL  h13-tg-token-redacted. a planted defect made the check fail at workbench/server/telegram.go:45: edit: the transport error is wrapped; its *url.Error text holds the token URL (exit 1)
+FAIL H13 Telegram token never in errors or logs
+  - telegram.go: call returns "0, fmt.Errorf("telegram %s: %w", method, err)", not a fixed-text error
+  - telegram.go: call wraps an error
