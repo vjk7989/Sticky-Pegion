@@ -12,5 +12,16 @@
     },
     "webapp": {
         "bundle_path": "webapp/dist/main.js"
+    },
+    "settings_schema": {
+        "settings": [
+            {
+                "key": "TelegramBotToken",
+                "display_name": "Telegram bot token",
+                "type": "text",
+                "secret": true,
+                "help_text": "Token from @BotFather. Needs an https Site URL reachable on port 443."
+            }
+        ]
     }
 }

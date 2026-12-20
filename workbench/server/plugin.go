@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"sync/atomic"
 
 	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/pluginapi"
@@ -89,6 +90,14 @@ type Plugin struct {
 
 	// rooms serves the team's video office rooms.
 	rooms roomStore
+
+	// tg is the live Telegram bot, nil when unconfigured or setup failed.
+	tg atomic.Pointer[telegramState]
+
+	telegramBase string // tests only
+
+	// cfgGen numbers configuration changes so a stale Telegram setup is dropped.
+	cfgGen atomic.Uint64
 }
 
 // OnActivate is called when the plugin is activated.

@@ -18,6 +18,7 @@ func newRouter(p *Plugin) *mux.Router {
 		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 	})
 
+	router.HandleFunc("/webhooks/telegram", p.handleTelegramWebhook)
 	api := router.PathPrefix("/api/v1").Subrouter()
 	api.HandleFunc("/ping", route(map[string]http.HandlerFunc{http.MethodGet: handlePing}))
 	api.HandleFunc("/teams/{team_id}/access", route(map[string]http.HandlerFunc{http.MethodGet: p.handleTeamAccess}))
@@ -153,6 +154,8 @@ func newRouter(p *Plugin) *mux.Router {
 	ro := p.withRooms
 	api.HandleFunc("/teams/{team_id}/rooms", route(map[string]http.HandlerFunc{http.MethodGet: ro(p.handleListRooms), http.MethodPost: ro(p.handleCreateRoom)}))
 	api.HandleFunc("/rooms/{room_id}", route(map[string]http.HandlerFunc{http.MethodPatch: ro(p.handleMoveRoom), http.MethodDelete: ro(p.handleDeleteRoom)}))
+	api.HandleFunc("/telegram", route(map[string]http.HandlerFunc{http.MethodGet: p.handleTelegramStatus, http.MethodDelete: p.handleTelegramUnlink}))
+	api.HandleFunc("/telegram/link", route(map[string]http.HandlerFunc{http.MethodPost: p.handleTelegramLink}))
 	return router
 }
 

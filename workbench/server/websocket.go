@@ -5,6 +5,8 @@ import (
 	"strings"
 
 	"github.com/mattermost/mattermost/server/public/model"
+
+	"github.com/vjk7989/Sticky-Pegion/workbench/store"
 )
 
 // publishToTeam sends a plugin websocket event to every member of the team.
@@ -79,6 +81,11 @@ func (p *Plugin) publishToUser(event, userID string, payload map[string]any) {
 	if strings.TrimSpace(userID) == "" {
 		p.API.LogError("workbench: publishToUser called without user id", "event", event)
 		return
+	}
+	if event == "inbox_item" {
+		if it, ok := payload["item"].(*store.InboxItem); ok {
+			go p.forwardTelegram(userID, it)
+		}
 	}
 	p.API.PublishWebSocketEvent(event, wirePayload(payload), &model.WebsocketBroadcast{UserId: userID})
 }
