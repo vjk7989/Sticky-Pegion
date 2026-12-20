@@ -193,7 +193,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H10 | Recruiting (plan docs/plans/phase-3-h10-recruiting.md; sub-tasks in ### H10 below) | `[x]` | PR #9 CI green; ADR-123..129 |
 | H11 | Inventory | `[x]` | PR #10 CI green; ADR-130..135 |
 | H12 | Video office (Calls fork) | `[x]` | closed; ADR-136..143 |
-| H13 | Integrations | `[.]` | H13a Telegram executing; H13b GitHub after; calendar sync backlog |  |
+| H13 | Integrations | `[.]` | H13a Telegram executing; H13b GitHub after; calendar sync backlog |
 | H14 | AI (Agents fork) | `[ ]` |  |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
 | H15 | Time reports (ADR-051) | `[ ]` |  |
