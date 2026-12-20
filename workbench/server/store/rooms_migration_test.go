@@ -18,7 +18,7 @@ func TestRoomsMigrationIdempotent(t *testing.T) {
 	require.NoError(t, s.Migrate(ctx))
 	var max int64
 	require.NoError(t, s.db.QueryRow(`SELECT max(version) FROM wb_schema_migrations`).Scan(&max))
-	assert.EqualValues(t, 11, max)
+	assert.EqualValues(t, 12, max)
 	var n int
 	require.NoError(t, s.db.QueryRow(`SELECT count(*) FROM wb_schema_migrations WHERE version = 11`).Scan(&n))
 	assert.Equal(t, 1, n, "version 11 recorded once")

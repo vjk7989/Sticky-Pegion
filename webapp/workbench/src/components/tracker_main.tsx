@@ -5,6 +5,7 @@ import React, {useCallback, useEffect, useRef, useState, useSyncExternalStore} f
 
 import CreateProjectModal from './create_project_modal';
 import FilterBar from './filter_bar';
+import {GithubButton} from './github_dialog';
 import IssueAside from './issue_aside';
 import IssueBoard from './issue_board';
 import IssueList from './issue_list';
@@ -379,6 +380,7 @@ const TrackerMain = () => {
                                 </button>
                             ))}
                         </div>
+                        <GithubButton projectId={selected.id}/>
                         <FilterBar
                             filters={filters}
                             onChange={changeFilters}

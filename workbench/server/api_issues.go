@@ -87,6 +87,7 @@ func (p *Plugin) handleCreateIssue(w http.ResponseWriter, r *http.Request) {
 	p.publishToTeam("issue_created", proj.TeamID, map[string]any{"issue": issue})
 	p.recordActivity(r, issue, proj.TeamID, "created", nil, issue.AssigneeID)
 	p.syncIssueRefs(r.Context(), issue, proj.TeamID)
+	p.ghPushAsync(issue.ProjectID, issue.ID)
 	writeJSON(w, http.StatusCreated, issue)
 }
 
@@ -258,6 +259,9 @@ func (p *Plugin) handlePatchIssue(w http.ResponseWriter, r *http.Request) {
 		if updated.Title != issue.Title || updated.Description != issue.Description {
 			p.syncIssueRefs(r.Context(), updated, proj.TeamID)
 		}
+		if updated.Title != issue.Title || updated.Description != issue.Description || updated.StatusID != issue.StatusID {
+			p.ghPushAsync(updated.ProjectID, updated.ID)
+		}
 	}
 	writeJSON(w, http.StatusOK, updated)
 }
@@ -274,6 +278,11 @@ func (p *Plugin) handleDeleteIssue(w http.ResponseWriter, r *http.Request) {
 	p.publishToTeam("issue_deleted", proj.TeamID, map[string]any{"issue_id": issue.ID, "project_id": issue.ProjectID})
 	p.recordActivity(r, issue, proj.TeamID, "deleted", nil, issue.AssigneeID)
 	p.deleteIssueRefs(r.Context(), issue.ID)
+	if p.github != nil {
+		if err := p.github.DeleteGithubLink(r.Context(), issue.ID); err != nil {
+			p.API.LogError("github: link removal failed", "issue_id", issue.ID, "err", err.Error())
+		}
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 

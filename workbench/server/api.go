@@ -19,6 +19,7 @@ func newRouter(p *Plugin) *mux.Router {
 	})
 
 	router.HandleFunc("/webhooks/telegram", p.handleTelegramWebhook)
+	router.HandleFunc("/webhooks/github/{project_id}", p.handleGithubWebhook)
 	api := router.PathPrefix("/api/v1").Subrouter()
 	api.HandleFunc("/ping", route(map[string]http.HandlerFunc{http.MethodGet: handlePing}))
 	api.HandleFunc("/teams/{team_id}/access", route(map[string]http.HandlerFunc{http.MethodGet: p.handleTeamAccess}))
@@ -156,6 +157,7 @@ func newRouter(p *Plugin) *mux.Router {
 	api.HandleFunc("/rooms/{room_id}", route(map[string]http.HandlerFunc{http.MethodPatch: ro(p.handleMoveRoom), http.MethodDelete: ro(p.handleDeleteRoom)}))
 	api.HandleFunc("/telegram", route(map[string]http.HandlerFunc{http.MethodGet: p.handleTelegramStatus, http.MethodDelete: p.handleTelegramUnlink}))
 	api.HandleFunc("/telegram/link", route(map[string]http.HandlerFunc{http.MethodPost: p.handleTelegramLink}))
+	api.HandleFunc("/projects/{project_id}/github", route(map[string]http.HandlerFunc{http.MethodGet: p.handleGithubStatus, http.MethodPut: p.handleGithubConnect, http.MethodDelete: p.handleGithubDisconnect}))
 	return router
 }
 

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"sync"
 	"sync/atomic"
 
 	"github.com/mattermost/mattermost/server/public/plugin"
@@ -96,6 +97,14 @@ type Plugin struct {
 
 	telegramBase string // tests only
 
+	// github serves the project GitHub connections and issue links.
+	github githubStore
+
+	githubBase string // tests only
+
+	// ghMu holds one *sync.Mutex per project id (see ghLock).
+	ghMu sync.Map
+
 	// cfgGen numbers configuration changes so a stale Telegram setup is dropped.
 	cfgGen atomic.Uint64
 }
@@ -126,6 +135,7 @@ func (p *Plugin) migrateDB() error {
 		return err
 	}
 	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive, p.departments, p.contacts, p.people, p.timeOff, p.funnels, p.leads, p.vacancies, p.applications, p.productCategories, p.products, p.rooms = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
+	p.github = st
 	p.blobs = pluginBlobs{p}
 	return nil
 }

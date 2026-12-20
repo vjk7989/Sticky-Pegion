@@ -1,0 +1,4 @@
+CREATE TABLE wb_github_repos (project_id VARCHAR(26) PRIMARY KEY REFERENCES wb_projects(id) ON DELETE CASCADE, owner VARCHAR(39) NOT NULL, repo VARCHAR(100) NOT NULL, token_enc BYTEA NOT NULL, secret_enc BYTEA NOT NULL, hook_id BIGINT NOT NULL CHECK (hook_id > 0), last_error VARCHAR(16) NOT NULL DEFAULT '' CHECK (last_error IN ('', 'unauthorized', 'forbidden', 'not_found')), connected_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL);
+CREATE UNIQUE INDEX wb_github_repos_repo ON wb_github_repos (lower(owner), lower(repo));
+CREATE TABLE wb_github_issue_links (issue_id VARCHAR(26) PRIMARY KEY REFERENCES wb_issues(id) ON DELETE CASCADE, project_id VARCHAR(26) NOT NULL REFERENCES wb_github_repos(project_id) ON DELETE CASCADE, gh_number BIGINT NOT NULL CHECK (gh_number > 0), gh_updated_at BIGINT NOT NULL DEFAULT 0, create_at BIGINT NOT NULL);
+CREATE UNIQUE INDEX wb_github_issue_links_number ON wb_github_issue_links (project_id, gh_number);

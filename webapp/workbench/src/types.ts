@@ -555,3 +555,5 @@ export type RoomInput = {
 export type RoomMove = Omit<RoomInput, 'name'>;
 
 export type TelegramStatus = {enabled: boolean; connected: boolean};
+
+export type GithubStatus = {connected: boolean; repo: string; can_manage: boolean; last_error: string};

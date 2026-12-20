@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, GithubStatus, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -357,3 +357,9 @@ export const getTelegramStatus = () => request<TelegramStatus>('GET', '/telegram
 export const linkTelegram = () => request<{url: string}>('POST', '/telegram/link');
 
 export const unlinkTelegram = () => request<void>('DELETE', '/telegram');
+
+export const getGithubStatus = (projectId: string) => request<GithubStatus>('GET', () => `/projects/${pathSeg(projectId)}/github`);
+
+export const connectGithub = (projectId: string, repo: string, token: string) => request<GithubStatus>('PUT', () => `/projects/${pathSeg(projectId)}/github`, {repo, token});
+
+export const disconnectGithub = (projectId: string) => request<void>('DELETE', () => `/projects/${pathSeg(projectId)}/github`);
