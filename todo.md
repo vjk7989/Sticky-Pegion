@@ -193,7 +193,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H10 | Recruiting (plan docs/plans/phase-3-h10-recruiting.md; sub-tasks in ### H10 below) | `[x]` | PR #9 CI green; ADR-123..129 |
 | H11 | Inventory | `[x]` | PR #10 CI green; ADR-130..135 |
 | H12 | Video office (Calls fork) | `[x]` | closed; ADR-136..143 |
-| H13 | Integrations | `[.]` | H13a done; H13b GitHub executing; calendar sync backlog |
+| H13 | Integrations | `[x]` | H13a Telegram + H13b GitHub on master; calendar sync backlog |
 | H14 | AI (Agents fork) | `[ ]` |  |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
 | H15 | Time reports (ADR-051) | `[ ]` |  |
@@ -420,8 +420,8 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H13b.9 | Web types + client | `[x]` | local gate green |
 | H13b.10 | GitHub dialog in Tracker | `[x]` | local gate green |
 | H13b.11 | Map + README | `[x]` | local gate green |
-| H13b.R | Whole suites, push, draft PR, CI green | `[.]` | local gate green; push + CI next |
-| H13b.V100 | 100x H13b invariants | `[ ]` |  |
+| H13b.R | Whole suites, push, draft PR, CI green | `[x]` | PR #13 green; master a9f0a5bb |
+| H13b.V100 | 100x H13b invariants | `[x]` | 65/65 holding |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

@@ -1,0 +1,11 @@
+[
+{"file":"workbench/server/github_webhook.go","find":"\t\tp.publishToTeam(\"issue_updated\", proj.TeamID, map[string]any{\"issue\": updated})\n","replace":"\t\tp.publishToTeam(\"issue_updated\", proj.TeamID, map[string]any{\"issue\": updated})\n\t\tp.ghPushAsync(repo.ProjectID, updated.ID)\n","why":"an inbound edit is pushed back to GitHub"},
+{"file":"workbench/server/github_webhook.go","find":"if ms <= link.GHUpdatedAt {","replace":"if ms < link.GHUpdatedAt {","why":"the echo of our own push (same updated_at) is applied again"},
+{"file":"workbench/server/github_webhook.go","find":"\tif ms <= link.GHUpdatedAt {\n\t\treturn nil // echo of our own push or an older event\n\t}\n","replace":"","why":"there is no watermark drop"},
+{"file":"workbench/server/github_webhook.go","find":"\treturn p.github.SetGithubLinkUpdatedAt(ctx, issue.ID, ms)\n}","replace":"\treturn nil\n}","why":"the inbound path never advances the watermark"},
+{"file":"workbench/server/github_webhook.go","find":"\tp.syncIssueRefs(ctx, issue, teamID)\n\treturn nil","replace":"\tp.syncIssueRefs(ctx, issue, teamID)\n\tp.ghPushAsync(repo.ProjectID, issue.ID)\n\treturn nil","why":"an issue created from GitHub is pushed back"},
+{"file":"workbench/server/github_sync.go","find":"GHUpdatedAt: ghMillis(resp.UpdatedAt)}","replace":"GHUpdatedAt: 0}","why":"a pushed new issue has no watermark, so its own webhook echo is applied"},
+{"file":"workbench/server/github_sync.go","find":"if ts := ghMillis(resp.UpdatedAt); ts > 0 {","replace":"if ts := ghMillis(resp.UpdatedAt); ts > 0 && link.Number < 0 {","why":"the push never records the updated_at it got back"},
+{"file":"workbench/server/github_sync.go","find":"return t.UnixMilli()","replace":"return t.Unix()","why":"the push watermark is in seconds while the inbound side compares milliseconds"},
+{"file":"workbench/server/api_issues.go","find":"func (p *Plugin) syncIssueRefs(ctx context.Context, issue *store.Issue, teamID string) {\n","replace":"func (p *Plugin) syncIssueRefs(ctx context.Context, issue *store.Issue, teamID string) {\n\tp.ghPushAsync(issue.ProjectID, issue.ID)\n","why":"a helper the inbound path calls pushes to GitHub"}
+]

@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h13_gh_no_echo_loop.check.mjs
+# defect: workbench/server/github_webhook.go:199 edit: an inbound edit is pushed back to GitHub
+# exit: 1
+# digest: c6d8bfcb4cd2de2b
+FAIL  h13-gh-no-echo-loop. a planted defect made the check fail at workbench/server/github_webhook.go:199: edit: an inbound edit is pushed back to GitHub (exit 1)
+FAIL H13b GitHub sync has no echo loop
+  - github_webhook.go: the inbound path reaches GitHub or a pushing handler: ghPushAsync
+  - ghPushAsync/ghPush callers are api_issues.go:handleCreateIssuex1, api_issues.go:handlePatchIssuex1, github_webhook.go:ghApplyIssuex1, want only handleCreateIssue and handlePatchIssue

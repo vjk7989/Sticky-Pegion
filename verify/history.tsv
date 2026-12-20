@@ -1142,3 +1142,158 @@ ts	id	event	commit	hash	note	result
 2026-12-20T19:12:05Z	h13-tg-private-only	run	9c197e60	716d54a1185786e1	exit 0, 0.1 s	holds
 2026-12-20T19:12:05Z	h13-tg-text-bounded	run	9c197e60	9cd63641af913631	exit 0, 0.1 s	holds
 2026-12-20T19:12:05Z	h13-tg-newest-setup-wins	run	9c197e60	6b318c4a9ceb5045	exit 0, 0.1 s	holds
+2026-12-20T20:27:06Z	h13-gh-token-encrypted	add	a9f0a5bb	0f7b9f2c32e176ff	A GitHub token and webhook secret are stored only sealed: migration 000012 has no plaintext token or secret column (only token_enc and secret_enc BYTEA), GithubRepo carries only []byte TokenEnc/SecretEnc, and connect seals both with ghSeal (AES-GCM, random nonce, project/purpose AAD) before CreateGithubRepo, putting only the sealed bytes in the row (H13b)	unchecked
+2026-12-20T20:27:07Z	h13-gh-token-never-returned	add	a9f0a5bb	a83b1e37a64e81ad	The GitHub token never leaves the server: every GitHub route response is a map with only connected/repo/can_manage/last_error filled from no token or secret, every error text is a fixed literal, ghClient errors carry only op and status, and every GitHub log call passes only a fixed message, ids, a number and error text (H13b)	unchecked
+2026-12-20T20:27:07Z	h13-gh-webhook-hmac-constant-time	add	a9f0a5bb	6ec44c2db7676171	The GitHub webhook reads the raw body (1 MiB cap), takes X-Hub-Signature-256 as sha256=<64 hex>, computes HMAC-SHA256 over that raw body keyed by the opened webhook secret and compares once with hmac.Equal, answering 401 on a mismatch, before it decodes the payload or acts; ghInbound has no other caller (H13b)	unchecked
+2026-12-20T20:27:07Z	h13-gh-webhook-outside-api-v1	add	a9f0a5bb	645a39b179ab89ad	The GitHub webhook /webhooks/github/{project_id} is registered once, bare, on the root router outside /api/v1 and route(), answers only POST, and is the path connect gives GitHub; the GitHub /api/v1 route (GET status, PUT connect, DELETE disconnect) goes through route() (H13b)	unchecked
+2026-12-20T20:27:08Z	h13-gh-team-admin-only	add	a9f0a5bb	0480c7a34ca5cffd	PUT (connect) and DELETE (disconnect) of a project's GitHub repo first run ghAdminAccess, which answers 403 unless isTeamAdmin (PermissionManageTeam on the project's team), before any body decode, GitHub call, seal or store access; GET status writes nothing and calls no GitHub client, and only those handlers create or delete a repo row or hook (H13b)	unchecked
+2026-12-20T20:27:08Z	h13-gh-no-echo-loop	add	a9f0a5bb	e815fb924d6f6442	A GitHub event never bounces back: github_webhook.go calls no ghPush/ghPushAsync, GitHub client or pushing handler, ghPushAsync is called only by handleCreateIssue and handlePatchIssue, the push stores GitHub's updated_at (ms) on the link, and ghApplyIssue drops an event with ms <= the link watermark before reading or patching the issue, then advances it (H13b)	unchecked
+2026-12-20T20:27:08Z	h13-gh-no-backfill	add	a9f0a5bb	d0b8b7d72174b988	Connecting backfills nothing: ghClient has only getRepo, createHook, deleteHook, createIssue and updateIssue over one do(), its only GET reads the repo itself, no GitHub file builds a request or lists issues, and handleGithubConnect calls only getRepo, createHook and deleteHook with no push, link or issue read (H13b)	unchecked
+2026-12-20T20:27:09Z	h13-gh-delete-unlinks-only	add	a9f0a5bb	145d878d77d87193	A delete on either side only drops the link: the client's only DELETE is deleteHook and nothing deletes or transfers a GitHub issue, handleDeleteIssue calls only DeleteGithubLink on the GitHub store after the delete, and a GitHub deleted/transferred event calls only DeleteGithubLinkByNumber and deletes no Tracker issue (H13b)	unchecked
+2026-12-20T20:27:09Z	h13-gh-base-overridable	add	a9f0a5bb	e757e546eb341600	The GitHub API base is one seam: githubAPI = https://api.github.com is the only production mention of the host, newGHClient falls back to it only for an empty base and do() sends to c.base+path, every client is newGHClient(p.githubBase, ...), production never sets githubBase, and no test names api.github.com except to assert the default (H13b)	unchecked
+2026-12-20T20:28:44Z	h13-gh-token-encrypted	mutate	a9f0a5bb	0f7b9f2c32e176ff	killed 9, survived 0, invalid 0. 9 planted. Report in verify/mutation/h13-gh-token-encrypted.txt	killed 9 of 9
+2026-12-20T20:30:30Z	h13-gh-token-never-returned	mutate	a9f0a5bb	a83b1e37a64e81ad	killed 8, survived 0, invalid 0. 8 planted. Report in verify/mutation/h13-gh-token-never-returned.txt	killed 8 of 8
+2026-12-20T20:31:49Z	h13-gh-webhook-hmac-constant-time	mutate	a9f0a5bb	6ec44c2db7676171	killed 9, survived 0, invalid 0. 9 planted. Report in verify/mutation/h13-gh-webhook-hmac-constant-time.txt	killed 9 of 9
+2026-12-20T20:33:06Z	h13-gh-webhook-outside-api-v1	mutate	a9f0a5bb	645a39b179ab89ad	killed 6, survived 0, invalid 0. 6 planted. Report in verify/mutation/h13-gh-webhook-outside-api-v1.txt	killed 6 of 6
+2026-12-20T20:34:26Z	h13-gh-team-admin-only	mutate	a9f0a5bb	0480c7a34ca5cffd	killed 7, survived 0, invalid 0. 7 planted. Report in verify/mutation/h13-gh-team-admin-only.txt	killed 7 of 7
+2026-12-20T20:35:44Z	h13-gh-no-echo-loop	mutate	a9f0a5bb	e815fb924d6f6442	killed 9, survived 0, invalid 0. 9 planted. Report in verify/mutation/h13-gh-no-echo-loop.txt	killed 9 of 9
+2026-12-20T20:36:59Z	h13-gh-no-backfill	mutate	a9f0a5bb	d0b8b7d72174b988	killed 5, survived 0, invalid 0. 5 planted. Report in verify/mutation/h13-gh-no-backfill.txt	killed 5 of 5
+2026-12-20T20:38:11Z	h13-gh-delete-unlinks-only	mutate	a9f0a5bb	145d878d77d87193	killed 6, survived 0, invalid 0. 6 planted. Report in verify/mutation/h13-gh-delete-unlinks-only.txt	killed 6 of 6
+2026-12-20T20:39:50Z	h13-gh-base-overridable	mutate	a9f0a5bb	e757e546eb341600	killed 8, survived 0, invalid 0. 8 planted. Report in verify/mutation/h13-gh-base-overridable.txt	killed 8 of 8
+2026-12-20T20:40:01Z	h8-no-user-copy	sync	a9f0a5bb	7b95568776e45494	H13b diff 5ea0c430..HEAD on covers: client.ts only adds the GithubStatus import and getGithubStatus/connectGithub/disconnectGithub; 000007 and people_store.ts unchanged. No HR profile or user-identity code touched; check passes.	holds
+2026-12-20T20:40:01Z	h9-customers-reuse-contacts	sync	a9f0a5bb	12fcc377d28fb558	H13b diff: api.go adds only the root /webhooks/github/{project_id} route and the /api/v1 /projects/{project_id}/github route; client.ts only adds GitHub status/connect/disconnect calls; 000008 and customers_tab.tsx unchanged. No customer table, endpoint or client call added; check passes.	holds
+2026-12-20T20:40:02Z	h9-no-deal-value	sync	a9f0a5bb	ec3a8f3075702bd4	H13b diff: types.ts only adds GithubStatus {connected, repo, can_manage, last_error}; 000008 and store/leads.go unchanged. No amount/value/currency on leads; check passes.	holds
+2026-12-20T20:40:02Z	h10-candidates-reuse-contacts	sync	a9f0a5bb	b5b1909460f66b3e	H13b diff: api.go adds only the two GitHub routes; client.ts only the three GitHub calls; 000009 and candidates_tab.tsx unchanged. No candidate table, endpoint or call added; check passes.	holds
+2026-12-20T20:40:02Z	h10-no-interviews	sync	a9f0a5bb	27a499593b332f9d	H13b diff: api.go adds only the two GitHub routes, client.ts only GitHub calls, types.ts only GithubStatus; 000009 unchanged. No interview table, route, call, type or field; check passes.	holds
+2026-12-20T20:40:03Z	h11-no-stock	sync	a9f0a5bb	cf1977cc8c24de65	H13b diff: api.go adds only the two GitHub routes, types.ts only GithubStatus; 000010 unchanged. No stock/warehouse route or stock/price field; check passes.	holds
+2026-12-20T20:40:03Z	h13-tg-newest-setup-wins	sync	a9f0a5bb	6b318c4a9ceb5045	H13b diff: plugin.go adds the sync import, the github/githubBase/ghMu Plugin fields and p.github = st in migrateDB; configuration.go unchanged. OnConfigurationChange, cfgGen.Add(1) and the generation check before storing the bot state are untouched; check passes.	holds
+2026-12-20T20:40:10Z	r1-shell-branding	run	a9f0a5bb	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-20T20:40:10Z	r1-text-denylist	run	a9f0a5bb	fe87e3cc00bf1dcd	exit 0, 8.4 s	holds
+2026-12-20T20:40:18Z	r2-loader	run	a9f0a5bb	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-20T20:40:18Z	r3-tokens	run	a9f0a5bb	4f0c3955a01d4531	exit 0, 0.3 s	holds
+2026-12-20T20:40:19Z	r4-icons	run	a9f0a5bb	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-20T20:40:19Z	r5-fonts	run	a9f0a5bb	03fb6b1f0a86b327	exit 0, 1.4 s	holds
+2026-12-20T20:40:20Z	s1-egress	run	a9f0a5bb	46690b5dbe0d9e5f	exit 0, 2.2 s	holds
+2026-12-20T20:40:22Z	s1-no-enterprise	run	a9f0a5bb	b538a84bf4d1ab59	exit 0, 1.1 s	holds
+2026-12-20T20:40:23Z	s1-no-giphy-key	run	a9f0a5bb	167f0882f078176e	exit 0, 1.1 s	holds
+2026-12-20T20:40:25Z	s1-packaging	run	a9f0a5bb	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-20T20:40:25Z	s3-module-path	run	a9f0a5bb	85951fd614336dca	exit 0, 2.4 s	holds
+2026-12-20T20:40:27Z	s6-independence-gate	run	a9f0a5bb	ed2effada9dd5ff6	exit 0, 28 s	holds
+2026-12-20T20:40:55Z	h7-drive-team-gate	run	a9f0a5bb	f64668e699c6a2d9	exit 0, 0.1 s	holds
+2026-12-20T20:40:55Z	h7-drive-attachment-only	run	a9f0a5bb	b4b76021ecee6850	exit 0, 0.1 s	holds
+2026-12-20T20:40:55Z	h7-drive-no-channel	run	a9f0a5bb	251d29d377c094b8	exit 0, 0.1 s	holds
+2026-12-20T20:40:55Z	h7-drive-name-rule	run	a9f0a5bb	bd6856abb35c4614	exit 0, 0.1 s	holds
+2026-12-20T20:40:55Z	h8-hr-team-gate	run	a9f0a5bb	c67eb18a13d93d6f	exit 0, 0.1 s	holds
+2026-12-20T20:40:56Z	h8-admin-only	run	a9f0a5bb	f6a9ebddf155c32a	exit 0, 0.1 s	holds
+2026-12-20T20:40:56Z	h8-no-user-copy	run	a9f0a5bb	7b95568776e45494	exit 0, 0.1 s	holds
+2026-12-20T20:40:56Z	h8-date-only	run	a9f0a5bb	c27499a84572927e	exit 0, 0.1 s	holds
+2026-12-20T20:40:56Z	h8-name-collate-c	run	a9f0a5bb	23161e4c7064c059	exit 0, 0.3 s	holds
+2026-12-20T20:40:56Z	h9-team-gate	run	a9f0a5bb	14e20532ad226d18	exit 0, 0.2 s	holds
+2026-12-20T20:40:56Z	h9-stage-in-funnel	run	a9f0a5bb	4928b204c87b061f	exit 0, 0.1 s	holds
+2026-12-20T20:40:57Z	h9-org-delete-clears-leads	run	a9f0a5bb	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T20:40:57Z	h9-name-collate-c	run	a9f0a5bb	fb200fe819d87644	exit 0, 0.1 s	holds
+2026-12-20T20:40:57Z	h9-customers-reuse-contacts	run	a9f0a5bb	12fcc377d28fb558	exit 0, 0.1 s	holds
+2026-12-20T20:40:57Z	h9-no-deal-value	run	a9f0a5bb	ec3a8f3075702bd4	exit 0, 0.1 s	holds
+2026-12-20T20:40:57Z	h10-team-gate	run	a9f0a5bb	65e2ed0d6d20bc1d	exit 0, 0.1 s	holds
+2026-12-20T20:40:57Z	h10-stage-in-vacancy	run	a9f0a5bb	09688dd05a63579a	exit 0, 0.1 s	holds
+2026-12-20T20:40:57Z	h10-candidates-reuse-contacts	run	a9f0a5bb	b5b1909460f66b3e	exit 0, 0.1 s	holds
+2026-12-20T20:40:57Z	h10-person-delete-clears-applications	run	a9f0a5bb	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T20:40:57Z	h10-one-application-per-candidate	run	a9f0a5bb	7b70c2869c3c7bb4	exit 0, 0.1 s	holds
+2026-12-20T20:40:57Z	h10-name-collate-c	run	a9f0a5bb	00dff7773af96b60	exit 0, 0.2 s	holds
+2026-12-20T20:40:58Z	h10-no-interviews	run	a9f0a5bb	27a499593b332f9d	exit 0, 0.1 s	holds
+2026-12-20T20:40:58Z	h11-team-gate	run	a9f0a5bb	21b74137b6ec8c65	exit 0, 0.1 s	holds
+2026-12-20T20:40:58Z	h11-category-in-team	run	a9f0a5bb	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T20:40:58Z	h11-category-delete-guard	run	a9f0a5bb	e9b370e159c62c74	exit 0, 0.1 s	holds
+2026-12-20T20:40:58Z	h11-variants-with-product	run	a9f0a5bb	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T20:40:58Z	h11-sku-unique	run	a9f0a5bb	ed72983c99d39ab6	exit 0, 0.1 s	holds
+2026-12-20T20:40:58Z	h11-name-collate-c	run	a9f0a5bb	28689d7caff29591	exit 0, 0.1 s	holds
+2026-12-20T20:40:58Z	h11-no-stock	run	a9f0a5bb	cf1977cc8c24de65	exit 0, 0.1 s	holds
+2026-12-20T20:40:58Z	h12-team-gate	run	a9f0a5bb	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T20:40:59Z	h12-no-overlap	run	a9f0a5bb	fe789cc210b3edac	exit 0, 0.1 s	holds
+2026-12-20T20:40:59Z	h12-grid-bounds	run	a9f0a5bb	78f82ee45340afb5	exit 0, 0.1 s	holds
+2026-12-20T20:40:59Z	h12-delete-keeps-channel	run	a9f0a5bb	fa952da52e641aa5	exit 0, 0.1 s	holds
+2026-12-20T20:40:59Z	h12-create-rollback	run	a9f0a5bb	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T20:40:59Z	h12-join-origin	run	a9f0a5bb	9d92c753056d19c2	exit 0, 0.1 s	holds
+2026-12-20T20:40:59Z	h12-calls-egress	run	a9f0a5bb	bc96dce58aa821c8	exit 0, 0.3 s	holds
+2026-12-20T20:41:00Z	h13-tg-token-secret	run	a9f0a5bb	9ff547aa1aae7424	exit 0, 0.1 s	holds
+2026-12-20T20:41:00Z	h13-tg-token-redacted	run	a9f0a5bb	613ccf41a4f8e3af	exit 0, 0.2 s	holds
+2026-12-20T20:41:00Z	h13-tg-webhook-constant-time	run	a9f0a5bb	f44cc46da1a3d7b0	exit 0, 0.1 s	holds
+2026-12-20T20:41:00Z	h13-webhooks-outside-api-v1	run	a9f0a5bb	ed180f36c9d76de6	exit 0, 0.1 s	holds
+2026-12-20T20:41:00Z	h13-tg-code-single-use	run	a9f0a5bb	b463ebc57a2a3353	exit 0, 0.1 s	holds
+2026-12-20T20:41:00Z	h13-tg-private-only	run	a9f0a5bb	716d54a1185786e1	exit 0, 0.1 s	holds
+2026-12-20T20:41:00Z	h13-tg-text-bounded	run	a9f0a5bb	9cd63641af913631	exit 0, 0.1 s	holds
+2026-12-20T20:41:00Z	h13-tg-newest-setup-wins	run	a9f0a5bb	6b318c4a9ceb5045	exit 0, 0.1 s	holds
+2026-12-20T20:41:01Z	h13-gh-token-encrypted	run	a9f0a5bb	0f7b9f2c32e176ff	exit 0, 0.1 s	holds
+2026-12-20T20:41:01Z	h13-gh-token-never-returned	run	a9f0a5bb	a83b1e37a64e81ad	exit 0, 0.1 s	holds
+2026-12-20T20:41:01Z	h13-gh-webhook-hmac-constant-time	run	a9f0a5bb	6ec44c2db7676171	exit 0, 0.1 s	holds
+2026-12-20T20:41:01Z	h13-gh-webhook-outside-api-v1	run	a9f0a5bb	645a39b179ab89ad	exit 0, 0.1 s	holds
+2026-12-20T20:41:01Z	h13-gh-team-admin-only	run	a9f0a5bb	0480c7a34ca5cffd	exit 0, 0.1 s	holds
+2026-12-20T20:41:01Z	h13-gh-no-echo-loop	run	a9f0a5bb	e815fb924d6f6442	exit 0, 0.1 s	holds
+2026-12-20T20:41:01Z	h13-gh-no-backfill	run	a9f0a5bb	d0b8b7d72174b988	exit 0, 0.1 s	holds
+2026-12-20T20:41:01Z	h13-gh-delete-unlinks-only	run	a9f0a5bb	145d878d77d87193	exit 0, 0.1 s	holds
+2026-12-20T20:41:01Z	h13-gh-base-overridable	run	a9f0a5bb	e757e546eb341600	exit 0, 0.1 s	holds
+2026-12-20T20:41:45Z	r1-shell-branding	run	a9f0a5bb	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-20T20:41:45Z	r1-text-denylist	run	a9f0a5bb	fe87e3cc00bf1dcd	exit 0, 3.7 s	holds
+2026-12-20T20:41:49Z	r2-loader	run	a9f0a5bb	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-20T20:41:49Z	r3-tokens	run	a9f0a5bb	4f0c3955a01d4531	exit 0, 0.3 s	holds
+2026-12-20T20:41:50Z	r4-icons	run	a9f0a5bb	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-20T20:41:50Z	r5-fonts	run	a9f0a5bb	03fb6b1f0a86b327	exit 0, 1 s	holds
+2026-12-20T20:41:51Z	s1-egress	run	a9f0a5bb	46690b5dbe0d9e5f	exit 0, 1.4 s	holds
+2026-12-20T20:41:52Z	s1-no-enterprise	run	a9f0a5bb	b538a84bf4d1ab59	exit 0, 0.5 s	holds
+2026-12-20T20:41:53Z	s1-no-giphy-key	run	a9f0a5bb	167f0882f078176e	exit 0, 0.6 s	holds
+2026-12-20T20:41:53Z	s1-packaging	run	a9f0a5bb	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-20T20:41:53Z	s3-module-path	run	a9f0a5bb	85951fd614336dca	exit 0, 2 s	holds
+2026-12-20T20:41:55Z	s6-independence-gate	run	a9f0a5bb	ed2effada9dd5ff6	exit 0, 10.2 s	holds
+2026-12-20T20:42:05Z	h7-drive-team-gate	run	a9f0a5bb	f64668e699c6a2d9	exit 0, 0.1 s	holds
+2026-12-20T20:42:06Z	h7-drive-attachment-only	run	a9f0a5bb	b4b76021ecee6850	exit 0, 0.1 s	holds
+2026-12-20T20:42:06Z	h7-drive-no-channel	run	a9f0a5bb	251d29d377c094b8	exit 0, 0.1 s	holds
+2026-12-20T20:42:06Z	h7-drive-name-rule	run	a9f0a5bb	bd6856abb35c4614	exit 0, 0.1 s	holds
+2026-12-20T20:42:06Z	h8-hr-team-gate	run	a9f0a5bb	c67eb18a13d93d6f	exit 0, 0.1 s	holds
+2026-12-20T20:42:06Z	h8-admin-only	run	a9f0a5bb	f6a9ebddf155c32a	exit 0, 0.1 s	holds
+2026-12-20T20:42:06Z	h8-no-user-copy	run	a9f0a5bb	7b95568776e45494	exit 0, 0.1 s	holds
+2026-12-20T20:42:06Z	h8-date-only	run	a9f0a5bb	c27499a84572927e	exit 0, 0.1 s	holds
+2026-12-20T20:42:06Z	h8-name-collate-c	run	a9f0a5bb	23161e4c7064c059	exit 0, 0.1 s	holds
+2026-12-20T20:42:06Z	h9-team-gate	run	a9f0a5bb	14e20532ad226d18	exit 0, 0.1 s	holds
+2026-12-20T20:42:07Z	h9-stage-in-funnel	run	a9f0a5bb	4928b204c87b061f	exit 0, 0.1 s	holds
+2026-12-20T20:42:07Z	h9-org-delete-clears-leads	run	a9f0a5bb	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T20:42:07Z	h9-name-collate-c	run	a9f0a5bb	fb200fe819d87644	exit 0, 0.1 s	holds
+2026-12-20T20:42:07Z	h9-customers-reuse-contacts	run	a9f0a5bb	12fcc377d28fb558	exit 0, 0.1 s	holds
+2026-12-20T20:42:07Z	h9-no-deal-value	run	a9f0a5bb	ec3a8f3075702bd4	exit 0, 0.1 s	holds
+2026-12-20T20:42:07Z	h10-team-gate	run	a9f0a5bb	65e2ed0d6d20bc1d	exit 0, 0.1 s	holds
+2026-12-20T20:42:07Z	h10-stage-in-vacancy	run	a9f0a5bb	09688dd05a63579a	exit 0, 0.1 s	holds
+2026-12-20T20:42:07Z	h10-candidates-reuse-contacts	run	a9f0a5bb	b5b1909460f66b3e	exit 0, 0.1 s	holds
+2026-12-20T20:42:07Z	h10-person-delete-clears-applications	run	a9f0a5bb	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T20:42:07Z	h10-one-application-per-candidate	run	a9f0a5bb	7b70c2869c3c7bb4	exit 0, 0.1 s	holds
+2026-12-20T20:42:08Z	h10-name-collate-c	run	a9f0a5bb	00dff7773af96b60	exit 0, 0.1 s	holds
+2026-12-20T20:42:08Z	h10-no-interviews	run	a9f0a5bb	27a499593b332f9d	exit 0, 0.1 s	holds
+2026-12-20T20:42:08Z	h11-team-gate	run	a9f0a5bb	21b74137b6ec8c65	exit 0, 0.1 s	holds
+2026-12-20T20:42:08Z	h11-category-in-team	run	a9f0a5bb	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T20:42:08Z	h11-category-delete-guard	run	a9f0a5bb	e9b370e159c62c74	exit 0, 0.1 s	holds
+2026-12-20T20:42:08Z	h11-variants-with-product	run	a9f0a5bb	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T20:42:08Z	h11-sku-unique	run	a9f0a5bb	ed72983c99d39ab6	exit 0, 0.1 s	holds
+2026-12-20T20:42:08Z	h11-name-collate-c	run	a9f0a5bb	28689d7caff29591	exit 0, 0.1 s	holds
+2026-12-20T20:42:08Z	h11-no-stock	run	a9f0a5bb	cf1977cc8c24de65	exit 0, 0.1 s	holds
+2026-12-20T20:42:09Z	h12-team-gate	run	a9f0a5bb	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T20:42:09Z	h12-no-overlap	run	a9f0a5bb	fe789cc210b3edac	exit 0, 0.1 s	holds
+2026-12-20T20:42:09Z	h12-grid-bounds	run	a9f0a5bb	78f82ee45340afb5	exit 0, 0.1 s	holds
+2026-12-20T20:42:09Z	h12-delete-keeps-channel	run	a9f0a5bb	fa952da52e641aa5	exit 0, 0.1 s	holds
+2026-12-20T20:42:09Z	h12-create-rollback	run	a9f0a5bb	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T20:42:09Z	h12-join-origin	run	a9f0a5bb	9d92c753056d19c2	exit 0, 0.1 s	holds
+2026-12-20T20:42:09Z	h12-calls-egress	run	a9f0a5bb	bc96dce58aa821c8	exit 0, 0.2 s	holds
+2026-12-20T20:42:09Z	h13-tg-token-secret	run	a9f0a5bb	9ff547aa1aae7424	exit 0, 0.1 s	holds
+2026-12-20T20:42:09Z	h13-tg-token-redacted	run	a9f0a5bb	613ccf41a4f8e3af	exit 0, 0.1 s	holds
+2026-12-20T20:42:10Z	h13-tg-webhook-constant-time	run	a9f0a5bb	f44cc46da1a3d7b0	exit 0, 0.1 s	holds
+2026-12-20T20:42:10Z	h13-webhooks-outside-api-v1	run	a9f0a5bb	ed180f36c9d76de6	exit 0, 0.1 s	holds
+2026-12-20T20:42:10Z	h13-tg-code-single-use	run	a9f0a5bb	b463ebc57a2a3353	exit 0, 0.1 s	holds
+2026-12-20T20:42:10Z	h13-tg-private-only	run	a9f0a5bb	716d54a1185786e1	exit 0, 0.1 s	holds
+2026-12-20T20:42:10Z	h13-tg-text-bounded	run	a9f0a5bb	9cd63641af913631	exit 0, 0.1 s	holds
+2026-12-20T20:42:10Z	h13-tg-newest-setup-wins	run	a9f0a5bb	6b318c4a9ceb5045	exit 0, 0.1 s	holds
+2026-12-20T20:42:10Z	h13-gh-token-encrypted	run	a9f0a5bb	0f7b9f2c32e176ff	exit 0, 0.1 s	holds
+2026-12-20T20:42:10Z	h13-gh-token-never-returned	run	a9f0a5bb	a83b1e37a64e81ad	exit 0, 0.1 s	holds
+2026-12-20T20:42:11Z	h13-gh-webhook-hmac-constant-time	run	a9f0a5bb	6ec44c2db7676171	exit 0, 0.1 s	holds
+2026-12-20T20:42:11Z	h13-gh-webhook-outside-api-v1	run	a9f0a5bb	645a39b179ab89ad	exit 0, 0.1 s	holds
+2026-12-20T20:42:11Z	h13-gh-team-admin-only	run	a9f0a5bb	0480c7a34ca5cffd	exit 0, 0.1 s	holds
+2026-12-20T20:42:11Z	h13-gh-no-echo-loop	run	a9f0a5bb	e815fb924d6f6442	exit 0, 0.1 s	holds
+2026-12-20T20:42:11Z	h13-gh-no-backfill	run	a9f0a5bb	d0b8b7d72174b988	exit 0, 0.1 s	holds
+2026-12-20T20:42:11Z	h13-gh-delete-unlinks-only	run	a9f0a5bb	145d878d77d87193	exit 0, 0.1 s	holds
+2026-12-20T20:42:11Z	h13-gh-base-overridable	run	a9f0a5bb	e757e546eb341600	exit 0, 0.1 s	holds

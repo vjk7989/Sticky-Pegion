@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h13_gh_delete_unlinks_only.check.mjs
+# defect: workbench/server/api_issues.go:282 edit: a Tracker delete closes the GitHub issue
+# exit: 1
+# digest: c4f23da180a127a0
+FAIL  h13-gh-delete-unlinks-only. a planted defect made the check fail at workbench/server/api_issues.go:282: edit: a Tracker delete closes the GitHub issue (exit 1)
+FAIL H13b GitHub delete only unlinks
+  - handleDeleteIssue calls p.github.GetGithubLinkByIssue(,p.github.DeleteGithubLink( on the GitHub store, want only DeleteGithubLink

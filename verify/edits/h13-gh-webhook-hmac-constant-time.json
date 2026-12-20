@@ -1,0 +1,11 @@
+[
+{"file":"workbench/server/github_webhook.go","find":"if !hmac.Equal(sig, mac.Sum(nil)) {","replace":"if hex.EncodeToString(mac.Sum(nil)) != hexSig {","why":"the signature is compared as a string, which leaks timing"},
+{"file":"workbench/server/github_webhook.go","find":"if !hmac.Equal(sig, mac.Sum(nil)) {","replace":"if !bytes.Equal(sig, mac.Sum(nil)) {","why":"the signature is compared with bytes.Equal, which is not constant-time"},
+{"file":"workbench/server/github_webhook.go","find":"\tif !hmac.Equal(sig, mac.Sum(nil)) {\n\t\twriteError(w, http.StatusUnauthorized, \"unauthorized\")\n\t\treturn\n\t}","replace":"\tif !hmac.Equal(sig, mac.Sum(nil)) {\n\t\twriteError(w, http.StatusUnauthorized, \"unauthorized\")\n\t}","why":"a bad signature is answered 401 but the event is still applied"},
+{"file":"workbench/server/github_webhook.go","find":"\tmac := hmac.New(sha256.New, secret)","replace":"\tif r.Header.Get(\"X-GitHub-Event\") == \"issues\" {\n\t\tp.ghInbound(r.Context(), repo, body)\n\t}\n\tmac := hmac.New(sha256.New, secret)","why":"the event is applied before the signature is checked"},
+{"file":"workbench/server/github_webhook.go","find":"mac.Write(body)","replace":"mac.Write([]byte(r.Header.Get(\"X-GitHub-Delivery\")))","why":"the HMAC covers the delivery id, not the body"},
+{"file":"workbench/server/github_webhook.go","find":"hmac.New(sha256.New, secret)","replace":"hmac.New(sha1.New, secret)","why":"the HMAC uses SHA-1"},
+{"file":"workbench/server/github_webhook.go","find":"p.ghOpen(id, \"secret\", repo.SecretEnc)","replace":"p.ghOpen(id, \"token\", repo.TokenEnc)","why":"the HMAC is keyed with the token instead of the webhook secret"},
+{"file":"workbench/server/github_webhook.go","find":"r.Header.Get(\"X-Hub-Signature-256\")","replace":"r.Header.Get(\"X-Hub-Signature\")","why":"the SHA-1 signature header is read"},
+{"file":"workbench/server/github_webhook.go","find":"\tsecret, err := p.ghOpen(id, \"secret\", repo.SecretEnc)","replace":"\tvar peek struct{ Action string }\n\t_ = json.Unmarshal(body, &peek)\n\tsecret, err := p.ghOpen(id, \"secret\", repo.SecretEnc)","why":"the payload is decoded before the signature is checked"}
+]

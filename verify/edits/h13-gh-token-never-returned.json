@@ -1,0 +1,10 @@
+[
+{"file":"workbench/server/api_github.go","find":"\"can_manage\": true, \"last_error\": \"\"})","replace":"\"can_manage\": true, \"last_error\": \"\", \"token\": in.Token})","why":"the connect response echoes the token"},
+{"file":"workbench/server/api_github.go","find":"\t\tout[\"last_error\"] = repo.LastError\n","replace":"\t\tout[\"last_error\"] = repo.LastError\n\t\tout[\"token_enc\"] = repo.TokenEnc\n","why":"the status response carries the sealed token"},
+{"file":"workbench/server/api_github.go","find":"writeJSON(w, http.StatusOK, out)","replace":"writeJSON(w, http.StatusOK, repo)","why":"the status response writes the whole repo row"},
+{"file":"workbench/server/api_github.go","find":"p.API.LogError(\"github: seal failed\", \"project_id\", id, \"err\", err.Error())","replace":"p.API.LogError(\"github: seal failed\", \"project_id\", id, \"token\", in.Token, \"err\", err.Error())","why":"a failed seal logs the token"},
+{"file":"workbench/server/api_github.go","find":"writeError(w, http.StatusBadRequest, \"invalid token\")","replace":"writeError(w, http.StatusBadRequest, \"invalid token: \"+in.Token)","why":"the error text echoes the token"},
+{"file":"workbench/server/github.go","find":"return fmt.Errorf(\"github %s: request failed\", op)\n\t}\n\tdefer resp.Body.Close()","replace":"return fmt.Errorf(\"github %s: request failed: %w\", op, err)\n\t}\n\tdefer resp.Body.Close()","why":"the client wraps the *url.Error, which carries the URL into logs"},
+{"file":"workbench/server/github.go","find":"\trateLimited bool\n}","replace":"\trateLimited bool\n\tbody        string\n}","why":"ghError keeps the response body"},
+{"file":"workbench/server/github_sync.go","find":"p.API.LogError(\"github: push failed\", \"project_id\", projectID, \"err\", err.Error())\n\t\treturn\n\t}\n\tc := newGHClient","replace":"p.API.LogError(\"github: push failed\", \"project_id\", projectID, \"token\", string(token), \"err\", err.Error())\n\t\treturn\n\t}\n\tc := newGHClient","why":"the push logs the opened token"}
+]

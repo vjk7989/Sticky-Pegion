@@ -1,0 +1,24 @@
+$ node verify/h13_gh_no_echo_loop.check.mjs
+mutate h13-gh-no-echo-loop
+files workbench/server/github_webhook.go, workbench/server/github_sync.go, workbench/server/api_issues.go
+planted 9 edits from the list you wrote.
+killed    9. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     9 of 9 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/github_webhook.go:199  edit: an inbound edit is pushed back to GitHub. exit 1
+  killed    workbench/server/github_webhook.go:173  edit: the echo of our own push (same updated_at) is applied again. exit 1
+  killed    workbench/server/github_webhook.go:173  edit: there is no watermark drop. exit 1
+  killed    workbench/server/github_webhook.go:204  edit: the inbound path never advances the watermark. exit 1
+  killed    workbench/server/github_webhook.go:226  edit: an issue created from GitHub is pushed back. exit 1
+  killed    workbench/server/github_sync.go:91  edit: a pushed new issue has no watermark, so its own webhook echo is applied. exit 1
+  killed    workbench/server/github_sync.go:104  edit: the push never records the updated_at it got back. exit 1
+  killed    workbench/server/github_sync.go:121  edit: the push watermark is in seconds while the inbound side compares milliseconds. exit 1
+  killed    workbench/server/api_issues.go:363  edit: a helper the inbound path calls pushes to GitHub. exit 1

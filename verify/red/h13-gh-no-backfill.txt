@@ -1,0 +1,11 @@
+# made by 100x verify mutate
+# command: node verify/h13_gh_no_backfill.check.mjs
+# defect: workbench/server/github.go:154 edit: the client gains an issue listing
+# exit: 1
+# digest: a9317b8b1a70586a
+FAIL  h13-gh-no-backfill. a planted defect made the check fail at workbench/server/github.go:154: edit: the client gains an issue listing (exit 1)
+FAIL H13b GitHub connect backfills nothing
+  - github.go: ghClient methods are do,getRepo,createHook,deleteHook,createIssue,updateIssue,listIssues, want do,getRepo,createHook,deleteHook,createIssue,updateIssue
+  - github.go: the GitHub calls are getRepo Get repoPath(owner, repo) | createHook Post repoPath(owner, repo)+"/hooks" | deleteHook Delete repoPath(owner, repo)+"/hooks/"+strconv.FormatInt(id, 10) | createIssue Post repoPath(owner, repo)+"/issues" | updateIssue Patch repoPath(owner, repo)+"/issues/"+strconv.FormatInt(number, 10) | listIssues Get repoPath(owner, repo)+"/issues?state=all&per_page=100"
+  - github.go: a GitHub request is sent outside the five client methods
+  - github.go: a list or search query is built

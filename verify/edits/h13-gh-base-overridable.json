@@ -1,0 +1,10 @@
+[
+{"file":"workbench/server/github.go","find":"return &ghClient{base: base, token: token,","replace":"return &ghClient{base: githubAPI, token: token,","why":"newGHClient ignores the given base"},
+{"file":"workbench/server/github.go","find":"c.base+path","replace":"githubAPI+path","why":"do always sends to api.github.com"},
+{"file":"workbench/server/github.go","find":"if base == \"\" {","replace":"if base != \"\" {","why":"the fallback replaces a given base"},
+{"file":"workbench/server/api_github.go","find":"c := newGHClient(p.githubBase, in.Token)","replace":"c := newGHClient(\"\", in.Token)","why":"connect ignores the base seam"},
+{"file":"workbench/server/github_sync.go","find":"c := newGHClient(p.githubBase, string(token))","replace":"c := newGHClient(githubAPI, string(token))","why":"the push ignores the base seam"},
+{"file":"workbench/server/plugin.go","find":"\tp.github = st\n","replace":"\tp.github = st\n\tp.githubBase = \"https://api.github.com\"\n","why":"production pins the base"},
+{"file":"workbench/server/api_github_test.go","find":"h.p.githubBase = h.gh.URL","replace":"h.p.githubBase = \"https://api.github.com\"","why":"a test reaches the real GitHub API"},
+{"file":"workbench/server/github_sync_test.go","find":"h.p.githubBase = e.gh.srv.URL","replace":"h.p.githubBase = \"https://api.github.com\"","why":"a sync test reaches the real GitHub API"}
+]

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h13_gh_webhook_outside_api_v1.check.mjs
+# defect: workbench/server/api.go:22 edit: the GitHub webhook moves inside /api/v1, where GitHub does not call
+# exit: 1
+# digest: d16fd722a6d790e5
+FAIL  h13-gh-webhook-outside-api-v1. a planted defect made the check fail at workbench/server/api.go:22: edit: the GitHub webhook moves inside /api/v1, where GitHub does not call (exit 1)
+FAIL H13b GitHub webhook outside /api/v1
+  - api.go: handleGithubWebhook is not registered once, bare, on the root router: api.HandleFunc("/webhooks/github/{project_id}", p.handleGithubWebhook)

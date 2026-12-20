@@ -1,0 +1,12 @@
+# made by 100x verify mutate
+# command: node verify/h13_gh_webhook_hmac_constant_time.check.mjs
+# defect: workbench/server/github_webhook.go:72 edit: the signature is compared as a string, which leaks timing
+# exit: 1
+# digest: 048eea924d00f5dd
+FAIL  h13-gh-webhook-hmac-constant-time. a planted defect made the check fail at workbench/server/github_webhook.go:72: edit: the signature is compared as a string, which leaks timing (exit 1)
+FAIL H13b GitHub webhook HMAC constant-time
+  - the webhook does not compare with hmac.Equal and return 401
+  - the body read, signature parse, HMAC and compare are out of order, or ghInbound runs before the compare
+  - the webhook decodes or acts on the payload before the compare
+  - the webhook compares the signature more than once
+  - the webhook compares the signature another way

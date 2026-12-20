@@ -1,0 +1,21 @@
+$ node verify/h13_gh_webhook_outside_api_v1.check.mjs
+mutate h13-gh-webhook-outside-api-v1
+files workbench/server/api.go, workbench/server/api_github.go, workbench/server/github_webhook.go
+planted 6 edits from the list you wrote.
+killed    6. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     6 of 6 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/api.go:22  edit: the GitHub webhook moves inside /api/v1, where GitHub does not call. exit 1
+  killed    workbench/server/api.go:22  edit: the webhook is wrapped in route(), which needs a Mattermost user GitHub never sends. exit 1
+  killed    workbench/server/api.go:160  edit: the connect route skips route() and its requireUser check. exit 1
+  killed    workbench/server/api_github.go:186  edit: connect points GitHub at an /api/v1 path. exit 1
+  killed    workbench/server/api.go:22  edit: the route variable is not project_id, so every delivery is a 404. exit 1
+  killed    workbench/server/github_webhook.go:25  edit: the bare webhook answers any method. exit 1

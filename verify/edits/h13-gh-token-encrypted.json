@@ -1,0 +1,11 @@
+[
+{"file":"workbench/server/store/migrations/000012_github.up.sql","find":"token_enc BYTEA NOT NULL, secret_enc BYTEA NOT NULL","replace":"token VARCHAR(255) NOT NULL, secret_enc BYTEA NOT NULL","why":"the token is stored in a plaintext column"},
+{"file":"workbench/server/store/migrations/000012_github.up.sql","find":"secret_enc BYTEA NOT NULL","replace":"secret_enc BYTEA NOT NULL, webhook_secret VARCHAR(64) NOT NULL DEFAULT ''","why":"a plaintext webhook secret column is added beside the sealed one"},
+{"file":"workbench/server/api_github.go","find":"TokenEnc: tokenEnc,","replace":"TokenEnc: []byte(in.Token),","why":"the row stores the raw token bytes instead of the sealed value"},
+{"file":"workbench/server/api_github.go","find":"secretEnc, err = p.ghSeal(id, \"secret\", []byte(secret))","replace":"secretEnc = []byte(secret)","why":"the webhook secret is stored unsealed"},
+{"file":"workbench/server/api_github.go","find":"\tif err := p.github.CreateGithubRepo(ctx, row); err != nil {","replace":"\trow.TokenEnc = []byte(in.Token)\n\tif err := p.github.CreateGithubRepo(ctx, row); err != nil {","why":"the sealed token is overwritten with the plaintext before the insert"},
+{"file":"workbench/server/github_crypto.go","find":"return gcm.Seal(nonce, nonce, plain, ghAAD(projectID, purpose)), nil","replace":"return append(nonce, plain...), nil","why":"ghSeal returns the plaintext behind the nonce"},
+{"file":"workbench/server/github_crypto.go","find":"return gcm.Seal(nonce, nonce, plain, ghAAD(projectID, purpose)), nil","replace":"return gcm.Seal(nonce, nonce, plain, nil), nil","why":"the AAD is dropped, so a sealed token can be moved to another project row"},
+{"file":"workbench/server/github_crypto.go","find":"\tif _, err := rand.Read(nonce); err != nil {\n\t\treturn nil, errSeal\n\t}\n","replace":"","why":"the nonce is never randomised, so every seal reuses the zero nonce"},
+{"file":"workbench/server/store/github.go","find":"\tTokenEnc    []byte\n","replace":"\tTokenEnc    []byte\n\tToken       string\n","why":"the store row gains a plaintext Token field"}
+]

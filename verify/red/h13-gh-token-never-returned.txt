@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h13_gh_token_never_returned.check.mjs
+# defect: workbench/server/api_github.go:217 edit: the connect response echoes the token
+# exit: 1
+# digest: 3723a92f383b06e0
+FAIL  h13-gh-token-never-returned. a planted defect made the check fail at workbench/server/api_github.go:217: edit: the connect response echoes the token (exit 1)
+FAIL H13b GitHub token never returned or logged
+  - api_github.go: response key token is not one of connected/repo/can_manage/last_error
+  - api_github.go: response key token is filled from in.Token

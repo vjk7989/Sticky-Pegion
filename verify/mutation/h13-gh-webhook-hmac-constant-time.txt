@@ -1,0 +1,24 @@
+$ node verify/h13_gh_webhook_hmac_constant_time.check.mjs
+mutate h13-gh-webhook-hmac-constant-time
+files workbench/server/github_webhook.go
+planted 9 edits from the list you wrote.
+killed    9. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     9 of 9 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/github_webhook.go:72  edit: the signature is compared as a string, which leaks timing. exit 1
+  killed    workbench/server/github_webhook.go:72  edit: the signature is compared with bytes.Equal, which is not constant-time. exit 1
+  killed    workbench/server/github_webhook.go:72  edit: a bad signature is answered 401 but the event is still applied. exit 1
+  killed    workbench/server/github_webhook.go:70  edit: the event is applied before the signature is checked. exit 1
+  killed    workbench/server/github_webhook.go:71  edit: the HMAC covers the delivery id, not the body. exit 1
+  killed    workbench/server/github_webhook.go:70  edit: the HMAC uses SHA-1. exit 1
+  killed    workbench/server/github_webhook.go:64  edit: the HMAC is keyed with the token instead of the webhook secret. exit 1
+  killed    workbench/server/github_webhook.go:58  edit: the SHA-1 signature header is read. exit 1
+  killed    workbench/server/github_webhook.go:64  edit: the payload is decoded before the signature is checked. exit 1

@@ -1,7 +1,12 @@
 # hand-off
-_Last updated: 2026-12-20, Phase 3 H13a Telegram closed and on master; H13b GitHub sync next (user decisions pending). Read this, then `todo.md`, then the ADRs (latest is ADR-149)._
+_Last updated: 2026-12-21, Phase 3 H13 closed (H13a Telegram + H13b GitHub sync on master; calendar sync in the backlog). Next: H14 AI. Read this, then `todo.md`, then the ADRs (latest is ADR-156)._
 
 ## State
+- **Phase 3 H13b GitHub two-way issue sync closed** (2026-12-21). Plan: `docs/plans/phase-3-h13b-github.md`. ADRs 150-156. Branch `ci/h13b-github`, on master a9f0a5bb (PR #13 CI green). 100x holds 65/65.
+  - A team admin connects a Tracker project to one repo from the "GitHub" button on the project header (`components/github_dialog.tsx`) with a fine-grained PAT (Issues + Webhooks read/write). `api_github.go` GET/PUT/DELETE `/api/v1/projects/{id}/github`; PUT checks the repo, creates the GitHub webhook and stores token + per-connection secret AES-GCM sealed (`github_crypto.go`, key in plugin KV `gh_enckey`). Migration 000012 (`wb_github_repos`, `wb_github_issue_links`).
+  - Inbound: `github_webhook.go` POST `/webhooks/github/{project_id}` on the root router, HMAC-SHA256 `X-Hub-Signature-256` with hmac.Equal over the raw body; creates/patches Tracker issues, never pushes back (watermark `gh_updated_at` + per-project lock `ghLock`). Outbound: `github_sync.go` `ghPushAsync` from the create/patch hooks in `api_issues.go`; delete only drops the link. Errors land in `last_error` (unauthorized/forbidden/not_found) shown in the dialog.
+  - Live check needs a public https Site URL GitHub can reach; CI uses httptest fakes only.
+  - Guard tests a new migration trips: the 10 store tests that pin the max migration version (now 12; list in the plan §2).
 - **Phase 3 H13a Telegram notifications closed** (2026-12-20). Plan: `docs/plans/phase-3-h13-integrations.md`. ADRs 144-149. Branch `ci/h13a-telegram`, on master (PR #12 CI green). 100x holds 56/56.
   - Admin sets `TelegramBotToken` (secret plugin setting); with an https Site URL the plugin calls getMe + setWebhook (`configuration.go`, newest-setup-wins via `cfgGen`). `telegram.go` client (errors never carry the token), KV link helpers (`tgcode_`, `tgchat_`, `tguser_`). `api_telegram.go` GET/POST link/DELETE under /api/v1; `telegram_webhook.go` POST `/webhooks/telegram` on the root router with a constant-time secret header. `telegram_notify.go` forwards every inbox item from `publishToUser`: label + snippet capped at 140 runes + Inbox link (user's choice; snippets can come from private channels). Web: `components/telegram_dialog.tsx` (Inbox header button; fetch on open only; visible "Open Telegram" link because the popup is often blocked).
   - Live check needs a public https Site URL (ports 443/80/88/8443); CI uses httptest fakes only. README section "Telegram notifications".
@@ -76,11 +81,15 @@ _Last updated: 2026-12-20, Phase 3 H13a Telegram closed and on master; H13b GitH
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. H13b GitHub two-way issue sync: ask the user G1-G8 from `docs/plans/phase-3-h13-integrations.md` §6 (direction, what links, who connects, auth, fields, backfill, deletes, token at rest), then re-plan and build. Migration would be 000012.
-2. Disk: user approved cleanup on 2026-12-20 (caches, duplicate archives, C: Recycle Bin, Enzi worktree leftovers that provably hold no unsaved work). D:\$WINDOWS.~TMP (6.6 GB) needs admin: user to run Disk Cleanup → Clean up system files.
+1. H14 AI (Agents fork, with LangBot evaluated as an optional bot service): plan with lean-planner, ask the user's decisions before developers start.
+2. Disk: D:\$WINDOWS.~TMP (6.6 GB) needs admin: the user runs Disk Cleanup → Clean up system files. The Enzi leftover-folder cleanup was stopped partway twice; resume only if the user asks.
 3. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
+- **Store tests need Postgres, and the service is stopped (`net start` is denied).** Start a throwaway cluster: `B="/c/Program Files/PostgreSQL/17/bin"; D=G:/gotmp/pgdata; rm -rf $D; echo sp_preview_local > G:/gotmp/pw.txt; "$B/initdb" -D $D -U sp_preview --pwfile=G:/gotmp/pw.txt -A scram-sha-256 -E UTF8; "$B/pg_ctl" -D $D -o "-p 5432 -c listen_addresses=localhost" -l G:/gotmp/pg.log start >/dev/null 2>&1 </dev/null; sleep 5; PGPASSWORD=sp_preview_local "$B/createdb" -U sp_preview -h localhost workbench_test`. Redirect pg_ctl's output and stdin or the shell hangs. Stop with `"$B/pg_ctl" -D $D -m fast stop; rm -rf $D G:/gotmp/pw.txt`.
+- **Workbench eslint on this CRLF checkout:** run `npx eslint --rule '@stylistic/linebreak-style: off' src` in `webapp/workbench`; CI (LF) runs the real rule.
+- **Haiku marks `[x]`:** its own rules say "report files only", so the brief must say the project CLAUDE.md makes the runner set `[x]`.
+- **Known PR failures:** docs-preview, deploy, and the S3 "Delete preview" cleanup on close (missing Mattermost AWS credentials).
 - **Low C: space breaks jest:** run the web suite with `TMP=G:/gotmp TEMP=G:/gotmp TMPDIR=G:/gotmp` and `--maxWorkers=2 --cacheDirectory=G:/gotmp/jestcache`; otherwise workers die with out-of-memory/disk-full.
 - **Never delete `C:/Users/vijay/.cache/codebase-memory-mcp`:** it's the code-graph index.
 - **CRLF in files the 100x edits touch:** `branding/check_independence.py` has CRLF; mutate find-text must use `\r\n`. Shell scripts are committed LF (git converts), so CI runs them fine.

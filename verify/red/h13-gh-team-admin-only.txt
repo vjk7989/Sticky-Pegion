@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h13_gh_team_admin_only.check.mjs
+# defect: workbench/server/api_github.go:98 edit: the admin check is inverted
+# exit: 1
+# digest: 4e3297d4bc865dba
+FAIL  h13-gh-team-admin-only. a planted defect made the check fail at workbench/server/api_github.go:98: edit: the admin check is inverted (exit 1)
+FAIL H13b GitHub connect and disconnect are team-admin only
+  - ghAdminAccess does not answer 403 when the user is not a team admin
+  - ghAdminAccess checks out of order

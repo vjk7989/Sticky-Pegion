@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h13_gh_token_encrypted.check.mjs
+# defect: workbench/server/store/migrations/000012_github.up.sql:1 edit: the token is stored in a plaintext column
+# exit: 1
+# digest: 739c30761da1390d
+FAIL  h13-gh-token-encrypted. a planted defect made the check fail at workbench/server/store/migrations/000012_github.up.sql:1: edit: the token is stored in a plaintext column (exit 1)
+FAIL H13b GitHub token and secret stored sealed
+  - 000012: token/secret columns are wb_github_repos.token VARCHAR(255), wb_github_repos.secret_enc BYTEA, want only token_enc and secret_enc BYTEA
+  - 000012: token_enc/secret_enc are not BYTEA NOT NULL

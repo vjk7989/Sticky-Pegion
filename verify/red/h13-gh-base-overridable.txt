@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h13_gh_base_overridable.check.mjs
+# defect: workbench/server/github.go:27 edit: newGHClient ignores the given base
+# exit: 1
+# digest: 5a1e6c1d1457d177
+FAIL  h13-gh-base-overridable. a planted defect made the check fail at workbench/server/github.go:27: edit: newGHClient ignores the given base (exit 1)
+FAIL H13b GitHub API base is overridable
+  - github.go: newGHClient does not keep the given base, falling back to githubAPI only when empty
+  - github.go: githubAPI is used outside the constant and the empty-base fallback
