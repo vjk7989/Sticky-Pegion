@@ -245,11 +245,17 @@ describe('click and keyboard', () => {
         (window as unknown as {WebappUtils: unknown}).WebappUtils = {browserHistory: {push}};
         await load([eventItem('a')]);
         const user = userEvent.setup();
-        await user.tab(); // the disabled "Mark all as read" is skipped only when no unread; here it is enabled
-        if (document.activeElement?.tagName !== 'A') {
+        const link = screen.getByRole('link');
+        const stops: string[] = [];
+        const tabOnce = async () => {
             await user.tab();
-        }
-        expect(document.activeElement).toBe(screen.getByRole('link'));
+            stops.push(document.activeElement?.textContent ?? '');
+        };
+        await tabOnce();
+        await tabOnce();
+        await tabOnce();
+        expect(document.activeElement).toBe(link);
+        expect(stops.some((t) => t.includes('Telegram'))).toBe(true);
         await user.keyboard('{Enter}');
         expect(mocked.markInboxRead).toHaveBeenCalledWith(['a']);
         expect(push).toHaveBeenCalledWith(`/loft/calendar?event=ev-a&at=${START}`);

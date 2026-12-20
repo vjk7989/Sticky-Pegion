@@ -553,3 +553,5 @@ export type RoomInput = {
 };
 
 export type RoomMove = Omit<RoomInput, 'name'>;
+
+export type TelegramStatus = {enabled: boolean; connected: boolean};

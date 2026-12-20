@@ -5,6 +5,7 @@ import React, {useEffect} from 'react';
 
 import {onLinkClick} from './backlinks';
 import Loading from './loading';
+import {TelegramButton} from './telegram_dialog';
 import {useCurrentTeamId, useHostSelector} from './tracker_main';
 
 import {loadInbox, loadMoreInbox, markAllRead, markRead, useInbox} from '../inbox_store';
@@ -112,6 +113,7 @@ const InboxMain = () => {
         <div style={styles.root}>
             <div style={styles.header}>
                 <h2 style={styles.title}>{'Inbox'}</h2>
+                <TelegramButton/>
                 <button
                     type='button'
                     style={styles.button}
