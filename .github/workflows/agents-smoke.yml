@@ -1,0 +1,129 @@
+name: Agents smoke
+# Proves the forked Agents plugin runs on our server without a licence: both plugins active, the workbench
+# MCP server registered, and a DM to a bot (backed by a fake LLM) answered with data from the Tracker,
+# scoped to the asking user. API only, no browser. Manual, or on pull requests that touch the workbench.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "workbench/**"
+      - "e2e-tests/agents-smoke/**"
+      - ".github/workflows/agents-smoke.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  AGENTS_URL: https://github.com/vjk7989/Sticky-Pegion-Agents/releases/download/v2.16.0-sp.1/mattermost-ai-2.16.0-sp.1.tar.gz
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: mmuser
+          POSTGRES_PASSWORD: mmpass
+          POSTGRES_DB: mattermost
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mmuser -d mattermost"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: ci/checkout-repo
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: ci/setup-go
+        uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
+        with:
+          go-version-file: server/.go-version
+      # Same setup as webapp-ci.yml: pinned setup-node, node_modules cache, make node_modules.
+      - name: ci/setup-webapp
+        uses: ./.github/actions/webapp-setup
+
+      - name: ci/build-webapp
+        working-directory: webapp
+        run: npm run build
+      - name: ci/build-server
+        working-directory: server
+        run: |
+          make setup-go-work
+          make config-reset
+          mkdir -p bin
+          go build -trimpath -tags production -o bin/mattermost ./cmd/mattermost
+          ln -nfs ../webapp/channels/dist client
+      - name: ci/build-workbench-plugin
+        run: bash workbench/build.sh
+      - name: ci/download-agents-plugin
+        run: |
+          mkdir -p "$RUNNER_TEMP/plugins"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/plugins/agents.tar.gz" "$AGENTS_URL"
+          ls -l "$RUNNER_TEMP/plugins"
+
+      - name: ci/start-server
+        working-directory: server
+        env:
+          MM_SQLSETTINGS_DRIVERNAME: postgres
+          MM_SQLSETTINGS_DATASOURCE: postgres://mmuser:mmpass@localhost:5432/mattermost?sslmode=disable&connect_timeout=10
+          MM_SERVICESETTINGS_SITEURL: http://localhost:8065
+          MM_SERVICESETTINGS_ENABLETESTING: "false"
+          MM_SERVICESETTINGS_ENABLEDEVELOPER: "false"
+          MM_PLUGINSETTINGS_ENABLE: "true"
+          MM_PLUGINSETTINGS_ENABLEUPLOADS: "true"
+          MM_PLUGINSETTINGS_REQUIREPLUGINSIGNATURE: "false"
+          MM_FILESETTINGS_DRIVERNAME: local
+          MM_FILESETTINGS_DIRECTORY: ${{ runner.temp }}/mm-data/
+        run: |
+          mkdir -p "$RUNNER_TEMP/mm-data"
+          nohup ./bin/mattermost >"$RUNNER_TEMP/server.log" 2>&1 &
+          echo $! >"$RUNNER_TEMP/server.pid"
+          for i in $(seq 1 90); do
+            if curl -fsS http://localhost:8065/api/v4/system/ping >/dev/null 2>&1; then echo "server up after ${i}x2s"; exit 0; fi
+            sleep 2
+          done
+          echo "server did not come up" >&2
+          tail -n 60 "$RUNNER_TEMP/server.log" >&2
+          exit 1
+
+      - name: ci/provision-and-install-plugins
+        run: |
+          WORKBENCH_TGZ="$(ls workbench/dist/*.tar.gz | head -n1)" \
+          AGENTS_TGZ="$RUNNER_TEMP/plugins/agents.tar.gz" \
+          bash e2e-tests/agents-smoke/provision.sh
+
+      - name: ci/agents-dm-smoke
+        working-directory: e2e-tests/agents-smoke
+        timeout-minutes: 10
+        run: node smoke.mjs
+
+      - name: ci/collect-logs
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          cp "$RUNNER_TEMP/server.log" "$RUNNER_TEMP/logs/" 2>/dev/null || true
+          cp server/logs/mattermost.log "$RUNNER_TEMP/logs/" 2>/dev/null || true
+          # Server logs must not carry secrets; scrub tokens defensively.
+          sed -i -E 's/(token|password)=[^ &"]+/\1=REDACTED/Ig' "$RUNNER_TEMP"/logs/* 2>/dev/null || true
+      - name: ci/upload-artifacts
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: agents-smoke
+          path: |
+            ${{ runner.temp }}/logs/
+            e2e-tests/agents-smoke/out/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: ci/stop-server
+        if: always()
+        run: kill "$(cat "$RUNNER_TEMP/server.pid")" 2>/dev/null || true

@@ -107,6 +107,9 @@ type Plugin struct {
 
 	// cfgGen numbers configuration changes so a stale Telegram setup is dropped.
 	cfgGen atomic.Uint64
+
+	// agentsMCP serves /mcp for the Agents plugin; set by OnActivate.
+	agentsMCP *agentsMCP
 }
 
 // OnActivate is called when the plugin is activated.
@@ -115,7 +118,25 @@ func (p *Plugin) OnActivate() error {
 	if migrate == nil {
 		migrate = p.migrateDB
 	}
-	return migrate()
+	if err := migrate(); err != nil {
+		return err
+	}
+	if p.API != nil {
+		p.agentsMCP = newAgentsMCP(p.API, p.API.LogError)
+		p.registerAITools(p.agentsMCP)
+		p.agentsMCP.startRegistrationAsync()
+	}
+	return nil
+}
+
+// OnDeactivate unregisters the workbench MCP server from the Agents plugin.
+func (p *Plugin) OnDeactivate() error {
+	if p.agentsMCP != nil {
+		if err := p.agentsMCP.stopRegistration(); err != nil {
+			p.API.LogError("workbench MCP unregister from Agents failed", "error", err.Error())
+		}
+	}
+	return nil
 }
 
 func (p *Plugin) migrateDB() error {

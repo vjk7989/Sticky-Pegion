@@ -20,6 +20,13 @@ func newRouter(p *Plugin) *mux.Router {
 
 	router.HandleFunc("/webhooks/telegram", p.handleTelegramWebhook)
 	router.HandleFunc("/webhooks/github/{project_id}", p.handleGithubWebhook)
+	router.HandleFunc("/mcp", func(w http.ResponseWriter, r *http.Request) {
+		if p.agentsMCP == nil {
+			writeError(w, http.StatusServiceUnavailable, "mcp unavailable")
+			return
+		}
+		p.agentsMCP.ServeHTTP(w, r)
+	})
 	api := router.PathPrefix("/api/v1").Subrouter()
 	api.HandleFunc("/ping", route(map[string]http.HandlerFunc{http.MethodGet: handlePing}))
 	api.HandleFunc("/teams/{team_id}/access", route(map[string]http.HandlerFunc{http.MethodGet: p.handleTeamAccess}))

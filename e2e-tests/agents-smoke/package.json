@@ -1,0 +1,6 @@
+{
+  "name": "agents-smoke",
+  "private": true,
+  "type": "module",
+  "description": "CI-only smoke test: the Agents plugin answers a DM through the workbench MCP tools using a fake LLM; see .github/workflows/agents-smoke.yml"
+}
