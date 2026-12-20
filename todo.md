@@ -193,7 +193,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H10 | Recruiting (plan docs/plans/phase-3-h10-recruiting.md; sub-tasks in ### H10 below) | `[x]` | PR #9 CI green; ADR-123..129 |
 | H11 | Inventory | `[x]` | PR #10 CI green; ADR-130..135 |
 | H12 | Video office (Calls fork) | `[x]` | closed; ADR-136..143 |
-| H13 | Integrations | `[ ]` |  |
+| H13 | Integrations | `[.]` | H13a Telegram executing; H13b GitHub after; calendar sync backlog |  |
 | H14 | AI (Agents fork) | `[ ]` |  |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
 | H15 | Time reports (ADR-051) | `[ ]` |  |
@@ -386,6 +386,22 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H12.C5 | Smoke: 3-user call from the map | `[x]` | CI smoke: 3-user call + map, calls on by default |
 | H12.R | Push ci/h12-office + draft PR, CI green | `[x]` | PR #11 + master CI green (8773241b) |
 | H12.V100 | 100x H12 invariants | `[x]` | 48/48 holding |
+
+### H13a Telegram notifications
+Plan: `docs/plans/phase-3-h13-integrations.md`. User: Telegram first, calendar sync to backlog, each user links own chat, include message snippet.
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| H13a.1 | Telegram client + KV link helpers | `[.]` | Dev A wave 1 |
+| H13a.2 | Secret setting + OnConfigurationChange | `[ ]` |  |
+| H13a.3 | API: status/link/unlink | `[ ]` |  |
+| H13a.4 | Webhook /webhooks/telegram | `[ ]` |  |
+| H13a.5 | Forward inbox items (label + snippet + link) | `[ ]` |  |
+| H13a.6 | Web: types + client | `[.]` | Dev B wave 1 |
+| H13a.7 | UI: Telegram dialog in Inbox | `[ ]` |  |
+| H13a.8 | Codebase map + README | `[ ]` |  |
+| H13a.R | Whole suites, push, draft PR, CI green | `[ ]` |  |
+| H13a.V100 | 100x H13a invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
