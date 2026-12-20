@@ -925,3 +925,21 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-143: Calls build-time GitHub dependencies stay for now (2026-12-20)
 - The fork's web build installs five packages from Mattermost GitHub repos (including `calls-common`, pinned to a commit with no matching npm release). They are build-time only and never contacted at runtime; the fork's independence allowlist records each with a reason. Vendoring or forking them is deferred.
+
+## ADR-144: H13 is split; Telegram first, calendar sync to the backlog (2026-12-20)
+- User's choices. H13a forwards Inbox notifications to Telegram (no migration, no new product) and lays the shared groundwork: a secret plugin setting, an unauthenticated signed webhook route and a fakeable outbound client. H13b is GitHub two-way issue sync, planned after H13a. Google/Outlook calendar sync is backlog.
+
+## ADR-145: Integration secrets stay on the server (2026-12-20)
+- The Telegram bot token is a `secret: true` plugin setting (sanitized in config responses, visible only to system admins). Link codes and chat ids live in plugin KV. No response or log carries the token; client errors never wrap `*url.Error`, because the Bot API URL path contains the token.
+
+## ADR-146: Unauthenticated webhooks live under /webhooks on the root router (2026-12-20)
+- Every `/api/v1` route stays behind `requireUser`. `POST /webhooks/telegram` is registered on the root router, outside `route()`; core strips client user-id headers on plugin requests, so authenticity comes only from a constant-time secret-header check, done before the body is read or KV is touched.
+
+## ADR-147: The Telegram webhook secret is derived from the token (2026-12-20)
+- `secret_token = hex(HMAC-SHA256(token, "workbench-telegram-webhook"))`, so there is no second setting. Setup (getMe, setWebhook) runs only when the Site URL is https; Telegram also requires port 443, 80, 88 or 8443. Each config change gets a generation number, and only the newest setup may enable the bot, so clearing or changing the token can't be undone by an older setup still in flight.
+
+## ADR-148: Telegram forwards every Inbox item with a capped snippet (2026-12-20)
+- User's choices: each user links their own private chat (single-use 10-minute code via `/start`, `/stop` unlinks; one chat per user and one user per chat; group chats ignored), and a forwarded message carries the kind, up to 140 runes of the message snippet, and a link to the Inbox. Snippets can come from private channels, so that text leaves the server; the workbench README says so. Forwarding hooks the single `publishToUser("inbox_item")` path, runs asynchronously, and a Telegram 403 (bot blocked) unlinks the user.
+
+## ADR-149: Third-party integration hosts need no independence allowlist entry (2026-12-20)
+- The independence `egress` rule matches only Mattermost hosts and `api.github.com/repos/mattermost/`; `api.telegram.org` and `t.me` don't match, and the allowlist fails on unused entries, so none is added. Shipped code must never hardcode a mattermost repo owner.
