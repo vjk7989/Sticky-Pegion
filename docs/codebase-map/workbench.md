@@ -14,6 +14,7 @@ The plan and wave list are in `docs/plans/phase-3-huly.md`.
 | `workbench/server/store/` | Postgres store and SQL migrations (`migrations/00000N_*.up.sql`) |
 | `webapp/workbench/` | npm workspace `workbench`: React 18, TypeScript, webpack, TipTap (bundled) |
 | `.github/workflows/workbench-verify.yml` | CI: Go `go test ./... -race` with a Postgres service, plus webapp jest, tsc, lint and build |
+| `e2e-tests/agents-smoke/`, `.github/workflows/agents-smoke.yml` | API-only smoke test of the AI assistant: a fake OpenAI-compatible server, the Agents plugin and the workbench on a live server, plus a user-B isolation check (an issue in another team reads as not found) |
 
 ## Server (`workbench/server`)
 
@@ -56,6 +57,10 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_github.go` | Per-project GitHub endpoints `GET/PUT/DELETE /projects/{id}/github`: status (any member), connect and disconnect (team admin only); connect checks the repo, creates the webhook, stores the sealed token; disconnect removes the webhook |
 | `github_webhook.go` | `POST /webhooks/github/{project_id}` on the root router, checked by HMAC `X-Hub-Signature-256`; applies `issues` events (opened, edited, closed, reopened create or update an issue; deleted, transferred only unlink) |
 | `github_sync.go` | `ghPushAsync` (goroutine with recover, no retry) mirrors a created or edited issue (title, description, open or closed) to GitHub and links it on first touch; a failure sets the repo `last_error` |
+| `agents_mcp.go` | Plugin MCP server for the Agents plugin (`mattermost-ai`): `agentsMCP.ServeHTTP` answers 403 unless `Mattermost-Plugin-ID` is exactly `mattermost-ai`, then takes the user from `X-Mattermost-UserID` (`mcpUserID`, empty user is a tool error); stateless streamable HTTP with JSON responses. Registers with Agents through `PluginHTTP` (`/bridge/v1/mcp/register`, `enabled:false`, default policy `auto_run_in_dm` for both tools), retries with backoff, honours the reregister header, unregisters on stop |
+| `ai_tools.go` | `registerAITools`: read-only MCP tools `search_issues` (cap 20) and `get_issue` (description cut to 4,000 runes); only the caller's teams (`requireTeamMember`), an issue in another team reads as not found; no store write |
+| `api.go` (`/mcp`) | Root route `/mcp` outside `/api/v1`, next to the webhook routes, served by `agentsMCP`; 503 when the workbench is not ready |
+| `plugin.go` (AI) | `OnActivate` builds the MCP server, registers the tools and starts registration; `OnDeactivate` stops it (unregister) |
 | `permissions.go` | Team permission checks; `isTeamAdmin` (team admin = ManageTeam) gates HR admin writes |
 
 Store (`workbench/server/store`):

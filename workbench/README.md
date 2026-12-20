@@ -56,3 +56,16 @@ The token is encrypted at rest and never shown again. If a sync fails, the dialo
 Disconnect removes the GitHub webhook.
 
 What leaves the server, to GitHub: issue titles and descriptions, including those of private projects.
+
+## AI assistant (Agents)
+
+Optional. The AI assistant is a fork of the Mattermost Agents plugin (`vjk7989/Sticky-Pegion-Agents`, plugin id `mattermost-ai`). The workbench gives it read-only Tracker tools.
+
+Setup (system admin):
+
+1. Upload the Agents plugin tar from the fork's Releases in System Console > Plugins and enable it.
+2. In System Console > Plugins > Agents, add an AI service (any supported provider). None is set by default, so nothing is sent anywhere until you add one. Local OpenAI-compatible servers, such as Ollama on 127.0.0.1, are reachable.
+3. Add a bot (agent) that uses that service.
+4. Under MCP, enable "Sticky Pigeon Workbench". It registers disabled. Its read tools run automatically in DMs with the bot and ask first elsewhere; you can change this per tool.
+
+What leaves the server, to the provider you configured: the DM or pane conversation, plus tool results. A result holds the issue key, title, status, project name and link; `get_issue` adds the assignee username and the description, up to 4,000 characters. The tools act as the user who asks and only see Tracker issues in teams that user belongs to; an issue in another team reads as not found. The Agents plugin's own Mattermost tools (post search and so on) are upstream behaviour, covered by the Agents admin docs.
