@@ -194,7 +194,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H11 | Inventory | `[x]` | PR #10 CI green; ADR-130..135 |
 | H12 | Video office (Calls fork) | `[x]` | closed; ADR-136..143 |
 | H13 | Integrations | `[x]` | H13a Telegram + H13b GitHub on master; calendar sync backlog |
-| H14 | AI (Agents fork) | `[ ]` |  |
+| H14 | AI (Agents fork) | `[.]` | H14.0 spike running |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
 | H15 | Time reports (ADR-051) | `[ ]` |  |
 | H16 | Test management | `[ ]` |  |
@@ -422,6 +422,27 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H13b.11 | Map + README | `[x]` | local gate green |
 | H13b.R | Whole suites, push, draft PR, CI green | `[x]` | PR #13 green; master a9f0a5bb |
 | H13b.V100 | 100x H13b invariants | `[x]` | 65/65 holding |
+
+### H14 AI assistant
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| H14.0 | Spike: fork feasibility (build, activation, test churn, rebrand list, fake LLM spec, MCP path, provisioning, independence) | `[.]` | lean-explorer |
+| H14.F1 | Fork repo import + cleanup (no Source Available files) | `[ ]` |  |
+| H14.F2 | Fork: clean-room licence package at Enterprise level | `[ ]` | Dev A |
+| H14.F2b | Fork: licence test updates (batches from spike) | `[ ]` | Dev A |
+| H14.F3 | Fork: rebrand + neutral links, id stays mattermost-ai | `[ ]` | Dev B |
+| H14.F4 | Fork: independence checker | `[ ]` | Dev B |
+| H14.F5 | Fork: build + release workflow | `[ ]` | Dev A |
+| H14.F6 | Fork: release v2.16.0-sp.1 | `[ ]` |  |
+| H14.1 | Workbench MCP server core (agents_mcp.go) | `[ ]` | Dev C |
+| H14.2 | Tools search_issues / get_issue (read-only, caller-scoped) | `[ ]` | Dev C |
+| H14.3 | Wiring: root /mcp route, OnActivate registration, handler tests | `[ ]` | Dev D |
+| H14.4 | agents-smoke files (fake LLM, provision, smoke) | `[ ]` | Dev B |
+| H14.5 | agents-smoke workflow | `[ ]` | Dev B |
+| H14.6 | Map rows + README admin/privacy section | `[ ]` | Dev D |
+| H14.R | Whole suites, push, draft PR, CI green | `[ ]` |  |
+| H14.V100 | 100x H14 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
