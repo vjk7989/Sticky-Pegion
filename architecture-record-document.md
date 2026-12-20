@@ -943,3 +943,26 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-149: Third-party integration hosts need no independence allowlist entry (2026-12-20)
 - The independence `egress` rule matches only Mattermost hosts and `api.github.com/repos/mattermost/`; `api.telegram.org` and `t.me` don't match, and the allowlist fails on unused entries, so none is added. Shipped code must never hardcode a mattermost repo owner.
+
+## ADR-150: H13b GitHub sync scope (2026-12-21)
+- User's choices. Two-way sync of title, description and open/closed only, between one Tracker project and one GitHub repo (unique server-wide, owner/repo case-insensitive). No backfill: an issue links when it is created or edited on either side after connecting (link-on-touch); after a disconnect and reconnect, editing a previously linked issue creates a duplicate (documented in the README). Deletes and transfers only drop the link. Comments, labels, assignees, milestones and pull requests are out of scope.
+
+## ADR-151: The GitHub token is encrypted at rest with a key in plugin KV (2026-12-21)
+- AES-256-GCM, nonce||ciphertext, AAD `wb-github:<project>:<purpose>` so a ciphertext cannot move between projects or between the token and secret columns. The 32-byte key lives in plugin KV `gh_enckey`, created once with KVCompareAndSet. Not a generated config setting: those are empty until an admin saves the console page, and SavePluginConfig would re-run OnConfigurationChange (Telegram setup). The token is never returned to clients or logged.
+- Threat model: protects against table dumps, query output, logs and API leaks, not a full database compromise (key and ciphertext share the database). Losing `gh_enckey` means every project reconnects.
+
+## ADR-152: The plugin manages a per-connection GitHub webhook (2026-12-21)
+- User's choice: the token needs Issues and Webhooks read/write, so connecting creates the repo webhook through the API and disconnecting deletes it; the webhook secret never leaves the server. Each connection gets a fresh random 32-byte secret (unlike Telegram's derived secret, ADR-147, because the token can change between connections). `/webhooks/github/{project_id}` sits on the root router (ADR-146) and checks `X-Hub-Signature-256` HMAC-SHA256 over the raw body with hmac.Equal before parsing. Requires an https Site URL GitHub can reach.
+- The H13a 100x row h13-webhooks-outside-api-v1 was widened from "Telegram is the only root route" to "every root route is a /webhooks/... handle*Webhook route and no /api/v1 route is on the root router"; old wording kept in verify/history.tsv.
+
+## ADR-153: GitHub loop prevention (2026-12-21)
+- Inbound webhook changes never trigger an outbound push. Each link stores `gh_updated_at`, the newest GitHub updated_at the plugin pushed or applied; inbound events with updated_at <= it are ignored as echoes. A per-project in-process mutex serializes connect, disconnect, push and inbound, and the push re-reads a fresh snapshot under the lock. Assumes a single node; a cluster could duplicate on a create/opened race. GitHub's 1 s resolution can swallow a human edit made in the same second as our push.
+
+## ADR-154: GitHub status mapping (2026-12-21)
+- Tracker `completed` ↔ GitHub closed/completed; `canceled` ↔ closed/not_planned; any other category is open. Inbound close keeps an existing completed/canceled status; inbound reopen or a new open issue goes to the first `unstarted` status, falling back to backlog, then started. A status change within the open categories still pushes (state stays open).
+
+## ADR-155: GitHub errors surface as last_error, with no retries (2026-12-21)
+- 401/403(not rate-limited)/404 from a push set `last_error` (unauthorized, forbidden, not_found), shown in the Tracker GitHub dialog and cleared on the next success. 410 drops the link. Rate limits, 422 and 5xx are logged and dropped; there is no retry queue. The update call always sends title, body and state (only an empty state_reason is omitted), so clearing a description reaches GitHub and the create-then-close step never blanks the new issue (both found by edge tests).
+
+## ADR-156: Inbound GitHub changes write no activity or Inbox items (2026-12-21)
+- They have no Sticky Pigeon actor. They publish the existing `issue_created`/`issue_updated` websocket events and refresh issue refs. Inbound-created issues use the connecting admin as CreatedBy.
