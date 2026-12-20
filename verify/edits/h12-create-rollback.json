@@ -1,0 +1,5 @@
+[
+{"file":"workbench/server/api_rooms.go","find":"\t\tif delErr := p.API.DeleteChannel(ch.Id); delErr != nil {\n\t\t\tp.API.LogError(\"workbench: delete orphan room channel failed\", \"channel_id\", ch.Id, \"error\", delErr.Error())\n\t\t}\n","replace":"","why":"a failed room write leaves the new channel behind"},
+{"file":"workbench/server/api_rooms.go","find":"\t\tp.writeStoreError(w, err)\n\t\treturn\n\t}\n\tp.publishToTeam(\"rooms_changed\", teamID,","replace":"\t\tp.writeStoreError(w, err)\n\t}\n\tp.publishToTeam(\"rooms_changed\", teamID,","why":"the failure branch falls through and publishes rooms_changed"},
+{"file":"workbench/server/api_rooms.go","find":"\troom := &store.Room{TeamID: teamID, ChannelID: ch.Id, X: body.X, Y: body.Y, W: body.W, H: body.H}\n","replace":"\troom := &store.Room{TeamID: teamID, ChannelID: ch.Id, X: body.X, Y: body.Y, W: body.W, H: body.H}\n\tp.publishToTeam(\"rooms_changed\", teamID, map[string]any{\"team_id\": teamID})\n","why":"rooms_changed is published before the room write, so a failed write still announces a change"}
+]

@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h12_delete_keeps_channel.check.mjs
+# defect: workbench/server/api_rooms.go:178 edit: deleting a room archives its channel
+# exit: 1
+# digest: 8cacf0831e287eaf
+FAIL  h12-delete-keeps-channel. a planted defect made the check fail at workbench/server/api_rooms.go:178: edit: deleting a room archives its channel (exit 1)
+FAIL H12 room delete keeps channel
+  - api_rooms.go has 2 channel-changing API calls, want 1 (the create rollback)
+  - handleDeleteRoom calls the plugin API (a channel could be changed)

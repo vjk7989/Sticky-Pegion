@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: node verify/h12_grid_bounds.check.mjs
+# defect: workbench/server/store/rooms.go:17 edit: a room side may be 7 cells
+# exit: 1
+# digest: b6599f98cb18d0de
+FAIL  h12-grid-bounds. a planted defect made the check fail at workbench/server/store/rooms.go:17: edit: a room side may be 7 cells (exit 1)
+FAIL H12 rooms grid bounds
+  - maxRoomSide is 7, want 6
+  - roomGeometry(0,0,7,1) accepts an invalid box
+  - roomGeometry(0,0,1,7) accepts an invalid box

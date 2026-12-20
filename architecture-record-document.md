@@ -901,3 +901,27 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-135: H11 uses one migration, 000010 (2026-12-19)
 - `000010_inventory` creates wb_product_categories, wb_products and wb_product_variants with no foreign keys (as earlier workbench migrations). Category and product names sort with `lower(name) COLLATE "C", id` (ADR-108). Stock, warehouses and prices are deferred.
+
+## ADR-136: H12 video uses a fork of Mattermost Calls v1.12.7 (2026-12-20)
+- User's choice. Calls v1.12.7 embeds its own pion RTC server, so no external media service is needed; v2 requires LiveKit and was rejected. The fork lives in the public repo vjk7989/Sticky-Pegion-Calls (user's choice), which satisfies the AGPL source-sharing rule. The plugin id stays `com.mattermost.calls`, because the desktop and mobile apps look for it; only user-visible text and links are rebranded.
+
+## ADR-137: The fork removes the Calls licence gate (2026-12-20)
+- The gate was only in `server/enterprise/license.go` (Source Available). It is replaced by a stub that allows group calls and host controls and reports recordings, transcriptions and rtcd as unavailable; the enterprise LICENSE file is deleted. Upstream release workflows are disabled; the fork's own `build.yml` runs the independence check, `go test ./server/enterprise/...` and `make dist-linux-amd64`, and publishes a GitHub Release on `v*` tags.
+
+## ADR-138: Calls has no default STUN server and is on in all channels (2026-12-20)
+- User's choices. `ICEServersConfigs` defaults to empty: calls work on one network out of the box, and an admin sets STUN/TURN for remote users, so there is no third-party connection by default. `DefaultEnabled` is true (release v1.12.7-sp.2), so a room's channel can start a call without an extra step; admins can still turn calls off per channel.
+
+## ADR-139: An H12 room is a public channel placed on a team grid (2026-12-20)
+- `wb_rooms` (migration 000011) stores team, channel and a box on a 12x24 grid with sides 1..6; `channel_id` is unique. Creating a room creates an open channel `room-<id>`; if the room write fails the channel is deleted. Deleting a room keeps its channel and messages (user's choice). Any team member manages rooms (user's choice), as in ADR-132.
+
+## ADR-140: Room writes take a per-team advisory lock (2026-12-20)
+- Edge tests showed two concurrent creates of the same box both committed: an empty team has no rows to lock, and at READ COMMITTED a waiter re-checks only the rows it locked. `CreateRoom` and `MoveRoom` now take `pg_advisory_xact_lock(hashtext('wb_rooms:' || team_id))` before the overlap scan. `MoveRoom` reads the room with a plain SELECT before the team lock, so every writer takes the team lock first and cannot deadlock.
+
+## ADR-141: The office map reads presence from the Calls plugin (2026-12-20)
+- Occupants come from `GET /plugins/com.mattermost.calls/channels` and refresh on the Calls websocket events (user joined/left, call start/end); only the newest response is applied, and duplicate sessions of one user count once. Join opens the room's channel and posts `connectCall` to `window.origin`. Office is the eleventh workbench product (`/office`, icon `video-outline`).
+
+## ADR-142: The Calls plugin is proven by a CI smoke test, not on this machine (2026-12-20)
+- The plugin only runs on Linux, and Docker is broken here. `.github/workflows/calls-smoke.yml` (user's choice) builds our server, web app and workbench on a GitHub runner, installs the Calls release, and checks: both plugins active, group calls allowed and calls on by default on an unlicensed server, a room created through the rooms API, three browser users in one call, and the Office map tile showing three occupants. It does not assert audio or video flow.
+
+## ADR-143: Calls build-time GitHub dependencies stay for now (2026-12-20)
+- The fork's web build installs five packages from Mattermost GitHub repos (including `calls-common`, pinned to a commit with no matching npm release). They are build-time only and never contacted at runtime; the fork's independence allowlist records each with a reason. Vendoring or forking them is deferred.

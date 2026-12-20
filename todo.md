@@ -385,7 +385,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H12.C4 | Fork: Linux build workflow | `[ ]` |  |
 | H12.C5 | Smoke: 3-user call from the map | `[ ]` |  |
 | H12.R | Push ci/h12-office + draft PR, CI green | `[.]` | local gate green; PR #11 CI running |
-| H12.V100 | 100x H12 invariants | `[ ]` |  |
+| H12.V100 | 100x H12 invariants | `[x]` | 48/48 holding |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

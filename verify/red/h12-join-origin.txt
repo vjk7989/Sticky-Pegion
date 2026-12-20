@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h12_join_origin.check.mjs
+# defect: webapp/workbench/src/calls_presence.ts:42 edit: joinRoomCall posts connectCall to any origin
+# exit: 1
+# digest: 3c42e34244bc7e93
+FAIL  h12-join-origin. a planted defect made the check fail at webapp/workbench/src/calls_presence.ts:42: edit: joinRoomCall posts connectCall to any origin (exit 1)
+FAIL H12 join posts to window.origin
+  - joinRoomCall does not post {type: connectCall, channelID} to window.origin
+  - webapp/workbench/src/calls_presence.ts: postMessage to '*'

@@ -1,0 +1,19 @@
+$ node verify/h12_team_gate.check.mjs
+mutate h12-team-gate
+files workbench/server/api_rooms.go
+planted 4 edits from the list you wrote.
+killed    4. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     4 of 4 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/api_rooms.go:50  edit: roomAccess loads the room but no longer checks its team, so move and delete work across teams. exit 1
+  killed    workbench/server/api_rooms.go:94  edit: the room list handler no longer checks team membership. exit 1
+  killed    workbench/server/api_rooms.go:154  edit: move loads the room itself and skips the team check. exit 1
+  killed    workbench/server/api_rooms.go:113  edit: create makes a channel and room in any team without a membership check. exit 1

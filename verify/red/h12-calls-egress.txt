@@ -1,0 +1,15 @@
+# made by 100x verify mutate
+# command: node verify/h12_calls_egress.check.mjs
+# defect: branding/check_independence.py:29 edit: the egress rule no longer lists calls.mattermost.com
+# exit: 1
+# digest: 62c700ad1a1fdf19
+FAIL  h12-calls-egress. a planted defect made the check fail at branding/check_independence.py:29: edit: the egress rule no longer lists calls.mattermost.com (exit 1)
+FAIL H12 calls egress blocked
+  - webapp/workbench/src/calls_presence.ts: egress does not flag calls.mattermost.com (sample 1)
+  - webapp/workbench/src/calls_presence.ts: egress does not flag calls.mattermost.com (sample 2)
+  - webapp/workbench/src/components/office_main.tsx: egress does not flag calls.mattermost.com (sample 1)
+  - webapp/workbench/src/components/office_main.tsx: egress does not flag calls.mattermost.com (sample 2)
+  - workbench/server/api_rooms.go: egress does not flag calls.mattermost.com (sample 1)
+  - workbench/server/api_rooms.go: egress does not flag calls.mattermost.com (sample 2)
+  - .github/workflows/calls-smoke.yml: egress does not flag calls.mattermost.com (sample 1)
+  - .github/workflows/calls-smoke.yml: egress does not flag calls.mattermost.com (sample 2)

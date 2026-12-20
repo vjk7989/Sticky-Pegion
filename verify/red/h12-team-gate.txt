@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h12_team_gate.check.mjs
+# defect: workbench/server/api_rooms.go:50 edit: roomAccess loads the room but no longer checks its team, so move and delete work across teams
+# exit: 1
+# digest: 5e89cae78896a0e1
+FAIL  h12-team-gate. a planted defect made the check fail at workbench/server/api_rooms.go:50: edit: roomAccess loads the room but no longer checks its team, so move and delete work across teams (exit 1)
+FAIL H12 rooms team gate
+  - roomAccess does not check teamAccess on the loaded room's team

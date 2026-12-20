@@ -1,0 +1,6 @@
+[
+{"file":"workbench/server/api_rooms.go","find":"\tif !p.teamAccess(w, r, room.TeamID) {\n\t\treturn nil\n\t}\n\treturn room","replace":"\treturn room","why":"roomAccess loads the room but no longer checks its team, so move and delete work across teams"},
+{"file":"workbench/server/api_rooms.go","find":"\tteamID := mux.Vars(r)[\"team_id\"]\n\tif !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tlist, err := p.rooms.ListRooms(","replace":"\tteamID := mux.Vars(r)[\"team_id\"]\n\tlist, err := p.rooms.ListRooms(","why":"the room list handler no longer checks team membership"},
+{"file":"workbench/server/api_rooms.go","find":"\tcur := p.roomAccess(w, r, id)\n\tif cur == nil {\n\t\treturn\n\t}\n\tvar body roomGeometryBody","replace":"\tcur, err := p.rooms.GetRoom(r.Context(), id)\n\tif err != nil {\n\t\tp.writeStoreError(w, err)\n\t\treturn\n\t}\n\tvar body roomGeometryBody","why":"move loads the room itself and skips the team check"},
+{"file":"workbench/server/api_rooms.go","find":"\tteamID := mux.Vars(r)[\"team_id\"]\n\tif !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tvar body roomCreateBody","replace":"\tteamID := mux.Vars(r)[\"team_id\"]\n\tvar body roomCreateBody","why":"create makes a channel and room in any team without a membership check"}
+]

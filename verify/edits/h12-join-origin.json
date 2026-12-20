@@ -1,0 +1,5 @@
+[
+{"file":"webapp/workbench/src/calls_presence.ts","find":"channelID: channelId}, window.origin);","replace":"channelID: channelId}, '*');","why":"joinRoomCall posts connectCall to any origin"},
+{"file":"webapp/workbench/src/components/office_main.tsx","find":"joinRoomCall(room.channel_id);","replace":"window.postMessage({type: 'connectCall', channelID: room.channel_id}, '*');","why":"OfficeMain posts connectCall to any origin itself"},
+{"file":"webapp/workbench/src/calls_presence.ts","find":"channelID: channelId}, window.origin);","replace":"channelID: channelId}, document.referrer || '*');","why":"joinRoomCall posts to the referrer, falling back to any origin"}
+]

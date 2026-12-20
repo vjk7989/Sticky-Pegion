@@ -1,0 +1,7 @@
+[
+{"file":"workbench/server/store/rooms.go","find":"\tif err = lockTeamRooms(ctx, tx, r.TeamID); err != nil {\n\t\treturn err\n\t}\n","replace":"","why":"CreateRoom drops the per-team advisory lock, so two concurrent creates can both pass the overlap scan"},
+{"file":"workbench/server/store/rooms.go","find":"\tif err = lockTeamRooms(ctx, tx, team); err != nil {\n\t\treturn nil, err\n\t}\n\tif err = lockRoomOverlap(ctx, tx, team, id, x, y, w, h); err != nil {\n\t\treturn nil, err\n\t}\n","replace":"\tif err = lockRoomOverlap(ctx, tx, team, id, x, y, w, h); err != nil {\n\t\treturn nil, err\n\t}\n\tif err = lockTeamRooms(ctx, tx, team); err != nil {\n\t\treturn nil, err\n\t}\n","why":"MoveRoom scans for overlaps before taking the advisory lock"},
+{"file":"workbench/server/store/rooms.go","find":"\treturn ax < bx+bw && bx < ax+aw && ay < by+bh && by < ay+ah\n","replace":"\treturn ax < bx+bw && bx < ax+aw && ay < by+bh\n","why":"roomsOverlap ignores one vertical side, so boxes apart in the same column are a false clash and the formula is wrong"},
+{"file":"workbench/server/store/rooms.go","find":"\t\tif o.ID != skipID && roomsOverlap(","replace":"\t\tif o.ID == skipID && roomsOverlap(","why":"the overlap scan only compares the room against itself, so overlaps with other rooms pass"},
+{"file":"workbench/server/store/rooms.go","find":"\tif err = lockRoomOverlap(ctx, tx, r.TeamID, \"\", r.X, r.Y, r.W, r.H); err != nil {\n\t\treturn err\n\t}\n","replace":"","why":"CreateRoom no longer runs the overlap scan"}
+]

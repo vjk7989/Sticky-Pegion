@@ -1,7 +1,12 @@
 # hand-off
-_Last updated: 2026-12-19, Phase 3 H11 Inventory closed and on master; H12 Video office planned. Read this, then `todo.md`, then the ADRs (latest is ADR-135)._
+_Last updated: 2026-12-20, Phase 3 H12 Virtual office closed and on master (8773241b). Read this, then `todo.md`, then the ADRs (latest is ADR-143)._
 
 ## State
+- **Phase 3 H12 Virtual office closed** (2026-12-20). Plan: `docs/plans/phase-3-h12-office.md`. ADRs 136-143. Branch `ci/h12-office`, on master 8773241b (PR #11 CI green, merged by the fast-forward). 100x holds 48/48.
+  - `/office` is the 11th workbench product: a team room map (12x24 grid, sides 1..6). A room is a public channel `room-<id>`; any member creates, moves, resizes, deletes rooms; delete keeps the channel (user's choices). Migration 000011 (`wb_rooms`); `store/rooms.go` takes a per-team advisory lock before the overlap scan (ADR-140). API `api_rooms.go` returns `name`/`channel_name` and publishes `rooms_changed`. Web: `rooms_store.ts`, `calls_presence.ts`, `components/room_map.tsx`, `office_main.tsx`.
+  - Video: fork of Mattermost Calls v1.12.7 at `G:/saas-run/calls` = public vjk7989/Sticky-Pegion-Calls (main 82b0015, release v1.12.7-sp.2). Licence gate stubbed, enterprise LICENSE removed, ICE default empty, calls on in all channels (user's choices), own independence checker, `build.yml` builds on Linux and publishes a GitHub Release on `v*` tags. Plugin id stays `com.mattermost.calls`.
+  - The plugin only runs on Linux; this machine can't run it (Docker broken). `.github/workflows/calls-smoke.yml` + `e2e-tests/calls-smoke/` prove it on a GitHub runner: plugins active, unlicensed group calls, calls on by default, room via API, 3 users in one call, map shows 3 occupants (no audio/video assertion). Runs on PRs touching the workbench.
+  - Guard tests a new product trips: as in H11 plus calendar_main_edge (ws handler sum) and its import order; migration pins now [1..11].
 - **Phase 3 H11 Inventory closed** (2026-12-19). Plan: `docs/plans/phase-3-h11-inventory.md`. ADRs 130-135. Branch `ci/h11-inventory`, on master (PR #10 CI green).
   - Flat categories; every product needs a same-team category; variants embedded and replaced via PUT; optional SKU unique per team ignoring case (all user's choices). Any team member edits. `/inventory` is the 10th product. One migration, 000010; migration pins are now [1..10].
   - Process change (user asked for speed): one test writer per wave, devs briefed copy-and-rename with exact lines, next feature planned while CI runs. Devs must never run git stash/checkout/reset while others edit.
@@ -47,6 +52,7 @@ _Last updated: 2026-12-19, Phase 3 H11 Inventory closed and on master; H12 Video
 - **Org push gate (ADR-058):** nothing goes to github.com/stickypigeon until the user gives an explicit go after full verification.
 
 ## Deferred (backlog)
+- **Calls fork:** five build-time GitHub deps from Mattermost repos (calls-common etc., ADR-143) to vendor/fork; bump v4 actions off Node 20; S3 `docs-preview-cleanup` job also fails on PR close (same missing AWS credentials as docs-preview/deploy).
 - **P4.4.x (CI/org):** DOCKERHUB secrets (P4.4.2); `server-ci-artifacts.yml` still uses Mattermost S3 (`pr-builds.mattermost.com`) and registry names; E2E image paths (`/mattermost/bin/mmctl` in playwright `mmctl_container.ts`, cypress benchmark `bin/mattermost`) and Giphy key literals in e2e configs (P4.4.7); the upstream `docs-preview` workflows fail on PRs (missing Mattermost AWS creds); prune with P4.4.1.
 - **Desktop rebrand (P4.4.5):** appId, productName, MSI upgradeCode, package name, `mattermost-desktop-*` artifact names, help/academy links in `constants.ts`. The desktop update feed must publish versions without a leading `v`.
 - **100x:** r1-text-denylist rests on a hand-typed red run; `100x verify mutate r1-text-denylist --replace-red` would replace it.
@@ -66,10 +72,14 @@ _Last updated: 2026-12-19, Phase 3 H11 Inventory closed and on master; H12 Video
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. Next: Phase 3 H12 Video office, plan `docs/plans/phase-3-h12-office.md` (user decisions and H12.0 spike recorded there: fork Calls v1.12.7 into a new public vjk7989 repo, empty STUN default, any member manages rooms, delete keeps channel). Run H11.V100 first if not done (target 41/41).
-2. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
+1. Pending user answer: delete the temporary `ci/calls-smoke-try` branch (GitHub + worktree `G:/gotmp/smoke-wt`) and scratch folders `G:/gotmp/calls-dl`, `ck`, `art1`, `rid`.
+2. Confirm master CI on 8773241b is green (watcher was running), then have Haiku mark H12.C1-C5 and H12.R `[x]` (evidence already verified: PR #11, fork release sp.2, smoke log).
+3. Next roadmap item: Phase 3 H13 Integrations (plan it while anything else runs).
+4. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
+- **CRLF in files the 100x edits touch:** `branding/check_independence.py` has CRLF; mutate find-text must use `\r\n`. Shell scripts are committed LF (git converts), so CI runs them fine.
+- **Calls plugin builds only on Linux:** never try a local Go build of `G:/saas-run/calls`; use its CI.
 - **100x and line endings:** a re-checkout that switches LF/CRLF makes ledger rows stale with no real change; `100x verify sync <id>` re-records them (done for the four h7 rows).
 - **Go cache on G:** always `export GOCACHE=G:/gocache GOTMPDIR=G:/gotmp`; C: fills up (cleared twice with user approval).
 - **Postgres collation:** CI's Postgres locale ignores punctuation when sorting; use `COLLATE "C"` for any name sort a test asserts.

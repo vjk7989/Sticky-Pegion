@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h12_no_overlap.check.mjs
+# defect: workbench/server/store/rooms.go:102 edit: CreateRoom drops the per-team advisory lock, so two concurrent creates can both pass the overlap scan
+# exit: 1
+# digest: a36099faece672b9
+FAIL  h12-no-overlap. a planted defect made the check fail at workbench/server/store/rooms.go:102: edit: CreateRoom drops the per-team advisory lock, so two concurrent creates can both pass the overlap scan (exit 1)
+FAIL H12 rooms no overlap
+  - CreateRoom does not take the per-team advisory lock
+  - CreateRoom runs the overlap scan before the advisory lock

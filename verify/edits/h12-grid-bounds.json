@@ -1,0 +1,7 @@
+[
+{"file":"workbench/server/store/rooms.go","find":"\tmaxRoomSide = 6\n","replace":"\tmaxRoomSide = 7\n","why":"a room side may be 7 cells"},
+{"file":"workbench/server/store/rooms.go","find":"\tgridRows    = 24\n","replace":"\tgridRows    = 25\n","why":"the grid grows to 25 rows"},
+{"file":"workbench/server/store/rooms.go","find":"\tcase x+w > gridCols || y+h > gridRows:","replace":"\tcase x+w > gridCols+1 || y+h > gridRows:","why":"off by one: a room may hang one column off the right edge"},
+{"file":"workbench/server/store/rooms.go","find":"\tif err = roomGeometry(x, y, w, h); err != nil {\n\t\treturn nil, err\n\t}\n","replace":"","why":"MoveRoom no longer validates the box"},
+{"file":"workbench/server/store/migrations/000011_rooms.up.sql","find":"CHECK (x >= 0 AND y >= 0 AND w >= 1 AND h >= 1)","replace":"CHECK (x >= 0 AND y >= 0 AND w >= 0 AND h >= 1)","why":"the DB allows zero-width rooms"}
+]

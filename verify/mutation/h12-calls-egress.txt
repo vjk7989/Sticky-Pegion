@@ -1,0 +1,19 @@
+$ node verify/h12_calls_egress.check.mjs
+mutate h12-calls-egress
+files branding/check_independence.py
+planted 4 edits from the list you wrote.
+killed    4. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     4 of 4 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    branding/check_independence.py:29  edit: the egress rule no longer lists calls.mattermost.com. exit 1
+  killed    branding/check_independence.py:85  edit: shipped code files are no longer scanned for egress. exit 1
+  killed    branding/check_independence.py:65  edit: built bundles are no longer scanned for egress. exit 1
+  killed    branding/check_independence.py:29  edit: the calls host pattern is mistyped and never matches calls.mattermost.com. exit 1

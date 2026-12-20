@@ -649,3 +649,120 @@ ts	id	event	commit	hash	note	result
 2026-12-19T18:11:00Z	h11-sku-unique	run	e8ebf3cc	ed72983c99d39ab6	exit 0, 0.2 s	holds
 2026-12-19T18:11:00Z	h11-name-collate-c	run	e8ebf3cc	28689d7caff29591	exit 0, 0.2 s	holds
 2026-12-19T18:11:00Z	h11-no-stock	run	e8ebf3cc	300f4c5933f36989	exit 0, 0.2 s	holds
+2026-12-20T04:54:20Z	h12-team-gate	add	8773241b	ff00491b50eb9c53	Every office room handler checks team membership before any store call or channel change: list and create check the path team, move and delete go through roomAccess, which loads the room and checks its own team (H12)	unchecked
+2026-12-20T04:54:20Z	h12-no-overlap	add	8773241b	fe789cc210b3edac	CreateRoom and MoveRoom take the per-team advisory lock, then the FOR UPDATE overlap scan, then write; any overlap with another room is ErrConflict and touching edges are not an overlap (H12)	unchecked
+2026-12-20T04:54:20Z	h12-grid-bounds	add	8773241b	78f82ee45340afb5	The office grid is 12 columns by 24 rows and room sides are 1 to 6, enforced by roomGeometry before CreateRoom and MoveRoom write; the wb_rooms CHECK keeps x,y >= 0 and w,h >= 1 (H12)	unchecked
+2026-12-20T04:54:21Z	h12-delete-keeps-channel	add	8773241b	fa952da52e641aa5	Deleting a room removes only its wb_rooms row and never deletes, archives or changes its channel; the only DeleteChannel in the rooms API is the create rollback (H12)	unchecked
+2026-12-20T04:54:21Z	h12-create-rollback	add	8773241b	ff00491b50eb9c53	If the room row cannot be written after its channel is created, handleCreateRoom deletes that channel and returns without publishing rooms_changed (H12)	unchecked
+2026-12-20T04:54:21Z	h12-join-origin	add	8773241b	9d92c753056d19c2	Joining a room call posts connectCall to window.origin, never '*': OfficeMain joins only through joinRoomCall and no workbench source posts to '*' (H12)	unchecked
+2026-12-20T04:54:22Z	h12-calls-egress	add	8773241b	bc96dce58aa821c8	The independence checker's egress rule flags calls.mattermost.com in shipped code, workflows and dist bundles, and no allowlist entry lets it through on the office files (H12)	unchecked
+2026-12-20T04:54:25Z	h12-team-gate	run	8773241b	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T04:54:26Z	h12-no-overlap	run	8773241b	fe789cc210b3edac	exit 0, 0.1 s	holds
+2026-12-20T04:54:26Z	h12-grid-bounds	run	8773241b	78f82ee45340afb5	exit 0, 0.1 s	holds
+2026-12-20T04:54:27Z	h12-delete-keeps-channel	run	8773241b	fa952da52e641aa5	exit 0, 0.1 s	holds
+2026-12-20T04:54:27Z	h12-create-rollback	run	8773241b	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T04:54:27Z	h12-join-origin	run	8773241b	9d92c753056d19c2	exit 0, 0.1 s	holds
+2026-12-20T04:54:28Z	h12-calls-egress	run	8773241b	bc96dce58aa821c8	exit 0, 0.2 s	holds
+2026-12-20T04:56:01Z	h12-team-gate	mutate	8773241b	ff00491b50eb9c53	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h12-team-gate.txt	killed 4 of 4
+2026-12-20T04:57:21Z	h12-no-overlap	mutate	8773241b	fe789cc210b3edac	killed 5, survived 0, invalid 0. 5 planted. Report in verify/mutation/h12-no-overlap.txt	killed 5 of 5
+2026-12-20T04:58:42Z	h12-grid-bounds	mutate	8773241b	78f82ee45340afb5	killed 5, survived 0, invalid 0. 5 planted. Report in verify/mutation/h12-grid-bounds.txt	killed 5 of 5
+2026-12-20T05:00:30Z	h12-delete-keeps-channel	mutate	8773241b	fa952da52e641aa5	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h12-delete-keeps-channel.txt	killed 3 of 3
+2026-12-20T05:01:58Z	h12-create-rollback	mutate	8773241b	ff00491b50eb9c53	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h12-create-rollback.txt	killed 3 of 3
+2026-12-20T05:03:27Z	h12-join-origin	mutate	8773241b	9d92c753056d19c2	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h12-join-origin.txt	killed 3 of 3
+2026-12-20T05:05:51Z	h12-calls-egress	mutate	8773241b	bc96dce58aa821c8	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h12-calls-egress.txt	killed 4 of 4
+2026-12-20T05:06:06Z	r1-shell-branding	run	8773241b	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-20T05:06:06Z	r1-text-denylist	run	8773241b	fe87e3cc00bf1dcd	exit 0, 39.1 s	holds
+2026-12-20T05:06:45Z	r2-loader	run	8773241b	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-20T05:06:45Z	r3-tokens	run	8773241b	4f0c3955a01d4531	exit 0, 0.3 s	holds
+2026-12-20T05:06:46Z	r4-icons	run	8773241b	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-20T05:06:46Z	r5-fonts	run	8773241b	03fb6b1f0a86b327	exit 0, 1.6 s	holds
+2026-12-20T05:06:47Z	s1-egress	run	8773241b	46690b5dbe0d9e5f	exit 0, 2.2 s	holds
+2026-12-20T05:06:50Z	s1-no-enterprise	run	8773241b	b538a84bf4d1ab59	exit 0, 1 s	holds
+2026-12-20T05:06:51Z	s1-no-giphy-key	run	8773241b	167f0882f078176e	exit 0, 1.1 s	holds
+2026-12-20T05:06:52Z	s1-packaging	run	8773241b	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-20T05:06:52Z	s3-module-path	run	8773241b	85951fd614336dca	exit 0, 2.4 s	holds
+2026-12-20T05:06:54Z	s6-independence-gate	run	8773241b	ed2effada9dd5ff6	exit 0, 69 s	holds
+2026-12-20T05:08:03Z	h7-drive-team-gate	run	8773241b	f64668e699c6a2d9	exit 0, 0.1 s	holds
+2026-12-20T05:08:03Z	h7-drive-attachment-only	run	8773241b	b4b76021ecee6850	exit 0, 0.1 s	holds
+2026-12-20T05:08:04Z	h7-drive-no-channel	run	8773241b	251d29d377c094b8	exit 0, 0.1 s	holds
+2026-12-20T05:08:04Z	h7-drive-name-rule	run	8773241b	bd6856abb35c4614	exit 0, 0.1 s	holds
+2026-12-20T05:08:04Z	h8-hr-team-gate	run	8773241b	c67eb18a13d93d6f	exit 0, 0.1 s	holds
+2026-12-20T05:08:04Z	h8-admin-only	run	8773241b	f6a9ebddf155c32a	exit 0, 0.1 s	holds
+2026-12-20T05:08:04Z	h8-no-user-copy	run	8773241b	5015808f5cea23c5	exit 0, 0.1 s	holds
+2026-12-20T05:08:04Z	h8-date-only	run	8773241b	c27499a84572927e	exit 0, 0.1 s	holds
+2026-12-20T05:08:04Z	h8-name-collate-c	run	8773241b	23161e4c7064c059	exit 0, 0.1 s	holds
+2026-12-20T05:08:04Z	h9-team-gate	run	8773241b	14e20532ad226d18	exit 0, 0.1 s	holds
+2026-12-20T05:08:05Z	h9-stage-in-funnel	run	8773241b	4928b204c87b061f	exit 0, 0.1 s	holds
+2026-12-20T05:08:05Z	h9-org-delete-clears-leads	run	8773241b	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T05:08:05Z	h9-name-collate-c	run	8773241b	fb200fe819d87644	exit 0, 0.1 s	holds
+2026-12-20T05:08:05Z	h9-customers-reuse-contacts	run	8773241b	d12c37ade99755f0	exit 0, 0.1 s	holds
+2026-12-20T05:08:05Z	h9-no-deal-value	run	8773241b	4b2e5ba70a0ad15a	exit 0, 0.1 s	holds
+2026-12-20T05:08:05Z	h10-team-gate	run	8773241b	65e2ed0d6d20bc1d	exit 0, 0.2 s	holds
+2026-12-20T05:08:05Z	h10-stage-in-vacancy	run	8773241b	09688dd05a63579a	exit 0, 0.1 s	holds
+2026-12-20T05:08:05Z	h10-candidates-reuse-contacts	run	8773241b	199098b620c5b902	exit 0, 0.2 s	holds
+2026-12-20T05:08:06Z	h10-person-delete-clears-applications	run	8773241b	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T05:08:06Z	h10-one-application-per-candidate	run	8773241b	7b70c2869c3c7bb4	exit 0, 0.1 s	holds
+2026-12-20T05:08:06Z	h10-name-collate-c	run	8773241b	00dff7773af96b60	exit 0, 0.1 s	holds
+2026-12-20T05:08:06Z	h10-no-interviews	run	8773241b	fcdb3ea98d50a281	exit 0, 0.1 s	holds
+2026-12-20T05:08:06Z	h11-team-gate	run	8773241b	21b74137b6ec8c65	exit 0, 0.1 s	holds
+2026-12-20T05:08:06Z	h11-category-in-team	run	8773241b	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T05:08:06Z	h11-category-delete-guard	run	8773241b	e9b370e159c62c74	exit 0, 0.1 s	holds
+2026-12-20T05:08:07Z	h11-variants-with-product	run	8773241b	1a53ee5ca5820559	exit 0, 0.2 s	holds
+2026-12-20T05:08:07Z	h11-sku-unique	run	8773241b	ed72983c99d39ab6	exit 0, 0.4 s	holds
+2026-12-20T05:08:07Z	h11-name-collate-c	run	8773241b	28689d7caff29591	exit 0, 0.4 s	holds
+2026-12-20T05:08:08Z	h11-no-stock	run	8773241b	300f4c5933f36989	exit 0, 0.3 s	holds
+2026-12-20T05:08:08Z	h12-team-gate	run	8773241b	ff00491b50eb9c53	exit 0, 0.2 s	holds
+2026-12-20T05:08:08Z	h12-no-overlap	run	8773241b	fe789cc210b3edac	exit 0, 0.3 s	holds
+2026-12-20T05:08:08Z	h12-grid-bounds	run	8773241b	78f82ee45340afb5	exit 0, 0.5 s	holds
+2026-12-20T05:08:09Z	h12-delete-keeps-channel	run	8773241b	fa952da52e641aa5	exit 0, 0.4 s	holds
+2026-12-20T05:08:09Z	h12-create-rollback	run	8773241b	ff00491b50eb9c53	exit 0, 0.3 s	holds
+2026-12-20T05:08:09Z	h12-join-origin	run	8773241b	9d92c753056d19c2	exit 0, 0.4 s	holds
+2026-12-20T05:08:10Z	h12-calls-egress	run	8773241b	bc96dce58aa821c8	exit 0, 0.4 s	holds
+2026-12-20T05:08:56Z	r1-shell-branding	run	8773241b	2604e8d4fb53c662	exit 0, 0.2 s	holds
+2026-12-20T05:08:56Z	r1-text-denylist	run	8773241b	fe87e3cc00bf1dcd	exit 0, 4.3 s	holds
+2026-12-20T05:09:00Z	r2-loader	run	8773241b	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-20T05:09:00Z	r3-tokens	run	8773241b	4f0c3955a01d4531	exit 0, 0.3 s	holds
+2026-12-20T05:09:00Z	r4-icons	run	8773241b	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-20T05:09:01Z	r5-fonts	run	8773241b	03fb6b1f0a86b327	exit 0, 1 s	holds
+2026-12-20T05:09:02Z	s1-egress	run	8773241b	46690b5dbe0d9e5f	exit 0, 1.6 s	holds
+2026-12-20T05:09:03Z	s1-no-enterprise	run	8773241b	b538a84bf4d1ab59	exit 0, 1 s	holds
+2026-12-20T05:09:04Z	s1-no-giphy-key	run	8773241b	167f0882f078176e	exit 0, 0.7 s	holds
+2026-12-20T05:09:05Z	s1-packaging	run	8773241b	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-20T05:09:05Z	s3-module-path	run	8773241b	85951fd614336dca	exit 0, 2.4 s	holds
+2026-12-20T05:09:07Z	s6-independence-gate	run	8773241b	ed2effada9dd5ff6	exit 0, 11 s	holds
+2026-12-20T05:09:18Z	h7-drive-team-gate	run	8773241b	f64668e699c6a2d9	exit 0, 0.1 s	holds
+2026-12-20T05:09:19Z	h7-drive-attachment-only	run	8773241b	b4b76021ecee6850	exit 0, 0.1 s	holds
+2026-12-20T05:09:19Z	h7-drive-no-channel	run	8773241b	251d29d377c094b8	exit 0, 0.1 s	holds
+2026-12-20T05:09:19Z	h7-drive-name-rule	run	8773241b	bd6856abb35c4614	exit 0, 0.1 s	holds
+2026-12-20T05:09:19Z	h8-hr-team-gate	run	8773241b	c67eb18a13d93d6f	exit 0, 0.1 s	holds
+2026-12-20T05:09:19Z	h8-admin-only	run	8773241b	f6a9ebddf155c32a	exit 0, 0.1 s	holds
+2026-12-20T05:09:19Z	h8-no-user-copy	run	8773241b	5015808f5cea23c5	exit 0, 0.1 s	holds
+2026-12-20T05:09:19Z	h8-date-only	run	8773241b	c27499a84572927e	exit 0, 0.1 s	holds
+2026-12-20T05:09:19Z	h8-name-collate-c	run	8773241b	23161e4c7064c059	exit 0, 0.1 s	holds
+2026-12-20T05:09:19Z	h9-team-gate	run	8773241b	14e20532ad226d18	exit 0, 0.1 s	holds
+2026-12-20T05:09:20Z	h9-stage-in-funnel	run	8773241b	4928b204c87b061f	exit 0, 0.1 s	holds
+2026-12-20T05:09:20Z	h9-org-delete-clears-leads	run	8773241b	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T05:09:20Z	h9-name-collate-c	run	8773241b	fb200fe819d87644	exit 0, 0.1 s	holds
+2026-12-20T05:09:20Z	h9-customers-reuse-contacts	run	8773241b	d12c37ade99755f0	exit 0, 0.1 s	holds
+2026-12-20T05:09:20Z	h9-no-deal-value	run	8773241b	4b2e5ba70a0ad15a	exit 0, 0.1 s	holds
+2026-12-20T05:09:20Z	h10-team-gate	run	8773241b	65e2ed0d6d20bc1d	exit 0, 0.1 s	holds
+2026-12-20T05:09:20Z	h10-stage-in-vacancy	run	8773241b	09688dd05a63579a	exit 0, 0.1 s	holds
+2026-12-20T05:09:20Z	h10-candidates-reuse-contacts	run	8773241b	199098b620c5b902	exit 0, 0.1 s	holds
+2026-12-20T05:09:20Z	h10-person-delete-clears-applications	run	8773241b	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-20T05:09:21Z	h10-one-application-per-candidate	run	8773241b	7b70c2869c3c7bb4	exit 0, 0.1 s	holds
+2026-12-20T05:09:21Z	h10-name-collate-c	run	8773241b	00dff7773af96b60	exit 0, 0.1 s	holds
+2026-12-20T05:09:21Z	h10-no-interviews	run	8773241b	fcdb3ea98d50a281	exit 0, 0.1 s	holds
+2026-12-20T05:09:21Z	h11-team-gate	run	8773241b	21b74137b6ec8c65	exit 0, 0.1 s	holds
+2026-12-20T05:09:21Z	h11-category-in-team	run	8773241b	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T05:09:21Z	h11-category-delete-guard	run	8773241b	e9b370e159c62c74	exit 0, 0.1 s	holds
+2026-12-20T05:09:21Z	h11-variants-with-product	run	8773241b	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-20T05:09:21Z	h11-sku-unique	run	8773241b	ed72983c99d39ab6	exit 0, 0.1 s	holds
+2026-12-20T05:09:22Z	h11-name-collate-c	run	8773241b	28689d7caff29591	exit 0, 0.1 s	holds
+2026-12-20T05:09:22Z	h11-no-stock	run	8773241b	300f4c5933f36989	exit 0, 0.1 s	holds
+2026-12-20T05:09:22Z	h12-team-gate	run	8773241b	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T05:09:22Z	h12-no-overlap	run	8773241b	fe789cc210b3edac	exit 0, 0.1 s	holds
+2026-12-20T05:09:22Z	h12-grid-bounds	run	8773241b	78f82ee45340afb5	exit 0, 0.1 s	holds
+2026-12-20T05:09:22Z	h12-delete-keeps-channel	run	8773241b	fa952da52e641aa5	exit 0, 0.1 s	holds
+2026-12-20T05:09:22Z	h12-create-rollback	run	8773241b	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-20T05:09:22Z	h12-join-origin	run	8773241b	9d92c753056d19c2	exit 0, 0.1 s	holds
+2026-12-20T05:09:23Z	h12-calls-egress	run	8773241b	bc96dce58aa821c8	exit 0, 0.2 s	holds

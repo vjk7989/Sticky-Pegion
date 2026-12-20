@@ -1,0 +1,6 @@
+[
+{"file":"branding/check_independence.py","find":"        r'|calls\\.mattermost\\.com'\r\n","replace":"","why":"the egress rule no longer lists calls.mattermost.com"},
+{"file":"branding/check_independence.py","find":"        return {'egress', 'huly', 'giphy-key'}\r\n    return set()","replace":"        return {'huly', 'giphy-key'}\r\n    return set()","why":"shipped code files are no longer scanned for egress"},
+{"file":"branding/check_independence.py","find":"_DIST_RULES = {'egress', 'huly', 'giphy-key'}","replace":"_DIST_RULES = {'huly', 'giphy-key'}","why":"built bundles are no longer scanned for egress"},
+{"file":"branding/check_independence.py","find":"        r'|calls\\.mattermost\\.com'\r\n","replace":"        r'|calls\\.mattermost\\.co\\b'\r\n","why":"the calls host pattern is mistyped and never matches calls.mattermost.com"}
+]

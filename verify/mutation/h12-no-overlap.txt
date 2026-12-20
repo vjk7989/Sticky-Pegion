@@ -1,0 +1,20 @@
+$ node verify/h12_no_overlap.check.mjs
+mutate h12-no-overlap
+files workbench/server/store/rooms.go
+planted 5 edits from the list you wrote.
+killed    5. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     5 of 5 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/store/rooms.go:102  edit: CreateRoom drops the per-team advisory lock, so two concurrent creates can both pass the overlap scan. exit 1
+  killed    workbench/server/store/rooms.go:168  edit: MoveRoom scans for overlaps before taking the advisory lock. exit 1
+  killed    workbench/server/store/rooms.go:54  edit: roomsOverlap ignores one vertical side, so boxes apart in the same column are a false clash and the formula is wrong. exit 1
+  killed    workbench/server/store/rooms.go:140  edit: the overlap scan only compares the room against itself, so overlaps with other rooms pass. exit 1
+  killed    workbench/server/store/rooms.go:105  edit: CreateRoom no longer runs the overlap scan. exit 1

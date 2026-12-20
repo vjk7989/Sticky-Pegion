@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h12_create_rollback.check.mjs
+# defect: workbench/server/api_rooms.go:142 edit: a failed room write leaves the new channel behind
+# exit: 1
+# digest: 3b1a5aa2ad5d5641
+FAIL  h12-create-rollback. a planted defect made the check fail at workbench/server/api_rooms.go:142: edit: a failed room write leaves the new channel behind (exit 1)
+FAIL H12 room create rollback
+  - the CreateRoom failure branch does not delete the new channel
