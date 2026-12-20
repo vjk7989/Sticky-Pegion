@@ -1,11 +1,11 @@
 $ node verify/h13_webhooks_outside_api_v1.check.mjs
 mutate h13-webhooks-outside-api-v1
 files workbench/server/api.go, workbench/server/configuration.go
-planted 5 edits from the list you wrote.
-killed    5. The check failed on a planted defect.
+planted 10 edits from the list you wrote.
+killed    10. The check failed on a planted defect.
 survived  0. The check passed with the defect in place.
 invalid   0. The edit left code that does not parse, so it was not run.
-score     5 of 5 caught of the defects that ran, 100%.
+score     10 of 10 caught of the defects that ran, 100%.
 
 What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
 A count is about the defects planted and says nothing about the ones that were not.
@@ -13,8 +13,13 @@ Edits are single and come from a fixed list, so a defect that needs two is not m
 The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
 
 every defect
-  killed    workbench/server/api.go:21  edit: the webhook moves inside /api/v1, where Telegram does not call. exit 1
+  killed    workbench/server/api.go:21  edit: the Telegram webhook moves inside /api/v1, where Telegram does not call. exit 1
   killed    workbench/server/api.go:21  edit: the webhook is wrapped in route(), which needs a Mattermost user Telegram never sends. exit 1
-  killed    workbench/server/api.go:158  edit: the link route skips route() and its requireUser check. exit 1
+  killed    workbench/server/api.go:159  edit: the link route skips route() and its requireUser check. exit 1
   killed    workbench/server/configuration.go:43  edit: setWebhook points Telegram at an /api/v1 path. exit 1
   killed    workbench/server/api.go:21  edit: the registered webhook path no longer matches what setWebhook tells Telegram. exit 1
+  killed    workbench/server/api.go:22  edit: a non-webhook route is added to the root router, outside requireUser. exit 1
+  killed    workbench/server/api.go:22  edit: the GitHub webhook path is not under /webhooks/. exit 1
+  killed    workbench/server/api.go:22  edit: a /webhooks/ root route serves a non-webhook handler without a user. exit 1
+  killed    workbench/server/api.go:22  edit: an /api/v1 route is registered on the root router. exit 1
+  killed    workbench/server/api.go:22  edit: a root route is added through router.Path instead of HandleFunc. exit 1

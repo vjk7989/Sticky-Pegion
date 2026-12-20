@@ -51,6 +51,11 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_telegram.go` | Per-user Telegram endpoints (status, connect code, disconnect) |
 | `telegram_webhook.go` | `POST /webhooks/telegram` on the root router, checked against the secret header; links a chat on the connect code and unlinks on `/stop` |
 | `telegram_notify.go` | `forwardTelegram`: `publishToUser` forwards each `inbox_item` to the user's linked chat (kind label, snippet capped at 140 runes, Inbox link); a 403 unlinks the chat |
+| `github.go` | GitHub REST client (`ghClient`: `getRepo`, `createHook`, `deleteHook`, `createIssue`, `updateIssue`; `ghStatus` reads status and rate limit; errors never carry the token) |
+| `github_crypto.go` | AES-GCM seal and open for the GitHub token and webhook secret, bound to the project id and a purpose; the key is created once in plugin KV (`gh_enckey`) |
+| `api_github.go` | Per-project GitHub endpoints `GET/PUT/DELETE /projects/{id}/github`: status (any member), connect and disconnect (team admin only); connect checks the repo, creates the webhook, stores the sealed token; disconnect removes the webhook |
+| `github_webhook.go` | `POST /webhooks/github/{project_id}` on the root router, checked by HMAC `X-Hub-Signature-256`; applies `issues` events (opened, edited, closed, reopened create or update an issue; deleted, transferred only unlink) |
+| `github_sync.go` | `ghPushAsync` (goroutine with recover, no retry) mirrors a created or edited issue (title, description, open or closed) to GitHub and links it on first touch; a failure sets the repo `last_error` |
 | `permissions.go` | Team permission checks; `isTeamAdmin` (team admin = ManageTeam) gates HR admin writes |
 
 Store (`workbench/server/store`):
@@ -59,6 +64,7 @@ Store (`workbench/server/store`):
 |---|---|
 | `store.go`, `migrate.go` | Connection, error values (`ErrInvalid`, `ErrNotFound`, `ErrConflict`, `ErrRetry`), migration runner |
 | `projects.go`, `issues.go`, `meta.go`, `search.go` | Tracker (`wb_projects`, `wb_issues`, labels, milestones, components) |
+| `store/github.go` | GitHub connection and issue link rows: create, get, delete repo, `SetGithubRepoError`, link by issue or number |
 | `refs.go` | `wb_refs` (post, issue and doc sources → issues), `ParseIssueKeys`, backlinks |
 | `inbox.go` | `wb_inbox` (mention, reply, issue, doc and event items; `AddEventItems` keeps the activity kind in `snippet`, `ListInbox` joins the event title and start) |
 | `rrule.go` | RRULE subset (`ParseRRule`, `SeriesEnd`, `Expand`, `ValidEventTZ`), wall-clock stepping in the event zone |
@@ -72,6 +78,7 @@ Store (`workbench/server/store`):
 | `migrations/000009_recruiting.up.sql` | `wb_vacancies`, `wb_vacancy_stages`, `wb_applications` (unique per vacancy and candidate) |
 | `migrations/000010_inventory.up.sql` | `wb_product_categories`, `wb_products`, `wb_product_variants` (SKU unique per team when non-empty) |
 | `migrations/000011_rooms.up.sql` | `wb_rooms`: one row per office room (team, channel, x/y/w/h on the map) |
+| `migrations/000012_github.up.sql` | `wb_github_repos` (one per project: repo, sealed token and secret, hook id, `last_error`), `wb_github_issue_links` (issue to GitHub number, unique per project and number) |
 | `departments.go` | Department tree store: unique names, parent cycle and depth guard, head user; delete clears `wb_vacancies.department_id` |
 | `hr_profiles.go` | HR fields per user and team (not identity); full-replace put |
 | `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people and clears `wb_leads.customer_id`, person delete removes its `wb_applications` |
@@ -118,6 +125,7 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/doc_aside.tsx` | Comments, History and Links tabs |
 | `components/inbox_main.tsx`, `backlinks.tsx` | Inbox and "Mentioned in" lists |
 | `components/telegram_dialog.tsx` | Inbox Telegram dialog: connect, status, disconnect (`client.ts` has the matching telegram calls) |
+| `components/github_dialog.tsx` | Tracker GitHub button and dialog (per project): admin connect form with repo and token, status link, error hints, disconnect (`client.ts` has the matching github calls) |
 | `components/calendar_main.tsx` | Calendar product: toolbar, calendar list, day/week/month, `?event=&at=` deep link, event create/edit/delete wiring |
 | `components/drive_main.tsx`, `drive_move_dialog.tsx` | Drive product: breadcrumb, folder/file table, upload and drop, rename, inline delete confirm; move dialog |
 | `components/contacts_main.tsx` | Contacts product (`/contacts`): People, Contacts, Departments, Org chart and Time off tabs; loads people data |

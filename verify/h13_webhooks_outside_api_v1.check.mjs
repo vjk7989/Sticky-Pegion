@@ -1,6 +1,7 @@
 // H13: Telegram calls /webhooks/telegram with no Mattermost user, so it is registered on the root
 // router, outside the /api/v1 subrouter and not wrapped in route() (which requires a user). Every
 // /api/v1 Telegram route goes through route(). setWebhook points Telegram at that root path.
+// H13b adds a second root webhook (GitHub); every root route must be a /webhooks/... handle*Webhook.
 import {expect, done, read} from './lib.mjs';
 
 const nl = (p) => read(p).replace(/\r\n/g, '\n');
@@ -26,9 +27,12 @@ for (const h of Object.keys(want)) {
             `api.go: ${h} is not an /api/v1 route through route(): ${l.trim()}`);
     }
 }
+// Root-router routes are webhooks only (Telegram, H13b GitHub): a /webhooks/... path whose handler
+// is a handle*Webhook method. Nothing else, and no /api/v1 route, lives on the root router.
 for (const l of lines) {
-    if ((/^\trouter\.Handle/).test(l)) {
-        expect(l.includes('"/webhooks/telegram"'), `api.go: another root route outside /api/v1: ${l.trim()}`);
+    if ((/^\trouter\.(Handle|Path)/).test(l)) {
+        expect((/^\trouter\.HandleFunc\("\/webhooks\/[^"]+", p\.handle[A-Za-z]+Webhook\)$/).test(l),
+            `api.go: a root route that is not a /webhooks/... handle*Webhook route: ${l.trim()}`);
     }
 }
 const r = (/\nfunc route\(handlers map\[string\]http\.HandlerFunc\) http\.HandlerFunc \{[\s\S]*?\n\}/).exec(api);

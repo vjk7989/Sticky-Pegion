@@ -1,8 +1,8 @@
 # made by 100x verify mutate
 # command: node verify/h13_webhooks_outside_api_v1.check.mjs
-# defect: workbench/server/api.go:21 edit: the webhook moves inside /api/v1, where Telegram does not call
+# defect: workbench/server/api.go:21 edit: the Telegram webhook moves inside /api/v1, where Telegram does not call
 # exit: 1
-# digest: 7091db81df2829f3
-FAIL  h13-webhooks-outside-api-v1. a planted defect made the check fail at workbench/server/api.go:21: edit: the webhook moves inside /api/v1, where Telegram does not call (exit 1)
+# digest: a6cb29604a5eba6d
+FAIL  h13-webhooks-outside-api-v1. a planted defect made the check fail at workbench/server/api.go:21: edit: the Telegram webhook moves inside /api/v1, where Telegram does not call (exit 1)
 FAIL H13 Telegram webhook outside /api/v1
   - api.go: the webhook is not registered bare on the root router: api.HandleFunc("/webhooks/telegram", p.handleTelegramWebhook)

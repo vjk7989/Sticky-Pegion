@@ -409,18 +409,18 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 
 | ID | Task | Status | Note |
 |---|---|---|---|
-| H13b.1 | Store: migration 000012 + github store | `[.]` | Dev A executing |
-| H13b.2 | Migration pins part 1 | `[ ]` |  |
-| H13b.3 | Migration pins part 2 | `[ ]` |  |
-| H13b.4 | GitHub API client | `[.]` | Dev B executing |
-| H13b.5 | Token encryption | `[.]` | Dev C executing |
-| H13b.6 | Connect/disconnect API | `[ ]` |  |
-| H13b.7 | GitHub webhook | `[ ]` |  |
-| H13b.8 | Outbound sync | `[ ]` |  |
-| H13b.9 | Web types + client | `[.]` | Dev D executing |
-| H13b.10 | GitHub dialog in Tracker | `[ ]` |  |
-| H13b.11 | Map + README | `[ ]` |  |
-| H13b.R | Whole suites, push, draft PR, CI green | `[ ]` |  |
+| H13b.1 | Store: migration 000012 + github store | `[x]` | local gate green |
+| H13b.2 | Migration pins part 1 | `[x]` | local gate green |
+| H13b.3 | Migration pins part 2 | `[x]` | local gate green |
+| H13b.4 | GitHub API client | `[x]` | local gate green |
+| H13b.5 | Token encryption | `[x]` | local gate green |
+| H13b.6 | Connect/disconnect API | `[x]` | local gate green |
+| H13b.7 | GitHub webhook | `[x]` | local gate green |
+| H13b.8 | Outbound sync | `[x]` | local gate green |
+| H13b.9 | Web types + client | `[x]` | local gate green |
+| H13b.10 | GitHub dialog in Tracker | `[x]` | local gate green |
+| H13b.11 | Map + README | `[x]` | local gate green |
+| H13b.R | Whole suites, push, draft PR, CI green | `[.]` | local gate green; push + CI next |
 | H13b.V100 | 100x H13b invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
