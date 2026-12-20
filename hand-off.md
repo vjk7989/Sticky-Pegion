@@ -73,7 +73,7 @@ _Last updated: 2026-12-20, Phase 3 H12 Virtual office closed and on master (8773
 
 ## Next step
 1. Pending user answer: delete the temporary `ci/calls-smoke-try` branch (GitHub + worktree `G:/gotmp/smoke-wt`) and scratch folders `G:/gotmp/calls-dl`, `ck`, `art1`, `rid`.
-2. Confirm master CI on 8773241b is green (watcher was running), then have Haiku mark H12.C1-C5 and H12.R `[x]` (evidence already verified: PR #11, fork release sp.2, smoke log).
+2. Done: master CI on 8773241b green; H12.C1-C5, H12.R, H12.V100 marked done by Haiku.
 3. Next roadmap item: Phase 3 H13 Integrations (plan it while anything else runs).
 4. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 

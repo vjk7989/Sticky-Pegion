@@ -192,7 +192,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H9 | CRM (plan docs/plans/phase-3-h9-crm.md; sub-tasks in ### H9 below) | `[x]` | PR #8 CI green; ADR-116..122 |
 | H10 | Recruiting (plan docs/plans/phase-3-h10-recruiting.md; sub-tasks in ### H10 below) | `[x]` | PR #9 CI green; ADR-123..129 |
 | H11 | Inventory | `[x]` | PR #10 CI green; ADR-130..135 |
-| H12 | Video office (Calls fork) | `[.]` | wave 1 executing (user: fork Calls v1.12.7 in new vjk7989 repo, empty STUN, any member, delete keeps channel) |
+| H12 | Video office (Calls fork) | `[x]` | closed; ADR-136..143 |
 | H13 | Integrations | `[ ]` |  |
 | H14 | AI (Agents fork) | `[ ]` |  |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
@@ -379,12 +379,12 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H12.9 | Calls presence + Join | `[x]` | gate green |
 | H12.10 | Independence: calls.mattermost.com term | `[x]` | gate green |
 | H12.11 | Codebase map | `[x]` | gate green |
-| H12.C1 | New public repo vjk7989/Sticky-Pegion-Calls from v1.12.7 | `[ ]` |  |
-| H12.C2 | Fork: licence checker replaced, enterprise removed | `[ ]` |  |
-| H12.C3 | Fork: ICE default empty, links blanked, calls-common pinned, checker | `[ ]` |  |
-| H12.C4 | Fork: Linux build workflow | `[ ]` |  |
-| H12.C5 | Smoke: 3-user call from the map | `[ ]` |  |
-| H12.R | Push ci/h12-office + draft PR, CI green | `[.]` | local gate green; PR #11 CI running |
+| H12.C1 | New public repo vjk7989/Sticky-Pegion-Calls from v1.12.7 | `[x]` | public repo |
+| H12.C2 | Fork: licence checker replaced, enterprise removed | `[x]` | licence gate removed |
+| H12.C3 | Fork: ICE default empty, links blanked, calls-common pinned, checker | `[x]` | ICE empty, links neutral, checker OK |
+| H12.C4 | Fork: Linux build workflow | `[x]` | build + release on tags |
+| H12.C5 | Smoke: 3-user call from the map | `[x]` | CI smoke: 3-user call + map, calls on by default |
+| H12.R | Push ci/h12-office + draft PR, CI green | `[x]` | PR #11 + master CI green (8773241b) |
 | H12.V100 | 100x H12 invariants | `[x]` | 48/48 holding |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
