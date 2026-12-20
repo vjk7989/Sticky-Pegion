@@ -193,7 +193,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H10 | Recruiting (plan docs/plans/phase-3-h10-recruiting.md; sub-tasks in ### H10 below) | `[x]` | PR #9 CI green; ADR-123..129 |
 | H11 | Inventory | `[x]` | PR #10 CI green; ADR-130..135 |
 | H12 | Video office (Calls fork) | `[x]` | closed; ADR-136..143 |
-| H13 | Integrations | `[.]` | H13a Telegram executing; H13b GitHub after; calendar sync backlog |
+| H13 | Integrations | `[.]` | H13a done; H13b GitHub executing; calendar sync backlog |
 | H14 | AI (Agents fork) | `[ ]` |  |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
 | H15 | Time reports (ADR-051) | `[ ]` |  |
@@ -402,6 +402,26 @@ Plan: `docs/plans/phase-3-h13-integrations.md`. User: Telegram first, calendar s
 | H13a.8 | Codebase map + README | `[x]` | gate green |
 | H13a.R | Whole suites, push, draft PR, CI green | `[x]` | PR #12 green; master 8dc9aa29 |
 | H13a.V100 | 100x H13a invariants | `[x]` | 56/56 holding |
+
+### H13b GitHub sync
+
+Plan: `docs/plans/phase-3-h13b-github.md`
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| H13b.1 | Store: migration 000012 + github store | `[.]` | Dev A executing |
+| H13b.2 | Migration pins part 1 | `[ ]` |  |
+| H13b.3 | Migration pins part 2 | `[ ]` |  |
+| H13b.4 | GitHub API client | `[.]` | Dev B executing |
+| H13b.5 | Token encryption | `[.]` | Dev C executing |
+| H13b.6 | Connect/disconnect API | `[ ]` |  |
+| H13b.7 | GitHub webhook | `[ ]` |  |
+| H13b.8 | Outbound sync | `[ ]` |  |
+| H13b.9 | Web types + client | `[.]` | Dev D executing |
+| H13b.10 | GitHub dialog in Tracker | `[ ]` |  |
+| H13b.11 | Map + README | `[ ]` |  |
+| H13b.R | Whole suites, push, draft PR, CI green | `[ ]` |  |
+| H13b.V100 | 100x H13b invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
