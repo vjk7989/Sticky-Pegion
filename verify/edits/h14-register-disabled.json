@@ -1,0 +1,20 @@
+[
+{
+"file": "workbench/server/agents_mcp.go",
+"find": "Enabled: false,",
+"replace": "Enabled: true,",
+"why": "registers enabled"
+},
+{
+"file": "workbench/server/agents_mcp.go",
+"find": "`json:\"enabled\"`",
+"replace": "`json:\"enabled,omitempty\"`",
+"why": "false is omitted, which Agents reads as enabled"
+},
+{
+"file": "workbench/server/agents_mcp.go",
+"find": "Enabled             bool ",
+"replace": "Enabled             *bool",
+"why": "Enabled becomes a pointer"
+}
+]

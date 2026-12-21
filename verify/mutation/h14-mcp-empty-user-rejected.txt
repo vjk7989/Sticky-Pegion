@@ -1,0 +1,20 @@
+$ node verify/h14_mcp_empty_user_rejected.check.mjs
+mutate h14-mcp-empty-user-rejected
+files workbench/server/agents_mcp.go, workbench/server/ai_tools.go
+planted 5 edits from the list you wrote.
+killed    5. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     5 of 5 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/agents_mcp.go:49  edit: a blank (spaces) id is accepted. exit 1
+  killed    workbench/server/agents_mcp.go:50  edit: an empty id is accepted. exit 1
+  killed    workbench/server/ai_tools.go:85  edit: search ignores the user error. exit 1
+  killed    workbench/server/ai_tools.go:125  edit: get ignores the user error. exit 1
+  killed    workbench/server/agents_mcp.go:132  edit: the user comes from another header. exit 1

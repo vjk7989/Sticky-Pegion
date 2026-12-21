@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h14_root_routes.check.mjs
+# defect: workbench/server/api.go:23 edit: /mcp moves under /api/v1
+# exit: 1
+# digest: ccdf6e307b71ebc1
+FAIL  h14-root-routes. a planted defect made the check fail at workbench/server/api.go:23: edit: /mcp moves under /api/v1 (exit 1)
+FAIL H14 /mcp is a root-router route outside /api/v1
+  - api.go: /mcp is not a bare root route that forwards to p.agentsMCP.ServeHTTP
+  - api.go: /mcp is under /api/v1 or wrapped in route()

@@ -1,0 +1,32 @@
+[
+{
+"file": "workbench/server/agents_mcp.go",
+"find": "id = strings.TrimSpace(id)\n",
+"replace": "",
+"why": "a blank (spaces) id is accepted"
+},
+{
+"file": "workbench/server/agents_mcp.go",
+"find": "if id == \"\" {",
+"replace": "if id == \"-\" {",
+"why": "an empty id is accepted"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "userID, err := mcpUserID(ctx)\n\tif err != nil {\n\t\treturn searchIssuesOut{}, err\n\t}",
+"replace": "userID, _ := mcpUserID(ctx)\n\tvar err error",
+"why": "search ignores the user error"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "userID, err := mcpUserID(ctx)\n\tif err != nil {\n\t\treturn aiIssue{}, err\n\t}",
+"replace": "userID, _ := mcpUserID(ctx)\n\tvar err error",
+"why": "get ignores the user error"
+},
+{
+"file": "workbench/server/agents_mcp.go",
+"find": "r.Header.Get(\"X-Mattermost-UserID\"))\n\ts.handler",
+"replace": "r.Header.Get(\"X-Forwarded-User\"))\n\ts.handler",
+"why": "the user comes from another header"
+}
+]

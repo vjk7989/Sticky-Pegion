@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h14_smoke_isolation.check.mjs
+# defect: e2e-tests/agents-smoke/smoke.mjs:91 edit: the key check on B is dropped
+# exit: 1
+# digest: 7b174073da6f7d50
+FAIL  h14-smoke-isolation. a planted defect made the check fail at e2e-tests/agents-smoke/smoke.mjs:91: edit: the key check on B is dropped (exit 1)
+FAIL H14 the Agents smoke test checks user B sees no issue data
+  - smoke.mjs: the user-B no-issue-data check is gone or weakened

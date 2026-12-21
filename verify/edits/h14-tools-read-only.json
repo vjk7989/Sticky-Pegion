@@ -1,0 +1,26 @@
+[
+{
+"file": "workbench/server/ai_tools.go",
+"find": "sts, err := r.p.store.ListStatuses(ctx, i.ProjectID)",
+"replace": "sts, err := r.p.store.UpdateStatuses(ctx, i.ProjectID)",
+"why": "a store write method is called"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "p.issues.GetIssueByKey(ctx, t.id, key)",
+"replace": "p.issues.DeleteIssue(ctx, t.id, key)",
+"why": "get deletes the issue"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "p.search.SearchIssues(ctx, t.id, query,",
+"replace": "p.issues.CreateIssue(ctx, t.id, query,",
+"why": "search creates an issue"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "r.p.store.GetProject(ctx, i.ProjectID)",
+"replace": "r.p.store.SaveProject(ctx, i.ProjectID)",
+"why": "a project is saved"
+}
+]

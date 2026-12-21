@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h14_tools_caps.check.mjs
+# defect: workbench/server/ai_tools.go:15 edit: search cap raised
+# exit: 1
+# digest: 4fb9f9fa9c06a9c3
+FAIL  h14-tools-caps. a planted defect made the check fail at workbench/server/ai_tools.go:15: edit: search cap raised (exit 1)
+FAIL H14 AI tool results are capped at 20 issues and 4,000 characters of description
+  - ai_tools.go: aiSearchLimit is not 20

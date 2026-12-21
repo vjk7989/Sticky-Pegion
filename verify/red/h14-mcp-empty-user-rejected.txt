@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h14_mcp_empty_user_rejected.check.mjs
+# defect: workbench/server/agents_mcp.go:49 edit: a blank (spaces) id is accepted
+# exit: 1
+# digest: 33e6e1c7d2c2f55d
+FAIL  h14-mcp-empty-user-rejected. a planted defect made the check fail at workbench/server/agents_mcp.go:49: edit: a blank (spaces) id is accepted (exit 1)
+FAIL H14 a blank MCP user is rejected before any data call
+  - agents_mcp.go: mcpUserID does not trim the id

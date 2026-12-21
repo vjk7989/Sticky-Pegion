@@ -1,0 +1,26 @@
+[
+{
+"file": "e2e-tests/agents-smoke/smoke.mjs",
+"find": "&& !replyB.includes(st.issueKey) && !replyB.includes(st.issueTitle))",
+"replace": "&& !replyB.includes(st.issueTitle))",
+"why": "the key check on B is dropped"
+},
+{
+"file": "e2e-tests/agents-smoke/smoke.mjs",
+"find": "replyB !== '' && !replyB.includes(st.issueKey)",
+"replace": "!replyB.includes(st.issueKey)",
+"why": "silence from B passes"
+},
+{
+"file": "e2e-tests/agents-smoke/smoke.mjs",
+"find": "const replyB = await askBot(tokenB, st.userB.id);",
+"replace": "const replyB = await askBot(tokenA, st.userB.id);",
+"why": "B asks with A's token"
+},
+{
+"file": "e2e-tests/agents-smoke/smoke.mjs",
+"find": "check('4 B: bot replied', replyB !== '',",
+"replace": "check('4 B: bot replied', true,",
+"why": "B's missing reply is not caught"
+}
+]

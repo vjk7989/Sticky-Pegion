@@ -1,0 +1,26 @@
+[
+{
+"file": ".github/workflows/agents-smoke.yml",
+"find": "github.com/vjk7989/Sticky-Pegion-Agents/releases",
+"replace": "github.com/mattermost/mattermost-plugin-agents/releases",
+"why": "the smoke downloads the upstream plugin"
+},
+{
+"file": ".github/workflows/agents-smoke.yml",
+"find": "releases/download/v2.16.0-sp.1/mattermost-ai-2.16.0-sp.1.tar.gz",
+"replace": "releases/download/v2.16.0-sp.1/mattermost-ai-2.16.0-sp.1.zip",
+"why": "the release asset is not a tar.gz"
+},
+{
+"file": "workbench/README.md",
+"find": "(`vjk7989/Sticky-Pegion-Agents`, plugin id",
+"replace": "(`mattermost/mattermost-plugin-agents`, plugin id",
+"why": "the README names the upstream plugin"
+},
+{
+"file": "workbench/README.md",
+"find": "The AI assistant is a fork",
+"replace": "The AI assistant is a Source Available build, a fork",
+"why": "the README mentions a Source Available build"
+}
+]

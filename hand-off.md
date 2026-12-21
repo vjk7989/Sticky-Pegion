@@ -1,7 +1,13 @@
 # hand-off
-_Last updated: 2026-12-21, Phase 3 H13 closed (H13a Telegram + H13b GitHub sync on master; calendar sync in the backlog). Next: H14 AI. Read this, then `todo.md`, then the ADRs (latest is ADR-156)._
+_Last updated: 2026-12-21, Phase 3 H14 AI assistant closed (Agents fork + workbench MCP tools on master). Read this, then `todo.md`, then the ADRs (latest is ADR-165)._
 
 ## State
+- **Phase 3 H14 AI assistant closed** (2026-12-21). Plan: `docs/plans/phase-3-h14-ai.md`. ADRs 157-165. Branch `ci/h14-ai`, on master (PR #14 CI green incl. agents-smoke 8/8). 100x holds 75/75.
+  - Fork of Mattermost Agents v2.16.0 at `G:/saas-run/agents` = public vjk7989/Sticky-Pegion-Agents (release v2.16.0-sp.1, asset `mattermost-ai-2.16.0-sp.1.tar.gz`). Plugin id stays `mattermost-ai`. Source Available `enterprise/` replaced by our Apache `enterprise/license.go` (Enterprise level; EA caps denied); tests pin levels with `enterprisetest.CheckerAt`. Fork CI `.github/workflows/build.yml` (independence check, Go + pgvector, web + i18n, dist, release on `v*` tags). Fork i18n keys are content hashes: regenerate with formatjs CLI 6.18.0 (command in ADR notes / plan).
+  - Workbench: `agents_mcp.go` (plugin MCP server, 403 unless `Mattermost-Plugin-ID: mattermost-ai`; user from `X-Mattermost-UserID`; registers disabled with auto_run_in_dm) and `ai_tools.go` (`search_issues`, `get_issue`, caller's teams only, caps 20 / 4,000 runes). Root route `/mcp` in `api.go`. Admin enables "Sticky Pigeon Workbench" in Agents MCP settings; no provider configured by default.
+  - Agents namespaces tools as `sticky_pigeon_workbench__<tool>` and loads them lazily (`load_tool`); its "not loaded" hint shows the bare name, which is misleading. The fake LLM in `e2e-tests/agents-smoke/` follows load_tool matches; smoke.mjs dumps the LLM request log on failure.
+  - A new draft PR may show mergeable UNKNOWN and run no pull_request workflows; a further push fixes it.
+  - 100x: 10 h14 rows are static checks (no Go recompile, disk); 3 fork-only rows (plugin id, no default service, no MM actions) are not checkable from this repo. Use `MSYS_NO_PATHCONV=1` for 100x properties starting with `/`.
 - **Phase 3 H13b GitHub two-way issue sync closed** (2026-12-21). Plan: `docs/plans/phase-3-h13b-github.md`. ADRs 150-156. Branch `ci/h13b-github`, on master a9f0a5bb (PR #13 CI green). 100x holds 65/65.
   - A team admin connects a Tracker project to one repo from the "GitHub" button on the project header (`components/github_dialog.tsx`) with a fine-grained PAT (Issues + Webhooks read/write). `api_github.go` GET/PUT/DELETE `/api/v1/projects/{id}/github`; PUT checks the repo, creates the GitHub webhook and stores token + per-connection secret AES-GCM sealed (`github_crypto.go`, key in plugin KV `gh_enckey`). Migration 000012 (`wb_github_repos`, `wb_github_issue_links`).
   - Inbound: `github_webhook.go` POST `/webhooks/github/{project_id}` on the root router, HMAC-SHA256 `X-Hub-Signature-256` with hmac.Equal over the raw body; creates/patches Tracker issues, never pushes back (watermark `gh_updated_at` + per-project lock `ghLock`). Outbound: `github_sync.go` `ghPushAsync` from the create/patch hooks in `api_issues.go`; delete only drops the link. Errors land in `last_error` (unauthorized/forbidden/not_found) shown in the dialog.
@@ -81,9 +87,10 @@ _Last updated: 2026-12-21, Phase 3 H13 closed (H13a Telegram + H13b GitHub sync 
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. H14 AI (Agents fork, with LangBot evaluated as an optional bot service): plan with lean-planner, ask the user's decisions before developers start.
-2. Disk: D:\$WINDOWS.~TMP (6.6 GB) needs admin: the user runs Disk Cleanup → Clean up system files. The Enzi leftover-folder cleanup was stopped partway twice; resume only if the user asks.
-3. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
+1. H15 Time reports (ADR-051): plan with lean-planner, ask the user's decisions before developers start. Then H16 Test management, H17 QMS, H18 Custom cards, H19 Surveys + recorder.
+2. LangBot: not adopted at H14 (ADR-157); the workbench MCP server is standard MCP, so LangBot could use it later (backlog).
+3. Disk: D:\$WINDOWS.~TMP (6.6 GB) needs admin: the user runs Disk Cleanup → Clean up system files. The Enzi leftover-folder cleanup was stopped partway twice; resume only if the user asks.
+4. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
 - **Store tests need Postgres, and the service is stopped (`net start` is denied).** Start a throwaway cluster: `B="/c/Program Files/PostgreSQL/17/bin"; D=G:/gotmp/pgdata; rm -rf $D; echo sp_preview_local > G:/gotmp/pw.txt; "$B/initdb" -D $D -U sp_preview --pwfile=G:/gotmp/pw.txt -A scram-sha-256 -E UTF8; "$B/pg_ctl" -D $D -o "-p 5432 -c listen_addresses=localhost" -l G:/gotmp/pg.log start >/dev/null 2>&1 </dev/null; sleep 5; PGPASSWORD=sp_preview_local "$B/createdb" -U sp_preview -h localhost workbench_test`. Redirect pg_ctl's output and stdin or the shell hangs. Stop with `"$B/pg_ctl" -D $D -m fast stop; rm -rf $D G:/gotmp/pw.txt`.

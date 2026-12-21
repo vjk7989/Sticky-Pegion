@@ -194,7 +194,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H11 | Inventory | `[x]` | PR #10 CI green; ADR-130..135 |
 | H12 | Video office (Calls fork) | `[x]` | closed; ADR-136..143 |
 | H13 | Integrations | `[x]` | H13a Telegram + H13b GitHub on master; calendar sync backlog |
-| H14 | AI (Agents fork) | `[.]` | H14.0 spike running |
+| H14 | AI (Agents fork) | `[x]` | AI assistant; master after V100 |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
 | H15 | Time reports (ADR-051) | `[ ]` |  |
 | H16 | Test management | `[ ]` |  |
@@ -442,8 +442,8 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H14.4 | agents-smoke files (fake LLM, provision, smoke) | `[x]` | agents-smoke run 50708516291 green, 8/8 |
 | H14.5 | agents-smoke workflow | `[x]` | agents-smoke run 50708516291 green, 8/8 |
 | H14.6 | Map rows + README admin/privacy section | `[x]` | local gate green |
-| H14.R | Whole suites, push, draft PR, CI green | `[ ]` |  |
-| H14.V100 | 100x H14 invariants | `[ ]` |  |
+| H14.R | Whole suites, push, draft PR, CI green | `[x]` | PR #14 CI green; master 6833a5a5 (fast-forward) |
+| H14.V100 | 100x H14 invariants | `[x]` | 100x 75/75; 10 h14 rows mutate-proven; 3 fork-only rows not checkable from this repo |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

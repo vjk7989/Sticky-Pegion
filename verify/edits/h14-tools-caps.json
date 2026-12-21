@@ -1,0 +1,38 @@
+[
+{
+"file": "workbench/server/ai_tools.go",
+"find": "aiSearchLimit     = 20",
+"replace": "aiSearchLimit     = 200",
+"why": "search cap raised"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "aiDescriptionRune = 4000",
+"replace": "aiDescriptionRune = 40000",
+"why": "description cap raised"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "if d := []rune(i.Description); len(d) > aiDescriptionRune {\n\t\t\tai.Description = string(d[:aiDescriptionRune])",
+"replace": "if d := i.Description; len(d) > aiDescriptionRune {\n\t\t\tai.Description = d[:aiDescriptionRune]",
+"why": "the description is cut by bytes"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "\t\tif len(out.Issues) >= aiSearchLimit {\n\t\t\tbreak\n\t\t}\n\t\tfound,",
+"replace": "\t\tfound,",
+"why": "the team loop no longer stops at the limit"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "aiSearchLimit-len(out.Issues))",
+"replace": "aiSearchLimit)",
+"why": "each team may return the whole limit"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "Returns up to 20 issues.",
+"replace": "Returns issues.",
+"why": "the tool text drops the cap"
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+"file": "workbench/server/api.go",
+"find": "router.HandleFunc(\"/mcp\", func(w http.ResponseWriter, r *http.Request) {\r\n\t\tif p.agentsMCP == nil {\r\n\t\t\twriteError(w, http.StatusServiceUnavailable, \"mcp unavailable\")\r\n\t\t\treturn\r\n\t\t}\r\n\t\tp.agentsMCP.ServeHTTP(w, r)\r\n\t})\r\n\tapi := router.PathPrefix(\"/api/v1\").Subrouter()\r\n",
+"replace": "api := router.PathPrefix(\"/api/v1\").Subrouter()\r\n\tapi.HandleFunc(\"/mcp\", func(w http.ResponseWriter, r *http.Request) {\r\n\t\tif p.agentsMCP == nil {\r\n\t\t\twriteError(w, http.StatusServiceUnavailable, \"mcp unavailable\")\r\n\t\t\treturn\r\n\t\t}\r\n\t\tp.agentsMCP.ServeHTTP(w, r)\r\n\t})\r\n",
+"why": "/mcp moves under /api/v1"
+},
+{
+"file": "workbench/server/api.go",
+"find": "\t\tp.agentsMCP.ServeHTTP(w, r)\r\n",
+"replace": "\t\tp.agentsMCP.handler.ServeHTTP(w, r)\r\n",
+"why": "the route skips the plugin-id check"
+},
+{
+"file": "workbench/server/api.go",
+"find": "router.HandleFunc(\"/mcp\", func(w http.ResponseWriter, r *http.Request) {",
+"replace": "router.HandleFunc(\"/mcp\", route(map[string]http.HandlerFunc{http.MethodPost: func(w http.ResponseWriter, r *http.Request) {",
+"why": "/mcp wrapped in route()"
+},
+{
+"file": "workbench/server/api.go",
+"find": "router.HandleFunc(\"/webhooks/telegram\", p.handleTelegramWebhook)\r\n",
+"replace": "router.HandleFunc(\"/webhooks/telegram\", p.handleTelegramWebhook)\r\n\trouter.HandleFunc(\"/mcp\", p.handleTelegramWebhook)\r\n",
+"why": "a second /mcp route"
+}
+]

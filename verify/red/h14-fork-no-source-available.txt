@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h14_fork_no_source_available.check.mjs
+# defect: .github/workflows/agents-smoke.yml:21 edit: the smoke downloads the upstream plugin
+# exit: 1
+# digest: ecd7769b6245967a
+FAIL  h14-fork-no-source-available. a planted defect made the check fail at .github/workflows/agents-smoke.yml:21: edit: the smoke downloads the upstream plugin (exit 1)
+FAIL H14 Agents fork is the only source named in workbench docs and the smoke workflow
+  - agents-smoke.yml: AGENTS_URL is not a release of vjk7989/Sticky-Pegion-Agents: https://github.com/mattermost/mattermost-plugin-agents/releases/download/v2.16.0-sp.1/mattermost-ai-2.16.0-sp.1.tar.gz
+  - agents-smoke.yml: references the upstream Agents plugin

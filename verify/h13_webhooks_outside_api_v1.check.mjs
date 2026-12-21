@@ -28,9 +28,11 @@ for (const h of Object.keys(want)) {
     }
 }
 // Root-router routes are webhooks only (Telegram, H13b GitHub): a /webhooks/... path whose handler
-// is a handle*Webhook method. Nothing else, and no /api/v1 route, lives on the root router.
+// is a handle*Webhook method. The one exception is H14's /mcp, which Agents calls with no Mattermost
+// session (h14-root-routes pins its shape). Nothing else, and no /api/v1 route, lives on the root router.
+const mcpRoute = '\trouter.HandleFunc("/mcp", func(w http.ResponseWriter, r *http.Request) {';
 for (const l of lines) {
-    if ((/^\trouter\.(Handle|Path)/).test(l)) {
+    if ((/^\trouter\.(Handle|Path)/).test(l) && l !== mcpRoute) {
         expect((/^\trouter\.HandleFunc\("\/webhooks\/[^"]+", p\.handle[A-Za-z]+Webhook\)$/).test(l),
             `api.go: a root route that is not a /webhooks/... handle*Webhook route: ${l.trim()}`);
     }

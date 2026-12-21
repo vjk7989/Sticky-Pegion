@@ -1,0 +1,38 @@
+[
+{
+"file": "workbench/server/ai_tools.go",
+"find": "p.requireTeamMember(userID, t.Id) == nil",
+"replace": "true",
+"why": "the membership check is dropped"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "p.API.GetTeamsForUser(userID)",
+"replace": "p.API.GetAllTeams()",
+"why": "every team is listed"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "p.issues.GetIssueByKey(ctx, t.id, key)",
+"replace": "p.issues.GetIssueByKey(ctx, \"\", key)",
+"why": "get is not scoped to a team"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "p.search.SearchIssues(ctx, t.id, query,",
+"replace": "p.search.SearchIssues(ctx, \"\", query,",
+"why": "search is not scoped to a team"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "errors.New(\"issue not found\")",
+"replace": "errors.New(\"issue exists in another team\")",
+"why": "a foreign key leaks its existence"
+},
+{
+"file": "workbench/server/ai_tools.go",
+"find": "(err == nil && i == nil) {\n\t\t\tcontinue",
+"replace": "(err == nil && i == nil) {\n\t\t\treturn aiIssue{}, errAIIssueNotFound",
+"why": "a miss in the first team stops the lookup"
+}
+]

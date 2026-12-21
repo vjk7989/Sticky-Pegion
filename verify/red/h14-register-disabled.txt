@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h14_register_disabled.check.mjs
+# defect: workbench/server/agents_mcp.go:190 edit: registers enabled
+# exit: 1
+# digest: ce0fa0dd691cec60
+FAIL  h14-register-disabled. a planted defect made the check fail at workbench/server/agents_mcp.go:190: edit: registers enabled (exit 1)
+FAIL H14 the workbench MCP server registers disabled
+  - agents_mcp.go: payload() does not set Enabled: false
+  - agents_mcp.go: something sets Enabled: true

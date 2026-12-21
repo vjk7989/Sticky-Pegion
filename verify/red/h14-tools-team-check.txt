@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h14_tools_team_check.check.mjs
+# defect: workbench/server/ai_tools.go:75 edit: the membership check is dropped
+# exit: 1
+# digest: 4cefd1ec7f170bcf
+FAIL  h14-tools-team-check. a planted defect made the check fail at workbench/server/ai_tools.go:75: edit: the membership check is dropped (exit 1)
+FAIL H14 the AI tools are scoped to the caller's teams and a foreign key reads as not found
+  - ai_tools.go: aiMemberTeams does not check team membership

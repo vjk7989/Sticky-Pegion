@@ -1,0 +1,26 @@
+[
+{
+"file": "workbench/server/agents_mcp.go",
+"find": "r.Header.Get(\"Mattermost-Plugin-ID\") != agentsPluginID {",
+"replace": "r.Header.Get(\"Mattermost-Plugin-ID\") == \"\" {",
+"why": "any plugin id is accepted"
+},
+{
+"file": "workbench/server/agents_mcp.go",
+"find": "agentsPluginID = \"mattermost-ai\"",
+"replace": "agentsPluginID = \"mattermost-ai-x\"",
+"why": "wrong plugin id constant"
+},
+{
+"file": "workbench/server/agents_mcp.go",
+"find": "http.Error(w, \"forbidden\", http.StatusForbidden)\n\t\treturn\n\t}\n\tif r.Header.Get(agentsReregisterHeader)",
+"replace": "http.Error(w, \"forbidden\", http.StatusForbidden)\n\t}\n\tif r.Header.Get(agentsReregisterHeader)",
+"why": "the 403 does not return and the request goes on"
+},
+{
+"file": "workbench/server/agents_mcp.go",
+"find": "http.Error(w, \"forbidden\", http.StatusForbidden)",
+"replace": "http.Error(w, \"forbidden\", http.StatusOK)",
+"why": "the guard answers 200"
+}
+]

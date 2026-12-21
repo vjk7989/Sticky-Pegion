@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h14_tools_read_only.check.mjs
+# defect: workbench/server/ai_tools.go:201 edit: a store write method is called
+# exit: 1
+# digest: d072e80564614bdc
+FAIL  h14-tools-read-only. a planted defect made the check fail at workbench/server/ai_tools.go:201: edit: a store write method is called (exit 1)
+FAIL H14 the AI tools call no store write method
+  - ai_tools.go: r.p.store.UpdateStatuses() is not an allowed read
+  - ai_tools.go: a write-looking method is called

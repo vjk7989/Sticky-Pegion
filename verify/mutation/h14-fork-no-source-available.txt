@@ -1,0 +1,19 @@
+$ node verify/h14_fork_no_source_available.check.mjs
+mutate h14-fork-no-source-available
+files .github/workflows/agents-smoke.yml, workbench/README.md
+planted 4 edits from the list you wrote.
+killed    4. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     4 of 4 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    .github/workflows/agents-smoke.yml:21  edit: the smoke downloads the upstream plugin. exit 1
+  killed    .github/workflows/agents-smoke.yml:21  edit: the release asset is not a tar.gz. exit 1
+  killed    workbench/README.md:62  edit: the README names the upstream plugin. exit 1
+  killed    workbench/README.md:62  edit: the README mentions a Source Available build. exit 1

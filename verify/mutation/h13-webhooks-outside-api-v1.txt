@@ -13,9 +13,9 @@ Edits are single and come from a fixed list, so a defect that needs two is not m
 The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
 
 every defect
-  killed    workbench/server/api.go:21  edit: the Telegram webhook moves inside /api/v1, where Telegram does not call. exit 1
+  killed    workbench/server/api.go:21  edit: the Telegram webhook is no longer registered on the root router. exit 1
   killed    workbench/server/api.go:21  edit: the webhook is wrapped in route(), which needs a Mattermost user Telegram never sends. exit 1
-  killed    workbench/server/api.go:159  edit: the link route skips route() and its requireUser check. exit 1
+  killed    workbench/server/api.go:166  edit: the link route skips route() and its requireUser check. exit 1
   killed    workbench/server/configuration.go:43  edit: setWebhook points Telegram at an /api/v1 path. exit 1
   killed    workbench/server/api.go:21  edit: the registered webhook path no longer matches what setWebhook tells Telegram. exit 1
   killed    workbench/server/api.go:22  edit: a non-webhook route is added to the root router, outside requireUser. exit 1
