@@ -435,12 +435,12 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H14.F3b | Fork: tsx defaultMessage rebrand + regenerate webapp en.json | `[x]` | fork CI run 50686726723 green (3120941) |
 | H14.F4 | Fork: independence checker | `[x]` | fork CI run 50686726723 green (3120941) |
 | H14.F5 | Fork: build + release workflow | `[x]` | fork CI run 50686726723 green (3120941) |
-| H14.F6 | Fork: release v2.16.0-sp.1 | `[ ]` |  |
+| H14.F6 | Fork: release v2.16.0-sp.1 | `[x]` | release v2.16.0-sp.1 published |
 | H14.1 | Workbench MCP server core (agents_mcp.go) | `[x]` | local gate green |
 | H14.2 | Tools search_issues / get_issue (read-only, caller-scoped) | `[x]` | local gate green |
 | H14.3 | Wiring: root /mcp route, OnActivate registration, handler tests | `[x]` | local gate green |
-| H14.4 | agents-smoke files (fake LLM, provision, smoke) | `[.]` | static checks green; CI run pending |
-| H14.5 | agents-smoke workflow | `[.]` | static checks green; CI run pending |
+| H14.4 | agents-smoke files (fake LLM, provision, smoke) | `[x]` | agents-smoke run 50708516291 green, 8/8 |
+| H14.5 | agents-smoke workflow | `[x]` | agents-smoke run 50708516291 green, 8/8 |
 | H14.6 | Map rows + README admin/privacy section | `[x]` | local gate green |
 | H14.R | Whole suites, push, draft PR, CI green | `[ ]` |  |
 | H14.V100 | 100x H14 invariants | `[ ]` |  |
