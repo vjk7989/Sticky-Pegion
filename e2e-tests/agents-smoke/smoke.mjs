@@ -95,5 +95,16 @@ const entries = readFileSync(st.fakeLlmLog, 'utf8').split('\n').filter(Boolean).
 const toolResultWithKey = entries.some((e) => (e.body?.messages ?? []).some((m) => m.role === 'tool' && JSON.stringify(m.content).includes(st.issueKey)));
 check('5 fake LLM log has the tool result with the issue key', toolResultWithKey, `${entries.length} requests logged`);
 
+if (failed) {
+    const c = (x) => (typeof x === 'string' ? x : JSON.stringify(x ?? '')).slice(0, 200);
+    entries.forEach((e, i) => {
+        const b = e.body || {};
+        console.log(`LLM req ${i}: tools=[${(b.tools || []).map((t) => t.function?.name ?? t.name).join(',')}]`);
+        (b.messages || []).forEach((m) => {
+            const tc = (m.tool_calls || []).map((x) => `${x.function?.name}#${x.id}(${x.function?.arguments})`).join(' ');
+            console.log(`  ${m.role}${m.tool_call_id ? ` tool_call_id=${m.tool_call_id}` : ''}${tc ? ` calls=${tc}` : ''} content=${JSON.stringify(c(m.content))}`);
+        });
+    });
+}
 console.log(failed ? `${failed} check(s) failed` : 'all checks passed');
 process.exit(failed ? 1 : 0);
