@@ -966,3 +966,32 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-156: Inbound GitHub changes write no activity or Inbox items (2026-12-21)
 - They have no Sticky Pigeon actor. They publish the existing `issue_created`/`issue_updated` websocket events and refresh issue refs. Inbound-created issues use the connecting admin as CreatedBy.
+
+## ADR-157: H14 uses a fork of the Agents plugin v2.16.0 (2026-12-21)
+- User's choice (G1). The fork lives in public `vjk7989/Sticky-Pegion-Agents` (Calls precedent, ADR-136); first release v2.16.0-sp.1. The plugin id stays `mattermost-ai` because core, desktop and mobile hard-code it. Pinned to v2.16.0; upstream is not tracked. LangBot is not adopted; the workbench MCP server is standard MCP, so it could serve LangBot later (backlog).
+- The fork was pushed before a local build because both drives were full (user's choice); its own CI compiled and tested it, and took three runs to go green with no test deleted.
+
+## ADR-158: The Source Available licence package is replaced with our own Apache-2.0 code (2026-12-21)
+- User's choice (G3). `enterprise/` and `LICENSE.enterprise` were removed before the first commit; no Source Available file is in the fork's history. Our `enterprise` package was written from call sites only. `NewLicenseChecker` reports Enterprise whatever the server licence is; Enterprise Advanced capabilities (model fallback, channel auto-reply, attribute-based access) stay denied; a nil checker is Unlicensed. `enterprisetest.CheckerAt(level)` pins a level for tests.
+- User's choice on test churn: rewrite, not delete. 38 upstream test files built checkers from stubbed licences; they now pin the intended level, so the level logic stays tested. Two small seams were added: `llmcontext.Builder.SetLicenseChecker` (test-only use) and `AgentLimitError` now returns a `*LicenseError` so the API maps it to 403. Messages naming Mattermost plans were reworded to Sticky Pigeon; plan-limit messages that only show when a cap is hit were left.
+
+## ADR-159: No default AI provider; all upstream provider types kept (2026-12-21)
+- Nothing is configured by default, so nothing is sent anywhere until an admin adds a service. All upstream provider types stay (G4). Chat goes through the plugin's own HTTP client, which allows loopback, so local OpenAI-compatible servers (Ollama) work without `AllowedUntrustedInternalConnections`. Provider hosts are admin-chosen and need no independence allowlist entry (as ADR-149).
+
+## ADR-160: The workbench gives Agents its tools as a plugin MCP server at root `/mcp` (2026-12-21)
+- `/mcp` sits on the root router (like the webhooks, ADR-146). Core sets `Mattermost-Plugin-ID` on inter-plugin requests and strips any client value (server/channels/app/plugin_requests.go), so the handler returns 403 unless it is exactly `mattermost-ai`, and only then trusts `X-Mattermost-UserID`. Agents sends `Mattermost-User-Id` empty on these calls. A missing or blank user gives a tool error and touches no store. The 100x row h13-webhooks-outside-api-v1 is widened to allow `/mcp`.
+
+## ADR-161: First tools are read-only Tracker search and read, as the asking user (2026-12-21)
+- User's choice (G5). `search_issues` searches only the caller's teams (`GetTeamsForUser` + `requireTeamMember`), merged and capped at 20. `get_issue` looks only in the caller's teams; an issue in another team returns the same "issue not found" as a missing key. Descriptions are cut at 4,000 runes. The tools call no store write method.
+
+## ADR-162: Workbench tools register disabled; read tools auto-run in DMs (2026-12-21)
+- User's choice (G6, G7). The registration sends `"enabled":false` explicitly (omitting it means enabled in Agents) and per-tool `auto_run_in_dm`. An admin enables "Sticky Pigeon Workbench" in the Agents MCP settings and can change policies per tool. Privacy: only the configured provider receives the conversation plus tool results (key, title, status, project, link; get_issue adds assignee and description).
+
+## ADR-163: The MCP server adapts upstream pluginmcp into one file (2026-12-21)
+- New workbench dependency `github.com/modelcontextprotocol/go-sdk v1.8.0`. Upstream's Apache `external/pluginmcp` helper is adapted into `agents_mcp.go` rather than importing the fork module, which would pull its whole dependency graph into the workbench. Registration retries with backoff while Agents is absent; OnDeactivate unregisters.
+
+## ADR-164: Agents is proven by a CI smoke test with a fake provider (2026-12-21)
+- `agents-smoke.yml` runs our server with both plugins on an unlicensed server, a zero-dependency fake OpenAI-compatible server (streaming chat completions, tool call then echo), no secrets. It checks both plugins activate, the workbench MCP server is registered and enabled, user A's DM reply contains the seeded issue key, user B (another team) gets no issue data, and the tool result reached only the configured provider.
+
+## ADR-165: The Agents fork has no build-time dependency on Mattermost GitHub (2026-12-21)
+- Unlike Calls (ADR-143), the web build uses only the npm registry. The fork's own independence checker scans all Go and shipped web code; three reasoned allowlist entries (a comment example, a doc link, the optional FIPS build image reference). Its `build.yml` runs the checker, Go tests with a public pgvector Postgres, web tests and i18n check, builds the 5-platform tar and publishes a Release on `v*` tags. Integration tests that need Mattermost's enterprise Docker image are not run.
