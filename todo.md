@@ -196,7 +196,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H13 | Integrations | `[x]` | H13a Telegram + H13b GitHub on master; calendar sync backlog |
 | H14 | AI (Agents fork) | `[x]` | AI assistant; master after V100 |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
-| H15 | Time reports (ADR-051) | `[ ]` |  |
+| H15 | Time reports (ADR-051) | `[.]` | plan docs/plans/phase-3-h15-time.md; decisions A/B/A/A |
 | H16 | Test management | `[ ]` |  |
 | H17 | Controlled documents / QMS | `[ ]` |  |
 | H18 | Custom cards + processes | `[ ]` |  |
@@ -444,6 +444,22 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H14.6 | Map rows + README admin/privacy section | `[x]` | local gate green |
 | H14.R | Whole suites, push, draft PR, CI green | `[x]` | PR #14 CI green; master 6833a5a5 (fast-forward) |
 | H14.V100 | 100x H14 invariants | `[x]` | 100x 75/75; 10 h14 rows mutate-proven; 3 fork-only rows not checkable from this repo |
+
+### H15 Time reports (plan: docs/plans/phase-3-h15-time.md)
+
+| ID | Task | Status | Note |
+|---|---|---|---|
+| H15.1 | Migration 000013 + store/time.go + tests | `[.]` | dev A |
+| H15.2 | Migration pins 12→13 (first 5 files) | `[ ]` |  |
+| H15.3 | Migration pins 12→13 (other 5 files) | `[ ]` |  |
+| H15.4 | api_time.go: issue time, estimate, log entry (admin for others) | `[ ]` |  |
+| H15.5 | api_time.go: edit/delete entry, project report | `[ ]` |  |
+| H15.6 | types, client, time_units | `[.]` | dev B |
+| H15.7 | Issue panel Time section | `[ ]` |  |
+| H15.8 | Tracker Time view | `[ ]` |  |
+| H15.9 | Codebase map | `[ ]` |  |
+| H15.R | Whole suites, PR, CI, merge | `[ ]` |  |
+| H15.V100 | 100x H15 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
