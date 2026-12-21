@@ -1,8 +1,9 @@
 // Fake OpenAI-compatible LLM for the Agents smoke test. Zero dependencies.
 // Env: FAKE_LLM_PORT (default 18080), FAKE_LLM_QUERY (default SMOKE), FAKE_LLM_LOG (default out/fake_llm.jsonl).
 // POST /v1/chat/completions is always answered as an SSE stream:
-//   no tool message in the request yet -> a search_issues tool call;
-//   a tool message present            -> a plain reply that echoes the tool result text.
+//   no tool message yet and load_tool is offered -> a load_tool call for search_issues (Agents loads tools lazily);
+//   no tool message yet (no load_tool), or only load_tool results so far -> a search_issues tool call;
+//   any other tool result present (incl. a "not loaded" error) -> a plain reply that echoes the latest one.
 import {appendFileSync, mkdirSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {dirname, join} from 'node:path';
@@ -52,14 +53,20 @@ createServer((req, res) => {
         const msgs = Array.isArray(body.messages) ? body.messages : [];
         const toolMsgs = msgs.filter((m) => m.role === 'tool');
         res.writeHead(200, {'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive'});
-        if (toolMsgs.length === 0) {
-            send(res, {role: 'assistant', tool_calls: [{index: 0, id: 'call_1', type: 'function', function: {name: 'search_issues', arguments: JSON.stringify({query})}}]});
+        const loadIds = new Set(msgs.flatMap((m) => m.tool_calls ?? []).filter((c) => c.function?.name === 'load_tool').map((c) => c.id));
+        const results = toolMsgs.filter((m) => !loadIds.has(m.tool_call_id));
+        const call = (id, name, args) => {
+            send(res, {role: 'assistant', tool_calls: [{index: 0, id, type: 'function', function: {name, arguments: JSON.stringify(args)}}]});
             send(res, {}, 'tool_calls');
-        } else {
-            const result = toolMsgs.map((m) => text(m.content)).join('\n');
+        };
+        if (results.length > 0) {
             send(res, {role: 'assistant', content: 'SMOKE-REPLY: '});
-            send(res, {content: `Tool result: ${result}`});
+            send(res, {content: `Tool result: ${text(results[results.length - 1].content)}`});
             send(res, {}, 'stop');
+        } else if (toolMsgs.length === 0 && (body.tools ?? []).some((t) => t.function?.name === 'load_tool')) {
+            call('call_load', 'load_tool', {name: 'search_issues'});
+        } else {
+            call('call_1', 'search_issues', {query});
         }
         res.write('data: [DONE]\n\n');
         res.end();
