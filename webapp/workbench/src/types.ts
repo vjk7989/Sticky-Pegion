@@ -557,3 +557,36 @@ export type RoomMove = Omit<RoomInput, 'name'>;
 export type TelegramStatus = {enabled: boolean; connected: boolean};
 
 export type GithubStatus = {connected: boolean; repo: string; can_manage: boolean; last_error: string};
+
+export type TimeReport = {
+    id: string;
+    issue_id: string;
+    project_id: string;
+    user_id: string;
+    work_date: string;
+    minutes: number;
+    note: string;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type TimeReportView = TimeReport & {can_edit: boolean};
+
+export type IssueTime = {
+    estimate_minutes: number;
+    reported_minutes: number;
+    can_log_for_others: boolean;
+    reports: TimeReportView[];
+};
+
+export type ProjectTimeRow = TimeReport & {
+    issue_number: number;
+    issue_title: string;
+    issue_estimate_minutes: number;
+};
+
+export type ProjectTime = {
+    reports: ProjectTimeRow[];
+    truncated: boolean;
+};

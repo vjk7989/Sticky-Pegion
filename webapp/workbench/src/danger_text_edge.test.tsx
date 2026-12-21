@@ -318,8 +318,8 @@ describe('3b.8.8 the errorText uses', () => {
 
     test.each([
         ['doc_aside.tsx', 311],
-        ['issue_aside.tsx', 427],
-        ['issue_aside.tsx', 444],
+        ['issue_aside.tsx', 433],
+        ['issue_aside.tsx', 450],
         ['meta_manager.tsx', 51],
         ['event_dialog.tsx', 44],
         ['issue_list.tsx', 27],

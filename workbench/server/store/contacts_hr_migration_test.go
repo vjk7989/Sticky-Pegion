@@ -32,14 +32,14 @@ func TestContactsHRMigrationAppliesAndIsIdempotent(t *testing.T) {
 	}
 	var max int64
 	require.NoError(t, s.db.QueryRow(`SELECT max(version) FROM wb_schema_migrations`).Scan(&max))
-	assert.EqualValues(t, 12, max)
+	assert.EqualValues(t, 13, max)
 
 	// re-running is a no-op: same versions, no error, data kept
 	_, err := s.db.Exec(`INSERT INTO wb_contacts (id, team_id, kind, name, created_by, create_at, update_at) VALUES ($1,$2,'person','x',$3,1,1)`, model.NewId(), model.NewId(), model.NewId())
 	require.NoError(t, err)
 	require.NoError(t, s.Migrate(context.Background()))
 	require.NoError(t, s.Migrate(context.Background()))
-	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, versions(t, s))
+	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, versions(t, s))
 	var n int
 	require.NoError(t, s.db.QueryRow(`SELECT count(*) FROM wb_contacts`).Scan(&n))
 	assert.Equal(t, 1, n)

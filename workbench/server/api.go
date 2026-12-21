@@ -141,6 +141,11 @@ func newRouter(p *Plugin) *mux.Router {
 	to := p.withTimeOff
 	api.HandleFunc("/teams/{team_id}/time-off", route(map[string]http.HandlerFunc{http.MethodGet: to(p.handleListTimeOff), http.MethodPost: to(p.handleCreateTimeOff)}))
 	api.HandleFunc("/time-off/{time_off_id}", route(map[string]http.HandlerFunc{http.MethodPatch: to(p.handlePatchTimeOff), http.MethodDelete: to(p.handleDeleteTimeOff)}))
+	tm := func(h http.HandlerFunc) http.HandlerFunc { return p.withIssues(p.withTime(h)) }
+	api.HandleFunc("/issues/{issue_id}/time", route(map[string]http.HandlerFunc{http.MethodGet: tm(p.handleGetIssueTime), http.MethodPost: tm(p.handleCreateTimeReport)}))
+	api.HandleFunc("/issues/{issue_id}/estimate", route(map[string]http.HandlerFunc{http.MethodPut: tm(p.handleSetIssueEstimate)}))
+	api.HandleFunc("/time/{report_id}", route(map[string]http.HandlerFunc{http.MethodPatch: p.withTime(p.handlePatchTimeReport), http.MethodDelete: p.withTime(p.handleDeleteTimeReport)}))
+	api.HandleFunc("/projects/{project_id}/time", route(map[string]http.HandlerFunc{http.MethodGet: p.withTime(p.handleProjectTime)}))
 	fu := p.withFunnels
 	api.HandleFunc("/teams/{team_id}/funnels", route(map[string]http.HandlerFunc{http.MethodGet: fu(p.handleListFunnels), http.MethodPost: fu(p.handleCreateFunnel)}))
 	api.HandleFunc("/funnels/{funnel_id}", route(map[string]http.HandlerFunc{http.MethodPut: fu(p.handlePutFunnel), http.MethodDelete: fu(p.handleDeleteFunnel)}))

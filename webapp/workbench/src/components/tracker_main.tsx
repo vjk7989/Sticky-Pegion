@@ -12,6 +12,7 @@ import IssueList from './issue_list';
 import IssueSearch from './issue_search';
 import IssueTable from './issue_table';
 import ProjectNav from './project_nav';
+import TimeReport from './time_report';
 
 import {ApiError, getIssueByKey, listProjects} from '../client';
 import {applyFilters, hasFilters, parseFilters, writeFilters} from '../filters';
@@ -79,16 +80,16 @@ const styles = {
     primary: {marginTop: sp.space12, padding: `${sp.space8} 14px`, border: 'none', borderRadius: sp.radius4, background: sp.primary, color: sp.primaryText, cursor: 'pointer'},
 } satisfies Record<string, React.CSSProperties>;
 
-type View = 'list' | 'board' | 'table';
+type View = 'list' | 'board' | 'table' | 'time';
 
-const VIEW_NAMES: Record<View, string> = {list: 'List', board: 'Board', table: 'Table'};
+const VIEW_NAMES: Record<View, string> = {list: 'List', board: 'Board', table: 'Table', time: 'Time'};
 
 const viewKey = (projectId: string) => `wb.view.${projectId}`;
 
 function readView(projectId: string): View {
     try {
         const stored = localStorage.getItem(viewKey(projectId));
-        return stored === 'board' || stored === 'table' ? stored : 'list';
+        return stored === 'board' || stored === 'table' || stored === 'time' ? stored : 'list';
     } catch {
         return 'list';
     }
@@ -368,7 +369,7 @@ const TrackerMain = () => {
                             aria-label='View'
                             style={styles.views}
                         >
-                            {(['list', 'board', 'table'] as const).map((v) => (
+                            {(['list', 'board', 'table', 'time'] as const).map((v) => (
                                 <button
                                     type='button'
                                     key={v}
@@ -381,56 +382,65 @@ const TrackerMain = () => {
                             ))}
                         </div>
                         <GithubButton projectId={selected.id}/>
-                        <FilterBar
-                            filters={filters}
-                            onChange={changeFilters}
-                            statuses={statusesByProject[selected.id] ?? NO_STATUSES}
-                            assigneeIds={[...new Set(projectIssues.map((i) => i.assignee_id).filter(Boolean))].sort()}
-                            names={names}
-                            labels={sortedByName(labelsByTeam[teamId])}
-                            milestones={sortedByName(milestonesByProject[selected.id])}
-                            components={sortedByName(componentsByProject[selected.id])}
-                        />
-                        {noMatches && (
-                            <p style={styles.muted}>
-                                {'No issues match these filters '}
-                                <button
-                                    type='button'
-                                    style={styles.dismiss}
-                                    onClick={() => changeFilters({})}
-                                >
-                                    {'Clear filters'}
-                                </button>
-                            </p>
-                        )}
-                        {view === 'table' && (
-                            <IssueTable
+                        {view === 'time' ? (
+                            <TimeReport
                                 key={selected.id}
                                 project={selected}
-                                selectedIssueId={issueId}
-                                onSelectIssue={setIssueId}
-                                filters={filters}
-                                onDetail={onDetail}
-                                names={names}
                             />
-                        )}
-                        {view === 'board' && (
-                            <IssueBoard
-                                project={selected}
-                                selectedIssueId={issueId}
-                                onSelectIssue={setIssueId}
-                                filters={filters}
-                                onDetail={onDetail}
-                            />
-                        )}
-                        {view === 'list' && (
-                            <IssueList
-                                project={selected}
-                                selectedIssueId={issueId}
-                                onSelectIssue={setIssueId}
-                                filters={filters}
-                                onDetail={onDetail}
-                            />
+                        ) : (
+                            <>
+                                <FilterBar
+                                    filters={filters}
+                                    onChange={changeFilters}
+                                    statuses={statusesByProject[selected.id] ?? NO_STATUSES}
+                                    assigneeIds={[...new Set(projectIssues.map((i) => i.assignee_id).filter(Boolean))].sort()}
+                                    names={names}
+                                    labels={sortedByName(labelsByTeam[teamId])}
+                                    milestones={sortedByName(milestonesByProject[selected.id])}
+                                    components={sortedByName(componentsByProject[selected.id])}
+                                />
+                                {noMatches && (
+                                    <p style={styles.muted}>
+                                        {'No issues match these filters '}
+                                        <button
+                                            type='button'
+                                            style={styles.dismiss}
+                                            onClick={() => changeFilters({})}
+                                        >
+                                            {'Clear filters'}
+                                        </button>
+                                    </p>
+                                )}
+                                {view === 'table' && (
+                                    <IssueTable
+                                        key={selected.id}
+                                        project={selected}
+                                        selectedIssueId={issueId}
+                                        onSelectIssue={setIssueId}
+                                        filters={filters}
+                                        onDetail={onDetail}
+                                        names={names}
+                                    />
+                                )}
+                                {view === 'board' && (
+                                    <IssueBoard
+                                        project={selected}
+                                        selectedIssueId={issueId}
+                                        onSelectIssue={setIssueId}
+                                        filters={filters}
+                                        onDetail={onDetail}
+                                    />
+                                )}
+                                {view === 'list' && (
+                                    <IssueList
+                                        project={selected}
+                                        selectedIssueId={issueId}
+                                        onSelectIssue={setIssueId}
+                                        filters={filters}
+                                        onDetail={onDetail}
+                                    />
+                                )}
+                            </>
                         )}
                     </>
                 ) : !linkPending && (

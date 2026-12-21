@@ -71,6 +71,9 @@ type Plugin struct {
 	// timeOff serves the team's time-off entries.
 	timeOff timeOffStore
 
+	// time serves issue estimates and time reports.
+	time timeStore
+
 	// funnels serves the team's CRM funnels.
 	funnels funnelStore
 
@@ -156,6 +159,7 @@ func (p *Plugin) migrateDB() error {
 		return err
 	}
 	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive, p.departments, p.contacts, p.people, p.timeOff, p.funnels, p.leads, p.vacancies, p.applications, p.productCategories, p.products, p.rooms = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
+	p.time = st
 	p.github = st
 	p.blobs = pluginBlobs{p}
 	return nil

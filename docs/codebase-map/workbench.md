@@ -55,6 +55,7 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `github.go` | GitHub REST client (`ghClient`: `getRepo`, `createHook`, `deleteHook`, `createIssue`, `updateIssue`; `ghStatus` reads status and rate limit; errors never carry the token) |
 | `github_crypto.go` | AES-GCM seal and open for the GitHub token and webhook secret, bound to the project id and a purpose; the key is created once in plugin KV (`gh_enckey`) |
 | `api_github.go` | Per-project GitHub endpoints `GET/PUT/DELETE /projects/{id}/github`: status (any member), connect and disconnect (team admin only); connect checks the repo, creates the webhook, stores the sealed token; disconnect removes the webhook |
+| `api_time.go` | Time routes: `GET/POST /issues/{id}/time`, `PUT /issues/{id}/estimate`, `PATCH/DELETE /time/{id}`, `GET /projects/{id}/time?from=&to=`; member read, owner or team admin edits, admin can log for others |
 | `github_webhook.go` | `POST /webhooks/github/{project_id}` on the root router, checked by HMAC `X-Hub-Signature-256`; applies `issues` events (opened, edited, closed, reopened create or update an issue; deleted, transferred only unlink) |
 | `github_sync.go` | `ghPushAsync` (goroutine with recover, no retry) mirrors a created or edited issue (title, description, open or closed) to GitHub and links it on first touch; a failure sets the repo `last_error` |
 | `agents_mcp.go` | Plugin MCP server for the Agents plugin (`mattermost-ai`): `agentsMCP.ServeHTTP` answers 403 unless `Mattermost-Plugin-ID` is exactly `mattermost-ai`, then takes the user from `X-Mattermost-UserID` (`mcpUserID`, empty user is a tool error); stateless streamable HTTP with JSON responses. Registers with Agents through `PluginHTTP` (`/bridge/v1/mcp/register`, `enabled:false`, default policy `auto_run_in_dm` for both tools), retries with backoff, honours the reregister header, unregisters on stop |
@@ -70,6 +71,7 @@ Store (`workbench/server/store`):
 | `store.go`, `migrate.go` | Connection, error values (`ErrInvalid`, `ErrNotFound`, `ErrConflict`, `ErrRetry`), migration runner |
 | `projects.go`, `issues.go`, `meta.go`, `search.go` | Tracker (`wb_projects`, `wb_issues`, labels, milestones, components) |
 | `store/github.go` | GitHub connection and issue link rows: create, get, delete repo, `SetGithubRepoError`, link by issue or number |
+| `store/time.go` | Time reports and estimates: list per issue, add, patch, delete, `ListProjectTime` (date range, capped rows, `truncated`) |
 | `refs.go` | `wb_refs` (post, issue and doc sources → issues), `ParseIssueKeys`, backlinks |
 | `inbox.go` | `wb_inbox` (mention, reply, issue, doc and event items; `AddEventItems` keeps the activity kind in `snippet`, `ListInbox` joins the event title and start) |
 | `rrule.go` | RRULE subset (`ParseRRule`, `SeriesEnd`, `Expand`, `ValidEventTZ`), wall-clock stepping in the event zone |
@@ -84,6 +86,7 @@ Store (`workbench/server/store`):
 | `migrations/000010_inventory.up.sql` | `wb_product_categories`, `wb_products`, `wb_product_variants` (SKU unique per team when non-empty) |
 | `migrations/000011_rooms.up.sql` | `wb_rooms`: one row per office room (team, channel, x/y/w/h on the map) |
 | `migrations/000012_github.up.sql` | `wb_github_repos` (one per project: repo, sealed token and secret, hook id, `last_error`), `wb_github_issue_links` (issue to GitHub number, unique per project and number) |
+| `migrations/000013_time.up.sql` | `wb_time_reports` (issue, user, work date, minutes, note, `created_by`) and `wb_issues.estimate_minutes` |
 | `departments.go` | Department tree store: unique names, parent cycle and depth guard, head user; delete clears `wb_vacancies.department_id` |
 | `hr_profiles.go` | HR fields per user and team (not identity); full-replace put |
 | `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people and clears `wb_leads.customer_id`, person delete removes its `wb_applications` |
@@ -122,15 +125,18 @@ the websocket handlers, and reloads stores on reconnect.
 | `rooms_store.ts` | Office rooms state: stale-team guard, reloads on the `rooms_changed` websocket event |
 | `calls_presence.ts` | Room occupants read from the Calls plugin, and Join through `postMessage` |
 | `time_off_store.ts` | Time-off state for the loaded month range; `monthRange`, `inclusiveDays` |
+| `time_units.ts` | Time helpers: `hoursToMinutes`, `formatMinutes`, `todayLocal` |
 | `calendar_layout.ts`, `tz.ts` | Pure layout (week days, month grid, day segments, overlap columns, snap, month chips) and zone math on native `Intl` |
 | `event_form.ts` | Event dialog model: RRULE build/parse (ADR-038 subset), form state, validation, edit diff |
-| `components/tracker_main.tsx` + `issue_*`, `meta_*`, `project_nav`, `filter_bar` | Tracker UI |
+| `components/tracker_main.tsx` + `issue_*`, `meta_*`, `project_nav`, `filter_bar` | Tracker UI (board, table and Time views) |
 | `components/docs_main.tsx`, `docs_nav.tsx` | Documents product: navigator tree, search, starred, recent, restore |
 | `components/doc_editor.tsx`, `doc_link_picker.tsx` | TipTap editor, autosave on per-doc sessions, conflict banner, link picker |
 | `components/doc_aside.tsx` | Comments, History and Links tabs |
 | `components/inbox_main.tsx`, `backlinks.tsx` | Inbox and "Mentioned in" lists |
 | `components/telegram_dialog.tsx` | Inbox Telegram dialog: connect, status, disconnect (`client.ts` has the matching telegram calls) |
 | `components/github_dialog.tsx` | Tracker GitHub button and dialog (per project): admin connect form with repo and token, status link, error hints, disconnect (`client.ts` has the matching github calls) |
+| `components/issue_time.tsx` | Issue panel Time section: estimate, reported, remaining, add/edit/delete entries; admin can log for others |
+| `components/time_report.tsx` | Tracker "Time" view: per-project time report by date range and user |
 | `components/calendar_main.tsx` | Calendar product: toolbar, calendar list, day/week/month, `?event=&at=` deep link, event create/edit/delete wiring |
 | `components/drive_main.tsx`, `drive_move_dialog.tsx` | Drive product: breadcrumb, folder/file table, upload and drop, rename, inline delete confirm; move dialog |
 | `components/contacts_main.tsx` | Contacts product (`/contacts`): People, Contacts, Departments, Org chart and Time off tabs; loads people data |

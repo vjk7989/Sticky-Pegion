@@ -449,15 +449,15 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 
 | ID | Task | Status | Note |
 |---|---|---|---|
-| H15.1 | Migration 000013 + store/time.go + tests | `[.]` | dev A |
-| H15.2 | Migration pins 12→13 (first 5 files) | `[ ]` |  |
-| H15.3 | Migration pins 12→13 (other 5 files) | `[ ]` |  |
-| H15.4 | api_time.go: issue time, estimate, log entry (admin for others) | `[ ]` |  |
-| H15.5 | api_time.go: edit/delete entry, project report | `[ ]` |  |
-| H15.6 | types, client, time_units | `[.]` | dev B |
-| H15.7 | Issue panel Time section | `[ ]` |  |
-| H15.8 | Tracker Time view | `[ ]` |  |
-| H15.9 | Codebase map | `[ ]` |  |
+| H15.1 | Migration 000013 + store/time.go + tests | `[x]` | local gate green; full ./store in CI |
+| H15.2 | Migration pins 12→13 (first 5 files) | `[x]` | local gate green; full ./store in CI |
+| H15.3 | Migration pins 12→13 (other 5 files) | `[x]` | local gate green; full ./store in CI |
+| H15.4 | api_time.go: issue time, estimate, log entry (admin for others) | `[x]` | local gate green |
+| H15.5 | api_time.go: edit/delete entry, project report | `[x]` | local gate green |
+| H15.6 | types, client, time_units | `[x]` | local gate green |
+| H15.7 | Issue panel Time section | `[x]` | local gate green |
+| H15.8 | Tracker Time view | `[x]` | local gate green |
+| H15.9 | Codebase map | `[x]` | local gate green |
 | H15.R | Whole suites, PR, CI, merge | `[ ]` |  |
 | H15.V100 | 100x H15 invariants | `[ ]` |  |
 

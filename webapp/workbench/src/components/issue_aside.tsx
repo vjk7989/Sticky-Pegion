@@ -5,6 +5,7 @@ import React, {useEffect, useRef, useState} from 'react';
 
 import Backlinks from './backlinks';
 import {control} from './controls';
+import IssueTime from './issue_time';
 import {LabelPicker, MetaSelect} from './meta_pickers';
 
 import {ApiError, deleteIssue, getProject, patchIssue} from '../client';
@@ -408,6 +409,11 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
                 issueId={issue.id}
                 currentTeamId={currentTeamId}
                 teams={teams}
+            />
+            <IssueTime
+                issueId={issue.id}
+                teamId={currentTeamId}
+                currentUserId={currentUserId}
             />
             <div style={styles.muted}>{`Created ${relativeTime(issue.create_at)}`}</div>
             <div style={styles.muted}>{`Updated ${relativeTime(issue.update_at)}`}</div>

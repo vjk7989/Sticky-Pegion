@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, GithubStatus, TeamUser, Teamspace, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, GithubStatus, TeamUser, Teamspace, IssueTime, ProjectTime, TimeReportView, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -363,3 +363,15 @@ export const getGithubStatus = (projectId: string) => request<GithubStatus>('GET
 export const connectGithub = (projectId: string, repo: string, token: string) => request<GithubStatus>('PUT', () => `/projects/${pathSeg(projectId)}/github`, {repo, token});
 
 export const disconnectGithub = (projectId: string) => request<void>('DELETE', () => `/projects/${pathSeg(projectId)}/github`);
+
+export const getIssueTime = (issueId: string) => request<IssueTime>('GET', () => `/issues/${pathSeg(issueId)}/time`);
+
+export const setIssueEstimate = (issueId: string, minutes: number) => request<{estimate_minutes: number}>('PUT', () => `/issues/${pathSeg(issueId)}/estimate`, {minutes});
+
+export const addTimeReport = (issueId: string, input: {user_id?: string; work_date: string; minutes: number; note: string}) => request<TimeReportView>('POST', () => `/issues/${pathSeg(issueId)}/time`, input);
+
+export const patchTimeReport = (id: string, patch: {work_date?: string; minutes?: number; note?: string}) => request<TimeReportView>('PATCH', () => `/time/${pathSeg(id)}`, patch);
+
+export const deleteTimeReport = (id: string) => request<void>('DELETE', () => `/time/${pathSeg(id)}`);
+
+export const getProjectTime = (projectId: string, from: string, to: string) => request<ProjectTime>('GET', () => `/projects/${pathSeg(projectId)}/time${query({from, to})}`);
