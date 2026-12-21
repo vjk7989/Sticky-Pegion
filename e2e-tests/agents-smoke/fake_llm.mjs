@@ -1,9 +1,11 @@
 // Fake OpenAI-compatible LLM for the Agents smoke test. Zero dependencies.
 // Env: FAKE_LLM_PORT (default 18080), FAKE_LLM_QUERY (default SMOKE), FAKE_LLM_LOG (default out/fake_llm.jsonl).
 // POST /v1/chat/completions is always answered as an SSE stream:
-//   no tool message yet and load_tool is offered -> a load_tool call for search_issues (Agents loads tools lazily);
-//   no tool message yet (no load_tool), or only load_tool results so far -> a search_issues tool call;
-//   any other tool result present (incl. a "not loaded" error) -> a plain reply that echoes the latest one.
+//   no tool message yet and load_tool is offered -> load_tool {name:"search_issues"} (Agents loads tools lazily);
+//   load_tool result loaded:false with matches -> load_tool again with the first match ending in search_issues (namespaced name);
+//   load_tool result loaded:true -> a call to the result's (namespaced) tool name with the query;
+//   no tool message yet and no load_tool -> a plain search_issues call;
+//   any other tool result, 3 load_tool calls, or an unusable load result -> a plain reply echoing the latest tool result (no loops).
 import {appendFileSync, mkdirSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {dirname, join} from 'node:path';
@@ -59,11 +61,21 @@ createServer((req, res) => {
             send(res, {role: 'assistant', tool_calls: [{index: 0, id, type: 'function', function: {name, arguments: JSON.stringify(args)}}]});
             send(res, {}, 'tool_calls');
         };
-        if (results.length > 0) {
+        const loads = toolMsgs.filter((m) => loadIds.has(m.tool_call_id));
+        let loadRes = {};
+        try {
+            loadRes = JSON.parse(text(loads[loads.length - 1]?.content));
+        } catch {}
+        const next = loadRes.loaded === true ? {name: loadRes.name ?? 'search_issues'} : (loadRes.matches ?? []).find((x) => x.name?.endsWith('search_issues'));
+        if (results.length > 0 || loadIds.size >= 3 || (loads.length > 0 && !next)) {
             send(res, {role: 'assistant', content: 'SMOKE-REPLY: '});
-            send(res, {content: `Tool result: ${text(results[results.length - 1].content)}`});
+            send(res, {content: `Tool result: ${text(toolMsgs[toolMsgs.length - 1].content)}`});
             send(res, {}, 'stop');
-        } else if (toolMsgs.length === 0 && (body.tools ?? []).some((t) => t.function?.name === 'load_tool')) {
+        } else if (loads.length > 0 && loadRes.loaded === true) {
+            call('call_1', next.name, {query});
+        } else if (loads.length > 0) {
+            call(`call_load${loadIds.size + 1}`, 'load_tool', {name: next.name});
+        } else if ((body.tools ?? []).some((t) => t.function?.name === 'load_tool')) {
             call('call_load', 'load_tool', {name: 'search_issues'});
         } else {
             call('call_1', 'search_issues', {query});
