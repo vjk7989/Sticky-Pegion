@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/migrations/000015_doc_control.up.sql", "find": "PRIMARY KEY (release_id, user_id, role)", "replace": "PRIMARY KEY (release_id, user_id, role, signed_at)", "why": "a person can confirm twice"},
+{"file": "workbench/server/store/doc_control.go", "find": "if n == 0 {", "replace": "if n < 0 {", "why": "a second confirmation reports success"}
+]

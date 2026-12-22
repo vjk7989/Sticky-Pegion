@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_reject_needs_note.check.mjs
+# defect: workbench/server/store/doc_control.go:236 edit: a blank rejection is accepted
+# exit: 1
+# digest: 3fad31175701b9e5
+FAIL  h17-doc-control-reject-needs-note. a planted defect made the check fail at workbench/server/store/doc_control.go:236: edit: a blank rejection is accepted (exit 1)
+FAIL H17 reject needs note
+  - the store accepts a rejection without a note

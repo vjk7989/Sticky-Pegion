@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_readers_live_members.check.mjs
+# defect: workbench/server/api_doc_control.go:69 edit: bots are counted as missing readers
+# exit: 1
+# digest: 139c96eb571e735d
+FAIL  h17-doc-control-readers-live-members. a planted defect made the check fail at workbench/server/api_doc_control.go:69: edit: bots are counted as missing readers (exit 1)
+FAIL H17 readers live members
+  - deactivated users or bots are not left out

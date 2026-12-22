@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_delete_blocked.check.mjs
+# defect: workbench/server/store/docs.go:667 edit: a doc in review can be deleted
+# exit: 1
+# digest: 96f3ce4150fd3125
+FAIL  h17-doc-control-delete-blocked. a planted defect made the check fail at workbench/server/store/docs.go:667: edit: a doc in review can be deleted (exit 1)
+FAIL H17 delete blocked
+  - DeleteDoc does not refuse a controlled subtree after the soft delete

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_one_review_one_effective.check.mjs
+# defect: workbench/server/store/migrations/000015_doc_control.up.sql:4 edit: two effective releases are allowed by the database
+# exit: 1
+# digest: fdd40d7bf18681df
+FAIL  h17-doc-control-one-review-one-effective. a planted defect made the check fail at workbench/server/store/migrations/000015_doc_control.up.sql:4: edit: two effective releases are allowed by the database (exit 1)
+FAIL H17 one review one effective
+  - no unique index for one effective release per doc

@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/api_doc_control.go", "find": "Note     string `json:\"note\"`", "replace": "Note     string `json:\"note\"`\n\t\tReaderIDs []string `json:\"reader_ids\"`", "why": "sign accepts a reader list"},
+{"file": "workbench/server/api_doc_control.go", "find": "decodeBodyLimit(w, r, &body, true, maxDocControlBodyBytes) {\n\t\treturn\n\t}\n\t// The limits", "replace": "decodeBodyLimit(w, r, &body, false, maxDocControlBodyBytes) {\n\t\treturn\n\t}\n\t// The limits", "why": "submit ignores unknown fields"}
+]

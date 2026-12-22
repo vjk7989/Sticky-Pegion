@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/docs_notify.go", "find": "go func() {\n\t\tdefer p.recoverHook(\"notifyTeamToRead\")", "replace": "func() {\n\t\tdefer p.recoverHook(\"notifyTeamToRead\")", "why": "the approver waits for every member"},
+{"file": "workbench/server/api_doc_control.go", "find": "case release.Status == \"effective\" && body.Decision == \"approve\":", "replace": "case release.Status == \"effective\":", "why": "every reading confirmation asks the team again"}
+]

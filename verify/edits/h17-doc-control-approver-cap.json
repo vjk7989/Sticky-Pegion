@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/doc_control.go", "find": "maxDocApprovers   = 20", "replace": "maxDocApprovers   = 200", "why": "the store takes 200 approvers"},
+{"file": "workbench/server/api_doc_control.go", "find": "len(approvers) < 1 || len(approvers) > maxDocApprovers", "replace": "len(approvers) > maxDocApprovers", "why": "the handler takes no approvers"}
+]

@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/docs_notify.go", "find": "if id != actorID {", "replace": "if id != \"\" {", "why": "the actor is notified too"},
+{"file": "workbench/server/api_doc_control.go", "find": "p.notifyDocUsers(r.Context(), d.ID, d.TeamID, requestUser(r), \"Approval requested\", approvers)\n\twriteJSON(w, http.StatusCreated, release)", "replace": "writeJSON(w, http.StatusCreated, release)\n\tp.notifyDocUsers(r.Context(), d.ID, d.TeamID, requestUser(r), \"Approval requested\", approvers)", "why": "approvers are told after the response"}
+]

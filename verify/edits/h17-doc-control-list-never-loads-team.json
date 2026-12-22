@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/api_doc_control.go", "find": "writeJSON(w, http.StatusOK, map[string]any{\"releases\": releases,", "replace": "_ = p.eachTeamMemberPage(d.TeamID, func([]*model.User) {})\n\twriteJSON(w, http.StatusOK, map[string]any{\"releases\": releases,", "why": "the list route pages the team"},
+{"file": "webapp/workbench/src/components/doc_control.tsx", "find": "open && readersFor === shownId ? shownId : ''", "replace": "open ? shownId : ''", "why": "readers load whenever the bar is open"}
+]

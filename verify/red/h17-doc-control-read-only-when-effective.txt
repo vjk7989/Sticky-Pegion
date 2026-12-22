@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_read_only_when_effective.check.mjs
+# defect: workbench/server/store/doc_control.go:253 edit: a reading is accepted on any release
+# exit: 1
+# digest: 30543d6e227601cd
+FAIL  h17-doc-control-read-only-when-effective. a planted defect made the check fail at workbench/server/store/doc_control.go:253: edit: a reading is accepted on any release (exit 1)
+FAIL H17 read only when effective
+  - a reading is not tied to the effective status, read under the lock

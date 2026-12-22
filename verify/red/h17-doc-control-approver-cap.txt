@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_approver_cap.check.mjs
+# defect: workbench/server/store/doc_control.go:17 edit: the store takes 200 approvers
+# exit: 1
+# digest: c5917a3a61b7fd55
+FAIL  h17-doc-control-approver-cap. a planted defect made the check fail at workbench/server/store/doc_control.go:17: edit: the store takes 200 approvers (exit 1)
+FAIL H17 approver cap
+  - maxDocApprovers is not 20

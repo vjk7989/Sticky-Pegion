@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_team_member_only.check.mjs
+# defect: workbench/server/api_doc_control.go:54 edit: a release is read without a team check
+# exit: 1
+# digest: c89d8fef80d6f99b
+FAIL  h17-doc-control-team-member-only. a planted defect made the check fail at workbench/server/api_doc_control.go:54: edit: a release is read without a team check (exit 1)
+FAIL H17 team member only
+  - releaseAccess does not check the team before returning the release

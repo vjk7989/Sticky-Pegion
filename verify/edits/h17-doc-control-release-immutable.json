@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/doc_control.go", "find": "SET status = 'superseded' WHERE", "replace": "SET status = 'superseded', title = '' WHERE", "why": "superseding rewrites the frozen title"},
+{"file": "webapp/workbench/src/components/doc_control.tsx", "find": "editable: false,", "replace": "editable: true,", "why": "the frozen text can be typed into"}
+]

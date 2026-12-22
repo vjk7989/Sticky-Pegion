@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_team_notice_paged_in_background.check.mjs
+# defect: workbench/server/docs_notify.go:167 edit: the approver waits for every member
+# exit: 1
+# digest: 2e04ff552f6ff77e
+FAIL  h17-doc-control-team-notice-paged-in-background. a planted defect made the check fail at workbench/server/docs_notify.go:167: edit: the approver waits for every member (exit 1)
+FAIL H17 team notice paged in background
+  - the team notice does not run in its own goroutine and context

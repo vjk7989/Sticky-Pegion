@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_retire_admin_only.check.mjs
+# defect: workbench/server/api_doc_control.go:263 edit: the submitter can retire
+# exit: 1
+# digest: 4f995156910c0a33
+FAIL  h17-doc-control-retire-admin-only. a planted defect made the check fail at workbench/server/api_doc_control.go:263: edit: the submitter can retire (exit 1)
+FAIL H17 retire admin only
+  - the close rights are not checked before the close

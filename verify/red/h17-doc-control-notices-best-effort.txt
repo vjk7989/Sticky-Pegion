@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_notices_best_effort.check.mjs
+# defect: workbench/server/docs_notify.go:128 edit: the actor is notified too
+# exit: 1
+# digest: 06efe1b7f0d538a5
+FAIL  h17-doc-control-notices-best-effort. a planted defect made the check fail at workbench/server/docs_notify.go:128: edit: the actor is notified too (exit 1)
+FAIL H17 notices best effort
+  - notifyDocUsers does not recover, skip the actor and only log a failure

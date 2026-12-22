@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/docs.go", "find": "DeleteAt    int64   `json:\"delete_at\"`\n}\n\n// Doc is", "replace": "DeleteAt    int64   `json:\"delete_at\"`\n\tControlled  bool    `json:\"controlled\"`\n}\n\n// Doc is", "why": "DocMeta gains a controlled flag"},
+{"file": "workbench/server/store/migrations/000015_doc_control.up.sql", "find": "CREATE INDEX wb_doc_releases_doc ON", "replace": "ALTER TABLE wb_docs ADD COLUMN controlled BOOLEAN;\nCREATE INDEX wb_doc_releases_doc ON", "why": "the migration adds a column to wb_docs"}
+]

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_strict_bodies.check.mjs
+# defect: workbench/server/api_doc_control.go:231 edit: sign accepts a reader list
+# exit: 1
+# digest: b73cee7abeb0d759
+FAIL  h17-doc-control-strict-bodies. a planted defect made the check fail at workbench/server/api_doc_control.go:231: edit: sign accepts a reader list (exit 1)
+FAIL H17 strict bodies
+  - handleSignDocRelease: body fields are decision,note,reader_ids, not decision,note

@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/api_doc_control.go", "find": "case \"effective\":\n\t\tif !p.isTeamAdmin(", "replace": "case \"effective\":\n\t\tif userID != d.Release.SubmittedBy && !p.isTeamAdmin(", "why": "the submitter can retire"},
+{"file": "workbench/server/store/doc_control.go", "find": "if r.Status != expected || closed == \"\" {", "replace": "if closed == \"\" {", "why": "a withdraw can retire a release that just became effective"}
+]

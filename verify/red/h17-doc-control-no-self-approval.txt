@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_no_self_approval.check.mjs
+# defect: workbench/server/store/doc_control.go:118 edit: the submitter may approve
+# exit: 1
+# digest: 05455c08d475d589
+FAIL  h17-doc-control-no-self-approval. a planted defect made the check fail at workbench/server/store/doc_control.go:118: edit: the submitter may approve (exit 1)
+FAIL H17 no self approval
+  - the store does not refuse the submitter as approver
+  - the submitter check is weakened

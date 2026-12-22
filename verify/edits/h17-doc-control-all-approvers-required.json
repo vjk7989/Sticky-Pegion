@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/doc_control.go", "find": "case r.Approved+1 == r.Approvers:", "replace": "case r.Approved >= 0:", "why": "the first approval makes the release effective"},
+{"file": "workbench/server/store/doc_control.go", "find": "s.role = 'approver' AND s.state = 'approved'),", "replace": "s.role = 'approver' AND s.state <> 'rejected'),", "why": "pending approvals count as approved"}
+]

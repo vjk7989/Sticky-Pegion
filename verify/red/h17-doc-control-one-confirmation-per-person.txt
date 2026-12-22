@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_one_confirmation_per_person.check.mjs
+# defect: workbench/server/store/migrations/000015_doc_control.up.sql:6 edit: a person can confirm twice
+# exit: 1
+# digest: 4f6e700c3bb634b7
+FAIL  h17-doc-control-one-confirmation-per-person. a planted defect made the check fail at workbench/server/store/migrations/000015_doc_control.up.sql:6: edit: a person can confirm twice (exit 1)
+FAIL H17 one confirmation per person
+  - wb_doc_signoffs has no one-row-per-person key

@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/doc_control.go", "find": "signed_at = $5 WHERE release_id = $1 AND user_id = $2 AND role = 'approver'", "replace": "signed_at = $5 WHERE release_id = $1 AND role = 'approver' AND $2 <> ''", "why": "one click signs for every approver"},
+{"file": "workbench/server/api_doc_control.go", "find": "d.Release.ID, requestUser(r), body.Decision", "replace": "d.Release.ID, r.URL.Query().Get(\"as\"), body.Decision", "why": "the signer is taken from the request"}
+]

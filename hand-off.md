@@ -1,7 +1,12 @@
 # hand-off
-_Last updated: 2026-12-22, Phase 3 H16 Test management closed (on master c4b16c49). Read this, then `todo.md`, then the ADRs (latest is ADR-179)._
+_Last updated: 2026-12-23, Phase 3 H17 Controlled documents closed (PR #18). Read this, then `todo.md`, then the ADRs (latest is ADR-186)._
 
 ## State
+- **Phase 3 H17 Controlled documents closed** (2026-12-23). Plan: `docs/plans/phase-3-h17-qms.md`. ADRs 180-186. Branch `ci/h17-doc-control`, PR #18 (CI ran at 3683c042; the later commit is docs and 100x rows only). 100x holds 125/125.
+  - Submit for approval freezes a copy (`wb_doc_releases`, migration 000015); all approvers must approve; it then becomes effective and the whole team is asked to confirm reading. Server: `store/doc_control.go`, `api_doc_control.go`, notices in `docs_notify.go`. Web: `components/doc_control.tsx` (bar above the editor), `doc_release_form.tsx`.
+  - Team members come from `GetUsersInTeam`, paged by 200 on the raw page size. Never `GetUsers` with `InTeamId`: it ignores the team.
+  - Not checked in a browser: the bar on a short window with Details or the submit form open (the editor may collapse).
+  - `go test -race` does not start on this machine (0xc0000139); CI's `go` job runs it.
 - **Phase 3 H16 Test management closed** (2026-12-22). Plan: `docs/plans/phase-3-h16-tests.md`. ADRs 173-179. Branch `ci/h16-tests`, on master c4b16c49 (PR #17 CI green at 447f7589; the later commits are docs and 100x rows only). 100x holds 103/103.
   - Tracker "Tests" view (5th view, not a product): `components/qa_view.tsx`, `qa_cases.tsx`, `qa_runs.tsx`. Server: migration 000014, `store/qa_cases.go`, `store/qa_runs.go`, `api_qa_cases.go`, `api_qa_runs.go`.
   - A run snapshots 1..1000 cases, so deleting a case keeps its results. A result links to one issue in the same project; "Create issue" uses the existing issue route.
@@ -89,6 +94,7 @@ _Last updated: 2026-12-22, Phase 3 H16 Test management closed (on master c4b16c4
 - **Windows-only test failures (predate this work):** check_icu.test.js EACCES; mmctl `TestComplianceExportDownloadCmdF/download_job_with_error` (file lock); `TestUpdateAssetsSubpath/no_client_dir` (local `server/client` symlink).
 - **Mobile push:** deferred from v1. Remind the user at mobile ML1 or before v1.
 - **Branding tests stale since Stage 1 (fail on master too):** 4 RealRepo tests in `branding/tests/test_rebrand_text*.py` expect the old push strings (`admin.email.agreeHPNS`, `push-test.mattermost.com` example). Update their base to the Stage 1 text.
+- **Unstable test:** `TestRevokeScopedSessionsForPlugin/all_scoped_sessions` (`server/channels/app/session_scope_test.go:761`, "could not get token") failed once in Fork verify's baseline half on 2026-12-22 at master 93b0dffe, which had passed the same suite earlier that day. Cause not investigated.
 - **en.json push wording (P4.6.x):** `server/i18n/en.json:16514` tells admins to use push.mattermost.com; `:16559,16564` call push-test.mattermost.com "the Sticky Pigeon test push proxy" (wrong fact).
 - **P4.6.2 / P4.6.3:** offline smoke test; desktop and mobile independence gates (both repos fail the gate today).
 - **drive_store stale error:** `drive_store` keeps an old error after a successful reload (the H8 stores were fixed to clear it; Drive predates H8).
@@ -97,7 +103,7 @@ _Last updated: 2026-12-22, Phase 3 H16 Test management closed (on master c4b16c4
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. H17 Controlled documents (QMS): plan in `docs/plans/phase-3-h17-qms.md`. User answers 2026-12-22: all chosen approvers must approve (no self-approval), one-click signing, effective right after the last approval, everyone in the team confirms reading. Then H18 Custom cards, H19 Surveys + recorder.
+1. H18 Custom cards: plan in `docs/plans/phase-3-h18-cards.md`, branch `ci/h18-cards` from master. User answers 2026-12-23: own Cards product (twelfth), stages plus an inbox notice to the people named on a card, any team member defines types, removed fields are hidden and kept. Then H19 Surveys + recorder.
 2. LangBot: not adopted at H14 (ADR-157); the workbench MCP server is standard MCP, so LangBot could use it later (backlog).
 3. Disk: D:\$WINDOWS.~TMP (6.6 GB) needs admin: the user runs Disk Cleanup → Clean up system files. The Enzi leftover-folder cleanup was stopped partway twice; resume only if the user asks.
 4. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.

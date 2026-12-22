@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/doc_control.go", "find": "SELECT MAX(number) + 1 FROM", "replace": "SELECT COUNT(*) FROM", "why": "rejected releases use up numbers"},
+{"file": "workbench/server/store/doc_control.go", "find": "SET status = 'rejected', closed_by", "replace": "SET status = 'rejected', number = 1, closed_by", "why": "a rejected release takes a number"}
+]

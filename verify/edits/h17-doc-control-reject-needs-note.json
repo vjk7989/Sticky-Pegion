@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/doc_control.go", "find": "if decision == \"reject\" && note == \"\" {", "replace": "if decision == \"reject\" && false {", "why": "a blank rejection is accepted"},
+{"file": "webapp/workbench/src/components/doc_control.tsx", "find": "!text || !note.trim()", "replace": "!text", "why": "the button works without a reason"}
+]

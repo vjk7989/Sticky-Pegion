@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_no_new_errortext.check.mjs
+# defect: webapp/workbench/src/components/doc_control.tsx:254 edit: the bar paints its own error text
+# exit: 1
+# digest: 7f8464beb77452df
+FAIL  h17-doc-control-no-new-errortext. a planted defect made the check fail at webapp/workbench/src/components/doc_control.tsx:254: edit: the bar paints its own error text (exit 1)
+FAIL H17 no new errortext
+  - doc_control.tsx: uses errorText
+  - doc_control.tsx: errors are not shown by ErrorBanner
+  - 27 sp.errorText uses, not 26

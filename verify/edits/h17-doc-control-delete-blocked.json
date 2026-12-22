@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/docs.go", "find": "status IN ('review','effective'))`, arr)", "replace": "status IN ('effective'))`, arr)", "why": "a doc in review can be deleted"},
+{"file": "workbench/server/store/docs.go", "find": "if controlled {", "replace": "if controlled && len(ids) == 1 {", "why": "a parent of a controlled doc can be deleted"}
+]

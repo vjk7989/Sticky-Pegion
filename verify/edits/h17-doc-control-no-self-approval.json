@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/doc_control.go", "find": "!model.IsValidId(id) || id == in.UserID", "replace": "!model.IsValidId(id)", "why": "the submitter may approve"},
+{"file": "webapp/workbench/src/components/doc_release_form.tsx", "find": "u.id !== userId && (", "replace": "(", "why": "the form offers yourself"}
+]

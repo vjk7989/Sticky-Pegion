@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_submit_version_checked.check.mjs
+# defect: workbench/server/store/doc_control.go:134 edit: a stale version is accepted
+# exit: 1
+# digest: a4f499d9cced546c
+FAIL  h17-doc-control-submit-version-checked. a planted defect made the check fail at workbench/server/store/doc_control.go:134: edit: a stale version is accepted (exit 1)
+FAIL H17 submit version checked
+  - SubmitDocRelease does not lock the doc and compare the version before it copies

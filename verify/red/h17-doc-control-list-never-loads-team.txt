@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_list_never_loads_team.check.mjs
+# defect: workbench/server/api_doc_control.go:110 edit: the list route pages the team
+# exit: 1
+# digest: 42c2d99100ea8dd3
+FAIL  h17-doc-control-list-never-loads-team. a planted defect made the check fail at workbench/server/api_doc_control.go:110: edit: the list route pages the team (exit 1)
+FAIL H17 list never loads team
+  - handleListDocReleases loads the team
+  - eachTeamMemberPage has another caller

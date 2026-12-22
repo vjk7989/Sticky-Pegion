@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/doc_control.go", "find": "if r.Status != wanted {", "replace": "if r.Status != wanted && decision != \"read\" {", "why": "a reading is accepted on any release"},
+{"file": "webapp/workbench/src/components/doc_control.tsx", "find": "{shown.my_action === 'read' && button(", "replace": "{shown.status !== 'review' && button(", "why": "the reading button shows on old versions"}
+]

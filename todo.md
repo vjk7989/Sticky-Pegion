@@ -498,7 +498,7 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H17.T2 | Edge tests: API | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
 | H17.T3 | Edge tests: web | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
 | H17.R | Whole suites, PR, CI, merge | `[.]` | pushed; CI running |
-| H17.V100 | 100x H17 invariants | `[ ]` |  |
+| H17.V100 | 100x H17 invariants | `[x]` | 125/125 |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

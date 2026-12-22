@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/api_doc_control.go", "find": "return u.DeleteAt != 0 || u.IsBot }", "replace": "return u.DeleteAt != 0 }", "why": "bots are counted as missing readers"},
+{"file": "workbench/server/api_doc_control.go", "find": "raw := len(users)\n\t\tfn(slices.DeleteFunc(users, func(u *model.User) bool { return u.DeleteAt != 0 || u.IsBot }))", "replace": "fn(slices.DeleteFunc(users, func(u *model.User) bool { return u.DeleteAt != 0 || u.IsBot }))\n\t\traw := len(users)", "why": "a bot on a full page ends paging early"}
+]

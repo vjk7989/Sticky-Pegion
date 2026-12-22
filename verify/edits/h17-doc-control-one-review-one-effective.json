@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/migrations/000015_doc_control.up.sql", "find": "CREATE UNIQUE INDEX wb_doc_releases_one_effective", "replace": "CREATE INDEX wb_doc_releases_one_effective", "why": "two effective releases are allowed by the database"},
+{"file": "workbench/server/store/doc_control.go", "find": "getDoc(ctx, tx, docID, true)", "replace": "getDoc(ctx, tx, docID, false)", "why": "signs of one doc run at the same time"}
+]

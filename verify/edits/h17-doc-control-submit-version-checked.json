@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/doc_control.go", "find": "if in.Version != d.Version {", "replace": "if in.Version > d.Version {", "why": "a stale version is accepted"},
+{"file": "workbench/server/store/doc_control.go", "find": "getDoc(ctx, tx, in.DocID, true)", "replace": "getDoc(ctx, tx, in.DocID, false)", "why": "submit does not lock the doc row"}
+]

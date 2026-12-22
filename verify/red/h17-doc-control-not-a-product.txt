@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_not_a_product.check.mjs
+# defect: webapp/workbench/src/components/docs_main.tsx:172 edit: the bar is no longer in Documents
+# exit: 1
+# digest: 08006560d5ac7b60
+FAIL  h17-doc-control-not-a-product. a planted defect made the check fail at webapp/workbench/src/components/docs_main.tsx:172: edit: the bar is no longer in Documents (exit 1)
+FAIL H17 not a product
+  - docs_main.tsx: the bar is not above the editor, keyed by doc

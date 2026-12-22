@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_numbers_without_gaps.check.mjs
+# defect: workbench/server/store/doc_control.go:294 edit: rejected releases use up numbers
+# exit: 1
+# digest: 433374b3a5d1c432
+FAIL  h17-doc-control-numbers-without-gaps. a planted defect made the check fail at workbench/server/store/doc_control.go:294: edit: rejected releases use up numbers (exit 1)
+FAIL H17 numbers without gaps
+  - the number is not highest plus one at the effective update

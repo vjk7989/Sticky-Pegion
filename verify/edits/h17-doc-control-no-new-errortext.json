@@ -1,0 +1,4 @@
+[
+{"file": "webapp/workbench/src/components/doc_control.tsx", "find": "<ErrorBanner message={error}/>", "replace": "<div style={{color: sp.errorText}}>{error}</div>", "why": "the bar paints its own error text"},
+{"file": "webapp/workbench/src/components/doc_release_form.tsx", "find": "<ErrorBanner message={error}/>", "replace": "<div role='alert'>{error}</div>", "why": "the form drops ErrorBanner"}
+]

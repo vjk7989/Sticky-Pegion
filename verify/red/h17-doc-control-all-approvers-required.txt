@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_all_approvers_required.check.mjs
+# defect: workbench/server/store/doc_control.go:288 edit: the first approval makes the release effective
+# exit: 1
+# digest: 1c1591530fc4e04f
+FAIL  h17-doc-control-all-approvers-required. a planted defect made the check fail at workbench/server/store/doc_control.go:288: edit: the first approval makes the release effective (exit 1)
+FAIL H17 all approvers required
+  - sign does not reject on one rejection, else wait for the last approval

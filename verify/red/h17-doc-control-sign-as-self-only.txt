@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_sign_as_self_only.check.mjs
+# defect: workbench/server/store/doc_control.go:279 edit: one click signs for every approver
+# exit: 1
+# digest: ffeae2660f10170f
+FAIL  h17-doc-control-sign-as-self-only. a planted defect made the check fail at workbench/server/store/doc_control.go:279: edit: one click signs for every approver (exit 1)
+FAIL H17 sign as self only
+  - the sign-off update is not limited to the signer

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_release_immutable.check.mjs
+# defect: workbench/server/store/doc_control.go:290 edit: superseding rewrites the frozen title
+# exit: 1
+# digest: 95f1fedf9eda3f00
+FAIL  h17-doc-control-release-immutable. a planted defect made the check fail at workbench/server/store/doc_control.go:290: edit: superseding rewrites the frozen title (exit 1)
+FAIL H17 release immutable
+  - an update writes title of a release

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h17_doc_control_doc_json_unchanged.check.mjs
+# defect: workbench/server/store/docs.go:62 edit: DocMeta gains a controlled flag
+# exit: 1
+# digest: bce2e93758c21473
+FAIL  h17-doc-control-doc-json-unchanged. a planted defect made the check fail at workbench/server/store/docs.go:62: edit: DocMeta gains a controlled flag (exit 1)
+FAIL H17 doc json unchanged
+  - store.DocMeta carries a control field
