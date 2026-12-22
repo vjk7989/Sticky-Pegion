@@ -199,7 +199,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H15 | Time reports (ADR-051) | `[x]` | closed 2026-12-22; ADRs 166-172 |
 | H16 | Test management | `[x]` | closed |
 | H17 | Controlled documents (QMS) | `[.]` | .1-.11, T1-T3 done; H17.R CI |
-| H18 | Custom cards + processes | `[ ]` |  |
+| H18 | Custom cards | `[.]` | wave 1: H18.1, H18.8 in dev |
 | H19 | Surveys/polls + screen recorder (recorder with H12) | `[ ]` |  |
 | H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
 | H3.2 | inbox/activity store | `[x]` |  |
@@ -499,6 +499,32 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H17.T3 | Edge tests: web | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
 | H17.R | Whole suites, PR, CI, merge | `[.]` | pushed; CI running |
 | H17.V100 | 100x H17 invariants | `[x]` | 125/125 |
+
+### H18 Custom cards (plan: docs/plans/phase-3-h18-cards.md)
+
+| ID | Task | Status | Note |
+| --- | --- | --- | --- |
+| H18.1 | Migration 000016 + store/card_types.go | `[.]` | dev |
+| H18.2 | store/cards.go | `[ ]` |  |
+| H18.3 | Migration pins 15→16 (first 5 files) | `[ ]` |  |
+| H18.4 | Migration pins 15→16 (other 5 files) | `[ ]` |  |
+| H18.5 | Inbox kind `card` (server) | `[ ]` |  |
+| H18.6 | api_cards.go: 9 routes, wiring | `[ ]` |  |
+| H18.7 | Stage notices (card_notify.go) | `[ ]` |  |
+| H18.8 | types, client (9 calls) | `[.]` | dev |
+| H18.9 | card_fields.ts helpers | `[ ]` |  |
+| H18.10 | card_type_form.tsx | `[ ]` |  |
+| H18.11 | Inbox kind `card` (web) | `[ ]` |  |
+| H18.12 | card_table.tsx, card_board.tsx | `[ ]` |  |
+| H18.13 | cards_main.tsx, card_link.ts | `[ ]` |  |
+| H18.14 | Product 12: index.tsx + count pins | `[ ]` |  |
+| H18.15 | Last count pin + codebase map | `[ ]` |  |
+| H18.T1 | Edge tests: store | `[ ]` |  |
+| H18.T2 | Edge tests: API, notices | `[ ]` |  |
+| H18.T3 | Edge tests: web parts | `[ ]` |  |
+| H18.T4 | Edge tests: Cards screen, inbox, index | `[ ]` |  |
+| H18.R | Whole suites, PR, CI, merge | `[ ]` |  |
+| H18.V100 | 100x H18 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
