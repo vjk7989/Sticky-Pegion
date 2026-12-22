@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_team_member_only.check.mjs
+# defect: workbench/server/api_qa_cases.go:139 edit: suite delete skips access
+# exit: 1
+# digest: 700a819c9cbb5003
+FAIL  h16-qa-team-member-only. a planted defect made the check fail at workbench/server/api_qa_cases.go:139: edit: suite delete skips access (exit 1)
+FAIL H16 test endpoints are for team members only
+  - handleDeleteTestSuite does not start with its team-access check

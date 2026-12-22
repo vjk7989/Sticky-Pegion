@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/qa_runs.go", "find": "\"untested\", \"passed\", \"failed\", \"blocked\"}", "replace": "\"untested\", \"passed\", \"failed\", \"blocked\", \"skipped\"}", "why": "store accepts a fifth status"},
+{"file": "workbench/server/store/migrations/000014_qa.up.sql", "find": "'failed','blocked'))", "replace": "'failed','blocked','skipped'))", "why": "column accepts a fifth status"}
+]

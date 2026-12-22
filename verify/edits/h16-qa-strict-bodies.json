@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/api_qa_cases.go", "find": "var body struct {\n\t\tTitle string `json:\"title\"`\n\t\tSteps string `json:\"steps\"`\n\t}\n\tif !decodeBody(w, r, &body, true) {", "replace": "var body struct {\n\t\tTitle string `json:\"title\"`\n\t\tSteps string `json:\"steps\"`\n\t}\n\tif !decodeBody(w, r, &body, false) {", "why": "case create accepts unknown fields"},
+{"file": "workbench/server/api_qa_runs.go", "find": "IssueNumber *int64  `json:\"issue_number\"`\n\t}\n\tif !decodeBody(w, r, &body, true) {", "replace": "IssueNumber *int64  `json:\"issue_number\"`\n\t}\n\tif !decodeBody(w, r, &body, false) {", "why": "result patch accepts unknown fields"}
+]

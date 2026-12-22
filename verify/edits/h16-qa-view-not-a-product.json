@@ -1,0 +1,4 @@
+[
+{"file": "webapp/workbench/src/components/tracker_main.tsx", "find": "stored === 'time' || stored === 'tests' ? stored", "replace": "stored === 'time' ? stored", "why": "the tests view is not remembered"},
+{"file": "webapp/workbench/src/components/tracker_main.tsx", "find": "{view === 'tests' && (", "replace": "{view === 'never' && (", "why": "the tests view is not rendered"}
+]

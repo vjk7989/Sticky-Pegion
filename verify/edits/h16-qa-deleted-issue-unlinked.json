@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/qa_runs.go", "find": "ON i.id = r.issue_id AND i.delete_at = 0", "replace": "ON i.id = r.issue_id", "why": "deleted issue shown as linked"},
+{"file": "workbench/server/store/qa_runs.go", "find": "COALESCE(i.id, ''), COALESCE(i.number, 0)", "replace": "COALESCE(r.issue_id, ''), COALESCE(i.number, 0)", "why": "raw id leaks for a deleted issue"}
+]

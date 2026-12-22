@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_issue_link_same_project.check.mjs
+# defect: workbench/server/store/qa_runs.go:260 edit: link reaches another project
+# exit: 1
+# digest: fff1f4f5d9329f1c
+FAIL  h16-qa-issue-link-same-project. a planted defect made the check fail at workbench/server/store/qa_runs.go:260: edit: link reaches another project (exit 1)
+FAIL H16 issue links stay in the project
+  - PatchTestResult: the issue is not looked up within the result project

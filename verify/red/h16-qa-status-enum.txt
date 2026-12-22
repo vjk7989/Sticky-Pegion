@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_status_enum.check.mjs
+# defect: workbench/server/store/qa_runs.go:238 edit: store accepts a fifth status
+# exit: 1
+# digest: c06286694a44f4c7
+FAIL  h16-qa-status-enum. a planted defect made the check fail at workbench/server/store/qa_runs.go:238: edit: store accepts a fifth status (exit 1)
+FAIL H16 result status is an enum of four
+  - PatchTestResult: status is not limited to the four

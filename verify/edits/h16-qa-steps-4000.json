@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/qa_cases.go", "find": "maxTestCaseSteps = 4000", "replace": "maxTestCaseSteps = 40000", "why": "store cap raised"},
+{"file": "workbench/server/store/migrations/000014_qa.up.sql", "find": " CHECK (char_length(steps) <= 4000)", "replace": "", "why": "column check dropped"}
+]

@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_no_new_errortext.check.mjs
+# defect: webapp/workbench/src/components/qa_runs.tsx:315 edit: errors shown as errorText
+# exit: 1
+# digest: 6051b216b1ba9bbc
+FAIL  h16-qa-no-new-errortext. a planted defect made the check fail at webapp/workbench/src/components/qa_runs.tsx:315: edit: errors shown as errorText (exit 1)
+FAIL H16 adds no errorText use
+  - qa_runs.tsx: uses errorText
+  - qa_runs.tsx: errors are not shown by ErrorBanner
+  - 27 sp.errorText uses, not 26

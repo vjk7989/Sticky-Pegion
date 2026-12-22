@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/migrations/000014_qa.up.sql", "find": "REFERENCES wb_test_cases(id) ON DELETE SET NULL", "replace": "REFERENCES wb_test_cases(id) ON DELETE CASCADE", "why": "deleting a case deletes its results"},
+{"file": "workbench/server/store/qa_runs.go", "find": "COALESCE(r.case_id, ''), r.suite_name, r.case_title, r.steps,", "replace": "COALESCE(r.case_id, ''), r.suite_name, r.case_title, (SELECT steps FROM wb_test_cases WHERE id = r.case_id),", "why": "steps read live from the case"}
+]

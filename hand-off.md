@@ -1,7 +1,11 @@
 # hand-off
-_Last updated: 2026-12-22, Phase 3 H15 Time reports closed (on master af2410fd). Read this, then `todo.md`, then the ADRs (latest is ADR-172)._
+_Last updated: 2026-12-22, Phase 3 H16 Test management closed (on master c4b16c49). Read this, then `todo.md`, then the ADRs (latest is ADR-179)._
 
 ## State
+- **Phase 3 H16 Test management closed** (2026-12-22). Plan: `docs/plans/phase-3-h16-tests.md`. ADRs 173-179. Branch `ci/h16-tests`, on master c4b16c49 (PR #17 CI green at 447f7589; the later commits are docs and 100x rows only). 100x holds 103/103.
+  - Tracker "Tests" view (5th view, not a product): `components/qa_view.tsx`, `qa_cases.tsx`, `qa_runs.tsx`. Server: migration 000014, `store/qa_cases.go`, `store/qa_runs.go`, `api_qa_cases.go`, `api_qa_runs.go`.
+  - A run snapshots 1..1000 cases, so deleting a case keeps its results. A result links to one issue in the same project; "Create issue" uses the existing issue route.
+  - 100x gotcha: the checks pin exact source text. A new Tracker view breaks `h15-time-view-not-a-product` and `h16-qa-view-not-a-product`; a new `sp.errorText` use breaks `h16-qa-no-new-errortext`. Update the pinned text, then mutate and sync.
 - **Phase 3 H15 Time reports closed** (2026-12-22). Plan: `docs/plans/phase-3-h15-time.md`. ADRs 166-172. Branch `ci/h15-time`, on master af2410fd (PR #15 CI green). 100x holds 88/88.
   - Migration 000013: `wb_issues.estimate_minutes` (not in `store.Issue`/issue JSON, does not bump `update_at`) and `wb_time_reports` (integer minutes 1-1440, `work_date` local day, `created_by`, denormalised `project_id`). `store/time.go`, `api_time.go`.
   - Rights: own entries; a team admin logs for another member and edits/deletes any; any member sets the estimate. Report: Tracker "Time" view (4th view, not a product), ≤366 days, ≤5000 rows with `truncated`, soft-deleted issues excluded. No ws event, inbox or activity.
@@ -93,7 +97,7 @@ _Last updated: 2026-12-22, Phase 3 H15 Time reports closed (on master af2410fd).
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. H16 Test management (test suite, case, run, result; results link to issues): plan with lean-planner, ask the user's decisions before developers start. Then H17 QMS, H18 Custom cards, H19 Surveys + recorder.
+1. H17 Controlled documents (QMS): plan in `docs/plans/phase-3-h17-qms.md`. User answers 2026-12-22: all chosen approvers must approve (no self-approval), one-click signing, effective right after the last approval, everyone in the team confirms reading. Then H18 Custom cards, H19 Surveys + recorder.
 2. LangBot: not adopted at H14 (ADR-157); the workbench MCP server is standard MCP, so LangBot could use it later (backlog).
 3. Disk: D:\$WINDOWS.~TMP (6.6 GB) needs admin: the user runs Disk Cleanup → Clean up system files. The Enzi leftover-folder cleanup was stopped partway twice; resume only if the user asks.
 4. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.

@@ -1,0 +1,4 @@
+[
+{"file": "webapp/workbench/src/components/qa_runs.tsx", "find": "await patchTestResult(result.id, {issue_number: issue.number});", "replace": "await Promise.resolve();", "why": "created issue is never linked"},
+{"file": "workbench/server/api_qa_runs.go", "find": "patch := store.TestResultPatch{", "replace": "if body.IssueNumber != nil {\n\t\t_ = p.issues.CreateIssue\n\t}\n\tpatch := store.TestResultPatch{", "why": "result patch creates issues"}
+]

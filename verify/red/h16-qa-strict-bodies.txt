@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_strict_bodies.check.mjs
+# defect: workbench/server/api_qa_cases.go:155 edit: case create accepts unknown fields
+# exit: 1
+# digest: bf0e47a670f63b2e
+FAIL  h16-qa-strict-bodies. a planted defect made the check fail at workbench/server/api_qa_cases.go:155: edit: case create accepts unknown fields (exit 1)
+FAIL H16 test request bodies are strict
+  - api_qa_cases.go: 3 strict decodes that return on failure, not 4

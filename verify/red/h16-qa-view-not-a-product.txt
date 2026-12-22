@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_view_not_a_product.check.mjs
+# defect: webapp/workbench/src/components/tracker_main.tsx:93 edit: the tests view is not remembered
+# exit: 1
+# digest: 8fa4136c4fae0555
+FAIL  h16-qa-view-not-a-product. a planted defect made the check fail at webapp/workbench/src/components/tracker_main.tsx:93: edit: the tests view is not remembered (exit 1)
+FAIL H16 Tests is a Tracker view, not a product
+  - tracker_main.tsx: readView does not accept 'tests'

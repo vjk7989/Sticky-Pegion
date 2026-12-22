@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_run_suites_same_project.check.mjs
+# defect: workbench/server/store/qa_runs.go:123 edit: suites of any project are counted
+# exit: 1
+# digest: 52e479f0292ee8c0
+FAIL  h16-qa-run-suites-same-project. a planted defect made the check fail at workbench/server/store/qa_runs.go:123: edit: suites of any project are counted (exit 1)
+FAIL H16 run suites are from the run project
+  - CreateTestRun: suites are not counted within the project

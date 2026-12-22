@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/api_qa_cases.go", "find": "suite := p.testSuiteAccess(w, r)\n\tif suite == nil {\n\t\treturn\n\t}\n\tif err := p.qa.DeleteTestSuite", "replace": "suite := &store.TestSuite{ID: mux.Vars(r)[\"suite_id\"]}\n\tif err := p.qa.DeleteTestSuite", "why": "suite delete skips access"},
+{"file": "workbench/server/api_qa_runs.go", "find": "if p.projectAccess(w, r, res.ProjectID) == nil {\n\t\treturn\n\t}\n", "replace": "", "why": "result patch skips access"}
+]

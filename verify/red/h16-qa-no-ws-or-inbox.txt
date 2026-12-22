@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_no_ws_or_inbox.check.mjs
+# defect: workbench/server/api_qa_runs.go:65 edit: run create publishes an event
+# exit: 1
+# digest: 042b3225926f0a30
+FAIL  h16-qa-no-ws-or-inbox. a planted defect made the check fail at workbench/server/api_qa_runs.go:65: edit: run create publishes an event (exit 1)
+FAIL H16 test management has no websocket event, inbox item or activity entry
+  - api_qa_runs.go: uses publish
+  - handlers touch p.publishIssueChange

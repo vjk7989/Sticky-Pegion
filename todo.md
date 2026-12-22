@@ -197,7 +197,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H14 | AI (Agents fork) | `[x]` | AI assistant; master after V100 |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
 | H15 | Time reports (ADR-051) | `[x]` | closed 2026-12-22; ADRs 166-172 |
-| H16 | Test management | `[.]` | H16.1-.11 done; H16.R CI |
+| H16 | Test management | `[x]` | closed |
 | H17 | Controlled documents / QMS | `[ ]` |  |
 | H18 | Custom cards + processes | `[ ]` |  |
 | H19 | Surveys/polls + screen recorder (recorder with H12) | `[ ]` |  |
@@ -476,8 +476,8 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H16.9 | Tests view: runs (qa_runs.tsx) | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
 | H16.10 | qa_view + Tracker 'Tests' view | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
 | H16.11 | Codebase map | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
-| H16.R | Whole suites, PR, CI, merge | `[.]` | pushed; CI running |
-| H16.V100 | 100x H16 invariants | `[ ]` |  |
+| H16.R | Whole suites, PR, CI, merge | `[x]` | CI green (known docs-preview, deploy, S3 delete-preview only) |
+| H16.V100 | 100x H16 invariants | `[x]` | 103/103 |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

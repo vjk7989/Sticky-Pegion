@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/qa_cases.go", "find": "contactText(\"title\", *p.Title, 1, maxTestCaseTitle)", "replace": "contactText(\"title\", *p.Title, 0, maxTestCaseTitle)", "why": "patch accepts an empty title"},
+{"file": "workbench/server/store/qa_runs.go", "find": "n < 1 || n > maxTestRunName", "replace": "n > maxTestRunName", "why": "run accepts an empty name"}
+]

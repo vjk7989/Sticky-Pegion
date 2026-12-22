@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/qa_cases.go", "find": "return suites, cases[:testCasesLimit], true, nil", "replace": "return suites, cases[:testCasesLimit], false, nil", "why": "the cut is not flagged"},
+{"file": "workbench/server/store/qa_runs.go", "find": "ORDER BY u.create_at DESC, u.id LIMIT $2`, projectID, testRunLimit)", "replace": "ORDER BY u.create_at DESC, u.id`, projectID)", "why": "run list is unbounded"}
+]

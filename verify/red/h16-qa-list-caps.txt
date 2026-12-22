@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_list_caps.check.mjs
+# defect: workbench/server/store/qa_cases.go:112 edit: the cut is not flagged
+# exit: 1
+# digest: b458b8efb8a02ead
+FAIL  h16-qa-list-caps. a planted defect made the check fail at workbench/server/store/qa_cases.go:112: edit: the cut is not flagged (exit 1)
+FAIL H16 test lists are capped
+  - ListTests: the cut is not flagged

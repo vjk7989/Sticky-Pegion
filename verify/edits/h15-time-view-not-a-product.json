@@ -1,3 +1,3 @@
 [
-{"file":"webapp/workbench/src/components/tracker_main.tsx","find":"type View = 'list' | 'board' | 'table' | 'time';","replace":"type View = 'list' | 'board' | 'table';","why":"Time view removed"}
+{"file":"webapp/workbench/src/components/tracker_main.tsx","find":"type View = 'list' | 'board' | 'table' | 'time' | 'tests';","replace":"type View = 'list' | 'board' | 'table' | 'tests';","why":"Time view removed"}
 ]

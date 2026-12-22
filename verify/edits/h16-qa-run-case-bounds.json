@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/qa_runs.go", "find": "n < 1 || n > maxTestRunCases", "replace": "n > maxTestRunCases", "why": "an empty run is accepted"},
+{"file": "workbench/server/store/qa_runs.go", "find": "pq.Array(ids), maxTestRunCases+1)", "replace": "pq.Array(ids), maxTestRunCases)", "why": "more than 1000 cases is silently cut"}
+]

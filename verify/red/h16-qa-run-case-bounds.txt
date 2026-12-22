@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_run_case_bounds.check.mjs
+# defect: workbench/server/store/qa_runs.go:150 edit: an empty run is accepted
+# exit: 1
+# digest: 692c02ccd8095f8a
+FAIL  h16-qa-run-case-bounds. a planted defect made the check fail at workbench/server/store/qa_runs.go:150: edit: an empty run is accepted (exit 1)
+FAIL H16 a run holds 1 to 1000 cases
+  - CreateTestRun: the case count is not checked before the commit

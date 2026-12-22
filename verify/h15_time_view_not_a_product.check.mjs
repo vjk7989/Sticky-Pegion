@@ -17,11 +17,11 @@ const n = (idx.match(/registry\.registerProduct\?\.\(/g) || []).length;
 expect(n === 11, `index.tsx: ${n} products registered, not 11`);
 expect(!(/time[_ -]?(report|track)|['"]\/time['"]/i).test(idx), 'index.tsx: registers a time product');
 const tm = nl('webapp/workbench/src/components/tracker_main.tsx');
-expect(tm.includes("type View = 'list' | 'board' | 'table' | 'time';"), "tracker_main.tsx: View lacks 'time'");
-expect(tm.includes("time: 'Time'}"), 'tracker_main.tsx: VIEW_NAMES.time is not Time');
+expect(tm.includes("type View = 'list' | 'board' | 'table' | 'time' | 'tests';"), "tracker_main.tsx: View lacks 'time'");
+expect(tm.includes("time: 'Time', tests: 'Tests'}"), 'tracker_main.tsx: VIEW_NAMES.time is not Time');
 expect(tm.includes("stored === 'time'"), "tracker_main.tsx: readView does not accept 'time'");
-expect(tm.includes("(['list', 'board', 'table', 'time'] as const)"), 'tracker_main.tsx: no Time tab');
-expect(tm.includes("view === 'time' ? ("), 'tracker_main.tsx: the time view is not rendered');
+expect(tm.includes("(['list', 'board', 'table', 'time', 'tests'] as const)"), 'tracker_main.tsx: no Time tab');
+expect(tm.includes("{view === 'time' && ("), 'tracker_main.tsx: the time view is not rendered');
 for (const f of ['time_report.tsx', 'issue_time.tsx']) {
     expect(!(/registerProduct/).test(nl(`webapp/workbench/src/components/${f}`)), `${f}: registers a product`);
 }

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_create_issue_via_existing_route.check.mjs
+# defect: webapp/workbench/src/components/qa_runs.tsx:65 edit: created issue is never linked
+# exit: 1
+# digest: 4b465acd86957ddc
+FAIL  h16-qa-create-issue-via-existing-route. a planted defect made the check fail at webapp/workbench/src/components/qa_runs.tsx:65: edit: created issue is never linked (exit 1)
+FAIL H16 issues are created by the existing route
+  - qa_runs.tsx: create does not call createIssue then link by number

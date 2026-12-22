@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_steps_4000.check.mjs
+# defect: workbench/server/store/qa_cases.go:18 edit: store cap raised
+# exit: 1
+# digest: abe3d634eea0e5f5
+FAIL  h16-qa-steps-4000. a planted defect made the check fail at workbench/server/store/qa_cases.go:18: edit: store cap raised (exit 1)
+FAIL H16 case steps are capped at 4000
+  - qa_cases.go: maxTestCaseSteps is not 4000

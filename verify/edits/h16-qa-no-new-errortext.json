@@ -1,0 +1,4 @@
+[
+{"file": "webapp/workbench/src/components/qa_runs.tsx", "find": "<ErrorBanner message={error}/>", "replace": "<p style={{color: sp.errorText}}>{error}</p>", "why": "errors shown as errorText"},
+{"file": "webapp/workbench/src/components/qa_view.tsx", "find": "active: {background: sp.selected, fontWeight: 600},", "replace": "active: {background: sp.selected, color: sp.errorText},", "why": "a tab uses errorText"}
+]

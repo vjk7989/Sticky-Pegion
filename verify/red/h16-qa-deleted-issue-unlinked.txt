@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_deleted_issue_unlinked.check.mjs
+# defect: workbench/server/store/qa_runs.go:29 edit: deleted issue shown as linked
+# exit: 1
+# digest: 7efdf040a208aa35
+FAIL  h16-qa-deleted-issue-unlinked. a planted defect made the check fail at workbench/server/store/qa_runs.go:29: edit: deleted issue shown as linked (exit 1)
+FAIL H16 deleted issues read as unlinked
+  - testResultSelect: a deleted issue is still joined

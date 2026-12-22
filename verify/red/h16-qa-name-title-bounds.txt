@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_name_title_bounds.check.mjs
+# defect: workbench/server/store/qa_cases.go:207 edit: patch accepts an empty title
+# exit: 1
+# digest: 20ccd1b4fa3c01d5
+FAIL  h16-qa-name-title-bounds. a planted defect made the check fail at workbench/server/store/qa_cases.go:207: edit: patch accepts an empty title (exit 1)
+FAIL H16 test names and titles are bounded
+  - PatchTestCase: title not bounded

@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/api_qa_runs.go", "find": "writeJSON(w, http.StatusCreated, run)", "replace": "p.publishIssueChange(run)\n\twriteJSON(w, http.StatusCreated, run)", "why": "run create publishes an event"},
+{"file": "workbench/server/api_qa_runs.go", "find": "writeJSON(w, http.StatusOK, out)", "replace": "p.api.LogInfo(\"result\")\n\twriteJSON(w, http.StatusOK, out)", "why": "handler reaches another plugin service"}
+]

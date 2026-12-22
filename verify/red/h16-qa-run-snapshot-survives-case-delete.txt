@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h16_qa_run_snapshot_survives_case_delete.check.mjs
+# defect: workbench/server/store/migrations/000014_qa.up.sql:7 edit: deleting a case deletes its results
+# exit: 1
+# digest: 31500342a8423056
+FAIL  h16-qa-run-snapshot-survives-case-delete. a planted defect made the check fail at workbench/server/store/migrations/000014_qa.up.sql:7: edit: deleting a case deletes its results (exit 1)
+FAIL H16 a run snapshot survives case deletion
+  - migration: deleting a case does not just null case_id

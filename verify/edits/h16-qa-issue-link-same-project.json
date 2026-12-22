@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/store/qa_runs.go", "find": "WHERE project_id = $1 AND number = $2 AND delete_at = 0`", "replace": "WHERE $1 <> '' AND number = $2 AND delete_at = 0`", "why": "link reaches another project"},
+{"file": "workbench/server/store/qa_runs.go", "find": "return nil, invalid(\"issue_number\", \"is not an issue of the project\")", "replace": "issueID = sql.NullString{}", "why": "unknown number silently clears the link"}
+]
