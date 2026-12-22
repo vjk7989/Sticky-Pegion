@@ -198,7 +198,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
 | H15 | Time reports (ADR-051) | `[x]` | closed 2026-12-22; ADRs 166-172 |
 | H16 | Test management | `[x]` | closed |
-| H17 | Controlled documents / QMS | `[ ]` |  |
+| H17 | Controlled documents (QMS) | `[.]` | wave 1: H17.1, H17.5 in dev |
 | H18 | Custom cards + processes | `[ ]` |  |
 | H19 | Surveys/polls + screen recorder (recorder with H12) | `[ ]` |  |
 | H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
@@ -478,6 +478,27 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H16.11 | Codebase map | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
 | H16.R | Whole suites, PR, CI, merge | `[x]` | CI green (known docs-preview, deploy, S3 delete-preview only) |
 | H16.V100 | 100x H16 invariants | `[x]` | 103/103 |
+
+### H17 Controlled documents (plan: docs/plans/phase-3-h17-qms.md)
+
+| ID | Task | Status | Note |
+| --- | --- | --- | --- |
+| H17.1 | Migration 000015 + store/doc_control.go (submit, list, get, readers) | `[.]` | dev |
+| H17.2 | Store sign, close, delete guard | `[ ]` |  |
+| H17.3 | Migration pins 14→15 (first 5 files) | `[ ]` |  |
+| H17.4 | Migration pins 14→15 (other 5 files) | `[ ]` |  |
+| H17.5 | types, client (6 calls) | `[.]` | dev |
+| H17.6 | api_doc_control.go: routes, wiring | `[ ]` |  |
+| H17.7 | Inbox notices (approval, rejected, team read) | `[ ]` |  |
+| H17.8 | doc_release_form.tsx | `[ ]` |  |
+| H17.9 | doc_control.tsx | `[ ]` |  |
+| H17.10 | docs_main.tsx wiring | `[ ]` |  |
+| H17.11 | Codebase map | `[ ]` |  |
+| H17.T1 | Edge tests: store | `[ ]` |  |
+| H17.T2 | Edge tests: API | `[ ]` |  |
+| H17.T3 | Edge tests: web | `[ ]` |  |
+| H17.R | Whole suites, PR, CI, merge | `[ ]` |  |
+| H17.V100 | 100x H17 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
