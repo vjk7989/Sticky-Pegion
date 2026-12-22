@@ -1,0 +1,8 @@
+CREATE TABLE wb_test_suites (id VARCHAR(26) PRIMARY KEY, project_id VARCHAR(26) NOT NULL REFERENCES wb_projects(id) ON DELETE CASCADE, name VARCHAR(128) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL);
+CREATE INDEX wb_test_suites_project ON wb_test_suites (project_id);
+CREATE TABLE wb_test_cases (id VARCHAR(26) PRIMARY KEY, suite_id VARCHAR(26) NOT NULL REFERENCES wb_test_suites(id) ON DELETE CASCADE, project_id VARCHAR(26) NOT NULL REFERENCES wb_projects(id) ON DELETE CASCADE, title VARCHAR(256) NOT NULL, steps TEXT NOT NULL DEFAULT '' CHECK (char_length(steps) <= 4000), created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, update_at BIGINT NOT NULL);
+CREATE INDEX wb_test_cases_project ON wb_test_cases (project_id);
+CREATE TABLE wb_test_runs (id VARCHAR(26) PRIMARY KEY, project_id VARCHAR(26) NOT NULL REFERENCES wb_projects(id) ON DELETE CASCADE, name VARCHAR(128) NOT NULL, created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL);
+CREATE INDEX wb_test_runs_project ON wb_test_runs (project_id, create_at);
+CREATE TABLE wb_test_results (id VARCHAR(26) PRIMARY KEY, run_id VARCHAR(26) NOT NULL REFERENCES wb_test_runs(id) ON DELETE CASCADE, case_id VARCHAR(26) REFERENCES wb_test_cases(id) ON DELETE SET NULL, suite_name VARCHAR(128) NOT NULL, case_title VARCHAR(256) NOT NULL, steps TEXT NOT NULL DEFAULT '', status VARCHAR(8) NOT NULL DEFAULT 'untested' CHECK (status IN ('untested','passed','failed','blocked')), note VARCHAR(500) NOT NULL DEFAULT '', issue_id VARCHAR(26) REFERENCES wb_issues(id) ON DELETE SET NULL, updated_by VARCHAR(26) NOT NULL DEFAULT '', update_at BIGINT NOT NULL);
+CREATE INDEX wb_test_results_run ON wb_test_results (run_id);

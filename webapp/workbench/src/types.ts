@@ -590,3 +590,60 @@ export type ProjectTime = {
     reports: ProjectTimeRow[];
     truncated: boolean;
 };
+
+export type TestSuite = {
+    id: string;
+    project_id: string;
+    name: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type TestCase = {
+    id: string;
+    suite_id: string;
+    project_id: string;
+    title: string;
+    steps: string;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type ProjectTests = {
+    suites: TestSuite[];
+    cases: TestCase[];
+    truncated: boolean;
+};
+
+export type TestStatus = 'untested' | 'passed' | 'failed' | 'blocked';
+
+export type TestRunSummary = {
+    id: string;
+    project_id: string;
+    name: string;
+    created_by: string;
+    create_at: number;
+    counts: Record<TestStatus, number>;
+};
+
+export type TestResult = {
+    id: string;
+    run_id: string;
+    project_id: string;
+    case_id: string;
+    suite_name: string;
+    case_title: string;
+    steps: string;
+    status: TestStatus;
+    note: string;
+    issue_id: string;
+    issue_number: number;
+    updated_by: string;
+    update_at: number;
+};
+
+export type TestRunDetail = {
+    run: TestRunSummary;
+    results: TestResult[];
+};

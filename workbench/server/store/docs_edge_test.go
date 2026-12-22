@@ -1139,7 +1139,7 @@ func TestDcMigration000004OnExistingData(t *testing.T) {
 	require.NoError(t, s.Migrate(ctx), "idempotent")
 	var max int64
 	require.NoError(t, db.QueryRow(`SELECT max(version) FROM wb_schema_migrations`).Scan(&max))
-	assert.Equal(t, int64(13), max)
+	assert.Equal(t, int64(14), max)
 
 	var n, blank int
 	require.NoError(t, db.QueryRow(`SELECT count(*), count(*) FILTER (WHERE doc_id = '') FROM wb_inbox`).Scan(&n, &blank))

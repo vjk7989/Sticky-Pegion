@@ -12,6 +12,7 @@ import IssueList from './issue_list';
 import IssueSearch from './issue_search';
 import IssueTable from './issue_table';
 import ProjectNav from './project_nav';
+import {QaView} from './qa_view';
 import TimeReport from './time_report';
 
 import {ApiError, getIssueByKey, listProjects} from '../client';
@@ -80,16 +81,16 @@ const styles = {
     primary: {marginTop: sp.space12, padding: `${sp.space8} 14px`, border: 'none', borderRadius: sp.radius4, background: sp.primary, color: sp.primaryText, cursor: 'pointer'},
 } satisfies Record<string, React.CSSProperties>;
 
-type View = 'list' | 'board' | 'table' | 'time';
+type View = 'list' | 'board' | 'table' | 'time' | 'tests';
 
-const VIEW_NAMES: Record<View, string> = {list: 'List', board: 'Board', table: 'Table', time: 'Time'};
+const VIEW_NAMES: Record<View, string> = {list: 'List', board: 'Board', table: 'Table', time: 'Time', tests: 'Tests'};
 
 const viewKey = (projectId: string) => `wb.view.${projectId}`;
 
 function readView(projectId: string): View {
     try {
         const stored = localStorage.getItem(viewKey(projectId));
-        return stored === 'board' || stored === 'table' || stored === 'time' ? stored : 'list';
+        return stored === 'board' || stored === 'table' || stored === 'time' || stored === 'tests' ? stored : 'list';
     } catch {
         return 'list';
     }
@@ -369,7 +370,7 @@ const TrackerMain = () => {
                             aria-label='View'
                             style={styles.views}
                         >
-                            {(['list', 'board', 'table', 'time'] as const).map((v) => (
+                            {(['list', 'board', 'table', 'time', 'tests'] as const).map((v) => (
                                 <button
                                     type='button'
                                     key={v}
@@ -382,12 +383,20 @@ const TrackerMain = () => {
                             ))}
                         </div>
                         <GithubButton projectId={selected.id}/>
-                        {view === 'time' ? (
+                        {view === 'time' && (
                             <TimeReport
                                 key={selected.id}
                                 project={selected}
                             />
-                        ) : (
+                        )}
+                        {view === 'tests' && (
+                            <QaView
+                                key={selected.id}
+                                project={selected}
+                                statuses={statusesByProject[selected.id] ?? NO_STATUSES}
+                            />
+                        )}
+                        {view !== 'time' && view !== 'tests' && (
                             <>
                                 <FilterBar
                                     filters={filters}

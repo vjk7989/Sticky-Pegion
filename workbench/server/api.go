@@ -146,6 +146,15 @@ func newRouter(p *Plugin) *mux.Router {
 	api.HandleFunc("/issues/{issue_id}/estimate", route(map[string]http.HandlerFunc{http.MethodPut: tm(p.handleSetIssueEstimate)}))
 	api.HandleFunc("/time/{report_id}", route(map[string]http.HandlerFunc{http.MethodPatch: p.withTime(p.handlePatchTimeReport), http.MethodDelete: p.withTime(p.handleDeleteTimeReport)}))
 	api.HandleFunc("/projects/{project_id}/time", route(map[string]http.HandlerFunc{http.MethodGet: p.withTime(p.handleProjectTime)}))
+	qa := p.withQA
+	api.HandleFunc("/projects/{project_id}/tests", route(map[string]http.HandlerFunc{http.MethodGet: qa(p.handleListTests)}))
+	api.HandleFunc("/projects/{project_id}/test-suites", route(map[string]http.HandlerFunc{http.MethodPost: qa(p.handleCreateTestSuite)}))
+	api.HandleFunc("/test-suites/{suite_id}", route(map[string]http.HandlerFunc{http.MethodPatch: qa(p.handleRenameTestSuite), http.MethodDelete: qa(p.handleDeleteTestSuite)}))
+	api.HandleFunc("/test-suites/{suite_id}/cases", route(map[string]http.HandlerFunc{http.MethodPost: qa(p.handleCreateTestCase)}))
+	api.HandleFunc("/test-cases/{case_id}", route(map[string]http.HandlerFunc{http.MethodPatch: qa(p.handlePatchTestCase), http.MethodDelete: qa(p.handleDeleteTestCase)}))
+	api.HandleFunc("/projects/{project_id}/test-runs", route(map[string]http.HandlerFunc{http.MethodGet: qa(p.handleListTestRuns), http.MethodPost: qa(p.handleCreateTestRun)}))
+	api.HandleFunc("/test-runs/{run_id}", route(map[string]http.HandlerFunc{http.MethodGet: qa(p.handleGetTestRun), http.MethodDelete: qa(p.handleDeleteTestRun)}))
+	api.HandleFunc("/test-results/{result_id}", route(map[string]http.HandlerFunc{http.MethodPatch: qa(p.handlePatchTestResult)}))
 	fu := p.withFunnels
 	api.HandleFunc("/teams/{team_id}/funnels", route(map[string]http.HandlerFunc{http.MethodGet: fu(p.handleListFunnels), http.MethodPost: fu(p.handleCreateFunnel)}))
 	api.HandleFunc("/funnels/{funnel_id}", route(map[string]http.HandlerFunc{http.MethodPut: fu(p.handlePutFunnel), http.MethodDelete: fu(p.handleDeleteFunnel)}))

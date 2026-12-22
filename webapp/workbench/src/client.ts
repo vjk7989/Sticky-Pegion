@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, GithubStatus, TeamUser, Teamspace, IssueTime, ProjectTime, TimeReportView, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, GithubStatus, TeamUser, Teamspace, IssueTime, ProjectTime, TimeReportView, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput, ProjectTests, TestSuite, TestCase, TestRunSummary, TestRunDetail, TestResult, TestStatus} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -375,3 +375,27 @@ export const patchTimeReport = (id: string, patch: {work_date?: string; minutes?
 export const deleteTimeReport = (id: string) => request<void>('DELETE', () => `/time/${pathSeg(id)}`);
 
 export const getProjectTime = (projectId: string, from: string, to: string) => request<ProjectTime>('GET', () => `/projects/${pathSeg(projectId)}/time${query({from, to})}`);
+
+export const getProjectTests = (projectId: string) => request<ProjectTests>('GET', () => `/projects/${pathSeg(projectId)}/tests`);
+
+export const createTestSuite = (projectId: string, name: string) => request<TestSuite>('POST', () => `/projects/${pathSeg(projectId)}/test-suites`, {name});
+
+export const renameTestSuite = (id: string, name: string) => request<TestSuite>('PATCH', () => `/test-suites/${pathSeg(id)}`, {name});
+
+export const deleteTestSuite = (id: string) => request<void>('DELETE', () => `/test-suites/${pathSeg(id)}`);
+
+export const createTestCase = (suiteId: string, input: {title: string; steps: string}) => request<TestCase>('POST', () => `/test-suites/${pathSeg(suiteId)}/cases`, input);
+
+export const patchTestCase = (id: string, patch: {title?: string; steps?: string}) => request<TestCase>('PATCH', () => `/test-cases/${pathSeg(id)}`, patch);
+
+export const deleteTestCase = (id: string) => request<void>('DELETE', () => `/test-cases/${pathSeg(id)}`);
+
+export const listTestRuns = (projectId: string) => request<{runs: TestRunSummary[]}>('GET', () => `/projects/${pathSeg(projectId)}/test-runs`);
+
+export const createTestRun = (projectId: string, input: {name: string; suite_ids?: string[]}) => request<TestRunSummary>('POST', () => `/projects/${pathSeg(projectId)}/test-runs`, input);
+
+export const getTestRun = (id: string) => request<TestRunDetail>('GET', () => `/test-runs/${pathSeg(id)}`);
+
+export const deleteTestRun = (id: string) => request<void>('DELETE', () => `/test-runs/${pathSeg(id)}`);
+
+export const patchTestResult = (id: string, patch: {status?: TestStatus; note?: string; issue_number?: number}) => request<TestResult>('PATCH', () => `/test-results/${pathSeg(id)}`, patch);
