@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/time.go","find":"maxProjectTimeSpan = 366","replace":"maxProjectTimeSpan = 3660","why":"cap raised"},
+{"file":"workbench/server/store/time.go","find":"if e.Before(f) {","replace":"if false {","why":"from > to allowed"}
+]

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_team_member_only.check.mjs
+# defect: workbench/server/api_time.go:67 edit: estimate handler skips access
+# exit: 1
+# digest: e12e6d1bdc97edc6
+FAIL  h15-time-team-member-only. a planted defect made the check fail at workbench/server/api_time.go:67: edit: estimate handler skips access (exit 1)
+FAIL H15 time endpoints are for team members only
+  - api_time.go: handleSetIssueEstimate does not start with its team-access check

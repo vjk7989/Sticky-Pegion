@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_report_excludes_deleted_issues.check.mjs
+# defect: workbench/server/store/time.go:260 edit: report includes deleted issues
+# exit: 1
+# digest: 15c7cc6ce0e453f8
+FAIL  h15-time-report-excludes-deleted-issues. a planted defect made the check fail at workbench/server/store/time.go:260: edit: report includes deleted issues (exit 1)
+FAIL H15 the report excludes deleted issues
+  - store/time.go: ListProjectTime does not exclude deleted issues

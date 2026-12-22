@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_owner_or_admin_edits.check.mjs
+# defect: workbench/server/api_time.go:142 edit: any member may edit any entry
+# exit: 1
+# digest: 012c985680267131
+FAIL  h15-time-owner-or-admin-edits. a planted defect made the check fail at workbench/server/api_time.go:142: edit: any member may edit any entry (exit 1)
+FAIL H15 only the owner or a team admin edits or deletes an entry
+  - api_time.go: timeReportAccess checks are missing or out of order (id, load, project, owner-or-admin)
+  - api_time.go: a non-owner non-admin does not get 403

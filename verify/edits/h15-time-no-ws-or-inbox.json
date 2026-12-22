@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/api_time.go","find":"\twriteJSON(w, http.StatusCreated, timeReportView","replace":"\tp.publishWebsocket(\"time\")\n\twriteJSON(w, http.StatusCreated, timeReportView","why":"create publishes a websocket event"}
+]

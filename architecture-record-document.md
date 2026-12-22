@@ -995,3 +995,24 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-165: The Agents fork has no build-time dependency on Mattermost GitHub (2026-12-21)
 - Unlike Calls (ADR-143), the web build uses only the npm registry. The fork's own independence checker scans all Go and shipped web code; three reasoned allowlist entries (a comment example, a doc link, the optional FIPS build image reference). Its `build.yml` runs the checker, Go tests with a public pgvector Postgres, web tests and i18n check, builds the 5-platform tar and publishes a Release on `v*` tags. Integration tests that need Mattermost's enterprise Docker image are not run.
+
+## ADR-166: H15 Time reports scope (2026-12-21)
+- User answers T1-T4: time is logged only from the issue panel form (date, hours, note); each member logs and edits their own entries; reports are a per-project Tracker "Time" view; one estimate per issue with remaining = max(0, estimate - reported). Out of scope: a running timer, CSV export, sub-issue roll-up and cross-project reports.
+
+## ADR-167: The estimate lives in `wb_issues.estimate_minutes`, outside the issue model (2026-12-21)
+- It is read and written only through the time routes. It is not in `store.Issue` or the issue JSON, and setting it does not bump `update_at`, so issue list, sync and GitHub watermark behaviour are unchanged.
+
+## ADR-168: Time units are integer minutes (2026-12-21)
+- An entry is 1-1440 minutes and an estimate 0-59,940 (999 hours). The UI shows and accepts decimal hours. `work_date` is the client's local day, built without `toLocale*String` or `toISOString`.
+
+## ADR-169: Entry rights follow the Time off rule (2026-12-21)
+- A member logs, edits and deletes their own entries. A team admin may log time for another team member (`created_by` records who logged it) and may edit or delete any entry. Any team member may set the estimate.
+
+## ADR-170: The report is a Tracker view, capped on the server (2026-12-21)
+- A fourth per-project Tracker view "Time", not a twelfth product (product count stays eleven). The server returns at most 5000 rows over at most 366 days, with `truncated` set when capped; the client computes totals per user and per issue. Soft-deleted issues are excluded.
+
+## ADR-171: Time changes send no events (2026-12-21)
+- No websocket event, inbox item or activity entry is written for time entries or estimates. The panel and the view refetch when opened.
+
+## ADR-172: `wb_time_reports.project_id` is denormalised (2026-12-21)
+- It backs the report index. Issues never move between projects, so the copy cannot go stale.

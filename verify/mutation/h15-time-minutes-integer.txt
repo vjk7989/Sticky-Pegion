@@ -1,0 +1,57 @@
+$ node verify/h15_time_minutes_integer.check.mjs
+mutate h15-time-minutes-integer
+files webapp/workbench/src/time_units.ts
+planted 20 edits, every one this command can make here.
+killed    2. The check failed on a planted defect.
+survived  18. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     2 of 20 caught of the defects that ran, 10%.
+
+survivors. Each is a defect the check did not notice.
+  webapp/workbench/src/time_units.ts:4  number: 2 becomes 3
+  webapp/workbench/src/time_units.ts:9  condition: !(/^(\d+\.?\d*|\.\d+)$/).test(t) becomes true
+  webapp/workbench/src/time_units.ts:9  condition: !(/^(\d+\.?\d*|\.\d+)$/).test(t) becomes false
+  webapp/workbench/src/time_units.ts:17  arithmetic: / becomes *
+  webapp/workbench/src/time_units.ts:17  number: 60 becomes 61
+  webapp/workbench/src/time_units.ts:18  arithmetic: % becomes *
+  webapp/workbench/src/time_units.ts:18  number: 60 becomes 61
+  webapp/workbench/src/time_units.ts:19  condition: h === 0 && m > 0 becomes true
+  webapp/workbench/src/time_units.ts:19  condition: h === 0 && m > 0 becomes false
+  webapp/workbench/src/time_units.ts:19  operand: delete h === 0 &&
+  webapp/workbench/src/time_units.ts:19  operand: delete && m > 0
+  webapp/workbench/src/time_units.ts:19  compare: === becomes !==
+  webapp/workbench/src/time_units.ts:19  number: 0 becomes 1
+  webapp/workbench/src/time_units.ts:19  logic: && becomes ||
+  webapp/workbench/src/time_units.ts:19  compare: > becomes >=
+  webapp/workbench/src/time_units.ts:19  number: 0 becomes 1
+  webapp/workbench/src/time_units.ts:22  compare: === becomes !==
+  webapp/workbench/src/time_units.ts:22  number: 0 becomes 1
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  webapp/workbench/src/time_units.ts:4  number: 2 becomes 3
+  survived  webapp/workbench/src/time_units.ts:9  condition: !(/^(\d+\.?\d*|\.\d+)$/).test(t) becomes true
+  survived  webapp/workbench/src/time_units.ts:9  condition: !(/^(\d+\.?\d*|\.\d+)$/).test(t) becomes false
+  killed    webapp/workbench/src/time_units.ts:12  arithmetic: * becomes /. exit 1
+  killed    webapp/workbench/src/time_units.ts:12  number: 60 becomes 61. exit 1
+  survived  webapp/workbench/src/time_units.ts:17  arithmetic: / becomes *
+  survived  webapp/workbench/src/time_units.ts:17  number: 60 becomes 61
+  survived  webapp/workbench/src/time_units.ts:18  arithmetic: % becomes *
+  survived  webapp/workbench/src/time_units.ts:18  number: 60 becomes 61
+  survived  webapp/workbench/src/time_units.ts:19  condition: h === 0 && m > 0 becomes true
+  survived  webapp/workbench/src/time_units.ts:19  condition: h === 0 && m > 0 becomes false
+  survived  webapp/workbench/src/time_units.ts:19  operand: delete h === 0 &&
+  survived  webapp/workbench/src/time_units.ts:19  operand: delete && m > 0
+  survived  webapp/workbench/src/time_units.ts:19  compare: === becomes !==
+  survived  webapp/workbench/src/time_units.ts:19  number: 0 becomes 1
+  survived  webapp/workbench/src/time_units.ts:19  logic: && becomes ||
+  survived  webapp/workbench/src/time_units.ts:19  compare: > becomes >=
+  survived  webapp/workbench/src/time_units.ts:19  number: 0 becomes 1
+  survived  webapp/workbench/src/time_units.ts:22  compare: === becomes !==
+  survived  webapp/workbench/src/time_units.ts:22  number: 0 becomes 1

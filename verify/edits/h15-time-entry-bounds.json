@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/time.go","find":"m < 1 || m > maxReportMinutes","replace":"m < 0 || m > maxReportMinutes","why":"entry minutes may be 0"},
+{"file":"workbench/server/store/time.go","find":"maxEstimateMinutes = 59940","replace":"maxEstimateMinutes = 99940","why":"estimate cap raised"}
+]

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_minutes_integer.check.mjs
+# defect: webapp/workbench/src/time_units.ts:12 arithmetic: * becomes /
+# exit: 1
+# digest: 6280dbf33e33161e
+FAIL  h15-time-minutes-integer. a planted defect made the check fail at webapp/workbench/src/time_units.ts:12: arithmetic: * becomes / (exit 1)
+FAIL H15 time is whole integer minutes
+  - time_units.ts: hoursToMinutes does not round to whole minutes

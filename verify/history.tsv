@@ -1711,3 +1711,207 @@ ts	id	event	commit	hash	note	result
 2026-12-21T03:24:13Z	h14-root-routes	run	6833a5a5	87fd4d06c7708641	exit 0, 0.1 s	holds
 2026-12-21T03:24:13Z	h14-smoke-no-secrets	run	6833a5a5	b35d479b3f6c692a	exit 0, 0.1 s	holds
 2026-12-21T03:24:13Z	h14-smoke-isolation	run	6833a5a5	4c75fba0a8ac0cff	exit 0, 0.1 s	holds
+2026-12-21T06:56:20Z	r1-shell-branding	run	c499947a	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-21T06:56:20Z	r1-text-denylist	run	c499947a	fe87e3cc00bf1dcd	exit 0, 3.6 s	holds
+2026-12-21T06:56:24Z	r2-loader	run	c499947a	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-21T06:56:24Z	r3-tokens	run	c499947a	4f0c3955a01d4531	exit 0, 0.3 s	holds
+2026-12-21T06:56:24Z	r4-icons	run	c499947a	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-21T06:56:24Z	r5-fonts	run	c499947a	03fb6b1f0a86b327	exit 0, 1.3 s	holds
+2026-12-21T06:56:25Z	s1-egress	run	c499947a	46690b5dbe0d9e5f	exit 0, 1.6 s	holds
+2026-12-21T06:56:27Z	s1-no-enterprise	run	c499947a	b538a84bf4d1ab59	exit 0, 0.5 s	holds
+2026-12-21T06:56:27Z	s1-no-giphy-key	run	c499947a	167f0882f078176e	exit 0, 0.5 s	holds
+2026-12-21T06:56:28Z	s1-packaging	run	c499947a	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-21T06:56:28Z	s3-module-path	run	c499947a	85951fd614336dca	exit 0, 2.7 s	holds
+2026-12-21T06:56:31Z	s6-independence-gate	run	c499947a	ed2effada9dd5ff6	exit 0, 9.6 s	holds
+2026-12-21T06:56:40Z	h7-drive-team-gate	run	c499947a	f64668e699c6a2d9	exit 0, 0.1 s	holds
+2026-12-21T06:56:40Z	h7-drive-attachment-only	run	c499947a	b4b76021ecee6850	exit 0, 0.1 s	holds
+2026-12-21T06:56:40Z	h7-drive-no-channel	run	c499947a	251d29d377c094b8	exit 0, 0.1 s	holds
+2026-12-21T06:56:41Z	h7-drive-name-rule	run	c499947a	bd6856abb35c4614	exit 0, 0.1 s	holds
+2026-12-21T06:56:41Z	h8-hr-team-gate	run	c499947a	c67eb18a13d93d6f	exit 0, 0.1 s	holds
+2026-12-21T06:56:41Z	h8-admin-only	run	c499947a	f6a9ebddf155c32a	exit 0, 0.1 s	holds
+2026-12-21T06:56:41Z	h8-no-user-copy	run	c499947a	0b10db0206a87c28	exit 0, 0.1 s	holds
+2026-12-21T06:56:41Z	h8-date-only	run	c499947a	c27499a84572927e	exit 0, 0.1 s	holds
+2026-12-21T06:56:41Z	h8-name-collate-c	run	c499947a	23161e4c7064c059	exit 0, 0.1 s	holds
+2026-12-21T06:56:41Z	h9-team-gate	run	c499947a	14e20532ad226d18	exit 0, 0.1 s	holds
+2026-12-21T06:56:41Z	h9-stage-in-funnel	run	c499947a	4928b204c87b061f	exit 0, 0.1 s	holds
+2026-12-21T06:56:41Z	h9-org-delete-clears-leads	run	c499947a	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-21T06:56:41Z	h9-name-collate-c	run	c499947a	fb200fe819d87644	exit 0, 0.1 s	holds
+2026-12-21T06:56:42Z	h9-customers-reuse-contacts	run	c499947a	9ce0f9472ce30405	exit 0, 0.1 s	holds
+2026-12-21T06:56:42Z	h9-no-deal-value	run	c499947a	b6e4330815413ef2	exit 0, 0.1 s	holds
+2026-12-21T06:56:42Z	h10-team-gate	run	c499947a	65e2ed0d6d20bc1d	exit 0, 0.1 s	holds
+2026-12-21T06:56:42Z	h10-stage-in-vacancy	run	c499947a	09688dd05a63579a	exit 0, 0.1 s	holds
+2026-12-21T06:56:42Z	h10-candidates-reuse-contacts	run	c499947a	80f8165fc50ef2e6	exit 0, 0.1 s	holds
+2026-12-21T06:56:42Z	h10-person-delete-clears-applications	run	c499947a	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-21T06:56:42Z	h10-one-application-per-candidate	run	c499947a	7b70c2869c3c7bb4	exit 0, 0.1 s	holds
+2026-12-21T06:56:42Z	h10-name-collate-c	run	c499947a	00dff7773af96b60	exit 0, 0.1 s	holds
+2026-12-21T06:56:42Z	h10-no-interviews	run	c499947a	3d4a74e18e269791	exit 0, 0.1 s	holds
+2026-12-21T06:56:42Z	h11-team-gate	run	c499947a	21b74137b6ec8c65	exit 0, 0.1 s	holds
+2026-12-21T06:56:43Z	h11-category-in-team	run	c499947a	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-21T06:56:43Z	h11-category-delete-guard	run	c499947a	e9b370e159c62c74	exit 0, 0.1 s	holds
+2026-12-21T06:56:43Z	h11-variants-with-product	run	c499947a	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-21T06:56:43Z	h11-sku-unique	run	c499947a	ed72983c99d39ab6	exit 0, 0.1 s	holds
+2026-12-21T06:56:43Z	h11-name-collate-c	run	c499947a	28689d7caff29591	exit 0, 0.1 s	holds
+2026-12-21T06:56:43Z	h11-no-stock	run	c499947a	d05c36b9fabe00f3	exit 0, 0.1 s	holds
+2026-12-21T06:56:43Z	h12-team-gate	run	c499947a	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-21T06:56:43Z	h12-no-overlap	run	c499947a	fe789cc210b3edac	exit 0, 0.1 s	holds
+2026-12-21T06:56:43Z	h12-grid-bounds	run	c499947a	78f82ee45340afb5	exit 0, 0.1 s	holds
+2026-12-21T06:56:43Z	h12-delete-keeps-channel	run	c499947a	fa952da52e641aa5	exit 0, 0.1 s	holds
+2026-12-21T06:56:44Z	h12-create-rollback	run	c499947a	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-21T06:56:44Z	h12-join-origin	run	c499947a	9d92c753056d19c2	exit 0, 0.1 s	holds
+2026-12-21T06:56:44Z	h12-calls-egress	run	c499947a	bc96dce58aa821c8	exit 0, 0.2 s	holds
+2026-12-21T06:56:44Z	h13-tg-token-secret	run	c499947a	9ff547aa1aae7424	exit 0, 0.1 s	holds
+2026-12-21T06:56:44Z	h13-tg-token-redacted	run	c499947a	613ccf41a4f8e3af	exit 0, 0.1 s	holds
+2026-12-21T06:56:44Z	h13-tg-webhook-constant-time	run	c499947a	f44cc46da1a3d7b0	exit 0, 0.1 s	holds
+2026-12-21T06:56:44Z	h13-webhooks-outside-api-v1	run	c499947a	22b17387f253e015	exit 0, 0.1 s	holds
+2026-12-21T06:56:44Z	h13-tg-code-single-use	run	c499947a	b463ebc57a2a3353	exit 0, 0.1 s	holds
+2026-12-21T06:56:45Z	h13-tg-private-only	run	c499947a	716d54a1185786e1	exit 0, 0.1 s	holds
+2026-12-21T06:56:45Z	h13-tg-text-bounded	run	c499947a	9cd63641af913631	exit 0, 0.1 s	holds
+2026-12-21T06:56:45Z	h13-tg-newest-setup-wins	run	c499947a	be97530319f89ae1	exit 0, 0.1 s	holds
+2026-12-21T06:56:45Z	h13-gh-token-encrypted	run	c499947a	0f7b9f2c32e176ff	exit 0, 0.1 s	holds
+2026-12-21T06:56:45Z	h13-gh-token-never-returned	run	c499947a	a83b1e37a64e81ad	exit 0, 0.1 s	holds
+2026-12-21T06:56:45Z	h13-gh-webhook-hmac-constant-time	run	c499947a	6ec44c2db7676171	exit 0, 0.1 s	holds
+2026-12-21T06:56:45Z	h13-gh-webhook-outside-api-v1	run	c499947a	c5ee4e45ba532e4c	exit 0, 0.1 s	holds
+2026-12-21T06:56:45Z	h13-gh-team-admin-only	run	c499947a	8627c8377c73eeb5	exit 0, 0.1 s	holds
+2026-12-21T06:56:45Z	h13-gh-no-echo-loop	run	c499947a	e815fb924d6f6442	exit 0, 0.1 s	holds
+2026-12-21T06:56:45Z	h13-gh-no-backfill	run	c499947a	d0b8b7d72174b988	exit 0, 0.1 s	holds
+2026-12-21T06:56:46Z	h13-gh-delete-unlinks-only	run	c499947a	145d878d77d87193	exit 0, 0.1 s	holds
+2026-12-21T06:56:46Z	h13-gh-base-overridable	run	c499947a	cc1493df78a50743	exit 0, 0.3 s	holds
+2026-12-21T06:56:46Z	h14-fork-no-source-available	run	c499947a	4585e3679cd3e033	exit 0, 0.1 s	holds
+2026-12-21T06:56:46Z	h14-mcp-plugin-id-check	run	c499947a	c6f74522d9144350	exit 0, 0.1 s	holds
+2026-12-21T06:56:46Z	h14-mcp-empty-user-rejected	run	c499947a	f4bc1820d5f5b32b	exit 0, 0.1 s	holds
+2026-12-21T06:56:46Z	h14-tools-read-only	run	c499947a	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-21T06:56:46Z	h14-tools-team-check	run	c499947a	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-21T06:56:46Z	h14-tools-caps	run	c499947a	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-21T06:56:47Z	h14-register-disabled	run	c499947a	c6f74522d9144350	exit 0, 0.1 s	holds
+2026-12-21T06:56:47Z	h14-root-routes	run	c499947a	422cdd4aa80b0c17	exit 0, 0.1 s	holds
+2026-12-21T06:56:47Z	h14-smoke-no-secrets	run	c499947a	b35d479b3f6c692a	exit 0, 0.1 s	holds
+2026-12-21T06:56:47Z	h14-smoke-isolation	run	c499947a	4c75fba0a8ac0cff	exit 0, 0.1 s	holds
+2026-12-22T07:27:55Z	h15-time-minutes-integer	add	af2410fd	e2628318350fbda1	Time is whole integer minutes end to end: INT columns, int Go fields, and hoursToMinutes rounds decimal hours to whole minutes (H15)	unchecked
+2026-12-22T07:27:55Z	h15-time-entry-bounds	add	af2410fd	b29985cf0b3411a2	An entry is 1 to 1440 minutes, an estimate 0 to 59940, a work date in years 2000 to 2099, checked in the store and again by the table checks (H15)	unchecked
+2026-12-22T07:27:56Z	h15-time-owner-or-admin-edits	add	af2410fd	5e04fa04d5e214fe	PATCH and DELETE of a time entry run valid id, load, project access, then owner or team admin, else 403, before any store write; can_edit is owner or admin (H15)	unchecked
+2026-12-22T07:27:56Z	h15-time-admin-logs-for-others-only	add	af2410fd	bbc987c3ea151233	Only a team admin logs time for another user, the target must be a team member, created_by is the caller, and user_id cannot be patched (H15)	unchecked
+2026-12-22T07:28:08Z	h15-time-team-member-only	add	af2410fd	de2668c67adbe145	Every time endpoint checks team membership through issueAccess, projectAccess or timeReportAccess before it touches the store, and the four routes use withTime (H15)	unchecked
+2026-12-22T07:28:09Z	h15-time-estimate-not-in-issue-json	add	af2410fd	938d465eb406e40e	The estimate is in IssueTime only: store.Issue, IssuePatch, the issue handlers and the webapp Issue types carry no estimate (H15)	unchecked
+2026-12-22T07:28:09Z	h15-time-estimate-keeps-update-at	add	af2410fd	b29985cf0b3411a2	SetIssueEstimate changes only estimate_minutes of a live issue and never its update_at (H15)	unchecked
+2026-12-22T07:28:10Z	h15-time-report-excludes-deleted-issues	add	af2410fd	fe6981d6a05021e7	A soft-deleted issue's entries are left out of the project report and cannot be read, patched, deleted or added to (H15)	unchecked
+2026-12-22T07:28:10Z	h15-time-report-range-capped	add	af2410fd	bbc987c3ea151233	The project report validates from, to and a span of at most 366 days before it queries; missing dates are a 400 (H15)	unchecked
+2026-12-22T07:28:11Z	h15-time-report-truncates-5000	add	af2410fd	14ec36456981d494	The project report asks for 5001 rows, returns at most 5000 and sets truncated; the view shows the first-5000 notice (H15)	unchecked
+2026-12-22T07:28:11Z	h15-time-no-ws-or-inbox	add	af2410fd	bbc987c3ea151233	Time code publishes no websocket event and creates no inbox item, activity entry or GitHub sync: the time store has seven methods and the handlers call nothing else (H15)	unchecked
+2026-12-22T07:28:11Z	h15-time-view-not-a-product	add	af2410fd	7216305da141321f	Time is a Tracker view: eleven products stay registered, no time product, and tracker_main wires the Time view (H15)	unchecked
+2026-12-22T07:28:12Z	r1-shell-branding	run	af2410fd	2604e8d4fb53c662	exit 0, 0.2 s	holds
+2026-12-22T07:29:20Z	h15-time-local-day-no-tolocale	add	af2410fd	a56f838adb9507d1	The work day is the local calendar day built from local getters and pad; the time code uses no toLocale, toISOString or Intl (H15)	unchecked
+2026-12-22T07:32:30Z	h15-time-minutes-integer	mutate	af2410fd	e2628318350fbda1	killed 2, survived 18, invalid 0. 20 planted. Report in verify/mutation/h15-time-minutes-integer.txt	killed 2 of 20
+2026-12-22T07:37:04Z	h15-time-estimate-not-in-issue-json	mutate	af2410fd	938d465eb406e40e	killed 0, survived 40, invalid 0. 40 planted of 324 possible, seed 1. Report in verify/mutation/h15-time-estimate-not-in-issue-json.txt	killed 0 of 40
+2026-12-22T07:41:45Z	h15-time-entry-bounds	mutate	af2410fd	b29985cf0b3411a2	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h15-time-entry-bounds.txt	killed 2 of 2
+2026-12-22T07:46:02Z	h15-time-owner-or-admin-edits	mutate	af2410fd	5e04fa04d5e214fe	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h15-time-owner-or-admin-edits.txt	killed 2 of 2
+2026-12-22T07:48:44Z	h15-time-admin-logs-for-others-only	mutate	af2410fd	bbc987c3ea151233	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h15-time-admin-logs-for-others-only.txt	killed 2 of 2
+2026-12-22T07:50:18Z	h15-time-team-member-only	mutate	af2410fd	de2668c67adbe145	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h15-time-team-member-only.txt	killed 2 of 2
+2026-12-22T07:52:18Z	h15-time-estimate-not-in-issue-json	mutate	af2410fd	938d465eb406e40e	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h15-time-estimate-not-in-issue-json.txt	killed 1 of 1
+2026-12-22T07:54:55Z	h15-time-estimate-keeps-update-at	mutate	af2410fd	b29985cf0b3411a2	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h15-time-estimate-keeps-update-at.txt	killed 1 of 1
+2026-12-22T07:57:43Z	h15-time-report-excludes-deleted-issues	mutate	af2410fd	fe6981d6a05021e7	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h15-time-report-excludes-deleted-issues.txt	killed 2 of 2
+2026-12-22T08:02:28Z	h15-time-report-range-capped	mutate	af2410fd	bbc987c3ea151233	killed 1, survived 1, invalid 0. 2 planted. Report in verify/mutation/h15-time-report-range-capped.txt	killed 1 of 2
+2026-12-22T08:06:30Z	h15-time-report-truncates-5000	mutate	af2410fd	14ec36456981d494	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h15-time-report-truncates-5000.txt	killed 2 of 2
+2026-12-22T08:10:27Z	h15-time-no-ws-or-inbox	mutate	af2410fd	bbc987c3ea151233	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h15-time-no-ws-or-inbox.txt	killed 1 of 1
+2026-12-22T08:14:09Z	h15-time-view-not-a-product	mutate	af2410fd	7216305da141321f	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h15-time-view-not-a-product.txt	killed 1 of 1
+2026-12-22T08:18:19Z	h15-time-local-day-no-tolocale	mutate	af2410fd	a56f838adb9507d1	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h15-time-local-day-no-tolocale.txt	killed 1 of 1
+2026-12-22T08:29:55Z	h15-time-report-range-capped	mutate	af2410fd	bbc987c3ea151233	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h15-time-report-range-capped.txt	killed 2 of 2
+2026-12-22T08:30:02Z	r1-shell-branding	run	af2410fd	2604e8d4fb53c662	exit 0, 0.2 s	holds
+2026-12-22T08:30:02Z	r1-text-denylist	run	af2410fd	fe87e3cc00bf1dcd	exit 0, 76 s	holds
+2026-12-22T08:31:18Z	r2-loader	run	af2410fd	fcb107c5704d19a9	exit 0, 0.2 s	holds
+2026-12-22T08:31:18Z	r3-tokens	run	af2410fd	4f0c3955a01d4531	exit 0, 1.1 s	holds
+2026-12-22T08:31:19Z	r4-icons	run	af2410fd	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-22T08:31:19Z	r5-fonts	run	af2410fd	03fb6b1f0a86b327	exit 0, 3.9 s	holds
+2026-12-22T08:31:23Z	s1-egress	run	af2410fd	46690b5dbe0d9e5f	exit 0, 5.4 s	holds
+2026-12-22T08:31:29Z	s1-no-enterprise	run	af2410fd	b538a84bf4d1ab59	exit 0, 2 s	holds
+2026-12-22T08:31:31Z	s1-no-giphy-key	run	af2410fd	167f0882f078176e	exit 0, 1.8 s	holds
+2026-12-22T08:31:32Z	s1-packaging	run	af2410fd	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-22T08:31:33Z	s3-module-path	run	af2410fd	85951fd614336dca	exit 0, 6.3 s	holds
+2026-12-22T08:31:39Z	s6-independence-gate	run	af2410fd	ed2effada9dd5ff6	exit 0, 82.1 s	holds
+2026-12-22T08:33:01Z	h7-drive-team-gate	run	af2410fd	f64668e699c6a2d9	exit 0, 0.1 s	holds
+2026-12-22T08:33:01Z	h7-drive-attachment-only	run	af2410fd	b4b76021ecee6850	exit 0, 0.1 s	holds
+2026-12-22T08:33:01Z	h7-drive-no-channel	run	af2410fd	251d29d377c094b8	exit 0, 0.1 s	holds
+2026-12-22T08:33:01Z	h7-drive-name-rule	run	af2410fd	bd6856abb35c4614	exit 0, 0.1 s	holds
+2026-12-22T08:33:02Z	h8-hr-team-gate	run	af2410fd	c67eb18a13d93d6f	exit 0, 0.1 s	holds
+2026-12-22T08:33:02Z	h8-admin-only	run	af2410fd	f6a9ebddf155c32a	exit 0, 0.1 s	holds
+2026-12-22T08:33:02Z	h8-no-user-copy	run	af2410fd	0b10db0206a87c28	exit 0, 0.1 s	holds
+2026-12-22T08:33:02Z	h8-date-only	run	af2410fd	c27499a84572927e	exit 0, 0.1 s	holds
+2026-12-22T08:33:02Z	h8-name-collate-c	run	af2410fd	23161e4c7064c059	exit 0, 0.1 s	holds
+2026-12-22T08:33:02Z	h9-team-gate	run	af2410fd	14e20532ad226d18	exit 0, 0.1 s	holds
+2026-12-22T08:33:02Z	h9-stage-in-funnel	run	af2410fd	4928b204c87b061f	exit 0, 0.1 s	holds
+2026-12-22T08:33:02Z	h9-org-delete-clears-leads	run	af2410fd	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-22T08:33:02Z	h9-name-collate-c	run	af2410fd	fb200fe819d87644	exit 0, 0.1 s	holds
+2026-12-22T08:33:03Z	h9-customers-reuse-contacts	run	af2410fd	9ce0f9472ce30405	exit 0, 0.1 s	holds
+2026-12-22T08:33:03Z	h9-no-deal-value	run	af2410fd	b6e4330815413ef2	exit 0, 0.1 s	holds
+2026-12-22T08:33:03Z	h10-team-gate	run	af2410fd	65e2ed0d6d20bc1d	exit 0, 0.1 s	holds
+2026-12-22T08:33:03Z	h10-stage-in-vacancy	run	af2410fd	09688dd05a63579a	exit 0, 0.1 s	holds
+2026-12-22T08:33:03Z	h10-candidates-reuse-contacts	run	af2410fd	80f8165fc50ef2e6	exit 0, 0.1 s	holds
+2026-12-22T08:33:03Z	h10-person-delete-clears-applications	run	af2410fd	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-22T08:33:03Z	h10-one-application-per-candidate	run	af2410fd	7b70c2869c3c7bb4	exit 0, 0.1 s	holds
+2026-12-22T08:33:03Z	h10-name-collate-c	run	af2410fd	00dff7773af96b60	exit 0, 0.1 s	holds
+2026-12-22T08:33:03Z	h10-no-interviews	run	af2410fd	3d4a74e18e269791	exit 0, 0.1 s	holds
+2026-12-22T08:33:04Z	h11-team-gate	run	af2410fd	21b74137b6ec8c65	exit 0, 0.1 s	holds
+2026-12-22T08:33:04Z	h11-category-in-team	run	af2410fd	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-22T08:33:04Z	h11-category-delete-guard	run	af2410fd	e9b370e159c62c74	exit 0, 0.1 s	holds
+2026-12-22T08:33:04Z	h11-variants-with-product	run	af2410fd	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-22T08:33:04Z	h11-sku-unique	run	af2410fd	ed72983c99d39ab6	exit 0, 0.1 s	holds
+2026-12-22T08:33:04Z	h11-name-collate-c	run	af2410fd	28689d7caff29591	exit 0, 0.1 s	holds
+2026-12-22T08:33:04Z	h11-no-stock	run	af2410fd	d05c36b9fabe00f3	exit 0, 0.1 s	holds
+2026-12-22T08:33:04Z	h12-team-gate	run	af2410fd	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-22T08:33:05Z	h12-no-overlap	run	af2410fd	fe789cc210b3edac	exit 0, 0.1 s	holds
+2026-12-22T08:33:05Z	h12-grid-bounds	run	af2410fd	78f82ee45340afb5	exit 0, 0.1 s	holds
+2026-12-22T08:33:05Z	h12-delete-keeps-channel	run	af2410fd	fa952da52e641aa5	exit 0, 0.1 s	holds
+2026-12-22T08:33:05Z	h12-create-rollback	run	af2410fd	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-22T08:33:05Z	h12-join-origin	run	af2410fd	9d92c753056d19c2	exit 0, 0.1 s	holds
+2026-12-22T08:33:05Z	h12-calls-egress	run	af2410fd	bc96dce58aa821c8	exit 0, 0.3 s	holds
+2026-12-22T08:33:05Z	h13-tg-token-secret	run	af2410fd	9ff547aa1aae7424	exit 0, 0.1 s	holds
+2026-12-22T08:33:06Z	h13-tg-token-redacted	run	af2410fd	613ccf41a4f8e3af	exit 0, 0.2 s	holds
+2026-12-22T08:33:06Z	h13-tg-webhook-constant-time	run	af2410fd	f44cc46da1a3d7b0	exit 0, 0.2 s	holds
+2026-12-22T08:33:06Z	h13-webhooks-outside-api-v1	run	af2410fd	22b17387f253e015	exit 0, 0.1 s	holds
+2026-12-22T08:33:06Z	h13-tg-code-single-use	run	af2410fd	b463ebc57a2a3353	exit 0, 0.1 s	holds
+2026-12-22T08:33:06Z	h13-tg-private-only	run	af2410fd	716d54a1185786e1	exit 0, 0.1 s	holds
+2026-12-22T08:33:06Z	h13-tg-text-bounded	run	af2410fd	9cd63641af913631	exit 0, 0.1 s	holds
+2026-12-22T08:33:06Z	h13-tg-newest-setup-wins	run	af2410fd	be97530319f89ae1	exit 0, 0.1 s	holds
+2026-12-22T08:33:06Z	h13-gh-token-encrypted	run	af2410fd	0f7b9f2c32e176ff	exit 0, 0.2 s	holds
+2026-12-22T08:33:07Z	h13-gh-token-never-returned	run	af2410fd	a83b1e37a64e81ad	exit 0, 0.1 s	holds
+2026-12-22T08:33:07Z	h13-gh-webhook-hmac-constant-time	run	af2410fd	6ec44c2db7676171	exit 0, 0.2 s	holds
+2026-12-22T08:33:07Z	h13-gh-webhook-outside-api-v1	run	af2410fd	c5ee4e45ba532e4c	exit 0, 0.1 s	holds
+2026-12-22T08:33:07Z	h13-gh-team-admin-only	run	af2410fd	8627c8377c73eeb5	exit 0, 0.2 s	holds
+2026-12-22T08:33:07Z	h13-gh-no-echo-loop	run	af2410fd	e815fb924d6f6442	exit 0, 0.2 s	holds
+2026-12-22T08:33:07Z	h13-gh-no-backfill	run	af2410fd	d0b8b7d72174b988	exit 0, 0.1 s	holds
+2026-12-22T08:33:07Z	h13-gh-delete-unlinks-only	run	af2410fd	145d878d77d87193	exit 0, 0.1 s	holds
+2026-12-22T08:33:08Z	h13-gh-base-overridable	run	af2410fd	cc1493df78a50743	exit 0, 0.3 s	holds
+2026-12-22T08:33:08Z	h14-fork-no-source-available	run	af2410fd	4585e3679cd3e033	exit 0, 0.1 s	holds
+2026-12-22T08:33:08Z	h14-mcp-plugin-id-check	run	af2410fd	c6f74522d9144350	exit 0, 0.1 s	holds
+2026-12-22T08:33:08Z	h14-mcp-empty-user-rejected	run	af2410fd	f4bc1820d5f5b32b	exit 0, 0.1 s	holds
+2026-12-22T08:33:08Z	h14-tools-read-only	run	af2410fd	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-22T08:33:08Z	h14-tools-team-check	run	af2410fd	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-22T08:33:09Z	h14-tools-caps	run	af2410fd	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-22T08:33:09Z	h14-register-disabled	run	af2410fd	c6f74522d9144350	exit 0, 0.2 s	holds
+2026-12-22T08:33:09Z	h14-root-routes	run	af2410fd	422cdd4aa80b0c17	exit 0, 0.2 s	holds
+2026-12-22T08:33:09Z	h14-smoke-no-secrets	run	af2410fd	b35d479b3f6c692a	exit 0, 0.2 s	holds
+2026-12-22T08:33:09Z	h14-smoke-isolation	run	af2410fd	4c75fba0a8ac0cff	exit 0, 0.1 s	holds
+2026-12-22T08:33:09Z	h15-time-minutes-integer	run	af2410fd	e2628318350fbda1	exit 0, 0.2 s	holds
+2026-12-22T08:33:09Z	h15-time-entry-bounds	run	af2410fd	b29985cf0b3411a2	exit 0, 0.1 s	holds
+2026-12-22T08:33:10Z	h15-time-owner-or-admin-edits	run	af2410fd	5e04fa04d5e214fe	exit 0, 0.2 s	holds
+2026-12-22T08:33:10Z	h15-time-admin-logs-for-others-only	run	af2410fd	bbc987c3ea151233	exit 0, 0.2 s	holds
+2026-12-22T08:33:10Z	h15-time-team-member-only	run	af2410fd	de2668c67adbe145	exit 0, 0.3 s	holds
+2026-12-22T08:33:10Z	h15-time-estimate-not-in-issue-json	run	af2410fd	938d465eb406e40e	exit 0, 0.2 s	holds
+2026-12-22T08:33:11Z	h15-time-estimate-keeps-update-at	run	af2410fd	b29985cf0b3411a2	exit 0, 0.2 s	holds
+2026-12-22T08:33:11Z	h15-time-report-excludes-deleted-issues	run	af2410fd	fe6981d6a05021e7	exit 0, 0.2 s	holds
+2026-12-22T08:33:11Z	h15-time-report-range-capped	run	af2410fd	bbc987c3ea151233	exit 0, 0.3 s	holds
+2026-12-22T08:33:11Z	h15-time-report-truncates-5000	run	af2410fd	14ec36456981d494	exit 0, 0.2 s	holds
+2026-12-22T08:33:11Z	h15-time-no-ws-or-inbox	run	af2410fd	bbc987c3ea151233	exit 0, 0.1 s	holds
+2026-12-22T08:33:12Z	h15-time-view-not-a-product	run	af2410fd	7216305da141321f	exit 0, 0.2 s	holds
+2026-12-22T08:33:12Z	h15-time-local-day-no-tolocale	run	af2410fd	a56f838adb9507d1	exit 0, 0.2 s	holds
+2026-12-22T08:33:48Z	h8-no-user-copy	sync	af2410fd	0b10db0206a87c28	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:48Z	h9-customers-reuse-contacts	sync	af2410fd	9ce0f9472ce30405	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:49Z	h9-no-deal-value	sync	af2410fd	b6e4330815413ef2	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:49Z	h10-candidates-reuse-contacts	sync	af2410fd	80f8165fc50ef2e6	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:50Z	h10-no-interviews	sync	af2410fd	3d4a74e18e269791	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:50Z	h11-no-stock	sync	af2410fd	d05c36b9fabe00f3	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:51Z	h13-webhooks-outside-api-v1	sync	af2410fd	22b17387f253e015	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:52Z	h13-tg-newest-setup-wins	sync	af2410fd	be97530319f89ae1	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:52Z	h13-gh-webhook-outside-api-v1	sync	af2410fd	c5ee4e45ba532e4c	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:53Z	h13-gh-team-admin-only	sync	af2410fd	8627c8377c73eeb5	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:53Z	h13-gh-base-overridable	sync	af2410fd	cc1493df78a50743	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds
+2026-12-22T08:33:54Z	h14-root-routes	sync	af2410fd	422cdd4aa80b0c17	Read the H15 diff (HEAD~2..HEAD) of the covered files: only additive time routes in api.go, the time store field in plugin.go, and time client functions and types in client.ts and types.ts. Nothing this property covers changed; the check passes.	holds

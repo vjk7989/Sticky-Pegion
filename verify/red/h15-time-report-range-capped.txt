@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_report_range_capped.check.mjs
+# defect: workbench/server/store/time.go:21 edit: cap raised
+# exit: 1
+# digest: 649738a7f9928f8a
+FAIL  h15-time-report-range-capped. a planted defect made the check fail at workbench/server/store/time.go:21: edit: cap raised (exit 1)
+FAIL H15 the report range is at most 366 days
+  - store/time.go: maxProjectTimeSpan is not 366

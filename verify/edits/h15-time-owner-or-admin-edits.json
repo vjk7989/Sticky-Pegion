@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/api_time.go","find":"rep.UserID != me && !p.isTeamAdmin(me, proj.TeamID)","replace":"false","why":"any member may edit any entry"},
+{"file":"workbench/server/api_time.go","find":"CanEdit: admin || rep.UserID == me","replace":"CanEdit: true","why":"can_edit always true"}
+]

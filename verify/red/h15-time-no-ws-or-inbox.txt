@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_no_ws_or_inbox.check.mjs
+# defect: workbench/server/api_time.go:118 edit: create publishes a websocket event
+# exit: 1
+# digest: 54e901620bc75b94
+FAIL  h15-time-no-ws-or-inbox. a planted defect made the check fail at workbench/server/api_time.go:118: edit: create publishes a websocket event (exit 1)
+FAIL H15 time has no websocket event, inbox item or activity entry
+  - api_time.go: uses publish

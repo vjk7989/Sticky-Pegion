@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_estimate_not_in_issue_json.check.mjs
+# defect: workbench/server/store/issues.go:37 edit: Issue gains an estimate
+# exit: 1
+# digest: a7aa10497d859626
+FAIL  h15-time-estimate-not-in-issue-json. a planted defect made the check fail at workbench/server/store/issues.go:37: edit: Issue gains an estimate (exit 1)
+FAIL H15 the estimate is not part of the issue JSON
+  - store/issues.go: mentions an estimate
+  - store.Issue has an estimate field
+  - workbench/server/store/issues.go: mentions an estimate

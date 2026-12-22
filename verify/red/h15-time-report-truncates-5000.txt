@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_report_truncates_5000.check.mjs
+# defect: workbench/server/store/time.go:261 edit: asks for exactly the limit
+# exit: 1
+# digest: d84a47c80d788dea
+FAIL  h15-time-report-truncates-5000. a planted defect made the check fail at workbench/server/store/time.go:261: edit: asks for exactly the limit (exit 1)
+FAIL H15 the report is cut at 5000 entries and says so
+  - store/time.go: the report does not ask for limit+1 rows

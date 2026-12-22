@@ -1,0 +1,3 @@
+[
+{"file":"webapp/workbench/src/components/tracker_main.tsx","find":"type View = 'list' | 'board' | 'table' | 'time';","replace":"type View = 'list' | 'board' | 'table';","why":"Time view removed"}
+]

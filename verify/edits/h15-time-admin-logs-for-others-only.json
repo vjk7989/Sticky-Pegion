@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/api_time.go","find":"body.UserID != me && !p.isTeamAdmin(me, proj.TeamID)","replace":"false","why":"any member logs for others"},
+{"file":"workbench/server/api_time.go","find":"CreatedBy: me}","replace":"CreatedBy: body.UserID}","why":"created_by is the target"}
+]

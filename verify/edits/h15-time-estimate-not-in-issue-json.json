@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/store/issues.go","find":"\tDeleteAt    int64    `json:\"delete_at\"`\n}","replace":"\tDeleteAt    int64    `json:\"delete_at\"`\n\tEstimateMinutes int `json:\"estimate_minutes\"`\n}","why":"Issue gains an estimate"}
+]

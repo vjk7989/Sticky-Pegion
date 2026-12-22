@@ -1,7 +1,13 @@
 # hand-off
-_Last updated: 2026-12-21, Phase 3 H14 AI assistant closed (Agents fork + workbench MCP tools on master). Read this, then `todo.md`, then the ADRs (latest is ADR-165)._
+_Last updated: 2026-12-22, Phase 3 H15 Time reports closed (on master af2410fd). Read this, then `todo.md`, then the ADRs (latest is ADR-172)._
 
 ## State
+- **Phase 3 H15 Time reports closed** (2026-12-22). Plan: `docs/plans/phase-3-h15-time.md`. ADRs 166-172. Branch `ci/h15-time`, on master af2410fd (PR #15 CI green). 100x holds 88/88.
+  - Migration 000013: `wb_issues.estimate_minutes` (not in `store.Issue`/issue JSON, does not bump `update_at`) and `wb_time_reports` (integer minutes 1-1440, `work_date` local day, `created_by`, denormalised `project_id`). `store/time.go`, `api_time.go`.
+  - Rights: own entries; a team admin logs for another member and edits/deletes any; any member sets the estimate. Report: Tracker "Time" view (4th view, not a product), ≤366 days, ≤5000 rows with `truncated`, soft-deleted issues excluded. No ws event, inbox or activity.
+  - Guard tests a new migration trips: the 10 store tests pinning the max migration version (now 13).
+  - 100x id rule: ids must be lowercase (`h15-time-local-day-no-tolocale`). Adding routes/fields to `api.go`, `plugin.go`, `client.ts`, `types.ts` makes ~12 older rows stale; re-run their checks, then `100x verify sync` with a note.
+  - C: fills during `100x verify mutate` (copies to temp); delete leftover `verify-mutate-*` temp copies if it reports disk full.
 - **Phase 3 H14 AI assistant closed** (2026-12-21). Plan: `docs/plans/phase-3-h14-ai.md`. ADRs 157-165. Branch `ci/h14-ai`, on master (PR #14 CI green incl. agents-smoke 8/8). 100x holds 75/75.
   - Fork of Mattermost Agents v2.16.0 at `G:/saas-run/agents` = public vjk7989/Sticky-Pegion-Agents (release v2.16.0-sp.1, asset `mattermost-ai-2.16.0-sp.1.tar.gz`). Plugin id stays `mattermost-ai`. Source Available `enterprise/` replaced by our Apache `enterprise/license.go` (Enterprise level; EA caps denied); tests pin levels with `enterprisetest.CheckerAt`. Fork CI `.github/workflows/build.yml` (independence check, Go + pgvector, web + i18n, dist, release on `v*` tags). Fork i18n keys are content hashes: regenerate with formatjs CLI 6.18.0 (command in ADR notes / plan).
   - Workbench: `agents_mcp.go` (plugin MCP server, 403 unless `Mattermost-Plugin-ID: mattermost-ai`; user from `X-Mattermost-UserID`; registers disabled with auto_run_in_dm) and `ai_tools.go` (`search_issues`, `get_issue`, caller's teams only, caps 20 / 4,000 runes). Root route `/mcp` in `api.go`. Admin enables "Sticky Pigeon Workbench" in Agents MCP settings; no provider configured by default.
@@ -87,7 +93,7 @@ _Last updated: 2026-12-21, Phase 3 H14 AI assistant closed (Agents fork + workbe
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. H15 Time reports (ADR-051): plan with lean-planner, ask the user's decisions before developers start. Then H16 Test management, H17 QMS, H18 Custom cards, H19 Surveys + recorder.
+1. H16 Test management (test suite, case, run, result; results link to issues): plan with lean-planner, ask the user's decisions before developers start. Then H17 QMS, H18 Custom cards, H19 Surveys + recorder.
 2. LangBot: not adopted at H14 (ADR-157); the workbench MCP server is standard MCP, so LangBot could use it later (backlog).
 3. Disk: D:\$WINDOWS.~TMP (6.6 GB) needs admin: the user runs Disk Cleanup → Clean up system files. The Enzi leftover-folder cleanup was stopped partway twice; resume only if the user asks.
 4. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.

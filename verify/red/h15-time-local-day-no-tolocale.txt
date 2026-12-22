@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_local_day_no_toLocale.check.mjs
+# defect: webapp/workbench/src/time_units.ts:28 edit: UTC day
+# exit: 1
+# digest: 66a7c70adc52cf32
+FAIL  h15-time-local-day-no-tolocale. a planted defect made the check fail at webapp/workbench/src/time_units.ts:28: edit: UTC day (exit 1)
+FAIL H15 the work day is the local day, without toLocale
+  - webapp/workbench/src/time_units.ts: uses a locale or UTC date formatter
+  - time_units.ts: todayLocal is not built from local getters and pad

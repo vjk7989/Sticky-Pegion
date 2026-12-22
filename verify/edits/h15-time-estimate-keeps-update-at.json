@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/store/time.go","find":"`UPDATE wb_issues SET estimate_minutes = $2 WHERE","replace":"`UPDATE wb_issues SET estimate_minutes = $2, update_at = 1 WHERE","why":"estimate bumps update_at"}
+]

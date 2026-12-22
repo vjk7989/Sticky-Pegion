@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/time.go","find":"projectTimeLimit+1)","replace":"projectTimeLimit)","why":"asks for exactly the limit"},
+{"file":"workbench/server/store/time.go","find":"return out[:projectTimeLimit], true, nil","replace":"return out[:projectTimeLimit], false, nil","why":"truncated never set"}
+]

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_entry_bounds.check.mjs
+# defect: workbench/server/store/time.go:80 edit: entry minutes may be 0
+# exit: 1
+# digest: c3531a43ac820857
+FAIL  h15-time-entry-bounds. a planted defect made the check fail at workbench/server/store/time.go:80: edit: entry minutes may be 0 (exit 1)
+FAIL H15 entry minutes 1-1440, estimate 0-59940
+  - store/time.go: validReportMinutes is not 1..max

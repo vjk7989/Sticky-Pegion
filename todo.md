@@ -196,7 +196,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H13 | Integrations | `[x]` | H13a Telegram + H13b GitHub on master; calendar sync backlog |
 | H14 | AI (Agents fork) | `[x]` | AI assistant; master after V100 |
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
-| H15 | Time reports (ADR-051) | `[.]` | plan docs/plans/phase-3-h15-time.md; decisions A/B/A/A |
+| H15 | Time reports (ADR-051) | `[x]` | closed 2026-12-22; ADRs 166-172 |
 | H16 | Test management | `[ ]` |  |
 | H17 | Controlled documents / QMS | `[ ]` |  |
 | H18 | Custom cards + processes | `[ ]` |  |
@@ -458,8 +458,8 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H15.7 | Issue panel Time section | `[x]` | local gate green |
 | H15.8 | Tracker Time view | `[x]` | local gate green |
 | H15.9 | Codebase map | `[x]` | local gate green |
-| H15.R | Whole suites, PR, CI, merge | `[ ]` |  |
-| H15.V100 | 100x H15 invariants | `[ ]` |  |
+| H15.R | Whole suites, PR, CI, merge | `[x]` | CI green PR #15; on master af2410fd |
+| H15.V100 | 100x H15 invariants | `[x]` | 100x 88/88 |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

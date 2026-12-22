@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_admin_logs_for_others_only.check.mjs
+# defect: workbench/server/api_time.go:106 edit: any member logs for others
+# exit: 1
+# digest: 5a9bba60dda73ac7
+FAIL  h15-time-admin-logs-for-others-only. a planted defect made the check fail at workbench/server/api_time.go:106: edit: any member logs for others (exit 1)
+FAIL H15 only a team admin logs time for others
+  - api_time.go: create has no 403 guard for a non-admin logging for another user
+  - api_time.go: requireTeamUser does not run after the admin guard

@@ -1,0 +1,3 @@
+[
+{"file":"webapp/workbench/src/time_units.ts","find":"${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}","replace":"${d.toISOString().slice(0, 10)}","why":"UTC day"}
+]

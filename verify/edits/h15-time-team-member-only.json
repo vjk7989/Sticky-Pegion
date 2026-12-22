@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/api_time.go","find":"issue, _ := p.issueAccess(w, r)\n\tif issue == nil {\n\t\treturn\n\t}\n\tvar body struct {\n\t\tMinutes","replace":"var issue *store.Issue\n\tvar body struct {\n\t\tMinutes","why":"estimate handler skips access"},
+{"file":"workbench/server/api_time.go","find":"proj := p.projectAccess(w, r, rep.ProjectID)\n\tif proj == nil {\n\t\treturn nil\n\t}\n","replace":"proj := &store.Project{}\n","why":"report access skips project check"}
+]

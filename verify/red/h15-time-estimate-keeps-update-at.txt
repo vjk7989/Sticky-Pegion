@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h15_time_estimate_keeps_update_at.check.mjs
+# defect: workbench/server/store/time.go:128 edit: estimate bumps update_at
+# exit: 1
+# digest: dce8616e99cdbcdd
+FAIL  h15-time-estimate-keeps-update-at. a planted defect made the check fail at workbench/server/store/time.go:128: edit: estimate bumps update_at (exit 1)
+FAIL H15 the estimate keeps update_at
+  - store/time.go: SetIssueEstimate is not a single estimate_minutes update
+  - store/time.go: SetIssueEstimate touches update_at
