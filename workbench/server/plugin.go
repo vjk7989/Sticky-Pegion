@@ -77,6 +77,9 @@ type Plugin struct {
 	// qa serves test suites and cases.
 	qa qaStore
 
+	// docControl serves controlled document releases.
+	docControl docControlStore
+
 	// funnels serves the team's CRM funnels.
 	funnels funnelStore
 
@@ -164,6 +167,7 @@ func (p *Plugin) migrateDB() error {
 	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive, p.departments, p.contacts, p.people, p.timeOff, p.funnels, p.leads, p.vacancies, p.applications, p.productCategories, p.products, p.rooms = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
 	p.time = st
 	p.qa = st
+	p.docControl = st
 	p.github = st
 	p.blobs = pluginBlobs{p}
 	return nil

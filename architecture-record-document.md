@@ -1037,3 +1037,24 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-179: `wb_test_cases.project_id` is denormalised; Go files use a `qa` prefix (2026-12-22)
 - Cases and issues never change project, so the copy cannot go stale. Files are `api_qa_*.go` / `store/qa_*.go` and tests `TestQA…`, so they cannot be confused with `_test.go` files and `-run QA` selects exactly them.
+
+## ADR-180: H17 Controlled documents scope (2026-12-22)
+- User answers: Q1 A (the author picks approvers, all must approve, one rejection closes, no self-approval), Q2 A (one-click signing), Q3 A (effective right after the last approval), Q4 B (everyone in the team confirms reading). Defaults: it lives inside Documents on any doc; any team member submits and reads all releases and sign-offs; the submitter or a team admin withdraws; only a team admin retires. Out of scope: document codes, categories, templates, a reviewer step, major/minor versions, scheduled dates, periodic review, reminders, choosing readers, quizzes, change requests, certified e-signatures, export, a team-wide register, AI/MCP tools. It is not a compliance claim (ISO 9001, 21 CFR Part 11 not assessed).
+
+## ADR-181: A release is an immutable snapshot in its own table (2026-12-22)
+- `wb_doc_releases` copies title and content at submit; no code updates them. `wb_doc_versions` cannot serve: it overwrites within 10 minutes and keeps 50 (ADR-031). A doc is controlled when it has a release; there is no flag on `wb_docs` or in `DocMeta`. Releases are never pruned.
+
+## ADR-182: Release states and numbers (2026-12-22)
+- review → effective, rejected or withdrawn; effective → superseded or retired. Partial unique indexes allow one review and one effective release per doc. The number (max + 1) is assigned only when a release becomes effective, so rejections leave no gaps.
+
+## ADR-183: Approvals and reading confirmations share `wb_doc_signoffs` (2026-12-22)
+- Approver rows (1..20) are created pending at submit. A reader row is written only when a person confirms; the primary key allows one per release. Required readers are the team's current active, non-bot members, guests, the submitter and approvers included, computed live from `GetUsersInTeam` and never stored. `GetUsers` with `InTeamId` must not be used: it ignores the team. The list and detail routes never load the team. Signing is always as the caller.
+
+## ADR-184: Every control write locks the doc row first (2026-12-22)
+- Submit, sign and close take the doc's row lock, then re-read the release. `DeleteDoc` checks for a review or effective release after its soft-delete UPDATE in the same transaction and rolls back with a conflict, which closes the race with a concurrent submit.
+
+## ADR-185: H17 writes inbox items (2026-12-22)
+- Unlike ADR-171/178, approvers and readers must be told, through the existing `doc` kind: "Approval requested" to approvers, "Release rejected" to the submitter, "Version N is official. Please read and confirm it" to the team except the last approver. The team notice runs in a background goroutine, 200 members per insert, on its own 5 minute context, with no retry. The bar on the doc is the reliable reminder. Notice failures never change the response. No other events.
+
+## ADR-186: The control UI is a bar above the editor (2026-12-22)
+- `DocControl` sits above `DocEditor` in `docs_main.tsx`; it is not a fourth aside tab or a product. The draft stays editable during review. "Submit for approval" shows whenever nothing is in review. Details opens on the release waiting for the viewer's approval, else the effective one, else the newest. Approve, Reject and the reading button need the frozen text to be loaded.

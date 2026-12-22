@@ -45,7 +45,7 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_products.go` | Product routes (`/teams/{id}/products`, `/products/{id}`): any team member reads and writes; PUT replaces the variant list |
 | `api_rooms.go` | Office room routes (`/teams/{id}/rooms`, `/rooms/{id}`): any team member reads and writes; POST makes the room's public channel first and deletes it again if the row fails; PATCH moves; DELETE keeps the channel; responses add the channel `name` and `channel_name`; each write publishes `rooms_changed` |
 | `hooks.go` | Post hooks: `@mention` parsing (`parseMentions`), issue-key refs from posts (ADR-023) |
-| `docs_notify.go` | Doc saves and comments: issue refs into `wb_refs`, new `@mentions` into the inbox (ADR-032/033) |
+| `docs_notify.go` | Doc saves and comments: issue refs into `wb_refs`, new `@mentions` into the inbox (ADR-032/033); release notices: `notifyDocUsers` (approval requested, rejected), `notifyTeamToRead` and `notifyTeamToReadAsync` (new official version, whole team, in the background) |
 | `websocket.go` | `wirePayload`, `publishToTeam`, `publishToUser` |
 | `telegram.go` | Telegram Bot API client (`tgClient`: `getMe`, `setWebhook`, `sendMessage`; errors never carry the token), `webhookSecret` (HMAC of the token), KV link helpers `tgChat`, `tgLink`, `tgUnlink` (`tgchat_`, `tguser_`, `tgcode_` keys) |
 | `configuration.go` | `OnConfigurationChange`: reads the `TelegramBotToken` secret setting (plugin.json `settings_schema`); with a token and an https Site URL it runs `getMe` and `setWebhook` in a goroutine and stores `p.tg`; otherwise Telegram stays off |
@@ -58,6 +58,7 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_time.go` | Time routes: `GET/POST /issues/{id}/time`, `PUT /issues/{id}/estimate`, `PATCH/DELETE /time/{id}`, `GET /projects/{id}/time?from=&to=`; member read, owner or team admin edits, admin can log for others |
 | `api_qa_cases.go` | Test suite and case routes (`GET /projects/{id}/tests`, `POST /projects/{id}/test-suites`, `PATCH/DELETE /test-suites/{id}`, `POST /test-suites/{id}/cases`, `PATCH/DELETE /test-cases/{id}`); `qaStore` interface (503 via `withQA`); any member of the project reads and writes |
 | `api_qa_runs.go` | Test run and result routes (`GET/POST /projects/{id}/test-runs`, `GET/DELETE /test-runs/{id}`, `PATCH /test-results/{id}`: status, note, `issue_number`) |
+| `api_doc_control.go` | Controlled document routes (`GET/POST /docs/{doc_id}/releases`, `GET /doc-releases/{release_id}`, `GET /doc-releases/{release_id}/readers`, `POST /doc-releases/{release_id}/sign`, `POST /doc-releases/{release_id}/close`); `docControlStore` interface (503 via `withDocControl`); `eachTeamMemberPage`; any team member submits and reads, the submitter or a team admin withdraws, only a team admin retires |
 | `github_webhook.go` | `POST /webhooks/github/{project_id}` on the root router, checked by HMAC `X-Hub-Signature-256`; applies `issues` events (opened, edited, closed, reopened create or update an issue; deleted, transferred only unlink) |
 | `github_sync.go` | `ghPushAsync` (goroutine with recover, no retry) mirrors a created or edited issue (title, description, open or closed) to GitHub and links it on first touch; a failure sets the repo `last_error` |
 | `agents_mcp.go` | Plugin MCP server for the Agents plugin (`mattermost-ai`): `agentsMCP.ServeHTTP` answers 403 unless `Mattermost-Plugin-ID` is exactly `mattermost-ai`, then takes the user from `X-Mattermost-UserID` (`mcpUserID`, empty user is a tool error); stateless streamable HTTP with JSON responses. Registers with Agents through `PluginHTTP` (`/bridge/v1/mcp/register`, `enabled:false`, default policy `auto_run_in_dm` for both tools), retries with backoff, honours the reregister header, unregisters on stop |
@@ -76,11 +77,12 @@ Store (`workbench/server/store`):
 | `store/time.go` | Time reports and estimates: list per issue, add, patch, delete, `ListProjectTime` (date range, capped rows, `truncated`) |
 | `store/qa_cases.go` | Test suites and cases: list per project (capped cases, `truncated`), create, rename or patch, delete |
 | `store/qa_runs.go` | Test runs and results: a run is a snapshot of the selected suites' cases (all suites if none given), list, get, delete; a result links one issue by number in the same project (0 unlinks) |
+| `store/doc_control.go` | Controlled documents: a release is a frozen copy of a doc; submit, list, get, readers, sign (approve, reject, read) and close (withdraw, retire); every write locks the doc row first |
 | `refs.go` | `wb_refs` (post, issue and doc sources → issues), `ParseIssueKeys`, backlinks |
 | `inbox.go` | `wb_inbox` (mention, reply, issue, doc and event items; `AddEventItems` keeps the activity kind in `snippet`, `ListInbox` joins the event title and start) |
 | `rrule.go` | RRULE subset (`ParseRRule`, `SeriesEnd`, `Expand`, `ValidEventTZ`), wall-clock stepping in the event zone |
 | `calendars.go`, `events.go` | `wb_calendars` (team and personal), `wb_events` and participants; range listing expands series, earliest `limit` occurrences win |
-| `docs.go` | `wb_teamspaces`, `wb_docs`, `wb_doc_versions`, `wb_doc_links`; tree, versioning, snapshots |
+| `docs.go` | `wb_teamspaces`, `wb_docs`, `wb_doc_versions`, `wb_doc_links`; tree, versioning, snapshots; `DeleteDoc` refuses a subtree with a release in review or effective |
 | `drive.go` | Drive folders: `ListDrive`, `ValidDriveName`, folder depth 10, move cycle check, same-team folder lock |
 | `drive_files.go` | Drive files and soft delete |
 | `migrations/000006_drive.up.sql` | `wb_drive_folders`, `wb_drive_files` |
@@ -92,6 +94,7 @@ Store (`workbench/server/store`):
 | `migrations/000012_github.up.sql` | `wb_github_repos` (one per project: repo, sealed token and secret, hook id, `last_error`), `wb_github_issue_links` (issue to GitHub number, unique per project and number) |
 | `migrations/000013_time.up.sql` | `wb_time_reports` (issue, user, work date, minutes, note, `created_by`) and `wb_issues.estimate_minutes` |
 | `migrations/000014_qa.up.sql` | `wb_test_suites`, `wb_test_cases`, `wb_test_runs`, `wb_test_results` (copy of suite name, title and steps; `case_id` and `issue_id` set null on delete) |
+| `migrations/000015_doc_control.up.sql` | `wb_doc_releases` (one in review and one effective per doc), `wb_doc_signoffs` (approver and reader rows) |
 | `departments.go` | Department tree store: unique names, parent cycle and depth guard, head user; delete clears `wb_vacancies.department_id` |
 | `hr_profiles.go` | HR fields per user and team (not identity); full-replace put |
 | `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people and clears `wb_leads.customer_id`, person delete removes its `wb_applications` |
@@ -134,8 +137,10 @@ the websocket handlers, and reloads stores on reconnect.
 | `calendar_layout.ts`, `tz.ts` | Pure layout (week days, month grid, day segments, overlap columns, snap, month chips) and zone math on native `Intl` |
 | `event_form.ts` | Event dialog model: RRULE build/parse (ADR-038 subset), form state, validation, edit diff |
 | `components/tracker_main.tsx` + `issue_*`, `meta_*`, `project_nav`, `filter_bar` | Tracker UI (list, board, table, Time and Tests views; Tests is the 5th Tracker view, not a product) |
-| `components/docs_main.tsx`, `docs_nav.tsx` | Documents product: navigator tree, search, starred, recent, restore |
+| `components/docs_main.tsx`, `docs_nav.tsx` | Documents product: navigator tree, search, starred, recent, restore; `docs_main` shows the release bar above the editor |
 | `components/doc_editor.tsx`, `doc_link_picker.tsx` | TipTap editor, autosave on per-doc sessions, conflict banner, link picker |
+| `components/doc_control.tsx` | Release bar of a doc: status, details, approve, reject, confirm reading, withdraw, retire, reading confirmations |
+| `components/doc_release_form.tsx` | Submit for approval: change note and approver picker |
 | `components/doc_aside.tsx` | Comments, History and Links tabs |
 | `components/inbox_main.tsx`, `backlinks.tsx` | Inbox and "Mentioned in" lists |
 | `components/telegram_dialog.tsx` | Inbox Telegram dialog: connect, status, disconnect (`client.ts` has the matching telegram calls) |

@@ -2,8 +2,10 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"slices"
+	"time"
 
 	"github.com/mattermost/mattermost/server/public/model"
 
@@ -112,4 +114,60 @@ func (p *Plugin) notifyMentions(r *http.Request, d *store.Doc, snippet string, n
 	for _, it := range inserted {
 		p.publishToUser("inbox_item", it.UserID, map[string]any{"item": it})
 	}
+}
+
+// notifyDocUsers adds one "doc" inbox item with text for each user other than
+// the actor and publishes it. Failures are only logged.
+func (p *Plugin) notifyDocUsers(ctx context.Context, docID, teamID, actorID, text string, userIDs []string) {
+	defer p.recoverHook("notifyDocUsers")
+	if p.docInbox == nil {
+		return
+	}
+	var items []*store.InboxItem
+	for _, id := range userIDs {
+		if id != actorID {
+			items = append(items, &store.InboxItem{UserID: id, Kind: "doc", TeamID: teamID, DocID: docID, ActorID: actorID, Snippet: text})
+		}
+	}
+	if len(items) == 0 {
+		return
+	}
+	inserted, err := p.docInbox.AddDocItems(ctx, items)
+	if err != nil {
+		p.API.LogError("workbench: add doc inbox items failed", "doc_id", docID, "error", err.Error())
+		return
+	}
+	for _, it := range inserted {
+		p.publishToUser("inbox_item", it.UserID, map[string]any{"item": it})
+	}
+}
+
+// notifyTeamToRead asks every team member but the actor to read a release that
+// just became effective, one page of members at a time.
+func (p *Plugin) notifyTeamToRead(ctx context.Context, release *store.DocRelease, actorID string) {
+	text := fmt.Sprintf("Version %d is official. Please read and confirm it", release.Number)
+	err := p.eachTeamMemberPage(release.TeamID, func(users []*model.User) {
+		ids := make([]string, len(users))
+		for i, u := range users {
+			ids[i] = u.Id
+		}
+		p.notifyDocUsers(ctx, release.DocID, release.TeamID, actorID, text, ids)
+	})
+	if err != nil {
+		p.API.LogError("workbench: get team members failed", "doc_id", release.DocID, "error", err.Error())
+	}
+}
+
+// notifyTeamToReadAsync runs notifyTeamToRead after the response, on its own
+// context because the request's is cancelled by then.
+func (p *Plugin) notifyTeamToReadAsync(release *store.DocRelease, actorID string) {
+	if p.docInbox == nil {
+		return
+	}
+	go func() {
+		defer p.recoverHook("notifyTeamToRead")
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		defer cancel()
+		p.notifyTeamToRead(ctx, release, actorID)
+	}()
 }

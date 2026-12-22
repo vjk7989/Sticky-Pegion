@@ -661,6 +661,15 @@ func (s *Store) DeleteDoc(ctx context.Context, id string) (ids []string, err err
 	if _, err = tx.ExecContext(ctx, `UPDATE wb_docs SET delete_at = $2, update_at = $2 WHERE id = ANY($1)`, arr, now); err != nil {
 		return nil, err
 	}
+	// Checked after the UPDATE: it waits for a submit holding a doc row lock, so
+	// that release is visible here.
+	var controlled bool
+	if err = tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM wb_doc_releases WHERE doc_id = ANY($1) AND status IN ('review','effective'))`, arr).Scan(&controlled); err != nil {
+		return nil, err
+	}
+	if controlled {
+		return nil, fmt.Errorf("%w: withdraw or retire the controlled document first", ErrConflict)
+	}
 	for _, q := range []string{
 		`DELETE FROM wb_refs WHERE source_kind = 'doc' AND source_id = ANY($1)`,
 		`DELETE FROM wb_doc_links WHERE source_doc_id = ANY($1)`,

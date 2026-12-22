@@ -155,6 +155,12 @@ func newRouter(p *Plugin) *mux.Router {
 	api.HandleFunc("/projects/{project_id}/test-runs", route(map[string]http.HandlerFunc{http.MethodGet: qa(p.handleListTestRuns), http.MethodPost: qa(p.handleCreateTestRun)}))
 	api.HandleFunc("/test-runs/{run_id}", route(map[string]http.HandlerFunc{http.MethodGet: qa(p.handleGetTestRun), http.MethodDelete: qa(p.handleDeleteTestRun)}))
 	api.HandleFunc("/test-results/{result_id}", route(map[string]http.HandlerFunc{http.MethodPatch: qa(p.handlePatchTestResult)}))
+	dc := p.withDocControl
+	api.HandleFunc("/docs/{doc_id}/releases", route(map[string]http.HandlerFunc{http.MethodGet: dc(p.handleListDocReleases), http.MethodPost: dc(p.handleSubmitDocRelease)}))
+	api.HandleFunc("/doc-releases/{release_id}", route(map[string]http.HandlerFunc{http.MethodGet: dc(p.handleGetDocRelease)}))
+	api.HandleFunc("/doc-releases/{release_id}/readers", route(map[string]http.HandlerFunc{http.MethodGet: dc(p.handleListDocReaders)}))
+	api.HandleFunc("/doc-releases/{release_id}/sign", route(map[string]http.HandlerFunc{http.MethodPost: dc(p.handleSignDocRelease)}))
+	api.HandleFunc("/doc-releases/{release_id}/close", route(map[string]http.HandlerFunc{http.MethodPost: dc(p.handleCloseDocRelease)}))
 	fu := p.withFunnels
 	api.HandleFunc("/teams/{team_id}/funnels", route(map[string]http.HandlerFunc{http.MethodGet: fu(p.handleListFunnels), http.MethodPost: fu(p.handleCreateFunnel)}))
 	api.HandleFunc("/funnels/{funnel_id}", route(map[string]http.HandlerFunc{http.MethodPut: fu(p.handlePutFunnel), http.MethodDelete: fu(p.handleDeleteFunnel)}))

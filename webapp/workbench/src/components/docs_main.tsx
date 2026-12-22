@@ -5,6 +5,7 @@ import React, {useEffect, useRef, useState} from 'react';
 
 import DocAside from './doc_aside';
 import type {AsideTab} from './doc_aside';
+import {DocControl} from './doc_control';
 import DocEditor from './doc_editor';
 import DocsNav from './docs_nav';
 import Loading from './loading';
@@ -27,6 +28,10 @@ const styles = {
     navCard: {display: 'flex', flexShrink: 0, overflow: 'hidden', background: sp.navBg, border: `1px solid ${sp.border}`, borderRadius: sp.radius8},
     primary: {marginTop: sp.space12, padding: `${sp.space8} 14px`, border: 'none', borderRadius: sp.radius4, background: sp.primary, color: sp.primaryText, cursor: 'pointer'},
     muted: {opacity: 0.7},
+
+    // The editor is 100% high and scrolls itself: it gets what the release bar leaves.
+    docColumn: {display: 'flex', flexDirection: 'column', height: '100%'},
+    editorSlot: {flex: 1, minHeight: 0},
 } satisfies Record<string, React.CSSProperties>;
 
 function listenNavigation(cb: () => void): () => void {
@@ -163,14 +168,24 @@ const DocsMain = () => {
                 {loadError && <div role='alert'>{loadError}</div>}
                 {restoreError && <div role='alert'>{restoreError}</div>}
                 {docId && teamId && (
-                    <DocEditor
-                        key={`${docId}:${restoreNonce}`}
-                        docId={docId}
-                        teamId={teamId}
-                        teamName={teamName}
-                        userId={userId}
-                        onToggleAside={toggleAside}
-                    />
+                    <div style={styles.docColumn}>
+                        <DocControl
+                            key={docId}
+                            docId={docId}
+                            teamId={teamId}
+                            userId={userId}
+                        />
+                        <div style={styles.editorSlot}>
+                            <DocEditor
+                                key={`${docId}:${restoreNonce}`}
+                                docId={docId}
+                                teamId={teamId}
+                                teamName={teamName}
+                                userId={userId}
+                                onToggleAside={toggleAside}
+                            />
+                        </div>
+                    </div>
                 )}
                 {!docId && loading && !ready && <Loading style={styles.muted}/>}
                 {!docId && ready && (noSpaces ? (

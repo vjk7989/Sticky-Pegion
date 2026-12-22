@@ -198,7 +198,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
 | H15 | Time reports (ADR-051) | `[x]` | closed 2026-12-22; ADRs 166-172 |
 | H16 | Test management | `[x]` | closed |
-| H17 | Controlled documents (QMS) | `[.]` | wave 1: H17.1, H17.5 in dev |
+| H17 | Controlled documents (QMS) | `[.]` | .1-.11, T1-T3 done; H17.R CI |
 | H18 | Custom cards + processes | `[ ]` |  |
 | H19 | Surveys/polls + screen recorder (recorder with H12) | `[ ]` |  |
 | H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
@@ -483,21 +483,21 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 
 | ID | Task | Status | Note |
 | --- | --- | --- | --- |
-| H17.1 | Migration 000015 + store/doc_control.go (submit, list, get, readers) | `[.]` | dev |
-| H17.2 | Store sign, close, delete guard | `[ ]` |  |
-| H17.3 | Migration pins 14→15 (first 5 files) | `[ ]` |  |
-| H17.4 | Migration pins 14→15 (other 5 files) | `[ ]` |  |
-| H17.5 | types, client (6 calls) | `[.]` | dev |
-| H17.6 | api_doc_control.go: routes, wiring | `[ ]` |  |
-| H17.7 | Inbox notices (approval, rejected, team read) | `[ ]` |  |
-| H17.8 | doc_release_form.tsx | `[ ]` |  |
-| H17.9 | doc_control.tsx | `[ ]` |  |
-| H17.10 | docs_main.tsx wiring | `[ ]` |  |
-| H17.11 | Codebase map | `[ ]` |  |
-| H17.T1 | Edge tests: store | `[ ]` |  |
-| H17.T2 | Edge tests: API | `[ ]` |  |
-| H17.T3 | Edge tests: web | `[ ]` |  |
-| H17.R | Whole suites, PR, CI, merge | `[ ]` |  |
+| H17.1 | Migration 000015 + store/doc_control.go (submit, list, get, readers) | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.2 | Store sign, close, delete guard | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.3 | Migration pins 14→15 (first 5 files) | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.4 | Migration pins 14→15 (other 5 files) | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.5 | types, client (6 calls) | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.6 | api_doc_control.go: routes, wiring | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.7 | Inbox notices (approval, rejected, team read) | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.8 | doc_release_form.tsx | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.9 | doc_control.tsx | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.10 | docs_main.tsx wiring | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.11 | Codebase map | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.T1 | Edge tests: store | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.T2 | Edge tests: API | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.T3 | Edge tests: web | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
+| H17.R | Whole suites, PR, CI, merge | `[.]` | pushed; CI running |
 | H17.V100 | 100x H17 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)

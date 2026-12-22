@@ -647,3 +647,46 @@ export type TestRunDetail = {
     run: TestRunSummary;
     results: TestResult[];
 };
+
+export type DocReleaseStatus = 'review' | 'effective' | 'superseded' | 'rejected' | 'withdrawn' | 'retired';
+
+export type DocRelease = {
+    id: string;
+    doc_id: string;
+    team_id: string;
+    number: number;
+    status: DocReleaseStatus;
+    title: string;
+    change_note: string;
+    submitted_by: string;
+    create_at: number;
+    effective_at: number;
+    closed_by: string;
+    closed_at: number;
+    approvers: number;
+    approved: number;
+    confirmed: number;
+    my_action: 'approve' | 'read' | '';
+};
+
+export type DocSignoff = {
+    user_id: string;
+    role: 'approver' | 'reader';
+    state: 'pending' | 'approved' | 'rejected' | 'read';
+    note: string;
+    signed_at: number;
+};
+
+export type DocReleaseDetail = {
+    release: DocRelease;
+    content: unknown;
+    signoffs: DocSignoff[];
+    usernames: Record<string, string>;
+};
+
+export type DocReaders = {
+    total: number;
+    missing: string[];
+    confirmed: DocSignoff[];
+    usernames: Record<string, string>;
+};

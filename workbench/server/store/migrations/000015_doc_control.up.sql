@@ -1,0 +1,6 @@
+CREATE TABLE wb_doc_releases (id VARCHAR(26) PRIMARY KEY, doc_id VARCHAR(26) NOT NULL REFERENCES wb_docs(id), number INTEGER NOT NULL DEFAULT 0, status VARCHAR(10) NOT NULL DEFAULT 'review' CHECK (status IN ('review','effective','superseded','rejected','withdrawn','retired')), title VARCHAR(256) NOT NULL, content JSONB NOT NULL, change_note VARCHAR(500) NOT NULL DEFAULT '', submitted_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, effective_at BIGINT NOT NULL DEFAULT 0, closed_by VARCHAR(26) NOT NULL DEFAULT '', closed_at BIGINT NOT NULL DEFAULT 0);
+CREATE INDEX wb_doc_releases_doc ON wb_doc_releases (doc_id, create_at);
+CREATE UNIQUE INDEX wb_doc_releases_one_review ON wb_doc_releases (doc_id) WHERE status = 'review';
+CREATE UNIQUE INDEX wb_doc_releases_one_effective ON wb_doc_releases (doc_id) WHERE status = 'effective';
+CREATE UNIQUE INDEX wb_doc_releases_number ON wb_doc_releases (doc_id, number) WHERE number > 0;
+CREATE TABLE wb_doc_signoffs (release_id VARCHAR(26) NOT NULL REFERENCES wb_doc_releases(id) ON DELETE CASCADE, user_id VARCHAR(26) NOT NULL, role VARCHAR(8) NOT NULL, state VARCHAR(8) NOT NULL, note VARCHAR(500) NOT NULL DEFAULT '', signed_at BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (release_id, user_id, role), CHECK ((role = 'approver' AND state IN ('pending','approved','rejected')) OR (role = 'reader' AND state = 'read')));

@@ -18,7 +18,7 @@ func TestInventoryMigrationIdempotent(t *testing.T) {
 	require.NoError(t, s.Migrate(ctx))
 	var max int64
 	require.NoError(t, s.db.QueryRow(`SELECT max(version) FROM wb_schema_migrations`).Scan(&max))
-	assert.EqualValues(t, 14, max)
+	assert.EqualValues(t, 15, max)
 	var n int
 	require.NoError(t, s.db.QueryRow(`SELECT count(*) FROM wb_schema_migrations WHERE version = 10`).Scan(&n))
 	assert.Equal(t, 1, n, "version 10 recorded once")

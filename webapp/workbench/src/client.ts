@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, GithubStatus, TeamUser, Teamspace, IssueTime, ProjectTime, TimeReportView, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput, ProjectTests, TestSuite, TestCase, TestRunSummary, TestRunDetail, TestResult, TestStatus} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocReaders, DocRelease, DocReleaseDetail, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, GithubStatus, TeamUser, Teamspace, IssueTime, ProjectTime, TimeReportView, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput, ProjectTests, TestSuite, TestCase, TestRunSummary, TestRunDetail, TestResult, TestStatus} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -399,3 +399,15 @@ export const getTestRun = (id: string) => request<TestRunDetail>('GET', () => `/
 export const deleteTestRun = (id: string) => request<void>('DELETE', () => `/test-runs/${pathSeg(id)}`);
 
 export const patchTestResult = (id: string, patch: {status?: TestStatus; note?: string; issue_number?: number}) => request<TestResult>('PATCH', () => `/test-results/${pathSeg(id)}`, patch);
+
+export const listDocReleases = (docId: string) => request<{releases: DocRelease[]; can_admin: boolean}>('GET', () => `/docs/${pathSeg(docId)}/releases`);
+
+export const submitDocRelease = (docId: string, input: {version: number; change_note: string; approver_ids: string[]}) => request<DocRelease>('POST', () => `/docs/${pathSeg(docId)}/releases`, input);
+
+export const getDocRelease = (id: string) => request<DocReleaseDetail>('GET', () => `/doc-releases/${pathSeg(id)}`);
+
+export const getDocReaders = (id: string) => request<DocReaders>('GET', () => `/doc-releases/${pathSeg(id)}/readers`);
+
+export const signDocRelease = (id: string, decision: 'approve' | 'reject' | 'read', note?: string) => request<DocRelease>('POST', () => `/doc-releases/${pathSeg(id)}/sign`, {decision, note});
+
+export const closeDocRelease = (id: string) => request<DocRelease>('POST', () => `/doc-releases/${pathSeg(id)}/close`);
