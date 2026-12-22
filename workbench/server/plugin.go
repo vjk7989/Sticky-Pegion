@@ -101,6 +101,12 @@ type Plugin struct {
 	// rooms serves the team's video office rooms.
 	rooms roomStore
 
+	// cards serves the team's custom card types and cards.
+	cards cardStore
+
+	// cardInbox adds inbox items for cards that enter a stage.
+	cardInbox cardInboxStore
+
 	// tg is the live Telegram bot, nil when unconfigured or setup failed.
 	tg atomic.Pointer[telegramState]
 
@@ -168,6 +174,7 @@ func (p *Plugin) migrateDB() error {
 	p.time = st
 	p.qa = st
 	p.docControl = st
+	p.cards, p.cardInbox = st, st
 	p.github = st
 	p.blobs = pluginBlobs{p}
 	return nil

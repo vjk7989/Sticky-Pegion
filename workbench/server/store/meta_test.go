@@ -28,9 +28,9 @@ func issueUpdateAt(t *testing.T, e *issueEnv, id string) int64 {
 
 func TestMetaMigration(t *testing.T) {
 	s := newProjectStore(t)
-	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, versions(t, s))
+	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, versions(t, s))
 	require.NoError(t, s.Migrate(context.Background()))
-	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, versions(t, s))
+	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, versions(t, s))
 }
 
 func TestLabelCRUD(t *testing.T) {

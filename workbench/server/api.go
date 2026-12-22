@@ -182,6 +182,11 @@ func newRouter(p *Plugin) *mux.Router {
 	ro := p.withRooms
 	api.HandleFunc("/teams/{team_id}/rooms", route(map[string]http.HandlerFunc{http.MethodGet: ro(p.handleListRooms), http.MethodPost: ro(p.handleCreateRoom)}))
 	api.HandleFunc("/rooms/{room_id}", route(map[string]http.HandlerFunc{http.MethodPatch: ro(p.handleMoveRoom), http.MethodDelete: ro(p.handleDeleteRoom)}))
+	cd := p.withCards
+	api.HandleFunc("/teams/{team_id}/card-types", route(map[string]http.HandlerFunc{http.MethodGet: cd(p.handleListCardTypes), http.MethodPost: cd(p.handleCreateCardType)}))
+	api.HandleFunc("/card-types/{type_id}", route(map[string]http.HandlerFunc{http.MethodPut: cd(p.handlePutCardType), http.MethodDelete: cd(p.handleDeleteCardType)}))
+	api.HandleFunc("/card-types/{type_id}/cards", route(map[string]http.HandlerFunc{http.MethodGet: cd(p.handleListCards), http.MethodPost: cd(p.handleCreateCard)}))
+	api.HandleFunc("/cards/{card_id}", route(map[string]http.HandlerFunc{http.MethodGet: cd(p.handleGetCard), http.MethodPatch: cd(p.handlePatchCard), http.MethodDelete: cd(p.handleDeleteCard)}))
 	api.HandleFunc("/telegram", route(map[string]http.HandlerFunc{http.MethodGet: p.handleTelegramStatus, http.MethodDelete: p.handleTelegramUnlink}))
 	api.HandleFunc("/telegram/link", route(map[string]http.HandlerFunc{http.MethodPost: p.handleTelegramLink}))
 	api.HandleFunc("/projects/{project_id}/github", route(map[string]http.HandlerFunc{http.MethodGet: p.handleGithubStatus, http.MethodPut: p.handleGithubConnect, http.MethodDelete: p.handleGithubDisconnect}))

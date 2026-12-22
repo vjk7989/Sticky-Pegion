@@ -288,7 +288,7 @@ describe('TrackerMain Tests view edges', () => {
 });
 
 describe('registration guard', () => {
-    test('product count stays eleven', () => {
+    test('product count stays twelve', () => {
         let mod: {Plugin: new () => {initialize(r: unknown): void}} | undefined;
         (window as unknown as {registerPlugin: unknown}).registerPlugin = jest.fn();
         jest.isolateModules(() => {
@@ -296,7 +296,7 @@ describe('registration guard', () => {
         });
         const reg = {registerProduct: jest.fn()};
         new mod!.Plugin().initialize(reg);
-        expect(reg.registerProduct.mock.calls).toHaveLength(11);
+        expect(reg.registerProduct.mock.calls).toHaveLength(12);
         expect(reg.registerProduct.mock.calls.map((c) => c[2])).not.toContain('Tests');
     });
 });

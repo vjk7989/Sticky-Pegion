@@ -110,7 +110,7 @@ export type IssueFilter = {
 export type InboxItem = {
     id: string;
     user_id: string;
-    kind: 'mention' | 'reply' | 'issue' | 'doc' | 'event';
+    kind: 'mention' | 'reply' | 'issue' | 'doc' | 'event' | 'card';
     team_id: string;
     channel_id: string;
     post_id: string;
@@ -129,6 +129,8 @@ export type InboxItem = {
     event_id?: string;
     event_title?: string;
     event_start_at?: number;
+    card_id?: string;
+    card_title?: string;
 };
 
 export type InboxPage = {items: InboxItem[]; unread_count: number};
@@ -689,4 +691,57 @@ export type DocReaders = {
     missing: string[];
     confirmed: DocSignoff[];
     usernames: Record<string, string>;
+};
+
+export type CardFieldKind = 'text' | 'number' | 'date' | 'choice' | 'yesno' | 'person' | 'link';
+
+export type CardOption = {
+    id: string;
+    label: string;
+};
+
+export type CardField = {
+    id: string;
+    label: string;
+    kind: CardFieldKind;
+    options: CardOption[];
+    hidden: boolean;
+};
+
+export type CardStage = {
+    id: string;
+    name: string;
+};
+
+export type CardType = {
+    id: string;
+    team_id: string;
+    name: string;
+    fields: CardField[];
+    stages: CardStage[];
+    version: number;
+    created_by: string;
+    updated_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+// New fields, options and stages have no id yet: the server assigns it.
+export type CardTypeInput = {
+    name: string;
+    fields: Array<Omit<CardField, 'id' | 'options' | 'hidden'> & {id?: string; hidden?: boolean; options?: Array<{id?: string; label: string}>}>;
+    stages: Array<{id?: string; name: string}>;
+};
+
+export type Card = {
+    id: string;
+    type_id: string;
+    team_id: string;
+    title: string;
+    stage_id: string;
+    values: Record<string, string>;
+    created_by: string;
+    updated_by: string;
+    create_at: number;
+    update_at: number;
 };

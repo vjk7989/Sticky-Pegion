@@ -13,7 +13,7 @@ import {sp} from '../style_tokens';
 import type {InboxItem} from '../types';
 import {userTimezone} from '../tz';
 
-const KIND_LABEL: Record<InboxItem['kind'], string> = {mention: 'Mention', reply: 'Reply', issue: 'Issue', doc: 'Document', event: 'Event'};
+const KIND_LABEL: Record<InboxItem['kind'], string> = {mention: 'Mention', reply: 'Reply', issue: 'Issue', doc: 'Document', event: 'Event', card: 'Card'};
 
 // Keys of the server's issue diff (api_issues.go issueDiff) as short phrases; unknown keys are ignored, never raw JSON.
 const CHANGE_PHRASE: Record<string, string> = {
@@ -104,6 +104,9 @@ const InboxMain = () => {
         if (item.kind === 'event') {
             return item.event_id ? `/${encodeURIComponent(team)}/calendar?event=${encodeURIComponent(item.event_id)}${item.event_start_at ? `&at=${item.event_start_at}` : ''}` : undefined;
         }
+        if (item.kind === 'card') {
+            return item.card_id && item.card_title?.trim() ? `/${encodeURIComponent(team)}/cards?card=${encodeURIComponent(item.card_id)}` : undefined;
+        }
         return item.post_id ? `/${encodeURIComponent(team)}/pl/${encodeURIComponent(item.post_id)}` : undefined;
     };
 
@@ -153,6 +156,9 @@ const InboxMain = () => {
                         text = `${item.issue_key ?? ''} ${item.issue_title ?? ''}`.trim();
                     } else if (item.kind === 'doc') {
                         const title = item.doc_title?.trim() || 'Untitled';
+                        text = item.snippet?.trim() ? `${title} — ${item.snippet}` : title;
+                    } else if (item.kind === 'card') {
+                        const title = item.card_title?.trim() || 'Deleted card';
                         text = item.snippet?.trim() ? `${title} — ${item.snippet}` : title;
                     }
                     if (item.kind === 'event') {

@@ -43,9 +43,9 @@ function initialize() {
 }
 
 describe('H10.12 edge: /recruiting registration', () => {
-    test('eleven products; Recruiting is 9th (index 8), exactly once, right after /crm', () => {
+    test('twelve products; Recruiting is 9th (index 8), exactly once, right after /crm', () => {
         const {registerProduct} = initialize();
-        expect(registerProduct).toHaveBeenCalledTimes(11);
+        expect(registerProduct).toHaveBeenCalledTimes(12);
         const bases = registerProduct.mock.calls.map((c) => c[0]);
         expect(bases.indexOf('/recruiting')).toBe(8);
         expect(bases.filter((b) => b === '/recruiting').length).toBe(1);
@@ -105,7 +105,7 @@ describe('H10.12 edge: /recruiting registration', () => {
         expect(registerProduct.mock.calls[8].length).toBe(registerProduct.mock.calls[7].length);
     });
 
-    test('initialize called twice registers 20, Recruiting at indexes 8 and 19', () => {
+    test('initialize called twice registers 24, Recruiting at indexes 8 and 20', () => {
         window.registerPlugin = jest.fn();
         const registerProduct = jest.fn();
         jest.isolateModules(() => {
@@ -114,10 +114,10 @@ describe('H10.12 edge: /recruiting registration', () => {
             plugin.initialize({registerProduct});
             plugin.initialize({registerProduct});
         });
-        expect(registerProduct).toHaveBeenCalledTimes(22);
+        expect(registerProduct).toHaveBeenCalledTimes(24);
         const bases = registerProduct.mock.calls.map((c) => c[0]);
         expect(bases[8]).toBe('/recruiting');
-        expect(bases[19]).toBe('/recruiting');
+        expect(bases[20]).toBe('/recruiting');
         expect(bases.filter((b) => b === '/recruiting').length).toBe(2);
     });
 

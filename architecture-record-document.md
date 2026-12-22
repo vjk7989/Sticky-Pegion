@@ -1058,3 +1058,30 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-186: The control UI is a bar above the editor (2026-12-22)
 - `DocControl` sits above `DocEditor` in `docs_main.tsx`; it is not a fourth aside tab or a product. The draft stays editable during review. "Submit for approval" shows whenever nothing is in review. Details opens on the release waiting for the viewer's approval, else the effective one, else the newest. Approve, Reject and the reading button need the frozen text to be loaded.
+
+## ADR-187: H18 Custom cards scope (2026-12-23)
+- User answers: Q1 A (own left-bar item), Q2 B (stages plus notices), Q3 B (any team member defines types), Q4 A (a removed field is hidden and keeps its data). The stage notice is the only automation. Defaults and the out-of-scope list are in `docs/plans/phase-3-h18-cards.md` §0 and §1.
+
+## ADR-188: Cards is the twelfth product, registered last (2026-12-23)
+- `/cards`, after Office, so existing product positions stay. The three 100x "not a product" checks move from eleven to twelve and keep their meaning.
+
+## ADR-189: Card definitions and values are JSONB (2026-12-23)
+- Fields and stages live on `wb_card_types`; values are a map of strings keyed by field id on `wb_cards`. The server validates each kind. The host property system is not used, because its values could not change in one transaction with a card.
+
+## ADR-190: Card field life cycle (2026-12-23)
+- A field's kind is fixed and removing a field means hiding it. Options and stages that a card uses cannot be removed (409), including options of hidden fields. A definition save sends every field and the version it was based on; a stale version is 409. When a type gets its first stages, existing cards move to the first one.
+
+## ADR-191: Card lock order is type row, then card row (2026-12-23)
+- A card patch share-locks the type, so a definition change cannot leave a card with a missing option or stage. Creating a card takes the exclusive lock, which keeps the cap of 2,000 cards per type exact. The cap of 50 types per team uses an advisory lock on the team.
+
+## ADR-192: Card rights are plain team membership (2026-12-23)
+- Same as ADR-177, for types and cards. The version check, hiding and the refusal to delete used parts replace an admin gate. A person value is checked when it is written or changed, not when that person later leaves the team.
+
+## ADR-193: Stage notices go to everyone named on the card (2026-12-23)
+- Everyone in a visible Person field is told, except the actor, deactivated users, bots and people who left the team. The store reports the stage entry from its transaction; the notice is sent after the commit and a failure is only logged. The bulk move to a first stage sends nothing. Repeated moves are not merged.
+
+## ADR-194: Inbox kind `card` (2026-12-23)
+- It has its own `card_id` column. Deleting a card deletes its items. The title is joined live; the stage name is stored as text. Telegram gets the stage name, never the title.
+
+## ADR-195: A card's address is `/cards?card=ID` (2026-12-23)
+- Backed by `GET /cards/{id}`. Cards create no references. A Link field accepts only http and https addresses.

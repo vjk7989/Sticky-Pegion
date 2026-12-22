@@ -28,7 +28,7 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_projects.go` | Projects; `writeStoreError` (ErrInvalid 400, ErrNotFound 404, ErrConflict/ErrRetry 409, else 500), `teamAccess` |
 | `api_issues.go`, `api_meta.go`, `api_search.go` | Tracker issues, labels/milestones/components, issue search; `decodeBody`/`decodeBodyLimit` |
 | `api_docs.go`, `api_doc_extras.go` | Documents: teamspaces and docs (1 MiB bodies, `base_version`), comments, stars, versions, backlinks, search |
-| `api_inbox.go` | Inbox list and mark-read; `teamScopedKinds` (issue, doc, event use the team check, the rest the channel check) |
+| `api_inbox.go` | Inbox list and mark-read; `teamScopedKinds` (issue, doc, event, card use the team check, the rest the channel check) |
 | `api_calendar.go` | Calendars and events (ADR-035..039): `calendarStore` interface (503 via `withCalendar`), edit rights (team calendar: any member; personal: owner only), private-event visibility, `eventAudience` + `publishEventUpdate` (team event to the team, private to owner/creator/participants one by one; removed users get `calendar_event_deleted`), `issue_id` must be a same-team issue |
 | `calendar_notify.go` | Event invitations (ADR-041): `eventNotices` (create: invited; patch: added invited, removed cancelled, staying participants updated only for time, rrule, location or title changes; delete: cancelled), `notifyEventParticipants` skips the actor, bots, deactivated users and non-members, then `AddEventItems` and an `inbox_item` websocket event per recipient; failures are logged only |
 | `api_drive.go` | Drive listing and folder routes (`GET /teams/{id}/drive`, `POST .../drive/folders`, `/drive/folders/{id}`): `driveStore` interface (503 via `withDrive`); team membership gates every route |
@@ -59,6 +59,8 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_qa_cases.go` | Test suite and case routes (`GET /projects/{id}/tests`, `POST /projects/{id}/test-suites`, `PATCH/DELETE /test-suites/{id}`, `POST /test-suites/{id}/cases`, `PATCH/DELETE /test-cases/{id}`); `qaStore` interface (503 via `withQA`); any member of the project reads and writes |
 | `api_qa_runs.go` | Test run and result routes (`GET/POST /projects/{id}/test-runs`, `GET/DELETE /test-runs/{id}`, `PATCH /test-results/{id}`: status, note, `issue_number`) |
 | `api_doc_control.go` | Controlled document routes (`GET/POST /docs/{doc_id}/releases`, `GET /doc-releases/{release_id}`, `GET /doc-releases/{release_id}/readers`, `POST /doc-releases/{release_id}/sign`, `POST /doc-releases/{release_id}/close`); `docControlStore` interface (503 via `withDocControl`); `eachTeamMemberPage`; any team member submits and reads, the submitter or a team admin withdraws, only a team admin retires |
+| `api_cards.go` | Custom card routes (`GET/POST /teams/{id}/card-types`, `PUT/DELETE /card-types/{id}`, `GET/POST /card-types/{id}/cards`, `GET/PATCH/DELETE /cards/{id}`): any team member reads and writes; strict bodies (types 256 KB, cards 64 KB); a new person value must be a team member |
+| `card_notify.go` | `notifyCardStage`: after a card is created in or moved to a stage, tells the people named on it (inbox item and `inbox_item` event), never the actor; failures are only logged |
 | `github_webhook.go` | `POST /webhooks/github/{project_id}` on the root router, checked by HMAC `X-Hub-Signature-256`; applies `issues` events (opened, edited, closed, reopened create or update an issue; deleted, transferred only unlink) |
 | `github_sync.go` | `ghPushAsync` (goroutine with recover, no retry) mirrors a created or edited issue (title, description, open or closed) to GitHub and links it on first touch; a failure sets the repo `last_error` |
 | `agents_mcp.go` | Plugin MCP server for the Agents plugin (`mattermost-ai`): `agentsMCP.ServeHTTP` answers 403 unless `Mattermost-Plugin-ID` is exactly `mattermost-ai`, then takes the user from `X-Mattermost-UserID` (`mcpUserID`, empty user is a tool error); stateless streamable HTTP with JSON responses. Registers with Agents through `PluginHTTP` (`/bridge/v1/mcp/register`, `enabled:false`, default policy `auto_run_in_dm` for both tools), retries with backoff, honours the reregister header, unregisters on stop |
@@ -78,8 +80,10 @@ Store (`workbench/server/store`):
 | `store/qa_cases.go` | Test suites and cases: list per project (capped cases, `truncated`), create, rename or patch, delete |
 | `store/qa_runs.go` | Test runs and results: a run is a snapshot of the selected suites' cases (all suites if none given), list, get, delete; a result links one issue by number in the same project (0 unlinks) |
 | `store/doc_control.go` | Controlled documents: a release is a frozen copy of a doc; submit, list, get, readers, sign (approve, reject, read) and close (withdraw, retire); every write locks the doc row first |
+| `store/card_types.go` | Card types: fields (seven kinds) and stages stored as JSONB, server-assigned ids, versioned full replace; a field is hidden rather than removed, and a used option, stage or type cannot be removed |
+| `store/cards.go` | Cards: values keyed by field id and checked by kind, hidden values kept but not returned, `StageEntry` for notices; lock order is type row, then card row; delete clears its inbox items |
 | `refs.go` | `wb_refs` (post, issue and doc sources → issues), `ParseIssueKeys`, backlinks |
-| `inbox.go` | `wb_inbox` (mention, reply, issue, doc and event items; `AddEventItems` keeps the activity kind in `snippet`, `ListInbox` joins the event title and start) |
+| `inbox.go` | `wb_inbox` (mention, reply, issue, doc, event and card items; `AddCardItems` adds card items, `ListInbox` joins the current card title; `AddEventItems` keeps the activity kind in `snippet`, `ListInbox` joins the event title and start) |
 | `rrule.go` | RRULE subset (`ParseRRule`, `SeriesEnd`, `Expand`, `ValidEventTZ`), wall-clock stepping in the event zone |
 | `calendars.go`, `events.go` | `wb_calendars` (team and personal), `wb_events` and participants; range listing expands series, earliest `limit` occurrences win |
 | `docs.go` | `wb_teamspaces`, `wb_docs`, `wb_doc_versions`, `wb_doc_links`; tree, versioning, snapshots; `DeleteDoc` refuses a subtree with a release in review or effective |
@@ -95,6 +99,7 @@ Store (`workbench/server/store`):
 | `migrations/000013_time.up.sql` | `wb_time_reports` (issue, user, work date, minutes, note, `created_by`) and `wb_issues.estimate_minutes` |
 | `migrations/000014_qa.up.sql` | `wb_test_suites`, `wb_test_cases`, `wb_test_runs`, `wb_test_results` (copy of suite name, title and steps; `case_id` and `issue_id` set null on delete) |
 | `migrations/000015_doc_control.up.sql` | `wb_doc_releases` (one in review and one effective per doc), `wb_doc_signoffs` (approver and reader rows) |
+| `migrations/000016_cards.up.sql` | `wb_card_types`, `wb_cards`, and the `card` kind and `card_id` column on `wb_inbox` |
 | `departments.go` | Department tree store: unique names, parent cycle and depth guard, head user; delete clears `wb_vacancies.department_id` |
 | `hr_profiles.go` | HR fields per user and team (not identity); full-replace put |
 | `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people and clears `wb_leads.customer_id`, person delete removes its `wb_applications` |
@@ -113,7 +118,7 @@ Migrations are append-only: never edit a committed `00000N` file; add the next n
 
 ## Webapp (`webapp/workbench/src`)
 
-`index.tsx` registers eleven products (Tracker `/tracker`, Documents `/docs`, Drive `/drive`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Contacts `/contacts`, CRM `/crm`, Recruiting `/recruiting`, Inventory `/inventory`, Office `/office`) and
+`index.tsx` registers twelve products (Tracker `/tracker`, Documents `/docs`, Drive `/drive`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Contacts `/contacts`, CRM `/crm`, Recruiting `/recruiting`, Inventory `/inventory`, Office `/office`, Cards `/cards`) and
 the websocket handlers, and reloads stores on reconnect.
 
 | File | Role |
@@ -171,6 +176,11 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/categories_tab.tsx` | Category list with product count: create and rename through the shared form dialog, inline delete confirm, 409 (category has products) in the error banner |
 | `components/room_map.tsx` | Office map: draggable and resizable room tiles with occupants and a Join button |
 | `components/office_main.tsx` | Office product (`/office`): room map, new-room form; loads rooms on team change |
+| `components/cards_main.tsx` | Cards product (`/cards`): card type picker, table and board (types with stages), card dialog; opens `?card=ID` |
+| `components/card_type_form.tsx` | New and edit card type: name, fields with options, hide and show, stages |
+| `components/card_table.tsx`, `card_board.tsx` | Cards of one type: table with text filter and column sort; board with drag between stages |
+| `components/card_fields.ts` | Pure helpers: form fields, display text, changed values and sort order per field kind |
+| `components/card_link.ts` | The open card in `?card=` |
 | `components/planner_main.tsx` | Planner product: assigned-issue backlog, one-day time grid, drop or "Schedule" an issue as a 30-minute private block |
 | `components/time_grid.tsx`, `month_grid.tsx`, `event_dialog.tsx` | Day/week time grid (pointer create, move, resize), month grid, event dialog |
 

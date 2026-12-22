@@ -7,6 +7,7 @@ import {calendarWsHandlers, reloadCalendarIfLoaded} from './calendar_store';
 import {callsWsHandlers} from './calls_presence';
 import {listProjects} from './client';
 import CalendarMain from './components/calendar_main';
+import CardsMain from './components/cards_main';
 import ContactsMain from './components/contacts_main';
 import CrmMain from './components/crm_main';
 import DocsMain from './components/docs_main';
@@ -51,6 +52,7 @@ const CrmIcon = () => <i className='icon icon-chart-line'/>;
 const RecruitingIcon = () => <i className='icon icon-account-multiple-plus-outline'/>;
 const InventoryIcon = () => <i className='icon icon-archive-outline'/>;
 const OfficeIcon = () => <i className='icon icon-video-outline'/>;
+const CardsIcon = () => <i className='icon icon-layers-outline'/>;
 
 export class Plugin {
     initialize(registry: Registry, store?: HostStore) {
@@ -201,6 +203,20 @@ export class Plugin {
             'Office', // switcherText
             '/office', // switcherLinkURL
             OfficeMain, // mainComponent
+            null, // headerCentreComponent
+            null, // headerRightComponent
+            true, // showTeamSidebar
+            false, // showAppBar
+            true, // wrapped
+            undefined, // publicComponent
+            true, // isTeamScoped
+        );
+        registry.registerProduct?.(
+            '/cards', // baseURL
+            <CardsIcon/>, // switcherIcon
+            'Cards', // switcherText
+            '/cards', // switcherLinkURL
+            CardsMain, // mainComponent
             null, // headerCentreComponent
             null, // headerRightComponent
             true, // showTeamSidebar

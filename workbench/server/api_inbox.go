@@ -32,7 +32,7 @@ func (p *Plugin) withInboxAPI(h http.HandlerFunc) http.HandlerFunc {
 }
 
 // teamScopedKinds are checked against team access; other kinds need channel access.
-var teamScopedKinds = map[string]bool{"issue": true, "doc": true, "event": true}
+var teamScopedKinds = map[string]bool{"issue": true, "doc": true, "event": true, "card": true}
 
 // handleListInbox returns the caller's items the caller can still see. The
 // unread count comes from the store and may include items filtered out here.

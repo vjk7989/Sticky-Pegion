@@ -43,7 +43,7 @@ function initialize() {
 describe('H9.12 edge: /crm registration', () => {
     test('registered 8th (index 7), exactly once, right after /contacts', () => {
         const {registerProduct} = initialize();
-        expect(registerProduct).toHaveBeenCalledTimes(11);
+        expect(registerProduct).toHaveBeenCalledTimes(12);
         const bases = registerProduct.mock.calls.map((c) => c[0]);
         expect(bases.indexOf('/crm')).toBe(7);
         expect(bases.filter((b) => b === '/crm').length).toBe(1);

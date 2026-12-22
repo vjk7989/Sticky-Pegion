@@ -25,7 +25,7 @@ describe('workbench plugin', () => {
         const registerProduct = jest.fn();
         new Plugin().initialize({registerProduct});
 
-        expect(registerProduct).toHaveBeenCalledTimes(11);
+        expect(registerProduct).toHaveBeenCalledTimes(12);
         const args = registerProduct.mock.calls[0];
         expect(args[0]).toBe('/tracker');
         expect(args[2]).toBe('Tracker');

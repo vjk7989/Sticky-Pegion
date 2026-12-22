@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocReaders, DocRelease, DocReleaseDetail, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, GithubStatus, TeamUser, Teamspace, IssueTime, ProjectTime, TimeReportView, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput, ProjectTests, TestSuite, TestCase, TestRunSummary, TestRunDetail, TestResult, TestStatus} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Card, CardType, CardTypeInput, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocReaders, DocRelease, DocReleaseDetail, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, GithubStatus, TeamUser, Teamspace, IssueTime, ProjectTime, TimeReportView, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput, ProjectTests, TestSuite, TestCase, TestRunSummary, TestRunDetail, TestResult, TestStatus} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -411,3 +411,21 @@ export const getDocReaders = (id: string) => request<DocReaders>('GET', () => `/
 export const signDocRelease = (id: string, decision: 'approve' | 'reject' | 'read', note?: string) => request<DocRelease>('POST', () => `/doc-releases/${pathSeg(id)}/sign`, {decision, note});
 
 export const closeDocRelease = (id: string) => request<DocRelease>('POST', () => `/doc-releases/${pathSeg(id)}/close`);
+
+export const listCardTypes = (teamId: string) => request<CardType[]>('GET', () => `/teams/${pathSeg(teamId)}/card-types`);
+
+export const createCardType = (teamId: string, input: CardTypeInput) => request<CardType>('POST', () => `/teams/${pathSeg(teamId)}/card-types`, input);
+
+export const putCardType = (id: string, input: CardTypeInput & {version: number}) => request<CardType>('PUT', () => `/card-types/${pathSeg(id)}`, input);
+
+export const deleteCardType = (id: string) => request<void>('DELETE', () => `/card-types/${pathSeg(id)}`);
+
+export const listCards = (typeId: string) => request<Card[]>('GET', () => `/card-types/${pathSeg(typeId)}/cards`);
+
+export const getCard = (id: string) => request<Card>('GET', () => `/cards/${pathSeg(id)}`);
+
+export const createCard = (typeId: string, input: {title: string; stage_id?: string; values?: Record<string, string>}) => request<Card>('POST', () => `/card-types/${pathSeg(typeId)}/cards`, input);
+
+export const patchCard = (id: string, patch: {title?: string; stage_id?: string; values?: Record<string, string>}) => request<Card>('PATCH', () => `/cards/${pathSeg(id)}`, patch);
+
+export const deleteCard = (id: string) => request<void>('DELETE', () => `/cards/${pathSeg(id)}`);
