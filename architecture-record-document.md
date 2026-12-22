@@ -1016,3 +1016,24 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-172: `wb_time_reports.project_id` is denormalised (2026-12-21)
 - It backs the report index. Issues never move between projects, so the copy cannot go stale.
+
+## ADR-173: H16 Test management scope (2026-12-22)
+- User answers U1-U6 (all A): a per-project Tracker view; flat suites → cases, runs → results, no test plans; a case is a title plus plain-text steps; runs are snapshots; a result links one issue or creates one; any team member may change everything. Out of scope: test plans, nested suites, case type/priority/review/assignee, rich text, attachments, export, AI/MCP tools, GitHub sync, results on the issue panel.
+
+## ADR-174: Tests is a fifth Tracker view, not a product (2026-12-22)
+- `tracker_main.tsx` adds the 'tests' view (stored per project like the others), which hides the FilterBar and issue views and renders `QaView` keyed by project. The product count stays eleven and no icon is added.
+
+## ADR-175: A test run is a snapshot (2026-12-22)
+- Creating a run copies suite name, case title and steps into `wb_test_results` in one transaction. A run holds 1..1000 cases; an empty `suite_ids` means all suites; a suite from another project is rejected. Deleting a case or suite only clears `case_id` (ON DELETE SET NULL); past results keep their text.
+
+## ADR-176: A result links one issue, by number, in the run's project (2026-12-22)
+- `PATCH /test-results/{id}` takes `issue_number`; 0 unlinks, otherwise the number is looked up among live issues of the run's own project, else 400. A linked issue that is later soft-deleted reads back as unlinked. "Create issue" runs on the client: the existing `createIssue` route (title "Failed: <case>" capped at 256 runes, first status), then a result patch; if the patch fails the user sees "Issue KEY-n created but not linked" and nothing is rolled back. Issue events, activity and GitHub sync stay on their one existing path.
+
+## ADR-177: QA rights are plain team membership (2026-12-22)
+- Every route runs `projectAccess` on the path project or the loaded entity's project (bad id 400 → missing 404 → non-member 403, soft-deleted project 404). There is no admin-only action. `created_by`/`updated_by` always come from the caller.
+
+## ADR-178: QA sends no events and caps its lists (2026-12-22)
+- No websocket event, inbox item or activity entry for suites, cases, runs or results; views refetch when opened or after an action. Lists cap at 2000 cases (with `truncated`) and 200 runs.
+
+## ADR-179: `wb_test_cases.project_id` is denormalised; Go files use a `qa` prefix (2026-12-22)
+- Cases and issues never change project, so the copy cannot go stale. Files are `api_qa_*.go` / `store/qa_*.go` and tests `TestQA…`, so they cannot be confused with `_test.go` files and `-run QA` selects exactly them.
