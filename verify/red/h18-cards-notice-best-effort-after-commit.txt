@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_notice_best_effort.check.mjs
+# defect: workbench/server/card_notify.go:23 edit: a panic reaches the request
+# exit: 1
+# digest: ec92a7982651aa5e
+FAIL  h18-cards-notice-best-effort-after-commit. a planted defect made the check fail at workbench/server/card_notify.go:23: edit: a panic reaches the request (exit 1)
+FAIL H18 notice best effort after commit
+  - no recovery, or it can answer the request

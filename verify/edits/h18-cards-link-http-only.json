@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/cards.go","find":"(u.Scheme == \"http\" || u.Scheme == \"https\") && ","replace":"","why":"any scheme is stored"},
+{"file":"webapp/workbench/src/components/card_table.tsx","find":"(/^https?:\\/\\//i).test(value)","replace":"(/:/).test(value)","why":"a javascript address becomes a link"}
+]

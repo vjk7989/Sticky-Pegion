@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_limits.check.mjs
+# defect: workbench/server/store/cards.go:240 edit: a type takes any number of cards
+# exit: 1
+# digest: 792d73ea3dfccb63
+FAIL  h18-cards-limits. a planted defect made the check fail at workbench/server/store/cards.go:240: edit: a type takes any number of cards (exit 1)
+FAIL H18 limits
+  - the card cap is not counted under the type lock

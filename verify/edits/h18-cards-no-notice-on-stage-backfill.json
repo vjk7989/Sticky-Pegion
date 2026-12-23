@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/api_cards.go","find":"writeJSON(w, http.StatusOK, t)\n}\n\nfunc (p *Plugin) handleDeleteCardType","replace":"p.notifyCardStage(r, nil, nil)\n\twriteJSON(w, http.StatusOK, t)\n}\n\nfunc (p *Plugin) handleDeleteCardType","why":"saving a type notifies"},
+{"file":"workbench/server/store/card_types.go","find":"id, in.Stages[0].ID); err","replace":"id, \"\"); err","why":"cards are left without a stage"}
+]

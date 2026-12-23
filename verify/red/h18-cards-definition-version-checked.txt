@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_definition_version_checked.check.mjs
+# defect: workbench/server/store/card_types.go:280 edit: an old version overwrites
+# exit: 1
+# digest: fa456320679ae240
+FAIL  h18-cards-definition-version-checked. a planted defect made the check fail at workbench/server/store/card_types.go:280: edit: an old version overwrites (exit 1)
+FAIL H18 definition version checked
+  - PutCardType: the version is not checked under the row lock and raised

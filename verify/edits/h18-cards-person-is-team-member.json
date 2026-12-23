@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/api_cards.go","find":"if !p.requireCardPeople(w, t, body.Values, nil) {","replace":"if false {","why":"create takes anyone"},
+{"file":"workbench/server/api_cards.go","find":"v == stored[f.ID] || checked[v]","replace":"stored != nil || checked[v]","why":"patch takes anyone"}
+]

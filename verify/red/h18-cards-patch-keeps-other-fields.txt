@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_patch_keeps_other_fields.check.mjs
+# defect: workbench/server/store/cards.go:295 edit: a patch without a title clears it
+# exit: 1
+# digest: 0c1d5a5590c998a1
+FAIL  h18-cards-patch-keeps-other-fields. a planted defect made the check fail at workbench/server/store/cards.go:295: edit: a patch without a title clears it (exit 1)
+FAIL H18 patch keeps other fields
+  - PatchCard: does not start from the locked row

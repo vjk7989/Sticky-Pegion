@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/cards.go","find":"ok && !f.Hidden {","replace":"ok {","why":"hidden values are returned"},
+{"file":"workbench/server/store/cards.go","find":"if !f.Hidden {\n\t\t\tfields[f.ID] = f","replace":"if true {\n\t\t\tfields[f.ID] = f","why":"hidden fields accept values"}
+]

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_inbox_kind_team_scoped.check.mjs
+# defect: workbench/server/api_inbox.go:35 edit: card is not team scoped
+# exit: 1
+# digest: cef58704f2d4efa5
+FAIL  h18-cards-inbox-kind-team-scoped. a planted defect made the check fail at workbench/server/api_inbox.go:35: edit: card is not team scoped (exit 1)
+FAIL H18 inbox kind team scoped
+  - card is not a team-scoped kind

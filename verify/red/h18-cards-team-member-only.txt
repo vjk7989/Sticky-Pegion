@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_team_member_only.check.mjs
+# defect: workbench/server/api_cards.go:70 edit: a card is read by anyone
+# exit: 1
+# digest: 6f3b2dc00edcd114
+FAIL  h18-cards-team-member-only. a planted defect made the check fail at workbench/server/api_cards.go:70: edit: a card is read by anyone (exit 1)
+FAIL H18 team member only
+  - cardAccess: no team check

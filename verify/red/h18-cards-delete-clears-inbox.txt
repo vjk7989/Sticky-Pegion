@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_delete_clears_inbox.check.mjs
+# defect: workbench/server/store/cards.go:348 edit: unread notices stay
+# exit: 1
+# digest: 2a347dd7bd744c37
+FAIL  h18-cards-delete-clears-inbox. a planted defect made the check fail at workbench/server/store/cards.go:348: edit: unread notices stay (exit 1)
+FAIL H18 delete clears inbox
+  - DeleteCard: the notices stay

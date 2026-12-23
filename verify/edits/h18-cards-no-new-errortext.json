@@ -1,0 +1,3 @@
+[
+{"file":"webapp/workbench/src/components/card_type_form.tsx","find":"<ErrorBanner message={error}/>","replace":"<span style={{color: sp.errorText}}>{error}</span>","why":"errors use sp.errorText"}
+]

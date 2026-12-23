@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_type_with_cards_not_deleted.check.mjs
+# defect: workbench/server/store/card_types.go:388 edit: a used type is deleted
+# exit: 1
+# digest: 31ce636ad6b6b434
+FAIL  h18-cards-type-with-cards-not-deleted. a planted defect made the check fail at workbench/server/store/card_types.go:388: edit: a used type is deleted (exit 1)
+FAIL H18 type with cards not deleted
+  - DeleteCardType: cards do not block the delete

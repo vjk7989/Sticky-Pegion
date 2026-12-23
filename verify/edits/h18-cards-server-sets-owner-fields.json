@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/api_cards.go","find":"Title   string            `json:\"title\"`","replace":"Title   string            `json:\"title\"`\n\tTeamID  string            `json:\"team_id\"`","why":"the body names a team"},
+{"file":"workbench/server/store/cards.go","find":"model.NewId(), t.TeamID, stored, c.CreatedBy","replace":"model.NewId(), c.TeamID, stored, c.CreatedBy","why":"the team comes from the caller"}
+]

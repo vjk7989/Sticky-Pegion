@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_kind_immutable.check.mjs
+# defect: workbench/server/store/card_types.go:300 edit: a kind can change
+# exit: 1
+# digest: 2108037d5bfbf40a
+FAIL  h18-cards-kind-immutable. a planted defect made the check fail at workbench/server/store/card_types.go:300: edit: a kind can change (exit 1)
+FAIL H18 kind immutable
+  - PutCardType: a kind change is not refused before the write

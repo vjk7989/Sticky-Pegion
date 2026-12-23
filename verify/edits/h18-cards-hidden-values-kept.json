@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/card_types.go","find":"if len(fields) > 0 {","replace":"if false {","why":"a field can be dropped"},
+{"file":"workbench/server/store/cards.go","find":"if v == \"\" {\n\t\t\tdelete(stored, id)","replace":"if v == \"\" {\n\t\t\tclear(stored)","why":"clearing one value clears all"}
+]

@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/cards.go","find":"moved = *patch.StageID != c.StageID","replace":"moved = true","why":"saving the same stage notifies"},
+{"file":"workbench/server/store/cards.go","find":"if moved {","replace":"if !moved || moved {","why":"every patch notifies"}
+]

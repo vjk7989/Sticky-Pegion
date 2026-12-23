@@ -1,0 +1,4 @@
+[
+{"file":"webapp/workbench/src/index.tsx","find":"'Cards', // switcherText","replace":"'Cards', registry.registerProduct?.('/more'), // switcherText","why":"a thirteenth product is registered"},
+{"file":"webapp/workbench/src/index.tsx","find":"CardsMain, // mainComponent","replace":"OfficeMain, // mainComponent","why":"Cards shows another screen"}
+]

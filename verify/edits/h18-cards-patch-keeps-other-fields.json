@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/cards.go","find":"if patch.Title != nil {","replace":"if patch.Title == nil {\n\t\tc.Title = \"\"\n\t} else {","why":"a patch without a title clears it"},
+{"file":"workbench/server/store/cards.go","find":"for id, v := range sent {","replace":"for id := range stored {\n\t\tif _, ok := sent[id]; !ok {\n\t\t\tdelete(stored, id)\n\t\t}\n\t}\n\tfor id, v := range sent {","why":"unsent values are removed"}
+]

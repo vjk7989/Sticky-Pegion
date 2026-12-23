@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/card_types.go","find":"return fmt.Errorf(\"%w: card type has cards\", ErrConflict)","replace":"_ = used","why":"a used type is deleted"},
+{"file":"workbench/server/store/migrations/000016_cards.up.sql","find":"REFERENCES wb_card_types(id),","replace":"REFERENCES wb_card_types(id) ON DELETE CASCADE,","why":"deleting a type deletes its cards"}
+]

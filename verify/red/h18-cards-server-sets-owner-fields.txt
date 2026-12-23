@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_server_sets_owner_fields.check.mjs
+# defect: workbench/server/api_cards.go:105 edit: the body names a team
+# exit: 1
+# digest: 3890cc170bf4292b
+FAIL  h18-cards-server-sets-owner-fields. a planted defect made the check fail at workbench/server/api_cards.go:105: edit: the body names a team (exit 1)
+FAIL H18 server sets owner fields
+  - cardBody: fields are title,team_id,stage_id,values, not title,stage_id,values

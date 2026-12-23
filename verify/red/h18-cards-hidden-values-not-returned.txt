@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_hidden_values_not_returned.check.mjs
+# defect: workbench/server/store/cards.go:146 edit: hidden values are returned
+# exit: 1
+# digest: e9478c8e9db97469
+FAIL  h18-cards-hidden-values-not-returned. a planted defect made the check fail at workbench/server/store/cards.go:146: edit: hidden values are returned (exit 1)
+FAIL H18 hidden values not returned
+  - hideCardValues keeps hidden values

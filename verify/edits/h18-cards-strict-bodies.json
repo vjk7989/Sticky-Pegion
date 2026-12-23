@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/api_cards.go","find":"maxCardBody     = 64 << 10","replace":"maxCardBody     = 64 << 20","why":"the card body cap is 64 MiB"},
+{"file":"workbench/server/api_issues.go","find":"dec.DisallowUnknownFields()","replace":"_ = strict","why":"unknown fields are accepted"}
+]

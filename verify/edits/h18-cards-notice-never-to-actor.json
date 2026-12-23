@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/card_notify.go","find":"return id == actor })","replace":"return id == \"\" })","why":"the actor is notified"}
+]

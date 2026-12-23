@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_hidden_values_kept.check.mjs
+# defect: workbench/server/store/card_types.go:322 edit: a field can be dropped
+# exit: 1
+# digest: 4f94aff10b66616b
+FAIL  h18-cards-hidden-values-kept. a planted defect made the check fail at workbench/server/store/card_types.go:322: edit: a field can be dropped (exit 1)
+FAIL H18 hidden values kept
+  - PutCardType: a field can be removed instead of hidden

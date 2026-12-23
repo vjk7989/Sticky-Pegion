@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_strict_bodies.check.mjs
+# defect: workbench/server/api_cards.go:118 edit: the card body cap is 64 MiB
+# exit: 1
+# digest: f3a31566dc278c27
+FAIL  h18-cards-strict-bodies. a planted defect made the check fail at workbench/server/api_cards.go:118: edit: the card body cap is 64 MiB (exit 1)
+FAIL H18 strict bodies
+  - the body caps changed

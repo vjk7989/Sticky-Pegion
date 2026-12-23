@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_notice_never_to_actor.check.mjs
+# defect: workbench/server/card_notify.go:25 edit: the actor is notified
+# exit: 1
+# digest: c4f739788a17d631
+FAIL  h18-cards-notice-never-to-actor. a planted defect made the check fail at workbench/server/card_notify.go:25: edit: the actor is notified (exit 1)
+FAIL H18 notice never to actor
+  - notifyCardStage: the actor is not removed before the items are built

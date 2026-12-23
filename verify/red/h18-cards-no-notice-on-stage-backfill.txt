@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_no_notice_on_stage_backfill.check.mjs
+# defect: workbench/server/api_cards.go:168 edit: saving a type notifies
+# exit: 1
+# digest: 01797a7ef7c495c0
+FAIL  h18-cards-no-notice-on-stage-backfill. a planted defect made the check fail at workbench/server/api_cards.go:168: edit: saving a type notifies (exit 1)
+FAIL H18 no notice on stage backfill
+  - handlePutCardType sends notices

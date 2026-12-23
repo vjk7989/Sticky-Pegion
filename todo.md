@@ -198,8 +198,8 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H14 | note (2026-12-16): evaluate LangBot (github.com/langbot-app/LangBot, Apache-2.0, Python) as an optional external bot service next to the Agents fork: LLM providers, RAG, MCP, Dify/n8n; its Mattermost adapter is community-maintained. Decide at H14 planning | `[ ]` |  |
 | H15 | Time reports (ADR-051) | `[x]` | closed 2026-12-22; ADRs 166-172 |
 | H16 | Test management | `[x]` | closed |
-| H17 | Controlled documents (QMS) | `[.]` | .1-.11, T1-T3 done; H17.R CI |
-| H18 | Custom cards | `[.]` | wave 1: H18.1, H18.8 in dev |
+| H17 | Controlled documents (QMS) | `[x]` | closed |
+| H18 | Custom cards | `[.]` | CI fix round 1 (two tests), 100x rows written |
 | H19 | Surveys/polls + screen recorder (recorder with H12) | `[ ]` |  |
 | H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
 | H3.2 | inbox/activity store | `[x]` |  |
@@ -497,34 +497,34 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H17.T1 | Edge tests: store | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
 | H17.T2 | Edge tests: API | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
 | H17.T3 | Edge tests: web | `[x]` | local gate green; full suites in CI; 4 known branding RealRepo fails baseline |
-| H17.R | Whole suites, PR, CI, merge | `[.]` | pushed; CI running |
+| H17.R | Whole suites, PR, CI, merge | `[x]` | CI green (known docs-preview, deploy; unstable baseline-only TestRevokeScopedSessionsForPlugin) |
 | H17.V100 | 100x H17 invariants | `[x]` | 125/125 |
 
 ### H18 Custom cards (plan: docs/plans/phase-3-h18-cards.md)
 
 | ID | Task | Status | Note |
 | --- | --- | --- | --- |
-| H18.1 | Migration 000016 + store/card_types.go | `[.]` | dev |
-| H18.2 | store/cards.go | `[ ]` |  |
-| H18.3 | Migration pins 15→16 (first 5 files) | `[ ]` |  |
-| H18.4 | Migration pins 15→16 (other 5 files) | `[ ]` |  |
-| H18.5 | Inbox kind `card` (server) | `[ ]` |  |
-| H18.6 | api_cards.go: 9 routes, wiring | `[ ]` |  |
-| H18.7 | Stage notices (card_notify.go) | `[ ]` |  |
-| H18.8 | types, client (9 calls) | `[.]` | dev |
-| H18.9 | card_fields.ts helpers | `[ ]` |  |
-| H18.10 | card_type_form.tsx | `[ ]` |  |
-| H18.11 | Inbox kind `card` (web) | `[ ]` |  |
-| H18.12 | card_table.tsx, card_board.tsx | `[ ]` |  |
-| H18.13 | cards_main.tsx, card_link.ts | `[ ]` |  |
-| H18.14 | Product 12: index.tsx + count pins | `[ ]` |  |
-| H18.15 | Last count pin + codebase map | `[ ]` |  |
-| H18.T1 | Edge tests: store | `[ ]` |  |
-| H18.T2 | Edge tests: API, notices | `[ ]` |  |
-| H18.T3 | Edge tests: web parts | `[ ]` |  |
-| H18.T4 | Edge tests: Cards screen, inbox, index | `[ ]` |  |
-| H18.R | Whole suites, PR, CI, merge | `[ ]` |  |
-| H18.V100 | 100x H18 invariants | `[ ]` |  |
+| H18.1 | Migration 000016 + store/card_types.go | `[x]` | done |
+| H18.2 | store/cards.go | `[x]` | done |
+| H18.3 | Migration pins 15→16 (first 5 files) | `[x]` | done |
+| H18.4 | Migration pins 15→16 (other 5 files) | `[x]` | done |
+| H18.5 | Inbox kind `card` (server) | `[x]` | done |
+| H18.6 | api_cards.go: 9 routes, wiring | `[x]` | done |
+| H18.7 | Stage notices (card_notify.go) | `[x]` | done |
+| H18.8 | types, client (9 calls) | `[x]` | done |
+| H18.9 | card_fields.ts helpers | `[x]` | done |
+| H18.10 | card_type_form.tsx | `[x]` | done |
+| H18.11 | Inbox kind `card` (web) | `[x]` | done |
+| H18.12 | card_table.tsx, card_board.tsx | `[x]` | done |
+| H18.13 | cards_main.tsx, card_link.ts | `[x]` | done |
+| H18.14 | Product 12: index.tsx + count pins | `[x]` | done |
+| H18.15 | Last count pin + codebase map | `[x]` | done |
+| H18.T1 | Edge tests: store | `[x]` | written: 33 tests, 52 of 53 planted bugs caught (the miss changes nothing) |
+| H18.T2 | Edge tests: API, notices | `[x]` | written: 29 tests, 40 of 40 planted bugs caught |
+| H18.T3 | Edge tests: web parts | `[x]` | written: 310 tests, 44 of 45 planted bugs caught (the miss changes nothing); its 1 defect is fixed |
+| H18.T4 | Edge tests: Cards screen, inbox, index | `[x]` | written: 130 tests, 55 of 58 planted bugs caught (the 3 misses change nothing); both defects fixed |
+| H18.R | Whole suites, PR, CI, merge | `[.]` | CI on PR #19: 2 test faults (race in a new Cards test; session test not isolated); fix round 1 |
+| H18.V100 | 100x H18 invariants | `[x]` | 24 rows; 149 of 149 hold |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_link_http_only.check.mjs
+# defect: workbench/server/store/cards.go:92 edit: any scheme is stored
+# exit: 1
+# digest: 510894c9c3027bbe
+FAIL  h18-cards-link-http-only. a planted defect made the check fail at workbench/server/store/cards.go:92: edit: any scheme is stored (exit 1)
+FAIL H18 link http only
+  - the server accepts another address

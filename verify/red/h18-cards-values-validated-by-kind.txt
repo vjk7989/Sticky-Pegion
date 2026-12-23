@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_values_validated_by_kind.check.mjs
+# defect: workbench/server/store/cards.go:87 edit: any yes/no value
+# exit: 1
+# digest: ed00171eb9bbb819
+FAIL  h18-cards-values-validated-by-kind. a planted defect made the check fail at workbench/server/store/cards.go:87: edit: any yes/no value (exit 1)
+FAIL H18 values validated by kind
+  - cardValue: lost case "yesno":

@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/store/card_types.go","find":"old.ID != \"\" && old.Kind != f.Kind","replace":"old.ID == \"\" && old.Kind != f.Kind","why":"a kind can change"}
+]

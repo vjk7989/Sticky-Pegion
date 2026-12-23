@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/api_cards.go","find":"if !p.teamAccess(w, r, c.TeamID) {","replace":"if false {","why":"a card is read by anyone"},
+{"file":"workbench/server/api_cards.go","find":"if p.cardTypeAccess(w, r, id) == nil {\n\t\treturn\n\t}\n\tif err := p.cards.DeleteCardType","replace":"if err := p.cards.DeleteCardType","why":"delete type is not gated"}
+]

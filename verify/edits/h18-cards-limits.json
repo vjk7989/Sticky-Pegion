@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/cards.go","find":"if n >= maxCardsPerType {","replace":"if false {","why":"a type takes any number of cards"},
+{"file":"workbench/server/store/card_types.go","find":"maxCardStages        = 20","replace":"maxCardStages        = 200","why":"ten times the stages"}
+]

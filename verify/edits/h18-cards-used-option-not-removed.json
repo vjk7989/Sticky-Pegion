@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/store/card_types.go","find":"return nil, fmt.Errorf(\"%w: option %q is used by cards\", ErrConflict, o.Label)","replace":"continue","why":"a used option is removed"}
+]

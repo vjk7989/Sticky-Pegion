@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/card_types.go","find":"if version != t.Version {","replace":"if version > t.Version {","why":"an old version overwrites"},
+{"file":"workbench/server/api_cards.go","find":"id, body.Version, &store.CardType","replace":"id, 1, &store.CardType","why":"the sent version is ignored"}
+]

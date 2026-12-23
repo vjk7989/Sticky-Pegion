@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_notice_only_on_stage_entry.check.mjs
+# defect: workbench/server/store/cards.go:305 edit: saving the same stage notifies
+# exit: 1
+# digest: 33b227f12591b3b2
+FAIL  h18-cards-notice-only-on-stage-entry. a planted defect made the check fail at workbench/server/store/cards.go:305: edit: saving the same stage notifies (exit 1)
+FAIL H18 notice only on stage entry
+  - PatchCard: an entry without a move

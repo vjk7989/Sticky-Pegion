@@ -1,0 +1,3 @@
+[
+{"file":"workbench/server/api_inbox.go","find":"\"event\": true, \"card\": true}","replace":"\"event\": true}","why":"card is not team scoped"}
+]

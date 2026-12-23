@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/cards.go","find":"ok = v == \"yes\" || v == \"no\"","replace":"ok = v != \"\"","why":"any yes/no value"},
+{"file":"workbench/server/store/cards.go","find":"err = cardValue(f, v)","replace":"err = nil","why":"values are not checked"}
+]

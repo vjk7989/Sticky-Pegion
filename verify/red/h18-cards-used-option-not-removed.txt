@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_used_option_not_removed.check.mjs
+# defect: workbench/server/store/card_types.go:318 edit: a used option is removed
+# exit: 1
+# digest: acaa437df38ef92b
+FAIL  h18-cards-used-option-not-removed. a planted defect made the check fail at workbench/server/store/card_types.go:318: edit: a used option is removed (exit 1)
+FAIL H18 used option not removed
+  - PutCardType: a used option can be removed

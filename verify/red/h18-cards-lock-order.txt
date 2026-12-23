@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_lock_order.check.mjs
+# defect: workbench/server/store/cards.go:287 edit: the type is not locked
+# exit: 1
+# digest: 18821f3ca3fd76ff
+FAIL  h18-cards-lock-order. a planted defect made the check fail at workbench/server/store/cards.go:287: edit: the type is not locked (exit 1)
+FAIL H18 lock order
+  - PatchCard: the card is locked before its type

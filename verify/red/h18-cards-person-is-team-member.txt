@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_person_is_team_member.check.mjs
+# defect: workbench/server/api_cards.go:208 edit: create takes anyone
+# exit: 1
+# digest: dfff10357cfaa86e
+FAIL  h18-cards-person-is-team-member. a planted defect made the check fail at workbench/server/api_cards.go:208: edit: create takes anyone (exit 1)
+FAIL H18 person is team member
+  - create: people are not checked before the write

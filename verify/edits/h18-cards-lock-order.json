@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/cards.go","find":"lockCardType(ctx, tx, typeID, \"FOR SHARE\")","replace":"lockCardType(ctx, tx, typeID, \"\")","why":"the type is not locked"},
+{"file":"workbench/server/store/cards.go","find":"SELECT type_id FROM wb_cards WHERE id = $1`","replace":"SELECT type_id FROM wb_cards WHERE id = $1 FOR UPDATE`","why":"the card is locked first"}
+]

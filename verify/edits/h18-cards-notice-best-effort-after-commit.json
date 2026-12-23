@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/card_notify.go","find":"defer p.recoverHook(\"notifyCardStage\")","replace":"_ = 0","why":"a panic reaches the request"},
+{"file":"workbench/server/card_notify.go","find":"\"workbench: add card inbox items failed\", \"card_id\", c.ID","replace":"\"workbench: add card inbox items failed\", \"title\", c.Title","why":"the title is logged"}
+]

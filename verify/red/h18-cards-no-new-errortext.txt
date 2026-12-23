@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_no_new_errortext.check.mjs
+# defect: webapp/workbench/src/components/card_type_form.tsx:391 edit: errors use sp.errorText
+# exit: 1
+# digest: 8f54a65ba3824376
+FAIL  h18-cards-no-new-errortext. a planted defect made the check fail at webapp/workbench/src/components/card_type_form.tsx:391: edit: errors use sp.errorText (exit 1)
+FAIL H18 no new errortext
+  - card_type_form.tsx: uses errorText
+  - card_type_form.tsx: errors are not shown by ErrorBanner
+  - 27 sp.errorText uses, not 26

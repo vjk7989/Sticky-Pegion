@@ -1,0 +1,4 @@
+[
+{"file":"workbench/server/store/card_types.go","find":"`type_id = $1 AND stage_id = $2`, id, st.ID","replace":"`type_id = $1 AND stage_id = $2`, id, \"\"","why":"the wrong stage is looked up"},
+{"file":"workbench/server/store/card_types.go","find":"return nil, fmt.Errorf(\"%w: stage %q is used by cards\", ErrConflict, st.Name)","replace":"continue","why":"a used stage is removed"}
+]

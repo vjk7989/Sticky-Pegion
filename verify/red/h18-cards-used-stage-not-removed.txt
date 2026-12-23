@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h18_cards_used_stage_not_removed.check.mjs
+# defect: workbench/server/store/card_types.go:336 edit: the wrong stage is looked up
+# exit: 1
+# digest: 5deb657347304a25
+FAIL  h18-cards-used-stage-not-removed. a planted defect made the check fail at workbench/server/store/card_types.go:336: edit: the wrong stage is looked up (exit 1)
+FAIL H18 used stage not removed
+  - PutCardType: a used stage can be removed
