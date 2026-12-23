@@ -1,7 +1,12 @@
 # hand-off
-_Last updated: 2026-12-23, Phase 3 H17 Controlled documents closed (PR #18). Read this, then `todo.md`, then the ADRs (latest is ADR-186)._
+_Last updated: 2026-12-23, Phase 3 H18 Custom cards closed (PR #19). Read this, then `todo.md`, then the ADRs (latest is ADR-195)._
 
 ## State
+- **Phase 3 H18 Custom cards closed** (2026-12-23). Plan: `docs/plans/phase-3-h18-cards.md`. ADRs 187-195. Branch `ci/h18-cards`, PR #19 (CI green at 0be0a3c1). 100x holds 149/149.
+  - Cards is the twelfth product (`/cards`, registered last). Server: `store/card_types.go`, `store/cards.go`, `api_cards.go` (9 routes), `card_notify.go`, inbox kind `card`, migration 000016. Web: `cards_main.tsx`, `card_link.ts` (`?card=`), `card_type_form.tsx`, `card_table.tsx`, `card_board.tsx`, `card_fields.ts`.
+  - Lock order is type row, then card row. Fields are hidden, never removed; used options and stages are refused with 409. Notices go out only on a stage entry, never to the actor; Telegram gets the stage name, not the title.
+  - A new product changes 13 test files and 4 100x checks; the full list is in §2 of the H19 plan.
+  - Not checked in a running app: the table and board, and opening a card notice from another team (reading the host code says it works).
 - **Phase 3 H17 Controlled documents closed** (2026-12-23). Plan: `docs/plans/phase-3-h17-qms.md`. ADRs 180-186. Branch `ci/h17-doc-control`, PR #18 (CI ran at 3683c042; the later commit is docs and 100x rows only). 100x holds 125/125.
   - Submit for approval freezes a copy (`wb_doc_releases`, migration 000015); all approvers must approve; it then becomes effective and the whole team is asked to confirm reading. Server: `store/doc_control.go`, `api_doc_control.go`, notices in `docs_notify.go`. Web: `components/doc_control.tsx` (bar above the editor), `doc_release_form.tsx`.
   - Team members come from `GetUsersInTeam`, paged by 200 on the raw page size. Never `GetUsers` with `InTeamId`: it ignores the team.
@@ -94,7 +99,7 @@ _Last updated: 2026-12-23, Phase 3 H17 Controlled documents closed (PR #18). Rea
 - **Windows-only test failures (predate this work):** check_icu.test.js EACCES; mmctl `TestComplianceExportDownloadCmdF/download_job_with_error` (file lock); `TestUpdateAssetsSubpath/no_client_dir` (local `server/client` symlink).
 - **Mobile push:** deferred from v1. Remind the user at mobile ML1 or before v1.
 - **Branding tests stale since Stage 1 (fail on master too):** 4 RealRepo tests in `branding/tests/test_rebrand_text*.py` expect the old push strings (`admin.email.agreeHPNS`, `push-test.mattermost.com` example). Update their base to the Stage 1 text.
-- **Unstable test:** `TestRevokeScopedSessionsForPlugin/all_scoped_sessions` (`server/channels/app/session_scope_test.go:761`, "could not get token") failed once in Fork verify's baseline half on 2026-12-22 at master 93b0dffe, which had passed the same suite earlier that day. Cause not investigated.
+- **Check in a running app:** the H17 approval bar on a short window with Details or the submit form open; H18 cards (table, board, a card notice from another team).
 - **en.json push wording (P4.6.x):** `server/i18n/en.json:16514` tells admins to use push.mattermost.com; `:16559,16564` call push-test.mattermost.com "the Sticky Pigeon test push proxy" (wrong fact).
 - **P4.6.2 / P4.6.3:** offline smoke test; desktop and mobile independence gates (both repos fail the gate today).
 - **drive_store stale error:** `drive_store` keeps an old error after a successful reload (the H8 stores were fixed to clear it; Drive predates H8).
@@ -103,12 +108,13 @@ _Last updated: 2026-12-23, Phase 3 H17 Controlled documents closed (PR #18). Rea
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
-1. H18 Custom cards: plan in `docs/plans/phase-3-h18-cards.md`, branch `ci/h18-cards` from master. User answers 2026-12-23: own Cards product (twelfth), stages plus an inbox notice to the people named on a card, any team member defines types, removed fields are hidden and kept. Then H19 Surveys + recorder.
+1. H19 Surveys + screen recorder: plan in `docs/plans/phase-3-h19-surveys-recorder.md`, two PRs (`ci/h19-surveys`, then `ci/h19-recorder`). User answers 2026-12-23: the author chooses named or anonymous, new surveys are announced by inbox notice to the team AND an optional channel message, only the author sees results, the recorder records your own screen. No limit on how often someone can publish.
 2. LangBot: not adopted at H14 (ADR-157); the workbench MCP server is standard MCP, so LangBot could use it later (backlog).
 3. Disk: D:\$WINDOWS.~TMP (6.6 GB) needs admin: the user runs Disk Cleanup → Clean up system files. The Enzi leftover-folder cleanup was stopped partway twice; resume only if the user asks.
 4. The user may later ask to move the work to a cloud agent. Wait for them to say when, and what to clean up afterwards.
 
 ## Gotchas (keep)
+- **`go test -race` runs only in CI** (0xc0000139 here). In tests, finish writing shared maps and variables before starting goroutines that read them.
 - **Store tests need Postgres, and the service is stopped (`net start` is denied).** Start a throwaway cluster: `B="/c/Program Files/PostgreSQL/17/bin"; D=G:/gotmp/pgdata; rm -rf $D; echo sp_preview_local > G:/gotmp/pw.txt; "$B/initdb" -D $D -U sp_preview --pwfile=G:/gotmp/pw.txt -A scram-sha-256 -E UTF8; "$B/pg_ctl" -D $D -o "-p 5432 -c listen_addresses=localhost" -l G:/gotmp/pg.log start >/dev/null 2>&1 </dev/null; sleep 5; PGPASSWORD=sp_preview_local "$B/createdb" -U sp_preview -h localhost workbench_test`. Redirect pg_ctl's output and stdin or the shell hangs. Stop with `"$B/pg_ctl" -D $D -m fast stop; rm -rf $D G:/gotmp/pw.txt`.
 - **Workbench eslint on this CRLF checkout:** run `npx eslint --rule '@stylistic/linebreak-style: off' src` in `webapp/workbench`; CI (LF) runs the real rule.
 - **Haiku marks `[x]`:** its own rules say "report files only", so the brief must say the project CLAUDE.md makes the runner set `[x]`.

@@ -199,7 +199,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H15 | Time reports (ADR-051) | `[x]` | closed 2026-12-22; ADRs 166-172 |
 | H16 | Test management | `[x]` | closed |
 | H17 | Controlled documents (QMS) | `[x]` | closed |
-| H18 | Custom cards | `[.]` | CI fix round 1 (two tests), 100x rows written |
+| H18 | Custom cards | `[x]` | closed |
 | H19 | Surveys/polls + screen recorder (recorder with H12) | `[ ]` |  |
 | H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
 | H3.2 | inbox/activity store | `[x]` |  |
@@ -523,7 +523,7 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H18.T2 | Edge tests: API, notices | `[x]` | written: 29 tests, 40 of 40 planted bugs caught |
 | H18.T3 | Edge tests: web parts | `[x]` | written: 310 tests, 44 of 45 planted bugs caught (the miss changes nothing); its 1 defect is fixed |
 | H18.T4 | Edge tests: Cards screen, inbox, index | `[x]` | written: 130 tests, 55 of 58 planted bugs caught (the 3 misses change nothing); both defects fixed |
-| H18.R | Whole suites, PR, CI, merge | `[.]` | CI on PR #19: 2 test faults (race in a new Cards test; session test not isolated); fix round 1 |
+| H18.R | Whole suites, PR, CI, merge | `[x]` | CI green (known docs-preview, deploy) |
 | H18.V100 | 100x H18 invariants | `[x]` | 24 rows; 149 of 149 hold |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
