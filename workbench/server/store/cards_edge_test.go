@@ -707,6 +707,9 @@ func TestCardEdgePatchesKeepEachOther(t *testing.T) {
 		var wg sync.WaitGroup
 		for i, f := range ct.Fields {
 			want[f.ID] = fmt.Sprintf("%d-%d", round, i)
+		}
+		// Only now, because the goroutines read want.
+		for i, f := range ct.Fields {
 			wg.Go(func() { _, _, errs[i] = cardEdgePatch(s, c, CardPatch{Values: map[string]string{f.ID: want[f.ID]}}) })
 		}
 		mtWithin(t, 10*time.Second, wg.Wait)
