@@ -200,7 +200,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H16 | Test management | `[x]` | closed |
 | H17 | Controlled documents (QMS) | `[x]` | closed |
 | H18 | Custom cards | `[x]` | closed |
-| H19 | Surveys/polls + screen recorder (recorder with H12) | `[ ]` |  |
+| H19 | Surveys + screen recorder | `[.]` | wave 1: H19.1, .6, .17 in dev |
 | H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
 | H3.2 | inbox/activity store | `[x]` |  |
 | H3.3 | post hooks + publishToUser | `[x]` |  |
@@ -525,6 +525,37 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H18.T4 | Edge tests: Cards screen, inbox, index | `[x]` | written: 130 tests, 55 of 58 planted bugs caught (the 3 misses change nothing); both defects fixed |
 | H18.R | Whole suites, PR, CI, merge | `[x]` | CI green (known docs-preview, deploy) |
 | H18.V100 | 100x H18 invariants | `[x]` | 24 rows; 149 of 149 hold |
+
+### H19 Surveys + screen recorder (plan: docs/plans/phase-3-h19-surveys-recorder.md)
+
+| ID | Task | Status | Note |
+| --- | --- | --- | --- |
+| H19.1 | Migration 000017 + store/surveys.go | `[.]` | dev |
+| H19.2 | store/survey_answers.go | `[ ]` |  |
+| H19.3 | Migration pins 16→17 (first 5 files) | `[ ]` |  |
+| H19.4 | Migration pins 16→17 (other 5 files) | `[ ]` |  |
+| H19.5 | api_surveys.go: 7 routes, wiring | `[ ]` |  |
+| H19.6 | types, client (10 calls) | `[.]` | dev |
+| H19.7 | survey_form.tsx | `[ ]` |  |
+| H19.8 | survey_answer.tsx, survey_results.tsx | `[ ]` |  |
+| H19.9 | surveys_main.tsx, survey_share.tsx | `[ ]` |  |
+| H19.10 | Product 13: index.tsx + count pins | `[ ]` |  |
+| H19.11 | More count pins | `[ ]` |  |
+| H19.12 | Last count pins + codebase map | `[ ]` |  |
+| H19.16 | Inbox kind `survey` (server) | `[ ]` |  |
+| H19.17 | Inbox kind `survey` (web) | `[.]` | dev, after .6 |
+| H19.18 | Team notice (survey_notify.go) | `[ ]` |  |
+| H19.T1 | Edge tests: store | `[ ]` |  |
+| H19.T2 | Edge tests: API, notices | `[ ]` |  |
+| H19.T3 | Edge tests: client, form, answer, results | `[ ]` |  |
+| H19.T4 | Edge tests: Surveys screen, inbox, index | `[ ]` |  |
+| H19.R1 | Surveys: whole suites, PR 1, CI, merge | `[ ]` |  |
+| H19.13 | recorder.ts | `[ ]` |  |
+| H19.14 | recorder_panel.tsx | `[ ]` |  |
+| H19.15 | Channel header button + codebase map | `[ ]` |  |
+| H19.T5 | Edge tests: recorder | `[ ]` |  |
+| H19.R2 | Recorder: web suite, PR 2, CI, manual check | `[ ]` |  |
+| H19.V100 | 100x H19 invariants | `[ ]` |  |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
