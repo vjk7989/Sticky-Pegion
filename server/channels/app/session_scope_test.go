@@ -755,6 +755,10 @@ func TestRevokeScopedSessionsForPlugin(t *testing.T) {
 		assert.Equal(t, "app.session.revoke_scoped.app_error", appErr.Id)
 		_, appErr = th.App.GetSession(next.Token)
 		assert.NotNil(t, appErr, "the session after the failure is revoked")
+
+		// The failed revocation deletes the broken row in the background without
+		// waiting for it. Delete it here, so that the next subtest never sees it.
+		require.NoError(t, th.App.Srv().Store().Session().Remove(broken.Id))
 	})
 
 	t.Run("all scoped sessions", func(t *testing.T) {
