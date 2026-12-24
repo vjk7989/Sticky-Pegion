@@ -200,7 +200,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H16 | Test management | `[x]` | closed |
 | H17 | Controlled documents (QMS) | `[x]` | closed |
 | H18 | Custom cards | `[x]` | closed |
-| H19 | Surveys + screen recorder | `[.]` | wave 1: H19.1, .6, .17 in dev |
+| H19 | Surveys + screen recorder | `[.]` | all survey code and edge tests done; local gate green; PR 1 in CI |
 | H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
 | H3.2 | inbox/activity store | `[x]` |  |
 | H3.3 | post hooks + publishToUser | `[x]` |  |
@@ -530,26 +530,26 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 
 | ID | Task | Status | Note |
 | --- | --- | --- | --- |
-| H19.1 | Migration 000017 + store/surveys.go | `[.]` | dev |
-| H19.2 | store/survey_answers.go | `[ ]` |  |
-| H19.3 | Migration pins 16→17 (first 5 files) | `[ ]` |  |
-| H19.4 | Migration pins 16→17 (other 5 files) | `[ ]` |  |
-| H19.5 | api_surveys.go: 7 routes, wiring | `[ ]` |  |
-| H19.6 | types, client (10 calls) | `[.]` | dev |
-| H19.7 | survey_form.tsx | `[ ]` |  |
-| H19.8 | survey_answer.tsx, survey_results.tsx | `[ ]` |  |
-| H19.9 | surveys_main.tsx, survey_share.tsx | `[ ]` |  |
-| H19.10 | Product 13: index.tsx + count pins | `[ ]` |  |
-| H19.11 | More count pins | `[ ]` |  |
-| H19.12 | Last count pins + codebase map | `[ ]` |  |
-| H19.16 | Inbox kind `survey` (server) | `[ ]` |  |
-| H19.17 | Inbox kind `survey` (web) | `[.]` | dev, after .6 |
-| H19.18 | Team notice (survey_notify.go) | `[ ]` |  |
-| H19.T1 | Edge tests: store | `[ ]` |  |
-| H19.T2 | Edge tests: API, notices | `[ ]` |  |
-| H19.T3 | Edge tests: client, form, answer, results | `[ ]` |  |
-| H19.T4 | Edge tests: Surveys screen, inbox, index | `[ ]` |  |
-| H19.R1 | Surveys: whole suites, PR 1, CI, merge | `[ ]` |  |
+| H19.1 | Migration 000017 + store/surveys.go | `[x]` | done 2026-12-24 |
+| H19.2 | store/survey_answers.go | `[x]` | done 2026-12-24 |
+| H19.3 | Migration pins 16→17 (first 5 files) | `[x]` | done 2026-12-24 |
+| H19.4 | Migration pins 16→17 (other 5 files) | `[x]` | done 2026-12-24 |
+| H19.5 | api_surveys.go: 7 routes, wiring | `[x]` | done 2026-12-24 |
+| H19.6 | types, client (10 calls) | `[x]` | done 2026-12-24 |
+| H19.7 | survey_form.tsx | `[x]` | done 2026-12-24 |
+| H19.8 | survey_answer.tsx, survey_results.tsx | `[x]` | done 2026-12-24 |
+| H19.9 | surveys_main.tsx, survey_share.tsx | `[x]` | done 2026-12-24 |
+| H19.10 | Product 13: index.tsx + count pins | `[x]` | done 2026-12-24 |
+| H19.11 | More count pins | `[x]` | done 2026-12-24 |
+| H19.12 | Last count pins + codebase map | `[x]` | done 2026-12-24 |
+| H19.16 | Inbox kind `survey` (server) | `[x]` | done 2026-12-24 |
+| H19.17 | Inbox kind `survey` (web) | `[x]` | done 2026-12-24 |
+| H19.18 | Team notice (survey_notify.go) | `[x]` | done 2026-12-24 |
+| H19.T1 | Edge tests: store | `[x]` | done 2026-12-24 |
+| H19.T2 | Edge tests: API, notices | `[x]` | done 2026-12-24 |
+| H19.T3 | Edge tests: client, form, answer, results | `[x]` | done 2026-12-24 |
+| H19.T4 | Edge tests: Surveys screen, inbox, index | `[.]` | 154 tests, all pass after the H19.9 fix; planted-bug check blocked by auto mode, waits for the user |
+| H19.R1 | Surveys: whole suites, PR 1, CI, merge | `[.]` | local gate green; PR 1 in CI |
 | H19.13 | recorder.ts | `[ ]` |  |
 | H19.14 | recorder_panel.tsx | `[ ]` |  |
 | H19.15 | Channel header button + codebase map | `[ ]` |  |

@@ -108,6 +108,12 @@ _Last updated: 2026-12-23, Phase 3 H18 Custom cards closed (PR #19). Read this, 
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
+0. **H19 PR 1 (surveys), 2026-12-24.** Code committed on `ci/h19-surveys` (79082165). Local gate green: web 252 suites / 7,145 pass + 1 todo; server root 1,327 and store 1,015, no failures; branding 429 pass and the 4 known failures. Next:
+   - Push, draft PR, CI (about 60 min). Known CI failures only: docs-preview, deploy / deploy, the S3 preview deletion. Then merge to master (R1) and start the recorder on `ci/h19-recorder` (H19.13 to .15).
+   - H19.T4 stays open: its planted-bug check (`G:/gotmp/h19t4/run.py`) was blocked by auto mode; do not run it unless the user says yes. The tests themselves pass.
+   - Expected red in 100x until V100: the three "not a product" checks, `h18_cards_twelve_products` and `h17_doc_control_list_never_loads_team`.
+   - Accepted limits: in teams of 200 or more, a person at a page edge can get two notices or none if members change during a send; an author who left the team but is a system admin can probably still open the results.
+   - The test database must be up on 5455 for store tests (see the Postgres rule above).
 1. H19 Surveys + screen recorder: plan in `docs/plans/phase-3-h19-surveys-recorder.md`, two PRs (`ci/h19-surveys`, then `ci/h19-recorder`). User answers 2026-12-23: the author chooses named or anonymous, new surveys are announced by inbox notice to the team AND an optional channel message, only the author sees results, the recorder records your own screen. No limit on how often someone can publish.
 2. LangBot: not adopted at H14 (ADR-157); the workbench MCP server is standard MCP, so LangBot could use it later (backlog).
 3. Disk: D:\$WINDOWS.~TMP (6.6 GB) needs admin: the user runs Disk Cleanup → Clean up system files. The Enzi leftover-folder cleanup was stopped partway twice; resume only if the user asks.
@@ -115,7 +121,8 @@ _Last updated: 2026-12-23, Phase 3 H18 Custom cards closed (PR #19). Read this, 
 
 ## Gotchas (keep)
 - **`go test -race` runs only in CI** (0xc0000139 here). In tests, finish writing shared maps and variables before starting goroutines that read them.
-- **Store tests need Postgres, and the service is stopped (`net start` is denied).** Start a throwaway cluster: `B="/c/Program Files/PostgreSQL/17/bin"; D=G:/gotmp/pgdata; rm -rf $D; echo sp_preview_local > G:/gotmp/pw.txt; "$B/initdb" -D $D -U sp_preview --pwfile=G:/gotmp/pw.txt -A scram-sha-256 -E UTF8; "$B/pg_ctl" -D $D -o "-p 5432 -c listen_addresses=localhost" -l G:/gotmp/pg.log start >/dev/null 2>&1 </dev/null; sleep 5; PGPASSWORD=sp_preview_local "$B/createdb" -U sp_preview -h localhost workbench_test`. Redirect pg_ctl's output and stdin or the shell hangs. Stop with `"$B/pg_ctl" -D $D -m fast stop; rm -rf $D G:/gotmp/pw.txt`.
+- **Never run store tests on port 5432.** That is the user's own Postgres (service `postgresql-x64-17`, starts by itself after a reboot, holds other projects' databases), and the tests default to it. Run the throwaway cluster on 5455 and put `CI_POSTGRES_HOST=localhost CI_POSTGRES_PORT=5455` in every store test command.
+- **Store tests need Postgres.** Start a throwaway cluster: `B="/c/Program Files/PostgreSQL/17/bin"; D=G:/gotmp/pgdata; rm -rf $D; echo sp_preview_local > G:/gotmp/pw.txt; "$B/initdb" -D $D -U sp_preview --pwfile=G:/gotmp/pw.txt -A scram-sha-256 -E UTF8; "$B/pg_ctl" -D $D -o "-p 5455 -c listen_addresses=localhost" -l G:/gotmp/pg.log start >/dev/null 2>&1 </dev/null; sleep 5; PGPASSWORD=sp_preview_local "$B/createdb" -U sp_preview -h localhost -p 5455 workbench_test`. Redirect pg_ctl's output and stdin or the shell hangs. Stop with `"$B/pg_ctl" -D $D -m fast stop; rm -rf $D G:/gotmp/pw.txt`.
 - **Workbench eslint on this CRLF checkout:** run `npx eslint --rule '@stylistic/linebreak-style: off' src` in `webapp/workbench`; CI (LF) runs the real rule.
 - **Haiku marks `[x]`:** its own rules say "report files only", so the brief must say the project CLAUDE.md makes the runner set `[x]`.
 - **Known PR failures:** docs-preview, deploy, and the S3 "Delete preview" cleanup on close (missing Mattermost AWS credentials).
