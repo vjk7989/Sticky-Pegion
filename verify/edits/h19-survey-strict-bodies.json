@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/api_surveys.go", "find": "var body surveyBody\n\tif !decodeBodyLimit(w, r, &body, true, maxSurveyBody)", "replace": "var body surveyBody\n\tif !decodeBodyLimit(w, r, &body, false, maxSurveyBody)", "why": "create ignores unknown fields"},
+{"file": "workbench/server/api_surveys.go", "find": "const maxSurveyBody = 256 << 10", "replace": "const maxSurveyBody = 256 << 20", "why": "the body cap is 256 MB"},
+{"file": "workbench/server/api_issues.go", "find": "if err = dec.Decode(&struct{}{}); err == io.EOF {", "replace": "if err = dec.Decode(&struct{}{}); err == io.EOF || err == nil {", "why": "trailing data is accepted"}
+]

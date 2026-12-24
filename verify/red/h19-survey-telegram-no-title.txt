@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_telegram_no_title.check.mjs
+# defect: workbench/server/telegram_notify.go:47 edit: the title is sent to Telegram
+# exit: 1
+# digest: ad86a1164a66bc60
+FAIL  h19-survey-telegram-no-title. a planted defect made the check fail at workbench/server/telegram_notify.go:47: edit: the title is sent to Telegram (exit 1)
+FAIL H19 survey Telegram no title
+  - forwardTelegram reads Kind,Snippet,SurveyTitle,TeamID
+  - the title of a survey is used in store/inbox.go,survey_notify.go,telegram_notify.go

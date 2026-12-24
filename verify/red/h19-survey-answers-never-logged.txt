@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_answers_never_logged.check.mjs
+# defect: workbench/server/api_surveys.go:129 edit: the answer and its user are logged
+# exit: 1
+# digest: 74e6e90e816ff236
+FAIL  h19-survey-answers-never-logged. a planted defect made the check fail at workbench/server/api_surveys.go:129: edit: the answer and its user are logged (exit 1)
+FAIL H19 survey answers never logged
+  - api_surveys.go: writes a log line

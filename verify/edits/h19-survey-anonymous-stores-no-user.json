@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/store/survey_answers.go", "find": "if anonymous {\n\t\tauthor = \"\"", "replace": "if anonymous && n == 0 {\n\t\tauthor = \"\"", "why": "only the first anonymous answer loses its user"},
+{"file": "workbench/server/store/survey_answers.go", "find": "json.Marshal(stored)", "replace": "json.Marshal(map[string]any{\"user_id\": userID, \"answers\": stored})", "why": "the user is stored inside the answers"},
+{"file": "workbench/server/store/surveys.go", "find": "(SELECT count(*) FROM wb_survey_voters v", "replace": "(SELECT string_agg(v.user_id, ',') FROM wb_survey_voters v", "why": "a query reads out who voted"}
+]

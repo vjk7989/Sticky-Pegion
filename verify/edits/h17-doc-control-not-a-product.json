@@ -1,4 +1,4 @@
 [
 {"file": "webapp/workbench/src/components/docs_main.tsx", "find": "<DocControl", "replace": "<HiddenDocControl", "why": "the bar is no longer in Documents"},
-{"file": "webapp/workbench/src/index.tsx", "find": "'Documents', // switcherText", "replace": "'Documents', registry.registerProduct?.('/quality'), // switcherText", "why": "a thirteenth product is registered"}
+{"file": "webapp/workbench/src/index.tsx", "find": "'Documents', // switcherText", "replace": "'Documents', registry.registerProduct?.('/quality'), // switcherText", "why": "a fourteenth product is registered"}
 ]

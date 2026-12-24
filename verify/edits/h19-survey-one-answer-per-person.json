@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/store/migrations/000017_surveys.up.sql", "find": ", PRIMARY KEY (survey_id, user_id));", "replace": ");", "why": "the voters table has no key"},
+{"file": "workbench/server/store/survey_answers.go", "find": "ON CONFLICT DO NOTHING", "replace": "ON CONFLICT (survey_id, user_id) DO UPDATE SET user_id = EXCLUDED.user_id", "why": "a second vote counts as added"},
+{"file": "workbench/server/store/survey_answers.go", "find": "if added == 0 {", "replace": "if added < 0 {", "why": "a second answer is not refused"}
+]

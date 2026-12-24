@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_recorder_size_capped.check.mjs
+# defect: webapp/workbench/src/recorder.ts:78 edit: a large server limit lifts the 100 MB cap
+# exit: 1
+# digest: f4a75165fa6d9fc1
+FAIL  h19-recorder-size-capped. a planted defect made the check fail at webapp/workbench/src/recorder.ts:78: edit: a large server limit lifts the 100 MB cap (exit 1)
+FAIL H19 recorder size capped
+  - openRecorder: the limit is not 95% of the smaller size

@@ -1,4 +1,5 @@
 [
-{"file":"webapp/workbench/src/index.tsx","find":"'Cards', // switcherText","replace":"'Cards', registry.registerProduct?.('/more'), // switcherText","why":"a thirteenth product is registered"},
-{"file":"webapp/workbench/src/index.tsx","find":"CardsMain, // mainComponent","replace":"OfficeMain, // mainComponent","why":"Cards shows another screen"}
+{"file":"webapp/workbench/src/index.tsx","find":"'Cards', // switcherText","replace":"'Cards', registry.registerProduct?.('/more'), // switcherText","why":"a fourteenth product is registered"},
+{"file":"webapp/workbench/src/index.tsx","find":"CardsMain, // mainComponent","replace":"OfficeMain, // mainComponent","why":"Cards shows another screen"},
+{"file":"webapp/workbench/src/index.tsx","find":"'/surveys', // baseURL","replace":"'/more', // baseURL","why":"something other than Surveys follows Cards"}
 ]

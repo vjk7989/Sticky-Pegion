@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/survey_notify.go", "find": "if u.Id != actorID {", "replace": "if u.Id != \"\" {", "why": "the author is not skipped"},
+{"file": "workbench/server/api_surveys.go", "find": "p.notifySurveyAsync(v, v.CreatedBy)", "replace": "p.notifySurveyAsync(v, v.TeamID)", "why": "the handler passes no author"},
+{"file": "workbench/server/survey_notify.go", "find": "p.notifySurvey(ctx, id, teamID, title, actorID)", "replace": "p.notifySurvey(ctx, id, teamID, title, \"\")", "why": "the author is lost on the way"}
+]

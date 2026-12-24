@@ -1,0 +1,6 @@
+[
+{"file": "workbench/server/survey_notify.go", "find": "map[string]any{\"item\": it})", "replace": "map[string]any{\"item\": it, \"recipients\": len(users)})", "why": "the event carries more than the item"},
+{"file": "workbench/server/store/inbox.go", "find": "COALESCE(sv.title, '')", "replace": "COALESCE(sv.title || CASE WHEN sv.anonymous THEN ' (anonymous)' ELSE '' END, '')", "why": "the Inbox says the survey is anonymous"},
+{"file": "workbench/server/store/inbox.go", "find": "`json:\"survey_title,omitempty\"`", "replace": "`json:\"survey_title,omitempty\"`\n\tAnswerCount  int             `json:\"answer_count,omitempty\"`", "why": "a notice can carry the number of answers"},
+{"file": "workbench/server/survey_notify.go", "find": "it.SurveyTitle = title", "replace": "it.SurveyTitle = title + \" by \" + it.ActorID", "why": "the title names a person"}
+]

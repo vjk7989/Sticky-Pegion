@@ -1,4 +1,4 @@
-// H15: Time is a Tracker view, not a product: 12 registerProduct calls, no time product, the view is wired in tracker_main.
+// H15: Time is a Tracker view, not a product: 13 registerProduct calls, no time product, the view is wired in tracker_main.
 import {expect, done, read} from './lib.mjs';
 
 const nl = (p) => read(p).replace(/\r\n/g, '\n');
@@ -14,7 +14,7 @@ const code = (s) => s.replace(/\/\/.*$/gm, '');
 
 const idx = nl('webapp/workbench/src/index.tsx');
 const n = (idx.match(/registry\.registerProduct\?\.\(/g) || []).length;
-expect(n === 12, `index.tsx: ${n} products registered, not 12`);
+expect(n === 13, `index.tsx: ${n} products registered, not 13`);
 expect(!(/time[_ -]?(report|track)|['"]\/time['"]/i).test(idx), 'index.tsx: registers a time product');
 const tm = nl('webapp/workbench/src/components/tracker_main.tsx');
 expect(tm.includes("type View = 'list' | 'board' | 'table' | 'time' | 'tests';"), "tracker_main.tsx: View lacks 'time'");

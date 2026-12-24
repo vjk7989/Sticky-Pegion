@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: node verify/h19_thirteen_products.check.mjs
+# defect: webapp/workbench/src/index.tsx:244 edit: the recorder is a fourteenth product
+# exit: 1
+# digest: c150b90536940463
+FAIL  h19-thirteen-products. a planted defect made the check fail at webapp/workbench/src/index.tsx:244: edit: the recorder is a fourteenth product (exit 1)
+FAIL H19 thirteen products
+  - index.tsx: 14 products registered, not 13
+  - index.tsx: the products are /tracker /docs /drive /calendar /planner /inbox /contacts /crm /recruiting /inventory /office /cards /surveys 
+  - index.tsx: the last product is not Surveys

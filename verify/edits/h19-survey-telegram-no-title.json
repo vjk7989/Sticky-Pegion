@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/telegram_notify.go", "find": "strings.TrimSpace(it.Snippet)", "replace": "strings.TrimSpace(it.Snippet + it.SurveyTitle)", "why": "the title is sent to Telegram"},
+{"file": "workbench/server/survey_notify.go", "find": "it.SurveyTitle = title", "replace": "it.SurveyTitle, it.Snippet = title, title", "why": "the title is put in the snippet"},
+{"file": "workbench/server/telegram_notify.go", "find": "return \"survey\"", "replace": "return \"survey \" + kind", "why": "the label is not fixed"}
+]

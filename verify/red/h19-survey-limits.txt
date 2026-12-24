@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_limits.check.mjs
+# defect: workbench/server/store/surveys.go:76 edit: a question may be ten times as long
+# exit: 1
+# digest: 38d895e404d0ba51
+FAIL  h19-survey-limits. a planted defect made the check fail at workbench/server/store/surveys.go:76: edit: a question may be ten times as long (exit 1)
+FAIL H19 survey limits
+  - normalizeSurvey: a limit is missing

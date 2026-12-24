@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_closed_refuses_answers.check.mjs
+# defect: workbench/server/store/survey_answers.go:122 edit: a closed survey takes answers
+# exit: 1
+# digest: 0b7e01a510f5c5e2
+FAIL  h19-survey-closed-refuses-answers. a planted defect made the check fail at workbench/server/store/survey_answers.go:122: edit: a closed survey takes answers (exit 1)
+FAIL H19 survey closed refuses answers
+  - AnswerSurvey: a closed survey is not refused, under the row lock, before the insert

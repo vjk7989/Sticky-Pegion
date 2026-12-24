@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/store/survey_answers.go", "find": "if closedAt != 0 {", "replace": "if closedAt < 0 {", "why": "a closed survey takes answers"},
+{"file": "workbench/server/store/survey_answers.go", "find": "WHERE id = $1 FOR UPDATE`", "replace": "WHERE id = $1`", "why": "a close can slip in while an answer is saved"},
+{"file": "workbench/server/store/surveys.go", "find": "THEN $2 ELSE closed_at END", "replace": "THEN $2 ELSE 0 END", "why": "closing again reopens the survey"}
+]

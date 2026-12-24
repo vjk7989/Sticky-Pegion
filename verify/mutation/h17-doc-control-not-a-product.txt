@@ -14,4 +14,4 @@ The automatic edits read JavaScript and TypeScript. --edits takes a list of edit
 
 every defect
   killed    webapp/workbench/src/components/docs_main.tsx:172  edit: the bar is no longer in Documents. exit 1
-  killed    webapp/workbench/src/index.tsx:77  edit: a thirteenth product is registered. exit 1
+  killed    webapp/workbench/src/index.tsx:90  edit: a fourteenth product is registered. exit 1

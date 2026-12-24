@@ -2531,3 +2531,302 @@ ts	id	event	commit	hash	note	result
 2026-12-22T20:59:32Z	h17-doc-control-sign-as-self-only	sync	d54586bc	27e37bed7d522ed1	Read the f8bbfb98..d54586bc diff of the covered files. H18 only adds: four card routes under /api/v1 in api.go, two card store fields in plugin.go, the card inbox kind (api_inbox.go, types.ts, inbox_main.tsx), the card update Telegram label, card client calls and types, and the Cards product in index.tsx. No existing line behind this property changed; its check passes.	holds
 2026-12-22T20:59:32Z	h17-doc-control-doc-json-unchanged	run	d54586bc	cc95f5044bea27ef	exit 0, 0.1 s	holds
 2026-12-22T20:59:33Z	h17-doc-control-doc-json-unchanged	sync	d54586bc	cc95f5044bea27ef	Read the f8bbfb98..d54586bc diff of the covered files. H18 only adds: four card routes under /api/v1 in api.go, two card store fields in plugin.go, the card inbox kind (api_inbox.go, types.ts, inbox_main.tsx), the card update Telegram label, card client calls and types, and the Cards product in index.tsx. No existing line behind this property changed; its check passes.	holds
+2026-12-24T19:42:14Z	h19-survey-team-member-only	add	5ab816b8	841c6d3e0d650313	Every survey route answers only members of the team that owns the survey, and the store is reached only after that check (H19)	unchecked
+2026-12-24T19:42:14Z	h19-survey-strict-bodies	add	5ab816b8	d3f030a72ab8b636	Survey create and answer bodies are decoded strictly (unknown fields and trailing data refused) and capped at 256 KB before the store is reached (H19)	unchecked
+2026-12-24T19:42:14Z	h19-survey-server-sets-owner	add	5ab816b8	d11331af63b2721a	A survey's team, author and ids and the answering user come from the server, never from the request body (H19)	unchecked
+2026-12-24T19:42:14Z	h19-survey-limits	add	5ab816b8	e5b234fa0992f10c	Survey limits hold before anything is stored: title 1-128, 1-20 questions of 1-255, 2-20 distinct options of 1-128 and none for text, 100 surveys per team counted under a team lock, 1,000 answers per survey, 1,000 characters per text and 16 KB per answer (H19)	unchecked
+2026-12-24T19:42:15Z	h19-survey-one-answer-per-person	add	5ab816b8	27f84056860656cb	A person answers a survey once: the voter row is keyed by survey and user, a second one is ErrConflict, and it is written before the answers in the same transaction (H19)	unchecked
+2026-12-24T19:42:15Z	h19-survey-closed-refuses-answers	add	5ab816b8	42f71e17447a2c58	A closed survey takes no answers: AnswerSurvey reads closed_at under a row lock and refuses before any insert, and nothing reopens a survey (H19)	unchecked
+2026-12-24T19:42:15Z	h19-survey-anonymous-stores-no-user	add	5ab816b8	b1a191c39a131149	An anonymous survey's answers are stored without a user id, decided by the stored survey, and no query reads out who voted (H19)	unchecked
+2026-12-24T19:42:15Z	h19-survey-no-answer-times	add	5ab816b8	27f84056860656cb	Neither the voters nor the answers of a survey keep a time or an order of arrival, because either would link a person to an anonymous answer (H19)	unchecked
+2026-12-24T19:42:15Z	h19-survey-anonymous-hidden-until-closed-and-three	add	5ab816b8	d118743728be52a8	Anonymous results are only a count until the survey is closed and has at least 3 answers, and their texts are then sorted (H19)	unchecked
+2026-12-24T19:42:16Z	h19-survey-results-author-only	add	5ab816b8	188f07e7ce77ea1c	Only a survey's author, still a member of its team, reads its results; a team admin is refused (H19)	unchecked
+2026-12-24T19:42:16Z	h19-survey-close-delete-author-or-admin	add	5ab816b8	99534d51f7c6a4ab	Only the author or a team admin, both members of the team, closes or deletes a survey (H19)	unchecked
+2026-12-24T19:42:16Z	h19-survey-answers-never-logged	add	5ab816b8	f5721e4d9c552f29	Survey code never logs an answer or who gave it: the only log lines are the two notice failures with the survey id and the error, and no error text carries an answer (H19)	unchecked
+2026-12-24T19:42:16Z	h19-survey-no-edit-route	add	5ab816b8	6b78cba70e4dbbe2	A published survey cannot be edited: its routes are list, create, read, answer, results, close and delete, and the only update sets closed_at (H19)	unchecked
+2026-12-24T19:42:16Z	h19-thirteen-products	add	5ab816b8	05ca49972dfe2d6c	The app registers exactly thirteen products in a fixed order; Surveys is the last, once and team scoped, and the recorder is not one (H19)	unchecked
+2026-12-24T19:42:17Z	h19-survey-notice-on-publish-only	add	5ab816b8	13fcf2a464b0e68f	The team is notified only by publishing: once, after CreateSurvey succeeded, and by no other route (H19)	unchecked
+2026-12-24T19:42:17Z	h19-survey-notice-never-to-author	add	5ab816b8	13fcf2a464b0e68f	The author of a survey gets no notice of it (H19)	unchecked
+2026-12-24T19:42:17Z	h19-survey-notice-paged-in-background	add	5ab816b8	5d4a6c33ae4b7186	The survey notice runs after the response on its own 5-minute context and takes the team one page of members at a time (H19)	unchecked
+2026-12-24T19:42:17Z	h19-survey-notice-best-effort	add	5ab816b8	299e99e06234a9a5	A failing notice never changes the answer of publishing: it is only logged, a failed page does not stop the next, and a panic is recovered (H19)	unchecked
+2026-12-24T19:42:17Z	h19-survey-notice-reveals-no-answers	add	5ab816b8	becd3d29522575d1	A survey notice carries the title, the author and the time; never whether the survey is anonymous, how many answered or who did (H19)	unchecked
+2026-12-24T19:42:17Z	h19-survey-telegram-no-title	add	5ab816b8	c6ccba888b579657	A survey notice forwarded to Telegram says only "New survey" with the Inbox link: the title stays out of the snippet and of forwardTelegram (H19)	unchecked
+2026-12-24T19:42:18Z	h19-survey-inbox-kind-team-scoped	add	5ab816b8	eaf357d43e4e0fa2	Survey inbox items are stored with a team and listed only for members of it (H19)	unchecked
+2026-12-24T19:42:18Z	h19-survey-delete-clears-inbox	add	5ab816b8	c5dee9d07f8c24ab	Deleting a survey removes its answers, voters and Inbox notices in one transaction (H19)	unchecked
+2026-12-24T19:42:18Z	h19-survey-notice-locks-survey	add	5ab816b8	5f128a47e8ac1d0e	A page of notices locks its survey row in its own transaction and writes nothing once the survey is gone, so a delete leaves none behind (H19)	unchecked
+2026-12-24T19:42:18Z	h19-recorder-channel-fixed-at-start	add	5ab816b8	2268e10f8c7bcaa5	A recording goes to the channel it was opened for: a later click changes nothing, and that channel is named and sent to (H19)	unchecked
+2026-12-24T19:42:18Z	h19-recorder-releases-tracks	add	5ab816b8	cdb0d5036b2f9201	The screen and the microphone are always given back: on stop, discard, failure, the browser ending it, and when a prompt is answered after a discard (H19)	unchecked
+2026-12-24T19:42:19Z	h19-recorder-size-capped	add	5ab816b8	5e04734ade11e025	A recording stops by itself at 95% of the smaller of the server's MaxFileSize and 100 MB, measured every second (H19)	unchecked
+2026-12-24T19:42:19Z	h19-recorder-only-when-supported	add	5ab816b8	5e04734ade11e025	The recorder button and panel are registered only in a browser that can record the screen (H19)	unchecked
+2026-12-24T19:42:19Z	h19-recorder-no-server-code	add	5ab816b8	333fd3d090d6548e	The recorder has no server part: no workbench route, table or setting, and it sends only through the host's own file and post routes (H19)	unchecked
+2026-12-24T19:42:19Z	h19-no-new-errortext	add	5ab816b8	c8a38b8fba592d9a	The survey and recorder screens use no sp.errorText and no locale or ISO date call and show errors through ErrorBanner (H19)	unchecked
+2026-12-24T19:42:19Z	h15-time-view-not-a-product	amend	5ab816b8	b23dae08ece5f548	was {"property":"Time is a Tracker view: twelve products stay registered, no time product, and tracker_main wires the Time view (H15)","covers":"webapp/workbench/src/index.tsx,webapp/workbench/src/components/tracker_main.tsx,webapp/workbench/src/components/time_report.tsx,webapp/workbench/src/components/issue_time.tsx","command":"node verify/h15_time_view_not_a_product.check.mjs","level":"sampled"} evidence: H19 registers Surveys as a legitimate 13th product after Cards; the check still pins the exact count	unchecked
+2026-12-24T19:42:19Z	h16-qa-view-not-a-product	amend	5ab816b8	7e945f1a38255f35	was {"property":"Tests is a Tracker view: twelve products stay registered, no test product, and tracker_main wires the Tests view (H16)","covers":"webapp/workbench/src/index.tsx,webapp/workbench/src/components/tracker_main.tsx,webapp/workbench/src/components/qa_view.tsx,webapp/workbench/src/components/qa_cases.tsx,webapp/workbench/src/components/qa_runs.tsx","command":"node verify/h16_qa_view_not_a_product.check.mjs","level":"sampled"} evidence: H19 registers Surveys as a legitimate 13th product after Cards; the check still pins the exact count	unchecked
+2026-12-24T19:42:20Z	h17-doc-control-not-a-product	amend	5ab816b8	26f3183764059fb0	was {"property":"Controlled documents are a bar above the editor in Documents, not a product or aside tab: twelve registerProduct calls, remounted per doc (H17)","covers":"webapp/workbench/src/index.tsx,webapp/workbench/src/components/docs_main.tsx,webapp/workbench/src/components/doc_aside.tsx,webapp/workbench/src/components/doc_control.tsx,webapp/workbench/src/components/doc_release_form.tsx","command":"node verify/h17_doc_control_not_a_product.check.mjs","level":"sampled"} evidence: H19 registers Surveys as a legitimate 13th product after Cards; the check still pins the exact count	unchecked
+2026-12-24T19:42:20Z	h18-cards-twelve-products	amend	5ab816b8	05ca49972dfe2d6c	was {"property":"Cards is the twelfth product, team scoped and registered last (H18)","covers":"webapp/workbench/src/index.tsx","command":"node verify/h18_cards_twelve_products.check.mjs","level":"sampled"} evidence: H19 registers Surveys as a legitimate 13th product after Cards; the check still pins the exact count	unchecked
+2026-12-24T19:42:20Z	h17-doc-control-list-never-loads-team	amend	5ab816b8	c213e85caabdc344	was {"property":"Only the readers route and the background team notice page through team members; the release list and detail never do, and readers load only when opened (H17)","covers":"workbench/server/api_doc_control.go,workbench/server/docs_notify.go,webapp/workbench/src/components/doc_control.tsx","command":"node verify/h17_doc_control_list_never_loads_team.check.mjs","level":"sampled"} evidence: H19 adds the survey notice (survey_notify.go notifySurvey) as a third caller of eachTeamMemberPage; the check still pins the exact callers and now also forbids notifySurvey in the list and detail handlers	unchecked
+2026-12-24T19:42:50Z	h19-survey-team-member-only	mutate	5ab816b8	841c6d3e0d650313	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h19-survey-team-member-only.txt	killed 4 of 4
+2026-12-24T19:43:35Z	h19-survey-strict-bodies	mutate	5ab816b8	d3f030a72ab8b636	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-strict-bodies.txt	killed 3 of 3
+2026-12-24T19:44:11Z	h19-survey-server-sets-owner	mutate	5ab816b8	d11331af63b2721a	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h19-survey-server-sets-owner.txt	killed 4 of 4
+2026-12-24T19:44:42Z	h19-survey-limits	mutate	5ab816b8	e5b234fa0992f10c	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h19-survey-limits.txt	killed 4 of 4
+2026-12-24T19:45:09Z	h19-survey-one-answer-per-person	mutate	5ab816b8	27f84056860656cb	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-one-answer-per-person.txt	killed 3 of 3
+2026-12-24T19:45:35Z	h19-survey-closed-refuses-answers	mutate	5ab816b8	42f71e17447a2c58	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-closed-refuses-answers.txt	killed 3 of 3
+2026-12-24T19:46:01Z	h19-survey-anonymous-stores-no-user	mutate	5ab816b8	b1a191c39a131149	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-anonymous-stores-no-user.txt	killed 3 of 3
+2026-12-24T19:46:29Z	h19-survey-no-answer-times	mutate	5ab816b8	27f84056860656cb	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-no-answer-times.txt	killed 3 of 3
+2026-12-24T19:46:55Z	h19-survey-anonymous-hidden-until-closed-and-three	mutate	5ab816b8	d118743728be52a8	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h19-survey-anonymous-hidden-until-closed-and-three.txt	killed 4 of 4
+2026-12-24T19:47:21Z	h19-survey-results-author-only	mutate	5ab816b8	188f07e7ce77ea1c	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-results-author-only.txt	killed 3 of 3
+2026-12-24T19:47:49Z	h19-survey-close-delete-author-or-admin	mutate	5ab816b8	99534d51f7c6a4ab	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-close-delete-author-or-admin.txt	killed 3 of 3
+2026-12-24T19:48:17Z	h19-survey-answers-never-logged	mutate	5ab816b8	f5721e4d9c552f29	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-answers-never-logged.txt	killed 3 of 3
+2026-12-24T19:48:43Z	h19-survey-no-edit-route	mutate	5ab816b8	6b78cba70e4dbbe2	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-no-edit-route.txt	killed 3 of 3
+2026-12-24T19:49:13Z	h19-thirteen-products	mutate	5ab816b8	05ca49972dfe2d6c	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-thirteen-products.txt	killed 3 of 3
+2026-12-24T19:49:44Z	h19-survey-notice-on-publish-only	mutate	5ab816b8	13fcf2a464b0e68f	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h19-survey-notice-on-publish-only.txt	killed 2 of 2
+2026-12-24T19:50:11Z	h19-survey-notice-never-to-author	mutate	5ab816b8	13fcf2a464b0e68f	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-notice-never-to-author.txt	killed 3 of 3
+2026-12-24T19:50:42Z	h19-survey-notice-paged-in-background	mutate	5ab816b8	5d4a6c33ae4b7186	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-notice-paged-in-background.txt	killed 3 of 3
+2026-12-24T19:51:10Z	h19-survey-notice-best-effort	mutate	5ab816b8	299e99e06234a9a5	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-notice-best-effort.txt	killed 3 of 3
+2026-12-24T19:51:36Z	h19-survey-notice-reveals-no-answers	mutate	5ab816b8	becd3d29522575d1	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h19-survey-notice-reveals-no-answers.txt	killed 4 of 4
+2026-12-24T19:52:03Z	h19-survey-telegram-no-title	mutate	5ab816b8	c6ccba888b579657	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-telegram-no-title.txt	killed 3 of 3
+2026-12-24T19:52:30Z	h19-survey-inbox-kind-team-scoped	mutate	5ab816b8	eaf357d43e4e0fa2	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-inbox-kind-team-scoped.txt	killed 3 of 3
+2026-12-24T19:52:56Z	h19-survey-delete-clears-inbox	mutate	5ab816b8	c5dee9d07f8c24ab	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-survey-delete-clears-inbox.txt	killed 3 of 3
+2026-12-24T19:53:25Z	h19-survey-notice-locks-survey	mutate	5ab816b8	5f128a47e8ac1d0e	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h19-survey-notice-locks-survey.txt	killed 4 of 4
+2026-12-24T19:53:51Z	h19-recorder-channel-fixed-at-start	mutate	5ab816b8	2268e10f8c7bcaa5	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-recorder-channel-fixed-at-start.txt	killed 3 of 3
+2026-12-24T19:54:17Z	h19-recorder-releases-tracks	mutate	5ab816b8	cdb0d5036b2f9201	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h19-recorder-releases-tracks.txt	killed 4 of 4
+2026-12-24T19:54:42Z	h19-recorder-size-capped	mutate	5ab816b8	5e04734ade11e025	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h19-recorder-size-capped.txt	killed 4 of 4
+2026-12-24T19:55:08Z	h19-recorder-only-when-supported	mutate	5ab816b8	5e04734ade11e025	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h19-recorder-only-when-supported.txt	killed 2 of 2
+2026-12-24T19:55:34Z	h19-recorder-no-server-code	mutate	5ab816b8	333fd3d090d6548e	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-recorder-no-server-code.txt	killed 3 of 3
+2026-12-24T19:56:00Z	h19-no-new-errortext	mutate	5ab816b8	c8a38b8fba592d9a	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h19-no-new-errortext.txt	killed 3 of 3
+2026-12-24T19:56:25Z	h15-time-view-not-a-product	mutate	5ab816b8	b23dae08ece5f548	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h15-time-view-not-a-product.txt	killed 1 of 1
+2026-12-24T19:56:57Z	h16-qa-view-not-a-product	mutate	5ab816b8	7e945f1a38255f35	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h16-qa-view-not-a-product.txt	killed 2 of 2
+2026-12-24T19:57:25Z	h17-doc-control-not-a-product	mutate	5ab816b8	26f3183764059fb0	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/h17-doc-control-not-a-product.txt	killed 2 of 2
+2026-12-24T19:57:55Z	h18-cards-twelve-products	mutate	5ab816b8	05ca49972dfe2d6c	killed 2, survived 1, invalid 0. 3 planted. Report in verify/mutation/h18-cards-twelve-products.txt	killed 2 of 3
+2026-12-24T19:58:24Z	h17-doc-control-list-never-loads-team	mutate	5ab816b8	c213e85caabdc344	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h17-doc-control-list-never-loads-team.txt	killed 3 of 3
+2026-12-24T19:58:54Z	h18-cards-twelve-products	mutate	5ab816b8	05ca49972dfe2d6c	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h18-cards-twelve-products.txt	killed 3 of 3
+2026-12-24T19:59:05Z	h8-no-user-copy	run	5ab816b8	6501f38f41ec6419	exit 0, 0.1 s	holds
+2026-12-24T19:59:05Z	h8-no-user-copy	sync	5ab816b8	6501f38f41ec6419	H19: client.ts gained seven survey calls, listMyChannels, createPost and uploadChannelFile, and its type import was re-sorted; none stores or copies a user identity, and the HR and people calls are unchanged	holds
+2026-12-24T19:59:05Z	h9-customers-reuse-contacts	run	5ab816b8	46c5e57138358846	exit 0, 0.1 s	holds
+2026-12-24T19:59:06Z	h9-customers-reuse-contacts	sync	5ab816b8	46c5e57138358846	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); client.ts gained seven survey calls, listMyChannels, createPost and uploadChannelFile, and its type import was re-sorted; no customers route or call	holds
+2026-12-24T19:59:06Z	h9-no-deal-value	run	5ab816b8	daf8ba169f92d8da	exit 0, 0.1 s	holds
+2026-12-24T19:59:06Z	h9-no-deal-value	sync	5ab816b8	daf8ba169f92d8da	H19: types.ts gained the inbox kind 'survey' with survey_id and survey_title, the Survey types and HostChannel; the Lead types are unchanged and carry no amount, value or currency	holds
+2026-12-24T19:59:06Z	h10-candidates-reuse-contacts	run	5ab816b8	4be278dbb2517138	exit 0, 0.1 s	holds
+2026-12-24T19:59:07Z	h10-candidates-reuse-contacts	sync	5ab816b8	4be278dbb2517138	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); client.ts gained seven survey calls, listMyChannels, createPost and uploadChannelFile, and its type import was re-sorted; no candidates route or call	holds
+2026-12-24T19:59:07Z	h10-no-interviews	run	5ab816b8	bfa47c8c512316f5	exit 0, 0.1 s	holds
+2026-12-24T19:59:07Z	h10-no-interviews	sync	5ab816b8	bfa47c8c512316f5	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); client.ts gained seven survey calls, listMyChannels, createPost and uploadChannelFile, and its type import was re-sorted; types.ts gained the inbox kind 'survey' with survey_id and survey_title, the Survey types and HostChannel; no interview route, call, type or field	holds
+2026-12-24T19:59:07Z	h11-no-stock	run	5ab816b8	149e69f6ea9adba1	exit 0, 0.1 s	holds
+2026-12-24T19:59:07Z	h11-no-stock	sync	5ab816b8	149e69f6ea9adba1	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); types.ts gained the inbox kind 'survey' with survey_id and survey_title, the Survey types and HostChannel; no stock or warehouse route, and the inventory types are unchanged	holds
+2026-12-24T19:59:08Z	h13-tg-token-redacted	run	5ab816b8	dd289210a4e326a5	exit 0, 0.1 s	holds
+2026-12-24T19:59:08Z	h13-tg-token-redacted	sync	5ab816b8	dd289210a4e326a5	H19: telegram_notify.go gained only case "survey" returning "survey" in tgKindLabel; no log call or error text was added	holds
+2026-12-24T19:59:08Z	h13-webhooks-outside-api-v1	run	5ab816b8	4996dbca252e56c3	exit 0, 0.1 s	holds
+2026-12-24T19:59:08Z	h13-webhooks-outside-api-v1	sync	5ab816b8	4996dbca252e56c3	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); the root router and its webhook routes are unchanged	holds
+2026-12-24T19:59:09Z	h13-tg-text-bounded	run	5ab816b8	83a22a38303718cc	exit 0, 0.1 s	holds
+2026-12-24T19:59:09Z	h13-tg-text-bounded	sync	5ab816b8	83a22a38303718cc	H19: telegram_notify.go gained only case "survey" returning "survey" in tgKindLabel; it is a fixed lowercase label, and forwardTelegram still reads only Kind, Snippet and TeamID	holds
+2026-12-24T19:59:09Z	h13-tg-newest-setup-wins	run	5ab816b8	98053eb8554c7bb5	exit 0, 0.1 s	holds
+2026-12-24T19:59:09Z	h13-tg-newest-setup-wins	sync	5ab816b8	98053eb8554c7bb5	H19: plugin.go gained only the surveys and surveyInbox fields and their assignment to the store; OnConfigurationChange and its generation check are unchanged	holds
+2026-12-24T19:59:10Z	h13-gh-webhook-outside-api-v1	run	5ab816b8	d27b8b8731e2fe3f	exit 0, 0.1 s	holds
+2026-12-24T19:59:10Z	h13-gh-webhook-outside-api-v1	sync	5ab816b8	d27b8b8731e2fe3f	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); the GitHub webhook and status routes are unchanged	holds
+2026-12-24T19:59:10Z	h13-gh-team-admin-only	run	5ab816b8	27932d1429686f3b	exit 0, 0.1 s	holds
+2026-12-24T19:59:10Z	h13-gh-team-admin-only	sync	5ab816b8	27932d1429686f3b	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); the GitHub connect and disconnect routes and their handlers are unchanged	holds
+2026-12-24T19:59:11Z	h13-gh-base-overridable	run	5ab816b8	459c3955b805a9d5	exit 0, 0.2 s	holds
+2026-12-24T19:59:11Z	h13-gh-base-overridable	sync	5ab816b8	459c3955b805a9d5	H19: plugin.go gained only the surveys and surveyInbox fields and their assignment to the store; githubBase is neither set nor read by the new lines	holds
+2026-12-24T19:59:11Z	h14-root-routes	run	5ab816b8	2bdd861fffc5fb3b	exit 0, 0.1 s	holds
+2026-12-24T19:59:11Z	h14-root-routes	sync	5ab816b8	2bdd861fffc5fb3b	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); /mcp and the root router are unchanged	holds
+2026-12-24T19:59:12Z	h15-time-team-member-only	run	5ab816b8	2aba2122d5e573cd	exit 0, 0.1 s	holds
+2026-12-24T19:59:12Z	h15-time-team-member-only	sync	5ab816b8	2aba2122d5e573cd	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); the four time routes still use withTime	holds
+2026-12-24T19:59:12Z	h15-time-estimate-not-in-issue-json	run	5ab816b8	41627f928888081d	exit 0, 0.1 s	holds
+2026-12-24T19:59:12Z	h15-time-estimate-not-in-issue-json	sync	5ab816b8	41627f928888081d	H19: types.ts gained the inbox kind 'survey' with survey_id and survey_title, the Survey types and HostChannel; the Issue types are unchanged and carry no estimate	holds
+2026-12-24T19:59:12Z	h16-qa-team-member-only	run	5ab816b8	54923d2e9ccb8511	exit 0, 0.1 s	holds
+2026-12-24T19:59:13Z	h16-qa-team-member-only	sync	5ab816b8	54923d2e9ccb8511	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); the eight test-management routes still use withQA	holds
+2026-12-24T19:59:13Z	h16-qa-status-enum	run	5ab816b8	f1962f6d96a732a2	exit 0, 0.1 s	holds
+2026-12-24T19:59:13Z	h16-qa-status-enum	sync	5ab816b8	f1962f6d96a732a2	H19: types.ts gained the inbox kind 'survey' with survey_id and survey_title, the Survey types and HostChannel; TestStatus still lists the same four values	holds
+2026-12-24T19:59:13Z	h16-qa-create-issue-via-existing-route	run	5ab816b8	4355c7f50e155179	exit 0, 0.1 s	holds
+2026-12-24T19:59:14Z	h16-qa-create-issue-via-existing-route	sync	5ab816b8	4355c7f50e155179	H19: client.ts gained seven survey calls, listMyChannels, createPost and uploadChannelFile, and its type import was re-sorted; createIssue and the test result calls are unchanged	holds
+2026-12-24T19:59:14Z	h17-doc-control-team-member-only	run	5ab816b8	d8877842563e6a0a	exit 0, 0.1 s	holds
+2026-12-24T19:59:14Z	h17-doc-control-team-member-only	sync	5ab816b8	d8877842563e6a0a	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); the document-control routes still use withDocControl	holds
+2026-12-24T19:59:14Z	h17-doc-control-release-immutable	run	5ab816b8	a08a1af99b5f31c9	exit 0, 0.1 s	holds
+2026-12-24T19:59:15Z	h17-doc-control-release-immutable	sync	5ab816b8	a08a1af99b5f31c9	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); no route edits a release	holds
+2026-12-24T19:59:15Z	h17-doc-control-sign-as-self-only	run	5ab816b8	e05a5177ae977ef7	exit 0, 0.1 s	holds
+2026-12-24T19:59:15Z	h17-doc-control-sign-as-self-only	sync	5ab816b8	e05a5177ae977ef7	H19: client.ts gained seven survey calls, listMyChannels, createPost and uploadChannelFile, and its type import was re-sorted; the sign call still sends only decision and note	holds
+2026-12-24T19:59:15Z	h17-doc-control-doc-json-unchanged	run	5ab816b8	7bcc8ff326316809	exit 0, 0.1 s	holds
+2026-12-24T19:59:15Z	h17-doc-control-doc-json-unchanged	sync	5ab816b8	7bcc8ff326316809	H19: types.ts gained the inbox kind 'survey' with survey_id and survey_title, the Survey types and HostChannel; DocMeta, Doc and DocPatch are unchanged	holds
+2026-12-24T19:59:16Z	h18-cards-team-member-only	run	5ab816b8	241b614f31a7fe93	exit 0, 0.1 s	holds
+2026-12-24T19:59:16Z	h18-cards-team-member-only	sync	5ab816b8	241b614f31a7fe93	H19: api.go gained only the withSurveys wrapper and five /surveys lines on the /api/v1 subrouter through route(); the nine card routes still use withCards	holds
+2026-12-24T19:59:16Z	h18-cards-inbox-kind-team-scoped	run	5ab816b8	98bd96a184875e0d	exit 0, 0.1 s	holds
+2026-12-24T19:59:16Z	h18-cards-inbox-kind-team-scoped	sync	5ab816b8	98bd96a184875e0d	H19: api_inbox.go added "survey" to teamScopedKinds and kept "card"; inbox.go added SurveyID, SurveyTitle, their join in ListInbox and AddSurveyItems; AddCardItems and the team filter are unchanged	holds
+2026-12-24T19:59:17Z	h18-cards-no-new-errortext	run	5ab816b8	38f826353cf7ab15	exit 0, 0.1 s	holds
+2026-12-24T19:59:17Z	h18-cards-no-new-errortext	sync	5ab816b8	38f826353cf7ab15	H19: card_link.ts takes the address parameter name (default card) and card_type_form.tsx exports rowName and swap for the survey form; neither adds errorText or a date call, and the total is still 26	holds
+2026-12-24T19:59:17Z	r1-shell-branding	run	5ab816b8	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-24T19:59:18Z	r1-text-denylist	run	5ab816b8	fe87e3cc00bf1dcd	exit 0, 3.7 s	holds
+2026-12-24T19:59:21Z	r2-loader	run	5ab816b8	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-24T19:59:21Z	r3-tokens	run	5ab816b8	4f0c3955a01d4531	exit 0, 0.2 s	holds
+2026-12-24T19:59:22Z	r4-icons	run	5ab816b8	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-24T19:59:22Z	r5-fonts	run	5ab816b8	03fb6b1f0a86b327	exit 0, 0.7 s	holds
+2026-12-24T19:59:22Z	s1-egress	run	5ab816b8	46690b5dbe0d9e5f	exit 0, 1.1 s	holds
+2026-12-24T19:59:23Z	s1-no-enterprise	run	5ab816b8	b538a84bf4d1ab59	exit 0, 0.5 s	holds
+2026-12-24T19:59:24Z	s1-no-giphy-key	run	5ab816b8	167f0882f078176e	exit 0, 0.5 s	holds
+2026-12-24T19:59:25Z	s1-packaging	run	5ab816b8	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-24T19:59:25Z	s3-module-path	run	5ab816b8	85951fd614336dca	exit 0, 1.1 s	holds
+2026-12-24T19:59:26Z	s6-independence-gate	run	5ab816b8	ed2effada9dd5ff6	exit 0, 9.7 s	holds
+2026-12-24T19:59:35Z	h7-drive-team-gate	run	5ab816b8	f64668e699c6a2d9	exit 0, 0.1 s	holds
+2026-12-24T19:59:36Z	h7-drive-attachment-only	run	5ab816b8	b4b76021ecee6850	exit 0, 0.1 s	holds
+2026-12-24T19:59:36Z	h7-drive-no-channel	run	5ab816b8	251d29d377c094b8	exit 0, 0.1 s	holds
+2026-12-24T19:59:36Z	h7-drive-name-rule	run	5ab816b8	bd6856abb35c4614	exit 0, 0.1 s	holds
+2026-12-24T19:59:36Z	h8-hr-team-gate	run	5ab816b8	c67eb18a13d93d6f	exit 0, 0.1 s	holds
+2026-12-24T19:59:36Z	h8-admin-only	run	5ab816b8	f6a9ebddf155c32a	exit 0, 0.1 s	holds
+2026-12-24T19:59:36Z	h8-no-user-copy	run	5ab816b8	6501f38f41ec6419	exit 0, 0.1 s	holds
+2026-12-24T19:59:36Z	h8-date-only	run	5ab816b8	c27499a84572927e	exit 0, 0.1 s	holds
+2026-12-24T19:59:36Z	h8-name-collate-c	run	5ab816b8	23161e4c7064c059	exit 0, 0.1 s	holds
+2026-12-24T19:59:36Z	h9-team-gate	run	5ab816b8	14e20532ad226d18	exit 0, 0.1 s	holds
+2026-12-24T19:59:36Z	h9-stage-in-funnel	run	5ab816b8	4928b204c87b061f	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h9-org-delete-clears-leads	run	5ab816b8	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h9-name-collate-c	run	5ab816b8	fb200fe819d87644	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h9-customers-reuse-contacts	run	5ab816b8	46c5e57138358846	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h9-no-deal-value	run	5ab816b8	daf8ba169f92d8da	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h10-team-gate	run	5ab816b8	65e2ed0d6d20bc1d	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h10-stage-in-vacancy	run	5ab816b8	09688dd05a63579a	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h10-candidates-reuse-contacts	run	5ab816b8	4be278dbb2517138	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h10-person-delete-clears-applications	run	5ab816b8	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h10-one-application-per-candidate	run	5ab816b8	7b70c2869c3c7bb4	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h10-name-collate-c	run	5ab816b8	00dff7773af96b60	exit 0, 0.1 s	holds
+2026-12-24T19:59:37Z	h10-no-interviews	run	5ab816b8	bfa47c8c512316f5	exit 0, 0.1 s	holds
+2026-12-24T19:59:38Z	h11-team-gate	run	5ab816b8	21b74137b6ec8c65	exit 0, 0.1 s	holds
+2026-12-24T19:59:38Z	h11-category-in-team	run	5ab816b8	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-24T19:59:38Z	h11-category-delete-guard	run	5ab816b8	e9b370e159c62c74	exit 0, 0.1 s	holds
+2026-12-24T19:59:38Z	h11-variants-with-product	run	5ab816b8	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-24T19:59:38Z	h11-sku-unique	run	5ab816b8	ed72983c99d39ab6	exit 0, 0.1 s	holds
+2026-12-24T19:59:38Z	h11-name-collate-c	run	5ab816b8	28689d7caff29591	exit 0, 0.1 s	holds
+2026-12-24T19:59:38Z	h11-no-stock	run	5ab816b8	149e69f6ea9adba1	exit 0, 0.1 s	holds
+2026-12-24T19:59:38Z	h12-team-gate	run	5ab816b8	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-24T19:59:38Z	h12-no-overlap	run	5ab816b8	fe789cc210b3edac	exit 0, 0.1 s	holds
+2026-12-24T19:59:38Z	h12-grid-bounds	run	5ab816b8	78f82ee45340afb5	exit 0, 0.1 s	holds
+2026-12-24T19:59:39Z	h12-delete-keeps-channel	run	5ab816b8	fa952da52e641aa5	exit 0, 0.1 s	holds
+2026-12-24T19:59:39Z	h12-create-rollback	run	5ab816b8	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-24T19:59:39Z	h12-join-origin	run	5ab816b8	9d92c753056d19c2	exit 0, 0.1 s	holds
+2026-12-24T19:59:39Z	h12-calls-egress	run	5ab816b8	bc96dce58aa821c8	exit 0, 0.2 s	holds
+2026-12-24T19:59:39Z	h13-tg-token-secret	run	5ab816b8	9ff547aa1aae7424	exit 0, 0.1 s	holds
+2026-12-24T19:59:39Z	h13-tg-token-redacted	run	5ab816b8	dd289210a4e326a5	exit 0, 0.1 s	holds
+2026-12-24T19:59:39Z	h13-tg-webhook-constant-time	run	5ab816b8	f44cc46da1a3d7b0	exit 0, 0.1 s	holds
+2026-12-24T19:59:39Z	h13-webhooks-outside-api-v1	run	5ab816b8	4996dbca252e56c3	exit 0, 0.1 s	holds
+2026-12-24T19:59:39Z	h13-tg-code-single-use	run	5ab816b8	b463ebc57a2a3353	exit 0, 0.1 s	holds
+2026-12-24T19:59:40Z	h13-tg-private-only	run	5ab816b8	716d54a1185786e1	exit 0, 0.1 s	holds
+2026-12-24T19:59:40Z	h13-tg-text-bounded	run	5ab816b8	83a22a38303718cc	exit 0, 0.1 s	holds
+2026-12-24T19:59:40Z	h13-tg-newest-setup-wins	run	5ab816b8	98053eb8554c7bb5	exit 0, 0.1 s	holds
+2026-12-24T19:59:40Z	h13-gh-token-encrypted	run	5ab816b8	0f7b9f2c32e176ff	exit 0, 0.1 s	holds
+2026-12-24T19:59:40Z	h13-gh-token-never-returned	run	5ab816b8	a83b1e37a64e81ad	exit 0, 0.1 s	holds
+2026-12-24T19:59:40Z	h13-gh-webhook-hmac-constant-time	run	5ab816b8	6ec44c2db7676171	exit 0, 0.1 s	holds
+2026-12-24T19:59:40Z	h13-gh-webhook-outside-api-v1	run	5ab816b8	d27b8b8731e2fe3f	exit 0, 0.1 s	holds
+2026-12-24T19:59:40Z	h13-gh-team-admin-only	run	5ab816b8	27932d1429686f3b	exit 0, 0.1 s	holds
+2026-12-24T19:59:40Z	h13-gh-no-echo-loop	run	5ab816b8	e815fb924d6f6442	exit 0, 0.1 s	holds
+2026-12-24T19:59:40Z	h13-gh-no-backfill	run	5ab816b8	d0b8b7d72174b988	exit 0, 0.1 s	holds
+2026-12-24T19:59:41Z	h13-gh-delete-unlinks-only	run	5ab816b8	145d878d77d87193	exit 0, 0.1 s	holds
+2026-12-24T19:59:41Z	h13-gh-base-overridable	run	5ab816b8	459c3955b805a9d5	exit 0, 0.1 s	holds
+2026-12-24T19:59:41Z	h14-fork-no-source-available	run	5ab816b8	4585e3679cd3e033	exit 0, 0.1 s	holds
+2026-12-24T19:59:41Z	h14-mcp-plugin-id-check	run	5ab816b8	c6f74522d9144350	exit 0, 0.1 s	holds
+2026-12-24T19:59:41Z	h14-mcp-empty-user-rejected	run	5ab816b8	f4bc1820d5f5b32b	exit 0, 0.1 s	holds
+2026-12-24T19:59:41Z	h14-tools-read-only	run	5ab816b8	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-24T19:59:41Z	h14-tools-team-check	run	5ab816b8	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-24T19:59:41Z	h14-tools-caps	run	5ab816b8	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-24T19:59:41Z	h14-register-disabled	run	5ab816b8	c6f74522d9144350	exit 0, 0.1 s	holds
+2026-12-24T19:59:41Z	h14-root-routes	run	5ab816b8	2bdd861fffc5fb3b	exit 0, 0.1 s	holds
+2026-12-24T19:59:42Z	h14-smoke-no-secrets	run	5ab816b8	b35d479b3f6c692a	exit 0, 0.1 s	holds
+2026-12-24T19:59:42Z	h14-smoke-isolation	run	5ab816b8	4c75fba0a8ac0cff	exit 0, 0.1 s	holds
+2026-12-24T19:59:42Z	h15-time-minutes-integer	run	5ab816b8	e2628318350fbda1	exit 0, 0.1 s	holds
+2026-12-24T19:59:42Z	h15-time-entry-bounds	run	5ab816b8	b29985cf0b3411a2	exit 0, 0.1 s	holds
+2026-12-24T19:59:42Z	h15-time-owner-or-admin-edits	run	5ab816b8	5e04fa04d5e214fe	exit 0, 0.1 s	holds
+2026-12-24T19:59:42Z	h15-time-admin-logs-for-others-only	run	5ab816b8	bbc987c3ea151233	exit 0, 0.1 s	holds
+2026-12-24T19:59:42Z	h15-time-team-member-only	run	5ab816b8	2aba2122d5e573cd	exit 0, 0.1 s	holds
+2026-12-24T19:59:42Z	h15-time-estimate-not-in-issue-json	run	5ab816b8	41627f928888081d	exit 0, 0.1 s	holds
+2026-12-24T19:59:42Z	h15-time-estimate-keeps-update-at	run	5ab816b8	b29985cf0b3411a2	exit 0, 0.1 s	holds
+2026-12-24T19:59:42Z	h15-time-report-excludes-deleted-issues	run	5ab816b8	fe6981d6a05021e7	exit 0, 0.1 s	holds
+2026-12-24T19:59:43Z	h15-time-report-range-capped	run	5ab816b8	bbc987c3ea151233	exit 0, 0.1 s	holds
+2026-12-24T19:59:43Z	h15-time-report-truncates-5000	run	5ab816b8	14ec36456981d494	exit 0, 0.1 s	holds
+2026-12-24T19:59:43Z	h15-time-no-ws-or-inbox	run	5ab816b8	bbc987c3ea151233	exit 0, 0.1 s	holds
+2026-12-24T19:59:43Z	h15-time-view-not-a-product	run	5ab816b8	b23dae08ece5f548	exit 0, 0.1 s	holds
+2026-12-24T19:59:43Z	h15-time-local-day-no-tolocale	run	5ab816b8	a56f838adb9507d1	exit 0, 0.1 s	holds
+2026-12-24T19:59:43Z	h16-qa-team-member-only	run	5ab816b8	54923d2e9ccb8511	exit 0, 0.1 s	holds
+2026-12-24T19:59:43Z	h16-qa-strict-bodies	run	5ab816b8	3668e28f17c314c9	exit 0, 0.1 s	holds
+2026-12-24T19:59:43Z	h16-qa-name-title-bounds	run	5ab816b8	a706b749a688787c	exit 0, 0.1 s	holds
+2026-12-24T19:59:43Z	h16-qa-steps-4000	run	5ab816b8	16bf7344e0299867	exit 0, 0.1 s	holds
+2026-12-24T19:59:43Z	h16-qa-run-snapshot-survives-case-delete	run	5ab816b8	fc9bf3f4129a0f85	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h16-qa-run-case-bounds	run	5ab816b8	92b2ab6a9f0bb396	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h16-qa-run-suites-same-project	run	5ab816b8	16aec252fce38b41	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h16-qa-status-enum	run	5ab816b8	f1962f6d96a732a2	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h16-qa-issue-link-same-project	run	5ab816b8	92b2ab6a9f0bb396	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h16-qa-deleted-issue-unlinked	run	5ab816b8	c02740ccf0f9159f	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h16-qa-create-issue-via-existing-route	run	5ab816b8	4355c7f50e155179	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h16-qa-list-caps	run	5ab816b8	30e242f9b131689a	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h16-qa-no-ws-or-inbox	run	5ab816b8	47568746346d758b	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h16-qa-view-not-a-product	run	5ab816b8	7e945f1a38255f35	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h16-qa-no-new-errortext	run	5ab816b8	4e42533fd01aac07	exit 0, 0.1 s	holds
+2026-12-24T19:59:44Z	h17-doc-control-team-member-only	run	5ab816b8	d8877842563e6a0a	exit 0, 0.1 s	holds
+2026-12-24T19:59:45Z	h17-doc-control-strict-bodies	run	5ab816b8	a1ad334787b54900	exit 0, 0.1 s	holds
+2026-12-24T19:59:45Z	h17-doc-control-release-immutable	run	5ab816b8	a08a1af99b5f31c9	exit 0, 0.1 s	holds
+2026-12-24T19:59:45Z	h17-doc-control-submit-version-checked	run	5ab816b8	a5b08418015c696f	exit 0, 0.1 s	holds
+2026-12-24T19:59:45Z	h17-doc-control-one-review-one-effective	run	5ab816b8	124320816c609d6f	exit 0, 0.1 s	holds
+2026-12-24T19:59:45Z	h17-doc-control-all-approvers-required	run	5ab816b8	3b4301e68118b1b0	exit 0, 0.1 s	holds
+2026-12-24T19:59:45Z	h17-doc-control-no-self-approval	run	5ab816b8	a5b08418015c696f	exit 0, 0.1 s	holds
+2026-12-24T19:59:45Z	h17-doc-control-approver-cap	run	5ab816b8	a5b08418015c696f	exit 0, 0.1 s	holds
+2026-12-24T19:59:45Z	h17-doc-control-sign-as-self-only	run	5ab816b8	e05a5177ae977ef7	exit 0, 0.1 s	holds
+2026-12-24T19:59:45Z	h17-doc-control-reject-needs-note	run	5ab816b8	b538beba5cca1cc8	exit 0, 0.1 s	holds
+2026-12-24T19:59:45Z	h17-doc-control-numbers-without-gaps	run	5ab816b8	124320816c609d6f	exit 0, 0.1 s	holds
+2026-12-24T19:59:46Z	h17-doc-control-read-only-when-effective	run	5ab816b8	b538beba5cca1cc8	exit 0, 0.1 s	holds
+2026-12-24T19:59:46Z	h17-doc-control-one-confirmation-per-person	run	5ab816b8	124320816c609d6f	exit 0, 0.1 s	holds
+2026-12-24T19:59:46Z	h17-doc-control-readers-live-members	run	5ab816b8	5840b9c9ca0f50d1	exit 0, 0.1 s	holds
+2026-12-24T19:59:46Z	h17-doc-control-list-never-loads-team	run	5ab816b8	c213e85caabdc344	exit 0, 0.1 s	holds
+2026-12-24T19:59:46Z	h17-doc-control-retire-admin-only	run	5ab816b8	77e19e9b6cc5f27e	exit 0, 0.1 s	holds
+2026-12-24T19:59:46Z	h17-doc-control-delete-blocked	run	5ab816b8	6a62bdfc72875e82	exit 0, 0.1 s	holds
+2026-12-24T19:59:46Z	h17-doc-control-doc-json-unchanged	run	5ab816b8	7bcc8ff326316809	exit 0, 0.1 s	holds
+2026-12-24T19:59:46Z	h17-doc-control-notices-best-effort	run	5ab816b8	a648dbefa43b9143	exit 0, 0.1 s	holds
+2026-12-24T19:59:46Z	h17-doc-control-team-notice-paged-in-background	run	5ab816b8	a648dbefa43b9143	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h17-doc-control-not-a-product	run	5ab816b8	26f3183764059fb0	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h17-doc-control-no-new-errortext	run	5ab816b8	757e9c2436ada809	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h18-cards-team-member-only	run	5ab816b8	241b614f31a7fe93	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h18-cards-strict-bodies	run	5ab816b8	ca162a71ddf46ba4	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h18-cards-server-sets-owner-fields	run	5ab816b8	fa5f65394d455bba	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h18-cards-limits	run	5ab816b8	b6b2e2a87aea3c4a	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h18-cards-kind-immutable	run	5ab816b8	99882f78d4393cc3	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h18-cards-hidden-values-kept	run	5ab816b8	b6b2e2a87aea3c4a	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h18-cards-hidden-values-not-returned	run	5ab816b8	ee08d979ef176d4f	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h18-cards-used-option-not-removed	run	5ab816b8	99882f78d4393cc3	exit 0, 0.1 s	holds
+2026-12-24T19:59:47Z	h18-cards-used-stage-not-removed	run	5ab816b8	99882f78d4393cc3	exit 0, 0.1 s	holds
+2026-12-24T19:59:48Z	h18-cards-definition-version-checked	run	5ab816b8	1d9f4c923fbc8503	exit 0, 0.1 s	holds
+2026-12-24T19:59:48Z	h18-cards-values-validated-by-kind	run	5ab816b8	b6b2e2a87aea3c4a	exit 0, 0.1 s	holds
+2026-12-24T19:59:48Z	h18-cards-link-http-only	run	5ab816b8	ea4083b1c5366f75	exit 0, 0.1 s	holds
+2026-12-24T19:59:48Z	h18-cards-person-is-team-member	run	5ab816b8	7c72f2da27aace78	exit 0, 0.1 s	holds
+2026-12-24T19:59:48Z	h18-cards-patch-keeps-other-fields	run	5ab816b8	774856ca12df047e	exit 0, 0.1 s	holds
+2026-12-24T19:59:48Z	h18-cards-type-with-cards-not-deleted	run	5ab816b8	df1e4f828a348320	exit 0, 0.1 s	holds
+2026-12-24T19:59:48Z	h18-cards-lock-order	run	5ab816b8	b6b2e2a87aea3c4a	exit 0, 0.1 s	holds
+2026-12-24T19:59:48Z	h18-cards-notice-only-on-stage-entry	run	5ab816b8	8eddd43b3ebdc667	exit 0, 0.1 s	holds
+2026-12-24T19:59:48Z	h18-cards-notice-never-to-actor	run	5ab816b8	fd66f62331185a2f	exit 0, 0.1 s	holds
+2026-12-24T19:59:48Z	h18-cards-notice-best-effort-after-commit	run	5ab816b8	8eddd43b3ebdc667	exit 0, 0.1 s	holds
+2026-12-24T19:59:49Z	h18-cards-no-notice-on-stage-backfill	run	5ab816b8	1d9f4c923fbc8503	exit 0, 0.1 s	holds
+2026-12-24T19:59:49Z	h18-cards-inbox-kind-team-scoped	run	5ab816b8	98bd96a184875e0d	exit 0, 0.1 s	holds
+2026-12-24T19:59:49Z	h18-cards-delete-clears-inbox	run	5ab816b8	ee08d979ef176d4f	exit 0, 0.1 s	holds
+2026-12-24T19:59:49Z	h18-cards-twelve-products	run	5ab816b8	05ca49972dfe2d6c	exit 0, 0.1 s	holds
+2026-12-24T19:59:49Z	h18-cards-no-new-errortext	run	5ab816b8	38f826353cf7ab15	exit 0, 0.1 s	holds
+2026-12-24T19:59:49Z	h19-survey-team-member-only	run	5ab816b8	841c6d3e0d650313	exit 0, 0.1 s	holds
+2026-12-24T19:59:49Z	h19-survey-strict-bodies	run	5ab816b8	d3f030a72ab8b636	exit 0, 0.1 s	holds
+2026-12-24T19:59:49Z	h19-survey-server-sets-owner	run	5ab816b8	d11331af63b2721a	exit 0, 0.1 s	holds
+2026-12-24T19:59:49Z	h19-survey-limits	run	5ab816b8	e5b234fa0992f10c	exit 0, 0.1 s	holds
+2026-12-24T19:59:49Z	h19-survey-one-answer-per-person	run	5ab816b8	27f84056860656cb	exit 0, 0.1 s	holds
+2026-12-24T19:59:50Z	h19-survey-closed-refuses-answers	run	5ab816b8	42f71e17447a2c58	exit 0, 0.1 s	holds
+2026-12-24T19:59:50Z	h19-survey-anonymous-stores-no-user	run	5ab816b8	b1a191c39a131149	exit 0, 0.1 s	holds
+2026-12-24T19:59:50Z	h19-survey-no-answer-times	run	5ab816b8	27f84056860656cb	exit 0, 0.1 s	holds
+2026-12-24T19:59:50Z	h19-survey-anonymous-hidden-until-closed-and-three	run	5ab816b8	d118743728be52a8	exit 0, 0.1 s	holds
+2026-12-24T19:59:50Z	h19-survey-results-author-only	run	5ab816b8	188f07e7ce77ea1c	exit 0, 0.1 s	holds
+2026-12-24T19:59:50Z	h19-survey-close-delete-author-or-admin	run	5ab816b8	99534d51f7c6a4ab	exit 0, 0.1 s	holds
+2026-12-24T19:59:50Z	h19-survey-answers-never-logged	run	5ab816b8	f5721e4d9c552f29	exit 0, 0.1 s	holds
+2026-12-24T19:59:50Z	h19-survey-no-edit-route	run	5ab816b8	6b78cba70e4dbbe2	exit 0, 0.1 s	holds
+2026-12-24T19:59:51Z	h19-thirteen-products	run	5ab816b8	05ca49972dfe2d6c	exit 0, 0.1 s	holds
+2026-12-24T19:59:51Z	h19-survey-notice-on-publish-only	run	5ab816b8	13fcf2a464b0e68f	exit 0, 0.1 s	holds
+2026-12-24T19:59:51Z	h19-survey-notice-never-to-author	run	5ab816b8	13fcf2a464b0e68f	exit 0, 0.1 s	holds
+2026-12-24T19:59:51Z	h19-survey-notice-paged-in-background	run	5ab816b8	5d4a6c33ae4b7186	exit 0, 0.1 s	holds
+2026-12-24T19:59:51Z	h19-survey-notice-best-effort	run	5ab816b8	299e99e06234a9a5	exit 0, 0.1 s	holds
+2026-12-24T19:59:51Z	h19-survey-notice-reveals-no-answers	run	5ab816b8	becd3d29522575d1	exit 0, 0.1 s	holds
+2026-12-24T19:59:51Z	h19-survey-telegram-no-title	run	5ab816b8	c6ccba888b579657	exit 0, 0.1 s	holds
+2026-12-24T19:59:51Z	h19-survey-inbox-kind-team-scoped	run	5ab816b8	eaf357d43e4e0fa2	exit 0, 0.1 s	holds
+2026-12-24T19:59:51Z	h19-survey-delete-clears-inbox	run	5ab816b8	c5dee9d07f8c24ab	exit 0, 0.1 s	holds
+2026-12-24T19:59:52Z	h19-survey-notice-locks-survey	run	5ab816b8	5f128a47e8ac1d0e	exit 0, 0.1 s	holds
+2026-12-24T19:59:52Z	h19-recorder-channel-fixed-at-start	run	5ab816b8	2268e10f8c7bcaa5	exit 0, 0.1 s	holds
+2026-12-24T19:59:52Z	h19-recorder-releases-tracks	run	5ab816b8	cdb0d5036b2f9201	exit 0, 0.1 s	holds
+2026-12-24T19:59:52Z	h19-recorder-size-capped	run	5ab816b8	5e04734ade11e025	exit 0, 0.1 s	holds
+2026-12-24T19:59:52Z	h19-recorder-only-when-supported	run	5ab816b8	5e04734ade11e025	exit 0, 0.1 s	holds
+2026-12-24T19:59:52Z	h19-recorder-no-server-code	run	5ab816b8	333fd3d090d6548e	exit 0, 0.1 s	holds
+2026-12-24T19:59:52Z	h19-no-new-errortext	run	5ab816b8	c8a38b8fba592d9a	exit 0, 0.1 s	holds

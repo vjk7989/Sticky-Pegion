@@ -1,0 +1,5 @@
+[
+{"file": "webapp/workbench/src/components/recorder_panel.tsx", "find": "background: sp.warning", "replace": "background: sp.errorText", "why": "the panel uses errorText"},
+{"file": "webapp/workbench/src/components/survey_results.tsx", "find": "`${o.count} (", "replace": "`${o.count.toLocaleString()} (", "why": "a locale call is used"},
+{"file": "webapp/workbench/src/components/surveys_main.tsx", "find": "<ErrorBanner message={resultsError}/>", "replace": "<p>{resultsError}</p>", "why": "a results error is not shown by ErrorBanner"}
+]

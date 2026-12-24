@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_close_delete_author_or_admin.check.mjs
+# defect: workbench/server/api_surveys.go:61 edit: any member manages a closed survey
+# exit: 1
+# digest: 74887cfc28c69502
+FAIL  h19-survey-close-delete-author-or-admin. a planted defect made the check fail at workbench/server/api_surveys.go:61: edit: any member manages a closed survey (exit 1)
+FAIL H19 survey close and delete author or admin
+  - surveyManage: lets in someone who is not the author or a team admin

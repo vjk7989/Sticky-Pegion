@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_no_answer_times.check.mjs
+# defect: workbench/server/store/migrations/000017_surveys.up.sql:4 edit: answers keep a time
+# exit: 1
+# digest: cd1a996f03de4ea0
+FAIL  h19-survey-no-answer-times. a planted defect made the check fail at workbench/server/store/migrations/000017_surveys.up.sql:4: edit: answers keep a time (exit 1)
+FAIL H19 survey no answer times
+  - wb_survey_answers has the columns id,survey_id,user_id,answers,create_at

@@ -1,0 +1,6 @@
+[
+{"file": "workbench/server/api_surveys.go", "find": "if !p.teamAccess(w, r, v.TeamID) {", "replace": "if false {", "why": "a survey is read by anyone with its id"},
+{"file": "workbench/server/api_surveys.go", "find": "if !p.teamAccess(w, r, teamID) {\n\t\treturn\n\t}\n\tlist, err", "replace": "list, err", "why": "the list of a team is not gated"},
+{"file": "workbench/server/api_surveys.go", "find": "v := p.surveyAccess(w, r)\n\tif v == nil {\n\t\treturn\n\t}\n\tvar body surveyAnswerBody", "replace": "v, _ := p.surveys.GetSurvey(r.Context(), mux.Vars(r)[\"survey_id\"], requestUser(r))\n\tif v == nil {\n\t\treturn\n\t}\n\tvar body surveyAnswerBody", "why": "someone outside the team can answer"},
+{"file": "workbench/server/api.go", "find": "sv(p.handleAnswerSurvey)", "replace": "p.handleAnswerSurvey", "why": "the answer route is not wrapped"}
+]

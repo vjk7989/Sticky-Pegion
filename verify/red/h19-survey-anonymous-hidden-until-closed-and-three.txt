@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_anonymous_hidden_until_closed_and_three.check.mjs
+# defect: workbench/server/store/survey_answers.go:225 edit: anonymous results show while open
+# exit: 1
+# digest: 423e97f1eda0c481
+FAIL  h19-survey-anonymous-hidden-until-closed-and-three. a planted defect made the check fail at workbench/server/store/survey_answers.go:225: edit: anonymous results show while open (exit 1)
+FAIL H19 survey anonymous hidden until closed and three
+  - SurveyResults: anonymous results are not hidden while open or below the minimum, or the texts are not sorted

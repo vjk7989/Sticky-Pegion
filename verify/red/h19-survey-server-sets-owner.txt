@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_server_sets_owner.check.mjs
+# defect: workbench/server/api_surveys.go:105 edit: the caller names the author
+# exit: 1
+# digest: 13ea00434b2dc6bd
+FAIL  h19-survey-server-sets-owner. a planted defect made the check fail at workbench/server/api_surveys.go:105: edit: the caller names the author (exit 1)
+FAIL H19 survey server sets owner
+  - handleCreateSurvey: the team or the author is not the server's

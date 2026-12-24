@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/store/migrations/000017_surveys.up.sql", "find": "answers JSONB NOT NULL);", "replace": "answers JSONB NOT NULL, create_at BIGINT NOT NULL DEFAULT 0);", "why": "answers keep a time"},
+{"file": "workbench/server/store/migrations/000017_surveys.up.sql", "find": "user_id VARCHAR(26) NOT NULL, PRIMARY KEY (survey_id, user_id));", "replace": "user_id VARCHAR(26) NOT NULL, voted_at TIMESTAMPTZ DEFAULT now(), PRIMARY KEY (survey_id, user_id));", "why": "voters keep a time"},
+{"file": "workbench/server/store/survey_answers.go", "find": "ORDER BY user_id COLLATE \"C\", id COLLATE \"C\"`", "replace": "ORDER BY ctid`", "why": "results come in the order of arrival"}
+]

@@ -1,0 +1,6 @@
+[
+{"file": "workbench/server/store/survey_answers.go", "find": "case v.Anonymous && v.ClosedAt == 0:", "replace": "case v.Anonymous && v.ClosedAt < 0:", "why": "anonymous results show while open"},
+{"file": "workbench/server/store/survey_answers.go", "find": "minAnonymousAnswers  = 3", "replace": "minAnonymousAnswers  = 1", "why": "one answer is enough to show"},
+{"file": "workbench/server/store/survey_answers.go", "find": "out.Hidden = \"few\"", "replace": "out.Hidden, out.Questions = \"few\", questions", "why": "the hidden results are sent anyway"},
+{"file": "workbench/server/store/survey_answers.go", "find": "slices.SortFunc(q.Texts, func(a, b SurveyResultText) int { return cmp.Compare(a.Text, b.Text) })", "replace": "_ = cmp.Compare(q.ID, q.Text)", "why": "texts keep the stored order"}
+]

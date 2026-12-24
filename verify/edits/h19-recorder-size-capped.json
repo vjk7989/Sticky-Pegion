@@ -1,0 +1,6 @@
+[
+{"file": "webapp/workbench/src/recorder.ts", "find": "0.95 * Math.min(maxFileSize || MAX_BYTES, MAX_BYTES)", "replace": "0.95 * (maxFileSize || MAX_BYTES)", "why": "a large server limit lifts the 100 MB cap"},
+{"file": "webapp/workbench/src/recorder.ts", "find": "if (size >= limit && ", "replace": "if (size >= MAX_BYTES && ", "why": "the limit of the server is ignored"},
+{"file": "webapp/workbench/src/recorder.ts", "find": "next.start(1000);", "replace": "next.start();", "why": "the size is only known at the end"},
+{"file": "webapp/workbench/src/index.tsx", "find": "Number(config?.MaxFileSize));", "replace": "undefined);", "why": "the limit of the server is not passed"}
+]

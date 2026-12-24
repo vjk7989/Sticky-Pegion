@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/api.go", "find": "sv := p.withSurveys", "replace": "api.HandleFunc(\"/recordings\", p.handleUploadRecording)\n\tsv := p.withSurveys", "why": "the server gets a recorder route"},
+{"file": "webapp/workbench/src/recorder.ts", "find": "await createPost(channel.id, '', [uploadedId]);", "replace": "await createPost(channel.id, '', [uploadedId]);\n        await fetch('/plugins/com.stickypigeon.workbench/api/v1/sent', {method: 'POST'});", "why": "the recorder talks to the server itself"},
+{"file": "webapp/workbench/src/client.ts", "find": "/api/v4/files${query({channel_id", "replace": "/plugins/com.stickypigeon.workbench/files${query({channel_id", "why": "the video goes to a plugin route"}
+]

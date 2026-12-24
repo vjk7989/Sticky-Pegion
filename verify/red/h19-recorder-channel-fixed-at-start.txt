@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_recorder_channel_fixed_at_start.check.mjs
+# defect: webapp/workbench/src/recorder.ts:77 edit: a later click changes the channel
+# exit: 1
+# digest: 2b0ffc2f2f19e346
+FAIL  h19-recorder-channel-fixed-at-start. a planted defect made the check fail at webapp/workbench/src/recorder.ts:77: edit: a later click changes the channel (exit 1)
+FAIL H19 recorder channel fixed at start
+  - openRecorder: an open flow is changed

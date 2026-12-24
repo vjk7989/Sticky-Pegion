@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_results_author_only.check.mjs
+# defect: workbench/server/api_surveys.go:142 edit: a team admin reads the results
+# exit: 1
+# digest: e200c0d7e7ee2e2b
+FAIL  h19-survey-results-author-only. a planted defect made the check fail at workbench/server/api_surveys.go:142: edit: a team admin reads the results (exit 1)
+FAIL H19 survey results author only
+  - handleSurveyResults: the store is reached before the author check
+  - handleSurveyResults: an admin is let in

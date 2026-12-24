@@ -1,9 +1,11 @@
 # made by 100x verify mutate
 # command: node verify/h18_cards_twelve_products.check.mjs
-# defect: webapp/workbench/src/index.tsx:217 edit: a thirteenth product is registered
+# defect: webapp/workbench/src/index.tsx:230 edit: a fourteenth product is registered
 # exit: 1
-# digest: 78bd310d6ab6c484
-FAIL  h18-cards-twelve-products. a planted defect made the check fail at webapp/workbench/src/index.tsx:217: edit: a thirteenth product is registered (exit 1)
+# digest: a966c36f1abbcec5
+FAIL  h18-cards-twelve-products. a planted defect made the check fail at webapp/workbench/src/index.tsx:230: edit: a fourteenth product is registered (exit 1)
 FAIL H18 twelve products
-  - index.tsx: 13 products registered, not 12
-  - index.tsx: the last product is not Cards
+  - index.tsx: 14 products registered, not 13
+  - index.tsx: the twelfth product is not Cards
+  - index.tsx: Cards is not team scoped
+  - index.tsx: the product after Cards is not Surveys

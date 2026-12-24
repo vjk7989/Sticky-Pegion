@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/api_surveys.go", "find": "if v.CreatedBy != requestUser(r) {", "replace": "if v.CreatedBy != requestUser(r) && !p.isTeamAdmin(requestUser(r), v.TeamID) {", "why": "a team admin reads the results"},
+{"file": "workbench/server/api_surveys.go", "find": "if v := p.surveyAccess(w, r); v != nil {", "replace": "if v := p.surveyAccess(w, r); v != nil {\n\t\tif results, err := p.surveys.SurveyResults(r.Context(), v.ID); err == nil {\n\t\t\twriteJSON(w, http.StatusOK, results)\n\t\t\treturn\n\t\t}", "why": "the survey route hands the results to every member"},
+{"file": "webapp/workbench/src/components/surveys_main.tsx", "find": "if (isAuthor) {", "replace": "if (canManage) {", "why": "the screen asks for the results for admins"}
+]

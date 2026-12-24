@@ -109,9 +109,12 @@ _Last updated: 2026-12-23, Phase 3 H18 Custom cards closed (PR #19). Read this, 
 
 ## Next step
 0. **H19 PR 1 (surveys), 2026-12-24.** Code committed on `ci/h19-surveys` (79082165). Local gate green: web 252 suites / 7,145 pass + 1 todo; server root 1,327 and store 1,015, no failures; branding 429 pass and the 4 known failures. Next:
-   - Push, draft PR, CI (about 60 min). Known CI failures only: docs-preview, deploy / deploy, the S3 preview deletion. Then merge to master (R1) and start the recorder on `ci/h19-recorder` (H19.13 to .15).
-   - H19.T4 stays open: its planted-bug check (`G:/gotmp/h19t4/run.py`) was blocked by auto mode; do not run it unless the user says yes. The tests themselves pass.
-   - Expected red in 100x until V100: the three "not a product" checks, `h18_cards_twelve_products` and `h17_doc_control_list_never_loads_team`.
+   - Surveys: merged to master 2026-12-24 (PR #20). Known CI failures only: docs-preview, deploy / deploy, the S3 preview deletion.
+   - Recorder: committed on `ci/h19-recorder` (5ab816b8), on top of the surveys commits. Local web gate green: 258 suites / 7,275 pass + 1 todo. PR 2 waits for CI and for the user's manual check (§8 of the plan): record with and without microphone, stop from the browser's own bar, switch channel while recording, send, play; also the panel's position and a 64-character channel name.
+   - H19.T5: planted bugs 53, all caught after one new test (reload warning, `recorder_edge.test.ts`). Rerun: `G:/gotmp/h19t5`.
+   - H19.T4: planted bugs 49/49 caught 2026-12-25 (user approved the planted-bug checks for T4, T5 and V100). The user also approved that the Haiku runner marks H19.13-.15 and R1.
+   - 100x: 178/178 hold (V100 finished 2026-12-25; mutation runs go one at a time, the ledger has no lock).
+   - The Haiku runners declined to write `[x]` in todo.md for T4, T5, R1, .13-.15 and V100 because the approval reached them through the orchestrator. All are green and accepted; ask the user how to set the marks.
    - Accepted limits: in teams of 200 or more, a person at a page edge can get two notices or none if members change during a send; an author who left the team but is a system admin can probably still open the results.
    - The test database must be up on 5455 for store tests (see the Postgres rule above).
 1. H19 Surveys + screen recorder: plan in `docs/plans/phase-3-h19-surveys-recorder.md`, two PRs (`ci/h19-surveys`, then `ci/h19-recorder`). User answers 2026-12-23: the author chooses named or anonymous, new surveys are announced by inbox notice to the team AND an optional channel message, only the author sees results, the recorder records your own screen. No limit on how often someone can publish.
@@ -169,6 +172,7 @@ _Last updated: 2026-12-23, Phase 3 H18 Custom cards closed (PR #19). Read this, 
 - **Background shells:** Claude Code may kill them under memory pressure. Start it with `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` to avoid that.
 
 ## Local preview
+- **Now (2026-12-24):** the workbench plugin is the H19 recorder build (server + web); the main app is still the 12-15/12-17 build. Start from `server/`: `MM_SERVICESETTINGS_LISTENADDRESS=127.0.0.1:8065 /g/saas-run/preview/mattermost.exe server -c G:/saas-run/preview/config.json`. A Windows-only plugin tar is enough: `G:/gotmp/com.stickypigeon.workbench-h19.tar.gz`.
 - **Server:** `http://localhost:8065`, admin / `Preview-pass-123!`. Binary `G:/saas-run/preview/mattermost.exe`, config `G:/saas-run/preview/config.json`, DB `sp_preview` (Postgres 17).
 - **Webapp:** build with `cd webapp/channels && npx webpack --mode development` (`npm run build` OOMs).
 - **Workbench:** `cd webapp/workbench && npm run build`. Then swap `webapp/dist/main.js` into the preview tar and `POST /api/v4/plugins?force=true`, then enable it.

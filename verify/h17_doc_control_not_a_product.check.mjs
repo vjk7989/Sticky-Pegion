@@ -13,7 +13,7 @@ const order = (s, ...parts) => {
 
 const idx = nl('webapp/workbench/src/index.tsx');
 const n = (idx.match(/registry\.registerProduct\?\.\(/g) || []).length;
-expect(n === 12, `index.tsx: ${n} products registered, not 12`);
+expect(n === 13, `index.tsx: ${n} products registered, not 13`);
 expect(!(/doc_?control|DocControl|DocRelease|['"]\/(releases|quality|qms)['"]/i).test(idx), 'index.tsx: registers a document control product');
 const main = nl('webapp/workbench/src/components/docs_main.tsx');
 expect((/<DocControl\s+key=\{docId\}/).test(main) && order(main, '{docId && teamId && (', '<DocControl', '<DocEditor'), 'docs_main.tsx: the bar is not above the editor, keyed by doc');

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_notice_best_effort.check.mjs
+# defect: workbench/server/survey_notify.go:61 edit: a panic takes the plugin down
+# exit: 1
+# digest: 8860e1f9b785beeb
+FAIL  h19-survey-notice-best-effort. a planted defect made the check fail at workbench/server/survey_notify.go:61: edit: a panic takes the plugin down (exit 1)
+FAIL H19 survey notice best effort
+  - notifySurveyAsync: a panic is not recovered

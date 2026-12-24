@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_notice_reveals_no_answers.check.mjs
+# defect: workbench/server/survey_notify.go:44 edit: the event carries more than the item
+# exit: 1
+# digest: a989f59d4e194619
+FAIL  h19-survey-notice-reveals-no-answers. a planted defect made the check fail at workbench/server/survey_notify.go:44: edit: the event carries more than the item (exit 1)
+FAIL H19 survey notice reveals no answers
+  - notifySurvey: the event carries more than the item

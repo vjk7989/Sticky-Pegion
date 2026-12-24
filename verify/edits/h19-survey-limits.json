@@ -1,0 +1,6 @@
+[
+{"file": "workbench/server/store/surveys.go", "find": "contactText(\"questions\", q.Text, 1, 255)", "replace": "contactText(\"questions\", q.Text, 1, 2550)", "why": "a question may be ten times as long"},
+{"file": "workbench/server/store/surveys.go", "find": "SELECT pg_advisory_xact_lock(hashtext('wb_surveys:' || $1))", "replace": "SELECT hashtext('wb_surveys:' || $1)", "why": "two creates can pass the team limit together"},
+{"file": "workbench/server/store/survey_answers.go", "find": "if n >= maxSurveyAnswers {", "replace": "if n > maxSurveyAnswers {", "why": "answer 1,001 is taken"},
+{"file": "workbench/server/store/survey_answers.go", "find": "if total > maxSurveyAnswerBytes {", "replace": "if total > maxSurveyAnswerBytes && len(out) == 1 {", "why": "the 16 KB cap only holds for one question"}
+]

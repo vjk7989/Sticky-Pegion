@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_one_answer_per_person.check.mjs
+# defect: workbench/server/store/migrations/000017_surveys.up.sql:3 edit: the voters table has no key
+# exit: 1
+# digest: fe74ce6780842e64
+FAIL  h19-survey-one-answer-per-person. a planted defect made the check fail at workbench/server/store/migrations/000017_surveys.up.sql:3: edit: the voters table has no key (exit 1)
+FAIL H19 survey one answer per person
+  - wb_survey_voters: not keyed by survey and user

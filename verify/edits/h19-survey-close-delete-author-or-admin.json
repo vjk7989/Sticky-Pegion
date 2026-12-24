@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/api_surveys.go", "find": "v.CreatedBy != user && !p.isTeamAdmin(user, v.TeamID) {", "replace": "v.CreatedBy != user && !p.isTeamAdmin(user, v.TeamID) && v.ClosedAt == 0 {", "why": "any member manages a closed survey"},
+{"file": "workbench/server/api_surveys.go", "find": "v := p.surveyManage(w, r)\n\tif v == nil {\n\t\treturn\n\t}\n\tif err := p.surveys.DeleteSurvey", "replace": "v := p.surveyAccess(w, r)\n\tif v == nil {\n\t\treturn\n\t}\n\tif err := p.surveys.DeleteSurvey", "why": "any member deletes"},
+{"file": "workbench/server/api_surveys.go", "find": "v := p.surveyManage(w, r)\n\tif v == nil {\n\t\treturn\n\t}\n\tif err := p.surveys.CloseSurvey", "replace": "v := p.surveyAccess(w, r)\n\tif v == nil {\n\t\treturn\n\t}\n\tif err := p.surveys.CloseSurvey", "why": "any member closes"}
+]

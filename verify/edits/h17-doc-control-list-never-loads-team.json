@@ -1,4 +1,5 @@
 [
 {"file": "workbench/server/api_doc_control.go", "find": "writeJSON(w, http.StatusOK, map[string]any{\"releases\": releases,", "replace": "_ = p.eachTeamMemberPage(d.TeamID, func([]*model.User) {})\n\twriteJSON(w, http.StatusOK, map[string]any{\"releases\": releases,", "why": "the list route pages the team"},
-{"file": "webapp/workbench/src/components/doc_control.tsx", "find": "open && readersFor === shownId ? shownId : ''", "replace": "open ? shownId : ''", "why": "readers load whenever the bar is open"}
+{"file": "webapp/workbench/src/components/doc_control.tsx", "find": "open && readersFor === shownId ? shownId : ''", "replace": "open ? shownId : ''", "why": "readers load whenever the bar is open"},
+{"file": "workbench/server/api_doc_control.go", "find": "ids := []string{d.Release.SubmittedBy, d.Release.ClosedBy}", "replace": "p.notifySurvey(r.Context(), d.Release.ID, d.Release.TeamID, \"\", \"\")\n\tids := []string{d.Release.SubmittedBy, d.Release.ClosedBy}", "why": "the detail route pages the team through the survey notice"}
 ]

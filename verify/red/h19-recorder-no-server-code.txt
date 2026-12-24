@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_recorder_no_server_code.check.mjs
+# defect: workbench/server/api.go:190 edit: the server gets a recorder route
+# exit: 1
+# digest: 5108faa27c1c2cdf
+FAIL  h19-recorder-no-server-code. a planted defect made the check fail at workbench/server/api.go:190: edit: the server gets a recorder route (exit 1)
+FAIL H19 recorder no server code
+  - workbench\server\api.go: holds recorder code

@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/survey_notify.go", "find": "defer p.recoverHook(\"notifySurvey\")", "replace": "defer p.API.LogDebug(\"survey notice sent\")", "why": "a panic takes the plugin down"},
+{"file": "workbench/server/survey_notify.go", "find": "\"workbench: add survey inbox items failed\", \"survey_id\", surveyID, \"error\", err.Error())", "replace": "\"workbench: add survey inbox items failed\", \"survey_id\", surveyID, \"error\", err.Error())\n\t\t\tdeleted = true", "why": "a failed page stops the next ones"},
+{"file": "workbench/server/api_surveys.go", "find": "p.notifySurveyAsync(v, v.CreatedBy)\n", "replace": "p.notifySurveyAsync(v, v.CreatedBy)\n\tif p.surveyInbox == nil {\n\t\twriteError(w, http.StatusServiceUnavailable, \"workbench is not ready\")\n\t\treturn\n\t}\n", "why": "publishing fails without an inbox store"}
+]

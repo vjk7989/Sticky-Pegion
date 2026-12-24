@@ -1,0 +1,6 @@
+[
+{"file": "workbench/server/api_surveys.go", "find": "CreatedBy: requestUser(r), Title", "replace": "CreatedBy: r.URL.Query().Get(\"user_id\"), Title", "why": "the caller names the author"},
+{"file": "workbench/server/api_surveys.go", "find": "v.ID, requestUser(r), body.Answers)", "replace": "v.ID, r.URL.Query().Get(\"user_id\"), body.Answers)", "why": "the caller names the answering user"},
+{"file": "workbench/server/store/surveys.go", "find": "if v.ID != \"\" {", "replace": "if v.ID == \"new\" {", "why": "a sent survey id is not refused"},
+{"file": "workbench/server/store/surveys.go", "find": "cardID(\"options\", &o.ID, none)", "replace": "cardID(\"options\", &o.ID, map[string]bool{o.ID: true})", "why": "a sent option id is kept"}
+]

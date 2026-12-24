@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/api_inbox.go", "find": "\"card\": true, \"survey\": true}", "replace": "\"card\": true}", "why": "survey notices are not team scoped"},
+{"file": "workbench/server/api_inbox.go", "find": "it.TeamID == \"\" || !perms.team(it.TeamID)", "replace": "it.TeamID == \"\" && !perms.team(it.TeamID)", "why": "someone who left the team still sees them"},
+{"file": "workbench/server/store/inbox.go", "find": "must be the same for every item\")\n\t\tcase !model.IsValidId(it.TeamID):", "replace": "must be the same for every item\")\n\t\tcase it.TeamID == it.UserID:", "why": "a notice is stored without a team"}
+]

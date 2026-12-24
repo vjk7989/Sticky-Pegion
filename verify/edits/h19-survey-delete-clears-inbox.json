@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/store/surveys.go", "find": "`DELETE FROM wb_inbox WHERE survey_id = $1`", "replace": "`DELETE FROM wb_inbox WHERE survey_id = $1 AND read_at <> 0`", "why": "unread notices stay"},
+{"file": "workbench/server/store/surveys.go", "find": "tx.ExecContext(ctx, `DELETE FROM wb_inbox", "replace": "s.db.ExecContext(ctx, `DELETE FROM wb_inbox", "why": "the notices go in another transaction"},
+{"file": "workbench/server/store/migrations/000017_surveys.up.sql", "find": "ON DELETE CASCADE, user_id VARCHAR(26) NOT NULL DEFAULT ''", "replace": ", user_id VARCHAR(26) NOT NULL DEFAULT ''", "why": "the answers do not go with the survey"}
+]

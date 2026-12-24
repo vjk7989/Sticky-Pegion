@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_delete_clears_inbox.check.mjs
+# defect: workbench/server/store/surveys.go:203 edit: unread notices stay
+# exit: 1
+# digest: ff5328f35c2037e7
+FAIL  h19-survey-delete-clears-inbox. a planted defect made the check fail at workbench/server/store/surveys.go:203: edit: unread notices stay (exit 1)
+FAIL H19 survey delete clears inbox
+  - DeleteSurvey: the notices are not removed with the survey

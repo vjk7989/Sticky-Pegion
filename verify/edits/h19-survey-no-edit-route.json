@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/api.go", "find": "http.MethodDelete: sv(p.handleDeleteSurvey)", "replace": "http.MethodPut: sv(p.handleCreateSurvey), http.MethodDelete: sv(p.handleDeleteSurvey)", "why": "an edit route exists"},
+{"file": "workbench/server/store/surveys.go", "find": "UPDATE wb_surveys SET closed_at", "replace": "UPDATE wb_surveys SET title = trim(title), closed_at", "why": "closing also changes the title"},
+{"file": "webapp/workbench/src/client.ts", "find": "export const closeSurvey", "replace": "export const updateSurvey = (id: string, input: SurveyInput) => request<Survey>('PATCH', () => `/surveys/${pathSeg(id)}`, input);\n\nexport const closeSurvey", "why": "the client sends an edit"}
+]

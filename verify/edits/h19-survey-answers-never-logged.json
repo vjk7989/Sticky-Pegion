@@ -1,0 +1,5 @@
+[
+{"file": "workbench/server/api_surveys.go", "find": "if err := p.surveys.AnswerSurvey(", "replace": "p.API.LogDebug(\"survey answered\", \"user_id\", requestUser(r), \"answers\", body.Answers)\n\tif err := p.surveys.AnswerSurvey(", "why": "the answer and its user are logged"},
+{"file": "workbench/server/store/survey_answers.go", "find": "\"must hold distinct options of the question\")", "replace": "\"must hold distinct options of the question, not \"+v)", "why": "an error text carries the answer"},
+{"file": "workbench/server/survey_notify.go", "find": "\"workbench: add survey inbox items failed\", ", "replace": "\"workbench: add survey inbox items failed\", \"items\", items, ", "why": "the notice failure logs every member"}
+]

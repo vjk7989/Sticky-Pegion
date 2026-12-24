@@ -1,0 +1,4 @@
+[
+{"file": "workbench/server/api_surveys.go", "find": "p.writeStoreError(w, err)\n\t\treturn\n\t}\n\tp.notifySurveyAsync(v, v.CreatedBy)", "replace": "p.writeStoreError(w, err)\n\t}\n\tp.notifySurveyAsync(v, v.CreatedBy)", "why": "a failed publish notifies the team"},
+{"file": "workbench/server/api_surveys.go", "find": "writeJSON(w, http.StatusOK, closed)", "replace": "p.notifySurveyAsync(closed, v.CreatedBy)\n\twriteJSON(w, http.StatusOK, closed)", "why": "closing notifies the team again"}
+]

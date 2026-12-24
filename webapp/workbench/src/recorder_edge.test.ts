@@ -786,3 +786,12 @@ test.each([
         Object.defineProperty(navigator, 'mediaDevices', {value: {getDisplayMedia, getUserMedia}, configurable: true});
     }
 });
+
+test('leaving is cancelled as a real browser needs it, where an empty returnValue alone asks nothing', async () => {
+    await record();
+
+    // A plain jsdom event treats returnValue = '' as preventDefault(); a real BeforeUnloadEvent does not.
+    const leave = Object.defineProperty(new Event('beforeunload', {cancelable: true}), 'returnValue', {value: '', writable: true});
+    window.dispatchEvent(leave);
+    expect(leave.defaultPrevented).toBe(true);
+});

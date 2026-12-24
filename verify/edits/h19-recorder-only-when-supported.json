@@ -1,0 +1,4 @@
+[
+{"file": "webapp/workbench/src/index.tsx", "find": "if (isSupported()) {", "replace": "if (registry.registerRootComponent) {", "why": "the button is there on every browser"},
+{"file": "webapp/workbench/src/recorder.ts", "find": "=== 'function' && typeof navigator.mediaDevices", "replace": "=== 'function' || typeof navigator.mediaDevices", "why": "one of the two parts is enough"}
+]

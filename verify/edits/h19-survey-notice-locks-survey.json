@@ -1,0 +1,6 @@
+[
+{"file": "workbench/server/store/inbox.go", "find": " FOR KEY SHARE`", "replace": "`", "why": "the survey is not locked"},
+{"file": "workbench/server/store/inbox.go", "find": "case it.SurveyID != items[0].SurveyID:", "replace": "case it.SurveyID == it.UserID:", "why": "a page can hold a survey that was not locked"},
+{"file": "workbench/server/store/surveys.go", "find": "if err = tx.QueryRowContext(ctx, `DELETE FROM wb_surveys WHERE id = $1 RETURNING 1`, id).Scan(&one); err != nil {\n\t\treturn notFoundIf(err)\n\t}\n\tif _, err = tx.ExecContext(ctx, `DELETE FROM wb_inbox WHERE survey_id = $1`, id); err != nil {\n\t\treturn err\n\t}\n\treturn tx.Commit()", "replace": "if _, err = tx.ExecContext(ctx, `DELETE FROM wb_inbox WHERE survey_id = $1`, id); err != nil {\n\t\treturn err\n\t}\n\tif err = tx.QueryRowContext(ctx, `DELETE FROM wb_surveys WHERE id = $1 RETURNING 1`, id).Scan(&one); err != nil {\n\t\treturn notFoundIf(err)\n\t}\n\treturn tx.Commit()", "why": "the notices go before the survey row"},
+{"file": "workbench/server/survey_notify.go", "find": "errors.Is(err, store.ErrNotFound)", "replace": "errors.Is(err, store.ErrInvalid)", "why": "the notifier goes on after a delete"}
+]

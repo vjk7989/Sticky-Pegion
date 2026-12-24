@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_anonymous_stores_no_user.check.mjs
+# defect: workbench/server/store/survey_answers.go:156 edit: only the first anonymous answer loses its user
+# exit: 1
+# digest: 6ad4c645bac3621f
+FAIL  h19-survey-anonymous-stores-no-user. a planted defect made the check fail at workbench/server/store/survey_answers.go:156: edit: only the first anonymous answer loses its user (exit 1)
+FAIL H19 survey anonymous stores no user
+  - AnswerSurvey: an anonymous answer is stored with its user

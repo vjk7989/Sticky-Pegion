@@ -1,0 +1,18 @@
+$ node verify/h19_survey_telegram_no_title.check.mjs
+mutate h19-survey-telegram-no-title
+files workbench/server/telegram_notify.go, workbench/server/survey_notify.go
+planted 3 edits from the list you wrote.
+killed    3. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     3 of 3 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/telegram_notify.go:47  edit: the title is sent to Telegram. exit 1
+  killed    workbench/server/survey_notify.go:43  edit: the title is put in the snippet. exit 1
+  killed    workbench/server/telegram_notify.go:29  edit: the label is not fixed. exit 1

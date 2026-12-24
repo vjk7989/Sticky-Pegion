@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_notice_paged_in_background.check.mjs
+# defect: workbench/server/survey_notify.go:60 edit: the author waits for every member
+# exit: 1
+# digest: c7ec5ab1c539b99c
+FAIL  h19-survey-notice-paged-in-background. a planted defect made the check fail at workbench/server/survey_notify.go:60: edit: the author waits for every member (exit 1)
+FAIL H19 survey notice paged in background
+  - notifySurveyAsync: not in the background, on its own bounded context
+  - notifySurveyAsync: the goroutine reads the survey the handler still uses

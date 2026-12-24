@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_inbox_kind_team_scoped.check.mjs
+# defect: workbench/server/api_inbox.go:35 edit: survey notices are not team scoped
+# exit: 1
+# digest: fb34794f631e8234
+FAIL  h19-survey-inbox-kind-team-scoped. a planted defect made the check fail at workbench/server/api_inbox.go:35: edit: survey notices are not team scoped (exit 1)
+FAIL H19 survey inbox kind team scoped
+  - survey is not a team-scoped kind

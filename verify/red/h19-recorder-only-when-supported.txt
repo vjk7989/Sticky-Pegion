@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h19_recorder_only_when_supported.check.mjs
+# defect: webapp/workbench/src/index.tsx:255 edit: the button is there on every browser
+# exit: 1
+# digest: 0281ed29bf5d3c55
+FAIL  h19-recorder-only-when-supported. a planted defect made the check fail at webapp/workbench/src/index.tsx:255: edit: the button is there on every browser (exit 1)
+FAIL H19 recorder only when supported
+  - index.tsx: the button or the panel is not registered behind isSupported
+  - index.tsx: the recorder is registered without isSupported

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_no_new_errortext.check.mjs
+# defect: webapp/workbench/src/components/recorder_panel.tsx:19 edit: the panel uses errorText
+# exit: 1
+# digest: 7bdead0807729db6
+FAIL  h19-no-new-errortext. a planted defect made the check fail at webapp/workbench/src/components/recorder_panel.tsx:19: edit: the panel uses errorText (exit 1)
+FAIL H19 no new errortext
+  - webapp\workbench\src\components\recorder_panel.tsx: uses errorText

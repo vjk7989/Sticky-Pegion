@@ -1,0 +1,5 @@
+[
+{"file": "webapp/workbench/src/recorder.ts", "find": "if (state.phase === 'idle') {", "replace": "if (state.phase !== 'sending') {", "why": "a later click changes the channel"},
+{"file": "webapp/workbench/src/recorder.ts", "find": "createPost(channel.id, '', [uploadedId])", "replace": "createPost(channel.teamId, '', [uploadedId])", "why": "the post goes somewhere else"},
+{"file": "webapp/workbench/src/components/recorder_panel.tsx", "find": "`Send to ${channel.name}`", "replace": "'Send'", "why": "the channel is not named before sending"}
+]

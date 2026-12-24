@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_notice_locks_survey.check.mjs
+# defect: workbench/server/store/inbox.go:489 edit: the survey is not locked
+# exit: 1
+# digest: 8dee8d1ef5a56486
+FAIL  h19-survey-notice-locks-survey. a planted defect made the check fail at workbench/server/store/inbox.go:489: edit: the survey is not locked (exit 1)
+FAIL H19 survey notice locks survey
+  - AddSurveyItems: the survey is not locked, in the same transaction, before the insert

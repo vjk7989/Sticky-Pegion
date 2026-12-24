@@ -1,0 +1,5 @@
+[
+{"file": "webapp/workbench/src/index.tsx", "find": "'Surveys', // switcherText", "replace": "'Surveys', registry.registerProduct?.('/recorder'), // switcherText", "why": "the recorder is a fourteenth product"},
+{"file": "webapp/workbench/src/index.tsx", "find": "'/surveys', // baseURL", "replace": "'/polls', // baseURL", "why": "Surveys has another address"},
+{"file": "webapp/workbench/src/index.tsx", "find": "SurveysMain, // mainComponent\r\n            null, // headerCentreComponent\r\n            null, // headerRightComponent\r\n            true, // showTeamSidebar\r\n            false, // showAppBar\r\n            true, // wrapped\r\n            undefined, // publicComponent\r\n            true, // isTeamScoped", "replace": "SurveysMain, // mainComponent\r\n            null, // headerCentreComponent\r\n            null, // headerRightComponent\r\n            true, // showTeamSidebar\r\n            false, // showAppBar\r\n            true, // wrapped\r\n            undefined, // publicComponent\r\n            false, // isTeamScoped", "why": "Surveys is not team scoped"}
+]

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_strict_bodies.check.mjs
+# defect: workbench/server/api_surveys.go:101 edit: create ignores unknown fields
+# exit: 1
+# digest: 9cfae6524c493b37
+FAIL  h19-survey-strict-bodies. a planted defect made the check fail at workbench/server/api_surveys.go:101: edit: create ignores unknown fields (exit 1)
+FAIL H19 survey strict bodies
+  - handleCreateSurvey: the body is not decoded strictly before the store

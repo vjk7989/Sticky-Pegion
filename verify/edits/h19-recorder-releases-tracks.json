@@ -1,0 +1,6 @@
+[
+{"file": "webapp/workbench/src/recorder.ts", "find": "s.getTracks().forEach", "replace": "s.getVideoTracks().forEach", "why": "the microphone stays on"},
+{"file": "webapp/workbench/src/recorder.ts", "find": "stopTracks(voice);", "replace": "voice.getAudioTracks();", "why": "a microphone allowed after a discard stays on"},
+{"file": "webapp/workbench/src/recorder.ts", "find": "release();\n            set({starting: false, message: failure});", "replace": "set({starting: false, message: failure});", "why": "the screen stays shared after a failure"},
+{"file": "webapp/workbench/src/recorder.ts", "find": "release();\n    recorder = null;\n    const file", "replace": "recorder = null;\n    const file", "why": "a recording the browser ended keeps the microphone"}
+]

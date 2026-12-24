@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_recorder_releases_tracks.check.mjs
+# defect: webapp/workbench/src/recorder.ts:66 edit: the microphone stays on
+# exit: 1
+# digest: b2283bb89536a3f0
+FAIL  h19-recorder-releases-tracks. a planted defect made the check fail at webapp/workbench/src/recorder.ts:66: edit: the microphone stays on (exit 1)
+FAIL H19 recorder releases tracks
+  - stopTracks: does not stop every track

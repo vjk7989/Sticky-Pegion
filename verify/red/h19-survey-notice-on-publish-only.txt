@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_notice_on_publish_only.check.mjs
+# defect: workbench/server/api_surveys.go:107 edit: a failed publish notifies the team
+# exit: 1
+# digest: 2b3745a1c422d94c
+FAIL  h19-survey-notice-on-publish-only. a planted defect made the check fail at workbench/server/api_surveys.go:107: edit: a failed publish notifies the team (exit 1)
+FAIL H19 survey notice on publish only
+  - handleCreateSurvey: the notice is not sent after the survey is stored

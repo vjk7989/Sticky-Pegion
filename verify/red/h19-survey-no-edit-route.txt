@@ -1,0 +1,13 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_no_edit_route.check.mjs
+# defect: workbench/server/api.go:192 edit: an edit route exists
+# exit: 1
+# digest: 3da411cd2a944026
+FAIL  h19-survey-no-edit-route. a planted defect made the check fail at workbench/server/api.go:192: edit: an edit route exists (exit 1)
+FAIL H19 survey no edit route
+  - api.go: the survey routes are
+/teams/{team_id}/surveys Get=handleListSurveys Post=handleCreateSurvey
+/surveys/{survey_id} Get=handleGetSurvey Put=handleCreateSurvey Delete=handleDeleteSurvey EDIT
+/surveys/{survey_id}/answers Post=handleAnswerSurvey
+/surveys/{survey_id}/results Get=handleSurveyResults
+/surveys/{survey_id}/close Post=handleCloseSurvey

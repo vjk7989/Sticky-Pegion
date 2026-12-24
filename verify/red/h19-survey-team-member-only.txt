@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_team_member_only.check.mjs
+# defect: workbench/server/api_surveys.go:49 edit: a survey is read by anyone with its id
+# exit: 1
+# digest: 057fb1b1d7f4da06
+FAIL  h19-survey-team-member-only. a planted defect made the check fail at workbench/server/api_surveys.go:49: edit: a survey is read by anyone with its id (exit 1)
+FAIL H19 survey team member only
+  - surveyAccess: no check of the id, then of the team of the survey

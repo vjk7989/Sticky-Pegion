@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h19_survey_notice_never_to_author.check.mjs
+# defect: workbench/server/survey_notify.go:29 edit: the author is not skipped
+# exit: 1
+# digest: 3f927556799faefc
+FAIL  h19-survey-notice-never-to-author. a planted defect made the check fail at workbench/server/survey_notify.go:29: edit: the author is not skipped (exit 1)
+FAIL H19 survey notice never to author
+  - notifySurvey: the author is not skipped
