@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Card, CardType, CardTypeInput, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocReaders, DocRelease, DocReleaseDetail, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, Room, RoomInput, RoomMove, TelegramStatus, GithubStatus, TeamUser, Teamspace, IssueTime, ProjectTime, TimeReportView, TimeOff, TimeOffInput, TimeOffPatch, Vacancy, VacancyInput, ProjectTests, TestSuite, TestCase, TestRunSummary, TestRunDetail, TestResult, TestStatus} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Card, CardType, CardTypeInput, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocReaders, DocRelease, DocReleaseDetail, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, GithubStatus, HostChannel, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, IssueTime, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, ProjectTests, ProjectTime, Room, RoomInput, RoomMove, Survey, SurveyAnswers, SurveyInput, SurveyListItem, SurveyResults, Teamspace, TeamUser, TelegramStatus, TestCase, TestResult, TestRunDetail, TestRunSummary, TestStatus, TestSuite, TimeOff, TimeOffInput, TimeOffPatch, TimeReportView, Vacancy, VacancyInput} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -429,3 +429,54 @@ export const createCard = (typeId: string, input: {title: string; stage_id?: str
 export const patchCard = (id: string, patch: {title?: string; stage_id?: string; values?: Record<string, string>}) => request<Card>('PATCH', () => `/cards/${pathSeg(id)}`, patch);
 
 export const deleteCard = (id: string) => request<void>('DELETE', () => `/cards/${pathSeg(id)}`);
+
+export const listSurveys = (teamId: string) => request<SurveyListItem[]>('GET', () => `/teams/${pathSeg(teamId)}/surveys`);
+
+export const createSurvey = (teamId: string, input: SurveyInput) => request<Survey>('POST', () => `/teams/${pathSeg(teamId)}/surveys`, input);
+
+export const getSurvey = (id: string) => request<Survey>('GET', () => `/surveys/${pathSeg(id)}`);
+
+export const answerSurvey = (id: string, answers: SurveyAnswers) => request<void>('POST', () => `/surveys/${pathSeg(id)}/answers`, {answers});
+
+export const getSurveyResults = (id: string) => request<SurveyResults>('GET', () => `/surveys/${pathSeg(id)}/results`);
+
+export const closeSurvey = (id: string) => request<Survey>('POST', () => `/surveys/${pathSeg(id)}/close`);
+
+export const deleteSurvey = (id: string) => request<void>('DELETE', () => `/surveys/${pathSeg(id)}`);
+
+// Host API: the caller's own channels in the team.
+export async function listMyChannels(teamId: string): Promise<HostChannel[]> {
+    const data = await send<HostChannel[]>('GET', `${hostBase()}/api/v4/users/me/teams/${pathSeg(teamId)}/channels`);
+    if (!Array.isArray(data)) {
+        throw new ApiError('invalid response', 200);
+    }
+    return data;
+}
+
+// Host API: posts as the current user, so the host's posting rights apply.
+export async function createPost(channelId: string, message: string, fileIds?: string[]): Promise<void> {
+    pathSeg(channelId);
+    await send('POST', `${hostBase()}/api/v4/posts`, {channel_id: channelId, message, file_ids: fileIds});
+}
+
+// Host API: raw-body upload, like uploadDriveFile. Returns the new file's id.
+export async function uploadChannelFile(channelId: string, file: File): Promise<string> {
+    pathSeg(channelId);
+    const headers: Record<string, string> = {'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/octet-stream'};
+    const csrf = csrfToken();
+    if (csrf) {
+        headers['X-CSRF-Token'] = csrf;
+    }
+    const res = await fetch(`${hostBase()}/api/v4/files${query({channel_id: channelId, filename: file.name})}`, {
+        method: 'POST',
+        headers,
+        credentials: 'include',
+        body: file,
+    });
+    const data = await readResponse<{file_infos?: Array<{id?: string}>} | null>(res);
+    const id = data?.file_infos?.[0]?.id;
+    if (!id) {
+        throw new ApiError('invalid response', res.status);
+    }
+    return id;
+}

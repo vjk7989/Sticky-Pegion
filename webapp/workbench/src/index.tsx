@@ -17,6 +17,7 @@ import InventoryMain from './components/inventory_main';
 import OfficeMain from './components/office_main';
 import PlannerMain from './components/planner_main';
 import RecruitingMain from './components/recruiting_main';
+import SurveysMain from './components/surveys_main';
 import TrackerMain, {setHostStore} from './components/tracker_main';
 import {docsWsHandlers, reloadDocsIfLoaded} from './docs_store';
 import {reloadInboxIfLoaded} from './inbox_store';
@@ -53,6 +54,7 @@ const RecruitingIcon = () => <i className='icon icon-account-multiple-plus-outli
 const InventoryIcon = () => <i className='icon icon-archive-outline'/>;
 const OfficeIcon = () => <i className='icon icon-video-outline'/>;
 const CardsIcon = () => <i className='icon icon-layers-outline'/>;
+const SurveysIcon = () => <i className='icon icon-chart-bar'/>;
 
 export class Plugin {
     initialize(registry: Registry, store?: HostStore) {
@@ -217,6 +219,20 @@ export class Plugin {
             'Cards', // switcherText
             '/cards', // switcherLinkURL
             CardsMain, // mainComponent
+            null, // headerCentreComponent
+            null, // headerRightComponent
+            true, // showTeamSidebar
+            false, // showAppBar
+            true, // wrapped
+            undefined, // publicComponent
+            true, // isTeamScoped
+        );
+        registry.registerProduct?.(
+            '/surveys', // baseURL
+            <SurveysIcon/>, // switcherIcon
+            'Surveys', // switcherText
+            '/surveys', // switcherLinkURL
+            SurveysMain, // mainComponent
             null, // headerCentreComponent
             null, // headerRightComponent
             true, // showTeamSidebar

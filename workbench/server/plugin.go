@@ -107,6 +107,12 @@ type Plugin struct {
 	// cardInbox adds inbox items for cards that enter a stage.
 	cardInbox cardInboxStore
 
+	// surveys serves the team's surveys.
+	surveys surveyStore
+
+	// surveyInbox adds inbox items for published surveys.
+	surveyInbox surveyInboxStore
+
 	// tg is the live Telegram bot, nil when unconfigured or setup failed.
 	tg atomic.Pointer[telegramState]
 
@@ -175,6 +181,7 @@ func (p *Plugin) migrateDB() error {
 	p.qa = st
 	p.docControl = st
 	p.cards, p.cardInbox = st, st
+	p.surveys, p.surveyInbox = st, st
 	p.github = st
 	p.blobs = pluginBlobs{p}
 	return nil

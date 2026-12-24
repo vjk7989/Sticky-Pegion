@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-// The open card in ?card=, with the routing pattern of docs_main.tsx.
+// The open item in ?card= (or another parameter), with the routing pattern of docs_main.tsx.
 
 import {useEffect, useRef, useState} from 'react';
 
@@ -19,15 +19,15 @@ function listenNavigation(cb: () => void): () => void {
     return () => window.removeEventListener('popstate', cb);
 }
 
-const urlCard = () => new URLSearchParams(window.location.search).get('card') ?? '';
+const urlCard = (param: string) => new URLSearchParams(window.location.search).get(param) ?? '';
 
-// Rewrites ?card= without adding a history entry (host history when it works, else replaceState).
-function replaceCard(id: string) {
+// Rewrites the parameter without adding a history entry (host history when it works, else replaceState).
+function replaceCard(param: string, id: string) {
     const params = new URLSearchParams(window.location.search);
     if (id) {
-        params.set('card', id);
+        params.set(param, id);
     } else {
-        params.delete('card');
+        params.delete(param);
     }
     const search = params.toString();
     const url = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`;
@@ -42,29 +42,29 @@ function replaceCard(id: string) {
     }
 }
 
-export function useCardLink(teamId: string) {
-    const [selection, setSelection] = useState({id: urlCard(), team: teamId}); // the card and the team it was chosen in
+export function useCardLink(teamId: string, param = 'card') {
+    const [selection, setSelection] = useState({id: urlCard(param), team: teamId}); // the card and the team it was chosen in
     const previousTeam = useRef(teamId);
 
-    // Follows ?card=, including back/forward; a team switch drops the old team's card.
+    // Follows the parameter, including back/forward; a team switch drops the old team's card.
     useEffect(() => {
         if (previousTeam.current && previousTeam.current !== teamId) {
-            replaceCard('');
+            replaceCard(param, '');
         }
         previousTeam.current = teamId;
-        const show = () => setSelection({id: urlCard(), team: teamId});
+        const show = () => setSelection({id: urlCard(param), team: teamId});
         show();
         return listenNavigation(show);
-    }, [teamId]);
+    }, [teamId, param]);
 
     const openCard = (id: string) => {
-        replaceCard(id);
+        replaceCard(param, id);
         setSelection({id, team: teamId});
     };
 
     // Only the card still in the address closes: a late save of an earlier card must not close the next one.
     const closeCard = (id: string) => {
-        if (urlCard() === id) {
+        if (urlCard(param) === id) {
             openCard('');
         }
     };

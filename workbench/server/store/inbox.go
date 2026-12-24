@@ -34,7 +34,7 @@ type Activity struct {
 
 // InboxItem is one entry in a user's inbox. IssueKey, IssueTitle and Changes
 // are read-only values joined in for kind "issue",
-// CardTitle for kind "card".
+// CardTitle for kind "card", SurveyTitle for kind "survey".
 type InboxItem struct {
 	ID           string          `json:"id"`
 	UserID       string          `json:"user_id"`
@@ -59,6 +59,8 @@ type InboxItem struct {
 	EventStartAt int64           `json:"event_start_at,omitempty"`
 	CardID       string          `json:"card_id,omitempty"`
 	CardTitle    string          `json:"card_title,omitempty"`
+	SurveyID     string          `json:"survey_id,omitempty"`
+	SurveyTitle  string          `json:"survey_title,omitempty"`
 }
 
 func truncRunes(s string, n int) string {
@@ -240,7 +242,8 @@ func (s *Store) ListInbox(ctx context.Context, userID string, page, perPage int)
 	rows, err := s.db.QueryContext(ctx, `SELECT n.id, n.user_id, n.kind, n.team_id, n.channel_id, n.post_id, n.root_id, n.activity_id, n.actor_id,
 			CASE WHEN n.kind = 'event' THEN '' ELSE n.snippet END, n.create_at, n.read_at, n.doc_id, COALESCE(d.title, ''),
 			COALESCE(p.identifier || '-' || i.number::text, ''), COALESCE(i.title, ''), COALESCE(a.changes::text, ''), CASE WHEN n.kind = 'event' THEN n.snippet ELSE COALESCE(a.kind, '') END,
-			n.event_id, COALESCE(ev.title, ''), COALESCE(ev.start_at, 0), n.card_id, COALESCE(c.title, '')
+			n.event_id, COALESCE(ev.title, ''), COALESCE(ev.start_at, 0), n.card_id, COALESCE(c.title, ''),
+			n.survey_id, COALESCE(sv.title, '')
 		FROM wb_inbox n
 		LEFT JOIN wb_activity a ON a.id = n.activity_id AND n.activity_id <> ''
 		LEFT JOIN wb_issues i ON i.id = a.issue_id
@@ -248,6 +251,7 @@ func (s *Store) ListInbox(ctx context.Context, userID string, page, perPage int)
 		LEFT JOIN wb_docs d ON d.id = n.doc_id AND n.doc_id <> ''
 		LEFT JOIN wb_events ev ON ev.id = n.event_id AND n.event_id <> ''
 		LEFT JOIN wb_cards c ON c.id = n.card_id AND n.card_id <> ''
+		LEFT JOIN wb_surveys sv ON sv.id = n.survey_id AND n.survey_id <> ''
 		WHERE n.user_id = $1
 		ORDER BY n.create_at DESC, n.id DESC LIMIT $2 OFFSET $3`, userID, perPage, page*perPage)
 	if err != nil {
@@ -260,7 +264,8 @@ func (s *Store) ListInbox(ctx context.Context, userID string, page, perPage int)
 		var changes string
 		if err := rows.Scan(&it.ID, &it.UserID, &it.Kind, &it.TeamID, &it.ChannelID, &it.PostID, &it.RootID, &it.ActivityID, &it.ActorID,
 			&it.Snippet, &it.CreateAt, &it.ReadAt, &it.DocID, &it.DocTitle, &it.IssueKey, &it.IssueTitle, &changes, &it.ActivityKind,
-			&it.EventID, &it.EventTitle, &it.EventStartAt, &it.CardID, &it.CardTitle); err != nil {
+			&it.EventID, &it.EventTitle, &it.EventStartAt, &it.CardID, &it.CardTitle,
+			&it.SurveyID, &it.SurveyTitle); err != nil {
 			return nil, err
 		}
 		if changes != "" {
@@ -439,6 +444,59 @@ func (s *Store) AddCardItems(ctx context.Context, items []*InboxItem) ([]*InboxI
 			return nil, err
 		}
 		it.ID, it.CreateAt = id, now
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+// AddSurveyItems inserts "survey" items for one survey in one transaction. Each
+// item needs kind "survey" and valid survey_id, team_id, user_id and actor_id;
+// it fills ID and CreateAt. Nothing is written when any item is invalid, or when
+// the survey no longer exists (ErrNotFound). The snippet stays empty.
+func (s *Store) AddSurveyItems(ctx context.Context, items []*InboxItem) ([]*InboxItem, error) {
+	for _, it := range items {
+		if it == nil {
+			return nil, invalid("item", "must not be nil")
+		}
+		switch {
+		case it.Kind != "survey":
+			return nil, invalid("kind", "must be survey")
+		case !model.IsValidId(it.SurveyID):
+			return nil, invalid("survey_id", "must be a valid id")
+		case it.SurveyID != items[0].SurveyID:
+			return nil, invalid("survey_id", "must be the same for every item")
+		case !model.IsValidId(it.TeamID):
+			return nil, invalid("team_id", "must be a valid id")
+		case !model.IsValidId(it.UserID):
+			return nil, invalid("user_id", "must be a valid id")
+		case !model.IsValidId(it.ActorID):
+			return nil, invalid("actor_id", "must be a valid id")
+		}
+	}
+	if len(items) == 0 {
+		return items, nil
+	}
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = tx.Rollback() }()
+	// The lock holds off DeleteSurvey until these rows are committed, so it
+	// removes them too.
+	var one int
+	if err := tx.QueryRowContext(ctx, `SELECT 1 FROM wb_surveys WHERE id = $1 FOR KEY SHARE`, items[0].SurveyID).Scan(&one); err != nil {
+		return nil, notFoundIf(err)
+	}
+	now := model.GetMillis()
+	for _, it := range items {
+		id := model.NewId()
+		if _, err := tx.ExecContext(ctx, `INSERT INTO wb_inbox (id, user_id, kind, team_id, survey_id, actor_id, create_at)
+			VALUES ($1, $2, 'survey', $3, $4, $5, $6)`, id, it.UserID, it.TeamID, it.SurveyID, it.ActorID, now); err != nil {
+			return nil, err
+		}
+		it.ID, it.CreateAt, it.Snippet = id, now, ""
 	}
 	if err := tx.Commit(); err != nil {
 		return nil, err

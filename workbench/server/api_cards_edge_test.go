@@ -681,7 +681,7 @@ func TestCardEdgeAPIInboxJSONKeys(t *testing.T) {
 	// Every field is set, so omitempty drops none.
 	fi.items = []*store.InboxItem{{ID: "a", UserID: "a", Kind: "card", TeamID: teamID, ChannelID: "a", PostID: "a", RootID: "a", ActivityID: "a", ActorID: "a",
 		Snippet: "a", CreateAt: 1, ReadAt: 1, IssueKey: "a", IssueTitle: "a", Changes: json.RawMessage(`{}`), ActivityKind: "a", DocID: "a", DocTitle: "a",
-		EventID: "a", EventTitle: "a", EventStartAt: 1, CardID: "a", CardTitle: "a"}, {ID: "b", Kind: "card", TeamID: teamID, CardID: cardID}}
+		EventID: "a", EventTitle: "a", EventStartAt: 1, CardID: "a", CardTitle: "a", SurveyID: "a", SurveyTitle: "a"}, {ID: "b", Kind: "card", TeamID: teamID, CardID: cardID}}
 	w := projReq(p, http.MethodGet, inboxPath, "u1", "")
 	require.Equal(t, 200, w.Code)
 	var page struct {

@@ -55,7 +55,7 @@ const icon = (name: string) => <i className={`icon icon-${name}`}/>;
 
 // A name for a row's buttons: its text, made distinct by position when it is empty, shared or could
 // be read as an empty row's fallback (only digits, or the kind and digits).
-const rowName = (names: string[], i: number, kind: string) => {
+export const rowName = (names: string[], i: number, kind: string) => {
     const name = names[i].trim();
     if (!name) {
         return `${kind} ${i + 1}`;
@@ -64,7 +64,7 @@ const rowName = (names: string[], i: number, kind: string) => {
     return ambiguous ? `${name} (${kind} ${i + 1})` : name;
 };
 
-function swap<T>(list: T[], i: number, j: number): T[] {
+export function swap<T>(list: T[], i: number, j: number): T[] {
     const next = [...list];
     [next[i], next[j]] = [next[j], next[i]];
     return next;

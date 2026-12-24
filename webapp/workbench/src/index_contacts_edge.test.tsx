@@ -40,7 +40,7 @@ function initialize() {
 describe('H8.22 edge: /contacts registration', () => {
     test('registered 7th, exactly once', () => {
         const {registerProduct} = initialize();
-        expect(registerProduct).toHaveBeenCalledTimes(12);
+        expect(registerProduct).toHaveBeenCalledTimes(13);
         const bases = registerProduct.mock.calls.map((c) => c[0]);
         expect(bases.indexOf('/contacts')).toBe(6);
         expect(bases.filter((b) => b === '/contacts').length).toBe(1);

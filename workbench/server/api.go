@@ -187,6 +187,12 @@ func newRouter(p *Plugin) *mux.Router {
 	api.HandleFunc("/card-types/{type_id}", route(map[string]http.HandlerFunc{http.MethodPut: cd(p.handlePutCardType), http.MethodDelete: cd(p.handleDeleteCardType)}))
 	api.HandleFunc("/card-types/{type_id}/cards", route(map[string]http.HandlerFunc{http.MethodGet: cd(p.handleListCards), http.MethodPost: cd(p.handleCreateCard)}))
 	api.HandleFunc("/cards/{card_id}", route(map[string]http.HandlerFunc{http.MethodGet: cd(p.handleGetCard), http.MethodPatch: cd(p.handlePatchCard), http.MethodDelete: cd(p.handleDeleteCard)}))
+	sv := p.withSurveys
+	api.HandleFunc("/teams/{team_id}/surveys", route(map[string]http.HandlerFunc{http.MethodGet: sv(p.handleListSurveys), http.MethodPost: sv(p.handleCreateSurvey)}))
+	api.HandleFunc("/surveys/{survey_id}", route(map[string]http.HandlerFunc{http.MethodGet: sv(p.handleGetSurvey), http.MethodDelete: sv(p.handleDeleteSurvey)}))
+	api.HandleFunc("/surveys/{survey_id}/answers", route(map[string]http.HandlerFunc{http.MethodPost: sv(p.handleAnswerSurvey)}))
+	api.HandleFunc("/surveys/{survey_id}/results", route(map[string]http.HandlerFunc{http.MethodGet: sv(p.handleSurveyResults)}))
+	api.HandleFunc("/surveys/{survey_id}/close", route(map[string]http.HandlerFunc{http.MethodPost: sv(p.handleCloseSurvey)}))
 	api.HandleFunc("/telegram", route(map[string]http.HandlerFunc{http.MethodGet: p.handleTelegramStatus, http.MethodDelete: p.handleTelegramUnlink}))
 	api.HandleFunc("/telegram/link", route(map[string]http.HandlerFunc{http.MethodPost: p.handleTelegramLink}))
 	api.HandleFunc("/projects/{project_id}/github", route(map[string]http.HandlerFunc{http.MethodGet: p.handleGithubStatus, http.MethodPut: p.handleGithubConnect, http.MethodDelete: p.handleGithubDisconnect}))

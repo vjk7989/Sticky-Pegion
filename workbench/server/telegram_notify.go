@@ -25,6 +25,8 @@ func tgKindLabel(kind string) string {
 		return "event update"
 	case "card":
 		return "card update"
+	case "survey":
+		return "survey"
 	}
 	return "notification"
 }

@@ -1085,3 +1085,33 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-195: A card's address is `/cards?card=ID` (2026-12-23)
 - Backed by `GET /cards/{id}`. Cards create no references. A Link field accepts only http and https addresses.
+
+## ADR-196: H19 Surveys and recorder scope (2026-12-23)
+- User answers: the author chooses named or anonymous; a new survey is announced by channel message and by inbox notice; only the author sees results; the recorder records the user's own screen. Two pull requests, surveys first. Call recording and transcription are excluded, which supersedes the "recording joins H12" line of ADR-051. Plan: `docs/plans/phase-3-h19-surveys-recorder.md`.
+
+## ADR-197: Surveys is the thirteenth product, registered last (2026-12-23)
+- `/surveys`, after Cards, so existing product positions stay.
+
+## ADR-198: A survey is published at once and never edited (2026-12-23)
+- There are no drafts. Questions are JSONB on `wb_surveys` with ids made by the server. Named or anonymous has no preselected value in the form, because it cannot be changed later.
+
+## ADR-199: Who answered and what was answered are separate tables (2026-12-23)
+- `wb_survey_voters` keeps one answer per person; `wb_survey_answers` holds the answers, without a user for an anonymous survey. Neither has a time. This hides authors in the app, not from someone with direct database access.
+
+## ADR-200: Anonymous results need a closed survey and 3 answers (2026-12-23)
+- Live totals would reveal the latest person's answer. Written answers of an anonymous survey are sorted by their text, so the order says nothing about who wrote them.
+
+## ADR-201: Survey results are for the author only (2026-12-23)
+- The author must still be in the team. A team admin can close or delete a survey but gets 403 for its results. If the author leaves the team, nobody can open them.
+
+## ADR-202: A new survey is announced twice (2026-12-23)
+- The inbox notice goes to the whole team at publishing. The channel message is a separate step that can be skipped, sent as an ordinary post by the user through the host API. Neither depends on the other. The title is posted inside a code span, so a title such as "@channel" mentions nobody and formats nothing.
+
+## ADR-203: The recorder runs in the browser (2026-12-23)
+- It starts from the channel header, because the composer hook can change channel during a recording. Videos are ordinary channel files. Built in the second H19 pull request.
+
+## ADR-204: Inbox kind `survey` (2026-12-23)
+- It has its own `survey_id` column. The title is joined live and is never stored in the notice or sent to Telegram. Deleting a survey deletes its notices; the insert locks the survey row, so a delete during sending leaves none behind.
+
+## ADR-205: The team notice follows the H17 pattern (2026-12-23)
+- A background goroutine with its own 5-minute limit, pages of 200 members, no retry; a failed page is logged and the next one still goes out. `eachTeamMemberPage` now has a third caller. There is deliberately no limit on how often surveys are published. Notices never contain anything about answers.

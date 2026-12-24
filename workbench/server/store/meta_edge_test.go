@@ -833,7 +833,7 @@ func TestMtMigration000003OnExistingData(t *testing.T) {
 	require.NoError(t, err)
 
 	require.NoError(t, s.Migrate(ctx))
-	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, versions(t, s))
+	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, versions(t, s))
 	var ms, cs, title string
 	var upd int64
 	require.NoError(t, db.QueryRow(`SELECT milestone_id, component_id, title, update_at FROM wb_issues WHERE id=$1`, issueID).Scan(&ms, &cs, &title, &upd))

@@ -25,9 +25,9 @@ function initialize(times = 1) {
 const iconClass = (call: unknown[]) => render(<>{call[1] as React.ReactNode}</>).container.querySelector('i')?.className;
 
 describe('/cards registration', () => {
-    test('exactly twelve products, Cards twelfth and last, the first eleven where they were', () => {
+    test('exactly thirteen products, Cards twelfth, the first eleven where they were', () => {
         const {calls} = initialize();
-        expect(calls.map((c) => c[0])).toEqual(['/tracker', '/docs', '/drive', '/calendar', '/planner', '/inbox', '/contacts', '/crm', '/recruiting', '/inventory', '/office', '/cards']);
+        expect(calls.map((c) => c[0])).toEqual(['/tracker', '/docs', '/drive', '/calendar', '/planner', '/inbox', '/contacts', '/crm', '/recruiting', '/inventory', '/office', '/cards', '/surveys']);
         expect(calls.filter((c) => c[0] === '/cards' || c[2] === 'Cards')).toHaveLength(1);
     });
 
@@ -43,7 +43,7 @@ describe('/cards registration', () => {
         const {calls} = initialize();
         const icons = calls.map(iconClass);
         expect(icons[11]).toBe('icon icon-layers-outline');
-        expect(new Set(icons).size).toBe(12);
+        expect(new Set(icons).size).toBe(13);
     });
 
     test('layout arguments equal those of Office, in number and value', () => {
@@ -56,8 +56,8 @@ describe('/cards registration', () => {
 
     test('a second initialize repeats the same order', () => {
         const {calls} = initialize(2);
-        expect(calls).toHaveLength(24);
-        expect(calls[23][0]).toBe('/cards');
-        expect(calls.slice(12).map((c) => c[0])).toEqual(calls.slice(0, 12).map((c) => c[0]));
+        expect(calls).toHaveLength(26);
+        expect(calls[24][0]).toBe('/cards');
+        expect(calls.slice(13).map((c) => c[0])).toEqual(calls.slice(0, 13).map((c) => c[0]));
     });
 });

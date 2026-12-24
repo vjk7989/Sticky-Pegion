@@ -197,8 +197,8 @@ describe('3b.7.25 static scan: primary is never a text colour (ADR-067)', () => 
     });
 
     test('every style object with a primary fill pairs it with primaryText, or is a textless shape', () => {
-        // Textless shapes: a dot with no children. Listed by file and key so a new one is a conscious choice.
-        const TEXTLESS = ['components/inbox_main.tsx dot'];
+        // Textless shapes: a dot and a bar, both without children. Listed by file and key so a new one is a conscious choice.
+        const TEXTLESS = ['components/inbox_main.tsx dot', 'components/survey_results.tsx fill'];
         const offenders: string[] = [];
         for (const f of TSX) {
             const s = read(f);
@@ -217,10 +217,16 @@ describe('3b.7.25 static scan: primary is never a text colour (ADR-067)', () => 
         expect(offenders).toEqual([]);
     });
 
-    test('the inbox dot, the one textless primary fill, really is empty and sized as a dot', () => {
+    test('the inbox dot, a textless primary fill, really is empty and sized as a dot', () => {
         const s = read(path.join(__dirname, 'inbox_main.tsx'));
         expect(s).toMatch(/dot:\s*\{width:\s*8,\s*height:\s*8,[^}]*background:\s*sp\.primary\}/);
         expect(s).toMatch(/<span\s+data-testid='unread-dot'\s+aria-label='Unread'\s+role='img'\s+style=\{styles\.dot\}\s*\/>/);
+    });
+
+    test('the survey results bar, a textless primary fill, really is empty and hidden from readers', () => {
+        const s = read(path.join(__dirname, 'survey_results.tsx'));
+        expect(s.match(/styles\.fill\b/g)).toHaveLength(1);
+        expect(s).toMatch(/<div\s+aria-hidden='true'\s+style=\{styles\.track\}\s*>\s*<div\s+style=\{\{\.\.\.styles\.fill,[^<>]*\}\}\s*\/>\s*<\/div>/);
     });
 });
 

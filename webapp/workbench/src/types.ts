@@ -110,7 +110,7 @@ export type IssueFilter = {
 export type InboxItem = {
     id: string;
     user_id: string;
-    kind: 'mention' | 'reply' | 'issue' | 'doc' | 'event' | 'card';
+    kind: 'mention' | 'reply' | 'issue' | 'doc' | 'event' | 'card' | 'survey';
     team_id: string;
     channel_id: string;
     post_id: string;
@@ -131,6 +131,8 @@ export type InboxItem = {
     event_start_at?: number;
     card_id?: string;
     card_title?: string;
+    survey_id?: string;
+    survey_title?: string;
 };
 
 export type InboxPage = {items: InboxItem[]; unread_count: number};
@@ -745,3 +747,44 @@ export type Card = {
     create_at: number;
     update_at: number;
 };
+
+export type SurveyOption = {id: string; label: string};
+
+export type SurveyQuestion = {id: string; text: string; kind: 'one' | 'many' | 'text'; options: SurveyOption[]};
+
+export type Survey = {
+    id: string;
+    team_id: string;
+    title: string;
+    questions: SurveyQuestion[];
+    anonymous: boolean;
+    created_by: string;
+    create_at: number;
+    closed_at: number;
+    answer_count: number;
+    answered: boolean;
+};
+
+// The team list comes without questions.
+export type SurveyListItem = Omit<Survey, 'questions'> & {questions?: SurveyQuestion[]};
+
+export type SurveyInput = {
+    title: string;
+    anonymous: boolean;
+    questions: Array<{text: string; kind: SurveyQuestion['kind']; options?: Array<{label: string}>}>;
+};
+
+// Question id to one option id, several option ids, or one text.
+export type SurveyAnswers = Record<string, string[]>;
+
+export type SurveyResults = {
+    answer_count: number;
+    hidden: '' | 'open' | 'few';
+    questions: Array<Omit<SurveyQuestion, 'options'> & {
+        options: Array<SurveyOption & {count: number; user_ids?: string[]}>;
+        texts: Array<{text: string; user_id?: string}>;
+    }>;
+};
+
+// Host API: the fields the workbench reads from a channel.
+export type HostChannel = {id: string; team_id: string; type: 'O' | 'P' | 'D' | 'G'; name: string; display_name: string; delete_at: number};
