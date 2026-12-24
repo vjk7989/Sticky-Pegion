@@ -200,7 +200,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H16 | Test management | `[x]` | closed |
 | H17 | Controlled documents (QMS) | `[x]` | closed |
 | H18 | Custom cards | `[x]` | closed |
-| H19 | Surveys + screen recorder | `[.]` | surveys merged to master 2026-12-24 (PR #20); recorder: PR #21 in CI, waits for the user's recording check |
+| H19 | Surveys + screen recorder | `[.]` | both parts merged to master (PR #20, PR #21); open: one real recording by the user |
 | H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
 | H3.2 | inbox/activity store | `[x]` |  |
 | H3.3 | post hooks + publishToUser | `[x]` |  |
@@ -548,14 +548,14 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H19.T1 | Edge tests: store | `[x]` | done 2026-12-24 |
 | H19.T2 | Edge tests: API, notices | `[x]` | done 2026-12-24 |
 | H19.T3 | Edge tests: client, form, answer, results | `[x]` | done 2026-12-24 |
-| H19.T4 | Edge tests: Surveys screen, inbox, index | `[.]` | 154 tests, planted bugs 49/49 caught; final run green and accepted 2026-12-25, only the `[x]` is missing |
-| H19.R1 | Surveys: whole suites, PR 1, CI, merge | `[.]` | merged 2026-12-24 (PR #20), CI clean; only the `[x]` is missing |
-| H19.13 | recorder.ts | `[.]` | final run green and accepted 2026-12-25, only the `[x]` is missing |
-| H19.14 | recorder_panel.tsx | `[.]` | final run green and accepted 2026-12-25, only the `[x]` is missing |
-| H19.15 | Channel header button + codebase map | `[.]` | final run green and accepted 2026-12-25, only the `[x]` is missing |
-| H19.T5 | Edge tests: recorder | `[.]` | 110 tests, planted bugs 53/53 caught; final run green and accepted 2026-12-25, only the `[x]` is missing |
-| H19.R2 | Recorder: web suite, PR 2, CI, manual check | `[.]` | final web run green (258 suites, 7,276 + 1 todo); PR #21 in CI again; waits for the user's recording check, then merge |
-| H19.V100 | 100x H19 invariants | `[.]` | 178/178 hold, planted defects 104/104 caught; final run green and accepted 2026-12-25, only the `[x]` is missing |
+| H19.T4 | Edge tests: Surveys screen, inbox, index | `[x]` | 154 tests, planted bugs 49/49 caught, done 2026-12-25 |
+| H19.R1 | Surveys: whole suites, PR 1, CI, merge | `[x]` | merged 2026-12-24 (PR #20), CI clean |
+| H19.13 | recorder.ts | `[x]` | done 2026-12-25 |
+| H19.14 | recorder_panel.tsx | `[x]` | done 2026-12-25 |
+| H19.15 | Channel header button + codebase map | `[x]` | done 2026-12-25 |
+| H19.T5 | Edge tests: recorder | `[x]` | 110 tests, planted bugs 53/53 caught, done 2026-12-25 |
+| H19.R2 | Recorder: web suite, PR 2, CI, manual check | `[.]` | merged to master 2026-12-25 (PR #21), CI clean (known fails only), on the user's word before the recording check; a real recording has NOT been tried yet |
+| H19.V100 | 100x H19 invariants | `[x]` | 178/178 hold, planted defects 104/104 caught, done 2026-12-25 |
 
 ## Phase 3b: Huly look-and-feel, design and icon systems, pigeon loader (user request 2026-12-15)
 
