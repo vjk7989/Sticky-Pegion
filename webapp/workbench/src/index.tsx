@@ -16,6 +16,7 @@ import InboxMain from './components/inbox_main';
 import InventoryMain from './components/inventory_main';
 import OfficeMain from './components/office_main';
 import PlannerMain from './components/planner_main';
+import RecorderPanel from './components/recorder_panel';
 import RecruitingMain from './components/recruiting_main';
 import SurveysMain from './components/surveys_main';
 import TrackerMain, {setHostStore} from './components/tracker_main';
@@ -23,6 +24,7 @@ import {docsWsHandlers, reloadDocsIfLoaded} from './docs_store';
 import {reloadInboxIfLoaded} from './inbox_store';
 import {linkifyIssueKeys} from './linkify';
 import {pluginId} from './manifest';
+import {isSupported, openRecorder} from './recorder';
 import {roomsWsHandlers} from './rooms_store';
 import {dispatch, getState, resync, wsHandlers} from './store';
 
@@ -32,6 +34,7 @@ type HostEntities = {
     entities?: {
         teams?: {currentTeamId?: string; teams?: Record<string, {name?: string}>};
         channels?: {channels?: Record<string, {team_id?: string}>};
+        general?: {config?: {MaxFileSize?: string}};
     };
 };
 
@@ -40,6 +43,13 @@ type Registry = {
     registerWebSocketEventHandler?(event: string, handler: (msg: {data?: unknown}) => void): void;
     registerReconnectHandler?(handler: () => void): void;
     registerMessageWillFormatHook?(hook: (post: unknown, message: string) => string): void;
+    registerRootComponent?(component: React.ComponentType): void;
+    registerChannelHeaderButtonAction?(
+        icon: React.ReactNode,
+        action: (channel: {id: string; team_id: string; display_name: string}) => void,
+        dropdownText: string,
+        tooltipText: string,
+    ): void;
 };
 
 const TrackerIcon = () => <i className='icon icon-checkbox-multiple-marked-outline'/>;
@@ -55,6 +65,7 @@ const InventoryIcon = () => <i className='icon icon-archive-outline'/>;
 const OfficeIcon = () => <i className='icon icon-video-outline'/>;
 const CardsIcon = () => <i className='icon icon-layers-outline'/>;
 const SurveysIcon = () => <i className='icon icon-chart-bar'/>;
+const RecorderIcon = () => <i className='icon icon-record-circle-outline'/>;
 
 export class Plugin {
     initialize(registry: Registry, store?: HostStore) {
@@ -241,6 +252,20 @@ export class Plugin {
             undefined, // publicComponent
             true, // isTeamScoped
         );
+        if (isSupported()) {
+            registry.registerRootComponent?.(RecorderPanel);
+            registry.registerChannelHeaderButtonAction?.(
+                <RecorderIcon/>,
+                (channel) => {
+                    const config = (store?.getState() as HostEntities | undefined)?.entities?.general?.config;
+
+                    // A direct or group message has no name until its people's profiles are loaded.
+                    openRecorder({id: channel.id, teamId: channel.team_id, name: channel.display_name || 'this conversation'}, Number(config?.MaxFileSize));
+                },
+                'Record your screen',
+                'Record your screen',
+            );
+        }
         for (const [event, handler] of Object.entries({...wsHandlers, ...docsWsHandlers, ...calendarWsHandlers, ...roomsWsHandlers, ...callsWsHandlers})) {
             registry.registerWebSocketEventHandler?.(event, handler);
         }

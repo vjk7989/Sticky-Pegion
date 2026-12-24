@@ -123,7 +123,7 @@ Migrations are append-only: never edit a committed `00000N` file; add the next n
 
 ## Webapp (`webapp/workbench/src`)
 
-`index.tsx` registers thirteen products (Tracker `/tracker`, Documents `/docs`, Drive `/drive`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Contacts `/contacts`, CRM `/crm`, Recruiting `/recruiting`, Inventory `/inventory`, Office `/office`, Cards `/cards`, Surveys `/surveys`) and
+`index.tsx` registers thirteen products (Tracker `/tracker`, Documents `/docs`, Drive `/drive`, Calendar `/calendar`, Planner `/planner`, Inbox `/inbox`, Contacts `/contacts`, CRM `/crm`, Recruiting `/recruiting`, Inventory `/inventory`, Office `/office`, Cards `/cards`, Surveys `/surveys`), the "Record your screen" channel header button with `RecorderPanel` (only where the browser can record) and
 the websocket handlers, and reloads stores on reconnect.
 
 | File | Role |
@@ -186,6 +186,8 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/card_table.tsx`, `card_board.tsx` | Cards of one type: table with text filter and column sort; board with drag between stages |
 | `components/card_fields.ts` | Pure helpers: form fields, display text, changed values and sort order per field kind |
 | `components/card_link.ts` | `useCardLink(teamId, param = 'card')`: the open item in that query parameter (`?card=`, `?survey=`) |
+| `recorder.ts` | The tab's one screen recording (ready, recording, review, sending): captures screen and optional microphone, stops at 95% of the file limit (at most 100 MB), uploads and posts it |
+| `components/recorder_panel.tsx` | Floating panel in Channels for that recording: target channel, microphone, timer, Stop, preview, Send, Save, Discard |
 | `components/surveys_main.tsx` | Surveys product (`/surveys`): the team's surveys (Open or Closed, answer count, Answered) and the one in `?survey=ID`: answer it; results for the author; share (author, while open), close and delete (author or team admin) |
 | `components/survey_form.tsx` | New survey: title, questions and options, named or anonymous, publish |
 | `components/survey_answer.tsx`, `survey_results.tsx` | Answer a survey; results per option (count, percentage, bar) and texts |
