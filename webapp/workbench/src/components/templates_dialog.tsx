@@ -145,7 +145,13 @@ function TemplatesDialog({projectId, teamId, onClose}: {projectId: string; teamI
                 aria-label='Templates'
                 style={styles.dialog}
                 onKeyDown={(e) => {
-                    if (e.key === 'Escape' && !pendingRef.current && snapshot(form) === snapshot(openedRef.current)) {
+                    if (e.key !== 'Escape') {
+                        return;
+                    }
+
+                    // The issue panel behind listens on the document and would close.
+                    e.stopPropagation();
+                    if (!pendingRef.current && snapshot(form) === snapshot(openedRef.current)) {
                         onClose();
                     }
                 }}

@@ -23,6 +23,7 @@ const CHANGE_PHRASE: Record<string, string> = {
     assignee_id: 'assignee changed',
     description: 'description edited',
     due_date: 'due date changed',
+    sprint_id: 'sprint changed',
 };
 
 function summarize(item: InboxItem): string {

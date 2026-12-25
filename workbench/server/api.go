@@ -35,6 +35,11 @@ func newRouter(p *Plugin) *mux.Router {
 		http.MethodPost: p.handleCreateProject,
 	}))
 	api.HandleFunc("/projects/{project_id}", route(map[string]http.HandlerFunc{http.MethodGet: p.handleGetProject}))
+	api.HandleFunc("/projects/{project_id}/sprints", route(map[string]http.HandlerFunc{
+		http.MethodPost:   p.handleEnableSprints,
+		http.MethodPatch:  p.handlePatchSprints,
+		http.MethodDelete: p.handleDisableSprints,
+	}))
 	api.HandleFunc("/projects/{project_id}/issues", route(map[string]http.HandlerFunc{
 		http.MethodGet:  p.withIssues(p.handleListIssues),
 		http.MethodPost: p.withIssues(p.handleCreateIssue),

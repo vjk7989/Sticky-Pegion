@@ -39,6 +39,7 @@ export type Issue = {
     due_date?: string; // YYYY-MM-DD, or '' when none
     milestone_id?: string;
     component_id?: string;
+    sprint_id?: string;
     label_ids?: string[];
     created_by: string;
     create_at: number;
@@ -76,11 +77,32 @@ export type Component = {
     update_at: number;
 };
 
+export type SprintSettings = {
+    project_id: string;
+    length_weeks: number;
+    timezone: string;
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type Sprint = {
+    id: string;
+    project_id: string;
+    number: number;
+    start_at: number;
+    end_at: number;
+    closed_at: number; // 0 while open
+};
+
+export type ProjectSprints = {settings: SprintSettings | null; items: Sprint[]};
+
 export type ProjectDetail = {
     project: Project;
     statuses: Status[];
     milestones?: Milestone[];
     components?: Component[];
+    sprints?: ProjectSprints;
 };
 
 export type NewProject = {identifier: string; name: string; description?: string};
@@ -98,7 +120,7 @@ export type NewIssue = {
     label_ids?: string[];
 };
 
-export type IssuePatch = Partial<Omit<NewIssue, 'status_id'> & {status_id: string; due_date: string}>;
+export type IssuePatch = Partial<Omit<NewIssue, 'status_id'> & {status_id: string; due_date: string; sprint_id: string}>;
 
 export type IssueTemplate = {
     id: string;
@@ -130,7 +152,7 @@ export type TrackerView = {
 
 export type NewTrackerView = {name: string; query: string; view: ViewLayout; shared: boolean};
 
-export type IssueBulkPatch = Pick<IssuePatch, 'status_id' | 'priority' | 'assignee_id' | 'milestone_id' | 'component_id' | 'due_date'> & {
+export type IssueBulkPatch = Pick<IssuePatch, 'status_id' | 'priority' | 'assignee_id' | 'milestone_id' | 'component_id' | 'due_date' | 'sprint_id'> & {
     issue_ids: string[];
     add_label_ids?: string[];
     remove_label_ids?: string[];

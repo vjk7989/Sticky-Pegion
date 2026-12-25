@@ -139,6 +139,12 @@ export const patchComponent = (id: string, c: {name: string}) => request<Compone
 
 export const deleteComponent = (id: string) => request<void>('DELETE', () => `/components/${pathSeg(id)}`);
 
+export const turnOnSprints = (projectId: string, s: {length_weeks: number; first_day: string; timezone: string}) => request<void>('POST', () => `/projects/${pathSeg(projectId)}/sprints`, s);
+
+export const changeSprintLength = (projectId: string, s: {length_weeks: number}) => request<void>('PATCH', () => `/projects/${pathSeg(projectId)}/sprints`, s);
+
+export const turnOffSprints = (projectId: string) => request<void>('DELETE', () => `/projects/${pathSeg(projectId)}/sprints`);
+
 export const searchIssues = (teamId: string, q: string, page?: number, perPage?: number) => request<Issue[]>('GET', () => `/teams/${pathSeg(teamId)}/issues/search${query({q, page, per_page: perPage})}`);
 
 export const listTeamDocs = (teamId: string) => request<DocNav>('GET', () => `/teams/${pathSeg(teamId)}/docs`);

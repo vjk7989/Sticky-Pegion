@@ -6,7 +6,7 @@ import React from 'react';
 import {control} from './controls';
 
 import {sp} from '../style_tokens';
-import type {Component, Label, Milestone} from '../types';
+import type {Label} from '../types';
 
 const styles = {
     field: {display: 'flex', alignItems: 'center', gap: sp.space8},
@@ -23,12 +23,12 @@ const styles = {
 type SelectProps = {
     name: string;
     value: string;
-    items: Array<Milestone | Component>;
+    items: Array<{id: string; name: string}>; // milestones, components or sprints
     onChange: (id: string) => void;
     noChange?: string; // adds a "No change" option with this value
 };
 
-// A select over a project's milestones or components, plus None. An id that is no longer in the list shows as Unavailable.
+// A select over a project's milestones, components or sprints, plus None. An id that is no longer in the list shows as Unavailable.
 export const MetaSelect = ({name, value, items, onChange, noChange}: SelectProps) => (
     <label style={styles.field}>
         <span style={styles.label}>{name}</span>

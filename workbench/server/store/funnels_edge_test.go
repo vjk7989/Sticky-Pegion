@@ -76,10 +76,10 @@ func TestFunnelMigrationIdempotent(t *testing.T) {
 	require.NoError(t, s.Migrate(ctx))
 	require.NoError(t, s.Migrate(ctx))
 	v := versions(t, s)
-	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19}, v)
+	assert.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}, v)
 	var max int64
 	require.NoError(t, s.db.QueryRow(`SELECT max(version) FROM wb_schema_migrations`).Scan(&max))
-	assert.EqualValues(t, 19, max)
+	assert.EqualValues(t, 20, max)
 	for _, tbl := range []string{"wb_funnels", "wb_funnel_stages", "wb_leads"} {
 		assert.Zero(t, countRows(t, s, tbl), tbl)
 	}

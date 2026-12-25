@@ -10,6 +10,7 @@ import {PRIORITIES} from './issue_list';
 import {LabelPicker, MetaSelect} from './meta_pickers';
 
 import {ApiError, bulkPatchIssues} from '../client';
+import {sprintOptions} from '../sprints';
 import {dispatch, useTrackerState} from '../store';
 import {sp} from '../style_tokens';
 import type {IssueBulkPatch, Status} from '../types';
@@ -23,6 +24,7 @@ const INITIAL = {
     assignee: KEEP,
     milestone: KEEP,
     component: KEEP,
+    sprint: KEEP,
     due: {mode: KEEP, date: ''}, // mode is KEEP, '' (clear) or 'set'
     add: [] as string[],
     remove: [] as string[],
@@ -67,6 +69,9 @@ function toPatch(f: Fields): Omit<IssueBulkPatch, 'issue_ids'> {
     if (f.component !== KEEP) {
         p.component_id = f.component;
     }
+    if (f.sprint !== KEEP) {
+        p.sprint_id = f.sprint;
+    }
     if (f.due.mode !== KEEP) {
         p.due_date = f.due.mode === 'set' ? f.due.date : '';
     }
@@ -82,7 +87,7 @@ function toPatch(f: Fields): Omit<IssueBulkPatch, 'issue_ids'> {
 const without = (list: string[], taken: string[]) => (list.some((id) => taken.includes(id)) ? list.filter((id) => !taken.includes(id)) : list);
 
 const Bar = ({projectId, teamId, statuses, issueIds, shownIds, onSelect}: Props) => {
-    const {milestones, components, labels} = useTrackerState();
+    const {milestones, components, labels, sprints} = useTrackerState();
     const [fields, setFields] = useState<Fields>(INITIAL);
     const [error, setError] = useState('');
     const [pending, setPending] = useState(false);
@@ -230,6 +235,15 @@ const Bar = ({projectId, teamId, statuses, issueIds, shownIds, onSelect}: Props)
                     noChange={KEEP}
                     onChange={(component) => set({component})}
                 />
+                {Boolean(sprints[projectId]?.items.length) && (
+                    <MetaSelect
+                        name='Sprint'
+                        value={fields.sprint}
+                        items={sprintOptions(sprints[projectId].items)}
+                        noChange={KEEP}
+                        onChange={(sprint) => set({sprint})}
+                    />
+                )}
                 <label style={styles.field}>
                     <span style={styles.label}>{'Due date'}</span>
                     <select

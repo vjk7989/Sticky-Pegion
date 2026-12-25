@@ -15,6 +15,7 @@ import {useHostSelector} from './tracker_main';
 
 import {ApiError, deleteIssue, getProject, patchIssue} from '../client';
 import {isOverdue} from '../due_date';
+import {sprintOptions} from '../sprints';
 import {dispatch, getState, useTrackerState} from '../store';
 import {sp} from '../style_tokens';
 import type {IssuePatch, Project, Status} from '../types';
@@ -78,7 +79,7 @@ const styles = {
 } satisfies Record<string, React.CSSProperties>;
 
 const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onClose}: Props) => {
-    const {projects, issues, milestones, components, labels} = useTrackerState();
+    const {projects, issues, milestones, components, labels, sprints} = useTrackerState();
     const issue = issues.find((i) => i.id === issueId);
     const [statuses, setStatuses] = useState<Status[]>([]);
     const [error, setError] = useState('');
@@ -194,7 +195,7 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
         }
     };
 
-    const savePicker = async (field: 'milestone_id' | 'component_id' | 'label_ids' | 'due_date', value: string | string[]) => {
+    const savePicker = async (field: 'milestone_id' | 'component_id' | 'sprint_id' | 'label_ids' | 'due_date', value: string | string[]) => {
         const current = getState().issues.find((i) => i.id === issue.id);
         if (!current) {
             return;
@@ -384,6 +385,14 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
                 items={Object.values(components[project.id] ?? NO_ITEMS)}
                 onChange={(id) => savePicker('component_id', id)}
             />
+            {Boolean(sprints[project.id]?.items.length) && (
+                <MetaSelect
+                    name='Sprint'
+                    value={issue.sprint_id ?? ''}
+                    items={sprintOptions(sprints[project.id].items, issue.sprint_id)}
+                    onChange={(id) => savePicker('sprint_id', id)}
+                />
+            )}
             <LabelPicker
                 selected={issue.label_ids ?? NO_ITEMS}
                 labels={Object.values(labels[project.team_id] ?? NO_ITEMS).sort((a, b) => a.name.localeCompare(b.name))}

@@ -328,7 +328,7 @@ describe('saved views', () => {
     };
 
     test.each([
-        ['known and unknown parts', '?priority=1&sprint=current&bogus=1', '?priority=1'],
+        ['known and unknown parts', '?priority=1&sprint=current&bogus=1', '?priority=1&sprint=current'],
         ['a priority out of range', '?priority=9&status=s1', '?status=s1'],
         ['an issue key is not opened', '?issue=PA-1&priority=2', '?priority=2'],
         ['without the question mark', 'priority=1', '?priority=1'],

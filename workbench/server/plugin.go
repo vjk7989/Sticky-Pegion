@@ -42,6 +42,16 @@ type Plugin struct {
 	// issueBulk edits many issues at once.
 	issueBulk issueBulkStore
 
+	// sprints serves a project's sprints and rolls them over.
+	sprints sprintStore
+
+	// sprintStop ends the sprint check; nil when it is not running.
+	sprintStop func()
+
+	sprintInterval time.Duration // tests only; zero means sprintTickInterval
+
+	sprintNow func() int64 // tests only; nil means model.GetMillis
+
 	// inboxAPI serves the inbox and backlinks routes.
 	inboxAPI inboxAPIStore
 	activity activityStore
@@ -153,6 +163,7 @@ type Plugin struct {
 
 // OnActivate is called when the plugin is activated.
 func (p *Plugin) OnActivate() error {
+	p.stopSprintTick()
 	migrate := p.migrate
 	if migrate == nil {
 		migrate = p.migrateDB
@@ -165,11 +176,16 @@ func (p *Plugin) OnActivate() error {
 		p.registerAITools(p.agentsMCP)
 		p.agentsMCP.startRegistrationAsync()
 	}
+	if p.sprints != nil {
+		p.startSprintTick()
+	}
 	return nil
 }
 
-// OnDeactivate unregisters the workbench MCP server from the Agents plugin.
+// OnDeactivate stops the sprint check and unregisters the workbench MCP server
+// from the Agents plugin.
 func (p *Plugin) OnDeactivate() error {
+	p.stopSprintTick()
 	if p.agentsMCP != nil {
 		if err := p.agentsMCP.stopRegistration(); err != nil {
 			p.API.LogError("workbench MCP unregister from Agents failed", "error", err.Error())
@@ -201,6 +217,7 @@ func (p *Plugin) migrateDB() error {
 	p.issueBlocks = st
 	p.trackerViews = st
 	p.issueBulk = st
+	p.sprints = st
 	p.qa = st
 	p.docControl = st
 	p.cards, p.cardInbox = st, st

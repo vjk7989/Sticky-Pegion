@@ -10,11 +10,12 @@ export type Filters = {
     label?: string;
     milestone?: string;
     component?: string;
+    sprint?: string; // a sprint id, 'none', or 'current' / 'next' (see resolveSprintFilter)
 };
 
 export const NONE = 'none';
 
-const KEYS = ['status', 'priority', 'assignee', 'label', 'milestone', 'component'] as const;
+const KEYS = ['status', 'priority', 'assignee', 'label', 'milestone', 'component', 'sprint'] as const;
 
 export const hasFilters = (f: Filters) => KEYS.some((k) => Boolean(f[k]));
 
@@ -76,6 +77,7 @@ export function applyFilters(issues: Issue[], f: Filters): Issue[] {
         (!f.assignee || matchesRef(i.assignee_id, f.assignee)) &&
         (!f.label || (i.label_ids ?? []).includes(f.label)) &&
         (!f.milestone || matchesRef(i.milestone_id, f.milestone)) &&
-        (!f.component || matchesRef(i.component_id, f.component)),
+        (!f.component || matchesRef(i.component_id, f.component)) &&
+        (!f.sprint || matchesRef(i.sprint_id, f.sprint)),
     );
 }

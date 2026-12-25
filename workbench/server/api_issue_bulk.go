@@ -40,6 +40,7 @@ func (p *Plugin) handleBulkIssues(w http.ResponseWriter, r *http.Request) {
 		MilestoneID    *string  `json:"milestone_id"`
 		ComponentID    *string  `json:"component_id"`
 		DueDate        *string  `json:"due_date"`
+		SprintID       *string  `json:"sprint_id"`
 		AddLabelIDs    []string `json:"add_label_ids"`
 		RemoveLabelIDs []string `json:"remove_label_ids"`
 	}
@@ -48,7 +49,7 @@ func (p *Plugin) handleBulkIssues(w http.ResponseWriter, r *http.Request) {
 	}
 	changes, err := p.issueBulk.BulkPatchIssues(r.Context(), proj.ID, body.IssueIDs, store.BulkIssuePatch{
 		StatusID: body.StatusID, Priority: body.Priority, AssigneeID: body.AssigneeID, MilestoneID: body.MilestoneID,
-		ComponentID: body.ComponentID, DueDate: body.DueDate, AddLabelIDs: body.AddLabelIDs, RemoveLabelIDs: body.RemoveLabelIDs,
+		ComponentID: body.ComponentID, DueDate: body.DueDate, SprintID: body.SprintID, AddLabelIDs: body.AddLabelIDs, RemoveLabelIDs: body.RemoveLabelIDs,
 	})
 	if err != nil {
 		p.writeStoreError(w, err)

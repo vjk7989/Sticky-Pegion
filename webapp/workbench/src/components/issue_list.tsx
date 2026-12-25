@@ -10,7 +10,7 @@ import {createIssue, getProject, listIssues} from '../client';
 import {formatDueDate, isOverdue} from '../due_date';
 import {applyFilters} from '../filters';
 import type {Filters} from '../filters';
-import {dispatch, useTrackerState} from '../store';
+import {dispatch, startSprintRead, useTrackerState} from '../store';
 import {sp} from '../style_tokens';
 import type {Issue, IssueTemplate, Project, ProjectDetail, Status} from '../types';
 import {userTimezone} from '../tz';
@@ -206,12 +206,13 @@ const IssueList = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTER
         setAdding(null);
         setTruncated(false);
         let cancelled = false;
+        const sprintsOf = startSprintRead(project.id);
         Promise.all([getProject(project.id), listIssues(project.id, {page: 0, per_page: PAGE_SIZE})]).then(([detail, issues]) => {
             if (cancelled) {
                 return;
             }
             setStatuses([...detail.statuses].sort((a, b) => a.sort_order - b.sort_order));
-            onDetailRef.current?.(detail);
+            onDetailRef.current?.({...detail, sprints: sprintsOf(detail.sprints)});
             setTruncated(issues.length === PAGE_SIZE);
             dispatch({type: 'issuesLoaded', issues, replace: {projectId: project.id}});
         }).catch((err: Error) => {

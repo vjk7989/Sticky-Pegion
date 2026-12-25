@@ -138,7 +138,7 @@ func TestBulkIssuesEdgePathNeighbours(t *testing.T) {
 
 func TestBulkIssuesEdgeBodies(t *testing.T) {
 	for _, body := range []string{"", "{", "[]", `["a"]`, `{"issue_ids":"a"}`, `{"priority":"1"}`, `{"add_label_ids":"a"}`, `{} {}`,
-		`{"title":"x"}`, `{"description":"x"}`, `{"parent_id":""}`, `{"sort_order":1}`, `{"label_ids":[]}`, `{"project_id":"p"}`, `{"sprint_id":""}`} {
+		`{"title":"x"}`, `{"description":"x"}`, `{"parent_id":""}`, `{"sort_order":1}`, `{"label_ids":[]}`, `{"project_id":"p"}`, `{"sprint":""}`} {
 		e := bulkEdgeSetup(t)
 		code, _ := e.post("u1", body)
 		assert.Equal(t, 400, code, body)

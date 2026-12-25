@@ -16,15 +16,18 @@ import IssueTable from './issue_table';
 import ProjectNav from './project_nav';
 import {QaView} from './qa_view';
 import SavedViews from './saved_views';
+import {SprintsButton} from './sprint_dialog';
 import {TemplatesButton} from './templates_dialog';
 import TimeReport from './time_report';
 
 import {ApiError, getIssueByKey, listProjects} from '../client';
 import {applyFilters, hasFilters, parseFilters, writeFilters} from '../filters';
 import type {Filters} from '../filters';
+import {resolveSprintFilter, sprintDates, sprintName} from '../sprints';
 import {dispatch, loadLabels, useTrackerState} from '../store';
 import {sp} from '../style_tokens';
 import type {Issue, ProjectDetail, Status} from '../types';
+import {userTimezone} from '../tz';
 
 type HostStore = {
     getState(): unknown;
@@ -126,7 +129,8 @@ const TrackerMain = () => {
     const teamId = useCurrentTeamId();
     const currentUserId = useCurrentUserId();
     const teams = useSyncExternalStore(subscribeHost, readTeams);
-    const {projects: allProjects, issues: allIssues, labels: labelsByTeam, milestones: milestonesByProject, components: componentsByProject} = useTrackerState();
+    const {projects: allProjects, issues: allIssues, labels: labelsByTeam, milestones: milestonesByProject, components: componentsByProject, sprints: sprintsByProject} = useTrackerState();
+    const tz = useHostSelector((s) => userTimezone(s as Parameters<typeof userTimezone>[0]));
     const profiles = useHostSelector((s) => (s as {entities?: {users?: {profiles?: Record<string, {username?: string}>}}})?.entities?.users?.profiles ?? NO_PROFILES);
     const projects = allProjects.filter((p) => p.team_id === teamId);
     const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -311,18 +315,39 @@ const TrackerMain = () => {
             return;
         }
         setStatusesByProject((prev) => ({...prev, [selected.id]: detail.statuses ?? []}));
-        dispatch({type: 'projectMetaLoaded', projectId: selected.id, milestones: detail.milestones ?? [], components: detail.components ?? []});
+        dispatch({type: 'projectMetaLoaded', projectId: selected.id, milestones: detail.milestones ?? [], components: detail.components ?? [], sprints: detail.sprints});
     };
 
     const projectIssues = selected ? allIssues.filter((i) => i.project_id === selected.id) : [];
-    const noMatches = hasFilters(filters) && projectIssues.length > 0 && applyFilters(projectIssues, filters).length === 0;
+
+    // 'current' and 'next' follow the sprints: everything that filters issues gets the resolved id.
+    const projectSprints = selected ? sprintsByProject[selected.id] : undefined;
+    const shownFilters = resolveSprintFilter(filters, projectSprints, Date.now());
+    const noMatches = hasFilters(filters) && projectIssues.length > 0 && applyFilters(projectIssues, shownFilters).length === 0;
+
+    // The filtered sprint and its progress. The count covers the whole sprint and is left out when it could be
+    // wrong: before the statuses arrive, or with a full page of issues loaded.
+    const activeSprint = projectSprints?.items.find((s) => s.id === shownFilters.sprint);
+    const sprintLine = () => {
+        if (!activeSprint || !selected) {
+            return null;
+        }
+        const statuses = statusesByProject[selected.id];
+        const parts = [sprintName(activeSprint), sprintDates(activeSprint, projectSprints?.settings?.timezone ?? tz)];
+        if (statuses && projectIssues.length < 200) {
+            const inSprint = projectIssues.filter((i) => i.sprint_id === activeSprint.id);
+            const done = inSprint.filter((i) => ['completed', 'canceled'].includes(statuses.find((s) => s.id === i.status_id)?.category ?? ''));
+            parts.push(`${done.length} of ${inSprint.length} done`);
+        }
+        return <p style={styles.muted}>{parts.join(' · ')}</p>;
+    };
     const sortedByName = <T extends {name: string}>(m: Record<string, T> | undefined): T[] => Object.values(m ?? {}).sort((a, b) => a.name.localeCompare(b.name));
     const names = Object.fromEntries(projectIssues.filter((i) => i.assignee_id && profiles[i.assignee_id]?.username).map((i) => [i.assignee_id, profiles[i.assignee_id].username as string]));
     const view = selected ? (views[selected.id] ?? readView(selected.id)) : 'list';
 
     // Selecting for a bulk edit: null when off. It never holds an issue that is not on screen.
     const [picked, setPicked] = useState<Set<string> | null>(null);
-    const shownIds = applyFilters(projectIssues, filters).map((i) => i.id);
+    const shownIds = applyFilters(projectIssues, shownFilters).map((i) => i.id);
     const filtersKey = JSON.stringify(filters);
     const shownKey = shownIds.join();
     useEffect(() => setPicked(null), [teamId, selected?.id, view, filtersKey]);
@@ -423,6 +448,11 @@ const TrackerMain = () => {
                                     onClose={() => setTemplatesVersion((n) => n + 1)}
                                 />
                             )}
+                            <SprintsButton
+                                projectId={selected.id}
+                                sprints={projectSprints}
+                                isTeamAdmin={isTeamAdmin}
+                            />
                             <SavedViews
                                 projectId={selected.id}
                                 query={writeFilters('', filters)}
@@ -459,7 +489,9 @@ const TrackerMain = () => {
                                     labels={sortedByName(labelsByTeam[teamId])}
                                     milestones={sortedByName(milestonesByProject[selected.id])}
                                     components={sortedByName(componentsByProject[selected.id])}
+                                    sprints={projectSprints}
                                 />
+                                {sprintLine()}
                                 {noMatches && (
                                     <p style={styles.muted}>
                                         {'No issues match these filters '}
@@ -498,7 +530,7 @@ const TrackerMain = () => {
                                         project={selected}
                                         selectedIssueId={issueId}
                                         onSelectIssue={setIssueId}
-                                        filters={filters}
+                                        filters={shownFilters}
                                         onDetail={onDetail}
                                         names={names}
                                         picking={picking}
@@ -510,7 +542,7 @@ const TrackerMain = () => {
                                             project={selected}
                                             selectedIssueId={issueId}
                                             onSelectIssue={setIssueId}
-                                            filters={filters}
+                                            filters={shownFilters}
                                             onDetail={onDetail}
                                         />
                                     )}
@@ -519,7 +551,7 @@ const TrackerMain = () => {
                                             project={selected}
                                             selectedIssueId={issueId}
                                             onSelectIssue={setIssueId}
-                                            filters={filters}
+                                            filters={shownFilters}
                                             onDetail={onDetail}
                                             picking={picking}
                                         />

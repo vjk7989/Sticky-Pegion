@@ -97,7 +97,7 @@ func TestIssueTalkEdgeMigration(t *testing.T) {
 	feCheckCode(t, err, "23514")
 	var before, after string
 	dump := `SELECT (SELECT string_agg((to_jsonb(n) - 'comment_id')::text, ',' ORDER BY id) FROM wb_inbox n) ||
-		(SELECT string_agg((to_jsonb(i) - 'due_date')::text, ',') FROM wb_issues i)`
+		(SELECT string_agg((to_jsonb(i) - 'due_date' - 'sprint_id')::text, ',') FROM wb_issues i)`
 	require.NoError(t, s.db.QueryRow(dump).Scan(&before))
 
 	require.NoError(t, s.Migrate(ctx))
@@ -107,6 +107,7 @@ func TestIssueTalkEdgeMigration(t *testing.T) {
 	got, err := s.GetIssue(ctx, id)
 	require.NoError(t, err)
 	assert.Empty(t, got.DueDate)
+	assert.Empty(t, got.SprintID)
 	for _, k := range []string{"created", "updated", "deleted", "comment"} {
 		cardEdgeExec(t, s.db, act, model.NewId(), id, p.TeamID, user, k)
 	}

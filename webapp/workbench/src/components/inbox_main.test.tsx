@@ -98,6 +98,11 @@ test('renders items per kind: label, actor, snippet as text, relative time, unre
     expect(rows[0].querySelector('span:nth-of-type(3)')?.getAttribute('style')).toContain('font-weight: 700');
 });
 
+test('a sprint change reads as a phrase', async () => {
+    await load([mk('c', {kind: 'issue', issue_key: 'TSK-2', issue_title: 'Fix it', changes: {sprint_id: {from: '', to: 's1'}}})]);
+    expect(screen.getByRole('link').textContent).toContain('TSK-2 Fix it (sprint changed)');
+});
+
 test('an issue item without changes shows no summary', async () => {
     await load([mk('c', {kind: 'issue', issue_key: 'TSK-2', issue_title: 'Fix it'})]);
     expect(screen.getByRole('link').textContent).toContain('Annie: TSK-2 Fix it');

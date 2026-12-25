@@ -220,6 +220,7 @@ func (p *Plugin) handlePatchIssue(w http.ResponseWriter, r *http.Request) {
 		MilestoneID *string         `json:"milestone_id"`
 		ComponentID *string         `json:"component_id"`
 		DueDate     *string         `json:"due_date"`
+		SprintID    *string         `json:"sprint_id"`
 		LabelIDs    json.RawMessage `json:"label_ids"` // raw so null can be told from absent
 	}
 	if !decodeBody(w, r, &body, true) {
@@ -230,7 +231,7 @@ func (p *Plugin) handlePatchIssue(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	patch := store.IssuePatch{Title: body.Title, Description: body.Description, StatusID: body.StatusID, AssigneeID: body.AssigneeID,
-		ParentID: body.ParentID, Priority: body.Priority, SortOrder: body.SortOrder, MilestoneID: body.MilestoneID, ComponentID: body.ComponentID, DueDate: body.DueDate}
+		ParentID: body.ParentID, Priority: body.Priority, SortOrder: body.SortOrder, MilestoneID: body.MilestoneID, ComponentID: body.ComponentID, DueDate: body.DueDate, SprintID: body.SprintID}
 	if body.LabelIDs != nil {
 		// Absent leaves labels alone, [] clears them, null is rejected.
 		var raw []*string
@@ -314,6 +315,9 @@ func issueDiff(old, cur *store.Issue) map[string]any {
 	}
 	if old.ComponentID != cur.ComponentID {
 		d["component_id"] = pair(old.ComponentID, cur.ComponentID)
+	}
+	if old.SprintID != cur.SprintID {
+		d["sprint_id"] = pair(old.SprintID, cur.SprintID)
 	}
 	if old.DueDate != cur.DueDate {
 		d["due_date"] = pair(old.DueDate, cur.DueDate)

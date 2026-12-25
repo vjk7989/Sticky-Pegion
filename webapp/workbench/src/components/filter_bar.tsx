@@ -8,8 +8,9 @@ import {PRIORITIES} from './issue_list';
 
 import {hasFilters, NONE} from '../filters';
 import type {Filters} from '../filters';
+import {closedSprints, CURRENT, NEXT, sprintName} from '../sprints';
 import {sp} from '../style_tokens';
-import type {Component, Label, Milestone, Status} from '../types';
+import type {Component, Label, Milestone, ProjectSprints, Status} from '../types';
 
 type Props = {
     filters: Filters;
@@ -20,6 +21,7 @@ type Props = {
     labels: Label[];
     milestones: Milestone[];
     components: Component[];
+    sprints?: ProjectSprints;
 };
 
 type Option = {value: string; text: string};
@@ -30,7 +32,7 @@ const styles = {
     clear: {...control.button, textDecoration: 'underline'},
 } satisfies Record<string, React.CSSProperties>;
 
-const FilterBar = ({filters, onChange, statuses, assigneeIds, names, labels, milestones, components}: Props) => {
+const FilterBar = ({filters, onChange, statuses, assigneeIds, names, labels, milestones, components, sprints}: Props) => {
     const noneOption = {value: NONE, text: 'None'};
     const fields: Array<{key: keyof Filters; label: string; options: Option[]}> = [
         {key: 'status', label: 'Status', options: statuses.map((s) => ({value: s.id, text: s.name}))},
@@ -40,6 +42,12 @@ const FilterBar = ({filters, onChange, statuses, assigneeIds, names, labels, mil
         {key: 'milestone', label: 'Milestone', options: [noneOption, ...milestones.map((m) => ({value: m.id, text: m.name}))]},
         {key: 'component', label: 'Component', options: [noneOption, ...components.map((c) => ({value: c.id, text: c.name}))]},
     ];
+
+    // Also shown without sprints while a sprint filter is set, so it can be seen and cleared.
+    if (sprints?.items.length || filters.sprint) {
+        const closed = closedSprints(sprints?.items ?? []).map((s) => ({value: s.id, text: sprintName(s)}));
+        fields.push({key: 'sprint', label: 'Sprint', options: [{value: CURRENT, text: 'Current'}, {value: NEXT, text: 'Next'}, noneOption, ...closed]});
+    }
 
     return (
         <div

@@ -91,6 +91,20 @@ test('Escape keeps a changed form, and closes an unchanged one with onClose', as
     expect(onClose).toHaveBeenCalledTimes(1);
 });
 
+test('Escape in the dialog never reaches the issue panel behind it', async () => {
+    const panel = jest.fn();
+    document.addEventListener('keydown', panel);
+    await open();
+    click('New template');
+    type('Name', 'Bug');
+    fireEvent.keyDown(screen.getByLabelText('Name'), {key: 'Escape'});
+    type('Name', '');
+    fireEvent.keyDown(screen.getByLabelText('Name'), {key: 'Escape'});
+    document.removeEventListener('keydown', panel);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(panel).not.toHaveBeenCalled();
+});
+
 test('delete asks first', async () => {
     await open([template('a', 'Bug')]);
     const confirm = jest.spyOn(window, 'confirm').mockReturnValue(false);

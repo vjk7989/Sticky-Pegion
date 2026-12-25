@@ -13,7 +13,7 @@ const maxBulkIssues = 100
 
 // BulkIssuePatch holds the fields BulkPatchIssues changes on every chosen
 // issue; nil and empty fields are untouched. An empty AssigneeID, MilestoneID,
-// ComponentID or DueDate clears it.
+// ComponentID, DueDate or SprintID clears it.
 type BulkIssuePatch struct {
 	StatusID       *string
 	Priority       *int
@@ -21,6 +21,7 @@ type BulkIssuePatch struct {
 	MilestoneID    *string
 	ComponentID    *string
 	DueDate        *string
+	SprintID       *string
 	AddLabelIDs    []string
 	RemoveLabelIDs []string
 }
@@ -37,7 +38,7 @@ type BulkIssueChange struct {
 // value fails whatever the issues hold now.
 func (p *BulkIssuePatch) validate() (err error) {
 	if p.StatusID == nil && p.Priority == nil && p.AssigneeID == nil && p.MilestoneID == nil &&
-		p.ComponentID == nil && p.DueDate == nil && len(p.AddLabelIDs) == 0 && len(p.RemoveLabelIDs) == 0 {
+		p.ComponentID == nil && p.DueDate == nil && p.SprintID == nil && len(p.AddLabelIDs) == 0 && len(p.RemoveLabelIDs) == 0 {
 		return invalid("patch", "must change something")
 	}
 	if p.StatusID != nil && !model.IsValidId(*p.StatusID) {
@@ -58,6 +59,9 @@ func (p *BulkIssuePatch) validate() (err error) {
 	}
 	if p.ComponentID != nil && *p.ComponentID != "" && !model.IsValidId(*p.ComponentID) {
 		return invalid("component", "must be empty or a valid id")
+	}
+	if p.SprintID != nil && *p.SprintID != "" && !model.IsValidId(*p.SprintID) {
+		return invalid("sprint", "must be empty or a valid id")
 	}
 	if p.DueDate != nil {
 		if err = validDueDate(*p.DueDate); err != nil {
@@ -92,6 +96,7 @@ func (p *BulkIssuePatch) changesFor(i *Issue) IssuePatch {
 		MilestoneID: differs(p.MilestoneID, i.MilestoneID),
 		ComponentID: differs(p.ComponentID, i.ComponentID),
 		DueDate:     differs(p.DueDate, i.DueDate),
+		SprintID:    differs(p.SprintID, i.SprintID),
 	}
 	if p.Priority != nil && *p.Priority != i.Priority {
 		out.Priority = p.Priority

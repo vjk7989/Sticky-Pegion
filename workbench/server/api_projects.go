@@ -133,7 +133,16 @@ func (p *Plugin) handleGetProject(w http.ResponseWriter, r *http.Request) {
 			components = []*store.Component{}
 		}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"project": proj, "statuses": statuses, "milestones": milestones, "components": components})
+	body := map[string]any{"project": proj, "statuses": statuses, "milestones": milestones, "components": components}
+	if p.sprints != nil {
+		sprints, err := p.sprints.GetSprints(r.Context(), proj.ID)
+		if err != nil {
+			p.writeStoreError(w, err)
+			return
+		}
+		body["sprints"] = sprints
+	}
+	writeJSON(w, http.StatusOK, body)
 }
 
 // projectAccess loads the project and checks the user is in its team. It

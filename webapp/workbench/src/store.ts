@@ -6,7 +6,7 @@ import {useSyncExternalStore} from 'react';
 import {getProject, listIssues, listLabels, listProjects} from './client';
 import {inboxItemReceived} from './inbox_store';
 import {pluginId} from './manifest';
-import type {Component, InboxItem, Issue, Label, Milestone, Project} from './types';
+import type {Component, InboxItem, Issue, Label, Milestone, Project, ProjectSprints} from './types';
 
 export type TrackerState = {
     projects: Project[]; // ordered by name
@@ -16,6 +16,7 @@ export type TrackerState = {
     labels: Record<string, Record<string, Label>>; // teamId -> labelId -> label
     milestones: Record<string, Record<string, Milestone>>; // projectId -> milestoneId -> milestone
     components: Record<string, Record<string, Component>>; // projectId -> componentId -> component
+    sprints: Record<string, ProjectSprints>; // projectId -> the project's sprint settings and sprints
 };
 
 const MAX_TOMBSTONES = 200;
@@ -31,7 +32,7 @@ export type Action =
     {type: 'issueUpserted'; issue: Issue} |
     {type: 'issueDeleted'; issueId: string; at?: number} |
     {type: 'labelsLoaded'; teamId: string; labels: Label[]} |
-    {type: 'projectMetaLoaded'; projectId: string; milestones: Milestone[]; components: Component[]} |
+    {type: 'projectMetaLoaded'; projectId: string; milestones: Milestone[]; components: Component[]; sprints?: ProjectSprints} |
     {type: 'labelUpserted'; label: Label} |
     {type: 'labelDeleted'; id: string; teamId?: string} | // teamId is not trusted: the label is found by id
     {type: 'milestoneUpserted'; milestone: Milestone} |
@@ -39,7 +40,7 @@ export type Action =
     {type: 'componentUpserted'; component: Component} |
     {type: 'componentDeleted'; id: string; projectId?: string};
 
-export const initialState: TrackerState = {projects: [], issues: [], deletedIssueIds: [], deletedAt: {}, labels: {}, milestones: {}, components: {}};
+export const initialState: TrackerState = {projects: [], issues: [], deletedIssueIds: [], deletedAt: {}, labels: {}, milestones: {}, components: {}, sprints: {}};
 
 const byName = (a: Project, b: Project) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
 const byOrder = (a: Issue, b: Issue) => (a.sort_order - b.sort_order) || (a.number - b.number) || a.id.localeCompare(b.id);
@@ -130,6 +131,7 @@ export function reducer(state: TrackerState, action: Action): TrackerState {
             issues: state.issues.filter((i) => !gone.has(i.project_id)),
             milestones: dropKeys(state.milestones, gone),
             components: dropKeys(state.components, gone),
+            sprints: dropKeys(state.sprints, gone),
         };
     }
     case 'projectCreated':
@@ -177,6 +179,7 @@ export function reducer(state: TrackerState, action: Action): TrackerState {
             ...state,
             milestones: {...state.milestones, [action.projectId]: byId(action.milestones ?? [])},
             components: {...state.components, [action.projectId]: byId(action.components ?? [])},
+            sprints: action.sprints ? {...state.sprints, [action.projectId]: action.sprints} : state.sprints,
         };
     case 'labelUpserted': {
         // A label lives under exactly one team: drop any copy stored under another team first.
@@ -238,9 +241,50 @@ export async function loadLabels(teamId: string) {
     dispatch({type: 'labelsLoaded', teamId, labels: await listLabels(teamId)});
 }
 
+// Project reads overlap (views, dialog, events, reconnect) and can answer out of order. Call before reading a
+// project; pass the answer's sprints through the returned function just before storing them. It gives undefined
+// (keep what is stored) when a read that started later has already stored its own.
+let sprintReads = 0;
+const storedSprintRead = new Map<string, number>();
+
+export function startSprintRead(projectId: string) {
+    const read = ++sprintReads;
+    return (sprints: ProjectSprints | undefined) => {
+        if (!sprints || read < (storedSprintRead.get(projectId) ?? 0)) {
+            return undefined;
+        }
+        storedSprintRead.set(projectId, read);
+        return sprints;
+    };
+}
+
 export async function loadProjectMeta(projectId: string) {
+    const sprintsOf = startSprintRead(projectId);
     const detail = await getProject(projectId);
-    dispatch({type: 'projectMetaLoaded', projectId, milestones: detail.milestones ?? [], components: detail.components ?? []});
+    dispatch({type: 'projectMetaLoaded', projectId, milestones: detail.milestones ?? [], components: detail.components ?? [], sprints: sprintsOf(detail.sprints)});
+}
+
+// Counts the sprints_changed refetches per project: an answer overtaken by a newer refetch is dropped.
+const sprintGeneration = new Map<string, number>();
+
+// A rollover or a sprint change moves issues between sprints, so both the project and its issues are reread.
+async function reloadSprints(projectId: string) {
+    if (!(projectId in state.milestones) && !state.issues.some((i) => i.project_id === projectId)) {
+        return;
+    }
+    const generation = (sprintGeneration.get(projectId) ?? 0) + 1;
+    sprintGeneration.set(projectId, generation);
+    const sprintsOf = startSprintRead(projectId);
+    const since = Date.now();
+    try {
+        const [detail, issues] = await Promise.all([getProject(projectId), listIssues(projectId, {page: 0, per_page: 200})]);
+        if (sprintGeneration.get(projectId) === generation) {
+            dispatch({type: 'projectMetaLoaded', projectId, milestones: detail.milestones ?? [], components: detail.components ?? [], sprints: sprintsOf(detail.sprints)});
+            dispatch({type: 'issuesLoaded', issues, replace: {projectId}, since});
+        }
+    } catch (err) {
+        console.warn('workbench: reloading sprints failed', err); // eslint-disable-line no-console
+    }
 }
 
 // Reloads what the user is looking at after a websocket reconnect, since events may have been missed.
@@ -281,10 +325,11 @@ export async function resync(teamId: string, currentTeamId: () => string) {
                 }
             })(),
             ...projects.filter((p) => withMeta.has(p.id) || loaded.has(p.id)).map(async (p) => {
+                const sprintsOf = startSprintRead(p.id);
                 try {
                     const detail = await getProject(p.id);
                     if (live()) {
-                        dispatch({type: 'projectMetaLoaded', projectId: p.id, milestones: detail.milestones ?? [], components: detail.components ?? []});
+                        dispatch({type: 'projectMetaLoaded', projectId: p.id, milestones: detail.milestones ?? [], components: detail.components ?? [], sprints: sprintsOf(detail.sprints)});
                     }
                 } catch (err) {
                     console.warn('workbench: resync of project meta failed', err); // eslint-disable-line no-console
@@ -375,6 +420,12 @@ export const wsHandlers: Record<string, (msg: WsMessage) => void> = {
     ...metaHandlers('label', 'label', 'team_id', (label: Label) => ({type: 'labelUpserted', label}), (id, teamId) => ({type: 'labelDeleted', id, teamId})),
     ...metaHandlers('milestone', 'milestone', 'project_id', (milestone: Milestone) => ({type: 'milestoneUpserted', milestone}), (id, projectId) => ({type: 'milestoneDeleted', id, projectId})),
     ...metaHandlers('component', 'component', 'project_id', (component: Component) => ({type: 'componentUpserted', component}), (id, projectId) => ({type: 'componentDeleted', id, projectId})),
+    [`custom_${pluginId}_sprints_changed`]: (msg) => {
+        const projectId = field<string>(msg?.data, 'project_id', false);
+        if (projectId) {
+            reloadSprints(projectId);
+        }
+    },
     [`custom_${pluginId}_issue_deleted`]: (msg) => {
         const issueId = field<string>(msg?.data, 'issue_id', false);
         if (issueId) {
