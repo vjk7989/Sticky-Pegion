@@ -3,12 +3,16 @@
 
 import React, {useEffect, useRef, useState} from 'react';
 
+import {useHostSelector} from './tracker_main';
+
 import {createIssue, getProject, listIssues} from '../client';
+import {formatDueDate, isOverdue} from '../due_date';
 import {applyFilters} from '../filters';
 import type {Filters} from '../filters';
 import {dispatch, useTrackerState} from '../store';
 import {sp} from '../style_tokens';
-import type {Project, ProjectDetail, Status} from '../types';
+import type {Issue, Project, ProjectDetail, Status} from '../types';
+import {userTimezone} from '../tz';
 
 type Props = {
     project: Project;
@@ -38,12 +42,28 @@ const styles = {
     priority: {width: 28, textAlign: 'center', fontSize: sp.fontSize11, fontWeight: 700},
     key: {width: 72, fontSize: sp.fontSize12, color: sp.textSecondary},
     title: {flex: 1, fontSize: sp.fontSize14, color: sp.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
+    due: {fontSize: sp.fontSize12, color: sp.textSecondary, whiteSpace: 'nowrap'},
+    overdue: {color: sp.warning, fontWeight: 600},
     avatar: {width: 22, height: 22, lineHeight: '22px', borderRadius: '50%', textAlign: 'center', fontSize: 10, background: sp.primary, color: sp.primaryText},
     input: {flex: 1, height: 28, padding: `0 ${sp.space8}`, borderRadius: sp.radius4, border: `1px solid ${sp.text}`, background: 'transparent', color: 'inherit'},
     link: {border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', opacity: 0.8},
     error: {color: sp.errorText, fontSize: sp.fontSize12, padding: `${sp.space4} ${sp.space8}`},
     muted: {opacity: 0.7},
 } satisfies Record<string, React.CSSProperties>;
+
+// An issue's due date, followed by "Overdue" when the viewer's day is past it.
+export const DueDate = ({issue, status}: {issue: Issue; status?: Status}) => {
+    const tz = useHostSelector((s) => userTimezone(s as Parameters<typeof userTimezone>[0]));
+    return (
+        <span
+            title='Due date'
+            style={styles.due}
+        >
+            {formatDueDate(issue.due_date)}
+            {isOverdue(issue.due_date, status?.category, tz) && <span style={styles.overdue}>{' Overdue'}</span>}
+        </span>
+    );
+};
 
 type NewIssueInputProps = {
     projectId: string;
@@ -237,6 +257,12 @@ const IssueList = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTER
                                     </span>
                                     <span style={styles.key}>{`${project.identifier}-${issue.number}`}</span>
                                     <span style={styles.title}>{issue.title}</span>
+                                    {issue.due_date && (
+                                        <DueDate
+                                            issue={issue}
+                                            status={statuses.find((s) => s.id === issue.status_id)}
+                                        />
+                                    )}
                                     {issue.assignee_id && (
                                         <span
                                             title={issue.assignee_id}

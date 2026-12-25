@@ -26,6 +26,15 @@ type Plugin struct {
 	refs   refsStore
 	inbox  inboxStore
 
+	// issueComments serves issue comments and their notices.
+	issueComments issueCommentStore
+
+	// issueFiles serves the files attached to issues; their bytes are in blobs.
+	issueFiles issueFileStore
+
+	// issueBlocks serves blocked-by links between issues.
+	issueBlocks issueBlockStore
+
 	// inboxAPI serves the inbox and backlinks routes.
 	inboxAPI inboxAPIStore
 	activity activityStore
@@ -178,6 +187,9 @@ func (p *Plugin) migrateDB() error {
 	}
 	p.store, p.issues, p.refs, p.inbox, p.inboxAPI, p.activity, p.meta, p.search, p.docs, p.docExtras, p.docInbox, p.calendar, p.assigned, p.eventInbox, p.drive, p.departments, p.contacts, p.people, p.timeOff, p.funnels, p.leads, p.vacancies, p.applications, p.productCategories, p.products, p.rooms = st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st, st
 	p.time = st
+	p.issueComments = st
+	p.issueFiles = st
+	p.issueBlocks = st
 	p.qa = st
 	p.docControl = st
 	p.cards, p.cardInbox = st, st

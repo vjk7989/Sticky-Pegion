@@ -201,6 +201,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H17 | Controlled documents (QMS) | `[x]` | closed |
 | H18 | Custom cards | `[x]` | closed |
 | H19 | Surveys + screen recorder | `[.]` | both parts merged to master (PR #20, PR #21); open: one real recording by the user |
+| H20 | Tracker upgrade (comments, files, due dates, blocked-by, templates, saved views, bulk edit, sprints) | `[.]` | plan done, 3 PRs; PR 1 in development |
 | H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
 | H3.2 | inbox/activity store | `[x]` |  |
 | H3.3 | post hooks + publishToUser | `[x]` |  |
@@ -525,6 +526,65 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H18.T4 | Edge tests: Cards screen, inbox, index | `[x]` | written: 130 tests, 55 of 58 planted bugs caught (the 3 misses change nothing); both defects fixed |
 | H18.R | Whole suites, PR, CI, merge | `[x]` | CI green (known docs-preview, deploy) |
 | H18.V100 | 100x H18 invariants | `[x]` | 24 rows; 149 of 149 hold |
+
+### H20 Tracker upgrade (plan: docs/plans/phase-3-h20-tracker.md)
+
+| ID | Task | Status | Note |
+| --- | --- | --- | --- |
+| H20.1 | A: store/migrations/000018_issue_talk.up.sql, store/issue_comments.go, store/issue_comments_test.go | `[x]` | done 2026-12-25 |
+| H20.2 | A: store/issue_files.go, store/issue_files_test.go, store/issue_blocks.go, store/issue_blocks_test.go | `[x]` | done 2026-12-25 |
+| H20.3 | A: store/issues.go, store/issue_due_test.go, api_issues.go, api_issues_due_test.go | `[x]` | done 2026-12-25 |
+| H20.4 | B: pins 17→18, group P1 | `[x]` | done 2026-12-25 |
+| H20.5 | B: pins 17→18, group P2 | `[x]` | done 2026-12-25 |
+| H20.6 | B: api_issue_comments.go, api_issue_comments_test.go, issue_comment_notify.go, api.go, plugin.go | `[x]` | done 2026-12-25 |
+| H20.7 | B: api_issue_files.go, api_issue_files_test.go, api_drive_files.go, api.go, plugin.go | `[x]` | done 2026-12-25 |
+| H20.8 | B: api_issue_blocks.go, api_issue_blocks_test.go, api.go, plugin.go | `[x]` | done 2026-12-25 |
+| H20.9 | C: types.ts, client.ts, client_issue_talk.test.ts, issue_events.ts, issue_events.test.ts | `[x]` | done 2026-12-25 |
+| H20.10 | C: components/issue_comments.tsx, components/issue_files.tsx and their .test.tsx | `[x]` | done 2026-12-25 |
+| H20.11 | C: components/issue_blocks.tsx, components/assignee_picker.tsx and their .test.tsx | `[x]` | done 2026-12-25 |
+| H20.12 | C: components/issue_aside.tsx, index.tsx, components/inbox_main.tsx, components/inbox_main_edge.test.tsx, components/issue_aside_talk.test.tsx | `[x]` | done 2026-12-25 |
+| H20.13 | A: due_date.ts, due_date.test.ts, components/issue_list.tsx, components/issue_board.tsx, components/issue_table.tsx | `[x]` | done 2026-12-25 |
+| H20.14 | B: docs/codebase-map/workbench.md | `[x]` | done 2026-12-25 |
+| H20.T1 | test writer: store/issue_comments_edge_test.go, store/issue_files_edge_test.go, store/issue_blocks_edge_test.go, store/issue_due_edge_test.go | `[x]` | done 2026-12-25; 29 tests, planted mistakes 27/27 caught, 1 real bug found and fixed |
+| H20.T2 | test writer: api_issue_comments_edge_test.go, api_issue_files_edge_test.go, api_issue_blocks_edge_test.go, api_issues_due_edge_test.go | `[x]` | done 2026-12-25; 35 tests, planted mistakes 33/33 caught |
+| H20.T3 | test writer: client_issue_talk_edge.test.ts, components/issue_comments_edge.test.tsx, components/issue_files_edge.test.tsx, components/issue_blocks_edge.test.tsx, due_dat | `[x]` | done 2026-12-25; 164 tests, planted bugs 50/50 caught, 2 real bugs found and fixed |
+| H20.G1 | runner (Haiku): run every PR 1 verify line, V-LINT, V-IND | `[x]` | done 2026-12-25 |
+| H20.R1 | orchestrator: push, PR 1, CI, merge on the user's word | `[.]` | committed, draft PR, CI running |
+| H20.15 | A: store/migrations/000019_tracker_views.up.sql, store/issue_templates.go, store/issue_templates_test.go, store/tracker_views.go, store/tracker_views_test.go | `[ ]` |  |
+| H20.16 | A: store/issue_bulk.go, store/issue_bulk_test.go, store/issues.go | `[ ]` |  |
+| H20.17 | B: pins 18→19, group P1 | `[ ]` |  |
+| H20.18 | B: pins 18→19, group P2 | `[ ]` |  |
+| H20.19 | B: api_tracker_views.go (templates and views), api_tracker_views_test.go, api.go, plugin.go | `[ ]` |  |
+| H20.20 | B: api_issue_bulk.go, api_issue_bulk_test.go, github_sync.go, api.go, plugin.go | `[ ]` |  |
+| H20.21 | C: types.ts, client.ts, client_tracker_views.test.ts | `[ ]` |  |
+| H20.22 | C: components/templates_dialog.tsx, components/template_select.tsx and their .test.tsx | `[ ]` |  |
+| H20.23 | C: components/saved_views.tsx, components/saved_views.test.tsx | `[ ]` |  |
+| H20.24 | A: components/bulk_bar.tsx, components/bulk_bar.test.tsx | `[ ]` |  |
+| H20.25 | C: components/tracker_main.tsx, components/issue_list.tsx, components/issue_table.tsx, components/tracker_bulk.test.tsx | `[ ]` |  |
+| H20.26 | B: docs/codebase-map/workbench.md | `[ ]` |  |
+| H20.T4 | test writer: store/issue_templates_edge_test.go, store/tracker_views_edge_test.go, store/issue_bulk_edge_test.go | `[ ]` |  |
+| H20.T5 | test writer: api_tracker_views_edge_test.go, api_issue_bulk_edge_test.go, github_bulk_edge_test.go | `[ ]` |  |
+| H20.T6 | test writer: components/templates_edge.test.tsx, components/saved_views_edge.test.tsx, components/bulk_bar_edge.test.tsx, components/tracker_bulk_edge.test.tsx | `[ ]` |  |
+| H20.G2 | runner (Haiku): as G1, PR 2 lines | `[ ]` |  |
+| H20.R2 | orchestrator: push, PR 2, CI, merge on the user's word | `[ ]` |  |
+| H20.27 | A: store/migrations/000020_sprints.up.sql, store/sprints.go, store/sprints_test.go | `[ ]` |  |
+| H20.28 | B: pins 19→20, group P1 | `[ ]` |  |
+| H20.29 | B: pins 19→20, group P2 | `[ ]` |  |
+| H20.30 | A: store/issues.go, store/issue_bulk.go, store/issue_sprint_test.go | `[ ]` |  |
+| H20.31 | B: api_sprints.go, api_sprints_test.go, api_projects.go, api.go, plugin.go | `[ ]` |  |
+| H20.32 | B: sprint_tick.go, sprint_tick_test.go, plugin.go | `[ ]` |  |
+| H20.33 | B: api_issues.go, api_issue_bulk.go, api_issues_sprint_test.go | `[ ]` |  |
+| H20.34 | C: types.ts, client.ts, store.ts, store_sprints.test.ts, store_edge.test.ts | `[ ]` |  |
+| H20.35 | C: sprints.ts, filters.ts, components/filter_bar.tsx, sprints.test.ts, components/filter_sprint.test.tsx | `[ ]` |  |
+| H20.36 | A: components/sprint_dialog.tsx, components/sprint_dialog.test.tsx | `[ ]` |  |
+| H20.37 | C: components/tracker_main.tsx, components/issue_aside.tsx, components/bulk_bar.tsx, components/issue_table.tsx, components/tracker_sprints.test.tsx | `[ ]` |  |
+| H20.38 | B: docs/codebase-map/workbench.md | `[ ]` |  |
+| H20.T7 | test writer: store/sprints_edge_test.go, store/issue_sprint_edge_test.go | `[ ]` |  |
+| H20.T8 | test writer: api_sprints_edge_test.go, sprint_tick_edge_test.go | `[ ]` |  |
+| H20.T9 | test writer: sprints_edge.test.ts, store_sprints_edge.test.ts, components/sprint_dialog_edge.test.tsx, components/tracker_sprints_edge.test.tsx | `[ ]` |  |
+| H20.G3 | runner (Haiku): as G1, PR 3 lines | `[ ]` |  |
+| H20.R3 | orchestrator: push, PR 3, CI, manual test in §10, merge on the user's word | `[ ]` |  |
+| H20.V100 | 1 agent: rows in §8 | `[ ]` |  |
 
 ### H19 Surveys + screen recorder (plan: docs/plans/phase-3-h19-surveys-recorder.md)
 

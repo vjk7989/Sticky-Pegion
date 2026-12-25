@@ -36,6 +36,7 @@ export type Issue = {
     assignee_id: string;
     parent_id: string;
     sort_order: number;
+    due_date?: string; // YYYY-MM-DD, or '' when none
     milestone_id?: string;
     component_id?: string;
     label_ids?: string[];
@@ -97,7 +98,7 @@ export type NewIssue = {
     label_ids?: string[];
 };
 
-export type IssuePatch = Partial<Omit<NewIssue, 'status_id'> & {status_id: string}>;
+export type IssuePatch = Partial<Omit<NewIssue, 'status_id'> & {status_id: string; due_date: string}>;
 
 export type IssueFilter = {
     status_id?: string;
@@ -120,7 +121,7 @@ export type InboxItem = {
     snippet: string;
     create_at: number;
     read_at: number;
-    activity_kind?: 'created' | 'updated' | 'deleted' | 'invited' | 'cancelled';
+    activity_kind?: 'created' | 'updated' | 'deleted' | 'comment' | 'invited' | 'cancelled';
     doc_id?: string;
     doc_title?: string;
     issue_key?: string;
@@ -136,6 +137,36 @@ export type InboxItem = {
 };
 
 export type InboxPage = {items: InboxItem[]; unread_count: number};
+
+export type IssueComment = {
+    id: string;
+    issue_id: string;
+    user_id: string;
+    message: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type IssueFile = {
+    id: string;
+    issue_id: string;
+    name: string;
+    mime_type: string;
+    size: number;
+    created_by: string;
+    create_at: number;
+};
+
+// The issue at the other end of a blocked-by link.
+export type IssueLink = {
+    id: string;
+    key: string;
+    title: string;
+    status_name: string;
+    status_category: StatusCategory;
+};
+
+export type IssueBlocks = {blocked_by: IssueLink[]; blocking: IssueLink[]};
 
 export type Backlink =
     | {kind: 'post'; post_id: string; channel_id: string; team_id: string; snippet: string; create_at: number} |

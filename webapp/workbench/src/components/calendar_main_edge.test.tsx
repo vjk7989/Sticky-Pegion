@@ -11,6 +11,7 @@ import {calendarWsHandlers, getCalendar, resetCalendar} from '../calendar_store'
 import {callsWsHandlers} from '../calls_presence';
 import * as client from '../client';
 import {docsWsHandlers} from '../docs_store';
+import {issueWsHandlers} from '../issue_events';
 import {pluginId} from '../manifest';
 import {roomsWsHandlers} from '../rooms_store';
 import {wsHandlers} from '../store';
@@ -827,10 +828,10 @@ describe('plugin registration edges (index)', () => {
         Plugin = (require('../index') as IndexModule).Plugin;
     });
 
-    test('no websocket event name collides between the tracker, docs, calendar, rooms and calls handler maps', () => {
+    test('no websocket event name collides between the tracker, docs, calendar, rooms, calls and issue handler maps', () => {
         const registerWebSocketEventHandler = jest.fn();
         new Plugin().initialize({registerProduct: jest.fn(), registerWebSocketEventHandler});
-        const expected = Object.keys(wsHandlers).length + Object.keys(docsWsHandlers).length + Object.keys(calendarWsHandlers).length + Object.keys(roomsWsHandlers).length + Object.keys(callsWsHandlers).length;
+        const expected = Object.keys(wsHandlers).length + Object.keys(docsWsHandlers).length + Object.keys(calendarWsHandlers).length + Object.keys(roomsWsHandlers).length + Object.keys(callsWsHandlers).length + Object.keys(issueWsHandlers).length;
         expect(registerWebSocketEventHandler).toHaveBeenCalledTimes(expected);
     });
 

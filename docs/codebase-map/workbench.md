@@ -27,6 +27,10 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api.go` | Route table; `route()`, `withMeta`/`withDocs`/`withDocExtras` (503 when a store is nil) |
 | `api_projects.go` | Projects; `writeStoreError` (ErrInvalid 400, ErrNotFound 404, ErrConflict/ErrRetry 409, else 500), `teamAccess` |
 | `api_issues.go`, `api_meta.go`, `api_search.go` | Tracker issues, labels/milestones/components, issue search; `decodeBody`/`decodeBodyLimit` |
+| `api_issue_comments.go` | Issue comment routes (`GET/POST /issues/{id}/comments`, `PATCH/DELETE /issue_comments/{id}`): plain text; any team member reads and writes, the author edits, the author or a team admin deletes; `publishIssueDetail` sends `issue_detail_changed {issue_id}` to the team for comments, files and links |
+| `issue_comment_notify.go` | Comment inbox notices: a new comment tells mentioned people, the assignee and earlier commenters, an edit only newly mentioned people; skips bots, deactivated users and non-members (the store skips the writer); failures are logged only |
+| `api_issue_files.go` | Issue file routes (`GET/POST /issues/{id}/files`, `GET /issue_files/{id}/download`, `DELETE /issue_files/{id}`): raw upload body read by `readUpload` (shared with Drive), attachment-only download, delete by uploader or team admin |
+| `api_issue_blocks.go` | Blocked-by routes (`GET/POST /issues/{id}/blocks`, `DELETE /issues/{id}/blocks/{blocked_by_id}`): any team member; a change sends `issue_detail_changed` for both issues |
 | `api_docs.go`, `api_doc_extras.go` | Documents: teamspaces and docs (1 MiB bodies, `base_version`), comments, stars, versions, backlinks, search |
 | `api_inbox.go` | Inbox list and mark-read; `teamScopedKinds` (issue, doc, event, card, survey use the team check, the rest the channel check) |
 | `api_calendar.go` | Calendars and events (ADR-035..039): `calendarStore` interface (503 via `withCalendar`), edit rights (team calendar: any member; personal: owner only), private-event visibility, `eventAudience` + `publishEventUpdate` (team event to the team, private to owner/creator/participants one by one; removed users get `calendar_event_deleted`), `issue_id` must be a same-team issue |
@@ -85,6 +89,9 @@ Store (`workbench/server/store`):
 | `store/card_types.go` | Card types: fields (seven kinds) and stages stored as JSONB, server-assigned ids, versioned full replace; a field is hidden rather than removed, and a used option, stage or type cannot be removed |
 | `store/cards.go` | Cards: values keyed by field id and checked by kind, hidden values kept but not returned, `StageEntry` for notices; lock order is type row, then card row; delete clears its inbox items |
 | `store/surveys.go` | Surveys: questions stored as JSONB with server-assigned ids, at most 100 per team; close and delete (delete also clears its inbox items) |
+| `store/issue_comments.go` | Issue comments (newest 200) and their inbox notices (`AddCommentNotices`); edit updates and delete removes the notices |
+| `store/issue_files.go` | Files attached to an issue, at most 50; soft delete |
+| `store/issue_blocks.go` | Blocked-by links: same team only, no loops, at most 20 blockers |
 | `store/survey_answers.go` | Survey answers and results: one answer per person, no user id kept on anonymous answers, anonymous results hidden while open or with fewer than 3 answers |
 | `refs.go` | `wb_refs` (post, issue and doc sources → issues), `ParseIssueKeys`, backlinks |
 | `inbox.go` | `wb_inbox` (mention, reply, issue, doc, event, card and survey items; `AddCardItems` adds card items, `AddSurveyItems` adds one survey's items unless it was deleted, `ListInbox` joins the current survey title, `ListInbox` joins the current card title; `AddEventItems` keeps the activity kind in `snippet`, `ListInbox` joins the event title and start) |
@@ -105,6 +112,7 @@ Store (`workbench/server/store`):
 | `migrations/000015_doc_control.up.sql` | `wb_doc_releases` (one in review and one effective per doc), `wb_doc_signoffs` (approver and reader rows) |
 | `migrations/000016_cards.up.sql` | `wb_card_types`, `wb_cards`, and the `card` kind and `card_id` column on `wb_inbox` |
 | `migrations/000017_surveys.up.sql` | `wb_surveys`, `wb_survey_voters`, `wb_survey_answers`, and the `survey` kind and `survey_id` column on `wb_inbox` |
+| `migrations/000018_issue_talk.up.sql` | `wb_issues.due_date`, `wb_issue_comments`, `wb_issue_files`, `wb_issue_blocks`, the `comment` activity kind and `comment_id` on `wb_inbox` |
 | `departments.go` | Department tree store: unique names, parent cycle and depth guard, head user; delete clears `wb_vacancies.department_id` |
 | `hr_profiles.go` | HR fields per user and team (not identity); full-replace put |
 | `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people and clears `wb_leads.customer_id`, person delete removes its `wb_applications` |
@@ -192,6 +200,10 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/survey_form.tsx` | New survey: title, questions and options, named or anonymous, publish |
 | `components/survey_answer.tsx`, `survey_results.tsx` | Answer a survey; results per option (count, percentage, bar) and texts |
 | `components/survey_share.tsx` | Share dialog, after publishing and from Share: posts the title (as a code span) and link to one of the user's public or private channels of the team, or Skip |
+| `issue_events.ts` | `issue_detail_changed` handler, listener list and the `useIssueDetail` load hook for the issue panel sections; reloads after a reconnect |
+| `components/issue_comments.tsx`, `issue_files.tsx`, `issue_blocks.tsx` | Issue panel sections: comments, attached files, blocked-by and blocking links |
+| `components/assignee_picker.tsx` | A select of the team's people for the issue assignee (renders nothing until they load) |
+| `due_date.ts` | Due dates (calendar days without a time zone): `isOverdue` in the viewer's zone, `formatDueDate` |
 | `components/planner_main.tsx` | Planner product: assigned-issue backlog, one-day time grid, drop or "Schedule" an issue as a 30-minute private block |
 | `components/time_grid.tsx`, `month_grid.tsx`, `event_dialog.tsx` | Day/week time grid (pointer create, move, resize), month grid, event dialog |
 

@@ -139,7 +139,7 @@ func TestSurveyEdgeMigration(t *testing.T) {
 	_, err = s.db.Exec(ins, model.NewId(), "survey", 0)
 	feCheckCode(t, err, "23514")
 	var before, after string
-	dump := `SELECT string_agg((to_jsonb(n) - 'survey_id')::text, E'\n' ORDER BY id) FROM wb_inbox n`
+	dump := `SELECT string_agg((to_jsonb(n) - 'survey_id' - 'comment_id')::text, E'\n' ORDER BY id) FROM wb_inbox n`
 	require.NoError(t, s.db.QueryRow(dump).Scan(&before))
 
 	require.NoError(t, s.Migrate(ctx))
