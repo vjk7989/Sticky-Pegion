@@ -29,6 +29,8 @@ type Issue struct {
 	ParentID    string   `json:"parent_id"`
 	MilestoneID string   `json:"milestone_id"`
 	ComponentID string   `json:"component_id"`
+	DueDate     string   `json:"due_date"` // "YYYY-MM-DD", or empty
+	SprintID    string   `json:"sprint_id"`
 	LabelIDs    []string `json:"label_ids"`
 	SortOrder   float64  `json:"sort_order"`
 	CreatedBy   string   `json:"created_by"`
@@ -59,13 +61,15 @@ type IssuePatch struct {
 	SortOrder   *float64
 	MilestoneID *string
 	ComponentID *string
+	DueDate     *string
+	SprintID    *string
 	LabelIDs    *[]string
 }
 
 const (
 	defaultPerPage = 60
 	maxPerPage     = 200
-	issueCols      = `i.id, i.project_id, i.number, i.title, i.description, i.status_id, i.priority, i.assignee_id, i.parent_id, i.sort_order, i.created_by, i.create_at, i.update_at, i.delete_at, i.milestone_id, i.component_id, COALESCE((SELECT array_agg(label_id ORDER BY label_id) FROM wb_issue_labels WHERE issue_id = i.id), '{}')`
+	issueCols      = `i.id, i.project_id, i.number, i.title, i.description, i.status_id, i.priority, i.assignee_id, i.parent_id, i.sort_order, i.created_by, i.create_at, i.update_at, i.delete_at, i.milestone_id, i.component_id, i.sprint_id, COALESCE(to_char(i.due_date, 'YYYY-MM-DD'), ''), COALESCE((SELECT array_agg(label_id ORDER BY label_id) FROM wb_issue_labels WHERE issue_id = i.id), '{}')`
 	issueInsCols   = `id, project_id, number, title, description, status_id, priority, assignee_id, parent_id, sort_order, created_by, create_at, update_at, delete_at, milestone_id, component_id`
 	maxIssueLabels = 20
 )
@@ -78,7 +82,7 @@ type querier interface {
 
 func scanIssue(sc interface{ Scan(...any) error }) (*Issue, error) {
 	var i Issue
-	err := sc.Scan(&i.ID, &i.ProjectID, &i.Number, &i.Title, &i.Description, &i.StatusID, &i.Priority, &i.AssigneeID, &i.ParentID, &i.SortOrder, &i.CreatedBy, &i.CreateAt, &i.UpdateAt, &i.DeleteAt, &i.MilestoneID, &i.ComponentID, pq.Array(&i.LabelIDs))
+	err := sc.Scan(&i.ID, &i.ProjectID, &i.Number, &i.Title, &i.Description, &i.StatusID, &i.Priority, &i.AssigneeID, &i.ParentID, &i.SortOrder, &i.CreatedBy, &i.CreateAt, &i.UpdateAt, &i.DeleteAt, &i.MilestoneID, &i.ComponentID, &i.SprintID, &i.DueDate, pq.Array(&i.LabelIDs))
 	if i.LabelIDs == nil {
 		i.LabelIDs = []string{}
 	}
@@ -94,6 +98,21 @@ func validTitle(t string) (string, error) {
 		return "", err
 	}
 	return t, nil
+}
+
+// validDueDate accepts "" (no date) or a day in the years 2000-2099.
+func validDueDate(v string) error {
+	if v == "" {
+		return nil
+	}
+	d, err := parseISODate("due_date", v)
+	if err != nil {
+		return err
+	}
+	if d.Year() < 2000 || d.Year() > 2099 {
+		return invalid("due_date", "must be in the years 2000-2099")
+	}
+	return nil
 }
 
 func validPriority(p int) error {
@@ -189,6 +208,7 @@ func (s *Store) CreateIssue(ctx context.Context, i *Issue) (err error) {
 	i.CreateAt = model.GetMillis()
 	i.UpdateAt = i.CreateAt
 	i.DeleteAt = 0
+	i.SprintID = "" // only a patch puts an issue in a sprint
 
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
@@ -326,6 +346,18 @@ func (s *Store) PatchIssue(ctx context.Context, id string, p IssuePatch) (_ *Iss
 	}
 	defer func() { _ = tx.Rollback() }()
 
+	i, err := patchIssueTx(ctx, tx, id, p)
+	if err != nil {
+		return nil, err
+	}
+	if err = tx.Commit(); err != nil {
+		return nil, err
+	}
+	return i, nil
+}
+
+// patchIssueTx locks the live issue id and applies p in tx without committing.
+func patchIssueTx(ctx context.Context, tx *sql.Tx, id string, p IssuePatch) (*Issue, error) {
 	i, err := scanIssue(tx.QueryRowContext(ctx, `SELECT `+issueCols+` FROM wb_issues i WHERE i.id = $1 AND i.delete_at = 0 FOR UPDATE OF i`, id))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
@@ -404,6 +436,21 @@ func (s *Store) PatchIssue(ctx context.Context, id string, p IssuePatch) (_ *Iss
 	if p.ComponentID != nil && *p.ComponentID != i.ComponentID {
 		i.ComponentID, metaChanged = *p.ComponentID, true
 	}
+	dueChanged := false
+	if p.DueDate != nil && *p.DueDate != i.DueDate {
+		if err = validDueDate(*p.DueDate); err != nil {
+			return nil, err
+		}
+		i.DueDate, dueChanged = *p.DueDate, true
+	}
+	sprintChanged := false
+	if p.SprintID != nil && *p.SprintID != i.SprintID {
+		// Before the meta rows. FOR SHARE keeps the sprint open until commit.
+		if err = checkSprint(ctx, tx, i.ProjectID, *p.SprintID); err != nil {
+			return nil, err
+		}
+		i.SprintID, sprintChanged = *p.SprintID, true
+	}
 	labels := i.LabelIDs
 	labelsChanged := false
 	if p.LabelIDs != nil {
@@ -418,13 +465,13 @@ func (s *Store) PatchIssue(ctx context.Context, id string, p IssuePatch) (_ *Iss
 		}
 	}
 	core := p
-	core.MilestoneID, core.ComponentID, core.LabelIDs = nil, nil, nil
-	if core == (IssuePatch{}) && !metaChanged && !labelsChanged {
+	core.MilestoneID, core.ComponentID, core.DueDate, core.SprintID, core.LabelIDs = nil, nil, nil, nil, nil
+	if core == (IssuePatch{}) && !metaChanged && !dueChanged && !sprintChanged && !labelsChanged {
 		return i, nil // only meta fields, all unchanged: nothing written
 	}
 	i.UpdateAt = model.GetMillis()
-	_, err = tx.ExecContext(ctx, `UPDATE wb_issues SET title=$2, description=$3, status_id=$4, priority=$5, assignee_id=$6, parent_id=$7, sort_order=$8, update_at=$9, milestone_id=$10, component_id=$11 WHERE id=$1`,
-		i.ID, i.Title, i.Description, i.StatusID, i.Priority, i.AssigneeID, i.ParentID, i.SortOrder, i.UpdateAt, i.MilestoneID, i.ComponentID)
+	_, err = tx.ExecContext(ctx, `UPDATE wb_issues SET title=$2, description=$3, status_id=$4, priority=$5, assignee_id=$6, parent_id=$7, sort_order=$8, update_at=$9, milestone_id=$10, component_id=$11, due_date=NULLIF($12, '')::date, sprint_id=$13 WHERE id=$1`,
+		i.ID, i.Title, i.Description, i.StatusID, i.Priority, i.AssigneeID, i.ParentID, i.SortOrder, i.UpdateAt, i.MilestoneID, i.ComponentID, i.DueDate, i.SprintID)
 	if err != nil {
 		return nil, err
 	}
@@ -436,9 +483,6 @@ func (s *Store) PatchIssue(ctx context.Context, id string, p IssuePatch) (_ *Iss
 			return nil, metaFK(err)
 		}
 		i.LabelIDs = labels
-	}
-	if err = tx.Commit(); err != nil {
-		return nil, err
 	}
 	return i, nil
 }
@@ -457,6 +501,23 @@ func (s *Store) DeleteIssue(ctx context.Context, id string) error {
 		return ErrNotFound
 	}
 	return nil
+}
+
+// checkSprint verifies, taking a FOR SHARE lock, that an issue may move into a
+// sprint: it belongs to the project and is open. An empty id leaves sprints.
+func checkSprint(ctx context.Context, tx *sql.Tx, projectID, sprintID string) error {
+	if sprintID == "" {
+		return nil
+	}
+	if !model.IsValidId(sprintID) {
+		return invalid("sprint", "must be empty or a valid id")
+	}
+	var one int
+	err := tx.QueryRowContext(ctx, `SELECT 1 FROM wb_sprints WHERE id = $1 AND project_id = $2 AND closed_at = 0 FOR SHARE`, sprintID, projectID).Scan(&one)
+	if errors.Is(err, sql.ErrNoRows) {
+		return invalid("sprint", "not an open sprint of this project")
+	}
+	return err
 }
 
 // normLabelIDs validates ids and returns them deduped and sorted.

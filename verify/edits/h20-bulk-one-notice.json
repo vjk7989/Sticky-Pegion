@@ -1,0 +1,6 @@
+[
+  {"file":"workbench/server/api_issue_bulk.go","find":"\t\t\tif count[id] == 0 {\n\t\t\t\trecipients[n] = append(recipients[n], id)\n\t\t\t}\n","replace":"\t\t\trecipients[n] = append(recipients[n], id)\n","why":"a person gets one notice per issue"},
+  {"file":"workbench/server/api_issue_bulk.go","find":"map[string]bool{\"\": true, actor: true}","replace":"map[string]bool{\"\": true}","why":"whoever made the edit is told"},
+  {"file":"workbench/server/api_issue_bulk.go","find":"fmt.Sprintf(\"and %d more issues\", n-1)","replace":"fmt.Sprintf(\"and %d more issues\", n)","why":"the count is one too many"},
+  {"file":"workbench/server/api_issue_bulk.go","find":"p.recordBulkActivity(r, changed, proj.TeamID)","replace":"for _, c := range changed {\n\t\tp.recordBulkActivity(r, []*store.BulkIssueChange{c}, proj.TeamID)\n\t}","why":"each issue is announced on its own"}
+]

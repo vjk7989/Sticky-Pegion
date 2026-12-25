@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_sprint_closed_refused.check.mjs
+# defect: workbench/server/store/issues.go:516 edit: an issue is put in a closed sprint
+# exit: 1
+# digest: 34b29d1d9c7f88cf
+FAIL  h20-sprint-closed-refused. a planted defect made the check fail at workbench/server/store/issues.go:516: edit: an issue is put in a closed sprint (exit 1)
+FAIL H20 sprint closed refused
+  - checkSprint: takes a closed sprint or one of another project, or does not hold it open

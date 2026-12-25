@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h20_issue_file_id_hidden.check.mjs
+# defect: workbench/server/store/issue_files.go:31 edit: the stored file id is in the JSON
+# exit: 1
+# digest: aca21806147fdcbe
+FAIL  h20-issue-file-id-hidden. a planted defect made the check fail at workbench/server/store/issue_files.go:31: edit: the stored file id is in the JSON (exit 1)
+FAIL H20 issue file id hidden
+  - IssueFile: FileInfoID is sent in JSON
+  - a struct sends file_info_id

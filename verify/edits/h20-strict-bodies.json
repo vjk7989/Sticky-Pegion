@@ -1,0 +1,6 @@
+[
+  {"file":"workbench/server/api_issue_bulk.go","find":"if !decodeBody(w, r, &body, true) {","replace":"if !decodeBody(w, r, &body, false) {","why":"bulk ignores unknown fields"},
+  {"file":"workbench/server/api_issue_blocks.go","find":"\tif !decodeBody(w, r, &body, true) {\n\t\treturn\n\t}\n","replace":"\tif json.NewDecoder(r.Body).Decode(&body) != nil {\n\t\treturn\n\t}\n","why":"a link body has no size cap"},
+  {"file":"workbench/server/api_sprints.go","find":"\tif body == nil {\n\t\twriteError(w, http.StatusBadRequest, \"invalid JSON body\")\n\t\treturn\n\t}\n","replace":"","why":"a JSON null crashes the length change"},
+  {"file":"workbench/server/api_drive_files.go","find":"io.ReadAll(http.MaxBytesReader(w, r.Body, limit))","replace":"io.ReadAll(r.Body)","why":"an uploaded file has no size limit"}
+]

@@ -1,0 +1,11 @@
+ALTER TABLE wb_issues ADD COLUMN due_date DATE CHECK (due_date BETWEEN '2000-01-01' AND '2099-12-31');
+CREATE TABLE wb_issue_comments (id VARCHAR(26) PRIMARY KEY, issue_id VARCHAR(26) NOT NULL REFERENCES wb_issues(id) ON DELETE CASCADE, user_id VARCHAR(26) NOT NULL, message TEXT NOT NULL CHECK (char_length(message) BETWEEN 1 AND 4000), create_at BIGINT NOT NULL, update_at BIGINT NOT NULL, delete_at BIGINT NOT NULL DEFAULT 0);
+CREATE INDEX idx_wb_issue_comments_issue ON wb_issue_comments (issue_id, create_at) WHERE delete_at = 0;
+CREATE TABLE wb_issue_files (id VARCHAR(26) PRIMARY KEY, issue_id VARCHAR(26) NOT NULL REFERENCES wb_issues(id) ON DELETE CASCADE, name VARCHAR(255) NOT NULL, file_info_id VARCHAR(26) NOT NULL, mime_type VARCHAR(256) NOT NULL DEFAULT '', size BIGINT NOT NULL, created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, delete_at BIGINT NOT NULL DEFAULT 0);
+CREATE INDEX idx_wb_issue_files_issue ON wb_issue_files (issue_id, create_at) WHERE delete_at = 0;
+CREATE TABLE wb_issue_blocks (issue_id VARCHAR(26) NOT NULL REFERENCES wb_issues(id) ON DELETE CASCADE, blocked_by_id VARCHAR(26) NOT NULL REFERENCES wb_issues(id) ON DELETE CASCADE, created_by VARCHAR(26) NOT NULL, create_at BIGINT NOT NULL, PRIMARY KEY (issue_id, blocked_by_id), CHECK (issue_id <> blocked_by_id));
+CREATE INDEX idx_wb_issue_blocks_blocker ON wb_issue_blocks (blocked_by_id);
+ALTER TABLE wb_activity DROP CONSTRAINT wb_activity_kind_check;
+ALTER TABLE wb_activity ADD CONSTRAINT wb_activity_kind_check CHECK (kind IN ('created','updated','deleted','comment'));
+ALTER TABLE wb_inbox ADD COLUMN comment_id VARCHAR(26) NOT NULL DEFAULT '';
+CREATE UNIQUE INDEX wb_inbox_comment_user ON wb_inbox (comment_id, user_id) WHERE comment_id <> '';

@@ -80,25 +80,63 @@ func optionalID(field, v string) error {
 // AddActivity records act and, in the same transaction, one "issue" inbox item
 // per distinct recipient other than the actor. It fills act.ID and CreateAt.
 func (s *Store) AddActivity(ctx context.Context, act *Activity, recipients []string) ([]*InboxItem, error) {
+	return s.AddActivities(ctx, []*Activity{act}, [][]string{recipients}, nil)
+}
+
+// AddActivities is AddActivity for several rows in one transaction.
+// recipients[n] belong to acts[n]; snippets holds an item's text by user id.
+func (s *Store) AddActivities(ctx context.Context, acts []*Activity, recipients [][]string, snippets map[string]string) ([]*InboxItem, error) {
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = tx.Rollback() }()
+	now := model.GetMillis()
+	ids := make([]string, len(acts))
+	items := []*InboxItem{}
+	for n, act := range acts {
+		added, err := addActivityTx(ctx, tx, act, recipients[n], snippets, now)
+		if err != nil {
+			return nil, err
+		}
+		ids[n] = added.id
+		items = append(items, added.items...)
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+	for n, act := range acts {
+		act.ID, act.CreateAt = ids[n], now
+	}
+	return items, nil
+}
+
+type addedActivity struct {
+	id    string
+	items []*InboxItem
+}
+
+func addActivityTx(ctx context.Context, tx *sql.Tx, act *Activity, recipients []string, snippets map[string]string, now int64) (addedActivity, error) {
+	none := addedActivity{}
 	switch {
 	case !model.IsValidId(act.IssueID):
-		return nil, invalid("issue_id", "must be a valid id")
+		return none, invalid("issue_id", "must be a valid id")
 	case !model.IsValidId(act.TeamID):
-		return nil, invalid("team_id", "must be a valid id")
+		return none, invalid("team_id", "must be a valid id")
 	case !model.IsValidId(act.ActorID):
-		return nil, invalid("actor_id", "must be a valid id")
+		return none, invalid("actor_id", "must be a valid id")
 	case act.Kind != "created" && act.Kind != "updated" && act.Kind != "deleted":
-		return nil, invalid("kind", "must be created, updated or deleted")
+		return none, invalid("kind", "must be created, updated or deleted")
 	}
 	changes, err := validChanges(act.Changes)
 	if err != nil {
-		return nil, err
+		return none, err
 	}
 	seen := map[string]bool{act.ActorID: true}
 	var rcpt []string
 	for _, r := range recipients {
 		if !model.IsValidId(r) {
-			return nil, invalid("recipient", "must be a valid id")
+			return none, invalid("recipient", "must be a valid id")
 		}
 		if !seen[r] {
 			seen[r] = true
@@ -106,38 +144,31 @@ func (s *Store) AddActivity(ctx context.Context, act *Activity, recipients []str
 		}
 	}
 
-	tx, err := s.db.BeginTx(ctx, nil)
-	if err != nil {
-		return nil, err
-	}
-	defer func() { _ = tx.Rollback() }()
-	id, now := model.NewId(), model.GetMillis()
+	id := model.NewId()
 	if _, err := tx.ExecContext(ctx, `INSERT INTO wb_activity (id, issue_id, team_id, actor_id, kind, changes, create_at)
 		VALUES ($1, $2, $3, $4, $5, $6, $7)`, id, act.IssueID, act.TeamID, act.ActorID, act.Kind, string(changes), now); err != nil {
-		return nil, err
+		return none, err
 	}
 	items := make([]*InboxItem, 0, len(rcpt))
 	ids := make([]string, 0, len(rcpt))
 	users := make([]string, 0, len(rcpt))
+	texts := make([]string, 0, len(rcpt))
 	for _, r := range rcpt {
 		it := &InboxItem{ID: model.NewId(), UserID: r, Kind: "issue", TeamID: act.TeamID, ActivityID: id,
-			ActorID: act.ActorID, CreateAt: now, Changes: changes, ActivityKind: act.Kind}
+			ActorID: act.ActorID, CreateAt: now, Changes: changes, ActivityKind: act.Kind, Snippet: snippets[r]}
 		items = append(items, it)
 		ids = append(ids, it.ID)
 		users = append(users, r)
+		texts = append(texts, it.Snippet)
 	}
 	if len(items) > 0 {
-		if _, err := tx.ExecContext(ctx, `INSERT INTO wb_inbox (id, user_id, kind, team_id, activity_id, actor_id, create_at)
-			SELECT r.id, r.user_id, 'issue', $3::text, $4::text, $5::text, $6::bigint FROM unnest($1::text[], $2::text[]) AS r(id, user_id)`,
-			pq.Array(ids), pq.Array(users), act.TeamID, id, act.ActorID, now); err != nil {
-			return nil, err
+		if _, err := tx.ExecContext(ctx, `INSERT INTO wb_inbox (id, user_id, kind, team_id, activity_id, actor_id, snippet, create_at)
+			SELECT r.id, r.user_id, 'issue', $3::text, $4::text, $5::text, r.snippet, $6::bigint FROM unnest($1::text[], $2::text[], $7::text[]) AS r(id, user_id, snippet)`,
+			pq.Array(ids), pq.Array(users), act.TeamID, id, act.ActorID, now, pq.Array(texts)); err != nil {
+			return none, err
 		}
 	}
-	if err := tx.Commit(); err != nil {
-		return nil, err
-	}
-	act.ID, act.CreateAt = id, now
-	return items, nil
+	return addedActivity{id: id, items: items}, nil
 }
 
 // UpsertPostItems inserts mention and reply items. When the user already has an

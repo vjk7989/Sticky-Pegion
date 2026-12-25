@@ -1,0 +1,6 @@
+[
+  {"file":"workbench/server/store/issue_blocks.go","find":"\tif _, err = tx.ExecContext(ctx, `SELECT pg_advisory_xact_lock(hashtext('wb_issue_blocks:' || $1))`, team); err != nil {\n\t\treturn false, err\n\t}\n","replace":"","why":"two adds at once close a loop"},
+  {"file":"workbench/server/store/issue_blocks.go","find":"\t\t\tUNION\n","replace":"\t\t\tUNION ALL\n","why":"the walk never ends on an old loop"},
+  {"file":"workbench/server/store/issue_blocks.go","find":"JOIN wb_issue_blocks b ON b.issue_id = up.id\n","replace":"JOIN wb_issue_blocks b ON b.issue_id = up.id AND up.id = $2\n","why":"only loops of two are found"},
+  {"file":"workbench/server/store/issue_blocks.go","find":"\tcase loop:\n\t\treturn false, invalid(\"blocked_by\", \"would make a loop\")\n","replace":"","why":"a loop is accepted"}
+]

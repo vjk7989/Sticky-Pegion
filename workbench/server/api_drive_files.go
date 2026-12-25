@@ -37,6 +37,31 @@ func (b pluginBlobs) Get(id string) ([]byte, error) {
 	return data, nil
 }
 
+// readUpload reads a raw upload body of at most the server's maximum file size.
+// It writes the error and returns false when the body is too large, unreadable
+// or empty.
+func (p *Plugin) readUpload(w http.ResponseWriter, r *http.Request) ([]byte, bool) {
+	limit := int64(100 << 20)
+	if cfg := p.API.GetConfig(); cfg != nil && cfg.FileSettings.MaxFileSize != nil {
+		limit = *cfg.FileSettings.MaxFileSize
+	}
+	data, err := io.ReadAll(http.MaxBytesReader(w, r.Body, limit))
+	if err != nil {
+		var tooBig *http.MaxBytesError
+		if errors.As(err, &tooBig) {
+			writeError(w, http.StatusRequestEntityTooLarge, "file is too large")
+			return nil, false
+		}
+		writeError(w, http.StatusBadRequest, "could not read body")
+		return nil, false
+	}
+	if len(data) == 0 {
+		writeError(w, http.StatusBadRequest, "file is empty")
+		return nil, false
+	}
+	return data, true
+}
+
 // driveFileAccess validates the file id, loads the file, then checks team
 // membership. It writes the error and returns nil on failure.
 func (p *Plugin) driveFileAccess(w http.ResponseWriter, r *http.Request) *store.DriveFile {
@@ -91,22 +116,8 @@ func (p *Plugin) handleUploadDriveFile(w http.ResponseWriter, r *http.Request) {
 	if !p.liveTeamFolder(w, r, teamID, folderID) {
 		return
 	}
-	limit := int64(100 << 20)
-	if cfg := p.API.GetConfig(); cfg != nil && cfg.FileSettings.MaxFileSize != nil {
-		limit = *cfg.FileSettings.MaxFileSize
-	}
-	data, err := io.ReadAll(http.MaxBytesReader(w, r.Body, limit))
-	if err != nil {
-		var tooBig *http.MaxBytesError
-		if errors.As(err, &tooBig) {
-			writeError(w, http.StatusRequestEntityTooLarge, "file is too large")
-			return
-		}
-		writeError(w, http.StatusBadRequest, "could not read body")
-		return
-	}
-	if len(data) == 0 {
-		writeError(w, http.StatusBadRequest, "file is empty")
+	data, ok := p.readUpload(w, r)
+	if !ok {
 		return
 	}
 	infoID, mimeType, err := p.blobs.Put(data, name)

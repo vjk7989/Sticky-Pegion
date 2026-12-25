@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_sprint_admin_only.check.mjs
+# defect: workbench/server/api_sprints.go:33 edit: any member changes the sprints
+# exit: 1
+# digest: c8fe94d228e7f490
+FAIL  h20-sprint-admin-only. a planted defect made the check fail at workbench/server/api_sprints.go:33: edit: any member changes the sprints (exit 1)
+FAIL H20 sprint admin only
+  - sprintAdmin: does not require a team admin

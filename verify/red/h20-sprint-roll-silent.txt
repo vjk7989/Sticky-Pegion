@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_sprint_roll_silent.check.mjs
+# defect: workbench/server/sprint_tick.go:83 edit: every check is announced
+# exit: 1
+# digest: 922a9bafd652da78
+FAIL  h20-sprint-roll-silent. a planted defect made the check fail at workbench/server/sprint_tick.go:83: edit: every check is announced (exit 1)
+FAIL H20 sprint roll silent
+  - rollProjectSprints: announces a rollover that did not happen

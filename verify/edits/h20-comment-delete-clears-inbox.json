@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/store/issue_comments.go","find":"\tif _, err = tx.ExecContext(ctx, `DELETE FROM wb_inbox WHERE comment_id = $1 AND comment_id <> ''`, id); err != nil {\n\t\treturn nil, err\n\t}\n","replace":"","why":"the notices of a deleted comment stay"},
+  {"file":"workbench/server/store/issue_comments.go","find":"issueCommentFromSQL+` FOR SHARE OF c`","replace":"issueCommentFromSQL+` FOR KEY SHARE OF c`","why":"a notice is added while the comment is being deleted"},
+  {"file":"workbench/server/store/issue_comments.go","find":"tx.ExecContext(ctx, `UPDATE wb_inbox SET snippet","replace":"s.db.ExecContext(ctx, `UPDATE wb_inbox SET snippet","why":"the notice text changes outside the transaction"}
+]

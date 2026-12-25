@@ -1,0 +1,6 @@
+[
+  {"file":"workbench/server/store/tracker_views.go","find":"WHERE project_id = $1 AND (user_id = $2 OR shared) ORDER BY","replace":"WHERE project_id = $1 AND (user_id = $2 OR TRUE) ORDER BY","why":"everyone's private views are listed"},
+  {"file":"workbench/server/store/tracker_views.go","find":"WHERE id = $1 AND (user_id = $2 OR shared)`, id, userID","replace":"WHERE id = $1 AND $2 <> ''`, id, userID","why":"a private view answers 403, so its id is confirmed"},
+  {"file":"workbench/server/api_tracker_views.go","find":"if v.UserID != requestUser(r) && !p.isTeamAdmin(requestUser(r), proj.TeamID) {","replace":"if v.UserID != requestUser(r) && !v.Shared {","why":"any member deletes a shared view"},
+  {"file":"webapp/workbench/src/components/saved_views.tsx","find":"const [shared, setShared] = useState(false);","replace":"const [shared, setShared] = useState(true);","why":"a new view is shared unless unticked"}
+]

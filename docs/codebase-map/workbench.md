@@ -27,6 +27,14 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api.go` | Route table; `route()`, `withMeta`/`withDocs`/`withDocExtras` (503 when a store is nil) |
 | `api_projects.go` | Projects; `writeStoreError` (ErrInvalid 400, ErrNotFound 404, ErrConflict/ErrRetry 409, else 500), `teamAccess` |
 | `api_issues.go`, `api_meta.go`, `api_search.go` | Tracker issues, labels/milestones/components, issue search; `decodeBody`/`decodeBodyLimit` |
+| `api_issue_comments.go` | Issue comment routes (`GET/POST /issues/{id}/comments`, `PATCH/DELETE /issue_comments/{id}`): plain text; any team member reads and writes, the author edits, the author or a team admin deletes; `publishIssueDetail` sends `issue_detail_changed {issue_id}` to the team for comments, files and links |
+| `issue_comment_notify.go` | Comment inbox notices: a new comment tells mentioned people, the assignee and earlier commenters, an edit only newly mentioned people; skips bots, deactivated users and non-members (the store skips the writer); failures are logged only |
+| `api_issue_files.go` | Issue file routes (`GET/POST /issues/{id}/files`, `GET /issue_files/{id}/download`, `DELETE /issue_files/{id}`): raw upload body read by `readUpload` (shared with Drive), attachment-only download, delete by uploader or team admin |
+| `api_issue_blocks.go` | Blocked-by routes (`GET/POST /issues/{id}/blocks`, `DELETE /issues/{id}/blocks/{blocked_by_id}`): any team member; a change sends `issue_detail_changed` for both issues |
+| `api_tracker_views.go` | Issue template routes (`GET/POST /projects/{id}/issue-templates`, `PATCH/DELETE /issue_templates/{id}`: any team member) and saved view routes (`GET/POST /projects/{id}/views`, `DELETE /tracker_views/{id}`: the owner, or a team admin for a shared view; another person's private view is 404) |
+| `api_issue_bulk.go` | `POST /projects/{id}/issues/bulk`: one patch for up to 100 issues, all or nothing; one `issue_updated` and one activity row per changed issue, one inbox notice per person ("and N more issues"), GitHub pushes for status changes only |
+| `api_sprints.go` | Sprint routes, team admin only: `POST /projects/{id}/sprints` (turn on), `PATCH` (length), `DELETE` (turn off); each sends `sprints_changed {project_id}`. `GET /projects/{id}` carries `sprints {settings, items}`; issue patch and bulk take `sprint_id` |
+| `sprint_tick.go` | Rolls over ended sprints at activation and then every minute, `sprints_changed` when something moved; `OnDeactivate` stops it and waits |
 | `api_docs.go`, `api_doc_extras.go` | Documents: teamspaces and docs (1 MiB bodies, `base_version`), comments, stars, versions, backlinks, search |
 | `api_inbox.go` | Inbox list and mark-read; `teamScopedKinds` (issue, doc, event, card, survey use the team check, the rest the channel check) |
 | `api_calendar.go` | Calendars and events (ADR-035..039): `calendarStore` interface (503 via `withCalendar`), edit rights (team calendar: any member; personal: owner only), private-event visibility, `eventAudience` + `publishEventUpdate` (team event to the team, private to owner/creator/participants one by one; removed users get `calendar_event_deleted`), `issue_id` must be a same-team issue |
@@ -64,7 +72,7 @@ Request path: `api.go` router → `route()` (per-route methods, 405 before auth)
 | `api_surveys.go` | Survey routes (`GET/POST /teams/{id}/surveys`, `GET/DELETE /surveys/{id}`, `POST /surveys/{id}/answers`, `POST /surveys/{id}/close`, `GET /surveys/{id}/results`): any team member lists, reads, creates and answers; results are for the author alone; close and delete for the author or a team admin; strict bodies (256 KB) |
 | `survey_notify.go` | `notifySurveyAsync`: after a survey is published, adds an inbox notice for every team member but the author, one member page at a time, on its own context; stops writing once the survey is deleted; failures are only logged |
 | `github_webhook.go` | `POST /webhooks/github/{project_id}` on the root router, checked by HMAC `X-Hub-Signature-256`; applies `issues` events (opened, edited, closed, reopened create or update an issue; deleted, transferred only unlink) |
-| `github_sync.go` | `ghPushAsync` (goroutine with recover, no retry) mirrors a created or edited issue (title, description, open or closed) to GitHub and links it on first touch; a failure sets the repo `last_error` |
+| `github_sync.go` | `ghPushAsync` (goroutine with recover, no retry) mirrors a created or edited issue (title, description, open or closed) to GitHub and links it on first touch; a failure sets the repo `last_error`; `ghPushManyAsync` pushes a bulk edit's issues one at a time, a second apart |
 | `agents_mcp.go` | Plugin MCP server for the Agents plugin (`mattermost-ai`): `agentsMCP.ServeHTTP` answers 403 unless `Mattermost-Plugin-ID` is exactly `mattermost-ai`, then takes the user from `X-Mattermost-UserID` (`mcpUserID`, empty user is a tool error); stateless streamable HTTP with JSON responses. Registers with Agents through `PluginHTTP` (`/bridge/v1/mcp/register`, `enabled:false`, default policy `auto_run_in_dm` for both tools), retries with backoff, honours the reregister header, unregisters on stop |
 | `ai_tools.go` | `registerAITools`: read-only MCP tools `search_issues` (cap 20) and `get_issue` (description cut to 4,000 runes); only the caller's teams (`requireTeamMember`), an issue in another team reads as not found; no store write |
 | `api.go` (`/mcp`) | Root route `/mcp` outside `/api/v1`, next to the webhook routes, served by `agentsMCP`; 503 when the workbench is not ready |
@@ -85,9 +93,16 @@ Store (`workbench/server/store`):
 | `store/card_types.go` | Card types: fields (seven kinds) and stages stored as JSONB, server-assigned ids, versioned full replace; a field is hidden rather than removed, and a used option, stage or type cannot be removed |
 | `store/cards.go` | Cards: values keyed by field id and checked by kind, hidden values kept but not returned, `StageEntry` for notices; lock order is type row, then card row; delete clears its inbox items |
 | `store/surveys.go` | Surveys: questions stored as JSONB with server-assigned ids, at most 100 per team; close and delete (delete also clears its inbox items) |
+| `store/issue_comments.go` | Issue comments (newest 200) and their inbox notices (`AddCommentNotices`); edit updates and delete removes the notices |
+| `store/issue_files.go` | Files attached to an issue, at most 50; soft delete |
+| `store/issue_blocks.go` | Blocked-by links: same team only, no loops, at most 20 blockers |
+| `store/issue_templates.go` | Issue templates, at most 50 per project; reads return only labels that still exist |
+| `store/tracker_views.go` | Saved views (filter text, layout, shared flag), at most 50 per person per project |
+| `store/issue_bulk.go` | `BulkPatchIssues`: up to 100 issues of one project in one transaction, rows locked in id order; returns each issue before and after |
+| `store/sprints.go` | Sprint settings and sprints: enable, change length, disable, rollover (moves unfinished issues to the next sprint), due projects; two sprints stay open while on |
 | `store/survey_answers.go` | Survey answers and results: one answer per person, no user id kept on anonymous answers, anonymous results hidden while open or with fewer than 3 answers |
 | `refs.go` | `wb_refs` (post, issue and doc sources → issues), `ParseIssueKeys`, backlinks |
-| `inbox.go` | `wb_inbox` (mention, reply, issue, doc, event, card and survey items; `AddCardItems` adds card items, `AddSurveyItems` adds one survey's items unless it was deleted, `ListInbox` joins the current survey title, `ListInbox` joins the current card title; `AddEventItems` keeps the activity kind in `snippet`, `ListInbox` joins the event title and start) |
+| `inbox.go` | `wb_inbox` (mention, reply, issue, doc, event, card and survey items; `AddCardItems` adds card items, `AddSurveyItems` adds one survey's items unless it was deleted, `ListInbox` joins the current survey title, `ListInbox` joins the current card title; `AddEventItems` keeps the activity kind in `snippet`, `ListInbox` joins the event title and start); `AddActivities` writes several activity rows and their items, with a snippet per user, in one transaction |
 | `rrule.go` | RRULE subset (`ParseRRule`, `SeriesEnd`, `Expand`, `ValidEventTZ`), wall-clock stepping in the event zone |
 | `calendars.go`, `events.go` | `wb_calendars` (team and personal), `wb_events` and participants; range listing expands series, earliest `limit` occurrences win |
 | `docs.go` | `wb_teamspaces`, `wb_docs`, `wb_doc_versions`, `wb_doc_links`; tree, versioning, snapshots; `DeleteDoc` refuses a subtree with a release in review or effective |
@@ -105,6 +120,9 @@ Store (`workbench/server/store`):
 | `migrations/000015_doc_control.up.sql` | `wb_doc_releases` (one in review and one effective per doc), `wb_doc_signoffs` (approver and reader rows) |
 | `migrations/000016_cards.up.sql` | `wb_card_types`, `wb_cards`, and the `card` kind and `card_id` column on `wb_inbox` |
 | `migrations/000017_surveys.up.sql` | `wb_surveys`, `wb_survey_voters`, `wb_survey_answers`, and the `survey` kind and `survey_id` column on `wb_inbox` |
+| `migrations/000018_issue_talk.up.sql` | `wb_issues.due_date`, `wb_issue_comments`, `wb_issue_files`, `wb_issue_blocks`, the `comment` activity kind and `comment_id` on `wb_inbox` |
+| `migrations/000019_tracker_views.up.sql` | `wb_issue_templates` and `wb_tracker_views` |
+| `migrations/000020_sprints.up.sql` | `wb_sprint_settings`, `wb_sprints` and `wb_issues.sprint_id` |
 | `departments.go` | Department tree store: unique names, parent cycle and depth guard, head user; delete clears `wb_vacancies.department_id` |
 | `hr_profiles.go` | HR fields per user and team (not identity); full-replace put |
 | `contacts.go` | External people and organizations: kind fixed at create, email lowercased, person-to-organization link locked in tx, org delete unlinks people and clears `wb_leads.customer_id`, person delete removes its `wb_applications` |
@@ -131,6 +149,7 @@ the websocket handlers, and reloads stores on reconnect.
 | `client.ts` | REST client (`request`, `query`, `pathSeg`) |
 | `types.ts` | Shared types |
 | `store.ts`, `filters.ts` | Tracker state and websocket handlers; URL-backed filters |
+| `sprints.ts` | Current, next and closed sprints, their names and dates; turns the `current` and `next` filter words into a sprint id. `startSprintRead` in `store.ts` guards the project's sprints against stale reads; `sprints_changed` rereads the project and its issues |
 | `docs_store.ts` | Documents state: teamspaces, doc metas, stars, comments; team-epoch guards, tombstones, recent docs |
 | `inbox_store.ts` | Inbox state |
 | `calendar_store.ts` | Calendar state: calendars, events and occurrences of the loaded range, hidden set (localStorage); team-epoch guards, tombstones, optimistic event patch, websocket handlers |
@@ -155,6 +174,7 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/inbox_main.tsx`, `backlinks.tsx` | Inbox and "Mentioned in" lists |
 | `components/telegram_dialog.tsx` | Inbox Telegram dialog: connect, status, disconnect (`client.ts` has the matching telegram calls) |
 | `components/github_dialog.tsx` | Tracker GitHub button and dialog (per project): admin connect form with repo and token, status link, error hints, disconnect (`client.ts` has the matching github calls) |
+| `components/sprint_dialog.tsx` | Tracker "Sprints" button and dialog (per project): sprint list; a team admin turns sprints on or off and changes the length |
 | `components/issue_time.tsx` | Issue panel Time section: estimate, reported, remaining, add/edit/delete entries; admin can log for others |
 | `components/time_report.tsx` | Tracker "Time" view: per-project time report by date range and user |
 | `components/qa_view.tsx` | Tracker "Tests" view (`tests` in `tracker_main.tsx`): Cases/Runs toggle |
@@ -192,6 +212,13 @@ the websocket handlers, and reloads stores on reconnect.
 | `components/survey_form.tsx` | New survey: title, questions and options, named or anonymous, publish |
 | `components/survey_answer.tsx`, `survey_results.tsx` | Answer a survey; results per option (count, percentage, bar) and texts |
 | `components/survey_share.tsx` | Share dialog, after publishing and from Share: posts the title (as a code span) and link to one of the user's public or private channels of the team, or Skip |
+| `issue_events.ts` | `issue_detail_changed` handler, listener list and the `useIssueDetail` load hook for the issue panel sections; reloads after a reconnect |
+| `components/issue_comments.tsx`, `issue_files.tsx`, `issue_blocks.tsx` | Issue panel sections: comments, attached files, blocked-by and blocking links |
+| `components/assignee_picker.tsx` | A select of the team's people for the issue assignee (renders nothing until they load) |
+| `due_date.ts` | Due dates (calendar days without a time zone): `isOverdue` in the viewer's zone, `formatDueDate` |
+| `components/templates_dialog.tsx`, `template_select.tsx` | "Templates" button and dialog; the template list of the "New issue" row |
+| `components/saved_views.tsx` | Save the current filters and layout under a name, apply or delete a saved view |
+| `components/bulk_bar.tsx` | Bulk edit bar for the selected issues ("Select all shown" takes at most 100) |
 | `components/planner_main.tsx` | Planner product: assigned-issue backlog, one-day time grid, drop or "Schedule" an issue as a 30-minute private block |
 | `components/time_grid.tsx`, `month_grid.tsx`, `event_dialog.tsx` | Day/week time grid (pointer create, move, resize), month grid, event dialog |
 

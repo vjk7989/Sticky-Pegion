@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/api_issue_comments.go","find":"\tp.notifyNewIssueComment(r, c, issue, proj.TeamID)\n","replace":"\tp.notifyNewIssueComment(r, c, issue, proj.TeamID)\n\tp.ghPushAsync(proj.ID, issue.ID)\n","why":"a comment pushes the issue to GitHub"},
+  {"file":"workbench/server/github_webhook.go","find":"if r.Header.Get(\"X-GitHub-Event\") == \"issues\" {","replace":"if ev := r.Header.Get(\"X-GitHub-Event\"); ev == \"issues\" || ev == \"issue_comment\" {","why":"the webhook takes GitHub comments"},
+  {"file":"workbench/server/store/issue_comments.go","find":"\treturn c, prev, true, nil\n","replace":"\t_, _ = s.db.ExecContext(ctx, `UPDATE wb_issues SET update_at = $2 WHERE id = $1`, c.IssueID, c.UpdateAt)\n\treturn c, prev, true, nil\n","why":"a comment edit changes the issue row"}
+]

@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h20_issue_file_attachment_only.check.mjs
+# defect: workbench/server/api_issue_files.go:123 edit: the stored type is sent, so HTML runs
+# exit: 1
+# digest: bb4b90b52ac1ed6a
+FAIL  h20-issue-file-attachment-only. a planted defect made the check fail at workbench/server/api_issue_files.go:123: edit: the stored type is sent, so HTML runs (exit 1)
+FAIL H20 issue file attachment only
+  - download: not a safe attachment
+  - download: the headers can be something else

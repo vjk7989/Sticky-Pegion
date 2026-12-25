@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/store/issue_files.go","find":"FileInfoID string `json:\"-\"`","replace":"FileInfoID string `json:\"file_info_id\"`","why":"the stored file id is in the JSON"},
+  {"file":"workbench/server/api_issue_files.go","find":"writeJSON(w, http.StatusCreated, f)","replace":"writeJSON(w, http.StatusCreated, map[string]any{\"file\": f, \"blob\": infoID})","why":"the upload answer carries the stored file id"},
+  {"file":"workbench/server/api_issue_files.go","find":"p.API.LogError(\"workbench: issue file download failed\", \"file_id\", f.ID, \"error\", err.Error())\n\t\twriteError(w, http.StatusInternalServerError, \"internal error\")","replace":"writeError(w, http.StatusInternalServerError, \"no bytes for \"+f.FileInfoID)","why":"the error text carries the stored file id"}
+]

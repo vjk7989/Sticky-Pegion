@@ -3,12 +3,12 @@
 
 import React, {useEffect, useRef, useState} from 'react';
 
-import {NewIssueInput, PRIORITIES} from './issue_list';
+import {DueDate, NewIssueInput, PRIORITIES} from './issue_list';
 
 import {getProject, listIssues, patchIssue} from '../client';
 import {applyFilters} from '../filters';
 import type {Filters} from '../filters';
-import {dispatch, useTrackerState} from '../store';
+import {dispatch, startSprintRead, useTrackerState} from '../store';
 import {sp} from '../style_tokens';
 import type {Issue, Project, ProjectDetail, Status} from '../types';
 
@@ -67,12 +67,13 @@ const IssueBoard = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
         setLoaded(false);
         setTruncated(false);
         let cancelled = false;
+        const sprintsOf = startSprintRead(project.id);
         Promise.all([getProject(project.id), listIssues(project.id, {page: 0, per_page: PAGE_SIZE})]).then(([detail, issues]) => {
             if (cancelled) {
                 return;
             }
             setStatuses([...detail.statuses].sort((a, b) => a.sort_order - b.sort_order));
-            onDetailRef.current?.(detail);
+            onDetailRef.current?.({...detail, sprints: sprintsOf(detail.sprints)});
             setLoaded(true);
             setTruncated(issues.length === PAGE_SIZE);
             dispatch({type: 'issuesLoaded', issues, replace: {projectId: project.id}});
@@ -222,6 +223,12 @@ const IssueBoard = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                                         >
                                             {prio.glyph}
                                         </span>
+                                        {issue.due_date && (
+                                            <DueDate
+                                                issue={issue}
+                                                status={statuses.find((s) => s.id === issue.status_id)}
+                                            />
+                                        )}
                                         {issue.assignee_id && (
                                             <span
                                                 title={issue.assignee_id}

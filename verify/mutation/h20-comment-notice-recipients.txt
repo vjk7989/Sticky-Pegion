@@ -1,0 +1,19 @@
+$ node verify/h20_comment_notice_recipients.check.mjs
+mutate h20-comment-notice-recipients
+files workbench/server/issue_comment_notify.go, workbench/server/store/issue_comments.go, workbench/server/api_issue_comments.go
+planted 4 edits from the list you wrote.
+killed    4. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     4 of 4 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/issue_comment_notify.go:48  edit: bots are told. exit 1
+  killed    workbench/server/issue_comment_notify.go:48  edit: someone outside the team is told. exit 1
+  killed    workbench/server/store/issue_comments.go:217  edit: the writer is told about their own comment. exit 1
+  killed    workbench/server/api_issue_comments.go:120  edit: an edit tells people already mentioned. exit 1

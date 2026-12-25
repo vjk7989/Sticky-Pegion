@@ -219,7 +219,7 @@ describe('subscribe / resetState', () => {
         const off = subscribe(fn);
         resetState();
         expect(getState()).toBe(initialState);
-        expect(getState()).toEqual({projects: [], issues: [], deletedIssueIds: [], deletedAt: {}, labels: {}, milestones: {}, components: {}});
+        expect(getState()).toEqual({projects: [], issues: [], deletedIssueIds: [], deletedAt: {}, labels: {}, milestones: {}, components: {}, sprints: {}});
         expect(fn).toHaveBeenCalledTimes(1);
         off();
     });
@@ -227,7 +227,7 @@ describe('subscribe / resetState', () => {
     test('initialState is not mutated by dispatches', () => {
         dispatch({type: 'issueUpserted', issue: issue('a', 1)});
         dispatch({type: 'projectCreated', project: proj('1', 'A')});
-        expect(initialState).toEqual({projects: [], issues: [], deletedIssueIds: [], deletedAt: {}, labels: {}, milestones: {}, components: {}});
+        expect(initialState).toEqual({projects: [], issues: [], deletedIssueIds: [], deletedAt: {}, labels: {}, milestones: {}, components: {}, sprints: {}});
     });
 
     test('many subscribe/unsubscribe cycles leave no listeners behind', () => {

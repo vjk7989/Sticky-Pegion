@@ -15,7 +15,7 @@ The automatic edits read JavaScript and TypeScript. --edits takes a list of edit
 every defect
   killed    workbench/server/api.go:22  edit: the GitHub webhook moves inside /api/v1, where GitHub does not call. exit 1
   killed    workbench/server/api.go:22  edit: the webhook is wrapped in route(), which needs a Mattermost user GitHub never sends. exit 1
-  killed    workbench/server/api.go:160  edit: the connect route skips route() and its requireUser check. exit 1
+  killed    workbench/server/api.go:240  edit: the connect route skips route() and its requireUser check. exit 1
   killed    workbench/server/api_github.go:186  edit: connect points GitHub at an /api/v1 path. exit 1
   killed    workbench/server/api.go:22  edit: the route variable is not project_id, so every delivery is a 404. exit 1
   killed    workbench/server/github_webhook.go:25  edit: the bare webhook answers any method. exit 1

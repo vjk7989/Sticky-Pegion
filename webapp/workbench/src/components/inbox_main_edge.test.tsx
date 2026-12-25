@@ -325,7 +325,7 @@ describe('rendering edge values', () => {
     });
 
     test('unknown changes keys are ignored', async () => {
-        await load([mk('c', {kind: 'issue', issue_key: 'K-1', issue_title: 'T', changes: {foo: 1, due_date: {from: 0, to: 1}}})]);
+        await load([mk('c', {kind: 'issue', issue_key: 'K-1', issue_title: 'T', changes: {foo: 1, bogus: {from: 0, to: 1}}})]);
         const text = screen.getByRole('link').textContent!;
         expect(text).not.toContain('(');
         expect(text).not.toContain('foo');

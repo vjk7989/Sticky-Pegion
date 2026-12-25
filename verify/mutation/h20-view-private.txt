@@ -1,0 +1,19 @@
+$ node verify/h20_view_private.check.mjs
+mutate h20-view-private
+files workbench/server/store/tracker_views.go, workbench/server/api_tracker_views.go, webapp/workbench/src/components/saved_views.tsx
+planted 4 edits from the list you wrote.
+killed    4. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     4 of 4 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/store/tracker_views.go:47  edit: everyone's private views are listed. exit 1
+  killed    workbench/server/store/tracker_views.go:73  edit: a private view answers 403, so its id is confirmed. exit 1
+  killed    workbench/server/api_tracker_views.go:183  edit: any member deletes a shared view. exit 1
+  killed    webapp/workbench/src/components/saved_views.tsx:41  edit: a new view is shared unless unticked. exit 1

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_bulk_atomic.check.mjs
+# defect: workbench/server/store/issue_bulk.go:160 edit: a missing issue is not refused
+# exit: 1
+# digest: 017ca4507b53a5de
+FAIL  h20-bulk-atomic. a planted defect made the check fail at workbench/server/store/issue_bulk.go:160: edit: a missing issue is not refused (exit 1)
+FAIL H20 bulk atomic
+  - BulkPatchIssues: the issues are not locked, found and changed as a whole

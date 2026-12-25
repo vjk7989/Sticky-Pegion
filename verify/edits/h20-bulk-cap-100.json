@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/store/issue_bulk.go","find":"const maxBulkIssues = 100","replace":"const maxBulkIssues = 1000","why":"the server takes 1000"},
+  {"file":"workbench/server/store/issue_bulk.go","find":"if len(unique) == 0 || len(unique) > maxBulkIssues {","replace":"if len(unique) == 0 {","why":"the server has no cap"},
+  {"file":"webapp/workbench/src/components/bulk_bar.tsx","find":"shownIds.slice(0, MAX_ISSUES)","replace":"shownIds","why":"\"Select all shown\" selects more than the server takes"}
+]

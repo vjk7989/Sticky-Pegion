@@ -6,7 +6,7 @@ import React from 'react';
 import {control} from './controls';
 
 import {sp} from '../style_tokens';
-import type {Component, Label, Milestone} from '../types';
+import type {Label} from '../types';
 
 const styles = {
     field: {display: 'flex', alignItems: 'center', gap: sp.space8},
@@ -23,12 +23,13 @@ const styles = {
 type SelectProps = {
     name: string;
     value: string;
-    items: Array<Milestone | Component>;
+    items: Array<{id: string; name: string}>; // milestones, components or sprints
     onChange: (id: string) => void;
+    noChange?: string; // adds a "No change" option with this value
 };
 
-// A select over a project's milestones or components, plus None. An id that is no longer in the list shows as Unavailable.
-export const MetaSelect = ({name, value, items, onChange}: SelectProps) => (
+// A select over a project's milestones, components or sprints, plus None. An id that is no longer in the list shows as Unavailable.
+export const MetaSelect = ({name, value, items, onChange, noChange}: SelectProps) => (
     <label style={styles.field}>
         <span style={styles.label}>{name}</span>
         <select
@@ -36,8 +37,9 @@ export const MetaSelect = ({name, value, items, onChange}: SelectProps) => (
             value={value}
             onChange={(e) => onChange(e.target.value)}
         >
+            {noChange !== undefined && <option value={noChange}>{'No change'}</option>}
             <option value=''>{'None'}</option>
-            {value !== '' && !items.some((i) => i.id === value) && <option value={value}>{'Unavailable'}</option>}
+            {value !== '' && value !== noChange && !items.some((i) => i.id === value) && <option value={value}>{'Unavailable'}</option>}
             {items.map((i) => (
                 <option
                     key={i.id}
@@ -54,17 +56,18 @@ type LabelsProps = {
     selected: string[];
     labels: Label[];
     onChange: (ids: string[]) => void; // the full, sorted set
+    name?: string;
 };
 
-export const LabelPicker = ({selected, labels, onChange}: LabelsProps) => {
+export const LabelPicker = ({selected, labels, onChange, name = 'Labels'}: LabelsProps) => {
     const toggle = (id: string, on: boolean) => onChange((on ? [...selected, id] : selected.filter((s) => s !== id)).sort());
     const unknown = selected.filter((id) => !labels.some((l) => l.id === id));
     return (
         <div style={styles.field}>
-            <span style={styles.label}>{'Labels'}</span>
+            <span style={styles.label}>{name}</span>
             <div
                 role='group'
-                aria-label='Labels'
+                aria-label={name}
                 style={styles.labels}
             >
                 {labels.length === 0 && (

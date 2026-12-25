@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Card, CardType, CardTypeInput, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocReaders, DocRelease, DocReleaseDetail, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, GithubStatus, HostChannel, HRProfile, HRProfileInput, InboxPage, Issue, IssueFilter, IssuePatch, IssueTime, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, ProjectTests, ProjectTime, Room, RoomInput, RoomMove, Survey, SurveyAnswers, SurveyInput, SurveyListItem, SurveyResults, Teamspace, TeamUser, TelegramStatus, TestCase, TestResult, TestRunDetail, TestRunSummary, TestStatus, TestSuite, TimeOff, TimeOffInput, TimeOffPatch, TimeReportView, Vacancy, VacancyInput} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Card, CardType, CardTypeInput, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocReaders, DocRelease, DocReleaseDetail, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, GithubStatus, HostChannel, HRProfile, HRProfileInput, InboxPage, Issue, IssueBlocks, IssueBulkPatch, IssueComment, IssueFile, IssueFilter, IssuePatch, IssueTemplate, IssueTime, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewIssueTemplate, NewProject, NewTrackerView, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, ProjectTests, ProjectTime, Room, RoomInput, RoomMove, Survey, SurveyAnswers, SurveyInput, SurveyListItem, SurveyResults, Teamspace, TeamUser, TelegramStatus, TestCase, TestResult, TestRunDetail, TestRunSummary, TestStatus, TestSuite, TimeOff, TimeOffInput, TimeOffPatch, TimeReportView, TrackerView, Vacancy, VacancyInput} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -139,6 +139,12 @@ export const patchComponent = (id: string, c: {name: string}) => request<Compone
 
 export const deleteComponent = (id: string) => request<void>('DELETE', () => `/components/${pathSeg(id)}`);
 
+export const turnOnSprints = (projectId: string, s: {length_weeks: number; first_day: string; timezone: string}) => request<void>('POST', () => `/projects/${pathSeg(projectId)}/sprints`, s);
+
+export const changeSprintLength = (projectId: string, s: {length_weeks: number}) => request<void>('PATCH', () => `/projects/${pathSeg(projectId)}/sprints`, s);
+
+export const turnOffSprints = (projectId: string) => request<void>('DELETE', () => `/projects/${pathSeg(projectId)}/sprints`);
+
 export const searchIssues = (teamId: string, q: string, page?: number, perPage?: number) => request<Issue[]>('GET', () => `/teams/${pathSeg(teamId)}/issues/search${query({q, page, per_page: perPage})}`);
 
 export const listTeamDocs = (teamId: string) => request<DocNav>('GET', () => `/teams/${pathSeg(teamId)}/docs`);
@@ -231,19 +237,67 @@ export const deleteDriveFile = (id: string) => request<void>('DELETE', () => `/d
 export const driveDownloadUrl = (id: string): string => `${baseUrl()}/drive/files/${pathSeg(id)}/download`;
 
 export async function uploadDriveFile(teamId: string, folderId: string, file: File): Promise<DriveFile> {
+    return upload<DriveFile>(`/teams/${pathSeg(teamId)}/drive/files${query({folder_id: folderId, name: file.name})}`, file);
+}
+
+// Raw-body POST of one file to a plugin route.
+async function upload<T>(path: string, file: File): Promise<T> {
     const headers: Record<string, string> = {'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/octet-stream'};
     const csrf = csrfToken();
     if (csrf) {
         headers['X-CSRF-Token'] = csrf;
     }
-    const res = await fetch(`${baseUrl()}/teams/${pathSeg(teamId)}/drive/files${query({folder_id: folderId, name: file.name})}`, {
+    const res = await fetch(baseUrl() + path, {
         method: 'POST',
         headers,
         credentials: 'include',
         body: file,
     });
-    return readResponse<DriveFile>(res);
+    return readResponse<T>(res);
 }
+
+export const listIssueComments = (issueId: string) => request<IssueComment[]>('GET', () => `/issues/${pathSeg(issueId)}/comments`);
+
+export const addIssueComment = (issueId: string, message: string) => request<IssueComment>('POST', () => `/issues/${pathSeg(issueId)}/comments`, {message});
+
+export const editIssueComment = (id: string, message: string) => request<IssueComment>('PATCH', () => `/issue_comments/${pathSeg(id)}`, {message});
+
+export const deleteIssueComment = (id: string) => request<void>('DELETE', () => `/issue_comments/${pathSeg(id)}`);
+
+export const listIssueFiles = (issueId: string) => request<IssueFile[]>('GET', () => `/issues/${pathSeg(issueId)}/files`);
+
+export async function uploadIssueFile(issueId: string, file: File): Promise<IssueFile> {
+    return upload<IssueFile>(`/issues/${pathSeg(issueId)}/files${query({name: file.name})}`, file);
+}
+
+export const issueFileDownloadUrl = (id: string): string => `${baseUrl()}/issue_files/${pathSeg(id)}/download`;
+
+export const deleteIssueFile = (id: string) => request<void>('DELETE', () => `/issue_files/${pathSeg(id)}`);
+
+export const getIssueBlocks = (issueId: string) => request<IssueBlocks>('GET', () => `/issues/${pathSeg(issueId)}/blocks`);
+
+export async function addIssueBlock(issueId: string, blockedById: string): Promise<void> {
+    pathSeg(blockedById);
+    await request('POST', () => `/issues/${pathSeg(issueId)}/blocks`, {blocked_by_id: blockedById});
+}
+
+export const removeIssueBlock = (issueId: string, blockedById: string) => request<void>('DELETE', () => `/issues/${pathSeg(issueId)}/blocks/${pathSeg(blockedById)}`);
+
+export const listIssueTemplates = (projectId: string) => request<IssueTemplate[]>('GET', () => `/projects/${pathSeg(projectId)}/issue-templates`);
+
+export const createIssueTemplate = (projectId: string, t: NewIssueTemplate) => request<IssueTemplate>('POST', () => `/projects/${pathSeg(projectId)}/issue-templates`, t);
+
+export const patchIssueTemplate = (id: string, t: Partial<NewIssueTemplate>) => request<IssueTemplate>('PATCH', () => `/issue_templates/${pathSeg(id)}`, t);
+
+export const deleteIssueTemplate = (id: string) => request<void>('DELETE', () => `/issue_templates/${pathSeg(id)}`);
+
+export const listTrackerViews = (projectId: string) => request<TrackerView[]>('GET', () => `/projects/${pathSeg(projectId)}/views`);
+
+export const createTrackerView = (projectId: string, v: NewTrackerView) => request<TrackerView>('POST', () => `/projects/${pathSeg(projectId)}/views`, v);
+
+export const deleteTrackerView = (id: string) => request<void>('DELETE', () => `/tracker_views/${pathSeg(id)}`);
+
+export const bulkPatchIssues = (projectId: string, p: IssueBulkPatch) => request<{issues: Issue[]}>('POST', () => `/projects/${pathSeg(projectId)}/issues/bulk`, p);
 
 const TEAM_USERS_PER_PAGE = 200;
 const TEAM_USERS_MAX_PAGES = 25;

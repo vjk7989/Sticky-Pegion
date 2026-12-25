@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h20_bulk_github_sequential.check.mjs
+# defect: workbench/server/github_sync.go:58 edit: the pushes run at the same time
+# exit: 1
+# digest: f6aaa2e3318e9bee
+FAIL  h20-bulk-github-sequential. a planted defect made the check fail at workbench/server/github_sync.go:58: edit: the pushes run at the same time (exit 1)
+FAIL H20 bulk GitHub sequential
+  - ghPushManyAsync: more than one goroutine
+  - ghPushManyAsync: the pushes are not one by one, spaced, each with its own time

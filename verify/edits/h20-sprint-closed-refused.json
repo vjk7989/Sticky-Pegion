@@ -1,0 +1,6 @@
+[
+  {"file":"workbench/server/store/issues.go","find":"AND project_id = $2 AND closed_at = 0 FOR SHARE`","replace":"AND project_id = $2 FOR SHARE`","why":"an issue is put in a closed sprint"},
+  {"file":"workbench/server/store/issues.go","find":"AND project_id = $2 AND closed_at = 0 FOR SHARE`","replace":"AND project_id = $2 AND closed_at = 0`","why":"the sprint closes while an issue is added"},
+  {"file":"workbench/server/store/issues.go","find":"invalid(\"sprint\", \"not an open sprint of this project\")","replace":"ErrNotFound","why":"a refused sprint is a 404"},
+  {"file":"workbench/server/store/issues.go","find":"\ti.SprintID = \"\" // only a patch puts an issue in a sprint\n","replace":"","why":"a created issue answers with a sprint nobody checked"}
+]

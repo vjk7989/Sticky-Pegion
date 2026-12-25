@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/api_issue_files.go","find":"\tf, _ := p.issueFileAccess(w, r)\n\tif f == nil {\n\t\treturn\n\t}\n","replace":"\tf, err := p.issueFiles.GetIssueFile(r.Context(), mux.Vars(r)[\"file_id\"])\n\tif err != nil {\n\t\tp.writeStoreError(w, err)\n\t\treturn\n\t}\n","why":"anyone with the file id downloads it"},
+  {"file":"workbench/server/api_issue_files.go","find":"\tif issue == nil {\n\t\treturn nil, nil\n\t}\n\treturn f, proj\n","replace":"\t_ = issue\n\treturn f, proj\n","why":"a refused team check does not stop the request"},
+  {"file":"workbench/server/api_issue_files.go","find":"f.CreatedBy != user && !p.isTeamAdmin(user, proj.TeamID)","replace":"user == \"\"","why":"any team member deletes a file"}
+]

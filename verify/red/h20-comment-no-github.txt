@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_comment_no_github.check.mjs
+# defect: workbench/server/api_issue_comments.go:72 edit: a comment pushes the issue to GitHub
+# exit: 1
+# digest: bbaf9b86de4cf68b
+FAIL  h20-comment-no-github. a planted defect made the check fail at workbench/server/api_issue_comments.go:72: edit: a comment pushes the issue to GitHub (exit 1)
+FAIL H20 comment no GitHub
+  - api_issue_comments.go: reaches GitHub or writes the issue: ghPushAsync

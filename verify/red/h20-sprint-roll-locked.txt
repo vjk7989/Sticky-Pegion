@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_sprint_roll_locked.check.mjs
+# defect: workbench/server/store/sprints.go:193 edit: two servers roll the same sprint
+# exit: 1
+# digest: a734edd08907c94f
+FAIL  h20-sprint-roll-locked. a planted defect made the check fail at workbench/server/store/sprints.go:193: edit: two servers roll the same sprint (exit 1)
+FAIL H20 sprint roll locked
+  - lockSprintSettings: takes no row lock, or a deleted project

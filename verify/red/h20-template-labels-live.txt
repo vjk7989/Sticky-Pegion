@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_template_labels_live.check.mjs
+# defect: workbench/server/store/issue_templates.go:45 edit: deleted labels are given
+# exit: 1
+# digest: 162ba617462de077
+FAIL  h20-template-labels-live. a planted defect made the check fail at workbench/server/store/issue_templates.go:45: edit: deleted labels are given (exit 1)
+FAIL H20 template labels live
+  - issueTemplateSelect: gives labels that may be deleted

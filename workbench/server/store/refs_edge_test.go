@@ -508,7 +508,7 @@ func TestMigration000002OnExistingDataDB(t *testing.T) {
 	require.NoError(t, err)
 
 	require.NoError(t, s.Migrate(ctx))
-	require.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, versions(t, s))
+	require.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}, versions(t, s))
 	got, err := s.GetIssue(ctx, i.ID)
 	require.NoError(t, err)
 	require.Equal(t, "pre", got.Title)
@@ -519,7 +519,7 @@ func TestMigration000002OnExistingDataDB(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, rs, 1)
 	require.NoError(t, s.Migrate(ctx), "re-run is a no-op")
-	require.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, versions(t, s))
+	require.Equal(t, []int64{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}, versions(t, s))
 }
 
 // Issues are only ever soft-deleted by the store; the FK makes a hard delete

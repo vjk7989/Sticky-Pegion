@@ -1,0 +1,18 @@
+$ node verify/h20_sprint_roll_silent.check.mjs
+mutate h20-sprint-roll-silent
+files workbench/server/sprint_tick.go, workbench/server/store/sprints.go, workbench/server/api_sprints.go
+planted 3 edits from the list you wrote.
+killed    3. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     3 of 3 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    workbench/server/sprint_tick.go:83  edit: every check is announced. exit 1
+  killed    workbench/server/store/sprints.go:224  edit: the rollover writes activity. exit 1
+  killed    workbench/server/api_sprints.go:40  edit: the event carries the project. exit 1

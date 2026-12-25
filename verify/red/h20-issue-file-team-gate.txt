@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h20_issue_file_team_gate.check.mjs
+# defect: workbench/server/api_issue_files.go:108 edit: anyone with the file id downloads it
+# exit: 1
+# digest: 00160c6f8b431d2d
+FAIL  h20-issue-file-team-gate. a planted defect made the check fail at workbench/server/api_issue_files.go:108: edit: anyone with the file id downloads it (exit 1)
+FAIL H20 issue file team gate
+  - handleDownloadIssueFile: does not check team access first
+  - a file is read outside issueFileAccess

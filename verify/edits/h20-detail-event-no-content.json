@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/api_issue_comments.go","find":"map[string]any{\"issue_id\": issueID}","replace":"map[string]any{\"issue_id\": issueID, \"by\": p.botID}","why":"the event carries more than the id"},
+  {"file":"workbench/server/api_issue_comments.go","find":"\tp.publishIssueDetail(proj.TeamID, issue.ID)\n\tp.notifyNewIssueComment","replace":"\tp.publishToTeam(\"issue_comment_added\", proj.TeamID, map[string]any{\"comment\": c})\n\tp.notifyNewIssueComment","why":"the comment text is broadcast"},
+  {"file":"webapp/workbench/src/issue_events.ts","find":"if (l.issueId === issueId) {","replace":"if (l.issueId === issueId || msg) {","why":"every open panel refetches on any issue's event"}
+]

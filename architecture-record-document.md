@@ -1115,3 +1115,39 @@ Append-only. Never edit a past ADR; supersede it with a new one.
 
 ## ADR-205: The team notice follows the H17 pattern (2026-12-23)
 - A background goroutine with its own 5-minute limit, pages of 200 members, no retry; a failed page is logged and the next one still goes out. `eachTeamMemberPage` now has a third caller. There is deliberately no limit on how often surveys are published. Notices never contain anything about answers.
+
+## ADR-206: H20 scope: three pull requests (2026-12-25)
+- H20 scope, three PRs, user decisions of 2026-12-25.
+
+## ADR-207: Issue comments stay in the plugin (2026-12-25)
+- Issue comments are plain text in the plugin and are not copied to or from GitHub.
+
+## ADR-208: Comment notices reuse inbox kind `issue` (2026-12-25)
+- A comment notice reuses inbox kind `issue` with activity kind `comment`; `comment_id` lets a delete remove its notices.
+
+## ADR-209: Issue files follow Drive (2026-12-25)
+- Issue files follow Drive (ADR-104, 106, 107), belong to the issue rather than a comment, and stop at 50.
+
+## ADR-210: One event without content for issue details (2026-12-25)
+- One event without content, `issue_detail_changed`, for comments, files and links.
+
+## ADR-211: A due date is a day (2026-12-25)
+- A due date is a day without a time zone; "overdue" is decided by the viewer's day.
+
+## ADR-212: Blocked-by links (2026-12-25)
+- Blocked-by links stay in one team, refuse loops, block nothing, and are not shown in lists.
+
+## ADR-213: Issue templates (2026-12-25)
+- Templates belong to a project and carry only title, description, priority and labels.
+
+## ADR-214: Saved views store the address filter (2026-12-25)
+- A saved view stores the address filter text, which the server does not interpret.
+
+## ADR-215: Bulk edit is one transaction (2026-12-25)
+- Bulk edit is one transaction for up to 100 issues, one notice per person, sequential GitHub pushes.
+
+## ADR-216: Sprint rollover by a per-node check (2026-12-25)
+- Sprints roll over by a per-node minute check and a row lock, not a cluster job.
+
+## ADR-217: Sprint rights and silent rollover (2026-12-25)
+- Sprints belong to a project; only a team admin changes settings; rollover has no actor, so it writes no activity, notice or push.
