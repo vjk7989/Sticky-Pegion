@@ -108,6 +108,8 @@ _Last updated: 2026-12-23, Phase 3 H18 Custom cards closed (PR #19). Read this, 
 - **Phase 3 workbench backlog:** H4f.1; H5b items. See `todo.md` and `docs/plans/phase-3-huly.md`.
 
 ## Next step
+- **H20 Tracker upgrade (current), branch `ci/h20-tracker`.** User answers 2026-12-25: comments and files live on the issue (inbox notice to mentioned, assigned and already involved people); due dates; blocked-by links; templates; saved views; bulk edit; repeating sprints that start by themselves and move unfinished issues on; no Linear import. The user runs and tests the app when it is done. Plan: `docs/plans/phase-3-h20-tracker.md`.
+- The Go build cache was cleared 2026-12-25 with the user's yes, so the next Go build is slow. The throwaway Postgres cluster is deleted; recreate it on 5455 (see Gotchas).
 0. **H19 PR 1 (surveys), 2026-12-24.** Code committed on `ci/h19-surveys` (79082165). Local gate green: web 252 suites / 7,145 pass + 1 todo; server root 1,327 and store 1,015, no failures; branding 429 pass and the 4 known failures. Next:
    - Surveys: merged to master 2026-12-24 (PR #20). Known CI failures only: docs-preview, deploy / deploy, the S3 preview deletion.
    - Recorder: merged to master 2026-12-25 (PR #21). The user chose to merge before trying it. **Still open: the user's real recording check** (§8 of the plan): with and without microphone, stop from the browser's own bar, switch channel while recording, send, play, panel position, long channel name. Problems go into a new PR. The preview already has this build; the user starts it in their own PowerShell window (see Local preview), because Claude Code stops background servers when memory is low.
