@@ -1,0 +1,6 @@
+[
+  {"file":"workbench/server/store/sprints.go","find":"AND p.delete_at = 0 FOR UPDATE OF s`","replace":"AND p.delete_at = 0`","why":"two servers roll the same sprint"},
+  {"file":"workbench/server/store/sprints.go","find":"unfinished = `(SELECT category FROM wb_statuses WHERE id = status_id) NOT IN ('completed', 'canceled')`","replace":"unfinished = `status_id IN (SELECT id FROM wb_statuses WHERE category NOT IN ('completed', 'canceled'))`","why":"an issue finished during a lock wait is still moved"},
+  {"file":"workbench/server/store/sprints.go","find":"`+moving+` ORDER BY id FOR UPDATE`","replace":"`+moving+` FOR UPDATE`","why":"issues are locked in any order"},
+  {"file":"workbench/server/store/sprints.go","find":"\tset, loc, err := lockSprintSettings(ctx, tx, projectID)\n\tif errors.Is(err, ErrNotFound) {","replace":"\topen, err := querySprints(ctx, tx, `project_id = $1 AND closed_at = 0`, projectID)\n\tif err != nil || len(open) == 0 {\n\t\treturn false, err\n\t}\n\tset, loc, err := lockSprintSettings(ctx, tx, projectID)\n\tif errors.Is(err, ErrNotFound) {","why":"sprints are read before the lock"}
+]

@@ -1,0 +1,6 @@
+[
+  {"file":"workbench/server/issue_comment_notify.go","find":"u.DeleteAt > 0 || u.IsBot || ","replace":"u.DeleteAt > 0 || ","why":"bots are told"},
+  {"file":"workbench/server/issue_comment_notify.go","find":"!p.API.HasPermissionToTeam(u.Id, teamID, model.PermissionViewTeam)","replace":"teamID == \"\"","why":"someone outside the team is told"},
+  {"file":"workbench/server/store/issue_comments.go","find":"\t\tif r == actorID {\n\t\t\tcontinue\n\t\t}\n","replace":"","why":"the writer is told about their own comment"},
+  {"file":"workbench/server/api_issue_comments.go","find":"newMentions(updated.Message, prev), nil)","replace":"parseMentions(updated.Message), nil)","why":"an edit tells people already mentioned"}
+]

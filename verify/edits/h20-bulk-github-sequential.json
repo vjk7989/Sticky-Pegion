@@ -1,0 +1,6 @@
+[
+  {"file":"workbench/server/github_sync.go","find":"\t\t\tpush(id)\n","replace":"\t\t\tgo push(id)\n","why":"the pushes run at the same time"},
+  {"file":"workbench/server/github_sync.go","find":"\t\t\tif n > 0 {\n\t\t\t\ttime.Sleep(pause)\n\t\t\t}\n","replace":"\t\t\t_ = n\n","why":"there is no pause between pushes"},
+  {"file":"workbench/server/api_issue_bulk.go","find":"\t\tif c.Before.StatusID != c.After.StatusID {\n\t\t\tpush = append(push, c.After.ID)\n\t\t}\n","replace":"\t\tpush = append(push, c.After.ID)\n","why":"every change is sent, not only a status"},
+  {"file":"workbench/server/api_issue_bulk.go","find":"\tp.ghPushManyAsync(proj.ID, push)\n","replace":"\tfor _, id := range push {\n\t\tp.ghPushAsync(proj.ID, id)\n\t}\n","why":"one goroutine per issue"}
+]

@@ -1,6 +1,7 @@
 // H13b: a GitHub event never bounces back to GitHub. The inbound path (github_webhook.go) calls no
-// ghPush/ghPushAsync and no GitHub client, and writes issues through the store, not the HTTP handlers
-// that push. ghPushAsync is called only by the issue create/patch handlers. Both directions keep a
+// ghPush* and no GitHub client, and writes issues through the store, not the HTTP handlers that push.
+// ghPushAsync is called only by the issue create/patch handlers and ghPushManyAsync only by the bulk
+// edit handler. Both directions keep a
 // watermark: the push stores GitHub's updated_at on the link, and ghApplyIssue drops an event whose
 // updated_at is <= that watermark before it reads or patches the issue, then advances it.
 import {expect, done, read, walk, isTest} from './lib.mjs';
@@ -11,27 +12,32 @@ const fn = (src, name) => {
     return m ? m[0] : '';
 };
 const wh = nl('workbench/server/github_webhook.go');
-const banned = /ghPushAsync|ghPush\b|newGHClient|ghClient|\.(createIssue|updateIssue|createHook|deleteHook|getRepo|do)\(|p\.handle(?!GithubWebhook)[A-Z]\w*\(|http\.(Post|Get|NewRequest|DefaultClient)/;
+const banned = /ghPush|newGHClient|ghClient|\.(createIssue|updateIssue|createHook|deleteHook|getRepo|do)\(|p\.handle(?!GithubWebhook)[A-Z]\w*\(|http\.(Post|Get|NewRequest|DefaultClient)/;
 const hit = banned.exec(wh);
 expect(!hit, `github_webhook.go: the inbound path reaches GitHub or a pushing handler: ${hit && hit[0]}`);
 
-// Who pushes: only the issue create and patch handlers.
+// Who pushes: only the issue create and patch handlers and, for status changes, the bulk edit handler (H20). Any
+// mention of a push outside a comment counts, so none can be passed on as a value either. ghPushFailed only records an error.
 const pushers = [];
 for (const f of walk('workbench/server', (p) => p.endsWith('.go') && !isTest(p))) {
-    const s = nl(f);
+    const s = nl(f).replace(/\/\/.*$/gm, '');
     const name = f.replace(/\\/g, '/').split('/').pop();
+    const before = pushers.length;
     for (const fm of s.matchAll(/\nfunc (?:\([a-z] \*?[A-Za-z]+\) )?(\w+)\([\s\S]*?\n\}/g)) {
-        const n = (fm[0].match(/\bp\.ghPushAsync\(/g) || []).length;
-        if (n) {
-            pushers.push(`${name}:${fm[1]}x${n}`);
-        }
-        if ((/\bp\.ghPush\(/).test(fm[0]) && fm[1] !== 'ghPushAsync') {
-            pushers.push(`${name}:${fm[1]}:ghPush`);
+        for (const c of fm[0].matchAll(/\.(ghPush(?!Failed\b)\w*)/g)) {
+            pushers.push(`${name}:${fm[1]}:${c[1]}`);
         }
     }
+    expect((s.match(/\.ghPush(?!Failed\b)\w*/g) || []).length === pushers.length - before, `${name}: a push is named outside a function`);
 }
-expect(pushers.sort().join(',') === 'api_issues.go:handleCreateIssuex1,api_issues.go:handlePatchIssuex1',
-    `ghPushAsync/ghPush callers are ${pushers.join(', ')}, want only handleCreateIssue and handlePatchIssue`);
+const want = [
+    'api_issue_bulk.go:handleBulkIssues:ghPushManyAsync',
+    'api_issues.go:handleCreateIssue:ghPushAsync',
+    'api_issues.go:handlePatchIssue:ghPushAsync',
+    'github_sync.go:ghPushAsync:ghPush',
+    'github_sync.go:ghPushManyAsync:ghPush',
+];
+expect(pushers.sort().join(',') === want.join(','), `the GitHub push is reached from ${pushers.join(', ')}, want only ${want.join(', ')}`);
 
 // Inbound watermark.
 const ap = fn(wh, 'ghApplyIssue');

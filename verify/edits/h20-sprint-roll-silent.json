@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/sprint_tick.go","find":"\tif rolled {\n","replace":"\tif rolled || proj != nil {\n","why":"every check is announced"},
+  {"file":"workbench/server/store/sprints.go","find":"\t\tafter, err := insertSprint(","replace":"\t\t_, _ = tx.ExecContext(ctx, `INSERT INTO wb_activity (id, issue_id) SELECT id, id FROM wb_issues WHERE sprint_id = $1`, next.ID)\n\t\tafter, err := insertSprint(","why":"the rollover writes activity"},
+  {"file":"workbench/server/api_sprints.go","find":"map[string]any{\"project_id\": proj.ID}","replace":"map[string]any{\"project\": proj}","why":"the event carries the project"}
+]

@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h20_bulk_one_notice.check.mjs
+# defect: workbench/server/api_issue_bulk.go:102 edit: a person gets one notice per issue
+# exit: 1
+# digest: 823ba9846823df56
+FAIL  h20-bulk-one-notice. a planted defect made the check fail at workbench/server/api_issue_bulk.go:102: edit: a person gets one notice per issue (exit 1)
+FAIL H20 bulk one notice
+  - recordBulkActivity: a person can get more than one notice, or the actor one
+  - recordBulkActivity: recipients are added another way

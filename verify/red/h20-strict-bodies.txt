@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h20_strict_bodies.check.mjs
+# defect: workbench/server/api_issue_bulk.go:47 edit: bulk ignores unknown fields
+# exit: 1
+# digest: 8ec550b583209ff3
+FAIL  h20-strict-bodies. a planted defect made the check fail at workbench/server/api_issue_bulk.go:47: edit: bulk ignores unknown fields (exit 1)
+FAIL H20 strict bodies
+  - api_issue_bulk.go: not 1 strict decodes that return on failure
+  - handleBulkIssues: the store is reached before the body is decoded

@@ -1,0 +1,6 @@
+[
+  {"file":"workbench/server/store/issue_bulk.go","find":"\tif len(before) != len(unique) {\n\t\treturn nil, ErrNotFound\n\t}\n","replace":"","why":"a missing issue is not refused"},
+  {"file":"workbench/server/store/issue_bulk.go","find":"if c.After, err = patchIssueTx(ctx, tx, id, patch); err != nil {\n\t\t\t\treturn nil, err\n\t\t\t}","replace":"if c.After, err = patchIssueTx(ctx, tx, id, patch); err != nil {\n\t\t\t\tcontinue\n\t\t\t}","why":"an issue that fails is skipped"},
+  {"file":"workbench/server/store/issue_bulk.go","find":"AND project_id = $2 AND delete_at = 0 ORDER BY id FOR UPDATE`","replace":"AND project_id = $2 AND delete_at = 0 FOR UPDATE`","why":"two bulk edits lock in different orders"},
+  {"file":"workbench/server/store/issues.go","find":"\t\ti.LabelIDs = labels\n\t}\n\treturn i, nil\n","replace":"\t\ti.LabelIDs = labels\n\t}\n\treturn i, tx.Commit()\n","why":"each issue is committed on its own"}
+]

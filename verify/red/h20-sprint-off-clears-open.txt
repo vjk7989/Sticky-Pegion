@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_sprint_off_clears_open.check.mjs
+# defect: workbench/server/store/sprints.go:362 edit: unfinished issues keep the closed sprint
+# exit: 1
+# digest: 20921982864dd8b1
+FAIL  h20-sprint-off-clears-open. a planted defect made the check fail at workbench/server/store/sprints.go:362: edit: unfinished issues keep the closed sprint (exit 1)
+FAIL H20 sprint off clears open
+  - DisableSprints: an unfinished issue keeps a sprint, or a finished one loses it

@@ -2830,3 +2830,301 @@ ts	id	event	commit	hash	note	result
 2026-12-24T19:59:52Z	h19-recorder-only-when-supported	run	5ab816b8	5e04734ade11e025	exit 0, 0.1 s	holds
 2026-12-24T19:59:52Z	h19-recorder-no-server-code	run	5ab816b8	333fd3d090d6548e	exit 0, 0.1 s	holds
 2026-12-24T19:59:52Z	h19-no-new-errortext	run	5ab816b8	c8a38b8fba592d9a	exit 0, 0.1 s	holds
+2026-12-25T18:12:41Z	h20-comment-rights	add	9c587355	ab365c70ff60a72a	Only an issue comment's author edits it, only the author or a team admin deletes it, and both must still see its issue (H20)	unchecked
+2026-12-25T18:12:41Z	h20-comment-notice-recipients	add	9c587355	2a029ad30836130b	A new comment is told to the mentioned, the assignee and earlier commenters, never its writer, a bot, a deactivated user or someone outside the team, once per person; an edit tells only the newly mentioned (H20)	unchecked
+2026-12-25T18:12:42Z	h20-comment-delete-clears-inbox	add	9c587355	8e14e3b3f2305a9a	Deleting a comment removes its inbox notices and editing it rewrites them in the same transaction, and a notice is only added under a lock that holds off both (H20)	unchecked
+2026-12-25T18:12:42Z	h20-comment-no-github	add	9c587355	053f5bcabf844006	Issue comments are never copied to or from GitHub: comment code reaches no push or issue write, GitHub code names no comment and the webhook acts only on issues events (H20)	unchecked
+2026-12-25T18:12:42Z	h20-issue-file-team-gate	add	9c587355	33eb9b2fa883ab64	Every issue file route checks the caller's team through the live issue before it touches the row or the bytes; only the uploader or a team admin deletes (H20)	unchecked
+2026-12-25T18:12:42Z	h20-issue-file-attachment-only	add	9c587355	672f42a51f9ba13c	An issue file is only ever sent as an octet-stream attachment with nosniff, and the page only links to the download (H20)	unchecked
+2026-12-25T18:12:43Z	h20-issue-file-id-hidden	add	9c587355	2db20cd6efaf2cc2	The id of the stored bytes never leaves the server: not in an issue file's JSON, an answer, an error or the web types (H20)	unchecked
+2026-12-25T18:12:43Z	h20-blocks-same-team	add	9c587355	376cf650d0b7890c	A blocked-by link joins two live issues of one team, and its routes check the caller's team first (H20)	unchecked
+2026-12-25T18:12:43Z	h20-blocks-no-loop	add	9c587355	6e61a67ca6804a2c	Blocked-by links never form a loop of any length: one writer per team walks the live links before it writes, and an issue never blocks itself (H20)	unchecked
+2026-12-25T18:12:43Z	h20-detail-event-no-content	add	9c587355	9500236887566b8d	Comments, files and links share one team event that carries only the issue id; the browser refetches (H20)	unchecked
+2026-12-25T18:12:44Z	h20-template-labels-live	add	9c587355	30ff6470dccf5f74	An issue template only shows labels that still exist and only takes labels of its project's team (H20)	unchecked
+2026-12-25T18:12:44Z	h20-view-private	add	9c587355	d4dbb1cfba20e11c	Someone else's private saved view is never listed and answers 404 to a delete; a shared one is deleted by its owner or a team admin; a new one is private by default (H20)	unchecked
+2026-12-25T18:12:44Z	h20-bulk-atomic	add	9c587355	293ed9e518db6998	A bulk edit is one project and one transaction, all or nothing: issues are locked in id order, all must exist, any error ends it, and nothing is announced before the commit (H20)	unchecked
+2026-12-25T18:12:44Z	h20-bulk-cap-100	add	9c587355	964284f2ee0f5d11	A bulk edit takes 1 to 100 different issues: the server refuses more before a transaction and the screen never sends more (H20)	unchecked
+2026-12-25T18:12:45Z	h20-bulk-one-notice	add	9c587355	a556657a5834bc59	A bulk edit writes one activity per changed issue but one notice per person, with the number of further issues, and none to the actor (H20)	unchecked
+2026-12-25T18:12:45Z	h20-bulk-github-sequential	add	9c587355	2d455a0ae65b501b	A bulk edit sends GitHub only changed statuses, one issue at a time on one goroutine, a second apart, each with its own 30 seconds (H20)	unchecked
+2026-12-25T18:12:45Z	h20-sprint-admin-only	add	9c587355	60fccdcc4af75eaa	Only a team admin turns a project's sprints on or off or changes their length (H20)	unchecked
+2026-12-25T18:12:45Z	h20-sprint-roll-locked	add	9c587355	a73a650209a5cf26	A sprint change locks the settings row, then the issues in id order, then the sprints, in one transaction, and judges unfinished by a scalar lookup of the row's current status, not an IN list (H20)	unchecked
+2026-12-25T18:12:46Z	h20-sprint-roll-silent	add	9c587355	d33ab1abb6b0678c	A rollover writes no activity, notice or GitHub push; browsers get only sprints_changed with the project id, and only when something rolled (H20)	unchecked
+2026-12-25T18:12:46Z	h20-sprint-closed-refused	add	9c587355	3bab395fe9a2149f	An issue is only put in an open sprint of its own project, held open until the change is stored; anything else is invalid sprint (H20)	unchecked
+2026-12-25T18:12:46Z	h20-sprint-off-clears-open	add	9c587355	a73a650209a5cf26	Turning sprints off closes the running sprint, deletes the one that has not started and takes every unfinished issue out of its sprint; finished issues keep theirs (H20)	unchecked
+2026-12-25T18:12:46Z	h20-strict-bodies	add	9c587355	f54405b5053f01c6	Every new Tracker request body is decoded strictly (size capped, unknown fields and trailing data refused) before the store is reached, and an upload is read only up to the server's limit (H20)	unchecked
+2026-12-25T18:12:47Z	h13-gh-no-echo-loop	amend	9c587355	b86b5d0a8f8bd3de	was {"property":"A GitHub event never bounces back: github_webhook.go calls no ghPush/ghPushAsync, GitHub client or pushing handler, ghPushAsync is called only by handleCreateIssue and handlePatchIssue, the push stores GitHub's updated_at (ms) on the link, and ghApplyIssue drops an event with ms <= the link watermark before reading or patching the issue, then advances it (H13b)","covers":"workbench/server/github_webhook.go,workbench/server/github_sync.go,workbench/server/api_issues.go","command":"node verify/h13_gh_no_echo_loop.check.mjs","level":"sampled"} evidence: H20 adds ghPushManyAsync, the sequential push of a bulk status edit (ADR-215), called only by handleBulkIssues; the check allows exactly that function, now counts every mention of a push and not only calls, and still lets the webhook file name none	unchecked
+2026-12-25T18:13:24Z	h20-comment-rights	mutate	9c587355	ab365c70ff60a72a	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-comment-rights.txt	killed 3 of 3
+2026-12-25T18:13:59Z	h20-comment-notice-recipients	mutate	9c587355	2a029ad30836130b	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h20-comment-notice-recipients.txt	killed 4 of 4
+2026-12-25T18:14:27Z	h20-comment-delete-clears-inbox	mutate	9c587355	8e14e3b3f2305a9a	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-comment-delete-clears-inbox.txt	killed 3 of 3
+2026-12-25T18:14:55Z	h20-comment-no-github	mutate	9c587355	053f5bcabf844006	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-comment-no-github.txt	killed 3 of 3
+2026-12-25T18:15:22Z	h20-issue-file-team-gate	mutate	9c587355	33eb9b2fa883ab64	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-issue-file-team-gate.txt	killed 3 of 3
+2026-12-25T18:15:48Z	h20-issue-file-attachment-only	mutate	9c587355	672f42a51f9ba13c	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-issue-file-attachment-only.txt	killed 3 of 3
+2026-12-25T18:16:15Z	h20-issue-file-id-hidden	mutate	9c587355	2db20cd6efaf2cc2	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-issue-file-id-hidden.txt	killed 3 of 3
+2026-12-25T18:16:43Z	h20-blocks-same-team	mutate	9c587355	376cf650d0b7890c	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-blocks-same-team.txt	killed 3 of 3
+2026-12-25T18:17:02Z	h20-bulk-cap-100	mutate	9c587355	964284f2ee0f5d11	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-bulk-cap-100.txt	killed 3 of 3
+2026-12-25T18:17:13Z	h20-blocks-no-loop	mutate	9c587355	6e61a67ca6804a2c	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h20-blocks-no-loop.txt	killed 4 of 4
+2026-12-25T18:17:35Z	h20-bulk-one-notice	mutate	9c587355	a556657a5834bc59	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h20-bulk-one-notice.txt	killed 4 of 4
+2026-12-25T18:17:48Z	h20-detail-event-no-content	mutate	9c587355	9500236887566b8d	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-detail-event-no-content.txt	killed 3 of 3
+2026-12-25T18:18:13Z	h20-bulk-github-sequential	mutate	9c587355	2d455a0ae65b501b	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h20-bulk-github-sequential.txt	killed 4 of 4
+2026-12-25T18:18:28Z	h20-template-labels-live	mutate	9c587355	30ff6470dccf5f74	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-template-labels-live.txt	killed 3 of 3
+2026-12-25T18:18:52Z	h20-sprint-admin-only	mutate	9c587355	60fccdcc4af75eaa	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-sprint-admin-only.txt	killed 3 of 3
+2026-12-25T18:19:07Z	h20-view-private	mutate	9c587355	d4dbb1cfba20e11c	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h20-view-private.txt	killed 4 of 4
+2026-12-25T18:19:33Z	h20-sprint-roll-locked	mutate	9c587355	a73a650209a5cf26	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h20-sprint-roll-locked.txt	killed 4 of 4
+2026-12-25T18:19:49Z	h20-bulk-atomic	mutate	9c587355	293ed9e518db6998	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h20-bulk-atomic.txt	killed 4 of 4
+2026-12-25T18:20:13Z	h20-sprint-roll-silent	mutate	9c587355	d33ab1abb6b0678c	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-sprint-roll-silent.txt	killed 3 of 3
+2026-12-25T18:20:14Z	h13-gh-no-echo-loop	mutate	9c587355	b86b5d0a8f8bd3de	killed 12, survived 0, invalid 0. 12 planted. Report in verify/mutation/h13-gh-no-echo-loop.txt	killed 12 of 12
+2026-12-25T18:20:45Z	h20-sprint-closed-refused	mutate	9c587355	3bab395fe9a2149f	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h20-sprint-closed-refused.txt	killed 4 of 4
+2026-12-25T18:21:16Z	h20-sprint-off-clears-open	mutate	9c587355	a73a650209a5cf26	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/h20-sprint-off-clears-open.txt	killed 3 of 3
+2026-12-25T18:21:48Z	h20-strict-bodies	mutate	9c587355	f54405b5053f01c6	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/h20-strict-bodies.txt	killed 4 of 4
+2026-12-25T18:22:19Z	h18-cards-inbox-kind-team-scoped	mutate	9c587355	b4690a33f1cab9f7	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/h18-cards-inbox-kind-team-scoped.txt	killed 1 of 1
+2026-12-25T18:22:50Z	h13-gh-webhook-outside-api-v1	mutate	9c587355	09e53edb0c88520c	killed 6, survived 0, invalid 0. 6 planted. Report in verify/mutation/h13-gh-webhook-outside-api-v1.txt	killed 6 of 6
+2026-12-25T18:23:11Z	r1-shell-branding	run	9c587355	2604e8d4fb53c662	exit 0, 0.1 s	holds
+2026-12-25T18:23:11Z	r1-text-denylist	run	9c587355	fe87e3cc00bf1dcd	exit 0, 4 s	holds
+2026-12-25T18:23:15Z	r2-loader	run	9c587355	fcb107c5704d19a9	exit 0, 0.1 s	holds
+2026-12-25T18:23:15Z	r3-tokens	run	9c587355	4f0c3955a01d4531	exit 0, 0.3 s	holds
+2026-12-25T18:23:15Z	r4-icons	run	9c587355	cf5d578fa79bd022	exit 0, 0.1 s	holds
+2026-12-25T18:23:15Z	r5-fonts	run	9c587355	03fb6b1f0a86b327	exit 0, 0.8 s	holds
+2026-12-25T18:23:16Z	s1-egress	run	9c587355	46690b5dbe0d9e5f	exit 0, 1.2 s	holds
+2026-12-25T18:23:17Z	s1-no-enterprise	run	9c587355	b538a84bf4d1ab59	exit 0, 0.6 s	holds
+2026-12-25T18:23:18Z	s1-no-giphy-key	run	9c587355	167f0882f078176e	exit 0, 0.6 s	holds
+2026-12-25T18:23:19Z	s1-packaging	run	9c587355	e37813a0e4a2dd3f	exit 0, 0.1 s	holds
+2026-12-25T18:23:19Z	s3-module-path	run	9c587355	85951fd614336dca	exit 0, 1.1 s	holds
+2026-12-25T18:23:20Z	s6-independence-gate	run	9c587355	ed2effada9dd5ff6	exit 0, 10.1 s	holds
+2026-12-25T18:23:30Z	h7-drive-team-gate	run	9c587355	6908c59e9396e76b	exit 0, 0.1 s	holds
+2026-12-25T18:23:30Z	h7-drive-attachment-only	run	9c587355	88891fdf6a8d34e4	exit 0, 0.1 s	holds
+2026-12-25T18:23:30Z	h7-drive-no-channel	run	9c587355	6d93f806f2c610b7	exit 0, 0.1 s	holds
+2026-12-25T18:23:30Z	h7-drive-name-rule	run	9c587355	bd6856abb35c4614	exit 0, 0.1 s	holds
+2026-12-25T18:23:30Z	h8-hr-team-gate	run	9c587355	c67eb18a13d93d6f	exit 0, 0.1 s	holds
+2026-12-25T18:23:30Z	h8-admin-only	run	9c587355	f6a9ebddf155c32a	exit 0, 0.1 s	holds
+2026-12-25T18:23:31Z	h8-no-user-copy	run	9c587355	28618ca4ef38a618	exit 0, 0.1 s	holds
+2026-12-25T18:23:31Z	h8-date-only	run	9c587355	c27499a84572927e	exit 0, 0.1 s	holds
+2026-12-25T18:23:31Z	h8-name-collate-c	run	9c587355	23161e4c7064c059	exit 0, 0.1 s	holds
+2026-12-25T18:23:31Z	h9-team-gate	run	9c587355	14e20532ad226d18	exit 0, 0.1 s	holds
+2026-12-25T18:23:31Z	h9-stage-in-funnel	run	9c587355	4928b204c87b061f	exit 0, 0.1 s	holds
+2026-12-25T18:23:31Z	h9-org-delete-clears-leads	run	9c587355	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-25T18:23:31Z	h9-name-collate-c	run	9c587355	fb200fe819d87644	exit 0, 0.1 s	holds
+2026-12-25T18:23:31Z	h9-customers-reuse-contacts	run	9c587355	34a164e7fa95ec86	exit 0, 0.1 s	holds
+2026-12-25T18:23:31Z	h9-no-deal-value	run	9c587355	b116caf135f8e9af	exit 0, 0.1 s	holds
+2026-12-25T18:23:31Z	h10-team-gate	run	9c587355	65e2ed0d6d20bc1d	exit 0, 0.1 s	holds
+2026-12-25T18:23:32Z	h10-stage-in-vacancy	run	9c587355	09688dd05a63579a	exit 0, 0.1 s	holds
+2026-12-25T18:23:32Z	h10-candidates-reuse-contacts	run	9c587355	8c33da59c6c8a44c	exit 0, 0.1 s	holds
+2026-12-25T18:23:32Z	h10-person-delete-clears-applications	run	9c587355	c0ca0636216c7ada	exit 0, 0.1 s	holds
+2026-12-25T18:23:32Z	h10-one-application-per-candidate	run	9c587355	7b70c2869c3c7bb4	exit 0, 0.1 s	holds
+2026-12-25T18:23:32Z	h10-name-collate-c	run	9c587355	00dff7773af96b60	exit 0, 0.1 s	holds
+2026-12-25T18:23:32Z	h10-no-interviews	run	9c587355	bd7f7aef6fb09781	exit 0, 0.1 s	holds
+2026-12-25T18:23:32Z	h11-team-gate	run	9c587355	21b74137b6ec8c65	exit 0, 0.1 s	holds
+2026-12-25T18:23:32Z	h11-category-in-team	run	9c587355	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-25T18:23:32Z	h11-category-delete-guard	run	9c587355	e9b370e159c62c74	exit 0, 0.1 s	holds
+2026-12-25T18:23:32Z	h11-variants-with-product	run	9c587355	1a53ee5ca5820559	exit 0, 0.1 s	holds
+2026-12-25T18:23:33Z	h11-sku-unique	run	9c587355	ed72983c99d39ab6	exit 0, 0.1 s	holds
+2026-12-25T18:23:33Z	h11-name-collate-c	run	9c587355	28689d7caff29591	exit 0, 0.1 s	holds
+2026-12-25T18:23:33Z	h11-no-stock	run	9c587355	899fae95eb641eae	exit 0, 0.1 s	holds
+2026-12-25T18:23:33Z	h12-team-gate	run	9c587355	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-25T18:23:33Z	h12-no-overlap	run	9c587355	fe789cc210b3edac	exit 0, 0.1 s	holds
+2026-12-25T18:23:33Z	h12-grid-bounds	run	9c587355	78f82ee45340afb5	exit 0, 0.1 s	holds
+2026-12-25T18:23:33Z	h12-delete-keeps-channel	run	9c587355	fa952da52e641aa5	exit 0, 0.1 s	holds
+2026-12-25T18:23:33Z	h12-create-rollback	run	9c587355	ff00491b50eb9c53	exit 0, 0.1 s	holds
+2026-12-25T18:23:33Z	h12-join-origin	run	9c587355	9d92c753056d19c2	exit 0, 0.2 s	holds
+2026-12-25T18:23:34Z	h12-calls-egress	run	9c587355	bc96dce58aa821c8	exit 0, 0.3 s	holds
+2026-12-25T18:23:34Z	h13-tg-token-secret	run	9c587355	9ff547aa1aae7424	exit 0, 0.1 s	holds
+2026-12-25T18:23:34Z	h13-tg-token-redacted	run	9c587355	dd289210a4e326a5	exit 0, 0.1 s	holds
+2026-12-25T18:23:34Z	h13-tg-webhook-constant-time	run	9c587355	f44cc46da1a3d7b0	exit 0, 0.1 s	holds
+2026-12-25T18:23:34Z	h13-webhooks-outside-api-v1	run	9c587355	927951c80194dc55	exit 0, 0.1 s	holds
+2026-12-25T18:23:34Z	h13-tg-code-single-use	run	9c587355	b463ebc57a2a3353	exit 0, 0.1 s	holds
+2026-12-25T18:23:34Z	h13-tg-private-only	run	9c587355	716d54a1185786e1	exit 0, 0.1 s	holds
+2026-12-25T18:23:35Z	h13-tg-text-bounded	run	9c587355	83a22a38303718cc	exit 0, 0.1 s	holds
+2026-12-25T18:23:35Z	h13-tg-newest-setup-wins	run	9c587355	82d1ad463198fc5a	exit 0, 0.1 s	holds
+2026-12-25T18:23:35Z	h13-gh-token-encrypted	run	9c587355	0f7b9f2c32e176ff	exit 0, 0.1 s	holds
+2026-12-25T18:23:35Z	h13-gh-token-never-returned	run	9c587355	f012ac92ac7f1d1f	exit 0, 0.1 s	holds
+2026-12-25T18:23:35Z	h13-gh-webhook-hmac-constant-time	run	9c587355	6ec44c2db7676171	exit 0, 0.1 s	holds
+2026-12-25T18:23:35Z	h13-gh-webhook-outside-api-v1	run	9c587355	09e53edb0c88520c	exit 0, 0.1 s	holds
+2026-12-25T18:23:35Z	h13-gh-team-admin-only	run	9c587355	8e6becd8425df085	exit 0, 0.1 s	holds
+2026-12-25T18:23:35Z	h13-gh-no-echo-loop	run	9c587355	b86b5d0a8f8bd3de	exit 0, 0.1 s	holds
+2026-12-25T18:23:35Z	h13-gh-no-backfill	run	9c587355	ce68459309dc300f	exit 0, 0.1 s	holds
+2026-12-25T18:23:36Z	h13-gh-delete-unlinks-only	run	9c587355	e7902c7b97ad274e	exit 0, 0.1 s	holds
+2026-12-25T18:23:36Z	h13-gh-base-overridable	run	9c587355	7232c41b3679e1da	exit 0, 0.2 s	holds
+2026-12-25T18:23:36Z	h14-fork-no-source-available	run	9c587355	4585e3679cd3e033	exit 0, 0.1 s	holds
+2026-12-25T18:23:36Z	h14-mcp-plugin-id-check	run	9c587355	c6f74522d9144350	exit 0, 0.1 s	holds
+2026-12-25T18:23:36Z	h14-mcp-empty-user-rejected	run	9c587355	f4bc1820d5f5b32b	exit 0, 0.1 s	holds
+2026-12-25T18:23:36Z	h14-tools-read-only	run	9c587355	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-25T18:23:36Z	h14-tools-team-check	run	9c587355	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-25T18:23:36Z	h14-tools-caps	run	9c587355	83224049e4d0de78	exit 0, 0.1 s	holds
+2026-12-25T18:23:36Z	h14-register-disabled	run	9c587355	c6f74522d9144350	exit 0, 0.1 s	holds
+2026-12-25T18:23:37Z	h14-root-routes	run	9c587355	fa47f9d070498d5b	exit 0, 0.1 s	holds
+2026-12-25T18:23:37Z	h14-smoke-no-secrets	run	9c587355	b35d479b3f6c692a	exit 0, 0.1 s	holds
+2026-12-25T18:23:37Z	h14-smoke-isolation	run	9c587355	4c75fba0a8ac0cff	exit 0, 0.1 s	holds
+2026-12-25T18:23:37Z	h15-time-minutes-integer	run	9c587355	e2628318350fbda1	exit 0, 0.1 s	holds
+2026-12-25T18:23:37Z	h15-time-entry-bounds	run	9c587355	b29985cf0b3411a2	exit 0, 0.1 s	holds
+2026-12-25T18:23:37Z	h15-time-owner-or-admin-edits	run	9c587355	5e04fa04d5e214fe	exit 0, 0.1 s	holds
+2026-12-25T18:23:37Z	h15-time-admin-logs-for-others-only	run	9c587355	bbc987c3ea151233	exit 0, 0.1 s	holds
+2026-12-25T18:23:37Z	h15-time-team-member-only	run	9c587355	d66be30c52a08117	exit 0, 0.1 s	holds
+2026-12-25T18:23:37Z	h15-time-estimate-not-in-issue-json	run	9c587355	1af340033e140745	exit 0, 0.1 s	holds
+2026-12-25T18:23:37Z	h15-time-estimate-keeps-update-at	run	9c587355	b29985cf0b3411a2	exit 0, 0.1 s	holds
+2026-12-25T18:23:38Z	h15-time-report-excludes-deleted-issues	run	9c587355	fe6981d6a05021e7	exit 0, 0.1 s	holds
+2026-12-25T18:23:38Z	h15-time-report-range-capped	run	9c587355	bbc987c3ea151233	exit 0, 0.1 s	holds
+2026-12-25T18:23:38Z	h15-time-report-truncates-5000	run	9c587355	14ec36456981d494	exit 0, 0.1 s	holds
+2026-12-25T18:23:38Z	h15-time-no-ws-or-inbox	run	9c587355	bbc987c3ea151233	exit 0, 0.1 s	holds
+2026-12-25T18:23:38Z	h15-time-view-not-a-product	run	9c587355	8da1b6ae57caa6de	exit 0, 0.1 s	holds
+2026-12-25T18:23:38Z	h15-time-local-day-no-tolocale	run	9c587355	a56f838adb9507d1	exit 0, 0.1 s	holds
+2026-12-25T18:23:38Z	h16-qa-team-member-only	run	9c587355	e526ed54b4b56a38	exit 0, 0.1 s	holds
+2026-12-25T18:23:38Z	h16-qa-strict-bodies	run	9c587355	cc135c8e2bcef1a2	exit 0, 0.1 s	holds
+2026-12-25T18:23:38Z	h16-qa-name-title-bounds	run	9c587355	a706b749a688787c	exit 0, 0.1 s	holds
+2026-12-25T18:23:39Z	h16-qa-steps-4000	run	9c587355	16bf7344e0299867	exit 0, 0.1 s	holds
+2026-12-25T18:23:39Z	h16-qa-run-snapshot-survives-case-delete	run	9c587355	fc9bf3f4129a0f85	exit 0, 0.1 s	holds
+2026-12-25T18:23:39Z	h16-qa-run-case-bounds	run	9c587355	92b2ab6a9f0bb396	exit 0, 0.1 s	holds
+2026-12-25T18:23:39Z	h16-qa-run-suites-same-project	run	9c587355	16aec252fce38b41	exit 0, 0.1 s	holds
+2026-12-25T18:23:39Z	h16-qa-status-enum	run	9c587355	d440585a6a1827f1	exit 0, 0.1 s	holds
+2026-12-25T18:23:39Z	h16-qa-issue-link-same-project	run	9c587355	92b2ab6a9f0bb396	exit 0, 0.1 s	holds
+2026-12-25T18:23:39Z	h16-qa-deleted-issue-unlinked	run	9c587355	c02740ccf0f9159f	exit 0, 0.1 s	holds
+2026-12-25T18:23:39Z	h16-qa-create-issue-via-existing-route	run	9c587355	7ab907516a3b5ac9	exit 0, 0.1 s	holds
+2026-12-25T18:23:39Z	h16-qa-list-caps	run	9c587355	30e242f9b131689a	exit 0, 0.1 s	holds
+2026-12-25T18:23:39Z	h16-qa-no-ws-or-inbox	run	9c587355	47568746346d758b	exit 0, 0.1 s	holds
+2026-12-25T18:23:40Z	h16-qa-view-not-a-product	run	9c587355	6970eb698a1bcd7e	exit 0, 0.1 s	holds
+2026-12-25T18:23:40Z	h16-qa-no-new-errortext	run	9c587355	4e42533fd01aac07	exit 0, 0.1 s	holds
+2026-12-25T18:23:40Z	h17-doc-control-team-member-only	run	9c587355	06b4a4bf67a1d12f	exit 0, 0.1 s	holds
+2026-12-25T18:23:40Z	h17-doc-control-strict-bodies	run	9c587355	77bca3cf8510a74b	exit 0, 0.1 s	holds
+2026-12-25T18:23:40Z	h17-doc-control-release-immutable	run	9c587355	524ff2af0bdca70d	exit 0, 0.1 s	holds
+2026-12-25T18:23:40Z	h17-doc-control-submit-version-checked	run	9c587355	a5b08418015c696f	exit 0, 0.1 s	holds
+2026-12-25T18:23:40Z	h17-doc-control-one-review-one-effective	run	9c587355	124320816c609d6f	exit 0, 0.1 s	holds
+2026-12-25T18:23:40Z	h17-doc-control-all-approvers-required	run	9c587355	3b4301e68118b1b0	exit 0, 0.1 s	holds
+2026-12-25T18:23:40Z	h17-doc-control-no-self-approval	run	9c587355	a5b08418015c696f	exit 0, 0.1 s	holds
+2026-12-25T18:23:41Z	h17-doc-control-approver-cap	run	9c587355	a5b08418015c696f	exit 0, 0.1 s	holds
+2026-12-25T18:23:41Z	h17-doc-control-sign-as-self-only	run	9c587355	d4689c6036818698	exit 0, 0.1 s	holds
+2026-12-25T18:23:41Z	h17-doc-control-reject-needs-note	run	9c587355	b538beba5cca1cc8	exit 0, 0.1 s	holds
+2026-12-25T18:23:41Z	h17-doc-control-numbers-without-gaps	run	9c587355	124320816c609d6f	exit 0, 0.1 s	holds
+2026-12-25T18:23:41Z	h17-doc-control-read-only-when-effective	run	9c587355	b538beba5cca1cc8	exit 0, 0.1 s	holds
+2026-12-25T18:23:41Z	h17-doc-control-one-confirmation-per-person	run	9c587355	124320816c609d6f	exit 0, 0.1 s	holds
+2026-12-25T18:23:41Z	h17-doc-control-readers-live-members	run	9c587355	5840b9c9ca0f50d1	exit 0, 0.1 s	holds
+2026-12-25T18:23:41Z	h17-doc-control-list-never-loads-team	run	9c587355	c213e85caabdc344	exit 0, 0.1 s	holds
+2026-12-25T18:23:41Z	h17-doc-control-retire-admin-only	run	9c587355	77e19e9b6cc5f27e	exit 0, 0.1 s	holds
+2026-12-25T18:23:42Z	h17-doc-control-delete-blocked	run	9c587355	6a62bdfc72875e82	exit 0, 0.1 s	holds
+2026-12-25T18:23:42Z	h17-doc-control-doc-json-unchanged	run	9c587355	f26a4c2848b95723	exit 0, 0.1 s	holds
+2026-12-25T18:23:42Z	h17-doc-control-notices-best-effort	run	9c587355	a648dbefa43b9143	exit 0, 0.1 s	holds
+2026-12-25T18:23:42Z	h17-doc-control-team-notice-paged-in-background	run	9c587355	a648dbefa43b9143	exit 0, 0.1 s	holds
+2026-12-25T18:23:42Z	h17-doc-control-not-a-product	run	9c587355	e71a41d53672876e	exit 0, 0.1 s	holds
+2026-12-25T18:23:42Z	h17-doc-control-no-new-errortext	run	9c587355	757e9c2436ada809	exit 0, 0.1 s	holds
+2026-12-25T18:23:42Z	h18-cards-team-member-only	run	9c587355	3b92df0ddeff8d69	exit 0, 0.1 s	holds
+2026-12-25T18:23:42Z	h18-cards-strict-bodies	run	9c587355	abd0886b34bd809b	exit 0, 0.1 s	holds
+2026-12-25T18:23:42Z	h18-cards-server-sets-owner-fields	run	9c587355	fa5f65394d455bba	exit 0, 0.1 s	holds
+2026-12-25T18:23:43Z	h18-cards-limits	run	9c587355	b6b2e2a87aea3c4a	exit 0, 0.1 s	holds
+2026-12-25T18:23:43Z	h18-cards-kind-immutable	run	9c587355	99882f78d4393cc3	exit 0, 0.1 s	holds
+2026-12-25T18:23:43Z	h18-cards-hidden-values-kept	run	9c587355	b6b2e2a87aea3c4a	exit 0, 0.1 s	holds
+2026-12-25T18:23:43Z	h18-cards-hidden-values-not-returned	run	9c587355	ee08d979ef176d4f	exit 0, 0.1 s	holds
+2026-12-25T18:23:43Z	h18-cards-used-option-not-removed	run	9c587355	99882f78d4393cc3	exit 0, 0.1 s	holds
+2026-12-25T18:23:43Z	h18-cards-used-stage-not-removed	run	9c587355	99882f78d4393cc3	exit 0, 0.1 s	holds
+2026-12-25T18:23:43Z	h18-cards-definition-version-checked	run	9c587355	1d9f4c923fbc8503	exit 0, 0.1 s	holds
+2026-12-25T18:23:43Z	h18-cards-values-validated-by-kind	run	9c587355	b6b2e2a87aea3c4a	exit 0, 0.1 s	holds
+2026-12-25T18:23:43Z	h18-cards-link-http-only	run	9c587355	ea4083b1c5366f75	exit 0, 0.2 s	holds
+2026-12-25T18:23:44Z	h18-cards-person-is-team-member	run	9c587355	7c72f2da27aace78	exit 0, 0.2 s	holds
+2026-12-25T18:23:44Z	h18-cards-patch-keeps-other-fields	run	9c587355	774856ca12df047e	exit 0, 0.1 s	holds
+2026-12-25T18:23:44Z	h18-cards-type-with-cards-not-deleted	run	9c587355	df1e4f828a348320	exit 0, 0.1 s	holds
+2026-12-25T18:23:44Z	h18-cards-lock-order	run	9c587355	b6b2e2a87aea3c4a	exit 0, 0.1 s	holds
+2026-12-25T18:23:44Z	h18-cards-notice-only-on-stage-entry	run	9c587355	8eddd43b3ebdc667	exit 0, 0.1 s	holds
+2026-12-25T18:23:44Z	h18-cards-notice-never-to-actor	run	9c587355	fd66f62331185a2f	exit 0, 0.1 s	holds
+2026-12-25T18:23:44Z	h18-cards-notice-best-effort-after-commit	run	9c587355	8eddd43b3ebdc667	exit 0, 0.1 s	holds
+2026-12-25T18:23:44Z	h18-cards-no-notice-on-stage-backfill	run	9c587355	1d9f4c923fbc8503	exit 0, 0.1 s	holds
+2026-12-25T18:23:45Z	h18-cards-inbox-kind-team-scoped	run	9c587355	b4690a33f1cab9f7	exit 0, 0.1 s	holds
+2026-12-25T18:23:45Z	h18-cards-delete-clears-inbox	run	9c587355	ee08d979ef176d4f	exit 0, 0.1 s	holds
+2026-12-25T18:23:45Z	h18-cards-twelve-products	run	9c587355	91326643a44932e2	exit 0, 0.1 s	holds
+2026-12-25T18:23:45Z	h18-cards-no-new-errortext	run	9c587355	38f826353cf7ab15	exit 0, 0.1 s	holds
+2026-12-25T18:23:45Z	h19-survey-team-member-only	run	9c587355	ffdee8c802528c71	exit 0, 0.1 s	holds
+2026-12-25T18:23:45Z	h19-survey-strict-bodies	run	9c587355	a67e6111fbc1b81e	exit 0, 0.1 s	holds
+2026-12-25T18:23:45Z	h19-survey-server-sets-owner	run	9c587355	95c537f34fd84efb	exit 0, 0.1 s	holds
+2026-12-25T18:23:45Z	h19-survey-limits	run	9c587355	e5b234fa0992f10c	exit 0, 0.1 s	holds
+2026-12-25T18:23:45Z	h19-survey-one-answer-per-person	run	9c587355	27f84056860656cb	exit 0, 0.1 s	holds
+2026-12-25T18:23:46Z	h19-survey-closed-refuses-answers	run	9c587355	42f71e17447a2c58	exit 0, 0.1 s	holds
+2026-12-25T18:23:46Z	h19-survey-anonymous-stores-no-user	run	9c587355	b1a191c39a131149	exit 0, 0.1 s	holds
+2026-12-25T18:23:46Z	h19-survey-no-answer-times	run	9c587355	27f84056860656cb	exit 0, 0.1 s	holds
+2026-12-25T18:23:46Z	h19-survey-anonymous-hidden-until-closed-and-three	run	9c587355	d118743728be52a8	exit 0, 0.1 s	holds
+2026-12-25T18:23:46Z	h19-survey-results-author-only	run	9c587355	188f07e7ce77ea1c	exit 0, 0.1 s	holds
+2026-12-25T18:23:46Z	h19-survey-close-delete-author-or-admin	run	9c587355	99534d51f7c6a4ab	exit 0, 0.1 s	holds
+2026-12-25T18:23:46Z	h19-survey-answers-never-logged	run	9c587355	69fecec9af6c9f6b	exit 0, 0.1 s	holds
+2026-12-25T18:23:46Z	h19-survey-no-edit-route	run	9c587355	19b367939947c6cc	exit 0, 0.1 s	holds
+2026-12-25T18:23:46Z	h19-thirteen-products	run	9c587355	91326643a44932e2	exit 0, 0.1 s	holds
+2026-12-25T18:23:47Z	h19-survey-notice-on-publish-only	run	9c587355	13fcf2a464b0e68f	exit 0, 0.1 s	holds
+2026-12-25T18:23:47Z	h19-survey-notice-never-to-author	run	9c587355	13fcf2a464b0e68f	exit 0, 0.1 s	holds
+2026-12-25T18:23:47Z	h19-survey-notice-paged-in-background	run	9c587355	5d4a6c33ae4b7186	exit 0, 0.1 s	holds
+2026-12-25T18:23:47Z	h19-survey-notice-best-effort	run	9c587355	299e99e06234a9a5	exit 0, 0.1 s	holds
+2026-12-25T18:23:47Z	h19-survey-notice-reveals-no-answers	run	9c587355	ad612b286277b73b	exit 0, 0.1 s	holds
+2026-12-25T18:23:47Z	h19-survey-telegram-no-title	run	9c587355	aff5a0da224dda1f	exit 0, 0.1 s	holds
+2026-12-25T18:23:47Z	h19-survey-inbox-kind-team-scoped	run	9c587355	792347fa69029cdb	exit 0, 0.1 s	holds
+2026-12-25T18:23:47Z	h19-survey-delete-clears-inbox	run	9c587355	c5dee9d07f8c24ab	exit 0, 0.1 s	holds
+2026-12-25T18:23:48Z	h19-survey-notice-locks-survey	run	9c587355	edad6b85e499e102	exit 0, 0.1 s	holds
+2026-12-25T18:23:48Z	h19-recorder-channel-fixed-at-start	run	9c587355	b0bdae0eaf356499	exit 0, 0.1 s	holds
+2026-12-25T18:23:48Z	h19-recorder-releases-tracks	run	9c587355	cdb0d5036b2f9201	exit 0, 0.1 s	holds
+2026-12-25T18:23:48Z	h19-recorder-size-capped	run	9c587355	98eecfb041e189a6	exit 0, 0.1 s	holds
+2026-12-25T18:23:48Z	h19-recorder-only-when-supported	run	9c587355	98eecfb041e189a6	exit 0, 0.1 s	holds
+2026-12-25T18:23:48Z	h19-recorder-no-server-code	run	9c587355	0825a637c182aa03	exit 0, 0.1 s	holds
+2026-12-25T18:23:48Z	h19-no-new-errortext	run	9c587355	c8a38b8fba592d9a	exit 0, 0.1 s	holds
+2026-12-25T18:23:48Z	h20-comment-rights	run	9c587355	ab365c70ff60a72a	exit 0, 0.1 s	holds
+2026-12-25T18:23:48Z	h20-comment-notice-recipients	run	9c587355	2a029ad30836130b	exit 0, 0.1 s	holds
+2026-12-25T18:23:49Z	h20-comment-delete-clears-inbox	run	9c587355	8e14e3b3f2305a9a	exit 0, 0.1 s	holds
+2026-12-25T18:23:49Z	h20-comment-no-github	run	9c587355	053f5bcabf844006	exit 0, 0.1 s	holds
+2026-12-25T18:23:49Z	h20-issue-file-team-gate	run	9c587355	33eb9b2fa883ab64	exit 0, 0.1 s	holds
+2026-12-25T18:23:49Z	h20-issue-file-attachment-only	run	9c587355	672f42a51f9ba13c	exit 0, 0.1 s	holds
+2026-12-25T18:23:49Z	h20-issue-file-id-hidden	run	9c587355	2db20cd6efaf2cc2	exit 0, 0.1 s	holds
+2026-12-25T18:23:49Z	h20-blocks-same-team	run	9c587355	376cf650d0b7890c	exit 0, 0.2 s	holds
+2026-12-25T18:23:49Z	h20-blocks-no-loop	run	9c587355	6e61a67ca6804a2c	exit 0, 0.1 s	holds
+2026-12-25T18:23:49Z	h20-detail-event-no-content	run	9c587355	9500236887566b8d	exit 0, 0.1 s	holds
+2026-12-25T18:23:50Z	h20-template-labels-live	run	9c587355	30ff6470dccf5f74	exit 0, 0.1 s	holds
+2026-12-25T18:23:50Z	h20-view-private	run	9c587355	d4dbb1cfba20e11c	exit 0, 0.1 s	holds
+2026-12-25T18:23:50Z	h20-bulk-atomic	run	9c587355	293ed9e518db6998	exit 0, 0.1 s	holds
+2026-12-25T18:23:50Z	h20-bulk-cap-100	run	9c587355	964284f2ee0f5d11	exit 0, 0.1 s	holds
+2026-12-25T18:23:50Z	h20-bulk-one-notice	run	9c587355	a556657a5834bc59	exit 0, 0.1 s	holds
+2026-12-25T18:23:50Z	h20-bulk-github-sequential	run	9c587355	2d455a0ae65b501b	exit 0, 0.1 s	holds
+2026-12-25T18:23:50Z	h20-sprint-admin-only	run	9c587355	60fccdcc4af75eaa	exit 0, 0.2 s	holds
+2026-12-25T18:23:50Z	h20-sprint-roll-locked	run	9c587355	a73a650209a5cf26	exit 0, 0.1 s	holds
+2026-12-25T18:23:51Z	h20-sprint-roll-silent	run	9c587355	d33ab1abb6b0678c	exit 0, 0.1 s	holds
+2026-12-25T18:23:51Z	h20-sprint-closed-refused	run	9c587355	3bab395fe9a2149f	exit 0, 0.1 s	holds
+2026-12-25T18:23:51Z	h20-sprint-off-clears-open	run	9c587355	a73a650209a5cf26	exit 0, 0.1 s	holds
+2026-12-25T18:23:51Z	h20-strict-bodies	run	9c587355	f54405b5053f01c6	exit 0, 0.1 s	holds
+2026-12-25T18:23:58Z	h7-drive-team-gate	sync	9c587355	6908c59e9396e76b	H20: api_drive_files.go only moved the capped body reading into readUpload, still called after the team, name and folder checks; access and download are unchanged	holds
+2026-12-25T18:23:58Z	h7-drive-attachment-only	sync	9c587355	88891fdf6a8d34e4	H20: api_drive_files.go only moved the capped body reading into readUpload, still called after the team, name and folder checks; access and download are unchanged	holds
+2026-12-25T18:23:59Z	h7-drive-no-channel	sync	9c587355	6d93f806f2c610b7	H20: api_drive_files.go only moved the capped body reading into readUpload, still called after the team, name and folder checks; access and download are unchanged	holds
+2026-12-25T18:23:59Z	h8-no-user-copy	sync	9c587355	28618ca4ef38a618	H20: client.ts gained the comment, file, link, template, view, bulk and sprint calls, and the Drive upload shares upload() with issue files	holds
+2026-12-25T18:23:59Z	h9-customers-reuse-contacts	sync	9c587355	34a164e7fa95ec86	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed; client.ts gained the comment, file, link, template, view, bulk and sprint calls, and the Drive upload shares upload() with issue files	holds
+2026-12-25T18:23:59Z	h9-no-deal-value	sync	9c587355	b116caf135f8e9af	H20: types.ts gained due_date and sprint_id on Issue and the comment, file, link, template, view, bulk and sprint types; no money field	holds
+2026-12-25T18:24:00Z	h10-candidates-reuse-contacts	sync	9c587355	8c33da59c6c8a44c	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed; client.ts gained the comment, file, link, template, view, bulk and sprint calls, and the Drive upload shares upload() with issue files	holds
+2026-12-25T18:24:00Z	h10-no-interviews	sync	9c587355	bd7f7aef6fb09781	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed; client.ts gained the comment, file, link, template, view, bulk and sprint calls, and the Drive upload shares upload() with issue files; types.ts gained due_date and sprint_id on Issue and the comment, file, link, template, view, bulk and sprint types	holds
+2026-12-25T18:24:00Z	h11-no-stock	sync	9c587355	899fae95eb641eae	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed; types.ts gained due_date and sprint_id on Issue and the comment, file, link, template, view, bulk and sprint types	holds
+2026-12-25T18:24:00Z	h13-webhooks-outside-api-v1	sync	9c587355	927951c80194dc55	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed	holds
+2026-12-25T18:24:01Z	h13-tg-newest-setup-wins	sync	9c587355	82d1ad463198fc5a	H20: plugin.go gained the comment, file, link, view, bulk and sprint stores and the sprint check start and stop	holds
+2026-12-25T18:24:01Z	h13-gh-token-never-returned	sync	9c587355	f012ac92ac7f1d1f	H20: github_sync.go only added ghBulkPause and ghPushManyAsync, which calls ghPush one issue at a time and logs only the project id and error text; api_issues.go only takes due_date and sprint_id in a patch and lists them in issueDiff; decodeBody, create, delete and the push calls are unchanged	holds
+2026-12-25T18:24:01Z	h13-gh-webhook-outside-api-v1	sync	9c587355	09e53edb0c88520c	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed	holds
+2026-12-25T18:24:01Z	h13-gh-team-admin-only	sync	9c587355	8e6becd8425df085	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed	holds
+2026-12-25T18:24:02Z	h13-gh-no-backfill	sync	9c587355	ce68459309dc300f	H20: github_sync.go only added ghBulkPause and ghPushManyAsync, which calls ghPush one issue at a time and logs only the project id and error text; connect still pushes nothing	holds
+2026-12-25T18:24:02Z	h13-gh-delete-unlinks-only	sync	9c587355	e7902c7b97ad274e	H20: github_sync.go only added ghBulkPause and ghPushManyAsync, which calls ghPush one issue at a time and logs only the project id and error text; api_issues.go only takes due_date and sprint_id in a patch and lists them in issueDiff; decodeBody, create, delete and the push calls are unchanged	holds
+2026-12-25T18:24:02Z	h13-gh-base-overridable	sync	9c587355	7232c41b3679e1da	H20: github_sync.go only added ghBulkPause and ghPushManyAsync, which calls ghPush one issue at a time and logs only the project id and error text; plugin.go gained the comment, file, link, view, bulk and sprint stores and the sprint check start and stop	holds
+2026-12-25T18:24:02Z	h14-root-routes	sync	9c587355	fa47f9d070498d5b	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed	holds
+2026-12-25T18:24:03Z	h15-time-team-member-only	sync	9c587355	d66be30c52a08117	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed	holds
+2026-12-25T18:24:03Z	h15-time-estimate-not-in-issue-json	sync	9c587355	1af340033e140745	H20: api_issues.go only takes due_date and sprint_id in a patch and lists them in issueDiff; decodeBody, create, delete and the push calls are unchanged; issues.go added due_date and sprint_id to Issue and patchIssueTx; types.ts gained due_date and sprint_id on Issue and the comment, file, link, template, view, bulk and sprint types; no estimate in any of them	holds
+2026-12-25T18:24:03Z	h15-time-view-not-a-product	sync	9c587355	8da1b6ae57caa6de	H20: index.tsx only adds issueWsHandlers and reloads open issue panels after a reconnect; tracker_main.tsx adds saved views, templates, sprints and bulk selection inside the list, board and table; Time and Tests are unchanged	holds
+2026-12-25T18:24:04Z	h16-qa-team-member-only	sync	9c587355	e526ed54b4b56a38	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed	holds
+2026-12-25T18:24:04Z	h16-qa-strict-bodies	sync	9c587355	cc135c8e2bcef1a2	H20: api_issues.go only takes due_date and sprint_id in a patch and lists them in issueDiff; decodeBody, create, delete and the push calls are unchanged	holds
+2026-12-25T18:24:04Z	h16-qa-status-enum	sync	9c587355	d440585a6a1827f1	H20: types.ts gained due_date and sprint_id on Issue and the comment, file, link, template, view, bulk and sprint types; the result status type is unchanged	holds
+2026-12-25T18:24:04Z	h16-qa-create-issue-via-existing-route	sync	9c587355	7ab907516a3b5ac9	H20: client.ts gained the comment, file, link, template, view, bulk and sprint calls, and the Drive upload shares upload() with issue files	holds
+2026-12-25T18:24:05Z	h16-qa-view-not-a-product	sync	9c587355	6970eb698a1bcd7e	H20: index.tsx only adds issueWsHandlers and reloads open issue panels after a reconnect; tracker_main.tsx adds saved views, templates, sprints and bulk selection inside the list, board and table; Time and Tests are unchanged	holds
+2026-12-25T18:24:05Z	h17-doc-control-team-member-only	sync	9c587355	06b4a4bf67a1d12f	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed	holds
+2026-12-25T18:24:05Z	h17-doc-control-strict-bodies	sync	9c587355	77bca3cf8510a74b	H20: api_issues.go only takes due_date and sprint_id in a patch and lists them in issueDiff; decodeBody, create, delete and the push calls are unchanged	holds
+2026-12-25T18:24:05Z	h17-doc-control-release-immutable	sync	9c587355	524ff2af0bdca70d	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed	holds
+2026-12-25T18:24:06Z	h17-doc-control-sign-as-self-only	sync	9c587355	d4689c6036818698	H20: client.ts gained the comment, file, link, template, view, bulk and sprint calls, and the Drive upload shares upload() with issue files	holds
+2026-12-25T18:24:06Z	h17-doc-control-doc-json-unchanged	sync	9c587355	f26a4c2848b95723	H20: types.ts gained due_date and sprint_id on Issue and the comment, file, link, template, view, bulk and sprint types; the document types are unchanged	holds
+2026-12-25T18:24:06Z	h17-doc-control-not-a-product	sync	9c587355	e71a41d53672876e	H20: index.tsx only adds issueWsHandlers and reloads open issue panels after a reconnect	holds
+2026-12-25T18:24:06Z	h18-cards-team-member-only	sync	9c587355	3b92df0ddeff8d69	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed	holds
+2026-12-25T18:24:07Z	h18-cards-strict-bodies	sync	9c587355	abd0886b34bd809b	H20: api_issues.go only takes due_date and sprint_id in a patch and lists them in issueDiff; decodeBody, create, delete and the push calls are unchanged	holds
+2026-12-25T18:24:07Z	h18-cards-inbox-kind-team-scoped	sync	9c587355	b4690a33f1cab9f7	H20: inbox.go split AddActivity into AddActivities and addActivityTx with a snippet per person; the other inbox writers and ListInbox are unchanged	holds
+2026-12-25T18:24:07Z	h18-cards-twelve-products	sync	9c587355	91326643a44932e2	H20: index.tsx only adds issueWsHandlers and reloads open issue panels after a reconnect	holds
+2026-12-25T18:24:07Z	h19-survey-team-member-only	sync	9c587355	ffdee8c802528c71	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed	holds
+2026-12-25T18:24:08Z	h19-survey-strict-bodies	sync	9c587355	a67e6111fbc1b81e	H20: api_issues.go only takes due_date and sprint_id in a patch and lists them in issueDiff; decodeBody, create, delete and the push calls are unchanged	holds
+2026-12-25T18:24:08Z	h19-survey-server-sets-owner	sync	9c587355	95c537f34fd84efb	H20: api_projects.go only adds sprints to the project answer	holds
+2026-12-25T18:24:08Z	h19-survey-answers-never-logged	sync	9c587355	69fecec9af6c9f6b	H20: api_projects.go only adds sprints to the project answer; writeStoreError is unchanged	holds
+2026-12-25T18:24:08Z	h19-survey-no-edit-route	sync	9c587355	19b367939947c6cc	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed; client.ts gained the comment, file, link, template, view, bulk and sprint calls, and the Drive upload shares upload() with issue files	holds
+2026-12-25T18:24:09Z	h19-thirteen-products	sync	9c587355	91326643a44932e2	H20: index.tsx only adds issueWsHandlers and reloads open issue panels after a reconnect	holds
+2026-12-25T18:24:09Z	h19-survey-notice-reveals-no-answers	sync	9c587355	ad612b286277b73b	H20: inbox.go split AddActivity into AddActivities and addActivityTx with a snippet per person; the other inbox writers and ListInbox are unchanged	holds
+2026-12-25T18:24:09Z	h19-survey-telegram-no-title	sync	9c587355	aff5a0da224dda1f	H20: inbox.go split AddActivity into AddActivities and addActivityTx with a snippet per person; the other inbox writers and ListInbox are unchanged	holds
+2026-12-25T18:24:09Z	h19-survey-inbox-kind-team-scoped	sync	9c587355	792347fa69029cdb	H20: inbox.go split AddActivity into AddActivities and addActivityTx with a snippet per person; the other inbox writers and ListInbox are unchanged	holds
+2026-12-25T18:24:10Z	h19-survey-notice-locks-survey	sync	9c587355	edad6b85e499e102	H20: inbox.go split AddActivity into AddActivities and addActivityTx with a snippet per person; the other inbox writers and ListInbox are unchanged	holds
+2026-12-25T18:24:10Z	h19-recorder-channel-fixed-at-start	sync	9c587355	b0bdae0eaf356499	H20: index.tsx only adds issueWsHandlers and reloads open issue panels after a reconnect	holds
+2026-12-25T18:24:10Z	h19-recorder-size-capped	sync	9c587355	98eecfb041e189a6	H20: index.tsx only adds issueWsHandlers and reloads open issue panels after a reconnect	holds
+2026-12-25T18:24:11Z	h19-recorder-only-when-supported	sync	9c587355	98eecfb041e189a6	H20: index.tsx only adds issueWsHandlers and reloads open issue panels after a reconnect	holds
+2026-12-25T18:24:11Z	h19-recorder-no-server-code	sync	9c587355	0825a637c182aa03	H20: api.go gained only sprint, bulk, comment, file, blocked-by, template and view routes on the /api/v1 subrouter through route(); no older route changed; plugin.go gained the comment, file, link, view, bulk and sprint stores and the sprint check start and stop; client.ts gained the comment, file, link, template, view, bulk and sprint calls, and the Drive upload shares upload() with issue files	holds

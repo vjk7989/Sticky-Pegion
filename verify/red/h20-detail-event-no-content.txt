@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_detail_event_no_content.check.mjs
+# defect: workbench/server/api_issue_comments.go:36 edit: the event carries more than the id
+# exit: 1
+# digest: 247760fb416d086e
+FAIL  h20-detail-event-no-content. a planted defect made the check fail at workbench/server/api_issue_comments.go:36: edit: the event carries more than the id (exit 1)
+FAIL H20 detail event has no content
+  - issue_detail_changed carries more than the issue id

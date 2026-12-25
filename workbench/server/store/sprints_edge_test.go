@@ -399,9 +399,10 @@ func TestSprintEdgeClockChanges(t *testing.T) {
 		// No midnight on 8 March: the day begins at 01:00. The sprint after it is at midnight again.
 		{"Havana, skipped midnight between", "America/Havana", "2026-03-01", []string{"2026-03-01T05:00:00Z", "2026-03-08T05:00:00Z", "2026-03-15T04:00:00Z", "2026-03-22T04:00:00Z"}},
 		{"Havana, skipped midnight first", "America/Havana", "2026-03-08", []string{"2026-03-08T05:00:00Z", "2026-03-15T04:00:00Z", "2026-03-22T04:00:00Z", "2026-03-29T04:00:00Z"}},
-		// Midnight of 1 November comes twice: the first counts.
-		{"Havana, doubled midnight between", "America/Havana", "2026-10-25", []string{"2026-10-25T04:00:00Z", "2026-11-01T04:00:00Z", "2026-11-08T05:00:00Z", "2026-11-15T05:00:00Z"}},
-		{"Havana, doubled midnight first", "America/Havana", "2026-11-01", []string{"2026-11-01T04:00:00Z", "2026-11-08T05:00:00Z", "2026-11-15T05:00:00Z", "2026-11-22T05:00:00Z"}},
+		// Midnight of 2 November 2025 comes twice: the first counts. Not 2026: tz
+		// releases disagree on whether Cuba changes its clocks that autumn.
+		{"Havana, doubled midnight between", "America/Havana", "2025-10-26", []string{"2025-10-26T04:00:00Z", "2025-11-02T04:00:00Z", "2025-11-09T05:00:00Z", "2025-11-16T05:00:00Z"}},
+		{"Havana, doubled midnight first", "America/Havana", "2025-11-02", []string{"2025-11-02T04:00:00Z", "2025-11-09T05:00:00Z", "2025-11-16T05:00:00Z", "2025-11-23T05:00:00Z"}},
 		// Half an hour.
 		{"Lord Howe, autumn", "Australia/Lord_Howe", "2026-03-30", []string{"2026-03-29T13:00:00Z", "2026-04-05T13:30:00Z", "2026-04-12T13:30:00Z", "2026-04-19T13:30:00Z"}},
 		{"Lord Howe, spring", "Australia/Lord_Howe", "2026-09-28", []string{"2026-09-27T13:30:00Z", "2026-10-04T13:00:00Z", "2026-10-11T13:00:00Z", "2026-10-18T13:00:00Z"}},

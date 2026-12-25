@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/store/issue_templates.go","find":"ARRAY(SELECT l.id FROM wb_labels l WHERE l.id = ANY(t.label_ids) ORDER BY l.id)","replace":"t.label_ids","why":"deleted labels are given"},
+  {"file":"workbench/server/store/issue_templates.go","find":"\tif err = checkMeta(ctx, tx, t.ProjectID, \"\", \"\", t.LabelIDs); err != nil {\n\t\treturn err\n\t}\n","replace":"","why":"a new template takes labels of another team"},
+  {"file":"workbench/server/store/issue_templates.go","find":"\tif p.LabelIDs != nil {\n\t\tif err = checkMeta(","replace":"\tif p.LabelIDs != nil && t.Name != orig.Name {\n\t\tif err = checkMeta(","why":"a patch takes labels of another team"}
+]

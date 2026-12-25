@@ -1,0 +1,9 @@
+# made by 100x verify mutate
+# command: node verify/h20_comment_rights.check.mjs
+# defect: workbench/server/api_issue_comments.go:103 edit: a team admin rewrites someone else's comment
+# exit: 1
+# digest: ab3bd2b834fa8ce7
+FAIL  h20-comment-rights. a planted defect made the check fail at workbench/server/api_issue_comments.go:103: edit: a team admin rewrites someone else's comment (exit 1)
+FAIL H20 comment rights
+  - edit: the store is reached before the author check
+  - edit: a team admin is let in

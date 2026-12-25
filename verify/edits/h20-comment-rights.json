@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/api_issue_comments.go","find":"if c.UserID != requestUser(r) {","replace":"if c.UserID != requestUser(r) && !p.isTeamAdmin(requestUser(r), proj.TeamID) {","why":"a team admin rewrites someone else's comment"},
+  {"file":"workbench/server/api_issue_comments.go","find":"c.UserID != user && !p.isTeamAdmin(user, proj.TeamID)","replace":"c.UserID != user && !p.API.HasPermissionToTeam(user, proj.TeamID, \"view_team\")","why":"any team member deletes a comment"},
+  {"file":"workbench/server/api_issue_comments.go","find":"\tissue, proj := p.issueAccess(w, mux.SetURLVars(r, map[string]string{\"issue_id\": c.IssueID}))\n\tif issue == nil {\n\t\treturn nil, nil, nil\n\t}\n","replace":"\tissue, _ := p.issues.GetIssue(r.Context(), c.IssueID)\n\tproj, _ := p.store.GetProject(r.Context(), issue.ProjectID)\n","why":"someone who left the team still edits a comment"}
+]

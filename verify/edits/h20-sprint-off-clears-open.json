@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/store/sprints.go","find":"(sprint_id = ANY($2) OR sprint_id IN `+projectSprintIDs+` AND `+unfinished+`)`","replace":"(sprint_id = ANY($2))`","why":"unfinished issues keep the closed sprint"},
+  {"file":"workbench/server/store/sprints.go","find":"(sprint_id = ANY($2) OR sprint_id IN `+projectSprintIDs+` AND `+unfinished+`)`","replace":"(sprint_id = ANY($2) OR sprint_id IN `+projectSprintIDs+`)`","why":"finished issues lose their sprint"},
+  {"file":"workbench/server/store/sprints.go","find":"DELETE FROM wb_sprints WHERE project_id = $1 AND closed_at = 0 AND start_at > $2 RETURNING id","replace":"DELETE FROM wb_sprints WHERE project_id = $1 AND closed_at = 0 AND start_at > $2 AND number < 0 RETURNING id","why":"the sprint that has not started stays"}
+]

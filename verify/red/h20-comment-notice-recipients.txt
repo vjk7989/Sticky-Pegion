@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_comment_notice_recipients.check.mjs
+# defect: workbench/server/issue_comment_notify.go:48 edit: bots are told
+# exit: 1
+# digest: 2ef4f2bd8b935649
+FAIL  h20-comment-notice-recipients. a planted defect made the check fail at workbench/server/issue_comment_notify.go:48: edit: bots are told (exit 1)
+FAIL H20 comment notice recipients
+  - notifyIssueComment: a bot, a deactivated user or an outsider is told

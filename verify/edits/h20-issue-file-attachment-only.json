@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/api_issue_files.go","find":"h.Set(\"Content-Type\", \"application/octet-stream\")","replace":"h.Set(\"Content-Type\", f.MimeType)","why":"the stored type is sent, so HTML runs"},
+  {"file":"workbench/server/api_issue_files.go","find":"mime.FormatMediaType(\"attachment\",","replace":"mime.FormatMediaType(\"inline\",","why":"the file opens in the page"},
+  {"file":"workbench/server/api_issue_files.go","find":"\th.Set(\"X-Content-Type-Options\", \"nosniff\")\n","replace":"","why":"the browser may guess the type"}
+]

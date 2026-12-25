@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_comment_delete_clears_inbox.check.mjs
+# defect: workbench/server/store/issue_comments.go:178 edit: the notices of a deleted comment stay
+# exit: 1
+# digest: ece1ed40eedf19bc
+FAIL  h20-comment-delete-clears-inbox. a planted defect made the check fail at workbench/server/store/issue_comments.go:178: edit: the notices of a deleted comment stay (exit 1)
+FAIL H20 comment delete clears inbox
+  - DeleteIssueComment: the comment and its notices do not change together

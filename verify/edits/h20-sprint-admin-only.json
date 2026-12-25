@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/api_sprints.go","find":"if proj == nil || !p.requireTeamAdmin(w, r, proj.TeamID) {","replace":"if proj == nil {","why":"any member changes the sprints"},
+  {"file":"workbench/server/api_sprints.go","find":"\tproj := p.sprintAdmin(w, r)\n\tif proj == nil {\n\t\treturn\n\t}\n\tif err := p.sprints.DisableSprints","replace":"\tproj := p.projectAccess(w, r, mux.Vars(r)[\"project_id\"])\n\tif proj == nil {\n\t\treturn\n\t}\n\tif err := p.sprints.DisableSprints","why":"any member turns sprints off"},
+  {"file":"webapp/workbench/src/components/sprint_dialog.tsx","find":"{settings && isTeamAdmin && (","replace":"{settings && (","why":"members are offered the settings"}
+]

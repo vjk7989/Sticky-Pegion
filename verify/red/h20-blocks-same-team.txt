@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_blocks_same_team.check.mjs
+# defect: workbench/server/store/issue_blocks.go:99 edit: an issue of another team is linked
+# exit: 1
+# digest: 5026f445bf9e032d
+FAIL  h20-blocks-same-team. a planted defect made the check fail at workbench/server/store/issue_blocks.go:99: edit: an issue of another team is linked (exit 1)
+FAIL H20 blocks same team
+  - AddIssueBlock: the teams of both live issues are not compared before the link is written

@@ -201,7 +201,7 @@ Waiting on the user: move to the `stickypigeon` org only after the full product 
 | H17 | Controlled documents (QMS) | `[x]` | closed |
 | H18 | Custom cards | `[x]` | closed |
 | H19 | Surveys + screen recorder | `[.]` | both parts merged to master (PR #20, PR #21); open: one real recording by the user |
-| H20 | Tracker upgrade (comments, files, due dates, blocked-by, templates, saved views, bulk edit, sprints) | `[.]` | plan done, 3 PRs; PR 1 in development |
+| H20 | Tracker upgrade (comments, files, due dates, blocked-by, templates, saved views, bulk edit, sprints) | `[.]` | all 3 PRs built and tested (#22, #23 CI clean, #24 in CI); waits for the user's test and the merges |
 | H3 | Inbox + MetaBrain (ADR-021..023; plan §6): H3.1 migration+refs store | `[x]` |  |
 | H3.2 | inbox/activity store | `[x]` |  |
 | H3.3 | post hooks + publishToUser | `[x]` |  |
@@ -566,7 +566,7 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H20.T5 | test writer: api_tracker_views_edge_test.go, api_issue_bulk_edge_test.go, github_bulk_edge_test.go | `[x]` | done 2026-12-25; 20 tests, no bug found |
 | H20.T6 | test writer: components/templates_edge.test.tsx, components/saved_views_edge.test.tsx, components/bulk_bar_edge.test.tsx, components/tracker_bulk_edge.test.tsx | `[x]` | done 2026-12-25; 147 tests, planted mistakes 44/45 caught (1 equivalent), 4 real bugs found and fixed; waits for the final run |
 | H20.G2 | runner (Haiku): as G1, PR 2 lines | `[x]` | done 2026-12-25 |
-| H20.R2 | orchestrator: push, PR 2, CI, merge on the user's word | `[.]` | draft PR #23, CI running; merge after #22 |
+| H20.R2 | orchestrator: push, PR 2, CI, merge on the user's word | `[.]` | PR #23, CI clean (26 pass, only the 2 known AWS failures); merge after #22 on the user's word |
 | H20.27 | A: store/migrations/000020_sprints.up.sql, store/sprints.go, store/sprints_test.go | `[x]` | done 2026-12-25 |
 | H20.28 | B: pins 19→20, group P1 | `[x]` | done 2026-12-25 |
 | H20.29 | B: pins 19→20, group P2 | `[x]` | done 2026-12-25 |
@@ -583,8 +583,8 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H20.T8 | test writer: api_sprints_edge_test.go, sprint_tick_edge_test.go | `[x]` | done 2026-12-25; 18 tests, planted mistakes 43/43 caught |
 | H20.T9 | test writer: sprints_edge.test.ts, store_sprints_edge.test.ts, components/sprint_dialog_edge.test.tsx, components/tracker_sprints_edge.test.tsx | `[x]` | done 2026-12-25; 165 tests, planted mistakes 46/46 caught, 1 real bug found and fixed |
 | H20.G3 | runner (Haiku): as G1, PR 3 lines | `[x]` | done 2026-12-25 |
-| H20.R3 | orchestrator: push, PR 3, CI, manual test in §10, merge on the user's word | `[.]` | draft PR open, CI running; merge after #22 and #23 |
-| H20.V100 | 1 agent: rows in §8 | `[ ]` |  |
+| H20.R3 | orchestrator: push, PR 3, CI, manual test in §10, merge on the user's word | `[.]` | draft PR #24, CI running again with the Cuba test dates fixed; preview has all 3 parts, user's test (plan section 10) open; merge after #22 and #23 |
+| H20.V100 | 1 agent: rows in §8 | `[x]` | 22 new rows, 200/200 hold, planted mistakes 75/75 caught, done 2026-12-25 |
 
 ### H19 Surveys + screen recorder (plan: docs/plans/phase-3-h19-surveys-recorder.md)
 

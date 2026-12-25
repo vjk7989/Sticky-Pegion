@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_view_private.check.mjs
+# defect: workbench/server/store/tracker_views.go:47 edit: everyone's private views are listed
+# exit: 1
+# digest: 8c3eb93fd0af15bc
+FAIL  h20-view-private. a planted defect made the check fail at workbench/server/store/tracker_views.go:47: edit: everyone's private views are listed (exit 1)
+FAIL H20 view private
+  - ListTrackerViews: gives private views of others

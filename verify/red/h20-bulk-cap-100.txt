@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: node verify/h20_bulk_cap_100.check.mjs
+# defect: workbench/server/store/issue_bulk.go:12 edit: the server takes 1000
+# exit: 1
+# digest: e70f0e1526dccd3f
+FAIL  h20-bulk-cap-100. a planted defect made the check fail at workbench/server/store/issue_bulk.go:12: edit: the server takes 1000 (exit 1)
+FAIL H20 bulk cap 100
+  - the server cap is not 100

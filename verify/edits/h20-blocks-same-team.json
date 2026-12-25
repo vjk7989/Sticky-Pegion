@@ -1,0 +1,5 @@
+[
+  {"file":"workbench/server/store/issue_blocks.go","find":"\tif team != blockerTeam {\n\t\treturn false, invalid(\"blocked_by\", \"belongs to another team\")\n\t}\n","replace":"\t_ = blockerTeam\n","why":"an issue of another team is linked"},
+  {"file":"workbench/server/store/issue_blocks.go","find":"`SELECT p.team_id`+liveIssueSQL, blockedByID).Scan","replace":"`SELECT p.team_id`+liveIssueSQL, issueID).Scan","why":"the issue's team is compared with itself"},
+  {"file":"workbench/server/api_issue_blocks.go","find":"\tissue, _ := p.issueAccess(w, r)\n\tif issue == nil {\n\t\treturn\n\t}\n\tp.writeIssueBlocks(w, r, http.StatusOK, issue.ID)","replace":"\tp.writeIssueBlocks(w, r, http.StatusOK, mux.Vars(r)[\"issue_id\"])","why":"links are read without a team check"}
+]
