@@ -3,7 +3,7 @@
 
 import React, {useEffect, useRef, useState} from 'react';
 
-import {PRIORITIES} from './issue_list';
+import {DueDate, PRIORITIES} from './issue_list';
 
 import {getProject, listIssues} from '../client';
 import {applyFilters} from '../filters';
@@ -27,7 +27,7 @@ const NO_NAMES: Record<string, string> = {};
 const EMPTY = '—';
 const UNAVAILABLE = 'Unavailable';
 
-type Column = 'key' | 'title' | 'status' | 'priority' | 'assignee' | 'milestone' | 'component' | 'labels' | 'updated';
+type Column = 'key' | 'title' | 'status' | 'priority' | 'assignee' | 'milestone' | 'component' | 'labels' | 'due' | 'updated';
 
 const COLUMNS: Array<{id: Column; name: string}> = [
     {id: 'key', name: 'Key'},
@@ -38,6 +38,7 @@ const COLUMNS: Array<{id: Column; name: string}> = [
     {id: 'milestone', name: 'Milestone'},
     {id: 'component', name: 'Component'},
     {id: 'labels', name: 'Labels'},
+    {id: 'due', name: 'Due'},
     {id: 'updated', name: 'Updated'},
 ];
 
@@ -125,6 +126,7 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
         case 'milestone': return ranked(metaText(i.milestone_id, projectMilestones));
         case 'component': return ranked(metaText(i.component_id, projectComponents));
         case 'labels': return (i.label_ids ?? []).length === 0 ? [2, ''] : [0, labelNames(i).map((n) => n.toLowerCase()).sort().join(', ')];
+        case 'due': return i.due_date ? [0, i.due_date] : [2, ''];
         default: return i.update_at;
         }
     };
@@ -137,6 +139,8 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
 
     const projectIssues = allIssues.filter((i) => i.project_id === project.id);
     const projectIssueCount = projectIssues.length;
+    const hasDue = projectIssues.some((i) => i.due_date);
+    const columns = hasDue ? COLUMNS : COLUMNS.filter((c) => c.id !== 'due');
     const filtered = applyFilters(projectIssues, filters);
     const rows = sort ? filtered.map((issue, index) => ({issue, index, key: sortKey(issue, sort.col)})).sort((a, b) => {
         const c = compareKeys(a.key, b.key);
@@ -153,7 +157,7 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                 <caption style={styles.srOnly}>{'Issues'}</caption>
                 <thead>
                     <tr>
-                        {COLUMNS.map((c) => (
+                        {columns.map((c) => (
                             <th
                                 key={c.id}
                                 scope='col'
@@ -211,6 +215,16 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                                         </span>
                                     ))}
                                 </td>
+                                {hasDue && (
+                                    <td style={styles.td}>
+                                        {issue.due_date ? (
+                                            <DueDate
+                                                issue={issue}
+                                                status={statuses.find((s) => s.id === issue.status_id)}
+                                            />
+                                        ) : EMPTY}
+                                    </td>
+                                )}
                                 <td style={styles.td}>{issue.update_at ? new Date(issue.update_at).toLocaleDateString() : EMPTY}</td>
                             </tr>
                         );

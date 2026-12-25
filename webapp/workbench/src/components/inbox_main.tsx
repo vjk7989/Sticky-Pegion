@@ -22,9 +22,14 @@ const CHANGE_PHRASE: Record<string, string> = {
     priority: 'priority changed',
     assignee_id: 'assignee changed',
     description: 'description edited',
+    due_date: 'due date changed',
 };
 
 function summarize(item: InboxItem): string {
+    if (item.activity_kind === 'comment') {
+        const words = item.snippet?.trim();
+        return words ? `commented: ${words}` : 'commented';
+    }
     const changes = item.changes;
     const phrases = changes && typeof changes === 'object' && !Array.isArray(changes) ? Object.keys(changes).filter((k) => k in CHANGE_PHRASE).map((k) => CHANGE_PHRASE[k]) : [];
     if (phrases.length > 0) {

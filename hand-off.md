@@ -109,6 +109,10 @@ _Last updated: 2026-12-23, Phase 3 H18 Custom cards closed (PR #19). Read this, 
 
 ## Next step
 - **H20 Tracker upgrade (current), branch `ci/h20-tracker`.** User answers 2026-12-25: comments and files live on the issue (inbox notice to mentioned, assigned and already involved people); due dates; blocked-by links; templates; saved views; bulk edit; repeating sprints that start by themselves and move unfinished issues on; no Linear import. The user runs and tests the app when it is done. Plan: `docs/plans/phase-3-h20-tracker.md`.
+  - Backlog from H20: `components/doc_aside.tsx:219` clears the document comment box after a send, so text typed meanwhile is lost (same bug as fixed in `issue_comments.tsx`). The Tracker loads only the first 200 issues of a project; raise this right after H20.
+  - Accepted limit: when an issue or project is deleted, comment text already in inboxes stays there (issue titles did so before H20).
+  - Backlog: uploading a file with a quote mark in its name gives a 500 on the Windows preview, in Drive and on issues alike (WriteFile fails; probably the Windows file name rules, not checked on Linux).
+  - Preview has the H20 PR 1 plugin (`G:/gotmp/com.stickypigeon.workbench-h20a.tar.gz`) and a second user `tester` (same password as admin). API trial on 2026-12-25 passed: comments, notices, files, due dates, blocked-by. No screen seen in a browser yet.
 - The Go build cache was cleared 2026-12-25 with the user's yes, so the next Go build is slow. The throwaway Postgres cluster is deleted; recreate it on 5455 (see Gotchas).
 0. **H19 PR 1 (surveys), 2026-12-24.** Code committed on `ci/h19-surveys` (79082165). Local gate green: web 252 suites / 7,145 pass + 1 todo; server root 1,327 and store 1,015, no failures; branding 429 pass and the 4 known failures. Next:
    - Surveys: merged to master 2026-12-24 (PR #20). Known CI failures only: docs-preview, deploy / deploy, the S3 preview deletion.

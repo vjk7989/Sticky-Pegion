@@ -45,6 +45,28 @@ func newRouter(p *Plugin) *mux.Router {
 		http.MethodDelete: p.withIssues(p.handleDeleteIssue),
 	}))
 	api.HandleFunc("/issues/{issue_id}/backlinks", route(map[string]http.HandlerFunc{http.MethodGet: p.withIssues(p.withInboxAPI(p.handleBacklinks))}))
+	ic := p.withIssueComments
+	api.HandleFunc("/issues/{issue_id}/comments", route(map[string]http.HandlerFunc{
+		http.MethodGet:  ic(p.handleListIssueComments),
+		http.MethodPost: ic(p.handleCreateIssueComment),
+	}))
+	api.HandleFunc("/issue_comments/{comment_id}", route(map[string]http.HandlerFunc{
+		http.MethodPatch:  ic(p.handlePatchIssueComment),
+		http.MethodDelete: ic(p.handleDeleteIssueComment),
+	}))
+	f := p.withIssueFiles
+	api.HandleFunc("/issues/{issue_id}/files", route(map[string]http.HandlerFunc{
+		http.MethodGet:  f(p.handleListIssueFiles),
+		http.MethodPost: f(p.handleUploadIssueFile),
+	}))
+	api.HandleFunc("/issue_files/{file_id}/download", route(map[string]http.HandlerFunc{http.MethodGet: f(p.handleDownloadIssueFile)}))
+	api.HandleFunc("/issue_files/{file_id}", route(map[string]http.HandlerFunc{http.MethodDelete: f(p.handleDeleteIssueFile)}))
+	b := p.withIssueBlocks
+	api.HandleFunc("/issues/{issue_id}/blocks", route(map[string]http.HandlerFunc{
+		http.MethodGet:  b(p.handleListIssueBlocks),
+		http.MethodPost: b(p.handleAddIssueBlock),
+	}))
+	api.HandleFunc("/issues/{issue_id}/blocks/{blocked_by_id}", route(map[string]http.HandlerFunc{http.MethodDelete: b(p.handleRemoveIssueBlock)}))
 	api.HandleFunc("/inbox", route(map[string]http.HandlerFunc{http.MethodGet: p.withInboxAPI(p.handleListInbox)}))
 	api.HandleFunc("/inbox/read", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkRead)}))
 	api.HandleFunc("/inbox/read_all", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkAllRead)}))

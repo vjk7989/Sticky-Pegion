@@ -3,15 +3,22 @@
 
 import React, {useEffect, useRef, useState} from 'react';
 
+import AssigneePicker from './assignee_picker';
 import Backlinks from './backlinks';
 import {control} from './controls';
+import IssueBlocks from './issue_blocks';
+import IssueComments, {useTeamPeople} from './issue_comments';
+import IssueFiles from './issue_files';
 import IssueTime from './issue_time';
 import {LabelPicker, MetaSelect} from './meta_pickers';
+import {useHostSelector} from './tracker_main';
 
 import {ApiError, deleteIssue, getProject, patchIssue} from '../client';
+import {isOverdue} from '../due_date';
 import {dispatch, getState, useTrackerState} from '../store';
 import {sp} from '../style_tokens';
 import type {IssuePatch, Project, Status} from '../types';
+import {userTimezone} from '../tz';
 
 type Props = {
     project: Project;
@@ -71,7 +78,7 @@ const styles = {
 } satisfies Record<string, React.CSSProperties>;
 
 const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onClose}: Props) => {
-    const {issues, milestones, components, labels} = useTrackerState();
+    const {projects, issues, milestones, components, labels} = useTrackerState();
     const issue = issues.find((i) => i.id === issueId);
     const [statuses, setStatuses] = useState<Status[]>([]);
     const [error, setError] = useState('');
@@ -187,7 +194,7 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
         }
     };
 
-    const savePicker = async (field: 'milestone_id' | 'component_id' | 'label_ids', value: string | string[]) => {
+    const savePicker = async (field: 'milestone_id' | 'component_id' | 'label_ids' | 'due_date', value: string | string[]) => {
         const current = getState().issues.find((i) => i.id === issue.id);
         if (!current) {
             return;
@@ -360,6 +367,11 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
                     ))}
                 </select>
             </label>
+            <DueDateField
+                value={issue.due_date ?? ''}
+                category={statuses.find((s) => s.id === issue.status_id)?.category}
+                onSave={(value) => savePicker('due_date', value)}
+            />
             <MetaSelect
                 name='Milestone'
                 value={issue.milestone_id ?? ''}
@@ -377,34 +389,12 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
                 labels={Object.values(labels[project.team_id] ?? NO_ITEMS).sort((a, b) => a.name.localeCompare(b.name))}
                 onChange={(ids) => savePicker('label_ids', ids)}
             />
-            <div style={styles.field}>
-                <span style={styles.label}>{'Assignee'}</span>
-                {issue.assignee_id ? (
-                    <>
-                        <span>{issue.assignee_id === currentUserId ? 'You' : issue.assignee_id}</span>
-                        <button
-                            type='button'
-                            style={styles.button}
-                            onClick={() => save({assignee_id: ''})}
-                        >
-                            {'Unassign'}
-                        </button>
-                    </>
-                ) : (
-                    <>
-                        <span style={styles.muted}>{'Unassigned'}</span>
-                        {currentUserId && (
-                            <button
-                                type='button'
-                                style={styles.button}
-                                onClick={() => save({assignee_id: currentUserId})}
-                            >
-                                {'Assign to me'}
-                            </button>
-                        )}
-                    </>
-                )}
-            </div>
+            <AssigneeRow
+                teamId={project.team_id}
+                value={issue.assignee_id}
+                currentUserId={currentUserId}
+                onAssign={(id) => save({assignee_id: id})}
+            />
             <Backlinks
                 issueId={issue.id}
                 currentTeamId={currentTeamId}
@@ -414,6 +404,16 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
                 issueId={issue.id}
                 teamId={currentTeamId}
                 currentUserId={currentUserId}
+            />
+            <IssueFiles
+                issueId={issue.id}
+                teamId={project.team_id}
+                currentUserId={currentUserId}
+            />
+            <IssueBlocks
+                issueId={issue.id}
+                teamId={project.team_id}
+                projects={projects.filter((p) => p.team_id === project.team_id)}
             />
             <div style={styles.muted}>{`Created ${relativeTime(issue.create_at)}`}</div>
             <div style={styles.muted}>{`Updated ${relativeTime(issue.update_at)}`}</div>
@@ -454,8 +454,104 @@ const IssueAside = ({project, issueId, currentUserId, currentTeamId, teams, onCl
                     </button>
                 </div>
             )}
+            <IssueComments
+                issueId={issue.id}
+                teamId={project.team_id}
+                currentUserId={currentUserId}
+            />
         </aside>
     );
 };
+
+type DueDateProps = {
+    value: string;
+    category?: Status['category'];
+    onSave: (value: string) => void;
+};
+
+function DueDateField({value, category, onSave}: DueDateProps) {
+    const [draft, setDraft] = useState<string | null>(null); // a half-typed date
+    const tz = useHostSelector((s) => userTimezone(s as Parameters<typeof userTimezone>[0]));
+
+    // A date input reports a change for every complete value on the way ("1" before "12"), so save once, on blur or Enter.
+    // A half-typed date reads as '' with badInput: that is not a request to clear.
+    const commit = (input: HTMLInputElement) => {
+        if (draft === null) {
+            return;
+        }
+        setDraft(null);
+        if (!input.validity.badInput && draft !== value && (draft === '' || (draft >= '2000-01-01' && draft <= '2099-12-31'))) {
+            onSave(draft);
+        }
+    };
+
+    return (
+        <div style={styles.field}>
+            <label style={styles.field}>
+                <span style={styles.label}>{'Due date'}</span>
+                <input
+                    type='date'
+                    min='2000-01-01'
+                    max='2099-12-31'
+                    style={control.input}
+                    value={draft ?? value}
+                    onChange={(e) => setDraft(e.target.value)}
+                    onBlur={(e) => commit(e.currentTarget)}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                            commit(e.currentTarget);
+                        } else if (e.key === 'Escape' && draft !== null) {
+                            e.stopPropagation(); // drops the draft only, the panel stays open
+                            setDraft(null);
+                        }
+                    }}
+                />
+            </label>
+            {isOverdue(value, category, tz) && <span style={{color: sp.warning, fontSize: sp.fontSize12}}>{'Overdue'}</span>}
+        </div>
+    );
+}
+
+type AssigneeProps = {
+    teamId: string;
+    value: string;
+    currentUserId: string;
+    onAssign: (userId: string) => void;
+};
+
+// The picker names the assignee; the text stands in while the team's people are not available.
+function AssigneeRow({teamId, value, currentUserId, onAssign}: AssigneeProps) {
+    const {users} = useTeamPeople(teamId);
+    return (
+        <div style={styles.field}>
+            <span style={styles.label}>{'Assignee'}</span>
+            {users.length === 0 && !value && <span style={styles.muted}>{'Unassigned'}</span>}
+            {users.length === 0 && value && <span>{value === currentUserId ? 'You' : value}</span>}
+            <AssigneePicker
+                teamId={teamId}
+                value={value}
+                onChange={onAssign}
+            />
+            {value && (
+                <button
+                    type='button'
+                    style={styles.button}
+                    onClick={() => onAssign('')}
+                >
+                    {'Unassign'}
+                </button>
+            )}
+            {!value && currentUserId && (
+                <button
+                    type='button'
+                    style={styles.button}
+                    onClick={() => onAssign(currentUserId)}
+                >
+                    {'Assign to me'}
+                </button>
+            )}
+        </div>
+    );
+}
 
 export default IssueAside;
