@@ -2,7 +2,7 @@
 // See LICENSE.txt for license information.
 
 import {pluginId} from './manifest';
-import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Card, CardType, CardTypeInput, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocReaders, DocRelease, DocReleaseDetail, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, GithubStatus, HostChannel, HRProfile, HRProfileInput, InboxPage, Issue, IssueBlocks, IssueComment, IssueFile, IssueFilter, IssuePatch, IssueTime, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewProject, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, ProjectTests, ProjectTime, Room, RoomInput, RoomMove, Survey, SurveyAnswers, SurveyInput, SurveyListItem, SurveyResults, Teamspace, TeamUser, TelegramStatus, TestCase, TestResult, TestRunDetail, TestRunSummary, TestStatus, TestSuite, TimeOff, TimeOffInput, TimeOffPatch, TimeReportView, Vacancy, VacancyInput} from './types';
+import type {Application, ApplicationInput, ApplicationPatch, AssignedIssue, AutocompleteUser, Backlink, Calendar, CalendarEvent, CalendarPatch, Card, CardType, CardTypeInput, Component, Contact, ContactInput, ContactPatch, Department, DepartmentInput, DepartmentPatch, Doc, DocComment, DocMeta, DocNav, DocReaders, DocRelease, DocReleaseDetail, DocVersion, DocVersionMeta, DriveFile, DriveFolder, DriveListing, EventPatch, EventRange, Funnel, FunnelInput, GithubStatus, HostChannel, HRProfile, HRProfileInput, InboxPage, Issue, IssueBlocks, IssueBulkPatch, IssueComment, IssueFile, IssueFilter, IssuePatch, IssueTemplate, IssueTime, Label, Lead, LeadInput, LeadPatch, Milestone, NewCalendar, NewEvent, NewIssue, NewIssueTemplate, NewProject, NewTrackerView, PeopleListing, Product, ProductCategory, ProductInput, Project, ProjectDetail, ProjectTests, ProjectTime, Room, RoomInput, RoomMove, Survey, SurveyAnswers, SurveyInput, SurveyListItem, SurveyResults, Teamspace, TeamUser, TelegramStatus, TestCase, TestResult, TestRunDetail, TestRunSummary, TestStatus, TestSuite, TimeOff, TimeOffInput, TimeOffPatch, TimeReportView, TrackerView, Vacancy, VacancyInput} from './types';
 
 export class ApiError extends Error {
     status: number;
@@ -276,6 +276,22 @@ export async function addIssueBlock(issueId: string, blockedById: string): Promi
 }
 
 export const removeIssueBlock = (issueId: string, blockedById: string) => request<void>('DELETE', () => `/issues/${pathSeg(issueId)}/blocks/${pathSeg(blockedById)}`);
+
+export const listIssueTemplates = (projectId: string) => request<IssueTemplate[]>('GET', () => `/projects/${pathSeg(projectId)}/issue-templates`);
+
+export const createIssueTemplate = (projectId: string, t: NewIssueTemplate) => request<IssueTemplate>('POST', () => `/projects/${pathSeg(projectId)}/issue-templates`, t);
+
+export const patchIssueTemplate = (id: string, t: Partial<NewIssueTemplate>) => request<IssueTemplate>('PATCH', () => `/issue_templates/${pathSeg(id)}`, t);
+
+export const deleteIssueTemplate = (id: string) => request<void>('DELETE', () => `/issue_templates/${pathSeg(id)}`);
+
+export const listTrackerViews = (projectId: string) => request<TrackerView[]>('GET', () => `/projects/${pathSeg(projectId)}/views`);
+
+export const createTrackerView = (projectId: string, v: NewTrackerView) => request<TrackerView>('POST', () => `/projects/${pathSeg(projectId)}/views`, v);
+
+export const deleteTrackerView = (id: string) => request<void>('DELETE', () => `/tracker_views/${pathSeg(id)}`);
+
+export const bulkPatchIssues = (projectId: string, p: IssueBulkPatch) => request<{issues: Issue[]}>('POST', () => `/projects/${pathSeg(projectId)}/issues/bulk`, p);
 
 const TEAM_USERS_PER_PAGE = 200;
 const TEAM_USERS_MAX_PAGES = 25;

@@ -39,6 +39,7 @@ func newRouter(p *Plugin) *mux.Router {
 		http.MethodGet:  p.withIssues(p.handleListIssues),
 		http.MethodPost: p.withIssues(p.handleCreateIssue),
 	}))
+	api.HandleFunc("/projects/{project_id}/issues/bulk", route(map[string]http.HandlerFunc{http.MethodPost: p.withIssueBulk(p.handleBulkIssues)}))
 	api.HandleFunc("/issues/{issue_id}", route(map[string]http.HandlerFunc{
 		http.MethodGet:    p.withIssues(p.handleGetIssue),
 		http.MethodPatch:  p.withIssues(p.handlePatchIssue),
@@ -67,6 +68,20 @@ func newRouter(p *Plugin) *mux.Router {
 		http.MethodPost: b(p.handleAddIssueBlock),
 	}))
 	api.HandleFunc("/issues/{issue_id}/blocks/{blocked_by_id}", route(map[string]http.HandlerFunc{http.MethodDelete: b(p.handleRemoveIssueBlock)}))
+	tv := p.withTrackerViews
+	api.HandleFunc("/projects/{project_id}/issue-templates", route(map[string]http.HandlerFunc{
+		http.MethodGet:  tv(p.handleListIssueTemplates),
+		http.MethodPost: tv(p.handleCreateIssueTemplate),
+	}))
+	api.HandleFunc("/issue_templates/{template_id}", route(map[string]http.HandlerFunc{
+		http.MethodPatch:  tv(p.handlePatchIssueTemplate),
+		http.MethodDelete: tv(p.handleDeleteIssueTemplate),
+	}))
+	api.HandleFunc("/projects/{project_id}/views", route(map[string]http.HandlerFunc{
+		http.MethodGet:  tv(p.handleListTrackerViews),
+		http.MethodPost: tv(p.handleCreateTrackerView),
+	}))
+	api.HandleFunc("/tracker_views/{view_id}", route(map[string]http.HandlerFunc{http.MethodDelete: tv(p.handleDeleteTrackerView)}))
 	api.HandleFunc("/inbox", route(map[string]http.HandlerFunc{http.MethodGet: p.withInboxAPI(p.handleListInbox)}))
 	api.HandleFunc("/inbox/read", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkRead)}))
 	api.HandleFunc("/inbox/read_all", route(map[string]http.HandlerFunc{http.MethodPost: p.withInboxAPI(p.handleMarkAllRead)}))

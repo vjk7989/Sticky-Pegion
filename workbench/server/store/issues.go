@@ -343,6 +343,18 @@ func (s *Store) PatchIssue(ctx context.Context, id string, p IssuePatch) (_ *Iss
 	}
 	defer func() { _ = tx.Rollback() }()
 
+	i, err := patchIssueTx(ctx, tx, id, p)
+	if err != nil {
+		return nil, err
+	}
+	if err = tx.Commit(); err != nil {
+		return nil, err
+	}
+	return i, nil
+}
+
+// patchIssueTx locks the live issue id and applies p in tx without committing.
+func patchIssueTx(ctx context.Context, tx *sql.Tx, id string, p IssuePatch) (*Issue, error) {
 	i, err := scanIssue(tx.QueryRowContext(ctx, `SELECT `+issueCols+` FROM wb_issues i WHERE i.id = $1 AND i.delete_at = 0 FOR UPDATE OF i`, id))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
@@ -460,9 +472,6 @@ func (s *Store) PatchIssue(ctx context.Context, id string, p IssuePatch) (_ *Iss
 			return nil, metaFK(err)
 		}
 		i.LabelIDs = labels
-	}
-	if err = tx.Commit(); err != nil {
-		return nil, err
 	}
 	return i, nil
 }

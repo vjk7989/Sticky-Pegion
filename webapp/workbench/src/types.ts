@@ -100,6 +100,42 @@ export type NewIssue = {
 
 export type IssuePatch = Partial<Omit<NewIssue, 'status_id'> & {status_id: string; due_date: string}>;
 
+export type IssueTemplate = {
+    id: string;
+    project_id: string;
+    name: string;
+    title: string;
+    description: string;
+    priority: number;
+    label_ids?: string[];
+    created_by: string;
+    create_at: number;
+    update_at: number;
+};
+
+export type NewIssueTemplate = {name: string; title?: string; description?: string; priority?: number; label_ids?: string[]};
+
+export type ViewLayout = 'list' | 'board' | 'table';
+
+export type TrackerView = {
+    id: string;
+    project_id: string;
+    user_id: string;
+    name: string;
+    query: string;
+    view: ViewLayout;
+    shared: boolean;
+    create_at: number;
+};
+
+export type NewTrackerView = {name: string; query: string; view: ViewLayout; shared: boolean};
+
+export type IssueBulkPatch = Pick<IssuePatch, 'status_id' | 'priority' | 'assignee_id' | 'milestone_id' | 'component_id' | 'due_date'> & {
+    issue_ids: string[];
+    add_label_ids?: string[];
+    remove_label_ids?: string[];
+};
+
 export type IssueFilter = {
     status_id?: string;
     assignee_id?: string;

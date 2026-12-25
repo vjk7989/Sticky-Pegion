@@ -4,6 +4,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 
 import {DueDate, PRIORITIES} from './issue_list';
+import type {Picking} from './issue_list';
 
 import {getProject, listIssues} from '../client';
 import {applyFilters} from '../filters';
@@ -19,6 +20,7 @@ type Props = {
     filters?: Filters;
     onDetail?: (detail: ProjectDetail) => void;
     names?: Record<string, string>; // user id -> display name
+    picking?: Picking; // set while issues are being selected
 };
 
 const PAGE_SIZE = 200;
@@ -64,7 +66,7 @@ const ariaSort = (sort: {col: Column; dir: 'asc' | 'desc'} | null, col: Column) 
     return sort.dir === 'asc' ? 'ascending' : 'descending';
 };
 
-const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTERS, onDetail, names = NO_NAMES}: Props) => {
+const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTERS, onDetail, names = NO_NAMES, picking}: Props) => {
     const onDetailRef = useRef(onDetail);
     onDetailRef.current = onDetail;
     const {issues: allIssues, labels, milestones, components} = useTrackerState();
@@ -157,6 +159,14 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                 <caption style={styles.srOnly}>{'Issues'}</caption>
                 <thead>
                     <tr>
+                        {picking && (
+                            <th
+                                scope='col'
+                                style={styles.th}
+                            >
+                                <span style={styles.srOnly}>{'Select'}</span>
+                            </th>
+                        )}
                         {columns.map((c) => (
                             <th
                                 key={c.id}
@@ -186,6 +196,19 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                                 style={{...styles.row, ...(issue.id === selectedIssueId ? styles.selected : {})}}
                                 onClick={() => onSelectIssue?.(issue.id)}
                             >
+                                {picking && (
+                                    <td
+                                        style={styles.td}
+                                        onClick={(e) => e.stopPropagation()}
+                                    >
+                                        <input
+                                            type='checkbox'
+                                            aria-label={`Select ${key} ${issue.title}`}
+                                            checked={picking.ids.has(issue.id)}
+                                            onChange={(e) => picking.toggle(issue.id, e.target.checked)}
+                                        />
+                                    </td>
+                                )}
                                 <td style={styles.idCell}>{key}</td>
                                 <td style={styles.td}>
                                     <button

@@ -23,6 +23,43 @@ func (p *Plugin) ghPushAsync(projectID, issueID string) {
 	}()
 }
 
+// ghBulkPause spaces the pushes of a bulk edit.
+const ghBulkPause = time.Second
+
+// ghPushManyAsync mirrors the issues one at a time on one goroutine, each with
+// its own time limit, so none times out waiting for the project lock.
+func (p *Plugin) ghPushManyAsync(projectID string, issueIDs []string) {
+	if p.github == nil || len(issueIDs) == 0 {
+		return
+	}
+	pause := p.ghPause
+	if pause == 0 {
+		pause = ghBulkPause
+	}
+	push := func(issueID string) {
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		p.ghPush(ctx, projectID, issueID)
+	}
+	go func() {
+		defer p.recoverHook("githubPushMany")
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		if _, err := p.github.GetGithubRepo(ctx, projectID); err != nil {
+			if !errors.Is(err, store.ErrNotFound) {
+				p.API.LogError("github: push failed", "project_id", projectID, "err", err.Error())
+			}
+			return
+		}
+		for n, id := range issueIDs {
+			if n > 0 {
+				time.Sleep(pause)
+			}
+			push(id)
+		}
+	}()
+}
+
 // ghIssueState maps a status category to a GitHub issue state and reason.
 func ghIssueState(category string) (state, reason string) {
 	switch category {

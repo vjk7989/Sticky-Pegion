@@ -485,7 +485,7 @@ describe('the inbox line', () => {
         ['with only spaces', {snippet: ' \n '}, 'Someone: ABC-12 Fix login (commented)'],
         ['with no snippet at all', {snippet: undefined}, 'Someone: ABC-12 Fix login (commented)'],
         ['with markup', {snippet: '<b>x</b> @channel'}, 'Someone: ABC-12 Fix login (commented: <b>x</b> @channel)'],
-        ['but an updated issue does not show its snippet', {activity_kind: 'updated', changes: {title: {}}}, 'Someone: ABC-12 Fix login (renamed)'],
+        ['but a single edit of an issue has no extra words', {activity_kind: 'updated', changes: {title: {}}, snippet: ''}, 'Someone: ABC-12 Fix login (renamed)'],
     ])('a comment %s', async (_, over, line) => {
         resetInbox();
         mocked.listInbox.mockResolvedValue({items: [{...item, ...over} as InboxItem], unread_count: 1});

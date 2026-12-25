@@ -549,24 +549,24 @@ Plan: `docs/plans/phase-3-h13b-github.md`
 | H20.T2 | test writer: api_issue_comments_edge_test.go, api_issue_files_edge_test.go, api_issue_blocks_edge_test.go, api_issues_due_edge_test.go | `[x]` | done 2026-12-25; 35 tests, planted mistakes 33/33 caught |
 | H20.T3 | test writer: client_issue_talk_edge.test.ts, components/issue_comments_edge.test.tsx, components/issue_files_edge.test.tsx, components/issue_blocks_edge.test.tsx, due_dat | `[x]` | done 2026-12-25; 164 tests, planted bugs 50/50 caught, 2 real bugs found and fixed |
 | H20.G1 | runner (Haiku): run every PR 1 verify line, V-LINT, V-IND | `[x]` | done 2026-12-25 |
-| H20.R1 | orchestrator: push, PR 1, CI, merge on the user's word | `[.]` | committed, draft PR, CI running |
-| H20.15 | A: store/migrations/000019_tracker_views.up.sql, store/issue_templates.go, store/issue_templates_test.go, store/tracker_views.go, store/tracker_views_test.go | `[ ]` |  |
-| H20.16 | A: store/issue_bulk.go, store/issue_bulk_test.go, store/issues.go | `[ ]` |  |
-| H20.17 | B: pins 18→19, group P1 | `[ ]` |  |
-| H20.18 | B: pins 18→19, group P2 | `[ ]` |  |
-| H20.19 | B: api_tracker_views.go (templates and views), api_tracker_views_test.go, api.go, plugin.go | `[ ]` |  |
-| H20.20 | B: api_issue_bulk.go, api_issue_bulk_test.go, github_sync.go, api.go, plugin.go | `[ ]` |  |
-| H20.21 | C: types.ts, client.ts, client_tracker_views.test.ts | `[ ]` |  |
-| H20.22 | C: components/templates_dialog.tsx, components/template_select.tsx and their .test.tsx | `[ ]` |  |
-| H20.23 | C: components/saved_views.tsx, components/saved_views.test.tsx | `[ ]` |  |
-| H20.24 | A: components/bulk_bar.tsx, components/bulk_bar.test.tsx | `[ ]` |  |
-| H20.25 | C: components/tracker_main.tsx, components/issue_list.tsx, components/issue_table.tsx, components/tracker_bulk.test.tsx | `[ ]` |  |
-| H20.26 | B: docs/codebase-map/workbench.md | `[ ]` |  |
-| H20.T4 | test writer: store/issue_templates_edge_test.go, store/tracker_views_edge_test.go, store/issue_bulk_edge_test.go | `[ ]` |  |
-| H20.T5 | test writer: api_tracker_views_edge_test.go, api_issue_bulk_edge_test.go, github_bulk_edge_test.go | `[ ]` |  |
-| H20.T6 | test writer: components/templates_edge.test.tsx, components/saved_views_edge.test.tsx, components/bulk_bar_edge.test.tsx, components/tracker_bulk_edge.test.tsx | `[ ]` |  |
-| H20.G2 | runner (Haiku): as G1, PR 2 lines | `[ ]` |  |
-| H20.R2 | orchestrator: push, PR 2, CI, merge on the user's word | `[ ]` |  |
+| H20.R1 | orchestrator: push, PR 1, CI, merge on the user's word | `[.]` | draft PR #22, CI running; on branch ci/h20-tracker |
+| H20.15 | A: store/migrations/000019_tracker_views.up.sql, store/issue_templates.go, store/issue_templates_test.go, store/tracker_views.go, store/tracker_views_test.go | `[x]` | done 2026-12-25 |
+| H20.16 | A: store/issue_bulk.go, store/issue_bulk_test.go, store/issues.go | `[x]` | done 2026-12-25 |
+| H20.17 | B: pins 18→19, group P1 | `[x]` | done 2026-12-25 |
+| H20.18 | B: pins 18→19, group P2 | `[x]` | done 2026-12-25 |
+| H20.19 | B: api_tracker_views.go (templates and views), api_tracker_views_test.go, api.go, plugin.go | `[x]` | done 2026-12-25 |
+| H20.20 | B: api_issue_bulk.go, api_issue_bulk_test.go, github_sync.go, api.go, plugin.go | `[x]` | done 2026-12-25 |
+| H20.21 | C: types.ts, client.ts, client_tracker_views.test.ts | `[x]` | done 2026-12-25 |
+| H20.22 | C: components/templates_dialog.tsx, components/template_select.tsx and their .test.tsx | `[x]` | done 2026-12-25 |
+| H20.23 | C: components/saved_views.tsx, components/saved_views.test.tsx | `[x]` | done 2026-12-25 |
+| H20.24 | A: components/bulk_bar.tsx, components/bulk_bar.test.tsx | `[x]` | done 2026-12-25 |
+| H20.25 | C: components/tracker_main.tsx, components/issue_list.tsx, components/issue_table.tsx, components/tracker_bulk.test.tsx | `[x]` | done 2026-12-25 |
+| H20.26 | B: docs/codebase-map/workbench.md | `[x]` | done 2026-12-25 |
+| H20.T4 | test writer: store/issue_templates_edge_test.go, store/tracker_views_edge_test.go, store/issue_bulk_edge_test.go | `[x]` | done 2026-12-25; 28 tests, no bug found; planted mistakes (with T5) 101/102 caught, 1 equivalent |
+| H20.T5 | test writer: api_tracker_views_edge_test.go, api_issue_bulk_edge_test.go, github_bulk_edge_test.go | `[x]` | done 2026-12-25; 20 tests, no bug found |
+| H20.T6 | test writer: components/templates_edge.test.tsx, components/saved_views_edge.test.tsx, components/bulk_bar_edge.test.tsx, components/tracker_bulk_edge.test.tsx | `[x]` | done 2026-12-25; 147 tests, planted mistakes 44/45 caught (1 equivalent), 4 real bugs found and fixed; waits for the final run |
+| H20.G2 | runner (Haiku): as G1, PR 2 lines | `[x]` | done 2026-12-25 |
+| H20.R2 | orchestrator: push, PR 2, CI, merge on the user's word | `[.]` | committed, draft PR, CI running; merge after PR 1 |
 | H20.27 | A: store/migrations/000020_sprints.up.sql, store/sprints.go, store/sprints_test.go | `[ ]` |  |
 | H20.28 | B: pins 19→20, group P1 | `[ ]` |  |
 | H20.29 | B: pins 19→20, group P2 | `[ ]` |  |

@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"github.com/mattermost/mattermost/server/public/plugin"
 	"github.com/mattermost/mattermost/server/public/pluginapi"
@@ -34,6 +35,12 @@ type Plugin struct {
 
 	// issueBlocks serves blocked-by links between issues.
 	issueBlocks issueBlockStore
+
+	// trackerViews serves issue templates and saved views.
+	trackerViews trackerViewStore
+
+	// issueBulk edits many issues at once.
+	issueBulk issueBulkStore
 
 	// inboxAPI serves the inbox and backlinks routes.
 	inboxAPI inboxAPIStore
@@ -132,6 +139,8 @@ type Plugin struct {
 
 	githubBase string // tests only
 
+	ghPause time.Duration // tests only; zero means ghBulkPause
+
 	// ghMu holds one *sync.Mutex per project id (see ghLock).
 	ghMu sync.Map
 
@@ -190,6 +199,8 @@ func (p *Plugin) migrateDB() error {
 	p.issueComments = st
 	p.issueFiles = st
 	p.issueBlocks = st
+	p.trackerViews = st
+	p.issueBulk = st
 	p.qa = st
 	p.docControl = st
 	p.cards, p.cardInbox = st, st

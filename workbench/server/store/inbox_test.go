@@ -280,3 +280,33 @@ func TestActivityKindInListAndAddActivity(t *testing.T) {
 	}
 	require.Equal(t, []string{"", "deleted", "updated", "created"}, kinds)
 }
+
+func TestAddActivitiesSnippetsAndRollback(t *testing.T) {
+	e := newIssueEnv(t, "TSK")
+	a, b := e.issue(t, "a"), e.issue(t, "b")
+	actor, u1, u2 := model.NewId(), model.NewId(), model.NewId()
+	act := func(issueID string) *Activity {
+		return &Activity{IssueID: issueID, TeamID: e.team, ActorID: actor, Kind: "updated"}
+	}
+
+	// one bad row stores nothing
+	_, err := e.s.AddActivities(e.ctx, []*Activity{act(a.ID), act("x")}, [][]string{{u1}, nil}, nil)
+	require.ErrorIs(t, err, ErrInvalid)
+	require.Equal(t, 0, countRows(t, e.s, "wb_activity"))
+	require.Equal(t, 0, countRows(t, e.s, "wb_inbox"))
+
+	acts := []*Activity{act(a.ID), act(b.ID)}
+	items, err := e.s.AddActivities(e.ctx, acts, [][]string{{u1}, {u2, actor}}, map[string]string{u1: "and 1 more issue"})
+	require.NoError(t, err)
+	require.Len(t, items, 2)
+	require.Equal(t, 2, countRows(t, e.s, "wb_activity"))
+	for n, user := range []string{u1, u2} {
+		require.Equal(t, acts[n].ID, items[n].ActivityID)
+		list, err := e.s.ListInbox(e.ctx, user, 0, 10)
+		require.NoError(t, err)
+		require.Len(t, list, 1)
+		require.Equal(t, items[n].Snippet, list[0].Snippet)
+	}
+	require.Equal(t, "and 1 more issue", items[0].Snippet)
+	require.Empty(t, items[1].Snippet)
+}

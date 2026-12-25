@@ -3,16 +3,20 @@
 
 import React, {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react';
 
+import BulkBar from './bulk_bar';
 import CreateProjectModal from './create_project_modal';
 import FilterBar from './filter_bar';
 import {GithubButton} from './github_dialog';
 import IssueAside from './issue_aside';
 import IssueBoard from './issue_board';
-import IssueList from './issue_list';
+import {useTeamPeople} from './issue_comments';
+import IssueList, {TemplatesVersion} from './issue_list';
 import IssueSearch from './issue_search';
 import IssueTable from './issue_table';
 import ProjectNav from './project_nav';
 import {QaView} from './qa_view';
+import SavedViews from './saved_views';
+import {TemplatesButton} from './templates_dialog';
 import TimeReport from './time_report';
 
 import {ApiError, getIssueByKey, listProjects} from '../client';
@@ -75,6 +79,7 @@ const styles = {
     muted: {opacity: 0.7},
     badge: {fontWeight: 700, marginRight: sp.space8},
     views: {display: 'flex', gap: sp.space4, margin: `${sp.space8} 0`},
+    tools: {display: 'flex', flexWrap: 'wrap', gap: sp.space8, marginBottom: sp.space8},
     viewButton: {padding: `${sp.space4} ${sp.space12}`, borderRadius: sp.radius4, border: `1px solid ${sp.border}`, background: 'transparent', color: 'inherit', cursor: 'pointer'},
     viewActive: {background: sp.selected, fontWeight: 600},
     dismiss: {marginLeft: sp.space8, border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer'},
@@ -128,6 +133,8 @@ const TrackerMain = () => {
     const [issueId, setIssueId] = useState<string | null>(null);
     const [views, setViews] = useState<Record<string, View>>({});
     const [creating, setCreating] = useState(false);
+    const [templatesVersion, setTemplatesVersion] = useState(0);
+    const isTeamAdmin = useTeamPeople(teamId).canAdmin;
     const openerRef = useRef<HTMLElement | null>(null);
     const [loadError, setLoadError] = useState('');
     const [linkError, setLinkError] = useState('');
@@ -312,6 +319,31 @@ const TrackerMain = () => {
     const sortedByName = <T extends {name: string}>(m: Record<string, T> | undefined): T[] => Object.values(m ?? {}).sort((a, b) => a.name.localeCompare(b.name));
     const names = Object.fromEntries(projectIssues.filter((i) => i.assignee_id && profiles[i.assignee_id]?.username).map((i) => [i.assignee_id, profiles[i.assignee_id].username as string]));
     const view = selected ? (views[selected.id] ?? readView(selected.id)) : 'list';
+
+    // Selecting for a bulk edit: null when off. It never holds an issue that is not on screen.
+    const [picked, setPicked] = useState<Set<string> | null>(null);
+    const shownIds = applyFilters(projectIssues, filters).map((i) => i.id);
+    const filtersKey = JSON.stringify(filters);
+    const shownKey = shownIds.join();
+    useEffect(() => setPicked(null), [teamId, selected?.id, view, filtersKey]);
+    useEffect(() => {
+        setPicked((prev) => {
+            const kept = prev && shownIds.filter((id) => prev.has(id));
+            return kept && kept.length < prev.size ? new Set(kept) : prev;
+        });
+    }, [shownKey]); // eslint-disable-line react-hooks/exhaustive-deps
+    const picking = picked ? {
+        ids: picked,
+        toggle: (id: string, on: boolean) => setPicked((prev) => {
+            const next = new Set(prev);
+            if (on) {
+                next.add(id);
+            } else {
+                next.delete(id);
+            }
+            return next;
+        }),
+    } : undefined;
     const setView = (v: View) => {
         if (!selected) {
             return;
@@ -382,7 +414,27 @@ const TrackerMain = () => {
                                 </button>
                             ))}
                         </div>
-                        <GithubButton projectId={selected.id}/>
+                        <div style={styles.tools}>
+                            <GithubButton projectId={selected.id}/>
+                            {teamId && (
+                                <TemplatesButton
+                                    projectId={selected.id}
+                                    teamId={teamId}
+                                    onClose={() => setTemplatesVersion((n) => n + 1)}
+                                />
+                            )}
+                            <SavedViews
+                                projectId={selected.id}
+                                query={writeFilters('', filters)}
+                                layout={view === 'time' || view === 'tests' ? null : view}
+                                userId={currentUserId}
+                                isTeamAdmin={isTeamAdmin}
+                                onApply={(v) => {
+                                    changeFilters(parseFilters(v.query));
+                                    setView(v.view);
+                                }}
+                            />
+                        </div>
                         {view === 'time' && (
                             <TimeReport
                                 key={selected.id}
@@ -420,6 +472,26 @@ const TrackerMain = () => {
                                         </button>
                                     </p>
                                 )}
+                                {view !== 'board' && (
+                                    <button
+                                        type='button'
+                                        aria-pressed={picked !== null}
+                                        style={{...styles.viewButton, ...(picked ? styles.viewActive : {})}}
+                                        onClick={() => setPicked(picked ? null : new Set())}
+                                    >
+                                        {'Select issues'}
+                                    </button>
+                                )}
+                                {picked && (
+                                    <BulkBar
+                                        projectId={selected.id}
+                                        teamId={teamId}
+                                        statuses={statusesByProject[selected.id] ?? NO_STATUSES}
+                                        issueIds={shownIds.filter((id) => picked.has(id))}
+                                        shownIds={shownIds}
+                                        onSelect={(ids) => setPicked(new Set(ids))}
+                                    />
+                                )}
                                 {view === 'table' && (
                                     <IssueTable
                                         key={selected.id}
@@ -429,26 +501,30 @@ const TrackerMain = () => {
                                         filters={filters}
                                         onDetail={onDetail}
                                         names={names}
+                                        picking={picking}
                                     />
                                 )}
-                                {view === 'board' && (
-                                    <IssueBoard
-                                        project={selected}
-                                        selectedIssueId={issueId}
-                                        onSelectIssue={setIssueId}
-                                        filters={filters}
-                                        onDetail={onDetail}
-                                    />
-                                )}
-                                {view === 'list' && (
-                                    <IssueList
-                                        project={selected}
-                                        selectedIssueId={issueId}
-                                        onSelectIssue={setIssueId}
-                                        filters={filters}
-                                        onDetail={onDetail}
-                                    />
-                                )}
+                                <TemplatesVersion.Provider value={templatesVersion}>
+                                    {view === 'board' && (
+                                        <IssueBoard
+                                            project={selected}
+                                            selectedIssueId={issueId}
+                                            onSelectIssue={setIssueId}
+                                            filters={filters}
+                                            onDetail={onDetail}
+                                        />
+                                    )}
+                                    {view === 'list' && (
+                                        <IssueList
+                                            project={selected}
+                                            selectedIssueId={issueId}
+                                            onSelectIssue={setIssueId}
+                                            filters={filters}
+                                            onDetail={onDetail}
+                                            picking={picking}
+                                        />
+                                    )}
+                                </TemplatesVersion.Provider>
                             </>
                         )}
                     </>

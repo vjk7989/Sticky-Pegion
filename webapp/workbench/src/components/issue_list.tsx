@@ -1,8 +1,9 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useContext, useEffect, useRef, useState} from 'react';
 
+import TemplateSelect from './template_select';
 import {useHostSelector} from './tracker_main';
 
 import {createIssue, getProject, listIssues} from '../client';
@@ -11,7 +12,7 @@ import {applyFilters} from '../filters';
 import type {Filters} from '../filters';
 import {dispatch, useTrackerState} from '../store';
 import {sp} from '../style_tokens';
-import type {Issue, Project, ProjectDetail, Status} from '../types';
+import type {Issue, IssueTemplate, Project, ProjectDetail, Status} from '../types';
 import {userTimezone} from '../tz';
 
 type Props = {
@@ -20,6 +21,7 @@ type Props = {
     onSelectIssue?: (id: string) => void;
     filters?: Filters;
     onDetail?: (detail: ProjectDetail) => void; // the project's statuses, milestones and components, as loaded here
+    picking?: Picking; // set while issues are being selected
 };
 
 const NO_FILTERS: Filters = {};
@@ -39,6 +41,7 @@ const styles = {
     toggle: {display: 'flex', alignItems: 'center', gap: sp.space8, flex: 1, border: 'none', background: 'transparent', color: 'inherit', fontWeight: 600, cursor: 'pointer', textAlign: 'left'},
     row: {display: 'flex', alignItems: 'center', gap: sp.space12, width: '100%', minHeight: sp.controlHeight40, padding: `0 ${sp.space12}`, border: 'none', borderBottom: `1px solid ${sp.divider}`, background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer'},
     selected: {background: sp.selected},
+    pickRow: {display: 'flex', alignItems: 'center', gap: sp.space8},
     priority: {width: 28, textAlign: 'center', fontSize: sp.fontSize11, fontWeight: 700},
     key: {width: 72, fontSize: sp.fontSize12, color: sp.textSecondary},
     title: {flex: 1, fontSize: sp.fontSize14, color: sp.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'},
@@ -65,6 +68,11 @@ export const DueDate = ({issue, status}: {issue: Issue; status?: Status}) => {
     );
 };
 
+export type Picking = {ids: Set<string>; toggle: (id: string, on: boolean) => void};
+
+// Counts up when the templates may have changed, so the list in the "New issue" row loads again.
+export const TemplatesVersion = React.createContext(0);
+
 type NewIssueInputProps = {
     projectId: string;
     statusId: string;
@@ -75,6 +83,32 @@ export const NewIssueInput = ({projectId, statusId, onDone}: NewIssueInputProps)
     const [title, setTitle] = useState('');
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
+    const [template, setTemplate] = useState<IssueTemplate | null>(null);
+    const templatesVersion = useContext(TemplatesVersion);
+    const inputRef = useRef<HTMLInputElement>(null);
+    const aliveRef = useRef(true);
+
+    useEffect(() => {
+        aliveRef.current = true;
+        return () => {
+            aliveRef.current = false;
+        };
+    }, []);
+
+    // A template's title only fills an empty box, or replaces the previous template's untouched one.
+    const pick = (next: IssueTemplate) => {
+        if (busy) {
+            return;
+        }
+        setTitle((prev) => (prev.trim() === '' || prev === template?.title ? next.title : prev));
+        setTemplate(next);
+        inputRef.current?.focus();
+    };
+    const drop = () => {
+        setTitle((prev) => (prev === template?.title ? '' : prev));
+        setTemplate(null);
+        inputRef.current?.focus();
+    };
 
     const submit = async () => {
         const trimmed = title.trim();
@@ -87,9 +121,17 @@ export const NewIssueInput = ({projectId, statusId, onDone}: NewIssueInputProps)
         }
         setBusy(true);
         try {
-            const issue = await createIssue(projectId, {title: trimmed, status_id: statusId});
+            const issue = await createIssue(projectId, {
+                title: trimmed,
+                status_id: statusId,
+                ...(template && {description: template.description, priority: template.priority, label_ids: template.label_ids ?? []}),
+            });
             dispatch({type: 'issueUpserted', issue});
-            onDone();
+
+            // A row that is gone must not close the one open now.
+            if (aliveRef.current) {
+                onDone();
+            }
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Could not create the issue.');
             setBusy(false);
@@ -100,6 +142,7 @@ export const NewIssueInput = ({projectId, statusId, onDone}: NewIssueInputProps)
         <div>
             <div style={styles.row}>
                 <input
+                    ref={inputRef}
                     aria-label='New issue title'
                     placeholder='Issue title'
                     style={styles.input}
@@ -115,7 +158,25 @@ export const NewIssueInput = ({projectId, statusId, onDone}: NewIssueInputProps)
                         }
                     }}
                 />
+                <TemplateSelect
+                    key={templatesVersion}
+                    projectId={projectId}
+                    onPick={pick}
+                />
             </div>
+            {template && (
+                <div style={styles.muted}>
+                    {`Using template: ${template.name} `}
+                    <button
+                        type='button'
+                        style={styles.link}
+                        disabled={busy}
+                        onClick={drop}
+                    >
+                        {'Drop template'}
+                    </button>
+                </div>
+            )}
             {error && (
                 <div
                     role='alert'
@@ -128,7 +189,7 @@ export const NewIssueInput = ({projectId, statusId, onDone}: NewIssueInputProps)
     );
 };
 
-const IssueList = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTERS, onDetail}: Props) => {
+const IssueList = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTERS, onDetail, picking}: Props) => {
     const onDetailRef = useRef(onDetail);
     onDetailRef.current = onDetail;
     const {issues: allIssues} = useTrackerState();
@@ -193,7 +254,7 @@ const IssueList = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTER
             )}
             {groups.map((status) => {
                 const inGroup = issues.filter((i) => (status.id === OTHER_GROUP ? !statusIds.has(i.status_id) : i.status_id === status.id));
-                const open = !collapsed.has(status.id);
+                const open = Boolean(picking) || !collapsed.has(status.id); // what is selected must be visible
                 return (
                     <section
                         key={status.id}
@@ -203,6 +264,7 @@ const IssueList = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTER
                             <button
                                 type='button'
                                 aria-expanded={open}
+                                disabled={Boolean(picking)}
                                 style={styles.toggle}
                                 onClick={() => toggle(status.id)}
                             >
@@ -240,7 +302,7 @@ const IssueList = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTER
                         )}
                         {open && inGroup.map((issue) => {
                             const prio = PRIORITIES[issue.priority] ?? PRIORITIES[0];
-                            return (
+                            const row = (
                                 <button
                                     type='button'
                                     key={issue.id}
@@ -273,6 +335,20 @@ const IssueList = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTER
                                     )}
                                 </button>
                             );
+                            return picking ? (
+                                <div
+                                    key={issue.id}
+                                    style={styles.pickRow}
+                                >
+                                    <input
+                                        type='checkbox'
+                                        aria-label={`Select ${project.identifier}-${issue.number} ${issue.title}`}
+                                        checked={picking.ids.has(issue.id)}
+                                        onChange={(e) => picking.toggle(issue.id, e.target.checked)}
+                                    />
+                                    {row}
+                                </div>
+                            ) : row;
                         })}
                     </section>
                 );
