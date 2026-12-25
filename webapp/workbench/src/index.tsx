@@ -22,6 +22,7 @@ import SurveysMain from './components/surveys_main';
 import TrackerMain, {setHostStore} from './components/tracker_main';
 import {docsWsHandlers, reloadDocsIfLoaded} from './docs_store';
 import {reloadInboxIfLoaded} from './inbox_store';
+import {issueWsHandlers, reloadIssueDetails} from './issue_events';
 import {linkifyIssueKeys} from './linkify';
 import {pluginId} from './manifest';
 import {isSupported, openRecorder} from './recorder';
@@ -266,7 +267,7 @@ export class Plugin {
                 'Record your screen',
             );
         }
-        for (const [event, handler] of Object.entries({...wsHandlers, ...docsWsHandlers, ...calendarWsHandlers, ...roomsWsHandlers, ...callsWsHandlers})) {
+        for (const [event, handler] of Object.entries({...wsHandlers, ...docsWsHandlers, ...calendarWsHandlers, ...roomsWsHandlers, ...callsWsHandlers, ...issueWsHandlers})) {
             registry.registerWebSocketEventHandler?.(event, handler);
         }
         const currentTeamId = () => (store?.getState() as {entities?: {teams?: {currentTeamId?: string}}} | undefined)?.entities?.teams?.currentTeamId ?? '';
@@ -300,6 +301,7 @@ export class Plugin {
             reloadInboxIfLoaded();
             reloadDocsIfLoaded();
             reloadCalendarIfLoaded();
+            reloadIssueDetails();
             return resync(currentTeamId(), currentTeamId);
         });
     }

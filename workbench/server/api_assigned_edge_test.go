@@ -145,7 +145,7 @@ func TestAaeJSONShapeMatchesWebapp(t *testing.T) {
 	// types.ts: AssignedIssue = Issue & {key: string}
 	want := []string{"id", "project_id", "number", "title", "description", "status_id", "priority", "assignee_id",
 		"parent_id", "sort_order", "milestone_id", "component_id", "label_ids", "created_by", "create_at",
-		"update_at", "delete_at", "key"}
+		"update_at", "delete_at", "due_date", "key"}
 	sort.Strings(want)
 	for _, m := range got {
 		keys := []string{}

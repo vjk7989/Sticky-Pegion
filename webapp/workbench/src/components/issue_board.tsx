@@ -3,7 +3,7 @@
 
 import React, {useEffect, useRef, useState} from 'react';
 
-import {NewIssueInput, PRIORITIES} from './issue_list';
+import {DueDate, NewIssueInput, PRIORITIES} from './issue_list';
 
 import {getProject, listIssues, patchIssue} from '../client';
 import {applyFilters} from '../filters';
@@ -222,6 +222,12 @@ const IssueBoard = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                                         >
                                             {prio.glyph}
                                         </span>
+                                        {issue.due_date && (
+                                            <DueDate
+                                                issue={issue}
+                                                status={statuses.find((s) => s.id === issue.status_id)}
+                                            />
+                                        )}
                                         {issue.assignee_id && (
                                             <span
                                                 title={issue.assignee_id}

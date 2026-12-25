@@ -322,21 +322,21 @@ describe('3b.8.8 the errorText uses', () => {
         ['issue_aside.tsx', 450],
         ['meta_manager.tsx', 51],
         ['event_dialog.tsx', 44],
-        ['issue_list.tsx', 27],
-        ['issue_list.tsx', 28],
+        ['issue_list.tsx', 33],
+        ['issue_list.tsx', 34],
     ])('%s:%i uses color sp.errorText', (f, n) => {
         expect(lineOf(f, n)).toMatch(/color:\s*sp\.errorText\b/);
     });
 
-    test('issue_list lines 27/28 are the Urgent and High glyphs', () => {
-        expect(lineOf('issue_list.tsx', 27)).toMatch(/label:\s*'Urgent'/);
-        expect(lineOf('issue_list.tsx', 28)).toMatch(/label:\s*'High'/);
+    test('issue_list lines 33/34 are the Urgent and High glyphs', () => {
+        expect(lineOf('issue_list.tsx', 33)).toMatch(/label:\s*'Urgent'/);
+        expect(lineOf('issue_list.tsx', 34)).toMatch(/label:\s*'High'/);
     });
 
     test('Medium/Low/None priorities do not use the danger red (boundary of the table)', () => {
-        expect(lineOf('issue_list.tsx', 26)).not.toMatch(/errorText/);
-        expect(lineOf('issue_list.tsx', 29)).not.toMatch(/errorText/);
-        expect(lineOf('issue_list.tsx', 30)).not.toMatch(/errorText/);
+        expect(lineOf('issue_list.tsx', 32)).not.toMatch(/errorText/);
+        expect(lineOf('issue_list.tsx', 35)).not.toMatch(/errorText/);
+        expect(lineOf('issue_list.tsx', 36)).not.toMatch(/errorText/);
     });
 });
 

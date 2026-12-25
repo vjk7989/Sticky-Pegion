@@ -3,7 +3,8 @@
 
 import React, {useEffect, useRef, useState} from 'react';
 
-import {PRIORITIES} from './issue_list';
+import {DueDate, PRIORITIES} from './issue_list';
+import type {Picking} from './issue_list';
 
 import {getProject, listIssues} from '../client';
 import {applyFilters} from '../filters';
@@ -19,6 +20,7 @@ type Props = {
     filters?: Filters;
     onDetail?: (detail: ProjectDetail) => void;
     names?: Record<string, string>; // user id -> display name
+    picking?: Picking; // set while issues are being selected
 };
 
 const PAGE_SIZE = 200;
@@ -27,7 +29,7 @@ const NO_NAMES: Record<string, string> = {};
 const EMPTY = '—';
 const UNAVAILABLE = 'Unavailable';
 
-type Column = 'key' | 'title' | 'status' | 'priority' | 'assignee' | 'milestone' | 'component' | 'labels' | 'updated';
+type Column = 'key' | 'title' | 'status' | 'priority' | 'assignee' | 'milestone' | 'component' | 'labels' | 'due' | 'updated';
 
 const COLUMNS: Array<{id: Column; name: string}> = [
     {id: 'key', name: 'Key'},
@@ -38,6 +40,7 @@ const COLUMNS: Array<{id: Column; name: string}> = [
     {id: 'milestone', name: 'Milestone'},
     {id: 'component', name: 'Component'},
     {id: 'labels', name: 'Labels'},
+    {id: 'due', name: 'Due'},
     {id: 'updated', name: 'Updated'},
 ];
 
@@ -63,7 +66,7 @@ const ariaSort = (sort: {col: Column; dir: 'asc' | 'desc'} | null, col: Column) 
     return sort.dir === 'asc' ? 'ascending' : 'descending';
 };
 
-const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTERS, onDetail, names = NO_NAMES}: Props) => {
+const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTERS, onDetail, names = NO_NAMES, picking}: Props) => {
     const onDetailRef = useRef(onDetail);
     onDetailRef.current = onDetail;
     const {issues: allIssues, labels, milestones, components} = useTrackerState();
@@ -125,6 +128,7 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
         case 'milestone': return ranked(metaText(i.milestone_id, projectMilestones));
         case 'component': return ranked(metaText(i.component_id, projectComponents));
         case 'labels': return (i.label_ids ?? []).length === 0 ? [2, ''] : [0, labelNames(i).map((n) => n.toLowerCase()).sort().join(', ')];
+        case 'due': return i.due_date ? [0, i.due_date] : [2, ''];
         default: return i.update_at;
         }
     };
@@ -137,6 +141,8 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
 
     const projectIssues = allIssues.filter((i) => i.project_id === project.id);
     const projectIssueCount = projectIssues.length;
+    const hasDue = projectIssues.some((i) => i.due_date);
+    const columns = hasDue ? COLUMNS : COLUMNS.filter((c) => c.id !== 'due');
     const filtered = applyFilters(projectIssues, filters);
     const rows = sort ? filtered.map((issue, index) => ({issue, index, key: sortKey(issue, sort.col)})).sort((a, b) => {
         const c = compareKeys(a.key, b.key);
@@ -153,7 +159,15 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                 <caption style={styles.srOnly}>{'Issues'}</caption>
                 <thead>
                     <tr>
-                        {COLUMNS.map((c) => (
+                        {picking && (
+                            <th
+                                scope='col'
+                                style={styles.th}
+                            >
+                                <span style={styles.srOnly}>{'Select'}</span>
+                            </th>
+                        )}
+                        {columns.map((c) => (
                             <th
                                 key={c.id}
                                 scope='col'
@@ -182,6 +196,19 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                                 style={{...styles.row, ...(issue.id === selectedIssueId ? styles.selected : {})}}
                                 onClick={() => onSelectIssue?.(issue.id)}
                             >
+                                {picking && (
+                                    <td
+                                        style={styles.td}
+                                        onClick={(e) => e.stopPropagation()}
+                                    >
+                                        <input
+                                            type='checkbox'
+                                            aria-label={`Select ${key} ${issue.title}`}
+                                            checked={picking.ids.has(issue.id)}
+                                            onChange={(e) => picking.toggle(issue.id, e.target.checked)}
+                                        />
+                                    </td>
+                                )}
                                 <td style={styles.idCell}>{key}</td>
                                 <td style={styles.td}>
                                     <button
@@ -211,6 +238,16 @@ const IssueTable = ({project, selectedIssueId, onSelectIssue, filters = NO_FILTE
                                         </span>
                                     ))}
                                 </td>
+                                {hasDue && (
+                                    <td style={styles.td}>
+                                        {issue.due_date ? (
+                                            <DueDate
+                                                issue={issue}
+                                                status={statuses.find((s) => s.id === issue.status_id)}
+                                            />
+                                        ) : EMPTY}
+                                    </td>
+                                )}
                                 <td style={styles.td}>{issue.update_at ? new Date(issue.update_at).toLocaleDateString() : EMPTY}</td>
                             </tr>
                         );

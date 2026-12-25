@@ -291,3 +291,8 @@ describe('event items', () => {
         expect(screen.getByRole('link').textContent).toContain('Standup');
     });
 });
+
+test('a bulk notice shows its "more issues" words after the changes, as text', async () => {
+    await load([mk('c', {kind: 'issue', issue_key: 'TSK-2', issue_title: 'Fix it', activity_kind: 'updated', changes: {status_id: true}, snippet: 'and 49 more issues'})]);
+    expect(screen.getByRole('link').textContent).toContain('Annie: TSK-2 Fix it (status changed) and 49 more issues');
+});

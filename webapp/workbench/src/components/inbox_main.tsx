@@ -22,9 +22,14 @@ const CHANGE_PHRASE: Record<string, string> = {
     priority: 'priority changed',
     assignee_id: 'assignee changed',
     description: 'description edited',
+    due_date: 'due date changed',
 };
 
 function summarize(item: InboxItem): string {
+    if (item.activity_kind === 'comment') {
+        const words = item.snippet?.trim();
+        return words ? `commented: ${words}` : 'commented';
+    }
     const changes = item.changes;
     const phrases = changes && typeof changes === 'object' && !Array.isArray(changes) ? Object.keys(changes).filter((k) => k in CHANGE_PHRASE).map((k) => CHANGE_PHRASE[k]) : [];
     if (phrases.length > 0) {
@@ -171,6 +176,9 @@ const InboxMain = () => {
                         text = `${item.event_title?.trim() || '(no title)'}${when ? `, ${when}` : ''}`;
                         summary = item.activity_kind && Object.hasOwn(EVENT_ACTIVITY, item.activity_kind) ? EVENT_ACTIVITY[item.activity_kind] : 'Event';
                     }
+
+                    // A bulk edit sends one notice for many issues: "and 49 more issues".
+                    const more = item.kind === 'issue' && item.activity_kind === 'updated' && item.snippet?.trim() ? ` ${item.snippet}` : '';
                     const content = (
                         <>
                             {unread ? (
@@ -183,7 +191,7 @@ const InboxMain = () => {
                             ) : <span style={styles.noDot}/>}
                             <span style={styles.kind}>{KIND_LABEL[item.kind]}</span>
                             <span style={{...styles.text, fontWeight: unread ? 700 : 400}}>
-                                {`${actorName(item.actor_id)}: ${text}${summary ? ` (${summary})` : ''}`}
+                                {`${actorName(item.actor_id)}: ${text}${summary ? ` (${summary})` : ''}${more}`}
                             </span>
                             <span style={styles.time}>{relativeTime(item.create_at)}</span>
                         </>
